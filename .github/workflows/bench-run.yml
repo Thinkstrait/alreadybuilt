@@ -6,8 +6,10 @@
 # - BENCH_REPO_TOKEN (private repository only) is given to the steps that fetch and store, never to one that runs an agent
 #   or a delivered application.
 name: Benchmark run
-run-name: Benchmark run
 on:
+  # Every job is skipped here. GitHub only offers a manual start for a workflow that is on the default branch or has run once.
+  pull_request:
+    paths: [.github/workflows/bench-run.yml]
   workflow_dispatch:
     inputs:
       plan:
@@ -18,16 +20,17 @@ on:
         default: "6"
       parallel:
         description: How many at the same time
-        default: "3"
+        type: number
+        default: 3
 permissions:
   contents: read
   packages: read
-concurrency: bench-run
+concurrency: bench-run-${{ github.event_name }}
 env:
   BENCH_IMAGE: ghcr.io/thinkstrait/alreadybuilt-bench-env:latest
 jobs:
   plan:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -57,7 +60,7 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: ${{ fromJSON(inputs.parallel) }}
+      max-parallel: ${{ inputs.parallel }}
       matrix:
         index: ${{ fromJSON(needs.plan.outputs.runs) }}
     env:
