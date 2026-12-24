@@ -7,7 +7,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
         with:
@@ -21,6 +21,10 @@ jobs:
           /tmp/venv/bin/pip install -q -r pipeline/requirements.txt
           /tmp/venv/bin/python -m unittest discover -s pipeline/tests -v
           /tmp/venv/bin/python pipeline/validate.py
+      - name: Isolation of untrusted applications
+        run: |
+          docker build -q -t alreadybuilt-check pipeline/images/check
+          SANDBOX_TESTS=1 /tmp/venv/bin/python -m unittest discover -s pipeline/tests -p 'test_sandbox.py' -v
       - name: Scan the full history for secrets
         run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.30.1 git /repo --redact --no-banner
       - name: Build the benchmark image

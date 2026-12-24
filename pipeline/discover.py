@@ -1,0 +1,196 @@
+"""Find candidate repositories with the GitHub search API and filter them by their metadata (6.1 and 6.2)."""
+import json
+import re
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import Counter
+from datetime import date, timedelta
+from pathlib import Path
+
+import entries
+
+TERMS_PATH = Path(__file__).with_name("search_terms.yml")
+LICENSES = ("MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC")
+MIN_STARS = 20
+MAX_AGE_DAYS = 730
+MAX_REPO_KB = 400_000
+MAX_LANGUAGE_SHARE = 0.35
+# Without these the most common languages fill every search. They are searched on their own as well.
+RARER_LANGUAGES = ("C#", "C++", "Dart", "Elixir", "Go", "Java", "Kotlin", "PHP", "Ruby", "Rust", "Scala", "Svelte", "Vue")
+COMMON_LANGUAGES = {"C", "JavaScript", "Python", "TypeScript", *RARER_LANGUAGES}
+# Repositories in these are configuration, notes or editor plugins, not applications.
+NOT_APP_LANGUAGES = {"Dockerfile", "Emacs Lisp", "HCL", "Jupyter Notebook", "Markdown", "MDX", "Nix", "TeX", "Vim Script"}
+APPLE_LANGUAGES = {"Swift", "Objective-C"}
+RUNS_ON_LINUX = {"vapor", "server-side-swift", "swift-server", "linux"}
+GENERAL_TOPICS = ("self-hosted", "webapp", "desktop-app", "productivity")
+
+NOT_APP_NAME = re.compile(r"(^|[-_.])(awesome|tutorials?|course|homework|examples?|boilerplate|starter|templates?|sdk|"
+                          r"bindings?|dotfiles|cheatsheet|workshop|bootcamp|learn|exercises?|plugin)([-_.]|$)", re.I)
+NOT_APP_TEXT = re.compile(
+    r"\b(curated list|awesome list|list of|collection of|tutorials?|course ?work|homework|boilerplate|starter|template|"
+    r"librar(y|ies) (for|to|that|which|of|written)|(\w+ )?(php|python|go|golang|node(\.?js)?|javascript|js|typescript|rust|java|"
+    r"react|vue|swift|kotlin|flutter|ruby|c\+\+|\.net|laravel|django) (library|package|module|component|sdk|framework|wrapper|"
+    r"plugin|client)|sdk|api wrapper|wrapper (for|around)|ui kit|component library|npm package|framework for|"
+    r"plugin for|package for|middleware|source code (for|of) (the|my) (book|article|blog post|video|talk))\b", re.I)
+
+
+class SearchError(Exception):
+    pass
+
+
+def repo_id(full_name):
+    return full_name.replace("/", "--").lower()
+
+
+def language_id(name):
+    return name.lower().replace(" ", "-")
+
+
+class Search:
+    """Repository search that stays within 30 requests a minute and obeys the limits that GitHub sends."""
+
+    def __init__(self, token=None, pause=2.1, opener=urllib.request.urlopen, sleep=time.sleep):
+        self.token, self.pause, self.opener, self.sleep = token, pause, opener, sleep
+
+    def __call__(self, query, per_page=100):
+        url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode({"q": query, "per_page": per_page})
+        headers = {"Accept": "application/vnd.github+json", "User-Agent": "catalog-pipeline"}
+        if self.token:
+            headers["Authorization"] = f"Bearer {self.token}"
+        incomplete = 0
+        for _ in range(6):
+            self.sleep(self.pause)
+            try:
+                with self.opener(urllib.request.Request(url, headers=headers), timeout=60) as response:
+                    data = json.load(response)
+            except urllib.error.HTTPError as error:
+                if error.code not in (403, 429, 500, 502, 503):
+                    raise SearchError(f"HTTP {error.code} for {query}") from error
+                self.sleep(self._wait(error.headers))
+                continue
+            except (urllib.error.URLError, TimeoutError):
+                self.sleep(30)
+                continue
+            if data["incomplete_results"] and incomplete < 1:
+                incomplete += 1
+                continue
+            return data["items"]
+        raise SearchError(f"no answer for {query}")
+
+    @staticmethod
+    def _wait(headers):
+        if value := headers.get("Retry-After"):
+            return min(int(value), 900) + 1
+        if headers.get("X-RateLimit-Remaining") == "0" and (reset := headers.get("X-RateLimit-Reset")):
+            return min(max(int(reset) - time.time(), 0), 900) + 1
+        return 60
+
+
+def queries(categories=None, min_stars=MIN_STARS, today=None):
+    """(category hint or None, query). Star ranges keep famous projects from hiding small ones."""
+    since = (today or date.today()) - timedelta(days=MAX_AGE_DAYS)
+    base = " ".join(f"license:{name.lower()}" for name in LICENSES) + f" pushed:>={since} archived:false fork:false"
+    ranges = [f"stars:{min_stars}..300", "stars:>300"]
+    for category, topics in entries.load(TERMS_PATH).items():
+        if categories and category not in categories:
+            continue
+        for topic in topics:
+            for stars in ranges:
+                yield category, f"topic:{topic} {stars} {base}"
+    if not categories:
+        for language in RARER_LANGUAGES:
+            for topic in GENERAL_TOPICS:
+                yield None, f'topic:{topic} language:"{language}" stars:>={min_stars} {base}'
+
+
+def summary(item):
+    """Only what the pipeline needs. Nothing about the owner except the name in the address."""
+    return {
+        "repo": item["full_name"],
+        "license": (item["license"] or {}).get("spdx_id"),
+        "language": item["language"],
+        "stars": item["stargazers_count"],
+        "pushed_at": item["pushed_at"][:10],
+        "size_kb": item["size"],
+        "description": (item["description"] or "")[:300],
+        "topics": item["topics"][:20],
+        "archived": item["archived"], "fork": item["fork"], "disabled": item["disabled"],
+        "is_template": item.get("is_template", False),
+    }
+
+
+def discover(search, plan, progress=print):
+    """Search results by id. The same repository can answer several categories."""
+    found = {}
+    for number, (category, query) in enumerate(plan, 1):
+        try:
+            items = search(query)
+        except SearchError as error:
+            progress(f"search failed: {error}")
+            continue
+        for item in items:
+            candidate = found.setdefault(repo_id(item["full_name"]), {**summary(item), "categories": []})
+            if category and category not in candidate["categories"]:
+                candidate["categories"].append(category)
+        if number % 50 == 0:
+            progress(f"{number} searches, {len(found)} repositories")
+    return found
+
+
+def prefilter(candidate, min_stars=MIN_STARS, today=None):
+    """None, or (code, detail) of the first rule that the metadata breaks."""
+    oldest = (today or date.today()) - timedelta(days=MAX_AGE_DAYS)
+    if candidate["license"] not in LICENSES:
+        return "license_not_accepted", f"GitHub reports {candidate['license']}"
+    for flag in ("archived", "fork", "disabled"):
+        if candidate[flag]:
+            return "status", f"the repository is marked as {flag}"
+    if candidate["pushed_at"] < oldest.isoformat():
+        return "stale", f"last push on {candidate['pushed_at']}"
+    if candidate["stars"] < min_stars:
+        return "too_few_stars", f"{candidate['stars']} stars"
+    if not candidate["language"]:
+        return "not_an_application", "GitHub finds no programming language"
+    if candidate["language"] in NOT_APP_LANGUAGES:
+        return "not_an_application", f"the main language is {candidate['language']}"
+    if candidate["language"] in APPLE_LANGUAGES and not RUNS_ON_LINUX & set(candidate["topics"]):
+        return "platform", f"{candidate['language']} without a sign that it runs on Linux, and we cannot build for macOS or iOS"
+    if candidate["size_kb"] > MAX_REPO_KB:
+        return "too_large", f"the repository has {candidate['size_kb']} KB"
+    if candidate["is_template"]:
+        return "not_an_application", "marked as a template"
+    if match := NOT_APP_NAME.search(candidate["repo"].split("/")[1]):
+        return "not_an_application", f"the name contains {match.group().strip('-_.').lower()}"
+    if match := NOT_APP_TEXT.search(candidate["description"]):
+        return "not_an_application", f"the description contains {match.group().lower()}"
+    return None
+
+
+def select(pool, count, taken_languages=(), taken_categories=()):
+    """Pick candidates one category at a time, and in each the language that was picked least so far.
+
+    pool: id -> candidate. The two taken lists describe what the catalog already has, so that later rounds balance it.
+    """
+    languages, categories = Counter(taken_languages), Counter(taken_categories)
+    groups = {}
+    for key, candidate in sorted(pool.items()):
+        for category in candidate["categories"] or ["(none)"]:
+            groups.setdefault(category, []).append(key)
+    picked = []
+    while groups and len(picked) < count:
+        category = min(groups, key=lambda name: (categories[name], name))
+        limit = MAX_LANGUAGE_SHARE * max(count, 1)
+        open_keys = [key for key in groups[category] if key not in picked
+                     and languages[language_id(pool[key]["language"])] < limit]
+        if not open_keys:
+            del groups[category]
+            continue
+        key = min(open_keys, key=lambda name: (
+            languages[language_id(pool[name]["language"])] + 3 * (pool[name]["language"] not in COMMON_LANGUAGES),
+            -pool[name]["stars"], name))
+        picked.append(key)
+        languages[language_id(pool[key]["language"])] += 1
+        categories[category] += 1
+    return picked
