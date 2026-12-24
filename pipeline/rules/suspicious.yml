@@ -1,0 +1,53 @@
+# Signs of malware, not of ordinary bugs. Written for this project and used by security_check.py with semgrep.
+rules:
+  - id: runs-decoded-code
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Runs code that was hidden by an encoding
+    pattern-either:
+      - pattern: eval(atob(...))
+      - pattern: eval(Buffer.from(..., "base64").toString(...))
+      - pattern: new Function(atob(...))
+      - pattern: new Function(Buffer.from(..., "base64").toString(...))
+      - pattern: new Function(..., atob(...))
+  - id: runs-decoded-code-python
+    languages: [python]
+    severity: ERROR
+    message: Runs code that was hidden by an encoding
+    pattern-either:
+      - pattern: exec(base64.$F(...))
+      - pattern: eval(base64.$F(...))
+      - pattern: exec(zlib.decompress(...))
+      - pattern: exec(marshal.loads(...))
+      - pattern: exec(base64.$F(...).decode(...))
+      - pattern: exec(requests.get(...).text)
+      - pattern: exec(urllib.request.urlopen(...).read())
+  - id: runs-decoded-code-php
+    languages: [php]
+    severity: ERROR
+    message: Runs code that was hidden by an encoding
+    pattern-either:
+      - pattern: eval(base64_decode(...));
+      - pattern: eval(gzinflate(...));
+      - pattern: eval(gzuncompress(...));
+      - pattern: eval(str_rot13(...));
+  - id: runs-decoded-code-shell
+    languages: [regex]
+    severity: ERROR
+    message: Pipes decoded text into a shell
+    pattern-regex: base64\s+(-d|--decode|-D)\b[^\n|]*\|\s*(sudo\s+)?(ba|z)?sh\b
+  - id: javascript-obfuscator
+    languages: [regex]
+    severity: ERROR
+    message: Output of a JavaScript obfuscator
+    pattern-regex: (var|const|let|function)\s+_0x[0-9a-f]{4,}[^\n]{0,400}_0x[0-9a-f]{4,}[^\n]{0,400}_0x[0-9a-f]{4,}
+  - id: crypto-miner
+    languages: [regex]
+    severity: ERROR
+    message: Address of a mining pool or a known miner
+    pattern-regex: stratum\+(tcp|ssl)://|\b(coinhive|cryptonight|xmrig|minexmr|supportxmr|nanopool)\b
+  - id: sends-to-collector
+    languages: [regex]
+    severity: ERROR
+    message: Sends data to a request collector
+    pattern-regex: https?://([\w-]+\.)*(webhook\.site|requestbin\.(com|net)|pipedream\.net|burpcollaborator\.net|oast\.(fun|live|pro|site)|interact\.sh|ngrok\.io/[\w-]*(log|steal|grab))
