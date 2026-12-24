@@ -15,15 +15,18 @@ from source_size import CODE, SKIPPED_FOLDERS, SKIPPED_OUTSIDE_SOURCE
 from validate import UNSAFE_COMMAND
 
 PROMPT_PATH = Path(__file__).parent / "prompts" / "recipe.md"
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2
 MODEL = "claude-sonnet-5-6"
 MAX_ATTEMPTS = 3
 
 IMAGES = re.compile(
-    r"(node|python|golang|rust|ruby|php|eclipse-temurin|maven|gradle|elixir|erlang|dart|haskell|gcc|debian|perl|julia|clojure|swift|"
+    r"(node|python|golang|rust|ruby|php|eclipse-temurin|maven|gradle|elixir|erlang|dart|haskell|gcc|debian|buildpack-deps|perl|julia|clojure|swift|"
     r"mcr\.microsoft\.com/dotnet/sdk|oven/bun|denoland/deno|sbtscala/scala-sbt|crystallang/crystal|nimlang/nim|ocaml/opam|"
     r"ghcr\.io/cirruslabs/(flutter|android-sdk)):[A-Za-z0-9][A-Za-z0-9._-]{0,80}")
-VERIFY = ("web", "api", "cli", "desktop", "extension", "build")
+VERIFY = ("web", "api", "cli", "terminal", "desktop", "extension", "build")
+# These come from SERVICES. A server installed by hand would end up in the commands for the user.
+SERVER_PACKAGES = re.compile(r"(postgresql|mysql-server|mariadb-server|default-mysql-server|redis(-server)?|mongodb.*|memcached|rabbitmq-server)$")
+BUILD_ONLY = ("mobile", "bot", "desktop", "other")
 EDITS_SOURCE = re.compile(r"\b(sed\s+(-\w+\s+)*-i|perl\s+-\w*i|patch\s|git\s+apply|ed\s+-s)|\b(docker|systemctl|apt(-get)?|apk|yum)\s", re.I)
 
 MANIFESTS = re.compile(
@@ -102,6 +105,7 @@ def problems(recipe, root=None):
     if not IMAGES.fullmatch(recipe["image"]) or re.search(r"alpine|slim|windows|nanoserver", recipe["image"]):
         found.append(f"image {recipe['image']} is not one of the allowed Debian based images")
     found += [f"{name} is not a package name" for name in recipe["packages"] if not re.fullmatch(r"[a-z0-9][a-z0-9+.-]{1,60}", name)]
+    found += [f"use services instead of the package {name}" for name in recipe["packages"] if SERVER_PACKAGES.match(name)]
     found += [f"{name} is not a PHP extension" for name in recipe["php_extensions"] if not re.fullmatch(r"[a-z0-9_]{2,30}", name)]
     if recipe["node"] is not None and not re.fullmatch(r"[0-9]{2}", recipe["node"]):
         found.append("node must be a major version such as 22")
@@ -112,6 +116,9 @@ def problems(recipe, root=None):
             found.append(f"command is longer than 200 characters or has several lines: {command[:80]}")
         if UNSAFE_COMMAND.search(command) or EDITS_SOURCE.search(command):
             found.append(f"command is not allowed: {command[:120]}")
+        if "/work" in command:
+            found.append(f"command must use paths relative to the repository: {command[:120]}")
+    found += [f"variable {item['name']} must not contain /work" for item in recipe["env"] if "/work" in item["value"]]
     if len(recipe["setup"]) > fields["setup"]["maxItems"]:
         found.append("setup has more than 10 commands")
     found += [f"{item['name']} is not a variable name" for item in recipe["env"]
@@ -136,8 +143,10 @@ def problems(recipe, root=None):
         found.append(f"an application of type {recipe['app_type']} must be verified as web or api")
     if verify == "cli" and not (recipe["run"] and recipe["example"]):
         found.append("cli needs run and example")
-    if verify == "desktop" and not recipe["run"]:
-        found.append("desktop needs run")
+    if verify in ("desktop", "terminal") and not recipe["run"]:
+        found.append(f"{verify} needs run")
+    if verify == "build" and recipe["app_type"] not in BUILD_ONLY:
+        found.append(f"an application of type {recipe['app_type']} must be started, verify build is only for {', '.join(BUILD_ONLY)}")
     if verify == "extension" and (not recipe["extension_dir"] or not (recipe["extension_dir"] == "." or path_rule.search(recipe["extension_dir"]))):
         found.append("extension needs extension_dir, a folder inside the repository or .")
     if verify == "build" and not recipe["build"]:

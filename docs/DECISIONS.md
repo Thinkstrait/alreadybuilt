@@ -185,3 +185,29 @@ A separate agent tried to break the server and found 11 problems. All were fixed
 serious ones were: links created in an unlucky order could place a file outside the target folder, a copied folder could act as a git
 repository, a tiny repository could use up all memory, and names of files could bring instructions into the answer. The security review
 before the release (section 12.1) is still needed.
+
+## D19. How the collection pipeline works (2026-12-24)
+
+It runs in GitHub Actions, which confirms D8. [pipeline/README.md](../pipeline/README.md) describes the parts.
+
+| Choice | Reason |
+| --- | --- |
+| Applications run with normal commands in a toolchain image, not with their own Dockerfile | The card must give commands that a developer can use, and one kind of container is easier to isolate |
+| Installing allows only package sources, through a proxy. GitHub counts as one | Many packages load a prebuilt file from GitHub. Nothing secret is in the container |
+| An application starts without any network, and with exactly the files that `use_app` copies | Section 6.5, D16 and D17 |
+| A model without tools writes all recipes, Sonnet 5.6 by default. The same answer says if the repository is an application | The model needs the same text for both, so a separate small model would cost more, not less |
+| Bots, mobile applications and others that cannot start here are only built | Their share is limited to 15% by section 6.8, which WP6 must watch |
+| GPL text in lock files does not count | Lock files describe dependencies, which the project does not contain |
+| Semgrep uses our own few rules for malware instead of the public rule sets | The public sets look for ordinary bugs, and [their license](https://semgrep.dev/legal/rules-license) allows only internal use |
+
+**A critical vulnerability alone does not reject.** The spec says "critical, exploitable". A project is rejected if a critical one in a package
+that it uses at runtime is on CISA's list of attacked vulnerabilities, or has an EPSS score of at least 10%, or has no CVE number. Packages that
+are malware always reject. Other critical ones are counted in the card and named in the notes for its writer.
+
+**Public files say only `security` when a secret, malware or an attack on agents was found.** Naming the finding would point attackers to it.
+The report can give this group only as one number.
+
+**A failure on our side is not a rejection.** If GitHub, a scanner or the sandbox fails, the candidate stays open for the next run. A scanner
+that gives no report counts as failed, never as clean.
+
+Rejected: running everything in the cloud session, which cannot reach the vulnerability database, and storing the state in a database.

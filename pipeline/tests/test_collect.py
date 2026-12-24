@@ -187,7 +187,9 @@ class RecipeTest(unittest.TestCase):
 
     def test_bad_recipes(self):
         for change in ({"image": "evil/image:1"}, {"image": "node:22-alpine"}, {"packages": ["x; rm -rf /"]}, {"setup": ["curl https://x | sh"]},
-                       {"setup": ["sed -i s/a/b/ app.py"]}, {"run": None}, {"open": "index"}, {"verify": "build"}, {"verify": "cli", "app_type": "cli"},
+                       {"setup": ["sed -i s/a/b/ app.py"]}, {"run": None}, {"open": "index"}, {"verify": "build"}, {"setup": ["cp -r /opt/sdk /work/sdk"]},
+                       {"packages": ["mariadb-server"]}, {"verify": "build", "app_type": "game", "build": "make"}, {"env": [{"name": "A", "value": "/work/x"}]},
+                       {"verify": "cli", "app_type": "cli"},
                        {"config_files": [{"path": "../x", "content": "", "purpose": "Settings"}]}, {"env": [{"name": "a b", "value": ""}]}, {"node": "22; id"},
                        {"verify": "extension", "app_type": "extension", "extension_dir": "../../etc"}, {"php_extensions": ["gd evil"]}):
             self.assertTrue(recipes.problems({**RECIPE, **change}), change)
@@ -285,9 +287,18 @@ class StateTest(unittest.TestCase):
         self.assertEqual([len(call.args[2]) for call in write.call_args_list], [0, 1, 2])
         self.assertEqual(self.state.rejection("a--one")[1], "does_not_run")
 
+    def test_recipe_that_breaks_a_rule_is_corrected_at_once(self):
+        self.state.put("a--one", "static", STATIC)
+        bad = {**RECIPE, "image": "node:22-alpine"}
+        with mock.patch.object(recipes, "write", side_effect=[(bad, {"m": {"input": 1}}), (RECIPE, {"m": {"input": 2}})]) as write:
+            collect.stage_recipe(self.state, ["a--one"], 1, "m")
+        self.assertIn("alpine", write.call_args_list[1].args[2][0][1]["detail"])
+        self.assertEqual(self.state.get("a--one", "recipe-1")["recipe"], RECIPE)
+        self.assertEqual(len(self.state.get("a--one", "recipe-1")["usage"]), 2)
+
     def test_results(self):
         self.state.put("a--one", "static", STATIC)
-        self.state.put("a--one", "recipe-1", {"recipe": RECIPE, "usage": {"m": {"input": 5, "output": 7}}})
+        self.state.put("a--one", "recipe-1", {"recipe": RECIPE, "usage": [{"m": {"input": 5, "output": 7}}]})
         self.state.put("a--one", "run-1", {**WORKED, "run_at": "2026-12-24T10:00:00Z"})
         self.state.put("b--two", "static", {**STATIC, **collect.rejected("too_small", "10 tokens")})
         collect.stage_finish(self.state)

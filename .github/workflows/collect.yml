@@ -18,6 +18,7 @@ on:
       model: {description: Model that writes the recipes, default: claude-sonnet-5-6}
       shards: {description: Number of machines, default: "5"}
       resume_run: {description: "Run id to continue, for example after an interruption", default: ""}
+      redo_recipes: {description: "With resume_run: forget its recipes and runs, for example after a change of the prompt", type: boolean, default: false}
       pool_run: {description: "Run id whose search results are used again, which saves about 30 minutes", default: ""}
       save_to: {description: "Branch claude/... that gets the results", default: ""}
 permissions:
@@ -46,6 +47,9 @@ jobs:
           path: work/state
           run-id: ${{ inputs.resume_run }}
           github-token: ${{ github.token }}
+      - name: Forget recipes and runs
+        if: inputs.redo_recipes
+        run: python3 pipeline/collect.py reset
       - name: Use the search results of an earlier run
         if: inputs.pool_run != ''
         uses: actions/download-artifact@v8
