@@ -26,6 +26,10 @@ export function searchText(catalog: Catalog, options: SearchOptions): string {
     + (others ? ` with these filters. Without them, ${others} would.` : ".");
 }
 
+export function errorText({ message, path }: UseAppError): string {
+  return path === undefined ? message : `${message}\n${data(`path: ${shown(path)}`)}`;
+}
+
 async function useAppText(app: App, targetDir: string, signal: AbortSignal): Promise<string> {
   const { dir, files, skipped, missing } = await useApp(app, targetDir, signal);
   const some = (paths: string[]) => paths.slice(0, 5).map(shown).join(", ") + (paths.length > 5 ? ` and ${paths.length - 5} more` : "");
@@ -89,9 +93,7 @@ export function createServer(catalog: Catalog): McpServer {
     try {
       return text(await useAppText(app, target_dir, ctx.mcpReq.signal));
     } catch (error) {
-      if (error instanceof UseAppError) {
-        return failure(error.path === undefined ? error.message : `${error.message}\n${data(`path: ${shown(error.path)}`)}`);
-      }
+      if (error instanceof UseAppError) return failure(errorText(error));
       throw error;
     }
   });
