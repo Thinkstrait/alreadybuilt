@@ -50,6 +50,8 @@ SCANCODE = "alreadybuilt-scancode"
 # Files with which a repository could switch off the scanners.
 SCANNER_SETTINGS = {".semgrepignore", ".gitleaks.toml", ".gitleaksignore", "gitleaks.toml", "osv-scanner.toml"}
 MAX_TROUBLE = 3
+MAX_BUILD_SHARE = 0.15  # section 6.5
+ACCEPTED_SHARE = 0.4  # of the candidates, from the trial
 # Public files say only that the security check failed. Details would point attackers to a weak spot.
 QUIET = {"security_secret", "security_malware", "security_injection"}
 STAGES = ("found", "static", *(f"{kind}-{number}" for number in range(1, recipes.MAX_ATTEMPTS + 1) for kind in ("recipe", "run")))
@@ -151,7 +153,9 @@ def stage_discover(state, work, count, categories, min_stars, token, search=None
     verdicts = {key: discover.prefilter(item, min_stars) for key, item in fresh.items()}
     good = {key: item for key, item in fresh.items() if not verdicts[key]}
     accepted = [json.loads(path.read_text(encoding="utf-8")) for path in CANDIDATES_DIR.glob("*.json")] if CANDIDATES_DIR.is_dir() else []
-    picked = discover.select(good, count, [item["fields"]["main_language"] for item in accepted], [item["category"] for item in accepted])
+    built = sum(item["fields"]["verification"] == "build" for item in accepted)
+    build_only = max(0, int(MAX_BUILD_SHARE * (len(accepted) + ACCEPTED_SHARE * count)) - built)
+    picked = discover.select(good, count, [item["fields"]["main_language"] for item in accepted], [item["category"] for item in accepted], build_only)
     funnel = Counter(verdict[0] if verdict else "passed" for verdict in verdicts.values())
     say(f"{len(pool)} found, {len(pool) - len(fresh)} already decided, metadata filter: {dict(funnel)}, {len(picked)} picked")
     for key, verdict in verdicts.items():

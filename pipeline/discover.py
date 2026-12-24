@@ -24,6 +24,10 @@ COMMON_LANGUAGES = {"C", "JavaScript", "Python", "TypeScript", *RARER_LANGUAGES}
 NOT_APP_LANGUAGES = {"Dockerfile", "Emacs Lisp", "HCL", "Jupyter Notebook", "Markdown", "MDX", "Nix", "TeX", "Vim Script"}
 APPLE_LANGUAGES = {"Swift", "Objective-C"}
 RUNS_ON_LINUX = {"vapor", "server-side-swift", "swift-server", "linux"}
+MOBILE_LANGUAGES = {"Dart", "Kotlin"}
+BUILD_ONLY_TOPICS = {"android", "android-app", "ios", "ios-app", "flutter", "flutter-app", "flutter-apps", "react-native", "expo", "jetpack-compose",
+                     "discord-bot", "discord-js", "telegram-bot", "slack-bot", "whatsapp-bot"}
+BUILD_ONLY_TEXT = re.compile(r"\b(android|flutter|react[ -]native|(discord|telegram|slack|whatsapp) bot)\b", re.I)
 GENERAL_TOPICS = ("self-hosted", "webapp", "desktop-app", "productivity")
 
 NOT_APP_NAME = re.compile(r"(^|[-_.])(awesome|tutorials?|course|homework|examples?|boilerplate|starter|templates?|sdk|"
@@ -178,32 +182,40 @@ def prefilter(candidate, min_stars=MIN_STARS, today=None):
 
 
 def probably_too_large(candidate):
-    """Famous projects and big repositories nearly always break the size rule, which is only known after the download."""
-    return candidate["stars"] > 1500 or candidate["size_kb"] > 15_000
+    """Famous projects and big repositories often break the size rule, which is only known after the download."""
+    return candidate["stars"] > 1500 or candidate["size_kb"] > 10_000
 
 
-def select(pool, count, taken_languages=(), taken_categories=()):
+def probably_build_only(candidate):
+    """Mobile applications and bots cannot start in the sandbox, and only a small part of the catalog may be like that (6.5)."""
+    return (candidate["language"] in MOBILE_LANGUAGES or bool(BUILD_ONLY_TOPICS & set(candidate["topics"]))
+            or bool(BUILD_ONLY_TEXT.search(candidate["description"])) or "discord-telegram-bot" in candidate["categories"])
+
+
+def select(pool, count, taken_languages=(), taken_categories=(), build_only=None):
     """Pick candidates one category at a time, and in each the language that was picked least so far.
 
     pool: id -> candidate. The two taken lists describe what the catalog already has, so that later rounds balance it.
+    build_only: how many may be picked that can probably only be built. None means any number.
     """
     languages, categories = Counter(taken_languages), Counter(taken_categories)
     groups = {}
     for key, candidate in sorted(pool.items()):
         for category in candidate["categories"] or ["(none)"]:
             groups.setdefault(category, []).append(key)
-    picked = []
+    picked, unstartable = [], {key for key in pool if probably_build_only(pool[key])}
     while groups and len(picked) < count:
         category = min(groups, key=lambda name: (categories[name], name))
         limit = MAX_LANGUAGE_SHARE * (len(taken_languages) + count)
-        open_keys = [key for key in groups[category] if key not in picked
+        full = build_only is not None and len(unstartable.intersection(picked)) >= build_only
+        open_keys = [key for key in groups[category] if key not in picked and not (full and key in unstartable)
                      and languages[language_id(pool[key]["language"])] < limit]
         if not open_keys:
             del groups[category]
             continue
         key = min(open_keys, key=lambda name: (
-            languages[language_id(pool[name]["language"])] + 3 * (pool[name]["language"] not in COMMON_LANGUAGES),
-            probably_too_large(pool[name]), -pool[name]["stars"], name))
+            probably_too_large(pool[name]),
+            languages[language_id(pool[name]["language"])] + 3 * (pool[name]["language"] not in COMMON_LANGUAGES), -pool[name]["stars"], name))
         picked.append(key)
         languages[language_id(pool[key]["language"])] += 1
         categories[category] += 1
