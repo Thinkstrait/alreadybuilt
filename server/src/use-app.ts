@@ -1,5 +1,6 @@
 // Copies the pinned commit of an application into a folder. Runs none of its code.
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
 import { chmod, lstat, mkdir, mkdtemp, readdir, rename, rm, rmdir, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, resolve, sep } from "node:path";
@@ -32,9 +33,13 @@ async function prepareTarget(dir: string): Promise<string | undefined> {
     throw new UseAppError(`Cannot use ${dir}: ${error.code}.`);
   });
   if (!stat) {
-    return mkdir(dir, { recursive: true }).catch((error: NodeJS.ErrnoException) => {
+    // mkdir also reports the first folder it made, but on Windows in another spelling than ours.
+    let topmost = dir;
+    while (!existsSync(dirname(topmost))) topmost = dirname(topmost);
+    await mkdir(dir, { recursive: true }).catch((error: NodeJS.ErrnoException) => {
       throw new UseAppError(`Cannot create ${dir}: ${error.code}.`);
     });
+    return topmost;
   }
   if (!stat.isDirectory()) throw new UseAppError(`${dir} is not a folder. Choose a new or empty folder.`);
   const found = (await readdir(dir)).filter((name) => !ALLOWED_IN_TARGET.has(name));
@@ -50,7 +55,7 @@ async function prepareTarget(dir: string): Promise<string | undefined> {
 async function removeCreated(dir: string, topmost: string): Promise<void> {
   for (let current = dir; ; current = dirname(current)) {
     await rmdir(current).catch(() => {}); // stays if someone else put something in it
-    if (current === resolve(topmost) || current === dirname(current)) return;
+    if (current === topmost || current === dirname(current)) return;
   }
 }
 

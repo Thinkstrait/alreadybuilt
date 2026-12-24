@@ -3,7 +3,6 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { after } from "node:test";
 import { pathToFileURL } from "node:url";
 import type { App } from "../src/catalog.ts";
 
@@ -11,7 +10,11 @@ export const REPO = resolve(import.meta.dirname, "..", "..");
 
 export function tempDir(): string {
   const dir = mkdtempSync(join(tmpdir(), "alreadybuilt-test-"));
-  after(() => rmSync(dir, { recursive: true, force: true, maxRetries: 3 }));
+  process.once("exit", () => { // after everything that a test opened is closed
+    try {
+      rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
+    } catch {} // a leftover in the temporary folder is no reason to fail
+  });
   return dir;
 }
 

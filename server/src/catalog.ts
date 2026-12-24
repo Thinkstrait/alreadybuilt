@@ -59,7 +59,10 @@ export class Catalog {
     // Loaded here and not with an import, so that index.ts can first tell users of an old Node.js what is wrong.
     this.#db = new (process.getBuiltinModule("node:sqlite").DatabaseSync)(path, { readOnly: true });
     const format = this.#db.prepare("SELECT value FROM meta WHERE key = 'format'").get()?.value;
-    if (format !== FORMAT) throw new Error(`${path} has format ${format}, this server reads ${FORMAT}`);
+    if (format !== FORMAT) {
+      this.#db.close();
+      throw new Error(`${path} has format ${format}, this server reads ${FORMAT}`);
+    }
     for (const row of this.#db.prepare("SELECT * FROM apps").all()) {
       const app = { ...row, stack: JSON.parse(String(row.stack)), license_files: JSON.parse(String(row.license_files)) };
       this.#apps.set(Number(row.rowid), app as unknown as App);
@@ -67,6 +70,10 @@ export class Catalog {
     for (const row of this.#db.prepare("SELECT alias, name FROM stack_names").all()) {
       this.#stackNames.set(String(row.alias), String(row.name));
     }
+  }
+
+  close(): void {
+    this.#db.close();
   }
 
   get size(): number {

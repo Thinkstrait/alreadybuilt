@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { join } from "node:path";
-import { test } from "node:test";
+import { after, test } from "node:test";
 import { Catalog, queryTerms, THRESHOLD } from "../src/catalog.ts";
 import { searchText } from "../src/server.ts";
 import { tempDir, trialDatabase } from "./helpers.ts";
 
 const catalog = new Catalog(trialDatabase());
+after(() => catalog.close()); // Windows cannot delete an open file
 const ids = (options: Parameters<Catalog["search"]>[0]) => catalog.search(options).map(({ app }) => app.id);
 
 test("finds an application by its purpose, synonyms and word forms", () => {

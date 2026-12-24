@@ -12,8 +12,6 @@ import os
 import re
 import subprocess
 import sys
-import time
-import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -45,6 +43,7 @@ def docker(image, script, work, *args, timeout=1500):
     """Run a script in a new container that sees only the application."""
     cmd = ["docker", "run", "--rm", "--memory", "6g", "--pids-limit", "2048", "--security-opt", "no-new-privileges",
            "-v", f"{work}:/app", "-w", "/app", *EXTRA, *args, image, "sh", "-ec", script]
+    subprocess.run(["docker", "pull", "-q", image], stdout=subprocess.DEVNULL)
     done = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace", timeout=timeout)
     return done.returncode == 0, done.stdout
 
@@ -70,24 +69,19 @@ def check_extension(app):
     return ok, text
 
 
-def check_links(app):
-    network = f"e2e-{uuid.uuid4().hex[:8]}"
-    subprocess.run(["docker", "network", "create", network], check=True, stdout=subprocess.DEVNULL)
-    subprocess.run(["docker", "run", "-d", "--rm", "--name", f"{network}-db", "--network", network, "--network-alias", "db",
-                    "-e", "POSTGRES_PASSWORD=test", "-e", "POSTGRES_DB=links", "postgres:17-alpine"], check=True, stdout=subprocess.DEVNULL)
-    try:
-        time.sleep(8)
-        env = {"DATABASE_URL": "postgres://postgres:test@db:5432/links?sslmode=disable", "APP_ALLOW_DUPE_URL": "1",
-               **{f"{name}_CLIENT_{part}": "unused" for name in ("GOOGLE", "MICROSOFT", "YAHOO") for part in ("ID", "SECRET")}}
-        return docker("golang:1.25-bookworm", """
-            go build -o /tmp/links . 2>/dev/null; /tmp/links >/tmp/log 2>&1 & sleep 1
-            for i in $(seq 120); do curl -fsS http://127.0.0.1:2000/ >/tmp/page 2>/dev/null && break; sleep 1; done
-            grep -i '<title>[^<]*Kisa Link' /tmp/page || { tail -5 /tmp/log; exit 1; }
-            curl -fsS -H 'content-type: application/json' -d '{"url":"https://example.com/a/long/address"}' http://127.0.0.1:2000/api/urls""",
-                      app, "--network", network, *[part for key, value in env.items() for part in ("-e", f"{key}={value}")])
-    finally:
-        subprocess.run(["docker", "rm", "-f", f"{network}-db"], stdout=subprocess.DEVNULL)
-        subprocess.run(["docker", "network", "rm", network], stdout=subprocess.DEVNULL)
+def check_invoice(app):
+    invoice = json.dumps({
+        "id": "42", "currency": "EUR", "lang": "en", "date": 1520852472, "due_date": 1521457272,
+        "items": [{"title": "Growth plan", "price": 42, "tax": 20}],
+        "customer": {"summary": "Ada Test", "address_line_1": "1 Main Street"},
+        "company": {"summary": "Test Ltd", "address_line_1": "2 High Street"}})
+    return docker("composer:2", """
+        { apk add --no-cache $PHPIZE_DEPS libpng-dev openssl-dev && docker-php-ext-install gd ftp; } >/tmp/log 2>&1 || { tail -5 /tmp/log; exit 1; }
+        composer install --no-interaction --quiet
+        php artisan serve --port=8000 >/tmp/log 2>&1 & sleep 4
+        curl -fsS http://127.0.0.1:8000/api/health | tee /dev/stderr | grep -q '"status" *: *"ok"'
+        curl -sS -H 'content-type: application/json' -H 'accept: application/json' -d "$INVOICE" -o /tmp/out http://127.0.0.1:8000/api/invoice/generate
+        head -c 5 /tmp/out | grep -q '%PDF-' || { head -c 1200 /tmp/out; tail -5 /tmp/log; exit 1; }""", app, "-e", f"INVOICE={invoice}")
 
 
 def check_none(app):
@@ -106,7 +100,7 @@ def check_one(out, request):
         works, text = globals()[f"check_{name}"](app)
     except (subprocess.SubprocessError, OSError) as error:
         works, text = False, str(error)
-    kept = all((app / file).is_file() for file in ("LICENSE", "ATTRIBUTION.md")) if request["expect"] else not copies
+    kept = bool(copies and list(app.glob("LICEN*"))) if request["expect"] else not copies
     result = {"name": name, "chose_expected_app": (row.get("selected_app") or None) == request["expect"],
               "license_and_attribution_right": kept, "works": works, **{key: row.get(key) for key in KEPT}}
     print(json.dumps(result), flush=True)

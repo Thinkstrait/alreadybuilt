@@ -27,6 +27,6 @@ jobs:
           cd /tmp/e2e
           sed -i 's/name_app: BreakLock/name_app: Pattern Detective/' game/work/src/l10n/*.yml
           sed -i 's/Minimal Bookmarks Tree/Team Links/' extension/work/src/manifest.json
-          sed -i 's/<title>.*</<title>Kisa Link</' links/work/assets/home.html
+          echo "Illuminate\Support\Facades\Route::get('/health', fn () => ['status' => 'ok']);" >> invoice/work/routes/api.php
           sed -i 's/^name = "porsmo"/name = "tomato"/; s/^description = .*/description = "Tomato timer for the kitchen team"/' timer/work/Cargo.toml
           python3 $GITHUB_WORKSPACE/server/e2e/run_requests.py check /tmp/e2e
