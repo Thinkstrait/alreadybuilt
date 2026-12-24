@@ -10,7 +10,7 @@ Last updated: 2026-12-24, during WP5. A new session should be able to continue f
 | 0 | Done. One setting is left for the owner (see below) |
 | 1 | Done. See [RESEARCH.md](RESEARCH.md), which ends with input for WP3, WP5, WP7, WP9, WP11 and WP12 |
 | 2 | Done. Format, 79 categories, validator and 10 trial cards. See [schema/README.md](../schema/README.md) and D14 |
-| 5 | Done. Tests pass and the token targets are met (see below). See [server/README.md](../server/README.md) and D15 to D19 |
+| 5 | Done. Tests pass and the token targets are met (see below). See [server/README.md](../server/README.md), D15 to D18 and D20 |
 | 8 | Started. Its own update gives its state |
 | 3, 4, 6, 7, 9-13 | Not started. WP3 can start now |
 
@@ -127,7 +127,7 @@ inside them, so they are not recorded.
 - **WP3, WP6:** a pinned commit can be broken upstream. The trial card `adhocore--go-urlsh` does not compile with Go 1.25 (its `pgconn`
   and `pgproto3` versions do not fit together), which was only seen when WP5 built it.
 - **WP9:** loading the tools at the start used about 25,000 fewer tokens than tool search in both requests that were tried, but
-  each ran only once. Compare the two before the preregistration (D19).
+  each ran only once. Compare the two before the preregistration (D20).
 - **WP7:** `THRESHOLD`, the field weights and the stop words in `server/src/catalog.ts` are guesses. Word forms such as tracker and tracking
   do not match yet.
 - A cloud session can clone public GitHub repositories with `git`, although it cannot use the GitHub API for them.

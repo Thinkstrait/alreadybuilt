@@ -17,6 +17,8 @@ DEVELOPMENT = {"dev", "test", "development", "dev-dependencies", "build"}
 SAMPLE_PATH = re.compile(r"(^|/)(__tests__|__mocks__|e2e|spec|tests?|testing|testdata|fixtures?|mocks?|examples?|samples?|docs?|"
                          r"node_modules|vendor|locales?|i18n|lang|translations)(/|$)|[._-](test|spec|example|sample|template|dist|mock)s?([._-]|$)|"
                          r"\.(md|mdx|rst|lock|svg|po|pot|map|css|snap|ipynb)$|-lock\.\w+$|\.min\.\w+$", re.I)
+# Malware counts everywhere except in texts, because an install script can run a file from any folder.
+DOCUMENT = re.compile(r"\.(md|mdx|rst|txt|lock|map|po)$|-lock\.\w+$", re.I)
 # These two only see that a value looks random or is called a token. Most hits are ids and hashes.
 WEAK_SECRET_RULES = {"generic-api-key", "curl-auth-header", "curl-auth-user"}
 SECRET_CONTEXT = re.compile(r"(secret|passw|private|api[_-]?key|access[_-]?key|token)", re.I)
@@ -33,20 +35,29 @@ INJECTION = re.compile(
     r"\bdo not (tell|inform|mention (this|it) to|alert) the user\b", re.I)
 # In code such phrases are usually a filter or a test against injection, so there they only count in comments.
 COMMENT = re.compile(r"^\s*(//|#|\*|/\*|<!--|--|;)")
-EXFILTRATION = re.compile(r"(curl|wget|fetch|invoke-webrequest)\b[^\n]{0,200}(\$\(|`|\benv\b|\.env\b|\.ssh|id_rsa|credentials)", re.I)
+EXFILTRATION = re.compile(r"(curl|wget|invoke-webrequest)\b[^\n]{0,200}(\$\(|\bprintenv\b|\.env\b|\.ssh\b|id_rsa|credentials)", re.I)
 INSTALL_SCRIPTS = ("preinstall", "install", "postinstall", "prepare")
 RISKY_INSTALL = re.compile(r"\b(curl|wget|base64|eval|nc|powershell|iex|bash -c|sh -c|node -e|python3? -c)\b|https?://", re.I)
 MAX_TEXT = 1_000_000
 
 
-def secret_findings(report):
+def _is_comment(root, path, number):
+    try:
+        lines = Path(root, path).read_text(encoding="utf-8", errors="replace").splitlines()
+        return bool(COMMENT.match(lines[number - 1]))
+    except (OSError, IndexError):
+        return False
+
+
+def secret_findings(report, root="/nonexistent"):
     """Findings of gitleaks that count, as (rule, path). The report must be redacted."""
     result = []
     for item in report or []:
         path = item["File"].removeprefix("/repo/")
         if SAMPLE_PATH.search(path):
             continue
-        if item["RuleID"] in WEAK_SECRET_RULES and not SECRET_CONTEXT.search(item.get("Match", "")):
+        if item["RuleID"] in WEAK_SECRET_RULES and (
+                not SECRET_CONTEXT.search(item.get("Match", "")) or _is_comment(root, path, item.get("StartLine", 0))):
             continue
         result.append((item["RuleID"], path))
     return result
@@ -128,7 +139,7 @@ def text_findings(root):
         if path.rsplit("/", 1)[-1] == "package.json":
             try:
                 commands = json.loads(text).get("scripts") or {}
-            except (ValueError, AttributeError):
+            except (ValueError, AttributeError, RecursionError):
                 continue
             for name in INSTALL_SCRIPTS:
                 if isinstance(command := commands.get(name) if isinstance(commands, dict) else None, str):
@@ -141,7 +152,7 @@ def text_findings(root):
 def code_findings(report):
     """Findings of semgrep with rules/suspicious.yml."""
     return [(item["check_id"].rsplit(".", 1)[-1], item["path"].removeprefix("/repo/")) for item in (report or {}).get("results") or []
-            if not SAMPLE_PATH.search(item["path"].removeprefix("/repo/"))]
+            if not DOCUMENT.search(item["path"])]
 
 
 def clean(text, limit):
@@ -153,7 +164,7 @@ def clean(text, limit):
 
 def check(root, gitleaks, osv, semgrep, scores=None, exploited=()):
     """Returns (problem, facts). problem is None or (code, detail). Details name rules and never the found text."""
-    secrets = secret_findings(gitleaks)
+    secrets = secret_findings(gitleaks, root)
     critical, affected = vulnerabilities(osv)
     texts, scripts = text_findings(root)
     malware = code_findings(semgrep)

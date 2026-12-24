@@ -46,15 +46,15 @@ release-assets.githubusercontent.com
 # Servers that an application can ask for. Fixed images and test passwords, reachable at localhost.
 SERVICES = {
     "postgresql": {"image": "postgres:17-alpine", "port": 5432,
-                   "env": {"POSTGRES_USER": "app", "POSTGRES_PASSWORD": "app", "POSTGRES_DB": "app"}},
+                   "data": "/var/lib/postgresql/data", "env": {"POSTGRES_USER": "app", "POSTGRES_PASSWORD": "app", "POSTGRES_DB": "app"}},
     "mysql": {"image": "mysql:8.4", "port": 3306,
-              "env": {"MYSQL_USER": "app", "MYSQL_PASSWORD": "app", "MYSQL_DATABASE": "app", "MYSQL_ROOT_PASSWORD": "app"}},
+              "data": "/var/lib/mysql", "env": {"MYSQL_USER": "app", "MYSQL_PASSWORD": "app", "MYSQL_DATABASE": "app", "MYSQL_ROOT_PASSWORD": "app"}},
     "mariadb": {"image": "mariadb:11", "port": 3306,
-                "env": {"MARIADB_USER": "app", "MARIADB_PASSWORD": "app", "MARIADB_DATABASE": "app", "MARIADB_ROOT_PASSWORD": "app"}},
-    "mongodb": {"image": "mongo:7", "port": 27017, "env": {}},
-    "redis": {"image": "redis:7-alpine", "port": 6379, "env": {}},
+                "data": "/var/lib/mysql", "env": {"MARIADB_USER": "app", "MARIADB_PASSWORD": "app", "MARIADB_DATABASE": "app", "MARIADB_ROOT_PASSWORD": "app"}},
+    "mongodb": {"image": "mongo:7", "port": 27017, "data": "/data/db", "env": {}},
+    "redis": {"image": "redis:7-alpine", "port": 6379, "data": "/data", "env": {}},
     "memcached": {"image": "memcached:1.6-alpine", "port": 11211, "env": {}},
-    "rabbitmq": {"image": "rabbitmq:4-alpine", "port": 5672, "env": {}},
+    "rabbitmq": {"image": "rabbitmq:4-alpine", "port": 5672, "data": "/var/lib/rabbitmq", "env": {}},
     "smtp": {"image": "axllent/mailpit:latest", "port": 1025, "env": {}},
 }
 
@@ -153,6 +153,9 @@ class Sandbox:
         for service in self.services:
             spec = SERVICES[service]
             env = [part for key, value in spec["env"].items() for part in ("-e", f"{key}={value}")]
+            if "data" in spec:  # on the disk with the fixed size
+                (self.mount / "data" / service).mkdir(parents=True)
+                env += ["-v", f"{self.mount}/data/{service}:{spec['data']}"]
             docker("run", "-d", "--rm", "--name", f"{self.name}-{service}", "--network", f"container:{self.name}-net",
                    "--memory", "1g", "--pids-limit", "512", "--security-opt", "no-new-privileges", *env, spec["image"])
         self._start("setup", online=True)
@@ -205,13 +208,13 @@ class Sandbox:
         self.proxy_hosts()
         self.offline = True
         docker("rm", "-f", f"{self.name}-app", f"{self.name}-proxy")
-        subprocess.run(["sudo", "rm", "-f", str(self.mount / "home" / ".m2" / "settings.xml")], capture_output=True)
         self._start("run", online=False)
+        self.run("rm -f ~/.m2/settings.xml", 10)  # inside, because the application may have put a link in its place
 
-    def run(self, command, timeout, env=None):
+    def run(self, command, timeout, env=None, terminal=False):
         """Run one command to its end. Returns (exit code, last part of the output). 124 means that the time was over."""
-        args = ["docker", "exec", *(part for key, value in (env or {}).items() for part in ("-e", f"{key}={value}")),
-                f"{self.name}-app", "timeout", "-k", "5", str(timeout), "bash", "-c", command]
+        args = ["docker", "exec", *(["-t"] if terminal else []), *(part for key, value in (env or {}).items() for part in ("-e", f"{key}={value}")),
+                f"{self.name}-app", "timeout", *(["--foreground"] if terminal else []), "-k", "5", str(timeout), "bash", "-c", command]
         process = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         tail = deque(maxlen=64)
 
@@ -250,12 +253,18 @@ class Sandbox:
         if self.run(script, seconds + 30)[0]:
             raise SandboxError(f"{what} does not answer on port {port}")
 
-    def check(self, arguments, output, timeout=300, extension=None):
+    def fetch(self, path, limit):
+        """Bytes of a file as the application sees it. The host never opens files that the application controls."""
+        result = subprocess.run(["docker", "exec", f"{self.name}-app", "timeout", "20", "head", "-c", str(limit + 1), path],
+                                capture_output=True, timeout=60)
+        return result.stdout if result.returncode == 0 and len(result.stdout) <= limit else None
+
+    def check(self, arguments, output, timeout=300, files=False):
         """Run the browser check in the application's network. Results are written to output."""
         output = Path(output)
         output.mkdir(parents=True, exist_ok=True)
         output.chmod(0o777)
-        mounts = ["-v", f"{output}:/out"] + (["-v", f"{self.mount / 'app' / extension}:/extension:ro"] if extension else [])
+        mounts = ["-v", f"{output}:/out"] + (["-v", f"{self.mount}:/work:ro"] if files else [])
         return docker("run", "--rm", "--network", f"container:{self.name}-net", "--memory", "3g", "--cpus", "2", "--shm-size", "1g",
                       "--pids-limit", "1024", "--cap-drop", "ALL", "--security-opt", "no-new-privileges", *mounts, CHECK_IMAGE,
                       "timeout", "-k", "5", str(timeout), "node", "check.mjs", arguments, timeout=timeout + 60, check=False)

@@ -191,7 +191,43 @@ left `use_app` hanging, and one very long file name could block the server. It a
 have a test. Because of this, a path is limited to 1,024 characters and a name to 255, links that lead to agent settings are left out,
 and paths in error messages are marked as data.
 
-## D19. Tools are loaded through tool search, as Claude Code does by default (2026-12-24)
+## D19. How the collection pipeline works (2026-12-24)
+
+It runs in GitHub Actions, which confirms D8. [pipeline/README.md](../pipeline/README.md) describes the parts.
+
+| Choice | Reason |
+| --- | --- |
+| Applications run with normal commands in a toolchain image, not with their own Dockerfile | The card must give commands that a developer can use, and one kind of container is easier to isolate |
+| Installing allows only package sources, through a proxy. GitHub counts as one | Many packages load a prebuilt file from GitHub. Nothing secret is in the container |
+| An application starts without any network, and with exactly the files that `use_app` copies | Section 6.5, D16 and D17 |
+| A model without tools writes all recipes, Sonnet 5.6 by default. The same answer says if the repository is an application | The model needs the same text for both, so a separate small model would cost more, not less |
+| Bots, mobile applications and others that cannot start here are only built | Their share is limited to 15% by section 6.8, which WP6 must watch |
+| GPL text in lock files does not count | Lock files describe dependencies, which the project does not contain |
+| Semgrep uses our own few rules for malware instead of the public rule sets | The public sets look for ordinary bugs, and [their license](https://semgrep.dev/legal/rules-license) allows only internal use |
+
+**A critical vulnerability alone does not reject.** The spec says "critical, exploitable". A project is rejected if a critical one in a package
+that it uses at runtime is on CISA's list of attacked vulnerabilities, or has an EPSS score of at least 10%, or has no CVE number. Packages that
+are malware always reject. Other critical ones are counted in the card and named in the notes for its writer.
+
+**Public files say only `security` when a secret, malware or an attack on agents was found.** Naming the finding would point attackers to it.
+The report can give this group only as one number.
+
+**A failure on our side is not a rejection.** If GitHub, a scanner or the sandbox fails, the candidate stays open for the next run. A scanner
+that gives no report counts as failed, never as clean.
+
+After three failures in the same stage it is rejected as `check_failed`, so nothing stays open forever.
+
+**Programs that can start must start.** In the first trial, 9 of 17 applications were only compiled. So terminal programs now start in a
+terminal, and compiling alone is accepted only for mobile applications, bots, desktop and `other` programs.
+
+**An independent agent reviewed the pipeline** and found 15 problems and no way out of the isolation. The serious ones were: a
+repository could switch off the scanners with its own settings files, an application could block the machine that checks it or make the host follow its
+links, and licenses that we do not know were accepted. All were fixed, and most have a test. Three limits stay: files that a scanner cannot
+read in time are skipped, the disk limit does not cover the Android and Flutter images, and a page that hides its own errors can still pass.
+
+Rejected: running everything in the cloud session, which cannot reach the vulnerability database, and storing the state in a database.
+
+## D20. Tools are loaded through tool search, as Claude Code does by default (2026-12-24)
 
 Claude Code then sends 128 tokens for the server in each request instead of 567, and most sessions do not create an application. When
 one does, the agent needs one more step to load the tools. In two requests that ran once each, loading them at the start

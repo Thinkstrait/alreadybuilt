@@ -18,6 +18,7 @@ on:
       model: {description: Model that writes the recipes, default: claude-sonnet-5-6}
       shards: {description: Number of machines, default: "5"}
       resume_run: {description: "Run id to continue, for example after an interruption", default: ""}
+      redo: {description: "With resume_run: forget its results from this stage on", type: choice, options: [nothing, recipe, static], default: nothing}
       pool_run: {description: "Run id whose search results are used again, which saves about 30 minutes", default: ""}
       save_to: {description: "Branch claude/... that gets the results", default: ""}
 permissions:
@@ -46,6 +47,11 @@ jobs:
           path: work/state
           run-id: ${{ inputs.resume_run }}
           github-token: ${{ github.token }}
+      - name: Forget earlier results
+        if: inputs.redo != 'nothing'
+        env:
+          REDO: ${{ inputs.redo }}
+        run: python3 pipeline/collect.py reset --since "$REDO"
       - name: Use the search results of an earlier run
         if: inputs.pool_run != ''
         uses: actions/download-artifact@v8
@@ -121,19 +127,19 @@ jobs:
       - uses: actions/download-artifact@v8
         with: {pattern: state-*, merge-multiple: true, path: work/state}
       - run: pip install -q -r pipeline/requirements.txt
-      - run: python3 pipeline/collect.py finish
+      - run: python3 pipeline/collect.py finish --catalog work/catalog
+      - uses: actions/upload-artifact@v7
+        with: {name: results, path: work/catalog, overwrite: true}
       - name: Save the results on a branch
         if: startsWith(inputs.save_to, 'claude/')
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ inputs.save_to }}
         run: |
-          cp -r catalog/candidates catalog/rejected.jsonl "$RUNNER_TEMP"
           git clone -q --depth 1 --branch "$BRANCH" "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "$RUNNER_TEMP/target"
+          # Add to what the branch already has, which can be more than what main has.
+          python3 pipeline/collect.py finish --catalog "$RUNNER_TEMP/target/catalog" > /dev/null
           cd "$RUNNER_TEMP/target"
-          mkdir -p catalog/candidates
-          cp -r "$RUNNER_TEMP/candidates/." catalog/candidates/
-          cp "$RUNNER_TEMP/rejected.jsonl" catalog/rejected.jsonl
           git add catalog
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Record collection run $GITHUB_RUN_ID" || exit 0

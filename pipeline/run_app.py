@@ -4,6 +4,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import time
 from pathlib import Path
 
@@ -14,6 +15,8 @@ from source_size import CODE, SKIPPED_FOLDERS
 
 INSTALL_SECONDS = 900   # setup and build together
 START_SECONDS = 150
+MAX_SOURCE_FILE = 20_000_000
+TERMINAL_SECONDS = 12
 TEST_SECONDS = 300
 
 ERROR_PAGE = re.compile(
@@ -22,6 +25,9 @@ ERROR_PAGE = re.compile(
     r"failed to compile|module not found: |whoops, looks like something went wrong|whitelabel error page|"
     r"an unhandled exception (occurred|has occurred)|(database|sql)(state)? ?(connection )?(error|failed|refused)|"
     r"you need to enable javascript to run this app|index of /", re.I)
+
+ONLY_TROUBLE = re.compile(r"\s*(fatal|error|warning|stopping at filesystem boundary)\b", re.I)
+CRASH = re.compile(r"traceback \(most recent call last\)|panicked at|panic: |segmentation fault|exception in thread|unhandled exception|command not found", re.I)
 
 
 class Failed(Exception):
@@ -36,26 +42,41 @@ def copy_tree(source, target):
 
     def ignore(folder, names):
         inside = Path(folder).resolve().relative_to(root)
-        return {name for name in names if name == ".git" or copyable.is_agent_file((inside / name).as_posix())}
+        return {name for name in names if name == ".git" or copyable.is_left_out(root, (inside / name).as_posix())}
 
     shutil.copytree(source, target, symlinks=True, ignore=ignore, dirs_exist_ok=True)
 
 
+def file_hash(path):
+    """Hash of a source file, or what else is there. Commands of the application could have replaced it by a pipe, a link or a huge file."""
+    try:
+        handle = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    except OSError:
+        return "unreadable"
+    with open(handle, "rb") as file:
+        info = os.fstat(handle)
+        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_SOURCE_FILE:
+            return f"not a normal source file, {info.st_size} bytes"
+        return hashlib.sha256(file.read(MAX_SOURCE_FILE)).hexdigest()
+
+
 def fingerprint(root, only=None):
-    """Hashes of the source files, to prove that the recipe did not change them."""
+    """Hashes of the source files, to prove that the recipe did not change, remove or replace them."""
     result = {}
     for folder, folders, names in os.walk(root, followlinks=False):
         folders[:] = [name for name in folders if name not in SKIPPED_FOLDERS]
         for name in names:
             path = Path(folder, name)
             inside = path.relative_to(root).as_posix()
-            if (only is not None and inside not in only) or path.suffix[1:].lower() not in CODE or path.is_symlink():
+            if (only is not None and inside not in only) or path.suffix[1:].lower() not in CODE:
                 continue
-            try:
-                result[inside] = hashlib.sha256(path.read_bytes()).hexdigest()
-            except OSError:
-                result[inside] = "unreadable"
+            result[inside] = file_hash(path)
     return result
+
+
+# Errors that a missing library from another server causes. With internet they do not happen.
+MISSING_LIBRARY = re.compile(r"is not defined|is undefined|cannot read propert|is not a function|is not a constructor", re.I)
+STILL_LOADING = re.compile(r"\W*(loading|please wait|initiali[sz]ing)\W*", re.I)
 
 
 def judge_web(facts):
@@ -69,10 +90,15 @@ def judge_web(facts):
     text = facts.get("text", "")
     if match := ERROR_PAGE.search(text[:1500]):
         return f"the page shows an error: {' '.join(match.group().split())}"
+    if STILL_LOADING.fullmatch(text):
+        return "the page only says that it is loading"
+    if facts.get("failed_local"):
+        return f"files of the page are missing: {', '.join(facts['failed_local'][:3])}"
     if len(text.strip()) < 3 and not facts.get("elements"):
         return "the page is empty" + (f", errors: {facts['page_errors'][0]}" if facts.get("page_errors") else "")
-    if facts.get("page_errors") and not facts.get("blocked_hosts"):
-        return f"the page has a script error: {facts['page_errors'][0]}"
+    for error in facts.get("page_errors") or []:
+        if not facts.get("blocked_scripts") or not MISSING_LIBRARY.search(error):
+            return f"the page has a script error: {error}"
     return None
 
 
@@ -86,7 +112,7 @@ def judge_api(facts):
 
 def judge_extension(facts):
     if not facts.get("loaded"):
-        return "the browser does not load the extension"
+        return "the browser does not load the extension" + (f": {facts['error']}" if facts.get("error") else "")
     if facts.get("errors"):
         return f"the extension has an error: {facts['errors'][0]}"
     return judge_web({**facts, "status": 200}) if "page" in facts else None
@@ -100,7 +126,7 @@ def versions(recipe):
              "crystallang/crystal": "crystal", "nimlang/nim": "nim", "ocaml/opam": "ocaml opam", "haskell": "ghc",
              "ghcr.io/cirruslabs/flutter": "flutter", "ghcr.io/cirruslabs/android-sdk": "android sdk"}
     number = re.match(r"[0-9]+(\.[0-9]+)*", tag)
-    result = [] if image == "debian" else [f"{names.get(image, image)}{' ' + number.group() if number else ''}"]
+    result = [] if image in ("debian", "buildpack-deps") else [f"{names.get(image, image)}{' ' + number.group() if number else ''}"]
     if java := re.search(r"(?:temurin-|jdk-?|openjdk-?)([0-9]+)", tag):
         result.append(f"java {java.group(1)}") if image != "eclipse-temurin" else None
     if image == "php":
@@ -134,14 +160,31 @@ def check_application(box, recipe, env, output):
             code, text = box.run(recipe[name], 90, env)
             if code or not visible(text).strip():
                 raise Failed(name, f"exit code {code}" if code else "it shows nothing", visible(text)[-5000:])
+            if not [line for line in visible(text).splitlines() if line.strip() and not ONLY_TROUBLE.match(line)]:
+                raise Failed(name, "it shows only errors and no result", visible(text)[-5000:])
             facts[f"{name}_output"] = visible(text)[-3000:]
         return facts
     if kind == "extension":
-        box.check(json.dumps({"kind": "extension"}), output, extension=recipe["extension_dir"])
+        folder = f"/work/app/{recipe['extension_dir']}"
+        if box.run(f"test -f {sandbox.quote(folder)}/manifest.json", 10)[0]:
+            raise Failed("check", f"there is no manifest.json in {recipe['extension_dir']}")
+        # The whole disk is mounted, so that a link in it cannot lead to a file of the host.
+        box.check(json.dumps({"kind": "extension", "dir": folder}), output, files=True)
         facts = read_facts(output)
         if problem := judge_extension(facts):
             raise Failed("check", problem, json.dumps(facts)[:3000])
         return facts
+    if kind == "terminal":
+        # It gets a terminal whose keyboard is never used, and is stopped after a while. 124 means that it was still running.
+        code, text = box.run(f"stty cols 120 rows 40; {recipe['run']}", TERMINAL_SECONDS, {"TERM": "xterm-256color", **env}, terminal=True)
+        screen = visible(text)
+        if code not in (0, 124):
+            raise Failed("run", f"the program ended with exit code {code}", screen[-5000:])
+        if len(re.sub(r"\s", "", screen)) < 10:
+            raise Failed("check", "the terminal stays empty", screen[-5000:])
+        if match := CRASH.search(screen):
+            raise Failed("check", f"the program shows an error: {match.group()}", screen[-5000:])
+        return {"screen": screen[-3000:]}
     if kind == "desktop":
         # Bash waits for dbus-run-session, which ends when the application ends.
         box.start(desktop_command(recipe["run"]), env)
@@ -158,10 +201,10 @@ def check_application(box, recipe, env, output):
         if not found or found is True or not (still := windows()) or still is True:
             raise Failed("check", "no window opened", visible(box.log())[-5000:])
         box.run("DISPLAY=:99 import -window root -quality 70 /work/tmp/screenshot.jpg", 60)
-        picture = box.mount / "tmp" / "screenshot.jpg"
-        if picture.is_file() and not picture.is_symlink() and picture.stat().st_size < 5_000_000:
+        picture = box.fetch("/work/tmp/screenshot.jpg", 5_000_000)
+        if picture and picture.startswith(b"\xff\xd8"):
             output.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(picture, output / "screenshot.jpg")
+            (output / "screenshot.jpg").write_bytes(picture)
         return {"windows": [name[:100] for name in still[:5]]}
 
     box.start(recipe["run"], env)
@@ -198,7 +241,8 @@ def install_and_check(box, checkout, recipe, env, output, result, keep_test):
         if code:
             detail = "took too long" if code in (124, 137) and left < INSTALL_SECONDS else f"exit code {code}"
             raise Failed(step, f"`{command}`: {detail}", visible(log)[-5000:])
-    if changed := [path for path, value in fingerprint(app, before).items() if value != before[path]]:
+    after = fingerprint(app, before)
+    if changed := [path for path, value in before.items() if after.get(path) != value]:
         raise Failed("setup", f"the recipe changed source files, which is not allowed: {', '.join(changed[:5])}")
     box.go_offline()
     if recipe["verify"] == "build":
@@ -228,7 +272,7 @@ def attempt(checkout, recipe, folder, output, keep_test=True):
                 result["network"] = box.proxy_hosts()
     except Failed as failure:
         result |= {"step": failure.step, "detail": failure.detail[:600], "log": failure.log}
-        refused = sorted({line.split()[1] for line in result["network"] or [] if line.startswith("refused ")})
+        refused = sorted({line.removeprefix("refused ").strip() for line in result["network"] or [] if line.startswith("refused ")})
         if refused:
             result["detail"] += f" (not reachable: {', '.join(refused[:5])})"
     finally:

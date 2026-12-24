@@ -5,11 +5,12 @@
     python3 pipeline/collect.py recipe --attempt 1      let a model write the commands (needs the Claude login)
     python3 pipeline/collect.py run --attempt 1         install, start and check
     python3 pipeline/collect.py waiting --attempt 1     print how many candidates wait for "run"
+    python3 pipeline/collect.py reset --since recipe    forget all recipes and runs, for example after a change of the prompt
     python3 pipeline/collect.py finish                  write catalog/candidates and catalog/rejected.jsonl
     python3 pipeline/collect.py status                  show where every candidate is
 
 Every stage writes one file per candidate, WORK/state/<id>/<stage>.json, and skips candidates that already have it. So any stage
-can be stopped and started again, and can be split over machines with --shard 1/4. The files of one stage never change afterwards.
+can be stopped and started again, and can be split over machines with --shard 1/4.
 """
 import argparse
 import json
@@ -46,6 +47,9 @@ SEMGREP = "semgrep/semgrep:1.189.0"
 OSV = "ghcr.io/google/osv-scanner:v2.8.1"
 EXPLOITED = "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
 SCANCODE = "alreadybuilt-scancode"
+# Files with which a repository could switch off the scanners.
+SCANNER_SETTINGS = {".semgrepignore", ".gitleaks.toml", ".gitleaksignore", "gitleaks.toml", "osv-scanner.toml"}
+MAX_TROUBLE = 3
 # Public files say only that the security check failed. Details would point attackers to a weak spot.
 QUIET = {"security_secret", "security_malware", "security_injection"}
 STAGES = ("found", "static", *(f"{kind}-{number}" for number in range(1, recipes.MAX_ATTEMPTS + 1) for kind in ("recipe", "run")))
@@ -70,10 +74,15 @@ class State:
         """Write the whole file or nothing, so that a stop in the middle leaves no broken file."""
         folder = self.root / key
         folder.mkdir(parents=True, exist_ok=True)
-        with tempfile.NamedTemporaryFile("w", dir=folder, suffix=".tmp", delete=False, encoding="utf-8") as file:
-            json.dump(data, file, ensure_ascii=False, indent=1)
+        text = json.dumps(data, ensure_ascii=False, indent=1).encode("utf-8", "replace")  # pages can contain half characters
+        with tempfile.NamedTemporaryFile("wb", dir=folder, suffix=".tmp", delete=False) as file:
+            file.write(text)
         os.chmod(file.name, 0o644)
         os.replace(file.name, folder / f"{stage}.json")
+
+    def trouble(self, key, stage, error):
+        """Remember that our side failed. After MAX_TROUBLE times the candidate is rejected, so that it cannot stay open forever."""
+        self.put(key, f"trouble-{stage}-{datetime.now(timezone.utc):%Y%m%dT%H%M%S%f}", {"error": f"{type(error).__name__}: {str(error)[:300]}"})
 
     def rejection(self, key):
         """(stage, code, detail) or None."""
@@ -81,6 +90,10 @@ class State:
             data = self.get(key, stage)
             if data and data.get("rejected"):
                 return stage, data["rejected"]["code"], data["rejected"]["detail"]
+            failures = sorted((self.root / key).glob(f"trouble-{stage}-*.json"))
+            if not data and len(failures) >= MAX_TROUBLE:
+                error = json.loads(failures[-1].read_text(encoding="utf-8"))["error"]
+                return stage, "check_failed", f"the check itself failed {len(failures)} times: {error[:200]}"
         return None
 
     def success(self, key):
@@ -123,7 +136,8 @@ def known_ids():
 
 
 def stage_discover(state, work, count, categories, min_stars, token, search=None):
-    if state.ids():
+    done_path = state.root / "discover.json"  # written last, so an interrupted discovery starts again
+    if done_path.is_file() or sum("picked_at" in state.get(key, "found") for key in state.ids()) >= count:
         say(f"{len(state.ids())} candidates are already picked, nothing to discover")
         return
     pool_path = Path(work) / "pool.json"
@@ -145,6 +159,8 @@ def stage_discover(state, work, count, categories, min_stars, token, search=None
             state.put(key, "found", {**pool[key], **rejected(*verdict)})
     for key in picked:
         state.put(key, "found", {**pool[key], "picked_at": now()})
+    state.root.mkdir(parents=True, exist_ok=True)
+    done_path.write_text(json.dumps({"found": len(pool), "picked": len(picked), "at": now()}), encoding="utf-8")
 
 
 # --- static -------------------------------------------------------------------------------------------------------------------
@@ -162,6 +178,9 @@ def checkout(repo, target, commit=None):
     target.mkdir(parents=True)
     try:
         git("init", "-q", cwd=target)
+        # The files must have exactly the bytes that are in git, because use_app copies those. So no line ending is converted.
+        (target / ".git" / "info").mkdir(exist_ok=True)
+        (target / ".git" / "info" / "attributes").write_text("* -text -eol -ident -filter -working-tree-encoding\n")
         result = git("fetch", "-q", "--depth", "1", f"https://github.com/{repo}", commit or "HEAD", cwd=target)
         if result.returncode:
             raise NotNow(f"cannot fetch {repo}: {result.stderr.strip()[-200:]}")
@@ -234,14 +253,19 @@ def static_check(key, candidate, folder, today=None):
     if not license_check.legal_files(root):
         return {**facts, **rejected("license_missing", "no license file in the main folder")}
 
+    for path in list(copyable.every_path(root)):
+        if path.name.lower() in SCANNER_SETTINGS and not path.is_dir():
+            path.unlink()
+    (root / ".semgrepignore").write_text("# scan everything\n")
     with ThreadPoolExecutor(3) as pool:
         # The report never contains the secret itself.
-        leaks = pool.submit(scan, GITLEAKS, ["dir", "/repo", "--redact", "--no-banner", "--log-level", "error", "--exit-code", "0",
+        leaks = pool.submit(scan, GITLEAKS, ["dir", "/repo", "--redact", "--no-banner", "--log-level", "error", "--exit-code", "0", "--ignore-gitleaks-allow",
                                              "-f", "json", "-r", "-"], root, 300)
         vulnerable = pool.submit(scan, OSV, ["scan", "source", "--recursive", "--format", "json", "/repo"], root, 300, "bridge", (), (0, 1, 128))
-        malware = pool.submit(scan, SEMGREP, ["semgrep", "scan", "--metrics", "off", "--disable-version-check", "--no-git-ignore", "--json",
+        malware = pool.submit(scan, SEMGREP, ["semgrep", "scan", "--metrics", "off", "--disable-version-check", "--no-git-ignore", "--disable-nosem", "--json",
                                               "--timeout", "10", "--config", "/rules/suspicious.yml", "/repo"], root, 600, "none", (f"{RULES}:/rules:ro",))
         reports = [leaks.result(), vulnerable.result(), malware.result()]
+    (root / ".semgrepignore").unlink()
     # A scanner that reports nothing at all did not work. That must never look like a clean result.
     if not isinstance(reports[0], list) or "results" not in reports[2]:
         raise NotNow("a scanner gave no report")
@@ -272,10 +296,11 @@ def stage_static(state, work, keys):
             os.chmod(folder, 0o755)
             try:
                 result = static_check(key, candidate, Path(folder))
-            except (NotNow, SandboxError, OSError, ValueError, KeyError) as error:
-                say(f"{key}: not now: {type(error).__name__} {error}")
+                state.put(key, "static", result)
+            except Exception as error:  # one strange repository must not stop the others
+                say(f"{key}: not now: {type(error).__name__} {str(error)[:500]}")
+                state.trouble(key, "static", error)
                 continue
-        state.put(key, "static", result)
         say(f"{key}: {result.get('rejected', {}).get('code', 'passed')} {result.get('rejected', {}).get('detail', '')}")
 
 
@@ -292,7 +317,14 @@ def needs(state, key, stage, number):
 
 def write_recipe(state, key, number, model):
     candidate, static = state.get(key, "found"), state.get(key, "static")
-    written, usage = recipes.write(static["digest"], candidate, state.attempts(key, number), entries.load_categories(), model)
+    attempts, categories, usage = state.attempts(key, number), entries.load_categories(), []
+    for _ in range(2):  # a recipe that breaks a rule is corrected at once and does not cost an attempt
+        written, tokens = recipes.write(static["digest"], candidate, attempts, categories, model)
+        usage.append(tokens)
+        found = recipes.problems(written) if written["is_application"] and written["runnable"] else []
+        if not found:
+            break
+        attempts = [*attempts, (written, {"step": "recipe", "detail": "; ".join(found)[:1500]})]
     result = {"recipe": written, "usage": usage, "model": model, "prompt_version": recipes.PROMPT_VERSION}
     if not written["is_application"]:
         result |= rejected("not_an_application", written["reason"][:300])
@@ -352,11 +384,14 @@ def stage_run(state, work, keys, number):
             continue
         try:
             result = run_recipe(state, work, key, number)
-        except (NotNow, SandboxError, OSError, subprocess.SubprocessError) as error:
+            state.put(key, f"run-{number}", result)
+        except Exception as error:  # one strange application must not stop the others
             say(f"{key}: not now: {type(error).__name__} {str(error)[:1500]}")
+            state.trouble(key, f"run-{number}", error)
             continue
-        state.put(key, f"run-{number}", result)
         say(f"{key}: {'works' if result['ok'] else result['step'] + ': ' + result['detail'][:200]} ({result.get('seconds', 0)} s)")
+        if not result["ok"]:
+            say("".join(f"    {line[:300]}\n" for line in result["log"].strip().splitlines()[-8:]).rstrip())
 
 
 # --- finish -----------------------------------------------------------------------------------------------------------------
@@ -365,6 +400,8 @@ def notes(static, written, result):
     """Facts that the card must mention, in plain words."""
     found = list(static["license_notes"])
     facts = result["facts"]
+    if facts.get("server_errors"):
+        found.append(f"Some requests of the first page fail without internet: {', '.join(facts['server_errors'][:3])}")
     if facts.get("blocked_hosts"):
         found.append(f"The page loads files from {', '.join(facts['blocked_hosts'][:4])}")
     if (test := result.get("test")) and not test["passed"]:
@@ -398,8 +435,10 @@ def candidate_file(state, key):
     }
     usage = Counter()
     for item in recipe_rounds:
-        for row in (item or {}).get("usage", {}).values():
-            usage.update(row)
+        rounds = (item or {}).get("usage", [])
+        for answer in rounds if isinstance(rounds, list) else [rounds]:
+            for row in answer.values():
+                usage.update(row)
     return {"category": written["category"], "app_type": written["app_type"], "fields": fields, "notes": notes(static, written, result),
             "recipe": written, "check": {name: value for name, value in result["facts"].items() if name != "text"},
             "page_text": result["facts"].get("text", "")[:1000], "attempts": sum(item is not None for item in recipe_rounds),
@@ -425,23 +464,28 @@ def funnel(state):
     return dict(counts), dict(reasons.most_common())
 
 
-def stage_finish(state):
-    CANDIDATES_DIR.mkdir(parents=True, exist_ok=True)
+def stage_finish(state, catalog=None):
+    """Add the results to a catalog folder, which can be in a checkout of another branch."""
+    candidates = Path(catalog) / "candidates" if catalog else CANDIDATES_DIR
+    rejected_path = Path(catalog) / "rejected.jsonl" if catalog else REJECTED_PATH
+    candidates.mkdir(parents=True, exist_ok=True)
     lines = {}
-    if REJECTED_PATH.is_file():
-        lines = {json.loads(line)["id"]: line for line in REJECTED_PATH.read_text(encoding="utf-8").splitlines() if line}
+    if rejected_path.is_file():
+        lines = {json.loads(line)["id"]: line for line in rejected_path.read_text(encoding="utf-8").splitlines() if line}
     for key in state.ids():
         found = state.get(key, "found")
         if decision := state.rejection(key):
             stage, code, detail = decision
+            (candidates / f"{key}.json").unlink(missing_ok=True)  # from an earlier round
             static = state.get(key, "static") or {}
             lines[key] = json.dumps({"id": key, "stage": stage.split("-")[0], "code": code, "detail": detail, "commit": static.get("commit"),
                                      "category_hint": (found["categories"] or [None])[0], "language": found["language"],
                                      "stars": found["stars"], "decided_at": (static.get("checked_at") or date.today().isoformat())}, ensure_ascii=False)
         elif state.success(key):
+            lines.pop(key, None)
             text = json.dumps(candidate_file(state, key), ensure_ascii=False, indent=1) + "\n"
-            (CANDIDATES_DIR / f"{key}.json").write_text(text, encoding="utf-8")
-    REJECTED_PATH.write_text("".join(lines[key] + "\n" for key in sorted(lines)), encoding="utf-8")
+            (candidates / f"{key}.json").write_text(text, encoding="utf-8")
+    rejected_path.write_text("".join(lines[key] + "\n" for key in sorted(lines)), encoding="utf-8")
 
 
 def show(state):
@@ -457,7 +501,7 @@ def show(state):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("stage", choices=("discover", "static", "recipe", "run", "waiting", "finish", "status"))
+    parser.add_argument("stage", choices=("discover", "static", "recipe", "run", "waiting", "reset", "finish", "status"))
     parser.add_argument("--work", type=Path, default=Path("work"))
     parser.add_argument("--count", type=int, default=50)
     parser.add_argument("--categories", default="", help="only these, separated by commas")
@@ -465,6 +509,8 @@ def main():
     parser.add_argument("--attempt", type=int, choices=range(1, recipes.MAX_ATTEMPTS + 1), default=1)
     parser.add_argument("--model", default=recipes.MODEL)
     parser.add_argument("--shard", default="1/1", help="which part of the candidates, such as 2/4")
+    parser.add_argument("--since", choices=("static", "recipe"), default="recipe", help="for reset: the first stage to forget")
+    parser.add_argument("--catalog", type=Path, help="for finish: another catalog folder")
     parser.add_argument("--only", default="", help="only these ids, separated by commas")
     args = parser.parse_args()
 
@@ -477,6 +523,12 @@ def main():
     part, parts = map(int, args.shard.split("/"))
     only = set(filter(None, args.only.split(",")))
     keys = [key for key in state.ids() if state.get(key, "found").get("picked_at") and (not only or key in only)]
+    if args.stage == "reset":
+        for key in keys:
+            for path in (state.root / key).glob("*.json"):
+                if path.name != "found.json" and (args.since == "static" or path.name != "static.json"):
+                    path.unlink()
+        return 0
     if args.stage == "waiting":
         print(sum(needs(state, key, "run", args.attempt) for key in keys))
         return 0
@@ -492,7 +544,7 @@ def main():
     elif args.stage == "run":
         stage_run(state, args.work, keys, args.attempt)
     elif args.stage == "finish":
-        stage_finish(state)
+        stage_finish(state, args.catalog)
         show(state)
     else:
         show(state)
