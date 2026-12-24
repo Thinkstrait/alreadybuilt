@@ -16,6 +16,7 @@ Collection pipeline: discover, filter, license, security, build and run (WP3), t
 
 The normal way is the workflow "Collect applications" on `main`. The inputs `count`, `categories` and `min_stars` choose what to
 collect, `resume_run` continues an earlier run, and `save_to` names the `claude/...` branch that gets the results.
+With `resume_run`, `redo` forgets results from a stage on, for all repositories or only for the ids in `redo_only`.
 
 The same stages run on any machine with Docker and passwordless sudo (`python3 pipeline/collect.py --help`). Build the images
 first: `alreadybuilt-scancode` and `alreadybuilt-check` from `images/`, and `alreadybuilt-bench:cc-2.1.358` from `bench/harness`.
