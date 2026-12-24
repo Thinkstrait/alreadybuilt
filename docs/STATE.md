@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-24, at the end of WP0. A new session should be able to continue from this file and
+Last updated: 2026-12-24, at the end of WP1. A new session should be able to continue from this file and
 [SPEC.md](SPEC.md). [DECISIONS.md](DECISIONS.md) wins where it differs from the spec.
 
 ## Work packages
@@ -8,12 +8,17 @@ Last updated: 2026-12-24, at the end of WP0. A new session should be able to con
 | WP | State |
 | --- | --- |
 | 0 | Done. One setting is left for the owner (see below) |
-| 1-13 | Not started. WP1, WP2 and WP8 can start now, in parallel |
+| 1 | Done. See [RESEARCH.md](RESEARCH.md), which ends with input for WP3, WP5, WP7, WP9, WP11 and WP12 |
+| 2, 8 | Started in parallel with WP1. Their own updates give their state |
+| 3-7, 9-13 | Not started |
 
 ## Open
 
 **The default branch is still `claude/project-thread-pzulcf`.** It should be `main`, and only the owner can change it in the
 repository settings. Until then, start workflows with `ref=main` and open pull requests against `main` explicitly.
+
+**The benchmark is probably too small to confirm H3** (at most 5% overhead when nothing matches). WP9 must replan this before the
+preregistration. The calculation is in [RESEARCH.md](RESEARCH.md).
 
 ## Real measurement run
 
@@ -72,6 +77,6 @@ inside them, so they are not recorded.
 
 ## Next steps
 
-1. Start WP1, WP2 and WP8. WP8 works in the private benchmark repository and must not open `catalog/`, `pipeline/`,
+1. Continue WP2 and WP8. WP8 works in the private benchmark repository and must not open `catalog/`, `pipeline/`,
    `server/` or `plugin/` here.
 2. WP3 confirms that the pipeline runs in GitHub Actions (D8).
