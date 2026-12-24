@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Unit tests
+        run: python3 -m unittest discover -s bench/tests -v
+      - name: Scan the full history for secrets
+        run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.30.1 git /repo --redact --no-banner
+      - name: Build the benchmark image
+        run: docker build -q -t alreadybuilt-bench:cc-2.1.358 bench/harness
+      - name: Check how plugins load (no login needed)
+        run: python3 bench/harness/check_plugin_loading.py

@@ -1,0 +1,28 @@
+# Records what a hosted runner can reach, for docs/STATE.md. Uses no secrets except the read-only default token.
+name: Environment check
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/env-check.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Machine
+        run: nproc; free -g | head -2; df -h / /mnt | cat; docker --version
+      - name: Per-repository data from the GitHub API
+        run: |
+          gh api repos/github/gitignore --jq '[.full_name, .license.spdx_id, .stargazers_count] | @tsv'
+          gh api rate_limit --jq '.resources | {core, search, code_search}'
+      - name: Hosts
+        run: |
+          for url in https://registry.npmjs.org/npm https://pypi.org/simple/pip/ https://registry-1.docker.io/v2/ \
+            https://api.osv.dev/v1/vulns/GHSA-jfh8-c2jp-5v3q https://semgrep.dev https://deb.debian.org \
+            https://dl-cdn.alpinelinux.org https://index.crates.io/config.json https://proxy.golang.org; do
+            echo "$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$url") $url"
+          done
