@@ -1,0 +1,60 @@
+schema_version: 1
+id: jagrosh--giveawaybot
+name: GiveawayBot
+description: Discord bot that runs giveaways and draws the winners.
+category: giveaway-contest
+keywords: [giveaway, raffle, prize draw, winner, contest, community, server bot]
+stack: [java, jda, objectdb, maven]
+app_type: bot
+features:
+  - text: Start a giveaway with a time, a number of winners and a prize
+    evidence: [src/main/java/com/jagrosh/giveawaybot/commands/StartCmd.java]
+  - text: Create a giveaway in a form
+    evidence: [src/main/java/com/jagrosh/giveawaybot/commands/CreateCmd.java]
+  - text: Enter and leave with a button
+    evidence: [src/main/java/com/jagrosh/giveawaybot/GiveawayListener.java]
+  - text: Draw winners when the time ends
+    evidence: [src/main/java/com/jagrosh/giveawaybot/GiveawayManager.java, src/main/java/com/jagrosh/giveawaybot/util/GiveawayUtil.java]
+  - text: End early, delete, list and draw again
+    evidence: [src/main/java/com/jagrosh/giveawaybot/commands/EndCmd.java, src/main/java/com/jagrosh/giveawaybot/commands/RerollCmd.java]
+  - text: Color and emoji settings for each server
+    evidence: [src/main/java/com/jagrosh/giveawaybot/commands/SettingsCmd.java]
+not_included: [Entry rules such as roles or invites, Website or dashboard, Scheduled or repeated giveaways, Support for other chat platforms]
+good_for: Discord communities that give away prizes
+not_for: Contests on websites or social networks
+data_model: [Giveaway, GiveawayEntries, GuildSettings, CachedUser]
+auth: [other]
+external_services: [Discord]
+backing_services: []
+ui_languages: [en]
+size: {files: 39, loc: 3563, tokens: 55969}
+requires: [java 8, maven]
+setup: ['mvn dependency:resolve']
+build: mvn package
+run: java -Dconfig.file=application.conf -jar target/GiveawayBot-4.0-jar-with-dependencies.jar
+test: mvn test
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: application.conf, purpose: 'Discord ids, keys and token, port, webhook and database address'}
+structure:
+  - {path: src/main/java/com/jagrosh/giveawaybot/GiveawayBot.java, role: Startup and every setting it reads}
+  - {path: src/main/java/com/jagrosh/giveawaybot/GiveawayManager.java, role: Life of a giveaway}
+  - {path: src/main/java/com/jagrosh/giveawaybot/commands, role: Slash commands}
+  - {path: src/main/java/com/jagrosh/giveawaybot/data, role: Stored entities and database}
+customize:
+  - {what: Texts and translations, where: src/main/resources/localization/messages.properties}
+  - {what: 'Limits on time, winners and count', where: src/main/java/com/jagrosh/giveawaybot/entities/PremiumLevel.java}
+  - {what: Links and names, where: src/main/java/com/jagrosh/giveawaybot/Constants.java}
+  - {what: Button emojis, where: src/main/resources/reference.conf}
+known_issues: ['The ObjectDB database library is proprietary, not open source.', 'Discord calls the bot over HTTP, so its configured port must be reachable from the internet.']
+source: https://github.com/jagrosh/GiveawayBot
+commit: "3c49dcf3c117d3af49a3120ae0d4c9a9e0b86c34"
+main_language: java
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "0bf5b7bbbd644f0c79373f97a98361a1ebc7078e5546c97bec9cba738ba86193"}
+copyright: Copyright 2018 John Grosh
+stars: 760
+last_upstream_commit: "2024-07-05"

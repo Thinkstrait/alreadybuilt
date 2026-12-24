@@ -1,0 +1,63 @@
+schema_version: 1
+id: adhocore--go-urlsh
+name: urlsh
+description: Link shortener with a web page, a JSON API and a command line client.
+category: url-shortener
+keywords: [short link, shorten url, link shortener, redirect, tiny url, click counter, marketing]
+stack: [go, postgresql, redis, gorm]
+app_type: web
+features:
+  - text: Shorten a long link on a web page and copy the result
+    evidence: [assets/home.html, controller/client.go]
+  - text: Create short links through a JSON API
+    evidence: [service/url/client.go, router/router.go]
+  - text: Tag links with keywords and give them an expiry date
+    evidence: [request/url.go, model/url.go]
+  - text: Redirect short links and count the hits
+    evidence: [controller/frontend.go, service/url/client.go]
+  - text: List, filter and delete links through an admin API
+    evidence: [service/url/admin.go, controller/admin.go]
+  - text: Cache popular links in Redis when it is configured
+    evidence: [cache/redis.go]
+  - text: Command line client that shortens links
+    evidence: [cmd/urlshc/main.go]
+not_included: [Custom short names chosen by the user, 'Statistics by country, device or referrer', User accounts with their own links, QR codes, Web page for the admin functions]
+good_for: A small team that wants its own link shortener with an API
+not_for: Marketing teams that need campaign statistics and user roles
+data_model: [URL, Keyword]
+auth: [api-key]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 34, loc: 1635, tokens: 20350}
+requires: [go 1.25]
+setup: [go mod download]
+build: null
+run: go run main.go
+test: APP_ENV=test go test ./...
+port: 2000
+open: /
+env_required: [DATABASE_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, MICROSOFT_CLIENT_ID, MICROSOFT_CLIENT_SECRET, YAHOO_CLIENT_ID, YAHOO_CLIENT_SECRET]
+config_files: []
+structure:
+  - {path: router/router.go, role: Routes and sign-in providers}
+  - {path: controller, role: HTTP handlers}
+  - {path: service/url, role: 'Rules for creating, finding and deleting links'}
+  - {path: model, role: Database models}
+  - {path: orm/postgres.go, role: Database connection and migration}
+  - {path: assets/home.html, role: The web page}
+customize:
+  - {what: Web page and branding, where: assets/home.html}
+  - {what: Short code length and cache threshold, where: common/constant.go}
+  - {what: Blocked addresses and input rules, where: request/url.go}
+  - {what: Routes, where: router/router.go}
+known_issues: [Startup needs internet access and any value in the sign-in variables., The admin API is open to everyone unless APP_ADMIN_TOKEN is set., Tests need a second database with the prefix test_ and Redis.]
+source: https://github.com/adhocore/go-urlsh
+commit: "242297239972e77d19d55df73852f51a6778f0d5"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ce0673f6c06734c26ca717f08d2d72041c18a7d9ff5f47ede775e030002bda39}
+copyright: Copyright (c) 2020- Jitendra Adhikari
+stars: 158
+last_upstream_commit: "2026-07-15"

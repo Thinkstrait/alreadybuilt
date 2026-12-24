@@ -12,4 +12,6 @@ where the project differs from the spec, and it wins where the two differ.
 - Never invent results. Unknown values stay `[PENDING]`.
 - When a work package ends, update `docs/STATE.md`. Record decisions in `docs/DECISIONS.md`.
 
-Checks: `python3 -m unittest discover -s bench/tests`. CI also needs Docker, see `.github/workflows/ci.yml`.
+Checks: `python3 -m unittest discover -s bench/tests`. For the catalog and pipeline also install `pipeline/requirements.txt`
+and run `python3 -m unittest discover -s pipeline/tests` and `python3 pipeline/validate.py`. CI also needs Docker, see
+`.github/workflows/ci.yml`.

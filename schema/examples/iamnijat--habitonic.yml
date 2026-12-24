@@ -1,0 +1,60 @@
+schema_version: 1
+id: iamnijat--habitonic
+name: Habitonic
+description: Phone app for creating habits and checking them off until they are done.
+category: habit-tracking
+keywords: [habit, routine, daily goals, self improvement, progress, wellness]
+stack: [dart, flutter, hive, bloc]
+app_type: mobile
+features:
+  - text: Create a habit with a name, an emoji and a number of repeats
+    evidence: [lib/presentation/modal_bottom_sheets/new_habit_modal_bottom_sheet.dart, lib/data/models/view_model/habit_view/habit_view_model.dart]
+  - text: Check in on a habit until its repeats are done
+    evidence: [lib/presentation/cubit/habit_details_cubit/habit_details_cubit.dart]
+  - text: Progress of all habits on the home page
+    evidence: [lib/presentation/widgets/home/progress_box/home_progress_box.dart]
+  - text: Chart of check-ins by morning, afternoon, evening and night
+    evidence: [lib/presentation/widgets/habit_details/bar_chart/habit_details_bar_chart.dart]
+  - text: Sort habits by date
+    evidence: [lib/domain/use_cases/habits_use_cases/get_filtered_habits.dart]
+  - text: Data stays on the device
+    evidence: [lib/data/services/hive_service/hive_service_impl.dart]
+not_included: [Notifications and reminders, Habits that start again every day, 'Real streaks, only the time since creation is shown', Editing or deleting one habit, Accounts and sync between devices]
+good_for: A small offline habit app for Android and iOS
+not_for: Long-term statistics or habits shared between people
+data_model: [HabitViewModel, RecentEmojisViewModel]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, fr, tr]
+size: {files: 184, loc: 7050, tokens: 95546}
+requires: [flutter 3.24 or later, android sdk, java]
+setup: [flutter pub get]
+build: flutter build apk --debug
+run: flutter run
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: lib/presentation, role: 'Pages, widgets and state'}
+  - {path: lib/domain, role: Use cases and repository interfaces}
+  - {path: lib/data, role: Local storage and models}
+  - {path: lib/injection_container.dart, role: Dependency injection}
+  - {path: lib/l10n, role: Translations}
+customize:
+  - {what: Colors, where: lib/config/constants/palette.dart}
+  - {what: Texts and languages, where: lib/l10n}
+  - {what: Emoji choices, where: assets/i18n/emojis.json}
+  - {what: Hours of each part of the day, where: lib/config/utilities/parts_of_day_util.dart}
+known_issues: []
+source: https://github.com/iamnijat/habitonic
+commit: a5029f2f7b2fba3ad6c8fe1feb18db04c21449ec
+main_language: dart
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "30c6cdfdbc2e25c9c6964b49a3ecadeebd3186ec3038aec8663e6e12c822ea53"}
+copyright: Copyright (c) 2022 Nijat Namazzade
+stars: 52
+last_upstream_commit: "2025-08-16"

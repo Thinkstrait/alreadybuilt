@@ -1,0 +1,65 @@
+schema_version: 1
+id: barsoom--ex-remit
+name: Remit
+description: Web app for teams that review code commit by commit on GitHub.
+category: code-review
+keywords: [code review, commits, review queue, comments, team, pull request alternative, feedback]
+stack: [elixir, phoenix, postgresql, tailwindcss]
+app_type: web
+features:
+  - text: Live list of commits that arrive through GitHub webhooks
+    evidence: [lib/remit_web/controllers/github_webhook_controller.ex, lib/remit/ingest_commits.ex]
+  - text: Mark a commit as being reviewed or reviewed
+    evidence: [lib/remit/commits.ex, lib/remit_web/live/commits/commits_live.ex]
+  - text: Inbox of comments that can be marked as resolved
+    evidence: [lib/remit/comments.ex, lib/remit_web/live/comments/comments_live.ex]
+  - text: Find people through co-authors and mentions
+    evidence: [lib/remit/usernames_from_commit_trailers.ex, lib/remit/usernames_from_mentions.ex]
+  - text: Teams that own projects
+    evidence: [lib/remit/team.ex]
+  - text: Statistics as JSON
+    evidence: [lib/remit/stats.ex, lib/remit_web/controllers/stats_controller.ex]
+  - text: MCP server and command line client
+    evidence: [lib/remit_web/mcp/server.ex, lib/remit/cli.ex]
+  - text: Delete old reviewed commits after a set number of days
+    evidence: [lib/remit/periodically.ex]
+not_included: ['Showing code or writing comments, both happen on GitHub', Pull requests, GitLab or Bitbucket, Email notifications]
+good_for: Teams that push to the main branch and review afterwards
+not_for: Teams that review pull requests before merging
+data_model: [Commit, Comment, CommentNotification, Team]
+auth: [api-key, oauth]
+external_services: [GitHub]
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 163, loc: 11942, tokens: 173478}
+requires: [elixir 1.20.5, erlang 29.1.2, node 26.15.0]
+setup: [mix setup]
+build: null
+run: mix phx.server
+test: mix test
+port: 45361
+open: /?auth_key=dev
+env_required: []
+config_files: []
+structure:
+  - {path: lib/remit, role: 'Commits, comments, teams and GitHub access'}
+  - {path: lib/remit_web/live, role: Pages}
+  - {path: lib/remit_web/router.ex, role: Routes and access checks}
+  - {path: priv/repo/migrations, role: Database schema}
+  - {path: config/runtime.exs, role: Production settings}
+  - {path: priv/repo/fake_webhook_commits.exs, role: Sample data for development}
+customize:
+  - {what: Rules for whose commit it is, where: lib/remit/ownership.ex}
+  - {what: Pages and texts, where: lib/remit_web/live}
+  - {what: Styles, where: assets/css}
+  - {what: Development database and keys, where: config/dev.exs}
+known_issues: [Marking a commit as reviewed needs a GitHub OAuth app., Development expects a passwordless database role.]
+source: https://github.com/barsoom/ex-remit
+commit: d5312530dd04cdcd528fd120cf90d99c1fbbed16
+main_language: elixir
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: "215ab652da00ddcc5a987e22d2059d081c441e4621c51d79f7e1c7fc99da6e01"}
+copyright: Copyright © 2020+ Auction Network Sweden AB (https://dev.auctionet.com)
+stars: 49
+last_upstream_commit: "2026-12-16"

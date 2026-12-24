@@ -1,0 +1,63 @@
+schema_version: 1
+id: samber--invoice-as-a-service
+name: Invoice as a service
+description: Web service that turns invoice data into a PDF invoice and delivers it.
+category: invoicing
+keywords: [invoice, pdf, billing, receipt, accounting, freelancer, tax]
+stack: [php, laravel, dompdf]
+app_type: api
+features:
+  - text: Create a PDF invoice from one JSON request
+    evidence: [app/Http/Controllers/InvoiceController.php, app/Helpers/PDF.php]
+  - text: Line items with quantity, tax and totals
+    evidence: [app/Http/Controllers/InvoiceController.php, resources/views/invoices/default.blade.php]
+  - text: Company logo from a link or from the request
+    evidence: [app/Helpers/RemoteLogo.php, app/Rules/Base64Image.php]
+  - text: Send the PDF by email
+    evidence: [app/Helpers/Email.php, app/Mail/InvoiceMail.php]
+  - text: Upload the PDF to S3, FTP, a webhook or Zapier
+    evidence: [app/Helpers/Storage.php]
+  - text: Sign PDFs with an own certificate and timestamp
+    evidence: [app/Helpers/PdfSigner.php, app/Helpers/Timestamper.php]
+  - text: Optional access token for the API
+    evidence: [app/Http/Middleware/RequireApiToken.php]
+not_included: [Web pages for writing invoices, 'Stored invoices, customers or invoice numbers', 'Online payments, only a payment link', Quotes and recurring invoices]
+good_for: Software that already has the invoice data and needs PDFs
+not_for: People who want to write and manage invoices in a browser
+data_model: []
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, es]
+size: {files: 115, loc: 13464, tokens: 227189}
+requires: [php 8.5, composer, 'php extensions dom, ftp, gd, mbstring']
+setup: [composer install]
+build: null
+run: php artisan serve
+test: vendor/bin/phpunit
+port: 8000
+open: POST /api/invoice/generate
+env_required: []
+config_files: []
+structure:
+  - {path: app/Http/Controllers/InvoiceController.php, role: Input rules and the whole request}
+  - {path: app/Helpers, role: 'PDF, signing, delivery and email'}
+  - {path: resources/views/invoices/default.blade.php, role: Invoice layout}
+  - {path: config/delivery.php, role: Default destinations}
+  - {path: routes/api.php, role: The API route}
+  - {path: docs/API.md, role: All request fields}
+customize:
+  - {what: Invoice layout, where: resources/views/invoices/default.blade.php}
+  - {what: Wording and languages, where: resources/lang}
+  - {what: Accepted fields and limits, where: app/Http/Controllers/InvoiceController.php}
+  - {what: Email text, where: resources/views/emails/default.blade.php}
+known_issues: []
+source: https://github.com/samber/invoice-as-a-service
+commit: "67d9b467567617b0fae5ee33a4c236c83fba07fd"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "284b92341b27e749a461db8de961d659fb737033360d79013753266e3655b35e"}
+copyright: Copyright (c) Samuel Berthe
+stars: 217
+last_upstream_commit: "2026-12-12"

@@ -86,3 +86,42 @@ to `main`.
 The project owner decides about npm later. npm plans to end direct publishing with granular tokens in January 2027
 ([source](https://docs.npmjs.com/about-access-tokens/)), so the first release will probably need the owner's own two-factor
 approval, and trusted publishing from GitHub Actions can follow. WP12 checks the rules again.
+
+## D12. Changes to the catalog format after trying it on 10 real projects (2026-12-24)
+
+The format of section 5 was tried on 10 repositories in 10 languages (`schema/examples/`). These gaps were found and fixed:
+
+| Change | Reason |
+| --- | --- |
+| New `backing_services` | Three of the 10 need a server next to the application, such as PostgreSQL. `external_services` means accounts at other companies |
+| New `requires` | Most need a certain toolchain, such as PHP 8.5, before `setup` can work |
+| New `build`. `run`, `build`, `test` and `port` can be `null` | An extension or a phone app is built, not started. Some projects have no tests |
+| New `config_files` | A Java bot reads a file that the user must write, not environment variables |
+| New `main_language` | The language quota needs one language per entry |
+| `license_file` became `license_files`, with hashes | `use_app` must notice a changed license (section 7.2). Some projects have several license files or a NOTICE file |
+| New `open` | A port is not enough: one of the 10 answers only below `/breaklock/`, one needs a key, one has a single `POST` route |
+| Setup and run fields are written by the pipeline | They must be the commands that worked in the container, not a guess by the writer of the card |
+| `copyright` can be `null` | The Apache-2.0 text names no holder if nobody filled in its template |
+| `auth` is a list and has `api-key` | Three of the 10 use a shared token, and one of them also uses OAuth |
+| `data_model` can be empty | Some applications store nothing |
+| `known_issues` also lists restrictions and is in the decide tier | Section 6.3 already asks for this. An agent should know about a proprietary library before it copies the project |
+| `schema_version` is not in the search tier | It costs tokens and tells an agent nothing |
+
+Other choices:
+
+- **Tokens are estimated as characters / 2.7.** Claude's documentation gives about
+  [3.5 characters per token for older models](https://platform.claude.com/docs/en/about-claude/glossary) and
+  [about 30% more tokens since Opus 4.7](https://platform.claude.com/docs/en/build-with-claude/token-counting). A real count
+  needs the API. The limits are enforced as errors, so the writer must shorten a card that is too long.
+- **`size` counts source code only**, including tests and without dependencies, generated files, data and translations. The
+  5,000 to 300,000 token rule uses the same count. Two popular candidates were far above it.
+- **A category is chosen by purpose.** `browser-extension`, `cli-utility`, `developer-tool`, `discord-telegram-bot` and
+  `game` are for what fits nothing else, because `app_type` already says what kind of program it is.
+- **Dates and commits are quoted** and other YAML features are refused, because Python and JavaScript read them differently.
+
+- **If a project offers a choice of licenses**, `license` holds the accepted one that applies here.
+- An independent agent checked the work before it was accepted. It compared all cards with the code: 65 of 67 features were
+  supported and 2 partly. It also found wrong facts in several cards. All of these were corrected.
+
+Rejected: an `other` category (it would hide gaps in the list), and keeping the trial cards in the catalog (nobody built or
+audited those applications).

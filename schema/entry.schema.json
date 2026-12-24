@@ -1,0 +1,747 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/thinkstrait/alreadybuilt/main/schema/entry.schema.json",
+  "title": "AlreadyBuilt catalog entry",
+  "description": "One application. x-tier says when an agent gets the field (search, decide, adapt, or trust for provenance). x-writer says who may write it: the language model or the pipeline.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "description": "Version of this format.",
+      "x-tier": "trust",
+      "x-writer": "pipeline",
+      "const": 1
+    },
+    "id": {
+      "description": "Lowercase owner--repo of the source repository. Also the file name.",
+      "x-tier": "search",
+      "x-writer": "pipeline",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9._-]+$"
+    },
+    "name": {
+      "description": "Name of the application.",
+      "x-tier": "search",
+      "x-writer": "llm",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "description": {
+      "description": "One sentence that says what the application does and for whom. No marketing language.",
+      "x-tier": "search",
+      "x-writer": "llm",
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 150
+    },
+    "category": {
+      "description": "One id from catalog/categories.yml.",
+      "x-tier": "search",
+      "x-writer": "llm",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "keywords": {
+      "description": "Words a user would say, synonyms and industries. No technology names.",
+      "x-tier": "search",
+      "x-writer": "llm",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9 '&/-]*$",
+        "maxLength": 30
+      },
+      "minItems": 5,
+      "uniqueItems": true,
+      "maxItems": 12
+    },
+    "stack": {
+      "description": "Main languages, frameworks and databases, most important first. Must contain main_language.",
+      "x-tier": "search",
+      "x-writer": "llm",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9+#.-]*$",
+        "maxLength": 30
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "maxItems": 8
+    },
+    "app_type": {
+      "description": "What kind of program it is.",
+      "x-tier": "search",
+      "x-writer": "llm",
+      "enum": [
+        "web",
+        "api",
+        "cli",
+        "desktop",
+        "mobile",
+        "bot",
+        "extension",
+        "game",
+        "other"
+      ]
+    },
+    "features": {
+      "description": "What the code does. Every feature cites the files that implement it.",
+      "x-tier": "decide",
+      "x-writer": "llm",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/path"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "text",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "uniqueItems": true,
+      "maxItems": 12
+    },
+    "not_included": {
+      "description": "Features people expect from this kind of application that the code does not have.",
+      "x-tier": "decide",
+      "x-writer": "llm",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "minItems": 2,
+      "uniqueItems": true,
+      "maxItems": 8
+    },
+    "good_for": {
+      "description": "Who or what it suits.",
+      "x-tier": "decide",
+      "x-writer": "llm",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+    },
+    "not_for": {
+      "description": "Who or what it does not suit.",
+      "x-tier": "decide",
+      "x-writer": "llm",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+    },
+    "data_model": {
+      "description": "Main stored entities, named as in the code. Empty if the application stores nothing.",
+      "x-tier": "decide",
+      "x-writer": "llm",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      },
+      "minItems": 0,
+      "uniqueItems": true,
+      "maxItems": 15
+    },
+    "auth": {
+      "description": "Ways users or clients sign in, main one first, or only none. api-key also covers a shared token.",
+      "x-tier": "decide",
+      "x-writer": "llm",
+      "type": "array",
+      "items": {
+        "enum": [
+          "none",
+          "email-password",
+          "oauth",
+          "sso",
+          "api-key",
+          "other"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "maxItems": 4
+    },
+    "external_services": {
+      "description": "Accounts at other companies that the application needs in order to work.",
+      "x-tier": "decide",
+      "x-writer": "llm",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      },
+      "minItems": 0,
+      "uniqueItems": true,
+      "maxItems": 8
+    },
+    "backing_services": {
+      "description": "Servers that must run next to the application, such as postgresql or redis. Embedded databases do not count.",
+      "x-tier": "decide",
+      "x-writer": "pipeline",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9+#.-]*$",
+        "maxLength": 30
+      },
+      "minItems": 0,
+      "uniqueItems": true,
+      "maxItems": 6
+    },
+    "ui_languages": {
+      "description": "Language tags of the user interface, such as en or pt-BR.",
+      "x-tier": "decide",
+      "x-writer": "llm",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "maxItems": 40
+    },
+    "size": {
+      "description": "Source code only, measured by pipeline/source_size.py. tokens is an estimate.",
+      "x-tier": "decide",
+      "x-writer": "pipeline",
+      "type": "object",
+      "properties": {
+        "files": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "loc": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "files",
+        "loc",
+        "tokens"
+      ],
+      "additionalProperties": false
+    },
+    "requires": {
+      "description": "Toolchain that must be installed first, with the version if the code asks for one, such as php 8.5.",
+      "x-tier": "adapt",
+      "x-writer": "pipeline",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      },
+      "minItems": 0,
+      "uniqueItems": true,
+      "maxItems": 8
+    },
+    "setup": {
+      "description": "Commands that prepare the project, in order, from the root of the repository.",
+      "x-tier": "adapt",
+      "x-writer": "pipeline",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "minItems": 0,
+      "uniqueItems": true,
+      "maxItems": 10
+    },
+    "build": {
+      "description": "Command that builds the application, or null if running it needs no separate build.",
+      "x-tier": "adapt",
+      "x-writer": "pipeline",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "run": {
+      "description": "Command that starts the application, or null if a command cannot start it, such as a browser extension.",
+      "x-tier": "adapt",
+      "x-writer": "pipeline",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "test": {
+      "description": "Command that runs the tests, or null if there are none.",
+      "x-tier": "adapt",
+      "x-writer": "pipeline",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "port": {
+      "description": "Port the application listens on after run, or null.",
+      "x-tier": "adapt",
+      "x-writer": "pipeline",
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "open": {
+      "description": "Path to open or call after run, starting with /, with the query or method if one is needed, such as /?key=dev or POST /api/invoice. Null if there is no address.",
+      "x-tier": "adapt",
+      "x-writer": "pipeline",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^((GET|POST|PUT) )?/[!-~]*$",
+          "maxLength": 120
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "env_required": {
+      "description": "Environment variables without which the application does not start.",
+      "x-tier": "adapt",
+      "x-writer": "pipeline",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+        "maxLength": 60
+      },
+      "minItems": 0,
+      "uniqueItems": true,
+      "maxItems": 20
+    },
+    "config_files": {
+      "description": "Files the user must create before the first run, because the repository does not have them.",
+      "x-tier": "adapt",
+      "x-writer": "pipeline",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "$ref": "#/$defs/path"
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "path",
+          "purpose"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true,
+      "maxItems": 5
+    },
+    "structure": {
+      "description": "The most important files and folders.",
+      "x-tier": "adapt",
+      "x-writer": "llm",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "$ref": "#/$defs/path"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "path",
+          "role"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "maxItems": 12
+    },
+    "customize": {
+      "description": "The places most likely to change.",
+      "x-tier": "adapt",
+      "x-writer": "llm",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "what": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "where": {
+            "$ref": "#/$defs/path"
+          }
+        },
+        "required": [
+          "what",
+          "where"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "uniqueItems": true,
+      "maxItems": 8
+    },
+    "known_issues": {
+      "description": "Real problems seen while running the application, and restrictions on parts of it such as fonts or a proprietary dependency.",
+      "x-tier": "decide",
+      "x-writer": "llm",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "minItems": 0,
+      "uniqueItems": true,
+      "maxItems": 8
+    },
+    "source": {
+      "description": "Address of the source repository.",
+      "x-tier": "trust",
+      "x-writer": "pipeline",
+      "type": "string",
+      "pattern": "^https://github\\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]*[A-Za-z0-9_-][A-Za-z0-9._-]*$"
+    },
+    "commit": {
+      "description": "Full hash of the pinned commit.",
+      "x-tier": "trust",
+      "x-writer": "pipeline",
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "main_language": {
+      "description": "Main language according to GitHub, lowercase, spaces as hyphens. Used for the language quota.",
+      "x-tier": "trust",
+      "x-writer": "pipeline",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9+#.-]*$",
+      "maxLength": 30
+    },
+    "license": {
+      "description": "SPDX id. If the project offers a choice of licenses, the accepted one that applies here.",
+      "x-tier": "trust",
+      "x-writer": "pipeline",
+      "enum": [
+        "MIT",
+        "Apache-2.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "ISC"
+      ]
+    },
+    "license_files": {
+      "description": "License and NOTICE files at the pinned commit, main license first. All of them must be kept with a copy.",
+      "x-tier": "trust",
+      "x-writer": "pipeline",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "$ref": "#/$defs/path"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "maxItems": 6
+    },
+    "copyright": {
+      "description": "Copyright line from a license file, or null if none names a holder.",
+      "x-tier": "trust",
+      "x-writer": "pipeline",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stars": {
+      "description": "GitHub stars when the entry was made.",
+      "x-tier": "trust",
+      "x-writer": "pipeline",
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_upstream_commit": {
+      "description": "Date of the pinned commit.",
+      "x-tier": "trust",
+      "x-writer": "pipeline",
+      "$ref": "#/$defs/date"
+    },
+    "verification": {
+      "description": "run: it started and passed a basic check. build: it only compiled.",
+      "x-tier": "trust",
+      "x-writer": "pipeline",
+      "enum": [
+        "run",
+        "build"
+      ]
+    },
+    "verified_at": {
+      "description": "Date of the verification.",
+      "x-tier": "trust",
+      "x-writer": "pipeline",
+      "$ref": "#/$defs/date"
+    },
+    "security": {
+      "description": "Scan results. An entry with a leaked secret is not allowed.",
+      "x-tier": "trust",
+      "x-writer": "pipeline",
+      "type": "object",
+      "properties": {
+        "secrets": {
+          "const": 0
+        },
+        "critical_vulns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scanned_at": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "required": [
+        "secrets",
+        "critical_vulns",
+        "scanned_at"
+      ],
+      "additionalProperties": false
+    },
+    "generated_by": {
+      "description": "Models that wrote and audited the entry.",
+      "x-tier": "trust",
+      "x-writer": "pipeline",
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "prompt_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "verifier_model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "model",
+        "prompt_version",
+        "verifier_model"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "description",
+    "category",
+    "keywords",
+    "stack",
+    "app_type",
+    "features",
+    "not_included",
+    "good_for",
+    "not_for",
+    "data_model",
+    "auth",
+    "external_services",
+    "backing_services",
+    "ui_languages",
+    "size",
+    "requires",
+    "setup",
+    "build",
+    "run",
+    "test",
+    "port",
+    "open",
+    "env_required",
+    "config_files",
+    "structure",
+    "customize",
+    "known_issues",
+    "source",
+    "commit",
+    "main_language",
+    "license",
+    "license_files",
+    "copyright",
+    "stars",
+    "last_upstream_commit",
+    "verification",
+    "verified_at",
+    "security",
+    "generated_by"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verification": {
+            "const": "build"
+          }
+        },
+        "required": [
+          "verification"
+        ]
+      },
+      "then": {
+        "properties": {
+          "build": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verification": {
+            "const": "run"
+          },
+          "app_type": {
+            "not": {
+              "enum": [
+                "extension",
+                "mobile"
+              ]
+            }
+          }
+        },
+        "required": [
+          "verification"
+        ]
+      },
+      "then": {
+        "properties": {
+          "run": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "app_type": {
+            "enum": [
+              "web",
+              "api"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "port": {
+            "type": "integer"
+          },
+          "open": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "path": {
+      "description": "Path from the root of the repository, with forward slashes.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^(?!/)(?!.*(^|/)\\.\\.?(/|$))(?!.*//)[^\\\\:\\x00-\\x1f]*[^\\\\:/\\x00-\\x1f]$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    }
+  }
+}
