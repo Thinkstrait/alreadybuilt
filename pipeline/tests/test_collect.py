@@ -45,6 +45,7 @@ class DiscoverTest(unittest.TestCase):
         for change, code in (({"license": "GPL-3.0"}, "license_not_accepted"), ({"archived": True}, "status"), ({"pushed_at": "2024-01-01"}, "stale"),
                              ({"stars": 3}, "too_few_stars"), ({"language": None}, "not_an_application"), ({"language": "Swift"}, "platform"),
                              ({"repo": "x/awesome-crm"}, "not_an_application"), ({"description": "A React component for calendars"}, "not_an_application"),
+                             ({"topics": ["crm", "laravel-package"]}, "not_an_application"),
                              ({"is_template": True}, "not_an_application"), ({"size_kb": 10**6}, "too_large")):
             self.assertEqual(discover.prefilter({**CANDIDATE, **change}, today=TODAY)[0], code, change)
 

@@ -35,6 +35,9 @@ NOT_APP_TEXT = re.compile(
     r"plugin|client)|sdk|api wrapper|wrapper (for|around)|ui kit|component library|npm package|framework for|"
     r"plugin for|package for|middleware|source code (for|of) (the|my) (book|article|blog post|video|talk))\b", re.I)
 
+NOT_APP_TOPICS = re.compile(r"^(library|libraries|sdk|templates?|boilerplate|starter|starter-kit|awesome|awesome-list|tutorial|npm-package|ui-kit|"
+                            r"[\w-]+-(library|package|component|components|sdk|template|boilerplate|starter|theme))$")
+
 
 class SearchError(Exception):
     pass
@@ -165,7 +168,14 @@ def prefilter(candidate, min_stars=MIN_STARS, today=None):
         return "not_an_application", f"the name contains {match.group().strip('-_.').lower()}"
     if match := NOT_APP_TEXT.search(candidate["description"]):
         return "not_an_application", f"the description contains {match.group().lower()}"
+    if topic := next((topic for topic in candidate["topics"] if NOT_APP_TOPICS.search(topic)), None):
+        return "not_an_application", f"has the topic {topic}"
     return None
+
+
+def probably_too_large(candidate):
+    """Famous projects and big repositories nearly always break the size rule, which is only known after the download."""
+    return candidate["stars"] > 1500 or candidate["size_kb"] > 15_000
 
 
 def select(pool, count, taken_languages=(), taken_categories=()):
@@ -189,7 +199,7 @@ def select(pool, count, taken_languages=(), taken_categories=()):
             continue
         key = min(open_keys, key=lambda name: (
             languages[language_id(pool[name]["language"])] + 3 * (pool[name]["language"] not in COMMON_LANGUAGES),
-            -pool[name]["stars"], name))
+            probably_too_large(pool[name]), -pool[name]["stars"], name))
         picked.append(key)
         languages[language_id(pool[key]["language"])] += 1
         categories[category] += 1
