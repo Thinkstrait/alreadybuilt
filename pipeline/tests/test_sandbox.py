@@ -83,6 +83,13 @@ class SandboxTest(unittest.TestCase):
         result = self.attempt(setup=["test $(id -u) = 10001", "! touch /etc/x", "! head -c 16G /dev/zero > big", "rm -f big"])
         self.assertTrue(result["ok"], json.dumps(result))
 
+    def test_extension_folder_cannot_be_a_link_to_the_host(self):
+        self.assertIn("no manifest.json", self.attempt(app_type="extension", verify="extension", run=None, port=None, open=None, extension_dir="dist",
+                                                       setup=["ln -s /etc dist"])["detail"])
+        extension = "mkdir dist && echo '{\"manifest_version\": 3, \"name\": \"x\", \"version\": \"1\"}' > dist/manifest.json"
+        result = self.attempt(app_type="extension", verify="extension", run=None, port=None, open=None, extension_dir="dist", setup=[extension])
+        self.assertTrue(result["ok"], json.dumps(result))
+
     def test_terminal_program(self):
         result = self.attempt(app_type="cli", verify="terminal", run="python app.py --menu", port=None, open=None)
         self.assertTrue(result["ok"], json.dumps(result))

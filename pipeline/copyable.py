@@ -54,7 +54,8 @@ def problem(root):
             return f"a name does not work on every system: {ascii(inside[:80])}"
         if path.is_symlink():
             target = os.readlink(path)
-            if os.path.isabs(target) or not path.resolve().is_relative_to(root):
+            plain = target.removesuffix("/")
+            if os.path.isabs(target) or os.path.normpath(plain) != plain or not path.resolve().is_relative_to(root):
                 return f"a link leaves the project: {inside[:80]}"
         elif path.is_file():
             files, size = files + 1, size + path.stat().st_size
