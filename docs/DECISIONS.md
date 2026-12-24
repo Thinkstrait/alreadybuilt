@@ -180,10 +180,15 @@ names. Rejected: copying them under another name, because they are written for t
 
 ## D18. Findings of the independent review of WP5 (2026-12-24)
 
-A separate agent tried to break the server and found 11 problems. All were fixed, and those that can be tested here have a test. The
+A separate agent tried to break the server and found 11 problems. All were changed in code, and those that can be tested here have a test. The
 serious ones were: links created in an unlucky order could place a file outside the target folder, a copied folder could act as a git
 repository, a tiny repository could use up all memory, and names of files could bring instructions into the answer. The security review
 before the release (section 12.1) is still needed.
+
+Another agent then attacked the fixes and found that two were not complete: a write that failed halfway, for example on a full disk,
+left `use_app` hanging, and one very long file name could block the server. It also found four smaller problems. All six are fixed and
+have a test. Because of this, a path is limited to 1,024 characters and a name to 255, links that lead to agent settings are left out,
+and paths in error messages are marked as data.
 
 ## D19. How the collection pipeline works (2026-12-24)
 
@@ -250,3 +255,10 @@ sessions (they cannot sign in for `claude -p`, D7).
   All arms have the same internet access. D gets no GitHub account, so its search has the limits of an anonymous user.
 - **Stopped runs.** A run that ends with an error, at the time limit or at the safety limit counts as failed, even if its application passes.
 - **Judges** see the request, code and screenshots, but no license or attribution files and no line in a text file that names this project.
+
+## D22. Tools are loaded through tool search, as Claude Code does by default (2026-12-24)
+
+Claude Code then sends 128 tokens for the server in each request instead of 567, and most sessions do not create an application. When
+one does, the agent needs one more step to load the tools. In two requests that ran once each, loading them at the start
+used about 25,000 fewer tokens in total. That is too little evidence to make every other session pay. WP9 can compare both. Rejected
+for now: `alwaysLoad` in the plugin.

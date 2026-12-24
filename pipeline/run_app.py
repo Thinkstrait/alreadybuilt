@@ -42,7 +42,7 @@ def copy_tree(source, target):
 
     def ignore(folder, names):
         inside = Path(folder).resolve().relative_to(root)
-        return {name for name in names if name == ".git" or copyable.is_agent_file((inside / name).as_posix())}
+        return {name for name in names if name == ".git" or copyable.is_left_out(root, (inside / name).as_posix())}
 
     shutil.copytree(source, target, symlinks=True, ignore=ignore, dirs_exist_ok=True)
 

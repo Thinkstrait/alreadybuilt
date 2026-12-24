@@ -10,7 +10,7 @@ Last updated: 2026-12-24, during WP5. A new session should be able to continue f
 | 0 | Done. One setting is left for the owner (see below) |
 | 1 | Done. See [RESEARCH.md](RESEARCH.md), which ends with input for WP3, WP5, WP7, WP9, WP11 and WP12 |
 | 2 | Done. Format, 79 categories, validator and 10 trial cards. See [schema/README.md](../schema/README.md) and D14 |
-| 5 | Built and reviewed. Runs with a real model and the token measurement follow. See [server/README.md](../server/README.md) and D15 to D18 |
+| 5 | Done. Tests pass and the token targets are met (see below). See [server/README.md](../server/README.md), D15 to D18 and D22 |
 | 8 | Tasks, hidden checks and harness are ready. See "Notes from WP8" |
 | 3, 4, 6, 7, 9-13 | Not started. WP3 can start now |
 
@@ -39,6 +39,42 @@ measurement works. They say nothing about AlreadyBuilt itself.
 - The plugin's MCP server was called for real with the flags from D4. The agent called `ToolSearch` as well, so Claude Code
   may load MCP tool definitions only when needed. WP5 should check this before it measures the cost of tool definitions.
 - A run that is interrupted at the time limit still reports its tokens.
+
+## Real runs with the plugin (WP5)
+
+[Run 51671577448](https://github.com/thinkstrait/alreadybuilt/actions/runs/51671577448) on 2026-12-24, on `b8c8aca`, with Claude Code 2.1.358, `claude-opus-5-6`, medium effort and the 10
+trial cards. Each request ran once, so these numbers show that the plugin works. They do not show that it saves tokens.
+
+| Request | What the agent did | Total tokens |
+| --- | --- | --- |
+| Typing game | Copied the expected application, result works | 247,249 |
+| Timer | Copied the expected application, result works | 173,615 |
+| Browser extension | Copied the expected application, result works | 181,654 |
+| Invoices | Copied the expected application, result works | 175,952 |
+| Nothing fits | Did not search, built it from scratch, result works | 33,153 |
+| Timer, tools loaded at the start | As above | 148,697 |
+| Invoices, tools loaded at the start | As above | 150,004 |
+
+License and attribution were right in every copy. In the first run ([51667997697](https://github.com/thinkstrait/alreadybuilt/actions/runs/51667997697)) the extension request failed its check:
+the agent read the matching card and then built the extension itself, and the check could only judge copies. Whether that extension
+worked is unknown. The check now judges both ways and reports the choice separately.
+
+Tokens of the texts, counted by the real model:
+
+| Text | Tokens | Target |
+| --- | --- | --- |
+| `search_apps`, the five longest cards | 667 | 700 |
+| `get_app`, the longest | 399 | 700 |
+| `use_app`, the longest | 596 | 1,100 |
+| Tool definitions, loaded at the start | 567 | 600 |
+| Server with tool search (the default), per request | 128 | |
+| Plugin with skill and tool search, per request | 248 | |
+
+The first run missed two targets by 4 tokens each (`get_app` 704, tool definitions 604), so the texts were shortened. The validator's
+estimate was 8 to 17% below the real count for `search_apps` and `use_app`.
+
+After these runs, a second review led to changes in how `use_app` handles failures (D18). They do not change the measured texts, and the
+runs were not repeated. A second client was tested with opencode and a scripted model, not with a real one.
 
 ## Verified in WP0
 
@@ -74,7 +110,8 @@ Repeat the runner column with the "Environment check" workflow.
 
 ## Tokens used
 
-WP0 used 89,634 tokens through `claude -p`, all in the run above. Tokens used by the project's own sessions are not visible from
+WP0 used 89,634 tokens through `claude -p`. The requests of WP5 used 745,994 in the first run and 1,110,324 in the second. The small
+calls that count the tokens of the texts are not included. Tokens used by the project's own sessions are not visible from
 inside them, so they are not recorded.
 
 ## Notes from WP2 for the next packages
@@ -85,11 +122,12 @@ inside them, so they are not recorded.
 - **WP3:** at least one trial project needs internet access at startup, and one needs a sound device. Both would fail in the
   containers of section 6.5.
 - **WP4:** use `entries.writer_schema`, then `pipeline/validate.py`. The schema has not been sent to Claude yet.
-- **WP5:** token limits are checked with an estimate. One trial card is at the limit of 120 for search, so measure real responses.
 - **WP3:** `use_app` cannot copy projects with file names that differ only in case, so reject them (D16). The files that it leaves out
   (D17) must not be needed to run the project, so remove them before the build test.
 - **WP3, WP6:** a pinned commit can be broken upstream. The trial card `adhocore--go-urlsh` does not compile with Go 1.25 (its `pgconn`
   and `pgproto3` versions do not fit together), which was only seen when WP5 built it.
+- **WP9:** loading the tools at the start used about 25,000 fewer tokens than tool search in both requests that were tried, but
+  each ran only once. Compare the two before the preregistration (D22).
 - **WP7:** `THRESHOLD`, the field weights and the stop words in `server/src/catalog.ts` are guesses. Word forms such as tracker and tracking
   do not match yet.
 - A cloud session can clone public GitHub repositories with `git`, although it cannot use the GitHub API for them.

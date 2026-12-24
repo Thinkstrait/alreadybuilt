@@ -10,6 +10,9 @@ const AGENT_NAMES = new Set([
   ".factory", ".gemini", ".idx", ".junie", ".kilocode", ".kiro", ".openhands", ".opencode", ".qwen", ".roo", ".trae", ".vscode",
   ".windsurf", ".zed",
 ]);
+// Longer ones cannot be written on most systems, and would take long to check.
+const MAX_PATH = 1024;
+const MAX_NAME = 255;
 const GITHUB_AGENT_NAMES = new Set([
   "copilot-instructions.md", "instructions", "prompts", "agents", "chatmodes", "skills", "hooks", "copilot",
 ]);
@@ -19,7 +22,11 @@ const GITHUB_AGENT_NAMES = new Set([
  * invisible characters, and Windows ignores dots and spaces at the end.
  */
 export function fold(name: string): string {
-  return name.normalize("NFKC").replace(/\p{Default_Ignorable_Code_Point}/gu, "").toUpperCase().toLowerCase().replace(/[. ]+$/, "");
+  const folded = name.normalize("NFKC").replace(/\p{Default_Ignorable_Code_Point}/gu, "")
+    .toLowerCase().toUpperCase().toLowerCase().normalize("NFKC");
+  let end = folded.length; // a regular expression would take quadratic time here
+  while (end > 0 && (folded[end - 1] === "." || folded[end - 1] === " ")) end--;
+  return folded.slice(0, end);
 }
 
 export function foldPath(path: string): string {
@@ -45,11 +52,17 @@ export function agentPath(path: string, isLink = false): string | undefined {
 
 /** Whether a path from a git tree stays inside the project on every operating system and does not touch git's own data. */
 export function isSafePath(path: string): boolean {
-  return path.split("/").every((part) => {
+  return path.length <= MAX_PATH && path.split("/").every((part) => {
+    if (part.length > MAX_NAME) return false;
     const name = fold(part);
     return name !== "" && name !== ".git" && !/^git~\d+$/.test(name) && !/[\\:\x00-\x1f\x7f]/.test(part)
       && !/^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/.test(name);
   });
+}
+
+/** The path in the project that a symbolic link leads to. */
+export function linkTarget(path: string, target: string): string {
+  return posix.join(posix.dirname(path), target.replace(/\/$/, ""));
 }
 
 /**
@@ -59,6 +72,6 @@ export function isSafePath(path: string): boolean {
 export function isSafeLink(path: string, target: string): boolean {
   const clean = target.replace(/\/$/, "");
   if (clean === "" || posix.isAbsolute(clean) || posix.normalize(clean) !== clean) return false;
-  const resolved = posix.join(posix.dirname(path), clean);
+  const resolved = linkTarget(path, target);
   return resolved === "." || isSafePath(resolved);
 }

@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+import shutil
 import tempfile
 import unittest
 import urllib.error
@@ -191,12 +192,18 @@ class CopyableTest(unittest.TestCase):
         for name in ("a.py", "AGENTS.md", "b/.mcp.json"):
             (folder / "in" / name).parent.mkdir(parents=True, exist_ok=True)
             (folder / "in" / name).write_text("")
+        (folder / "in" / "b" / "to_agent").symlink_to("../.claude/settings.json")
+        (folder / "in" / "b" / "to_code").symlink_to("../a.py")
         self.assertIsNone(copyable.problem(folder / "in"))
         run_app.copy_tree(folder / "in", folder / "out")
-        self.assertEqual(sorted(path.name for path in (folder / "out").rglob("*")), ["a.py", "b"])
+        self.assertEqual(sorted(path.name for path in (folder / "out").rglob("*")), ["a.py", "b", "to_code"])
         (folder / "in" / "A.py").write_text("")
         self.assertIn("only in case", copyable.problem(folder / "in"))
         (folder / "in" / "A.py").unlink()
+        deep = folder / "in" / "/".join(["d" * 200] * 6)
+        deep.mkdir(parents=True)
+        self.assertIn("too long", copyable.problem(folder / "in"))
+        shutil.rmtree(folder / "in" / ("d" * 200))
         (folder / "in" / "link").symlink_to("/etc/passwd")
         self.assertIn("leaves the project", copyable.problem(folder / "in"))
 

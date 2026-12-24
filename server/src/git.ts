@@ -33,8 +33,12 @@ function start(gitDir: string, args: string[], signal: AbortSignal) {
     cwd: gitDir, // Windows looks for git.exe in this folder first, so it must not be the user's project
     detached: !windows, // makes a process group
   });
+  let closed = false;
   const stop = () => {
-    if (child.pid === undefined || child.exitCode !== null) return;
+    if (child.pid === undefined || closed) return;
+    // Output that nobody reads, or that a helper of git keeps open, would delay the end forever.
+    child.stdout.destroy();
+    child.stderr.destroy();
     if (windows) spawn("taskkill", ["/pid", String(child.pid), "/T", "/F"], { windowsHide: true, stdio: "ignore" }).on("error", () => child.kill());
     else {
       try {
@@ -47,7 +51,10 @@ function start(gitDir: string, args: string[], signal: AbortSignal) {
   signal.addEventListener("abort", stop, { once: true });
   child.stdin.on("error", () => {}); // git ended before it read everything. Its exit code tells why
   const ended = new Promise<number | null>((resolve, reject) => child.on("error", reject).on("close", resolve))
-    .finally(() => signal.removeEventListener("abort", stop));
+    .finally(() => {
+      closed = true;
+      signal.removeEventListener("abort", stop);
+    });
   ended.catch(() => {});
   return { child, stop, ended };
 }
@@ -114,8 +121,7 @@ export async function* readFiles(gitDir: string, files: TreeFile[], cancel?: Abo
   let buffer: Buffer = Buffer.alloc(0);
 
   async function more(): Promise<void> {
-    const { value, done } = await chunks.next();
-    signal.throwIfAborted();
+    const { value, done } = await chunks.next().finally(() => signal.throwIfAborted());
     if (done) throw new Error("git cat-file ended early");
     buffer = Buffer.concat([buffer, value]);
   }
@@ -125,7 +131,7 @@ export async function* readFiles(gitDir: string, files: TreeFile[], cancel?: Abo
       let end: number;
       while ((end = buffer.indexOf(10)) < 0) await more();
       const [oid, type, size] = buffer.subarray(0, end).toString().split(" ");
-      if (oid !== file.oid || type !== "blob" || Number(size) !== file.size) throw new Error(`git returned the wrong object for ${file.path}`);
+      if (oid !== file.oid || type !== "blob" || Number(size) !== file.size) throw new Error("git returned the wrong object");
       buffer = buffer.subarray(end + 1);
       const parts: Buffer[] = [];
       let missing = file.size + 1; // the content and a line break
