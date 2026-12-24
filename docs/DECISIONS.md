@@ -145,3 +145,43 @@ Other choices:
 
 Rejected: an `other` category (it would hide gaps in the list), and keeping the trial cards in the catalog (nobody built or
 audited those applications).
+
+## D15. Search uses the SQLite in Node.js, and the server is one file (2026-12-24)
+
+- `pipeline/build_db.py` turns valid entries into `catalog.db` with SQLite FTS5. The server only reads it, so it needs no YAML
+  parser and sends exactly the text whose length the validator checked.
+- The server uses the SQLite that is part of Node.js, so nothing native has to be installed. Its full-text search exists since
+  Node.js 22.16 and 24.0. This was found by testing in containers: 22.14 and 22.15 do not have it. Older versions get a clear message.
+- The build bundles everything into one JavaScript file, with the licenses of the bundled packages. The plugin has its own copy
+  and starts it with `node`, so it works without npm (D11). The built files are not in git. **WP12 must decide how users get
+  them**, because a plugin installed straight from this repository would have no server.
+- The match score is the share of the query that an application covers, with rare words counting more. BM25 has no fixed scale, so
+  it cannot say that nothing fits. It only decides between equal scores. The threshold of 0.4 is a guess that WP7 tunes.
+
+Rejected: `better-sqlite3` (native code to install), a search index in plain JavaScript (the spec starts with FTS5), and `npx` in the
+plugin for now (needs npm).
+
+## D16. `use_app` reads the project from git without a checkout (2026-12-24)
+
+It fetches the pinned commit and writes the files itself. Git checks the hash of everything it receives, so the content is the
+pinned one, and no hook, filter or attribute of the project can run. `git` must be installed. Rejected: the archive from GitHub, whose
+content cannot be checked against the commit.
+
+It stops, and removes what it wrote, if a license file differs, a path or link leaves the project, two names differ only in case, or
+the project has over 20,000 files or 200 MB. **WP3 should reject projects with names that differ only in case**, because they cannot
+be copied. A target folder may contain `.git` and `.claude`, which a new project often has before its first file. Any other content
+is refused.
+
+## D17. Files that agents, editors or git load on their own are left out (2026-12-24)
+
+Following the advice in [RESEARCH.md](RESEARCH.md): `CLAUDE.md`, `AGENTS.md`, `.claude`, `.cursor`, `.mcp.json`, `.vscode` and similar are not
+copied. The answer and `ATTRIBUTION.md` list them. The same goes for a file `HEAD` that would make git take a copied folder for a
+repository, because git then runs commands from its settings. The list of names cannot be complete: new agents bring new
+names. Rejected: copying them under another name, because they are written for the original project anyway.
+
+## D18. Findings of the independent review of WP5 (2026-12-24)
+
+A separate agent tried to break the server and found 11 problems. All were fixed, and those that can be tested here have a test. The
+serious ones were: links created in an unlucky order could place a file outside the target folder, a copied folder could act as a git
+repository, a tiny repository could use up all memory, and names of files could bring instructions into the answer. The security review
+before the release (section 12.1) is still needed.

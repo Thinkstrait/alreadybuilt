@@ -21,9 +21,71 @@ jobs:
           /tmp/venv/bin/pip install -q -r pipeline/requirements.txt
           /tmp/venv/bin/python -m unittest discover -s pipeline/tests -v
           /tmp/venv/bin/python pipeline/validate.py
+          /tmp/venv/bin/python pipeline/build_db.py --out /tmp/catalog.db
       - name: Scan the full history for secrets
         run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.30.1 git /repo --redact --no-banner
       - name: Build the benchmark image
         run: docker build -q -t alreadybuilt-bench:cc-2.1.358 bench/harness
       - name: Check how plugins load (no login needed)
         run: python3 bench/harness/check_plugin_loading.py
+
+  server:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: server
+    env:
+      PYTHON: python
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r ../pipeline/requirements.txt
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+
+  # The plugin and package as a user gets them, with the trial cards as the catalog.
+  server-e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Build with the trial cards
+        run: |
+          python3 -m venv ../.venv
+          ../.venv/bin/pip install -q -r ../pipeline/requirements.txt
+          ../.venv/bin/python ../pipeline/build_db.py --draft --out "$RUNNER_TEMP/trial.db" ../schema/examples/*.yml
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/build.mjs "$RUNNER_TEMP/trial.db"
+      - name: Install in a clean container
+        run: sh e2e/clean-install.sh
+      - name: MCP Inspector
+        run: sh e2e/inspector.sh
+      - name: Second client
+        run: node e2e/second-client.mjs "$RUNNER_TEMP/trial.db"
+      - name: Claude Code loads the plugin (no login needed)
+        run: |
+          docker build -q -t alreadybuilt-bench:cc-2.1.358 ../bench/harness
+          python3 e2e/check_plugin.py

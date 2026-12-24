@@ -1,0 +1,50 @@
+// Bundles the server into one file and puts it, with the catalog, into dist/ and into the Claude Code plugin.
+//   node scripts/build.mjs [catalog.db]      without a file, the database is built from catalog/entries
+import { execFileSync } from "node:child_process";
+import { cpSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const repo = resolve(root, "..");
+const dist = join(root, "dist");
+const plugin = join(repo, "plugin", "server");
+const database = process.argv[2] && resolve(process.argv[2]);
+
+rmSync(dist, { recursive: true, force: true });
+mkdirSync(dist);
+const { metafile } = await build({
+  absWorkingDir: root,
+  entryPoints: ["src/index.ts"],
+  outfile: "dist/alreadybuilt.mjs",
+  bundle: true,
+  platform: "node",
+  format: "esm",
+  target: "node22.16",
+  banner: { js: 'import { createRequire as __createRequire } from "node:module"; const require = __createRequire(import.meta.url);' },
+  metafile: true,
+  logLevel: "warning",
+});
+
+// The licenses of bundled packages ask for their text to be kept.
+const packages = new Set(Object.keys(metafile.inputs)
+  .map((path) => path.match(/^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//)?.[1]).filter(Boolean));
+const notices = [...packages].sort().map((path) => {
+  const folder = join(root, path);
+  const { name, version, license } = JSON.parse(readFileSync(join(folder, "package.json"), "utf8"));
+  const file = readdirSync(folder).find((entry) => /^licen[cs]e/i.test(entry));
+  if (!file) throw new Error(`${name} has no license file`);
+  return `${name} ${version} (${license})\n\n${readFileSync(join(folder, file), "utf8").trim()}\n`;
+});
+writeFileSync(join(dist, "THIRD_PARTY_LICENSES.txt"), notices.join(`\n${"-".repeat(80)}\n\n`));
+copyFileSync(join(repo, "LICENSE"), join(dist, "LICENSE"));
+
+if (database) copyFileSync(database, join(dist, "catalog.db"));
+else {
+  const python = process.env.PYTHON ?? (existsSync(join(repo, ".venv/bin/python")) ? join(repo, ".venv/bin/python") : "python3");
+  execFileSync(python, [join(repo, "pipeline/build_db.py"), "--out", join(dist, "catalog.db")], { stdio: "inherit" });
+}
+rmSync(plugin, { recursive: true, force: true });
+cpSync(dist, plugin, { recursive: true });
+console.log(`Built ${dist} and ${plugin}`);
