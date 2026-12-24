@@ -12,9 +12,14 @@ composer --version
 java -version; mvn -q -v
 dotnet new console -o net > /dev/null && dotnet run --project net
 initdb -D pg > /dev/null && pg_ctl -D pg -o "-p 5599" -l pg.log -w start > /dev/null
-psql -p 5599 -d postgres -c 'select 1' > /dev/null && pg_ctl -D pg stop > /dev/null && echo "postgres ok"
-mariadb-install-db --datadir="$PWD/my" > /dev/null
+psql -p 5599 -d postgres -c 'select 1' > /dev/null
+pg_ctl -D pg stop > /dev/null
+echo "postgres ok"
+mariadb-install-db --auth-root-authentication-method=normal --datadir="$PWD/my" > /dev/null
 mariadbd --datadir="$PWD/my" --socket="$PWD/my.sock" --port=3399 > my.log 2>&1 &
 for _ in $(seq 30); do mariadb-admin --socket="$PWD/my.sock" ping > /dev/null 2>&1 && break; sleep 1; done
-mariadb --socket="$PWD/my.sock" -e 'select 1' > /dev/null && mariadb-admin --socket="$PWD/my.sock" shutdown && echo "mariadb ok"
-redis-server --port 6399 --daemonize yes > /dev/null && sleep 1 && redis-cli -p 6399 ping && redis-cli -p 6399 shutdown nosave
+mariadb -u root --socket="$PWD/my.sock" -e 'create database x' && mariadb-admin -u root --socket="$PWD/my.sock" shutdown
+echo "mariadb ok"
+redis-server --port 6399 --daemonize yes > /dev/null && sleep 1
+redis-cli -p 6399 ping
+redis-cli -p 6399 shutdown nosave
