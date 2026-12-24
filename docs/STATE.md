@@ -7,21 +7,31 @@ Last updated: 2026-12-24, at the end of WP0. A new session should be able to con
 
 | WP | State |
 | --- | --- |
-| 0 | Done except for one real measurement run (see below) |
+| 0 | Done. One setting is left for the owner (see below) |
 | 1-13 | Not started. WP1, WP2 and WP8 can start now, in parallel |
 
 ## Open
 
-**One real measurement run.** The token was added as an Actions secret on 2026-12-24, and the run had not been made when
-this was written. To finish:
+**The default branch is still `claude/project-thread-pzulcf`.** It should be `main`, and only the owner can change it in the
+repository settings. Until then, start workflows with `ref=main` and open pull requests against `main` explicitly.
 
-1. Start the "Measurement trial" workflow on `main`. It makes two small runs: one checks all recorded
-   fields, the other checks that a run stopped at the time limit still reports its tokens.
-2. If it passes, write its numbers here and mark WP0 as done. If it fails, fix `bench/harness/measure.py` first.
+## Real measurement run
 
-Until then these are **not verified with a real run**: the values in `modelUsage`, that they include subagents (only the
-documentation says so), a real tool call through the plugin's server, and whether the subscription login works in a
-container. WP8 and WP9 must not rely on them.
+[Run 51657513706](https://github.com/thinkstrait/alreadybuilt/actions/runs/51657513706) on 2026-12-24, on `main`, with the
+subscription login, Claude Code 2.1.358, `claude-opus-5-6` and low effort. All checks passed. These numbers show that the
+measurement works. They say nothing about AlreadyBuilt itself.
+
+| | Trial | Stopped at a 45-second limit |
+| --- | --- | --- |
+| Input / output | 8 / 443 | 2 / 106 |
+| Cache read / write | 50,568 / 19,768 | 14,516 / 4,223 |
+| Total tokens | 70,787 | 18,847 |
+| Estimated list price | $0.109 | $0.039 |
+
+- `modelUsage` includes subagents and `usage` does not: the Sonnet subagent's 12,385 tokens are only in `modelUsage`.
+- The plugin's MCP server was called for real with the flags from D4. The agent called `ToolSearch` as well, so Claude Code
+  may load MCP tool definitions only when needed. WP5 should check this before it measures the cost of tool definitions.
+- A run that is interrupted at the time limit still reports its tokens.
 
 ## Verified in WP0
 
@@ -33,7 +43,7 @@ container. WP8 and WP9 must not rely on them.
 | Subscription rule | `claude -p` still draws on the plan limits when signed in with a plan ([source](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan), read on 2026-12-24) |
 | `ANTHROPIC_API_KEY` | Not set. The harness refuses to run if it is |
 | Paid extra usage | Off, according to the project owner's settings page |
-| `NPM_TOKEN` | Not set. Needed in WP12 |
+| `NPM_TOKEN` | Not set and not expected (D11) |
 | Claude Code | 2.1.358, pinned (D6) |
 
 ## What each place can do
@@ -51,18 +61,17 @@ container. WP8 and WP9 must not rely on them.
 | `api.osv.dev`, `semgrep.dev` | **no** | yes |
 | GitHub search | yes, 30 requests a minute | yes, 30 a minute |
 | GitHub API for other repositories | **no** (403) | yes, limit shown as 5,000 requests an hour |
-| Claude login for `claude -p` | **no**, by design (D7) | needs the secret |
+| Claude login for `claude -p` | **no**, by design (D7) | yes, with the Actions secret |
 
 Repeat the runner column with the "Environment check" workflow.
 
 ## Tokens used
 
-WP0 made no `claude -p` calls that reached a model. Tokens used by the project's own sessions are not visible from
+WP0 used 89,634 tokens through `claude -p`, all in the run above. Tokens used by the project's own sessions are not visible from
 inside them, so they are not recorded.
 
 ## Next steps
 
-1. Run the measurement trial.
-2. Start WP1, WP2 and WP8. WP8 works in the private benchmark repository and must not open `catalog/`, `pipeline/`,
+1. Start WP1, WP2 and WP8. WP8 works in the private benchmark repository and must not open `catalog/`, `pipeline/`,
    `server/` or `plugin/` here.
-3. WP3 confirms that the pipeline runs in GitHub Actions (D8).
+2. WP3 confirms that the pipeline runs in GitHub Actions (D8).
