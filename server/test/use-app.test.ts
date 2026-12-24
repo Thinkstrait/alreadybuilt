@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { createServer } from "node:net";
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { UseAppError } from "../src/errors.ts";
@@ -93,11 +93,11 @@ test("keeps links inside the project", { skip: windows }, async () => {
 });
 
 for (const [name, path, spec, message] of [
-  ["link-out", "link", { mode: "120000", content: "../../secret" }, /symbolic link "link" points outside/],
+  ["link-out", "link", { mode: "120000", content: "../../secret" }, /symbolic link points outside/],
   ["link-absolute", "link", { mode: "120000", content: "/etc/passwd" }, /points outside/],
   ["dot-git", ".git/hooks/post-checkout", { mode: "100755", content: "#!/bin/sh\ntouch /tmp/owned" }, /unsafe path/],
   ["dot-dot", "../escape.txt", { content: "x" }, /unsafe path/],
-  ["huge-link", "link", { mode: "120000", content: "x".repeat(5000) }, /not a valid symbolic link/],
+  ["huge-link", "link", { mode: "120000", content: "x".repeat(5000) }, /symbolic link that is not valid/],
   ["backslash", "..\\escape.txt", { content: "x" }, /unsafe path/],
 ] as const) {
   test(`stops and leaves nothing behind: ${name}`, async () => {
@@ -180,6 +180,10 @@ test("refuses a target inside .git, and explains a leftover from an interrupted 
   const app = makeApp("odd-target", {});
   mkdirSync(join(parent, ".git", "hooks"), { recursive: true });
   await refuses(useApp(app, join(parent, ".git", "hooks")), /inside a \.git folder/);
+  if (!windows) {
+    symlinkSync(join(".git", "hooks"), join(parent, "alias"));
+    await refuses(useApp(app, join(parent, "alias", "new")), /inside a \.git folder/);
+  }
   mkdirSync(join(parent, "app", ".alreadybuilt-abc"), { recursive: true });
   await refuses(useApp(app, join(parent, "app")), /left over from a copy.*delete it/);
 });
@@ -224,4 +228,46 @@ test("stopping the server during a copy removes what was written", { skip: windo
   for await (const chunk of child.stdout) output += chunk;
   assert.match(output, /cancelled/i);
   assert.deepEqual(readdirSync(parent), []);
+});
+
+test("a write that fails while git still has output ends the copy", { timeout: 20_000 }, async () => {
+  const parent = tempDir();
+  // 200 characters are allowed, but they are 600 bytes, or a path that is too long on Windows.
+  const app = makeApp("failed-write", { [`a/${"\u6f22".repeat(200)}/${"\u6f22".repeat(200)}`]: "x", "b.bin": "y".repeat(5_000_000) });
+  if (process.platform === "linux") await refuses(useApp(app, join(parent, "app")), /ENAMETOOLONG/);
+  const wrong = { path: "LICENSE", sha256: "0".repeat(64) };
+  await refuses(useApp({ ...app, license_files: [wrong, { ...wrong, path: "b.bin" }] }, join(parent, "app")), /is not the one/);
+  assert.deepEqual(readdirSync(parent), []);
+});
+
+test("very long names are refused quickly", { timeout: 20_000 }, async () => {
+  const parent = tempDir();
+  await refuses(useApp(makeApp("long-name", { [`${" ".repeat(400_000)}x`]: "x" }), join(parent, "app")), /unsafe path/);
+  assert.deepEqual(readdirSync(parent), []);
+});
+
+test("leaves out links that lead to agent settings", { skip: windows }, async () => {
+  const dir = tempDir();
+  mkdirSync(join(dir, ".claude"));
+  const { files, skipped } = await useApp(makeApp("settings-link", {
+    "config/dev.json": { mode: "120000", content: "../.claude/settings.json" },
+  }), dir);
+  assert.deepEqual([files, skipped], [1, ["config/dev.json"]]);
+  assert.equal(existsSync(join(dir, "config/dev.json")), false);
+});
+
+test("a cancel does not wait for a helper that outlives git", { skip: windows, timeout: 15_000 }, async () => {
+  const bin = tempDir();
+  writeFileSync(join(bin, "git"), "#!/bin/sh\nsleep 30 &\nexit 1\n");
+  chmodSync(join(bin, "git"), 0o755);
+  const app = makeApp("outlived", {});
+  const { PATH } = process.env;
+  const started = Date.now();
+  try {
+    process.env.PATH = `${bin}:${PATH}`;
+    await refuses(useApp(app, join(tempDir(), "app"), AbortSignal.timeout(500)), /cancelled/);
+  } finally {
+    process.env.PATH = PATH;
+  }
+  assert.ok(Date.now() - started < 10_000);
 });

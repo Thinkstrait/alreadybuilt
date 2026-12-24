@@ -1,13 +1,13 @@
 // Copies the pinned commit of an application into a folder. Runs none of its code.
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { chmod, lstat, mkdir, mkdtemp, readdir, rename, rm, rmdir, symlink, writeFile } from "node:fs/promises";
+import { chmod, lstat, mkdir, mkdtemp, readdir, realpath, rename, rm, rmdir, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, resolve, sep } from "node:path";
 import type { App } from "./catalog.ts";
 import { UseAppError } from "./errors.ts";
 import { fetchCommit, listFiles, readFiles, type TreeFile } from "./git.ts";
-import { agentPath, fold, foldPath, isSafeLink, isSafePath, shown } from "./paths.ts";
+import { agentPath, fold, foldPath, isSafeLink, isSafePath, linkTarget, shown } from "./paths.ts";
 
 const ATTRIBUTION = "ATTRIBUTION.md";
 const MAX_FILES = 20_000;
@@ -66,15 +66,19 @@ function plan(all: TreeFile[]) {
   const skipped = new Set<string>();
   const names = new Set<string>(), folders = new Set<string>();
   for (const { path } of all) {
-    if (!isSafePath(path)) throw new UseAppError(`Stopped: the project has an unsafe path, "${shown(path)}".`);
+    if (!isSafePath(path)) throw new UseAppError("Stopped: the project has an unsafe path.", path);
     const name = foldPath(path);
     // Such a file could replace another one, or a link could take the place of a folder that is written to.
-    if (names.has(name)) throw new UseAppError(`Stopped: the project has two files that some systems treat as one, "${shown(path)}".`);
+    if (names.has(name)) throw new UseAppError("Stopped: the project has two files that some systems treat as one.", path);
     names.add(name);
-    for (let end = name.lastIndexOf("/"); end > 0; end = name.lastIndexOf("/", end - 1)) folders.add(name.slice(0, end));
+    for (let end = name.lastIndexOf("/"); end > 0; end = name.lastIndexOf("/", end - 1)) {
+      const folder = name.slice(0, end);
+      if (folders.has(folder)) break; // and so are the folders above it
+      folders.add(folder);
+    }
   }
   for (const name of names) {
-    if (folders.has(name)) throw new UseAppError(`Stopped: the project has a file and a folder with the same name, "${shown(name)}".`);
+    if (folders.has(name)) throw new UseAppError("Stopped: the project has a file and a folder with the same name.", name);
   }
   // Git treats any folder with these as a repository and runs commands from its settings, for example on `git status`.
   const isGitHead = (name: string) => {
@@ -91,7 +95,7 @@ function plan(all: TreeFile[]) {
   }
   if (files.reduce((sum, file) => sum + file.size, 0) > MAX_BYTES) throw new UseAppError("Stopped: the project is larger than this tool allows.");
   const long = links.find((link) => link.size > MAX_LINK_BYTES);
-  if (long) throw new UseAppError(`Stopped: "${shown(long.path)}" is not a valid symbolic link.`);
+  if (long) throw new UseAppError("Stopped: the project has a symbolic link that is not valid.", long.path);
   return { files, links, missing, skipped: [...skipped] };
 }
 
@@ -131,7 +135,12 @@ function attribution(app: App, skipped: string[], original: string | undefined):
 export async function useApp(app: App, targetDir: string, signal?: AbortSignal): Promise<Copied> {
   if (!isAbsolute(targetDir)) throw new UseAppError("target_dir must be an absolute path.");
   const dir = resolve(targetDir);
-  if (dir.split(sep).some((part) => fold(part) === ".git")) throw new UseAppError("target_dir must not be inside a .git folder.");
+  let existing = dir;
+  while (!existsSync(existing) && existing !== dirname(existing)) existing = dirname(existing);
+  const real = await realpath(existing).catch(() => existing); // the path may go through a link
+  if ([dir, real].some((path) => path.split(sep).some((part) => fold(part) === ".git"))) {
+    throw new UseAppError("target_dir must not be inside a .git folder.");
+  }
   const gitDir = await mkdtemp(join(tmpdir(), "alreadybuilt-")).catch((error: NodeJS.ErrnoException) => {
     throw new UseAppError(`Cannot create a temporary folder in ${tmpdir()}: ${error.code}.`);
   });
@@ -150,9 +159,10 @@ export async function useApp(app: App, targetDir: string, signal?: AbortSignal):
     for await (const [file, data] of readFiles(gitDir, links, signal)) {
       const target = data.toString("utf8");
       if (!isSafeLink(file.path, target)) {
-        throw new UseAppError(`Stopped: the symbolic link "${shown(file.path)}" points outside the project.`);
+        throw new UseAppError("Stopped: a symbolic link points outside the project.", file.path);
       }
       if (fold(file.path) === fold(ATTRIBUTION)) missing.push(file.path); // replaced by our own file
+      else if (agentPath(linkTarget(file.path, target))) skipped.push(file.path); // could lead to the user's own agent settings
       else targets.push([file.path, target]);
     }
 
@@ -187,7 +197,7 @@ export async function useApp(app: App, targetDir: string, signal?: AbortSignal):
       moved.push(name);
     }
     await rmdir(staging);
-    return { dir, files: files.length + links.length, skipped, missing };
+    return { dir, files: files.length + targets.length, skipped, missing };
   } catch (error) {
     for (const name of moved) await rm(join(dir, name), { recursive: true, force: true });
     if (staging) await rm(staging, { recursive: true, force: true });
