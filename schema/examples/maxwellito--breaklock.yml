@@ -1,0 +1,62 @@
+schema_version: 1
+id: maxwellito--breaklock
+name: BreakLock
+description: Browser puzzle game where the player guesses a phone unlock pattern.
+category: game
+keywords: [puzzle, guessing game, pattern lock, mastermind, brain teaser, mobile game, logic]
+stack: [javascript, sass, webpack]
+app_type: game
+features:
+  - text: Draw a pattern on nine dots and get hints about it
+    evidence: [src/controllers/lock/lock.ctrl.js, src/models/pattern.js]
+  - text: Practice, ten tries and one minute modes
+    evidence: [src/controllers/game/game.ctrl.js, src/config.js]
+  - text: Three levels with four, five or six dots
+    evidence: [src/config.js, src/controllers/menu/menu.ctrl.js]
+  - text: List of earlier attempts with their hints
+    evidence: [src/controllers/history/history.ctrl.js, src/utils/patternSVG.js]
+  - text: Share a link to the game
+    evidence: [src/utils/share.js, src/controllers/summary/summary.ctrl.js]
+  - text: Works offline and can be installed
+    evidence: [service-worker.js, manifest.json]
+not_included: [Saved scores or leaderboard, Play against others, Sound, Accounts]
+good_for: A small browser game for phones or a similar logic puzzle
+not_for: Games with levels, graphics engines or several players
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, fa, fr, it, pt-BR, ru, zh, zh-TW]
+size: {files: 44, loc: 3174, tokens: 34656}
+requires: [node 24, python 3]
+setup: [npm install]
+build: npm run build
+run: ln -sfn public breaklock && python3 -m http.server 8000
+test: null
+port: 8000
+open: /breaklock/
+env_required: []
+config_files: []
+structure:
+  - {path: src/controllers, role: One folder for each part of the screen}
+  - {path: src/models/pattern.js, role: Pattern and comparison rules}
+  - {path: src/config.js, role: 'Levels, modes and links'}
+  - {path: src/l10n, role: Translations}
+  - {path: src/build, role: Build script}
+  - {path: index.html, role: Page and instructions}
+customize:
+  - {what: Levels and modes, where: src/config.js}
+  - {what: Colors, where: src/_variables.scss}
+  - {what: Texts and languages, where: src/l10n}
+  - {what: Icon and name, where: manifest.json}
+  - {what: Base path of the site, where: index.html}
+known_issues: [Traditional Chinese is built but missing from the language menu.]
+source: https://github.com/maxwellito/breaklock
+commit: "8dedd3baccc051928b09605db5cb8dae3702d2f3"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "330f2763396619afc067804b003b654176276104e37ddd58c7224e8d9fa04b35"}
+copyright: Copyright (c) 2017 maxwellito
+stars: 335
+last_upstream_commit: "2026-10-21"

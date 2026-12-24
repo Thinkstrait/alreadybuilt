@@ -15,6 +15,12 @@ jobs:
           persist-credentials: false
       - name: Unit tests
         run: python3 -m unittest discover -s bench/tests -v
+      - name: Catalog format and entries
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q -r pipeline/requirements.txt
+          /tmp/venv/bin/python -m unittest discover -s pipeline/tests -v
+          /tmp/venv/bin/python pipeline/validate.py
       - name: Scan the full history for secrets
         run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.30.1 git /repo --redact --no-banner
       - name: Build the benchmark image

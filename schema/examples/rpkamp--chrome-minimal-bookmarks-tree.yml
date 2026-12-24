@@ -1,0 +1,61 @@
+schema_version: 1
+id: rpkamp--chrome-minimal-bookmarks-tree
+name: Minimal Bookmarks Tree
+description: Chrome extension that shows all bookmarks as a folder tree in a toolbar popup.
+category: bookmark-manager
+keywords: [bookmarks, favorites, folder tree, toolbar, saved links]
+stack: [typescript, sass, webpack]
+app_type: extension
+features:
+  - text: Browse bookmarks as a tree that remembers open folders
+    evidence: [src/browser_action/TreeRenderer.ts, src/browser_action/PersistentSet.ts]
+  - text: Search bookmarks from the address bar
+    evidence: [src/background/OmniboxSuggester.ts]
+  - text: Edit, delete and open bookmarks from a context menu
+    evidence: [src/browser_action/ContextMenuFactory.ts]
+  - text: Move bookmarks by dragging
+    evidence: [src/browser_action/drag_drop.ts]
+  - text: Choose where a click opens a bookmark
+    evidence: [src/browser_action/ClickHandler.ts, src/options/options.html]
+  - text: Light and dark theme, popup size and icon
+    evidence: [src/options/index.ts, src/browser_action/styles/dark.scss]
+not_included: [Adding bookmarks or folders, Search inside the popup, Tags and notes, Firefox version]
+good_for: A compact view of the bookmarks that Chrome already has
+not_for: Storing links outside the browser or sharing them
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [de, en, nl]
+size: {files: 51, loc: 2423, tokens: 30667}
+requires: [node 20, make]
+setup: [npm install]
+build: make build-dev
+run: null
+test: make test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/browser_action, role: The popup}
+  - {path: src/background, role: Address bar search}
+  - {path: src/options, role: Settings page}
+  - {path: src/common, role: 'Settings, translation and opening links'}
+  - {path: src/manifest.json, role: Permissions and entry points}
+customize:
+  - {what: Name and permissions, where: src/manifest.json}
+  - {what: Colors, where: src/browser_action/styles}
+  - {what: Default settings, where: src/common/settings/SettingsFactory.ts}
+  - {what: Texts, where: src/_locales}
+  - {what: Menu entries, where: src/browser_action/ContextMenuFactory.ts}
+known_issues: ['package.json says MIT, but the license file is BSD-2-Clause.']
+source: https://github.com/rpkamp/chrome-minimal-bookmarks-tree
+commit: "33daf6d4e748c51ad37b8c8d3f2a1f9776a4b7ea"
+main_language: typescript
+license: BSD-2-Clause
+license_files:
+  - {path: LICENSE.txt, sha256: "353ccb29c270f911e8400538bcd05a524228efa241f49c06b281ddb7e1d0d27c"}
+copyright: Copyright (c) 2015, Rémon van de Kamp
+stars: 41
+last_upstream_commit: "2026-08-27"

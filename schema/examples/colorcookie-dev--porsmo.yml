@@ -1,0 +1,60 @@
+schema_version: 1
+id: colorcookie-dev--porsmo
+name: Porsmo
+description: Pomodoro timer, countdown and stopwatch for the terminal.
+category: time-tracking
+keywords: [pomodoro, timer, countdown, stopwatch, focus, break, productivity]
+stack: [rust, clap, crossterm]
+app_type: cli
+features:
+  - text: Pomodoro with work, break and long break sessions
+    evidence: [src/main.rs]
+  - text: Short, long and custom session lengths
+    evidence: [src/cli.rs]
+  - text: Countdown to a given duration that keeps counting after the end
+    evidence: [src/main.rs, src/format.rs]
+  - text: Stopwatch
+    evidence: [src/main.rs, src/clock.rs]
+  - text: Pause, resume, skip and reset with single keys
+    evidence: [src/main.rs]
+  - text: Sound when a session ends
+    evidence: [src/main.rs]
+not_included: [Saved history or statistics, Task names for sessions, Desktop notifications, Configuration file]
+good_for: People who work in a terminal and want a simple focus timer
+not_for: Timesheets, reports or billing by hours
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 6, loc: 771, tokens: 10242}
+requires: [rust, alsa development files on linux]
+setup: [cargo fetch]
+build: cargo build --release
+run: cargo run --release
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'Timer loops, keys and screen output'}
+  - {path: src/cli.rs, role: Commands and arguments}
+  - {path: src/clock.rs, role: Clock that can pause}
+  - {path: src/format.rs, role: Reading and writing durations}
+  - {path: src/terminal.rs, role: Terminal setup and colors}
+customize:
+  - {what: Default session lengths, where: src/main.rs}
+  - {what: Commands, where: src/cli.rs}
+  - {what: Colors, where: src/terminal.rs}
+  - {what: Sound, where: src/notify_end.wav}
+known_issues: [The timer and pomodoro modes stop with an error if there is no sound device.]
+source: https://github.com/ColorCookie-dev/porsmo
+commit: "426fe6c2db9fdc94337eaf8bfc5fbfc948bf5052"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "790d0f459f77296ff9e9a3ea236209a65e571b1f9d554ab8d1233a115634c1c9"}
+copyright: Copyright (c) 2022 Color Cookie
+stars: 85
+last_upstream_commit: "2026-01-03"

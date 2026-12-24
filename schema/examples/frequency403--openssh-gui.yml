@@ -1,0 +1,62 @@
+schema_version: 1
+id: frequency403--openssh-gui
+name: OpenSSH GUI
+description: Desktop app for creating and managing SSH keys and known hosts.
+category: security-tool
+keywords: [ssh key, key manager, known hosts, passphrase, server access, remote login, sysadmin]
+stack: [c#, dotnet, avalonia, reactiveui]
+app_type: desktop
+features:
+  - text: List the SSH keys found in chosen folders
+    evidence: [OpenSSH_GUI.Core/Lib/Misc/DirectoryCrawler.cs, OpenSSH_GUI/Views/MainWindow.axaml]
+  - text: Create RSA, ECDSA and ED25519 keys
+    evidence: [OpenSSH_GUI.Core/Services/SshKeyGenerator.cs, OpenSSH_GUI/ViewModels/AddKeyWindowViewModel.cs]
+  - text: Convert keys between OpenSSH and PuTTY formats
+    evidence: [OpenSSH_GUI.Core/Services/SshKeyManager.cs]
+  - text: Rename and delete keys and change their passphrase
+    evidence: [OpenSSH_GUI.Core/Services/SshKeyManager.cs]
+  - text: Edit known_hosts and authorized_keys
+    evidence: [OpenSSH_GUI/ViewModels/EditKnownHostsWindowViewModel.cs, OpenSSH_GUI/ViewModels/EditAuthorizedKeysViewModel.cs]
+  - text: Connect to a server and edit the same files there
+    evidence: [OpenSSH_GUI.Core/Services/ServerConnectionService.cs, OpenSSH_GUI.Core/Lib/Misc/ServerConnection.cs]
+  - text: Read hosts from the SSH configuration file
+    evidence: [OpenSSH_GUI.SshConfig/Parsers/SshConfigParser.cs]
+not_included: [Terminal sessions, File transfer, Editing the SSH configuration file, SSH agent support]
+good_for: People who manage SSH keys and prefer windows over commands
+not_for: A terminal client or central key management for a company
+data_model: [SshKeyFile, KnownHost, AuthorizedKey]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, de]
+size: {files: 171, loc: 14680, tokens: 253660}
+requires: [dotnet 10]
+setup: [dotnet restore OpenSSH_GUI.slnx]
+build: dotnet build OpenSSH_GUI.slnx
+run: dotnet run --project OpenSSH_GUI
+test: dotnet test OpenSSH_GUI.slnx
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: OpenSSH_GUI, role: 'Windows, view models and startup'}
+  - {path: OpenSSH_GUI.Core, role: 'Keys, server connections and settings'}
+  - {path: OpenSSH_GUI.SshConfig, role: Reader for SSH configuration files}
+  - {path: OpenSSH_GUI.Dialogs, role: Message and password dialogs}
+  - {path: OpenSSH_GUI.Tests, role: Tests}
+customize:
+  - {what: Colors, where: OpenSSH_GUI/Resources/Styles}
+  - {what: Texts and languages, where: OpenSSH_GUI/Resources/StringsAndTexts.resx}
+  - {what: Default settings, where: OpenSSH_GUI.Core/Configuration/ApplicationConfiguration.cs}
+  - {what: Icons, where: images}
+known_issues: []
+source: https://github.com/frequency403/OpenSSH-GUI
+commit: "4579c5d8b6df0684873c9f8123eeb94333770bb5"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "04765b5ced4962532281a4c40754d25380df5e89e49bf3f0ea9054f05a6ee34a"}
+copyright: Copyright (c) 2024 Oliver Schantz
+stars: 62
+last_upstream_commit: "2026-11-10"

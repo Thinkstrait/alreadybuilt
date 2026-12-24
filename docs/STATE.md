@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-24, at the end of WP1. A new session should be able to continue from this file and
+Last updated: 2026-12-24, at the end of WP2. A new session should be able to continue from this file and
 [SPEC.md](SPEC.md). [DECISIONS.md](DECISIONS.md) wins where it differs from the spec.
 
 ## Work packages
@@ -9,8 +9,9 @@ Last updated: 2026-12-24, at the end of WP1. A new session should be able to con
 | --- | --- |
 | 0 | Done. One setting is left for the owner (see below) |
 | 1 | Done. See [RESEARCH.md](RESEARCH.md), which ends with input for WP3, WP5, WP7, WP9, WP11 and WP12 |
-| 2, 8 | Started in parallel with WP1. Their own updates give their state |
-| 3-7, 9-13 | Not started |
+| 2 | Done. Format, 79 categories, validator and 10 trial cards. See [schema/README.md](../schema/README.md) and D14 |
+| 8 | Started. Its own update gives its state |
+| 3-7, 9-13 | Not started. WP3 and WP5 can start now |
 
 ## Open
 
@@ -75,8 +76,19 @@ Repeat the runner column with the "Environment check" workflow.
 WP0 used 89,634 tokens through `claude -p`, all in the run above. Tokens used by the project's own sessions are not visible from
 inside them, so they are not recorded.
 
+## Notes from WP2 for the next packages
+
+- **WP3:** the recipe fields (`setup`, `build`, `run`, `open` and so on) are written by the pipeline from what worked. The date
+  of the last push on GitHub is not the date of the last commit on the default branch, so check the commit for the freshness
+  rule. Measure `size` with `pipeline/source_size.py`.
+- **WP3:** at least one trial project needs internet access at startup, and one needs a sound device. Both would fail in the
+  containers of section 6.5.
+- **WP4:** use `entries.writer_schema`, then `pipeline/validate.py`. The schema has not been sent to Claude yet.
+- **WP5:** token limits are checked with an estimate. One trial card is at the limit of 120 for search, so measure real responses.
+- A cloud session can clone public GitHub repositories with `git`, although it cannot use the GitHub API for them.
+
 ## Next steps
 
-1. Continue WP2 and WP8. WP8 works in the private benchmark repository and must not open `catalog/`, `pipeline/`,
+1. Start WP3 and WP5, and continue WP8. WP8 works in the private benchmark repository and must not open `catalog/`, `pipeline/`,
    `server/` or `plugin/` here.
 2. WP3 confirms that the pipeline runs in GitHub Actions (D8).
