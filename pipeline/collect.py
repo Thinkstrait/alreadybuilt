@@ -18,6 +18,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -41,6 +42,7 @@ RULES = Path(__file__).parent / "rules"
 GITLEAKS = "zricethezav/gitleaks:v8.30.1"
 SEMGREP = "semgrep/semgrep:1.189.0"
 OSV = "ghcr.io/google/osv-scanner:v2.8.1"
+EXPLOITED = "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
 SCANCODE = "alreadybuilt-scancode"
 # Public files say only that the security check failed. Details would point attackers to a weak spot.
 QUIET = {"security_secret", "security_malware", "security_injection"}
@@ -192,6 +194,24 @@ def scan_license(root):
     return scan(SCANCODE, command, root, 900)
 
 
+def exploit_data(critical):
+    """EPSS scores (first.org) and CISA's list of attacked vulnerabilities, for the critical ones that were found."""
+    names = sorted({name for item in critical.values() for name in item})
+    if not names:
+        return {}, ()
+    scores = {}
+    try:
+        for start in range(0, len(names), 50):
+            url = "https://api.first.org/data/v1/epss?cve=" + ",".join(names[start:start + 50])
+            with urllib.request.urlopen(url, timeout=60) as response:
+                scores |= {row["cve"]: float(row["epss"]) for row in json.load(response)["data"]}
+        with urllib.request.urlopen(EXPLOITED, timeout=60) as response:
+            exploited = {row["cveID"] for row in json.load(response)["vulnerabilities"]}
+    except (OSError, ValueError, KeyError) as error:
+        raise NotNow(f"no data about exploits: {error}") from error
+    return scores, exploited
+
+
 def static_check(key, candidate, folder, today=None):
     """Everything that can be decided without running the application."""
     today = today or date.today()
@@ -221,7 +241,7 @@ def static_check(key, candidate, folder, today=None):
     # A scanner that reports nothing at all did not work. That must never look like a clean result.
     if not isinstance(reports[0], list) or "results" not in reports[2]:
         raise NotNow("a scanner gave no report")
-    problem, security = security_check.check(root, *reports)
+    problem, security = security_check.check(root, *reports, *exploit_data(security_check.vulnerabilities(reports[1])[0]))
     if problem and problem[0] in QUIET:
         say(f"{key}: the security check failed")
         return {**facts, **rejected("security", "did not pass the security check")}
@@ -345,6 +365,8 @@ def notes(static, written, result):
         found.append(f"The page loads files from {', '.join(facts['blocked_hosts'][:4])}")
     if (test := result.get("test")) and not test["passed"]:
         found.append("The tests did not pass in the check without internet")
+    if static["security"]["critical"]:
+        found.append("Packages with a critical vulnerability: " + ", ".join(static["security"]["critical"][:4]))
     if static["security"]["install_scripts"]:
         found.append("Runs scripts during installation: " + "; ".join(static["security"]["install_scripts"][:3]))
     return found

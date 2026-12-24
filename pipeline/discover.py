@@ -35,7 +35,7 @@ NOT_APP_TEXT = re.compile(
     r"plugin|client)|sdk|api wrapper|wrapper (for|around)|ui kit|component library|npm package|framework for|"
     r"plugin for|package for|middleware|source code (for|of) (the|my) (book|article|blog post|video|talk))\b", re.I)
 
-NOT_APP_TOPICS = re.compile(r"^(library|libraries|sdk|templates?|boilerplate|starter|starter-kit|awesome|awesome-list|tutorial|npm-package|ui-kit|"
+NOT_APP_TOPICS = re.compile(r"^(?!web-components?$|hacktoberfest)(library|libraries|sdk|templates?|boilerplate|starter|starter-kit|awesome|awesome-list|tutorial|npm-package|ui-kit|"
                             r"[\w-]+-(library|package|component|components|sdk|template|boilerplate|starter|theme))$")
 
 

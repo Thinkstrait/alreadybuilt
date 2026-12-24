@@ -11,6 +11,7 @@ from pathlib import Path
 from source_size import CODE, SKIPPED_FOLDERS
 
 CRITICAL = 9.0
+MIN_EPSS = 0.1
 DEVELOPMENT = {"dev", "test", "development", "dev-dependencies", "build"}
 # Fake keys are normal in these places. Only keys in the application itself count as leaked.
 SAMPLE_PATH = re.compile(r"(^|/)(__tests__|__mocks__|e2e|spec|tests?|testing|testdata|fixtures?|mocks?|examples?|samples?|docs?|"
@@ -52,20 +53,37 @@ def secret_findings(report):
 
 
 def vulnerabilities(report):
-    """(number of critical ones in packages that the running application uses, packages scanned with any problem)."""
-    critical, affected = set(), set()
+    """({(package, id): CVE numbers} of critical ones in packages that the running application uses, number of affected packages).
+
+    Packages that are malware themselves (MAL ids) count wherever they are used.
+    """
+    critical, affected = {}, set()
     for result in (report or {}).get("results") or []:
         for package in result["packages"]:
             name = f"{package['package']['ecosystem']}/{package['package']['name']}"
             if package.get("groups"):
                 affected.add(name)
+            for group in package.get("groups") or []:
+                if any(name_.startswith("MAL-") for name_ in group["ids"]):
+                    critical[name, min(group["ids"])] = []
             groups = {group.lower() for group in package.get("dependency_groups") or []}
             if groups and groups <= DEVELOPMENT:
                 continue
             for group in package.get("groups") or []:
                 if float(group.get("max_severity") or 0) >= CRITICAL:
-                    critical.add((name, min(group["ids"])))
-    return sorted(critical), len(affected)
+                    names = {*group["ids"], *(group.get("aliases") or [])}
+                    critical[name, min(group["ids"])] = sorted(item for item in names if item.startswith("CVE-"))
+    return critical, len(affected)
+
+
+def exploitable(critical, scores, exploited):
+    """The critical ones that are a real danger: attacked already (CISA's list) or likely to be (EPSS score of 10% or more).
+
+    Many old packages have a critical entry that nobody can use, so the severity alone would reject a large part of all projects.
+    Without a CVE number there is no score, and then the severity decides.
+    """
+    return sorted(key for key, names in critical.items()
+                  if not names or any(name in exploited or scores.get(name, 0) >= MIN_EPSS for name in names))
 
 
 def text_files(root):
@@ -83,10 +101,9 @@ def text_files(root):
 
 def hidden_text(text):
     """Characters that a person does not see but a model reads: tag characters, and direction changes in code."""
-    if any(0xE0020 <= ord(char) <= 0xE007E for char in text):
-        # The flags of England, Scotland and Wales are the one normal use.
-        if re.search("[\U000E0020-\U000E007E]{8,}", text) or not re.search("\U0001F3F4[\U000E0020-\U000E007F]", text):
-            return True
+    # Short runs are flags of regions or leftovers of an editor. A message needs more, and different, letters.
+    if any(len(set(run)) > 3 for run in re.findall("[\U000E0020-\U000E007E]{8,}", text)):
+        return True
     # Minified libraries contain these characters as data, so only lines that a person could read count.
     if any(re.search("[\u202a-\u202e\u2066-\u2069][^\n]*[;{}()=]", line) for line in text.splitlines() if len(line) < 500):
         return True
@@ -134,18 +151,18 @@ def clean(text, limit):
     return text if len(text) <= limit else text[:limit] + "\n[cut]"
 
 
-def check(root, gitleaks, osv, semgrep):
+def check(root, gitleaks, osv, semgrep, scores=None, exploited=()):
     """Returns (problem, facts). problem is None or (code, detail). Details name rules and never the found text."""
     secrets = secret_findings(gitleaks)
     critical, affected = vulnerabilities(osv)
     texts, scripts = text_findings(root)
     malware = code_findings(semgrep)
-    facts = {"critical_vulns": len(critical), "critical": [f"{name} {vuln}" for name, vuln in critical[:10]],
+    facts = {"critical_vulns": len(critical), "critical": [f"{name} {vuln}" for name, vuln in sorted(critical)[:10]],
              "affected_packages": affected, "install_scripts": scripts[:10]}
     for code, findings in (("security_secret", secrets), ("security_malware", malware), ("security_injection", texts)):
         if findings:
             rules = sorted({rule for rule, _ in findings})
             return (code, f"{len(findings)} findings: {', '.join(rules)}"), {**facts, "paths": [path for _, path in findings][:10]}
-    if critical:
-        return ("security_vulnerable", f"{len(critical)} critical vulnerabilities, first: {facts['critical'][0]}"), facts
+    if dangerous := exploitable(critical, scores or {}, exploited):
+        return ("security_vulnerable", f"{len(dangerous)} critical vulnerabilities that are likely to be attacked, first: {' '.join(dangerous[0])}"), facts
     return None, facts

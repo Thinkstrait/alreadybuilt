@@ -21,7 +21,7 @@ on:
       save_to: {description: "Branch claude/... that gets the results", default: ""}
 permissions:
   contents: read
-concurrency: collect
+concurrency: collect-${{ github.event_name }}
 jobs:
   discover:
     if: github.event_name == 'workflow_dispatch'
