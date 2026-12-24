@@ -28,6 +28,8 @@ class BuildDb(unittest.TestCase):
         self.assertTrue(search.startswith("id: adhocore--go-urlsh\nname: urlsh\n"))
         self.assertIn("not_included:", decide)
         self.assertIn("license: MIT", decide)
+        self.assertIn("Redirect short links and count the hits", decide)
+        self.assertNotIn("controller/", decide)
         self.assertIn("customize:", adapt)
         self.assertNotIn("commit", search + decide + adapt)
         self.assertEqual(len(commit), 40)

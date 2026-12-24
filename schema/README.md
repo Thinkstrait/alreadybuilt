@@ -26,8 +26,8 @@ python3 pipeline/validate.py --draft entry.yml                 # before the appl
 
 Beyond the schema, the validator checks:
 
-- the token limit of each tier (120, 600 and 1,000). Tokens are estimated as characters divided by 2.7. The real count
-  needs the API, so WP5 has to measure the real responses;
+- the token limit of each tier (120, 600 and 850). Tokens are estimated as characters divided by 2.7. Measured
+  responses are in [STATE.md](../docs/STATE.md);
 - that the text has no marketing words, markup, links, invisible characters or obvious instructions to the reader, and looks
   like English. These are simple patterns, and the audit in WP4 still has to read the text;
 - that commands do not use `curl`, `wget`, `sudo` and similar. This catches mistakes. It does not make a command safe, so
