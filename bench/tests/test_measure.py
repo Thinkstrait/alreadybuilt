@@ -70,7 +70,7 @@ class Parse(unittest.TestCase):
 class Command(unittest.TestCase):
     def build(self, **kw):
         args = argparse.Namespace(**{"no_token": False, "plugin": None, "mcp_config": None, "image": "i",
-                                     "model": "m", "effort": "high", "run_cap": 1.0, "no_strict": False, **kw})
+                                     "model": "m", "effort": "high", "run_cap": 1.0, "no_strict": False, "tools": None, **kw})
         with mock.patch.dict("os.environ", {measure.TOKEN_VAR: "sk-secret"}):
             return measure.command(args, "n", "/w")
 

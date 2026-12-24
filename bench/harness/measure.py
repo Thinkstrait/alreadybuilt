@@ -144,6 +144,8 @@ def command(args, name, workdir):
         cmd += ["--mcp-config", "/opt/mcp.json"]
     if args.plugin:
         cmd += ["--plugin-dir", "/opt/plugin"]
+    if args.tools is not None:
+        cmd += ["--tools", args.tools]
     return cmd
 
 
@@ -187,6 +189,7 @@ def main():
         p.add_argument("--plugin")
         p.add_argument("--mcp-config")
         p.add_argument("--no-strict", action="store_true", help="leave out --strict-mcp-config")
+        p.add_argument("--tools", help="allow only these built-in tools, such as Read,Edit. MCP tools are not affected")
         p.add_argument("--image", default=IMAGE)
         p.add_argument("--run-cap", type=float, default=5.0)
         p.add_argument("--timeout", type=int, default=3600)

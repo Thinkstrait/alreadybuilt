@@ -15,3 +15,4 @@ where the project differs from the spec, and it wins where the two differ.
 Checks: `python3 -m unittest discover -s bench/tests`. For the catalog and pipeline also install `pipeline/requirements.txt`
 and run `python3 -m unittest discover -s pipeline/tests` and `python3 pipeline/validate.py`. CI also needs Docker, see
 `.github/workflows/ci.yml`.
+For the server: `cd server && npm ci && npm run build && npm run typecheck && npm test`.

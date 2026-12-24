@@ -8,6 +8,12 @@
 name: Measurement trial
 on:
   workflow_dispatch:
+    inputs:
+      what:
+        description: "trial: does the measurement work. plugin: five real requests with the plugin, and its token use"
+        type: choice
+        options: [trial, plugin]
+        default: trial
 permissions:
   contents: read
 concurrency: measurement-trial
@@ -15,13 +21,14 @@ jobs:
   trial:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - run: docker build -q -t alreadybuilt-bench:cc-2.1.358 bench/harness
       - name: Run Claude once
+        if: inputs.what == 'trial'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: >-
@@ -29,9 +36,10 @@ jobs:
           --effort low --run-cap 1 --timeout 600
           --plugin bench/harness/probe-plugin --mcp-config bench/harness/probe-mcp.json
       - name: Check the numbers
+        if: inputs.what == 'trial'
         run: python3 bench/harness/check_trial.py "$RUNNER_TEMP/trial"
       - name: Stop a run at the time limit
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && inputs.what == 'trial' }}
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
@@ -41,9 +49,46 @@ jobs:
           python3 -c 'import json, sys; r = json.load(open(sys.argv[1])); sys.exit(not (r["timed_out"] and r["tokens_complete"]))' \
             "$RUNNER_TEMP/slow/row.json"
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && inputs.what == 'trial' }}
         with:
           name: trial-rows
           path: |
             ${{ runner.temp }}/trial/row.json
             ${{ runner.temp }}/slow/row.json
+
+      # The plugin, with the trial cards of schema/examples as its catalog. See server/README.md.
+      - uses: actions/setup-node@v6
+        if: inputs.what == 'plugin'
+        with:
+          node-version: 24
+      - name: Build the plugin and collect its responses
+        if: inputs.what == 'plugin'
+        working-directory: server
+        run: |
+          python3 -m venv ../.venv
+          ../.venv/bin/pip install -q -r ../pipeline/requirements.txt
+          ../.venv/bin/python ../pipeline/build_db.py --draft --out "$RUNNER_TEMP/trial.db" ../schema/examples/*.yml
+          npm ci --ignore-scripts --no-audit --no-fund
+          node scripts/build.mjs "$RUNNER_TEMP/trial.db"
+          node e2e/responses.mjs "$RUNNER_TEMP/trial.db" "$RUNNER_TEMP/responses.json"
+          mkdir "$RUNNER_TEMP/plugin"
+      - name: Measure the tokens
+        if: inputs.what == 'plugin'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python3 server/e2e/measure_tokens.py "$RUNNER_TEMP/responses.json" "$RUNNER_TEMP/plugin/tokens.json"
+      - name: Run five requests. Claude can only read and write files, so no copied code runs here
+        if: ${{ !cancelled() && inputs.what == 'plugin' }}
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python3 server/e2e/run_requests.py run "$RUNNER_TEMP/plugin"
+      - name: Build and start the results in containers, without the secret
+        if: ${{ !cancelled() && inputs.what == 'plugin' }}
+        run: python3 server/e2e/run_requests.py check "$RUNNER_TEMP/plugin"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && inputs.what == 'plugin' }}
+        with:
+          name: plugin-rows
+          path: |
+            ${{ runner.temp }}/plugin/tokens.json
+            ${{ runner.temp }}/plugin/requests.json
