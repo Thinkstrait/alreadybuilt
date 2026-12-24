@@ -69,6 +69,15 @@ class DiscoverTest(unittest.TestCase):
         only_python = {key: item for key, item in pool.items() if item["language"] == "Python"}
         self.assertLessEqual(len(discover.select(only_python, 20)), 7)
 
+    def test_selection_limits_what_can_only_be_built_and_prefers_small_projects(self):
+        pool = {"app": {**CANDIDATE, "language": "Dart", "categories": ["crm"]}, "bot": {**CANDIDATE, "topics": ["discord-bot"], "categories": ["wiki"]},
+                "huge": {**CANDIDATE, "language": "Go", "size_kb": 50_000, "categories": ["crm"]},
+                "small": {**CANDIDATE, "language": "PHP", "categories": ["crm"]}}
+        self.assertEqual(set(discover.select(pool, 20, build_only=0)), {"huge", "small"})
+        self.assertEqual(len({"app", "bot"} & set(discover.select(pool, 20, build_only=1))), 1)
+        self.assertEqual(len(discover.select(pool, 20)), 4)
+        self.assertEqual(discover.select(pool, 1, build_only=0), ["small"])
+
     def test_search_waits_as_github_asks(self):
         answers = [urllib.error.HTTPError("", 429, "", {"Retry-After": "7"}, io.BytesIO()),
                    io.BytesIO(b'{"incomplete_results": true, "items": []}'), io.BytesIO(b'{"incomplete_results": false, "items": [1]}')]
