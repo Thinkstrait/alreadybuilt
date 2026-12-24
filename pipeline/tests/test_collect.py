@@ -372,6 +372,17 @@ class StateTest(unittest.TestCase):
         self.assertEqual(self.state.get("a--one", "recipe-1")["recipe"], RECIPE)
         self.assertEqual(len(self.state.get("a--one", "recipe-1")["usage"]), 2)
 
+    def test_refusal_needs_a_real_reason(self):
+        self.state.put("a--one", "static", STATIC)
+        empty = {**RECIPE, "runnable": False, "reason": "placeholder"}
+        with mock.patch.object(recipes, "write", return_value=(empty, {})):
+            collect.stage_recipe(self.state, ["a--one"], 1, "m")
+        self.assertIsNone(self.state.get("a--one", "recipe-1"))
+        real = {**empty, "reason": "It needs a paid account before it starts."}
+        with mock.patch.object(recipes, "write", side_effect=[(empty, {}), (real, {})]):
+            collect.stage_recipe(self.state, ["a--one"], 1, "m")
+        self.assertEqual(self.state.rejection("a--one")[1:], ("cannot_run_here", real["reason"]))
+
     def test_results(self):
         self.state.put("a--one", "static", STATIC)
         self.state.put("a--one", "recipe-1", {"recipe": RECIPE, "usage": [{"m": {"input": 5, "output": 7}}]})

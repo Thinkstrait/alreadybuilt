@@ -1,0 +1,103 @@
+{
+ "category": "video-conferencing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "kevinshen56714--skyoffice",
+  "backing_services": [],
+  "size": {
+   "files": 64,
+   "loc": 4733,
+   "tokens": 57069
+  },
+  "requires": [
+   "node 18"
+  ],
+  "setup": [
+   "yarn install --frozen-lockfile",
+   "cd client && yarn install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "yarn start & cd client && yarn dev --host 0.0.0.0",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/kevinshen56714/SkyOffice",
+  "commit": "3f66b8bffad889ee9fc2340f9bcad28146299f47",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cae2d41628f27219759cd3eec590917069cc6c9324f9da541f562ce0d0ff0e00"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 Kuan-Hsuan Shen",
+  "stars": 1324,
+  "last_upstream_commit": "2025-12-19",
+  "verification": "run",
+  "verified_at": "2026-12-24",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 13,
+   "scanned_at": "2026-12-24"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: npm/@babel/traverse GHSA-67hx-6x53-jw92, npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/form-data GHSA-fjxv-7rqg-78g4, npm/immutable GHSA-wf6x-7x77-mvgw"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete virtual office web app with a Colyseus server and a Vite client that runs locally without external accounts.",
+  "category": "video-conferencing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:18-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "yarn install --frozen-lockfile",
+   "cd client && yarn install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "yarn start & cd client && yarn dev --host 0.0.0.0",
+  "test": null,
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/",
+  "title": "SkyOffice",
+  "elements": 10
+ },
+ "page_text": "Welcome to SkyOffice\nCONNECT TO PUBLIC LOBBY\nCREATE/FIND CUSTOM ROOMS",
+ "attempts": 1,
+ "usage": {
+  "input": 2,
+  "output": 1147,
+  "cache_read": 4018,
+  "cache_write": 10585,
+  "list_price_usd": 0.05422
+ }
+}

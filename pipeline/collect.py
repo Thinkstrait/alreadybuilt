@@ -321,10 +321,12 @@ def write_recipe(state, key, number, model):
     for _ in range(2):  # a recipe that breaks a rule is corrected at once and does not cost an attempt
         written, tokens = recipes.write(static["digest"], candidate, attempts, categories, model)
         usage.append(tokens)
-        found = recipes.problems(written) if written["is_application"] and written["runnable"] else []
+        found = recipes.problems(written) if written["is_application"] and written["runnable"] else recipes.reason_problems(written)
         if not found:
             break
         attempts = [*attempts, (written, {"step": "recipe", "detail": "; ".join(found)[:1500]})]
+    if recipes.reason_problems(written):
+        raise llm.NoAnswer("the repository was refused without a real reason")
     result = {"recipe": written, "usage": usage, "model": model, "prompt_version": recipes.PROMPT_VERSION}
     if not written["is_application"]:
         result |= rejected("not_an_application", written["reason"][:300])

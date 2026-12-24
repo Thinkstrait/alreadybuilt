@@ -1,0 +1,96 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "tenox7--ttyplot",
+  "backing_services": [],
+  "size": {
+   "files": 7,
+   "loc": 1977,
+   "tokens": 28993
+  },
+  "requires": [
+   "gcc 14",
+   "debian packages libncurses-dev",
+   "debian packages pkg-config"
+  ],
+  "setup": [],
+  "build": "make",
+  "run": "printf '%s\\n' 1 4 2 8 5 7 3 9 6 | ./ttyplot -t \"demo\"",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "LANG"
+  ],
+  "config_files": [],
+  "source": "https://github.com/tenox7/ttyplot",
+  "commit": "3b208a830e38c066205b7470919eebd375d1c720",
+  "main_language": "c",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 1394,
+  "last_upstream_commit": "2026-12-08",
+  "verification": "run",
+  "verified_at": "2026-12-24",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-24"
+  }
+ },
+ "notes": [
+  "recordings/flip_book.py is under LGPL-3.0-only"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "ttyplot is a complete terminal program that plots data from stdin and needs only ncurses to build and run.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "gcc:14",
+  "packages": [
+   "libncurses-dev",
+   "pkg-config"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "LANG",
+    "value": "C.UTF-8"
+   }
+  ],
+  "config_files": [],
+  "setup": [],
+  "build": "make",
+  "run": "printf '%s\\n' 1 4 2 8 5 7 3 9 6 | ./ttyplot -t \"demo\"",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "(B(Bdemo↑│││││││││││││││││││waiting for data from stdin││││││││││││││││└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────→⣿(BThu Dec 24 22:45:53 2026https://github.com/tenox7/ttyplot 1.9.19.0⣿⣿⣿⣿⣿(B   ⣿⣿(B   ⣿⣿(B   ⡏⡇⣿(B   ⡇⡇⣿(B ⣿(B ⡇⡇(B6.8⣿(B ⣿(B ⡇⡇⡏⡇⣿(B ⡇⡇⡇⡇⣿(B ⡇⡇⡇⣿⢹⢸⠁⠉⡇⣿⢸⢸⡇⣿⢸⢸⡇⣿⢸⢸⢸⠁⠉⠈⣿⢸(B   ⣿(B4.5⢸(B   ⣿(B⣀⢸(B   ⣿⣿⢸(B   ⣿⣿⢸(B   ⣿⣿⢸(B   ⣿⣿⣸(B   ⣿⡇⣿⢀⡇⣿⢸(B ⣿(B2.2⢸(B ⣿⢸⢸⢸⣸(Blast=6.0 min=1.0 max=9.0 avg=5.0input stream closed4567896:0012345"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 2,
+  "output": 897,
+  "cache_read": 4018,
+  "cache_write": 11752,
+  "list_price_usd": 0.05638
+ }
+}

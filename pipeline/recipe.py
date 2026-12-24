@@ -16,6 +16,7 @@ from source_size import CODE, SKIPPED_FOLDERS, SKIPPED_OUTSIDE_SOURCE
 from validate import UNSAFE_COMMAND
 
 PROMPT_PATH = Path(__file__).parent / "prompts" / "recipe.md"
+MIN_REASON_WORDS = 5
 PROMPT_VERSION = 3
 MODEL = "claude-sonnet-5-6"
 MAX_ATTEMPTS = 3
@@ -153,6 +154,13 @@ def problems(recipe, root=None):
     if verify == "build" and not recipe["build"]:
         found.append("verify build needs a build command")
     return found
+
+
+def reason_problems(recipe):
+    """A refusal ends the check of a repository, so it needs a reason that a person can judge."""
+    if (recipe["is_application"] and recipe["runnable"]) or len(recipe["reason"].split()) >= MIN_REASON_WORDS:
+        return []
+    return ["reason must be a sentence that says why this repository is not an application or cannot run here"]
 
 
 def message(repo_digest, candidate, attempts):

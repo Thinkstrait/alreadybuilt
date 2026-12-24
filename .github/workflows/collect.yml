@@ -19,6 +19,7 @@ on:
       shards: {description: Number of machines, default: "5"}
       resume_run: {description: "Run id to continue, for example after an interruption", default: ""}
       redo: {description: "With resume_run: forget its results from this stage on", type: choice, options: [nothing, recipe, static], default: nothing}
+      redo_only: {description: "With redo: only these ids, separated by commas", default: ""}
       pool_run: {description: "Run id whose search results are used again, which saves about 30 minutes", default: ""}
       save_to: {description: "Branch claude/... that gets the results", default: ""}
 permissions:
@@ -51,7 +52,8 @@ jobs:
         if: inputs.redo != 'nothing'
         env:
           REDO: ${{ inputs.redo }}
-        run: python3 pipeline/collect.py reset --since "$REDO"
+          ONLY: ${{ inputs.redo_only }}
+        run: python3 pipeline/collect.py reset --since "$REDO" --only "$ONLY"
       - name: Use the search results of an earlier run
         if: inputs.pool_run != ''
         uses: actions/download-artifact@v8
