@@ -75,3 +75,14 @@ choice. Rejected: working around the session's limits.
 
 The cloud session has 61 GB free and the spec asks for 100 GB. Work goes in small batches and images are removed after
 each one.
+
+## D10. Changes are merged without asking once the checks pass (2026-12-24)
+
+Approved by the project owner for this repository and the private benchmark repository. Changes go through a pull request
+to `main`.
+
+## D11. npm comes after the project and its tests (2026-12-24)
+
+The project owner decides about npm later. npm plans to end direct publishing with granular tokens in January 2027
+([source](https://docs.npmjs.com/about-access-tokens/)), so the first release will probably need the owner's own two-factor
+approval, and trusted publishing from GitHub Actions can follow. WP12 checks the rules again.
