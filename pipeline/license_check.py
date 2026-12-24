@@ -20,6 +20,9 @@ FORBIDDEN = re.compile(r"^(A?GPL|SSPL|BUSL|Elastic|CC-BY-NC|CC-BY-ND|Sleepycat|O
                        r"non-?commercial|prosperity|polyform|fair-source|confluent|sustainable-use|n8n|enterprise", re.I)
 IGNORED = re.compile(r"unknown|other-permissive|warranty-disclaimer|generic-cla|other-copyleft|public-domain|free-unknown", re.I)
 MIN_SCORE = 85
+# Two or three words such as "strictly confidential" are often ordinary text in a user interface.
+VAGUE = re.compile(r"proprietary-license|commercial-license")
+MIN_VAGUE_WORDS = 10
 RESTRICTED_FOLDER = re.compile(r"(^|/)(ee|enterprise|enterprise[-_]edition|commercial|premium|pro)/", re.I)
 LEGAL_NAME = re.compile(r"(^|/)(licen[cs]e|copying|notice|commons[-_]clause)[^/]*$", re.I)
 COMMERCIAL_TEXT = re.compile(
@@ -128,7 +131,9 @@ def check(root, scan, reported):
     notes = {}
     for path, item in sorted(detected.items()):
         for detection in item.get("license_detections") or []:
-            strong = [match for match in detection["matches"] if match["score"] >= MIN_SCORE]
+            strong = [match for match in detection["matches"] if match["score"] >= MIN_SCORE and (
+                LEGAL_NAME.search(path) or match.get("matched_length", 99) >= MIN_VAGUE_WORDS
+                or not VAGUE.search(match["license_expression_spdx"] or ""))]
             for expression in {match["license_expression_spdx"] or "" for match in strong}:
                 if not expression:
                     continue

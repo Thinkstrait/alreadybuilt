@@ -178,7 +178,7 @@ def scan(image, command, root, timeout, network="none", mounts=(), codes=(0,)):
                         *(part for mount in mounts for part in ("-v", mount)), image, *command, timeout=timeout, check=False)
     except subprocess.TimeoutExpired as error:
         raise NotNow(f"{image} took too long") from error
-    if result.returncode not in codes:
+    if result.returncode not in codes or (result.returncode != 128 and not result.stdout.strip()):
         raise NotNow(f"{image} ended with {result.returncode}: {result.stderr.strip()[-300:]}")
     return json.loads(result.stdout) if result.stdout.strip() else {}
 
@@ -211,13 +211,16 @@ def static_check(key, candidate, folder, today=None):
         return {**facts, **rejected("license_missing", "no license file in the main folder")}
 
     with ThreadPoolExecutor(3) as pool:
-        # gitleaks writes its report to /dev/stdout. The report never contains the secret itself.
+        # The report never contains the secret itself.
         leaks = pool.submit(scan, GITLEAKS, ["dir", "/repo", "--redact", "--no-banner", "--log-level", "error", "--exit-code", "0",
-                                             "-f", "json", "-r", "/dev/stdout"], root, 300)
+                                             "-f", "json", "-r", "-"], root, 300)
         vulnerable = pool.submit(scan, OSV, ["scan", "source", "--recursive", "--format", "json", "/repo"], root, 300, "bridge", (), (0, 1, 128))
         malware = pool.submit(scan, SEMGREP, ["semgrep", "scan", "--metrics", "off", "--disable-version-check", "--no-git-ignore", "--json",
                                               "--timeout", "10", "--config", "/rules/suspicious.yml", "/repo"], root, 600, "none", (f"{RULES}:/rules:ro",))
         reports = [leaks.result(), vulnerable.result(), malware.result()]
+    # A scanner that reports nothing at all did not work. That must never look like a clean result.
+    if not isinstance(reports[0], list) or "results" not in reports[2]:
+        raise NotNow("a scanner gave no report")
     problem, security = security_check.check(root, *reports)
     if problem and problem[0] in QUIET:
         say(f"{key}: the security check failed")
@@ -227,7 +230,10 @@ def static_check(key, candidate, folder, today=None):
     if problem:
         return {**facts, **rejected(*problem)}
 
-    problem, legal = license_check.check(root, scan_license(root), candidate["license"])
+    licenses = scan_license(root)
+    if not licenses.get("files"):
+        raise NotNow("the license scanner gave no report")
+    problem, legal = license_check.check(root, licenses, candidate["license"])
     if problem:
         return {**facts, **rejected(*problem)}
     return {**facts, **legal, "digest": recipes.digest(root)}

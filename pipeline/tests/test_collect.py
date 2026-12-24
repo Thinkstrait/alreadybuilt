@@ -226,6 +226,19 @@ class StateTest(unittest.TestCase):
             collect.stage_static(self.state, self.work, self.state.ids())
         self.assertEqual(calls, ["a--one", "b--two", "b--two", "c--three"])
 
+    def test_silent_scanner_is_not_a_clean_result(self):
+        def checkout(repo, root, commit=None):
+            (root / ".git").mkdir(parents=True)
+            (root / "LICENSE").write_text("MIT")
+            return "a" * 40, date.today().isoformat()
+
+        for leaks, malware in (({}, {"results": []}), ([], {})):
+            answers = {collect.GITLEAKS: leaks, collect.SEMGREP: malware, collect.OSV: {}}
+            with mock.patch.object(collect, "checkout", checkout), mock.patch.object(collect, "measure", return_value=STATIC["size"]), \
+                    mock.patch.object(collect, "scan", lambda image, *_: answers[image]), tempfile.TemporaryDirectory() as folder:
+                with self.assertRaises(collect.NotNow):
+                    collect.static_check("a--one", CANDIDATE, Path(folder))
+
     def test_our_own_failure_is_not_a_rejection(self):
         with mock.patch.object(collect, "static_check", side_effect=collect.NotNow("GitHub is down")):
             collect.stage_static(self.state, self.work, ["a--one"])
