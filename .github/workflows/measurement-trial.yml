@@ -1,7 +1,8 @@
 # One real, small Claude run that proves the measurement works. Draws on the Claude subscription.
 #
 # This repository is public, so logs and artifacts are too. Rules for every workflow that uses the secret:
-# - manual start on main only, so a pull request or another branch can never reach the secret;
+# - manual start on main only. Pull requests from forks never get secrets. A branch in this repository could, if someone
+#   with write access changed a workflow there, so never add another trigger or job that reads the secret;
 # - the secret goes only to the step that runs Claude, never to a step that installs or runs third-party code;
 # - raw logs are not printed or uploaded. Only the numbers are.
 name: Measurement trial
@@ -29,7 +30,20 @@ jobs:
           --plugin bench/harness/probe-plugin --mcp-config bench/harness/probe-mcp.json
       - name: Check the numbers
         run: python3 bench/harness/check_trial.py "$RUNNER_TEMP/trial"
+      - name: Stop a run at the time limit
+        if: ${{ !cancelled() }}
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          echo 'Run "sleep 300" in the foreground with a 400 second timeout. Then say done.' > "$RUNNER_TEMP/slow.md"
+          python3 bench/harness/measure.py run --prompt "$RUNNER_TEMP/slow.md" --out "$RUNNER_TEMP/slow" \
+            --effort low --run-cap 1 --timeout 45 || true
+          python3 -c 'import json, sys; r = json.load(open(sys.argv[1])); sys.exit(not (r["timed_out"] and r["tokens_complete"]))' \
+            "$RUNNER_TEMP/slow/row.json"
       - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
         with:
-          name: trial-row
-          path: ${{ runner.temp }}/trial/row.json
+          name: trial-rows
+          path: |
+            ${{ runner.temp }}/trial/row.json
+            ${{ runner.temp }}/slow/row.json

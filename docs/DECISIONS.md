@@ -53,7 +53,9 @@ not work around that. The token is an Actions secret instead, which the
 [Claude Code GitHub Actions documentation](https://code.claude.com/docs/en/github-actions.md) supports. In a public
 repository, logs and artifacts are public too, so:
 
-- workflows that use the secret start only by hand and only on `main`, so pull requests cannot reach it;
+- workflows that use the secret start only by hand and only on `main`. Pull requests from forks never get it. It is a
+  repository secret, so a changed workflow on any branch here could still read it. Only people and sessions with write
+  access can do that, and they must not. An environment secret limited to `main` would enforce this;
 - only the step that runs Claude gets the secret, never a step that installs or runs third-party code;
 - raw logs are not printed or uploaded. **The main benchmark must run from the private repository**, because its tasks
   and logs would otherwise be public. Actions minutes there are limited, so WP8 must check the allowance first.

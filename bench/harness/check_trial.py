@@ -13,7 +13,9 @@ checks = {
     "an estimated price is reported": row["cost_usd"] > 0,
     "the MCP tool was called": row["tool_calls"].get("mcp__probe__ping", 0) > 0,
     "a subagent was started": any(row["tool_calls"].get(name) for name in ("Agent", "Task")),
-    "modelUsage includes the subagent": row["total_tokens"] > row["main_loop_tokens"] > 0,
+    # The subagent runs on another model than the main agent, so its tokens can be told apart.
+    "modelUsage includes the subagent": any("sonnet" in m and n > 0 for m, n in row["tokens_by_model"].items()),
+    "usage leaves the subagent out": row["total_tokens"] > row["main_loop_tokens"] > 0,
     "the file was written": result.is_file() and result.read_text().strip() == "ok",
     "every output line was valid JSON": row["bad_lines"] == 0,
 }

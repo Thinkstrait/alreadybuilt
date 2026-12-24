@@ -18,6 +18,7 @@ import uuid
 from collections import Counter
 from pathlib import Path
 
+TOKEN_FIELDS = ("inputTokens", "outputTokens", "cacheReadInputTokens", "cacheCreationInputTokens")
 IMAGE = "alreadybuilt-bench:cc-2.1.358"
 TOKEN_VAR = "CLAUDE_CODE_OAUTH_TOKEN"
 # Failures that say nothing about the arm. These runs are repeated and counted in infra_retry.
@@ -73,6 +74,7 @@ def parse(lines):
         "cc_version": init.get("claude_code_version", ""),
         "model": init.get("model", ""),
         "models_used": sorted(usage),
+        "tokens_by_model": {name: sum(m.get(f) or 0 for f in TOKEN_FIELDS) for name, m in sorted(usage.items())},
         "input": add("inputTokens"),
         "output": add("outputTokens"),
         "cache_read": add("cacheReadInputTokens"),
@@ -158,8 +160,13 @@ def execute(args, prompt):
         stdout, stderr = proc.communicate(prompt, timeout=args.timeout)
     except subprocess.TimeoutExpired:
         timed_out = True
-        subprocess.run(["docker", "kill", name], capture_output=True)
-        stdout, stderr = proc.communicate()
+        # SIGINT ends the turn, so Claude Code can still report its totals. SIGKILL would lose them.
+        subprocess.run(["docker", "kill", "--signal", "INT", name], capture_output=True)
+        try:
+            stdout, stderr = proc.communicate(timeout=30)
+        except subprocess.TimeoutExpired:
+            subprocess.run(["docker", "kill", name], capture_output=True)
+            stdout, stderr = proc.communicate()
     # The agent can read its own token, so remove it from anything that is kept.
     token = os.environ.get(TOKEN_VAR)
     if token:
@@ -203,9 +210,9 @@ def main():
     lines, code, timed_out, seconds = execute(args, Path(args.prompt).read_text())
     row = {**parse(lines), "duration_s": seconds, "exit_code": code, "timed_out": timed_out}
     if timed_out:  # The time limit is a failed run, not an infrastructure error.
-        # A killed run may have no result message, so its token count is not reliable.
+        # If the run had to be killed there are no totals, so its token count is not reliable.
         row.update(terminal_reason="time_limit", is_error=True, infra_error=False,
-                   tokens_complete=row["result_messages"] > 0)
+                   tokens_complete=row["total_tokens"] > 0)
     (Path(args.out) / "row.json").write_text(json.dumps(row, indent=1) + "\n")
     print(json.dumps(row, indent=1))
     return 1 if row["is_error"] else 0
