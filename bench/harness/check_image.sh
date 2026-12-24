@@ -9,7 +9,7 @@ printf 'fn main(){println!("rust ok");}\n' > m.rs && rustc m.rs && ./m && cargo 
 gem install -q --no-document sqlite3 pg mysql2 && ruby -e 'require "openssl"; require "pg"; puts "ruby #{RUBY_VERSION} ok"' && bundle --version
 php -r 'new PDO("sqlite::memory:"); extension_loaded("pdo_mysql") && extension_loaded("pdo_pgsql") || exit(1); echo "php ok\n";'
 composer --version
-java -version; mvn -v | head -1
+java -version; mvn -q -v
 dotnet new console -o net > /dev/null && dotnet run --project net
 initdb -D pg > /dev/null && pg_ctl -D pg -o "-p 5599" -l pg.log -w start > /dev/null
 psql -p 5599 -d postgres -c 'select 1' > /dev/null && pg_ctl -D pg stop > /dev/null && echo "postgres ok"
