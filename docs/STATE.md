@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-24, during WP5. A new session should be able to continue from this file and
+Last updated: 2026-12-24, after WP3. A new session should be able to continue from this file and
 [SPEC.md](SPEC.md). [DECISIONS.md](DECISIONS.md) wins where it differs from the spec.
 
 ## Work packages
@@ -10,9 +10,10 @@ Last updated: 2026-12-24, during WP5. A new session should be able to continue f
 | 0 | Done. One setting is left for the owner (see below) |
 | 1 | Done. See [RESEARCH.md](RESEARCH.md), which ends with input for WP3, WP5, WP7, WP9, WP11 and WP12 |
 | 2 | Done. Format, 79 categories, validator and 10 trial cards. See [schema/README.md](../schema/README.md) and D14 |
+| 3 | Done. The trial with 50 candidates works end to end. See "Collection trial", [pipeline/README.md](../pipeline/README.md) and D19 |
 | 5 | Done. Tests pass and the token targets are met (see below). See [server/README.md](../server/README.md), D15 to D18 and D22 |
 | 8 | Tasks, hidden checks and harness are ready. See "Notes from WP8" |
-| 3, 4, 6, 7, 9-13 | Not started. WP3 can start now |
+| 4, 6, 7, 9-13 | Not started. WP4 can start now |
 
 ## Open
 
@@ -76,6 +77,29 @@ estimate was 8 to 17% below the real count for `search_apps` and `use_app`.
 After these runs, a second review led to changes in how `use_app` handles failures (D18). They do not change the measured texts, and the
 runs were not repeated. A second client was tested with opencode and a scripted model, not with a real one.
 
+## Collection trial (WP3)
+
+50 candidates on 2026-12-24, with Claude Code 2.1.358 and `claude-sonnet-5-6` for the recipes. The searches found 12,425 repositories, of which 3,082
+were rejected by their metadata alone.
+
+| Result | Candidates |
+| --- | --- |
+| Works, started and checked | 13 |
+| Works, only built (6 mobile applications and 1 bot) | 7 |
+| Rejected: more than 350,000 tokens of source code | 14 |
+| Rejected: not an application | 7 |
+| Rejected: no commit in the last 24 months | 4 |
+| Rejected: security | 3 |
+| Rejected: needs Windows | 2 |
+
+- 13 of the 20 worked with the first recipe, 5 with the second and 2 with the third. Their recipes used 491,438 tokens, $1.74 at list price.
+  The recipes of rejected candidates are not in that number.
+- **Resuming works.** [Run 51679543547](https://github.com/thinkstrait/alreadybuilt/actions/runs/51679543547) was cancelled while applications were
+  starting. [Run 51680848206](https://github.com/thinkstrait/alreadybuilt/actions/runs/51680848206) continued it: it repeated no finished check and no recipe.
+- One application was first refused with the word "placeholder" as the reason. Such answers are now asked again, and it works
+  ([run 51685156186](https://github.com/thinkstrait/alreadybuilt/actions/runs/51685156186)).
+- "Works" means that the program started and its first page, output or window was checked. Nobody has used the applications.
+
 ## Verified in WP0
 
 | Check | Result |
@@ -111,20 +135,14 @@ Repeat the runner column with the "Environment check" workflow.
 ## Tokens used
 
 WP0 used 89,634 tokens through `claude -p`. The requests of WP5 used 745,994 in the first run and 1,110,324 in the second. The small
-calls that count the tokens of the texts are not included. Tokens used by the project's own sessions are not visible from
-inside them, so they are not recorded.
+calls that count the tokens of the texts are not included. The recipes of the final WP3
+trial used 491,438 for the 20 accepted applications. Earlier trials and rejected candidates are not included. Tokens used by the
+project's own sessions are not visible from inside them, so they are not recorded.
 
 ## Notes from WP2 for the next packages
 
-- **WP3:** the recipe fields (`setup`, `build`, `run`, `open` and so on) are written by the pipeline from what worked. The date
-  of the last push on GitHub is not the date of the last commit on the default branch, so check the commit for the freshness
-  rule. Measure `size` with `pipeline/source_size.py`.
-- **WP3:** at least one trial project needs internet access at startup, and one needs a sound device. Both would fail in the
-  containers of section 6.5.
 - **WP4:** use `entries.writer_schema`, then `pipeline/validate.py`. The schema has not been sent to Claude yet.
-- **WP3:** `use_app` cannot copy projects with file names that differ only in case, so reject them (D16). The files that it leaves out
-  (D17) must not be needed to run the project, so remove them before the build test.
-- **WP3, WP6:** a pinned commit can be broken upstream. The trial card `adhocore--go-urlsh` does not compile with Go 1.25 (its `pgconn`
+- **WP6:** a pinned commit can be broken upstream. The trial card `adhocore--go-urlsh` does not compile with Go 1.25 (its `pgconn`
   and `pgproto3` versions do not fit together), which was only seen when WP5 built it.
 - **WP9:** loading the tools at the start used about 25,000 fewer tokens than tool search in both requests that were tried, but
   each ran only once. Compare the two before the preregistration (D22).
@@ -143,8 +161,22 @@ inside them, so they are not recorded.
   ready to use from a checkout. Label the test pool only after the catalog is frozen. Set `BENCH_IMAGE` to a digest at the freeze.
 - **Waiting for the owner:** the secret `BENCH_REPO_TOKEN`. Without it no benchmark run can start.
 
+## Notes from WP3 for the next packages
+
+- **WP4:** the input is `catalog/candidates/*.json`. `fields` are the card fields that the pipeline fills. `notes`, `recipe`, `check` and
+  `page_text` are there for the writer. `page_text` comes from the repository, so treat it as data. Screenshots are only in the `screens-*`
+  artifacts of the runs, which GitHub deletes after a while. `pipeline/llm.py` calls Claude with a JSON schema and can be used again.
+- **WP4:** recipes were written for the test container. A database is at 127.0.0.1 with the password `app` there, and
+  `tushar-2223--hotel-management-system` needs a `socat` helper. The card must say what a developer has to set up instead.
+- **WP4, WP6:** 7 of the 20 are only built, which is 35%. Section 6.5 allows 15% in the catalog, so not all of them can be published now.
+- **WP6:** start "Collect applications" on `main` with `save_to`. The first run searches for about 30 minutes, because no
+  search results are stored yet. Later runs can skip that with its id as `pool_run`, which has not been tried in Actions. `resume_run` continues a run, and `redo` with `redo_only` repeats single repositories. Bring the results to `main` with a pull request.
+- **WP6:** about 40% of the candidates were accepted, and too much source code was the most common reason against the others. At this rate 100 published cards with at most 15% only built
+  need about 330 candidates. This is a guess from one trial.
+- **WP6:** repositories in `catalog/rejected.jsonl` are not picked again. Delete a line to give a repository another chance.
+- `use_app` refuses very long names and leaves out links to agent settings (D18). The pipeline follows the same rules, and none of the 20
+  accepted applications is affected.
+
 ## Next steps
 
-1. Start WP3 and continue WP8. WP8 works in the private benchmark repository and must not open `catalog/`, `pipeline/`,
-   `server/` or `plugin/` here.
-2. WP3 confirms that the pipeline runs in GitHub Actions (D8).
+1. Start WP4 with the 20 files in `catalog/candidates/`. WP6 follows it.

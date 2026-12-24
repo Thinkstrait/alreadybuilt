@@ -200,7 +200,7 @@ It runs in GitHub Actions, which confirms D8. [pipeline/README.md](../pipeline/R
 | Installing allows only package sources, through a proxy. GitHub counts as one | Many packages load a prebuilt file from GitHub. Nothing secret is in the container |
 | An application starts without any network, and with exactly the files that `use_app` copies | Section 6.5, D16 and D17 |
 | A model without tools writes all recipes, Sonnet 5.6 by default. The same answer says if the repository is an application | The model needs the same text for both, so a separate small model would cost more, not less |
-| Bots, mobile applications and others that cannot start here are only built | Their share is limited to 15% by section 6.8, which WP6 must watch |
+| Bots, mobile applications and others that cannot start here are only built | Their share is limited to 15% by section 6.5, which WP6 must watch |
 | GPL text in lock files does not count | Lock files describe dependencies, which the project does not contain |
 | Semgrep uses our own few rules for malware instead of the public rule sets | The public sets look for ordinary bugs, and [their license](https://semgrep.dev/legal/rules-license) allows only internal use |
 
@@ -223,6 +223,9 @@ terminal, and compiling alone is accepted only for mobile applications, bots, de
 repository could switch off the scanners with its own settings files, an application could block the machine that checks it or make the host follow its
 links, and licenses that we do not know were accepted. All were fixed, and most have a test. Three limits stay: files that a scanner cannot
 read in time are skipped, the disk limit does not cover the Android and Flutter images, and a page that hides its own errors can still pass.
+
+**A refusal by the model needs a reason of at least five words.** In the trial it refused a working application with the word "placeholder".
+Without a real reason the candidate stays open. Results of the trial are in [STATE.md](STATE.md).
 
 Rejected: running everything in the cloud session, which cannot reach the vulnerability database, and storing the state in a database.
 
