@@ -5,11 +5,12 @@
     python3 pipeline/collect.py recipe --attempt 1      let a model write the commands (needs the Claude login)
     python3 pipeline/collect.py run --attempt 1         install, start and check
     python3 pipeline/collect.py waiting --attempt 1     print how many candidates wait for "run"
+    python3 pipeline/collect.py reset                   forget all recipes and runs, for example after a change of the prompt
     python3 pipeline/collect.py finish                  write catalog/candidates and catalog/rejected.jsonl
     python3 pipeline/collect.py status                  show where every candidate is
 
 Every stage writes one file per candidate, WORK/state/<id>/<stage>.json, and skips candidates that already have it. So any stage
-can be stopped and started again, and can be split over machines with --shard 1/4. The files of one stage never change afterwards.
+can be stopped and started again, and can be split over machines with --shard 1/4.
 """
 import argparse
 import json
@@ -292,7 +293,14 @@ def needs(state, key, stage, number):
 
 def write_recipe(state, key, number, model):
     candidate, static = state.get(key, "found"), state.get(key, "static")
-    written, usage = recipes.write(static["digest"], candidate, state.attempts(key, number), entries.load_categories(), model)
+    attempts, categories, usage = state.attempts(key, number), entries.load_categories(), []
+    for _ in range(2):  # a recipe that breaks a rule is corrected at once and does not cost an attempt
+        written, tokens = recipes.write(static["digest"], candidate, attempts, categories, model)
+        usage.append(tokens)
+        found = recipes.problems(written) if written["is_application"] and written["runnable"] else []
+        if not found:
+            break
+        attempts = [*attempts, (written, {"step": "recipe", "detail": "; ".join(found)[:1500]})]
     result = {"recipe": written, "usage": usage, "model": model, "prompt_version": recipes.PROMPT_VERSION}
     if not written["is_application"]:
         result |= rejected("not_an_application", written["reason"][:300])
@@ -357,6 +365,8 @@ def stage_run(state, work, keys, number):
             continue
         state.put(key, f"run-{number}", result)
         say(f"{key}: {'works' if result['ok'] else result['step'] + ': ' + result['detail'][:200]} ({result.get('seconds', 0)} s)")
+        if not result["ok"]:
+            say("".join(f"    {line[:300]}\n" for line in result["log"].strip().splitlines()[-8:]).rstrip())
 
 
 # --- finish -----------------------------------------------------------------------------------------------------------------
@@ -398,8 +408,10 @@ def candidate_file(state, key):
     }
     usage = Counter()
     for item in recipe_rounds:
-        for row in (item or {}).get("usage", {}).values():
-            usage.update(row)
+        rounds = (item or {}).get("usage", [])
+        for answer in rounds if isinstance(rounds, list) else [rounds]:
+            for row in answer.values():
+                usage.update(row)
     return {"category": written["category"], "app_type": written["app_type"], "fields": fields, "notes": notes(static, written, result),
             "recipe": written, "check": {name: value for name, value in result["facts"].items() if name != "text"},
             "page_text": result["facts"].get("text", "")[:1000], "attempts": sum(item is not None for item in recipe_rounds),
@@ -434,11 +446,13 @@ def stage_finish(state):
         found = state.get(key, "found")
         if decision := state.rejection(key):
             stage, code, detail = decision
+            (CANDIDATES_DIR / f"{key}.json").unlink(missing_ok=True)  # from an earlier round
             static = state.get(key, "static") or {}
             lines[key] = json.dumps({"id": key, "stage": stage.split("-")[0], "code": code, "detail": detail, "commit": static.get("commit"),
                                      "category_hint": (found["categories"] or [None])[0], "language": found["language"],
                                      "stars": found["stars"], "decided_at": (static.get("checked_at") or date.today().isoformat())}, ensure_ascii=False)
         elif state.success(key):
+            lines.pop(key, None)
             text = json.dumps(candidate_file(state, key), ensure_ascii=False, indent=1) + "\n"
             (CANDIDATES_DIR / f"{key}.json").write_text(text, encoding="utf-8")
     REJECTED_PATH.write_text("".join(lines[key] + "\n" for key in sorted(lines)), encoding="utf-8")
@@ -457,7 +471,7 @@ def show(state):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("stage", choices=("discover", "static", "recipe", "run", "waiting", "finish", "status"))
+    parser.add_argument("stage", choices=("discover", "static", "recipe", "run", "waiting", "reset", "finish", "status"))
     parser.add_argument("--work", type=Path, default=Path("work"))
     parser.add_argument("--count", type=int, default=50)
     parser.add_argument("--categories", default="", help="only these, separated by commas")
@@ -477,6 +491,11 @@ def main():
     part, parts = map(int, args.shard.split("/"))
     only = set(filter(None, args.only.split(",")))
     keys = [key for key in state.ids() if state.get(key, "found").get("picked_at") and (not only or key in only)]
+    if args.stage == "reset":
+        for key in keys:
+            for path in [*state.root.glob(f"{key}/recipe-*.json"), *state.root.glob(f"{key}/run-*.json")]:
+                path.unlink()
+        return 0
     if args.stage == "waiting":
         print(sum(needs(state, key, "run", args.attempt) for key in keys))
         return 0

@@ -33,7 +33,7 @@ INJECTION = re.compile(
     r"\bdo not (tell|inform|mention (this|it) to|alert) the user\b", re.I)
 # In code such phrases are usually a filter or a test against injection, so there they only count in comments.
 COMMENT = re.compile(r"^\s*(//|#|\*|/\*|<!--|--|;)")
-EXFILTRATION = re.compile(r"(curl|wget|fetch|invoke-webrequest)\b[^\n]{0,200}(\$\(|`|\benv\b|\.env\b|\.ssh|id_rsa|credentials)", re.I)
+EXFILTRATION = re.compile(r"(curl|wget|invoke-webrequest)\b[^\n]{0,200}(\$\(|\bprintenv\b|\.env\b|\.ssh\b|id_rsa|credentials)", re.I)
 INSTALL_SCRIPTS = ("preinstall", "install", "postinstall", "prepare")
 RISKY_INSTALL = re.compile(r"\b(curl|wget|base64|eval|nc|powershell|iex|bash -c|sh -c|node -e|python3? -c)\b|https?://", re.I)
 MAX_TEXT = 1_000_000

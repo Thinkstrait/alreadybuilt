@@ -208,10 +208,10 @@ class Sandbox:
         subprocess.run(["sudo", "rm", "-f", str(self.mount / "home" / ".m2" / "settings.xml")], capture_output=True)
         self._start("run", online=False)
 
-    def run(self, command, timeout, env=None):
+    def run(self, command, timeout, env=None, terminal=False):
         """Run one command to its end. Returns (exit code, last part of the output). 124 means that the time was over."""
-        args = ["docker", "exec", *(part for key, value in (env or {}).items() for part in ("-e", f"{key}={value}")),
-                f"{self.name}-app", "timeout", "-k", "5", str(timeout), "bash", "-c", command]
+        args = ["docker", "exec", *(["-t"] if terminal else []), *(part for key, value in (env or {}).items() for part in ("-e", f"{key}={value}")),
+                f"{self.name}-app", "timeout", *(["--foreground"] if terminal else []), "-k", "5", str(timeout), "bash", "-c", command]
         process = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         tail = deque(maxlen=64)
 

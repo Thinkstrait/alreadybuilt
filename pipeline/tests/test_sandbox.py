@@ -19,6 +19,9 @@ def reachable(host, port):
         return "yes"
     except OSError:
         return "no"
+if "--menu" in sys.argv:
+    print("1. New booking  2. Quit", sys.stdin.isatty())
+    input("Choose: ")
 if "--probe" in sys.argv:
     print("internet", reachable("1.1.1.1", 443), "host", reachable("172.17.0.1", 22), "redis", reachable("127.0.0.1", 6379))
     sys.exit()
@@ -79,6 +82,12 @@ class SandboxTest(unittest.TestCase):
     def test_no_root_and_limited_disk(self):
         result = self.attempt(setup=["test $(id -u) = 10001", "! touch /etc/x", "! head -c 16G /dev/zero > big", "rm -f big"])
         self.assertTrue(result["ok"], json.dumps(result))
+
+    def test_terminal_program(self):
+        result = self.attempt(app_type="cli", verify="terminal", run="python app.py --menu", port=None, open=None)
+        self.assertTrue(result["ok"], json.dumps(result))
+        self.assertIn("2. Quit True", result["facts"]["screen"])
+        self.assertIn("exit code 1", self.attempt(app_type="cli", verify="terminal", run="python -c 1/0", port=None, open=None)["detail"])
 
     def test_failures_are_reported(self):
         self.assertIn("HTTP 500", self.attempt(open="/broken")["detail"])

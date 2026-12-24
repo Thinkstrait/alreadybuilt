@@ -14,6 +14,7 @@ from source_size import CODE, SKIPPED_FOLDERS
 
 INSTALL_SECONDS = 900   # setup and build together
 START_SECONDS = 150
+TERMINAL_SECONDS = 12
 TEST_SECONDS = 300
 
 ERROR_PAGE = re.compile(
@@ -22,6 +23,8 @@ ERROR_PAGE = re.compile(
     r"failed to compile|module not found: |whoops, looks like something went wrong|whitelabel error page|"
     r"an unhandled exception (occurred|has occurred)|(database|sql)(state)? ?(connection )?(error|failed|refused)|"
     r"you need to enable javascript to run this app|index of /", re.I)
+
+CRASH = re.compile(r"traceback \(most recent call last\)|panicked at|panic: |segmentation fault|exception in thread|unhandled exception|command not found", re.I)
 
 
 class Failed(Exception):
@@ -100,7 +103,7 @@ def versions(recipe):
              "crystallang/crystal": "crystal", "nimlang/nim": "nim", "ocaml/opam": "ocaml opam", "haskell": "ghc",
              "ghcr.io/cirruslabs/flutter": "flutter", "ghcr.io/cirruslabs/android-sdk": "android sdk"}
     number = re.match(r"[0-9]+(\.[0-9]+)*", tag)
-    result = [] if image == "debian" else [f"{names.get(image, image)}{' ' + number.group() if number else ''}"]
+    result = [] if image in ("debian", "buildpack-deps") else [f"{names.get(image, image)}{' ' + number.group() if number else ''}"]
     if java := re.search(r"(?:temurin-|jdk-?|openjdk-?)([0-9]+)", tag):
         result.append(f"java {java.group(1)}") if image != "eclipse-temurin" else None
     if image == "php":
@@ -142,6 +145,17 @@ def check_application(box, recipe, env, output):
         if problem := judge_extension(facts):
             raise Failed("check", problem, json.dumps(facts)[:3000])
         return facts
+    if kind == "terminal":
+        # It gets a terminal whose keyboard is never used, and is stopped after a while. 124 means that it was still running.
+        code, text = box.run(f"stty cols 120 rows 40; {recipe['run']}", TERMINAL_SECONDS, {"TERM": "xterm-256color", **env}, terminal=True)
+        screen = visible(text)
+        if code not in (0, 124):
+            raise Failed("run", f"the program ended with exit code {code}", screen[-5000:])
+        if len(re.sub(r"\s", "", screen)) < 10:
+            raise Failed("check", "the terminal stays empty", screen[-5000:])
+        if match := CRASH.search(screen):
+            raise Failed("check", f"the program shows an error: {match.group()}", screen[-5000:])
+        return {"screen": screen[-3000:]}
     if kind == "desktop":
         # Bash waits for dbus-run-session, which ends when the application ends.
         box.start(desktop_command(recipe["run"]), env)
