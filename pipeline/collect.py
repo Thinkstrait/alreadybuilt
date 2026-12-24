@@ -4,6 +4,7 @@
     python3 pipeline/collect.py static                  download, measure, check license and security
     python3 pipeline/collect.py recipe --attempt 1      let a model write the commands (needs the Claude login)
     python3 pipeline/collect.py run --attempt 1         install, start and check
+    python3 pipeline/collect.py waiting --attempt 1     print how many candidates wait for "run"
     python3 pipeline/collect.py finish                  write catalog/candidates and catalog/rejected.jsonl
     python3 pipeline/collect.py status                  show where every candidate is
 
@@ -25,6 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import copyable  # noqa: E402
 import discover  # noqa: E402
 import entries  # noqa: E402
 import license_check  # noqa: E402
@@ -227,6 +229,8 @@ def static_check(key, candidate, folder, today=None):
     if (root / ".gitmodules").is_file():
         return {**facts, **rejected("incomplete", "parts of the code are in git submodules")}
     shutil.rmtree(root / ".git")
+    if found := copyable.problem(root):
+        return {**facts, **rejected("cannot_copy", found)}
     if not license_check.legal_files(root):
         return {**facts, **rejected("license_missing", "no license file in the main folder")}
 
@@ -453,7 +457,7 @@ def show(state):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("stage", choices=("discover", "static", "recipe", "run", "finish", "status"))
+    parser.add_argument("stage", choices=("discover", "static", "recipe", "run", "waiting", "finish", "status"))
     parser.add_argument("--work", type=Path, default=Path("work"))
     parser.add_argument("--count", type=int, default=50)
     parser.add_argument("--categories", default="", help="only these, separated by commas")
@@ -473,6 +477,9 @@ def main():
     part, parts = map(int, args.shard.split("/"))
     only = set(filter(None, args.only.split(",")))
     keys = [key for key in state.ids() if state.get(key, "found").get("picked_at") and (not only or key in only)]
+    if args.stage == "waiting":
+        print(sum(needs(state, key, "run", args.attempt) for key in keys))
+        return 0
     if args.stage == "static":
         keys = [key for key in keys if not state.get(key, "static")]
     elif args.stage in ("recipe", "run"):
