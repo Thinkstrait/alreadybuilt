@@ -1,0 +1,105 @@
+{
+ "category": "invoicing",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "strzibny--invoice_printer",
+  "backing_services": [],
+  "size": {
+   "files": 34,
+   "loc": 3011,
+   "tokens": 35162
+  },
+  "requires": [
+   "ruby 3.4",
+   "debian packages imagemagick",
+   "debian packages libmagickwand-dev"
+  ],
+  "setup": [
+   "bundle install"
+  ],
+  "build": null,
+  "run": "bundle exec ruby -Ilib bin/invoice_printer --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "invoice.json",
+    "purpose": "Sample invoice data for the command line example."
+   }
+  ],
+  "source": "https://github.com/strzibny/invoice_printer",
+  "commit": "511e891d8a77d582ea2e5ec39e50f4aa32e76e8f",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.txt",
+    "sha256": "01ed06989b47d15be8081922b889789cac3ad324314736586e194f67a5365eba"
+   }
+  ],
+  "copyright": "Copyright (c) 2015-2019 Josef Strzibny",
+  "stars": 976,
+  "last_upstream_commit": "2026-05-06",
+  "verification": "run",
+  "verified_at": "2026-12-24",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-24"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a command line program and server that generates PDF invoices, and it needs no external services.",
+  "category": "invoicing",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "ruby:3.4-bookworm",
+  "packages": [
+   "imagemagick",
+   "libmagickwand-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "invoice.json",
+    "content": "{\n  \"number\": \"2026-001\",\n  \"provider_name\": \"Acme Ltd\",\n  \"purchaser_name\": \"Example Corp\",\n  \"items\": [\n    {\"name\": \"Consulting\", \"quantity\": \"2\", \"price\": \"$100\", \"amount\": \"$200\"}\n  ],\n  \"total\": \"$200\"\n}\n",
+    "purpose": "Sample invoice data for the command line example."
+   }
+  ],
+  "setup": [
+   "bundle install"
+  ],
+  "build": null,
+  "run": "bundle exec ruby -Ilib bin/invoice_printer --help",
+  "test": "bundle exec rake test",
+  "example": "bundle exec ruby -Ilib bin/invoice_printer -d \"$(cat invoice.json)\" -f invoice.pdf && ls -l invoice.pdf",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\nUsage: invoice_printer [options]\n\nOptions:\n\n  -d, --document   document as JSON\n    -l, --labels   labels as JSON\n          --font   path to font or builtin font name\n     --bold-font   path to bold font or builtin font name\n     -s, --stamp   path to stamp\n          --logo   path to logotype\n            --qr   path to QR image\n    --background   path to background image\n     --page-size   letter or a4 (letter is the default)\n  -f, --filename   output path\n    -r, --render   directly render PDF stream (filename option will be ignored)\n   -v, --version   show version\n\n",
+  "example_output": "fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n-rw-r--r-- 1 app app 4198 Dec 24 22:53 invoice.pdf\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 4,
+  "output": 2817,
+  "cache_read": 8036,
+  "cache_write": 7819,
+  "list_price_usd": 0.06026
+ }
+}

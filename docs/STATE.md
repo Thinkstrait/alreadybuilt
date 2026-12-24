@@ -10,8 +10,8 @@ Last updated: 2026-12-24, during WP5. A new session should be able to continue f
 | 0 | Done. One setting is left for the owner (see below) |
 | 1 | Done. See [RESEARCH.md](RESEARCH.md), which ends with input for WP3, WP5, WP7, WP9, WP11 and WP12 |
 | 2 | Done. Format, 79 categories, validator and 10 trial cards. See [schema/README.md](../schema/README.md) and D14 |
-| 5 | Done. Tests pass and the token targets are met (see below). See [server/README.md](../server/README.md), D15 to D18 and D20 |
-| 8 | Started. Its own update gives its state |
+| 5 | Done. Tests pass and the token targets are met (see below). See [server/README.md](../server/README.md), D15 to D18 and D22 |
+| 8 | Tasks, hidden checks and harness are ready. See "Notes from WP8" |
 | 3, 4, 6, 7, 9-13 | Not started. WP3 can start now |
 
 ## Open
@@ -127,10 +127,21 @@ inside them, so they are not recorded.
 - **WP3, WP6:** a pinned commit can be broken upstream. The trial card `adhocore--go-urlsh` does not compile with Go 1.25 (its `pgconn`
   and `pgproto3` versions do not fit together), which was only seen when WP5 built it.
 - **WP9:** loading the tools at the start used about 25,000 fewer tokens than tool search in both requests that were tried, but
-  each ran only once. Compare the two before the preregistration (D20).
+  each ran only once. Compare the two before the preregistration (D22).
 - **WP7:** `THRESHOLD`, the field weights and the stop words in `server/src/catalog.ts` are guesses. Word forms such as tracker and tracking
   do not match yet.
 - A cloud session can clone public GitHub repositories with `git`, although it cannot use the GitHub API for them.
+
+## Notes from WP8
+
+- 75 tasks (15 development, 60 test pool) with hidden checks are in the private repository. Every check passes on a correct sample, fails on at
+  least one broken version, and passes nothing on an empty application. Tasks, checks and reviews came from different agents, none of
+  which could see the catalog.
+- 12 applications built by agents that saw only the prompt passed all their checks. The checks are therefore fair, but success may be close
+  to 100% in every arm, which makes a difference in quality hard to see. The pilot will show it.
+- **WP9:** arm B needs `plugin` and `mcp_config` paths in the plan settings, and a step that builds the plugin in `bench-run.yml` if it is not
+  ready to use from a checkout. Label the test pool only after the catalog is frozen. Set `BENCH_IMAGE` to a digest at the freeze.
+- **Waiting for the owner:** the secret `BENCH_REPO_TOKEN`. Without it no benchmark run can start.
 
 ## Next steps
 

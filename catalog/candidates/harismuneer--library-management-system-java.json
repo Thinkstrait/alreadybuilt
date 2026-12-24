@@ -1,0 +1,96 @@
+{
+ "category": "library-catalog",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "harismuneer--library-management-system-java",
+  "backing_services": [],
+  "size": {
+   "files": 11,
+   "loc": 2014,
+   "tokens": 32180
+  },
+  "requires": [
+   "java 17",
+   "debian packages libderby-java"
+  ],
+  "setup": [],
+  "build": "javac -d out Project/src/LMS/*.java",
+  "run": "bash run.sh",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "run.sh",
+    "purpose": "Replaces the NetBeans Java DB setup: starts the database server and then the console program."
+   }
+  ],
+  "source": "https://github.com/harismuneer/Library-Management-System-JAVA",
+  "commit": "798ee338a0248e745d54ad2960ac5fc6f3c6a069",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "68b5c505080c7a85d8d0d9dafc46c16c7af59a61198883fb85da5f59d1a27644"
+   }
+  ],
+  "copyright": "Copyright (c) 2018 harismuneer, MahamAmjad",
+  "stars": 508,
+  "last_upstream_commit": "2025-01-30",
+  "verification": "run",
+  "verified_at": "2026-12-24",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-24"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A console library management program that needs only a Java DB (Derby) network server, which Debian packages provide and which can serve the bundled database.",
+  "category": "library-catalog",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "eclipse-temurin:17-jdk",
+  "packages": [
+   "libderby-java"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "run.sh",
+    "content": "#!/bin/bash\n# Starts the Derby network server on the bundled database, then the application.\nset -e\nCP=/usr/share/java/derby.jar:/usr/share/java/derbynet.jar:/usr/share/java/derbyclient.jar\njava -Dderby.system.home=Database -cp \"$CP\" org.apache.derby.drda.NetworkServerControl start -noSecurityManager > derby-server.log 2>&1 &\nfor i in $(seq 1 30); do\n  java -cp \"$CP\" org.apache.derby.drda.NetworkServerControl ping > /dev/null 2>&1 && break\n  sleep 1\ndone\njava -cp out:Project/derbyclient-10.2.2.0.jar LMS.Main\n",
+    "purpose": "Replaces the NetBeans Java DB setup: starts the database server and then the console program."
+   }
+  ],
+  "setup": [],
+  "build": "javac -d out Project/src/LMS/*.java",
+  "run": "bash run.sh",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "\n\nNo Books Found in Library\n\nNo clerks Found in Library\n\nNo Librarian Found in Library\n\nNo Borrower Found in Library\n\nNo Books Issued Yet!\n\nNo Books on Hold Yet!\n\nNo Borrower has borrowed yet from Library\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n--------------------------------------------------------\n\n\tWelcome to Library Management System\n\n--------------------------------------------------------\n\nFollowing Functionalities are available: \n\n\n\n1- Login\n\n2- Exit\n\n3- Admininstrative Functions\n\n-----------------------------------------\n\n\n\n\n\nEnter Choice: \n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 2,
+  "output": 1992,
+  "cache_read": 4018,
+  "cache_write": 6850,
+  "list_price_usd": 0.04773
+ }
+}

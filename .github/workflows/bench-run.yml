@@ -1,0 +1,106 @@
+# Runs a part of a benchmark plan. Draws on the Claude subscription. Tasks, checks and results stay in the private repository.
+#
+# This repository is public, so logs are too. Besides the rules in measurement-trial.yml:
+# - all output goes to files in the private repository (batch.py). Steps print only "ok" or "failed", and no artifact is uploaded;
+# - job names show the number of a run, never its task or arm;
+# - BENCH_REPO_TOKEN (private repository only) is given to the steps that fetch and store, never to one that runs an agent
+#   or a delivered application.
+name: Benchmark run
+run-name: Benchmark run
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: Name of the plan in the private repository
+        required: true
+      count:
+        description: How many runs to do now
+        default: "6"
+      parallel:
+        description: How many at the same time
+        default: "3"
+permissions:
+  contents: read
+  packages: read
+concurrency: bench-run
+env:
+  BENCH_IMAGE: ghcr.io/thinkstrait/alreadybuilt-bench-env:latest
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      runs: ${{ steps.next.outputs.runs }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Fetch the private repository
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: url.https://x-access-token:${{ secrets.BENCH_REPO_TOKEN }}@github.com/.insteadOf
+          GIT_CONFIG_VALUE_0: https://github.com/
+        run: bench/harness/fetch_private.sh "$RUNNER_TEMP/private"
+      - id: next
+        env:
+          PLAN: ${{ inputs.plan }}
+          COUNT: ${{ inputs.count }}
+        run: |
+          cd "$RUNNER_TEMP/private"
+          echo "runs=$(python3 "$GITHUB_WORKSPACE/bench/harness/batch.py" next --bench bench --results results --plan "$PLAN" --limit "$COUNT")" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    if: needs.plan.outputs.runs != '[]'
+    name: Run ${{ matrix.index }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel) }}
+      matrix:
+        index: ${{ fromJSON(needs.plan.outputs.runs) }}
+    env:
+      PRIVATE: ${{ github.workspace }}/../private
+      RUN_DIR: ${{ github.workspace }}/../run
+      PLAN: ${{ inputs.plan }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Get the image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker pull -q "$BENCH_IMAGE" && docker logout ghcr.io
+      - name: Fetch the private repository
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: url.https://x-access-token:${{ secrets.BENCH_REPO_TOKEN }}@github.com/.insteadOf
+          GIT_CONFIG_VALUE_0: https://github.com/
+        run: bench/harness/fetch_private.sh "$PRIVATE"
+      - name: Install the browser for the checks
+        run: cd "$PRIVATE/bench" && npm install --silent --no-audit --no-fund && npx playwright install --with-deps chromium > /dev/null
+      - name: Prepare
+        run: python3 bench/harness/batch.py prepare --bench "$PRIVATE/bench" --results "$PRIVATE/results" --plan "$PLAN" --index ${{ matrix.index }} --run "$RUN_DIR"
+      - name: Run the agent
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python3 bench/harness/batch.py agent --run "$RUN_DIR"
+      - name: Grade
+        run: python3 bench/harness/batch.py grade --bench "$PRIVATE/bench" --run "$RUN_DIR"
+      - name: Judge
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python3 bench/harness/batch.py judge --run "$RUN_DIR"
+      - name: Store the result
+        if: always()
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: url.https://x-access-token:${{ secrets.BENCH_REPO_TOKEN }}@github.com/.insteadOf
+          GIT_CONFIG_VALUE_0: https://github.com/
+        run: python3 bench/harness/batch.py finish --results "$PRIVATE/results" --run "$RUN_DIR"

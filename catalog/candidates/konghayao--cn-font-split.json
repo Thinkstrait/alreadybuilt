@@ -1,0 +1,122 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "konghayao--cn-font-split",
+  "backing_services": [],
+  "size": {
+   "files": 193,
+   "loc": 16404,
+   "tokens": 211360
+  },
+  "requires": [
+   "rust 1.85.0",
+   "node 22",
+   "debian packages clang cmake libclang-dev",
+   "debian packages pkg-config"
+  ],
+  "setup": [
+   "npx --yes pnpm@12.6.0 install --frozen-lockfile",
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked -p ffi && cd packages/proto-to-cli && ../../node_modules/.bin/vite build && cd ../ffi-js && ../../node_modules/.bin/vite build",
+  "run": "node packages/ffi-js/dist/cli.js --help",
+  "test": "cargo test --locked",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "RUSTUP_TOOLCHAIN",
+   "CXXFLAGS",
+   "HARFBUZZ_SYS_NO_PKG_CONFIG",
+   "CN_FONT_SPLIT_BIN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/KonghaYao/cn-font-split",
+  "commit": "843b617e34a08473930ddc56f81d9c388e8a44c6",
+  "main_language": "rust",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ad86a2e5e616c148b1ac3adb7ea5c77a96fd7c20bb4a4cff0d2423ccc10f29fa"
+   }
+  ],
+  "copyright": null,
+  "stars": 1273,
+  "last_upstream_commit": "2026-11-29",
+  "verification": "run",
+  "verified_at": "2026-12-24",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-24"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/pnpm GHSA-jg5c-8mvg-5wph",
+  "Runs scripts during installation: package.json: preinstall: node ./script/fix_vite_lib_assets.mjs && node ./script/check-pnpm.mjs"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a command line tool that splits fonts into web font subsets, and it works offline with fonts included in the repository.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1.85.0-bookworm",
+  "packages": [
+   "clang",
+   "libclang-dev",
+   "cmake",
+   "pkg-config"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "RUSTUP_TOOLCHAIN",
+    "value": "1.85.0"
+   },
+   {
+    "name": "CXXFLAGS",
+    "value": "-include cstdint"
+   },
+   {
+    "name": "HARFBUZZ_SYS_NO_PKG_CONFIG",
+    "value": "True"
+   },
+   {
+    "name": "CN_FONT_SPLIT_BIN",
+    "value": "target/release/libffi.so"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@12.6.0 install --frozen-lockfile",
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked -p ffi && cd packages/proto-to-cli && ../../node_modules/.bin/vite build && cd ../ffi-js && ../../node_modules/.bin/vite build",
+  "run": "node packages/ffi-js/dist/cli.js --help",
+  "test": "cargo test --locked",
+  "example": "node packages/ffi-js/dist/cli.js -i packages/demo/public/SmileySans-Oblique.ttf -o out && ls -l out/result.css",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: cli \ncn-font-split -i <字体地址> -o <文件夹地址>\ncn-font-split run -h # 查看更详细信息\n\nOptions:\n  -h, --help      display help for command\n\nCommands:\n  run [options]\n  help [command]  display help for command\n",
+  "example_output": "6ce8f173c1b3252d1d6ddc.woff2\nd682f4f40fa3979861f16d27c3fbdc31323bae1b3bd9a7ef5e7b94462a902b90.woff2\n17c772d6d6bbd344968882f2afb2da3c3a4d3c7e50d4296463c3060779a8a823.woff2\n3f42171d206df92566b059a04eee3c930c45ca5a8e829597a4b88939e1cc35d5.woff2\n65208832b9d0868287eaa1e4da3961e1c3252a035b2b883ce3b2a5568ff64e2b.woff2\ncb4edcdb7101272026d9850014add96672a3bf2892806002b10efd926bdf1e9e.woff2\n305ecb111bd0299e89f77de04a9b8e194888326778b219e4f7408ffd41bcbc56.woff2\n13684f2b03352c8b7ba142ff675f0af8fb0fcfafb224ef9ce7bb30bb7082c8ba.woff2\n900c465030e4b70d5838d3598b5b63032170dcc1d03a18cc16655333b3dfe495.woff2\n1c8d27ed6c4c3d284271767af6777b5a58b3adf1356281314855afd52515cd40.woff2\n8ffdb861421f02b793513e95f7720eb71561aaa85f583e22e7f929e0a1ab8233.woff2\nf103454a4112483c786da5a36fa7e5dcb6d2302cab756d128f369bddc3a6156c.woff2\n756e566329e2291c904376fb4993d3901840a8fdcdf2bdfa518eea74a7d21abe.woff2\n65d81394d6a703ed5f67828a6cffe21d39daa6deb86880162198c92be616a8e2.woff2\na5426ab91fcef0472b51172fe360b311fae30ca60adedd7902ca241ce1fea73d.woff2\na6789a12be7a51ed85a5111e119c97e829462cc2c70b42cfcbabdeaf0c0dee65.woff2\n7167e078252136a4f3a25ca684d7d3b71861d609668a1adea4669de2e8f0a4da.woff2\n1abc08a73d322d749a4024a1b1ad616e6e338056a150b76fa02199138a5f9c8b.woff2\n05887ee874e1e309a630ae0414b665f1bc6c63944f4334637a957920947bec2d.woff2\n127f840fcd3634b7638e75a4234d51efb2bc4229c578ba9a2c11a1597faead8a.woff2\ndb92c83555c9b957cf4f0d2471a8f0f2e505995fdc12007251775e3348cd0e62.woff2\n4752b400f258d4067695cc82cb119553933f653b8362238561cb964db7d54de8.woff2\n1169d9ca68d0e6ece4a867a9b9191c16c11e7679f0482fe444180e9b33afde28.woff2\n8f5cf44199ac79830ffdb3c3e3eab593b062deb0dedeaf687195347415089fcf.woff2\n3f7c796d8e464284492b82d2fa3abee3cf44048975aedc5c59b6099d31d348df.woff2\nf535e2303f2287850a1b88b9597ff792690bd84a78f3683bef2a9a779e1bb9c7.woff2\n9038f22eb072f60cdb1dbf15ea9aa02e6a134ae86cf17f11ccc6a4a5f5ada685.woff2\nd7fa17d154f27f2aad9253df88398f2e02ad2ac853f852f039fe6d82d8d54076.woff2\n9e9e3abe0d426428c9b0f257caecbf892eeeea97650a33a95e753ea097f63a57.woff2\n6855987d6f9efd0fbeb6f9c097c07d0b6f1c092adb261d15cd0d189ee3f7812a.woff2\na2fbb69240285ac1ebf702af92820c695efdb6a5ee0fd42fc5726eebbe7a8f64.woff2\n533e4273fe7ab2b66519d3d90edcfdf7353794dfec7648ca8708ddd6de79f758.woff2\n422d99066035e0fc419a8e865c489fc031b4475fec852aa21be4a1288570c411.woff2\ne900973c1150cba55c217bf6fb140663273c9ac430d8dfc690f0d6075fbf0fd9.woff2\ne9399a98537b17912f5a28c70085ca0cecf3c8bf2a031decb9d530a65773e578.woff2\n16f08edeb6cf28347ba90ad748731ce84eb8af91b2f8d6c7d8fd6c63238d168f.woff2\ne9ec5f7c2c12bf8f5f43fd543beebbd09821a0a40a37fe588d6c318ff7e6b742.woff2\n695642c96a96542557b94a8252463b02e17393672f967ba0ed1259c000597d67.woff2\n3fd4dc64edb6fdc42271ac141b9de8cd90c74dd38fdae95a835c56cbb100dba4.woff2\n842d06c1d21511ead77787ee999a89e9f00bc2a5da0a0488294dcfe931b13a5e.woff2\nd5cd09b00895f1f588c961edc48406023e37be2d5894a8312d3b22cfa7ab45ae.woff2\nresult.css\nindex.html\nindex.proto\nreporter.bin\ncn-font-split 766: 286.667ms\n-rw-r--r-- 1 app app 61334 Dec 24 23:09 out/result.css\n"
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 6,
+  "output": 8228,
+  "cache_read": 12054,
+  "cache_write": 88373,
+  "list_price_usd": 0.437
+ }
+}
