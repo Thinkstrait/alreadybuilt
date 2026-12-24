@@ -3,13 +3,15 @@
 name: Benchmark image
 on:
   workflow_dispatch:
+  pull_request:  # Builds and checks a changed image, but does not push it.
+    paths: [.github/workflows/bench-image.yml, bench/harness/Dockerfile*, bench/harness/check_image.sh]
 permissions:
   contents: read
   packages: write
-concurrency: bench-image
+concurrency: bench-image-${{ github.ref }}
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -21,6 +23,7 @@ jobs:
       - name: Check every language and database
         run: docker run --rm -v "$PWD/bench/harness/check_image.sh:/check.sh:ro" bench-run bash /check.sh
       - name: Push
+        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
