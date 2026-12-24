@@ -1,0 +1,57 @@
+# One attempt of the collection pipeline: a model writes the commands, then the applications run with them.
+# Only collect.yml calls this. Its rules about the token and about public logs apply here too.
+name: Collection round
+on:
+  workflow_call:
+    inputs:
+      attempt: {type: number, required: true}
+      shards: {type: string, required: true}
+      model: {type: string, required: true}
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: {required: false}
+permissions:
+  contents: read
+jobs:
+  recipe:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v8
+        with: {pattern: state-*, merge-multiple: true, path: work/state}
+      - run: pip install -q -r pipeline/requirements.txt
+      - run: docker build -q -t alreadybuilt-bench:cc-2.1.358 bench/harness
+      - name: Write recipes
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          MODEL: ${{ inputs.model }}
+        run: python3 pipeline/collect.py recipe --attempt ${{ inputs.attempt }} --model "$MODEL"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: "state-2-round-${{ inputs.attempt }}-a-recipe", path: work/state, overwrite: true, if-no-files-found: ignore}
+  run:
+    needs: recipe
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v8
+        with: {pattern: state-*, merge-multiple: true, path: work/state}
+      - run: pip install -q -r pipeline/requirements.txt
+      - run: docker build -q -t alreadybuilt-check pipeline/images/check
+      - name: Install, start and check
+        run: python3 pipeline/collect.py run --attempt ${{ inputs.attempt }} --shard "${{ matrix.shard }}/${{ strategy.job-total }}"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: "state-2-round-${{ inputs.attempt }}-b-run-${{ matrix.shard }}", path: work/state, overwrite: true, if-no-files-found: ignore}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: "screens-${{ inputs.attempt }}-${{ matrix.shard }}", path: work/screens, overwrite: true, if-no-files-found: ignore}
