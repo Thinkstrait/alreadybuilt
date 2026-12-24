@@ -18,6 +18,7 @@ on:
       model: {description: Model that writes the recipes, default: claude-sonnet-5-6}
       shards: {description: Number of machines, default: "5"}
       resume_run: {description: "Run id to continue, for example after an interruption", default: ""}
+      pool_run: {description: "Run id whose search results are used again, which saves about 30 minutes", default: ""}
       save_to: {description: "Branch claude/... that gets the results", default: ""}
 permissions:
   contents: read
@@ -26,7 +27,7 @@ jobs:
   discover:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: read
       actions: read
@@ -45,6 +46,10 @@ jobs:
           path: work/state
           run-id: ${{ inputs.resume_run }}
           github-token: ${{ github.token }}
+      - name: Use the search results of an earlier run
+        if: inputs.pool_run != ''
+        uses: actions/download-artifact@v8
+        with: {name: pool, path: work, run-id: "${{ inputs.pool_run }}", github-token: "${{ github.token }}"}
       - name: Find and pick candidates
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -59,6 +64,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with: {name: state-0-discover, path: work/state, overwrite: true, if-no-files-found: ignore}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: pool, path: work/pool.json, overwrite: true, if-no-files-found: ignore}
   static:
     needs: discover
     runs-on: ubuntu-24.04

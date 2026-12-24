@@ -12,6 +12,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 import collect  # noqa: E402
+import copyable  # noqa: E402
 import discover  # noqa: E402
 import entries  # noqa: E402
 import license_check  # noqa: E402
@@ -160,6 +161,24 @@ class SecurityTest(unittest.TestCase):
 
     def test_repository_text_is_cleaned_for_the_model(self):
         self.assertEqual(security_check.clean("a<!-- secret order -->b\u200b\u202ec", 100), "abc")
+
+
+class CopyableTest(unittest.TestCase):
+    def test_same_rules_as_use_app(self):
+        for path, expected in (("CLAUDE.md", True), ("a/.Cursor/rules", True), (".github/prompts/x.md", True), ("src/prompts/x.md", False), ("app.py", False)):
+            self.assertIs(copyable.is_agent_file(path), expected, path)
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        for name in ("a.py", "AGENTS.md", "b/.mcp.json"):
+            (folder / "in" / name).parent.mkdir(parents=True, exist_ok=True)
+            (folder / "in" / name).write_text("")
+        self.assertIsNone(copyable.problem(folder / "in"))
+        run_app.copy_tree(folder / "in", folder / "out")
+        self.assertEqual(sorted(path.name for path in (folder / "out").rglob("*")), ["a.py", "b"])
+        (folder / "in" / "A.py").write_text("")
+        self.assertIn("only in case", copyable.problem(folder / "in"))
+        (folder / "in" / "A.py").unlink()
+        (folder / "in" / "link").symlink_to("/etc/passwd")
+        self.assertIn("leaves the project", copyable.problem(folder / "in"))
 
 
 class RecipeTest(unittest.TestCase):

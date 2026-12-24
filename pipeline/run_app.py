@@ -7,6 +7,7 @@ import shutil
 import time
 from pathlib import Path
 
+import copyable
 import sandbox
 from sandbox import Sandbox, SandboxError, build_toolchain, docker, visible, wait_until
 from source_size import CODE, SKIPPED_FOLDERS
@@ -30,16 +31,12 @@ class Failed(Exception):
 
 
 def copy_tree(source, target):
-    """Copy the checkout without git data and without links that leave it."""
+    """Copy what use_app would give to a user: no git data and no files of coding agents or editors."""
     root = Path(source).resolve()
 
     def ignore(folder, names):
-        skipped = {".git"} & set(names)
-        for name in names:
-            path = Path(folder, name)
-            if path.is_symlink() and not path.resolve().is_relative_to(root):
-                skipped.add(name)
-        return skipped
+        inside = Path(folder).resolve().relative_to(root)
+        return {name for name in names if name == ".git" or copyable.is_agent_file((inside / name).as_posix())}
 
     shutil.copytree(source, target, symlinks=True, ignore=ignore, dirs_exist_ok=True)
 
