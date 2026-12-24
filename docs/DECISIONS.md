@@ -57,8 +57,7 @@ repository, logs and artifacts are public too, so:
   repository secret, so a changed workflow on any branch here could still read it. Only people and sessions with write
   access can do that, and they must not. An environment secret limited to `main` would enforce this;
 - only the step that runs Claude gets the secret, never a step that installs or runs third-party code;
-- raw logs are not printed or uploaded. **The main benchmark must run from the private repository**, because its tasks
-  and logs would otherwise be public. Actions minutes there are limited, so WP8 must check the allowance first.
+- raw logs are not printed or uploaded. The main benchmark needs more than this, see D20.
 
 GitHub allows hosted runners only for work
 [related to the repository's own software project](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features)
@@ -211,3 +210,32 @@ The report can give this group only as one number.
 that gives no report counts as failed, never as clean.
 
 Rejected: running everything in the cloud session, which cannot reach the vulnerability database, and storing the state in a database.
+
+## D20. Benchmark runs use this repository's Actions, with tasks and results kept in the private one (2026-12-24)
+
+A private repository of a free organization has [$12 of Actions use a month](https://docs.github.com/en/billing/concepts/product-billing/github-actions),
+which is 2,000 minutes on a standard Linux runner. 420 runs of up to 60 minutes, plus grading, do not fit. Standard runners are free
+in public repositories. So the workflow is here, and each job fetches its task from the private repository and stores the result there:
+
+- `batch.py` writes all output to a file that goes to the private repository. The public log shows only a run's number and "ok" or "failed".
+  There are no artifacts. What stays visible is when a run started and how long it took;
+- a new secret, `BENCH_REPO_TOKEN`, opens only the private repository. Only the steps that fetch and store get it. The agent's container
+  sees nothing but the prompt and an empty folder;
+- this testing belongs to this repository's own software project. At most a few jobs run at once, to keep the load modest.
+
+This replaces the last rule of D7. Rejected: paying for minutes, a runner on the owner's computer (it must stay on for weeks), and cloud
+sessions (they cannot sign in for `claude -p`, D7).
+
+## D21. The rules around a benchmark run (2026-12-24)
+
+- **Same machine for everyone.** Agent and result use one image with the common languages and databases (`Dockerfile.run`), because the tasks
+  allow every technology. It is built once and then used by digest.
+- **Same delivery rules in every arm.** They are part of the prompt: `run.sh`, and a folder for the data that is empty for a new application. The
+  data folder is an addition to section 9.4. Without it, data left over from the agent's own trials would decide the checks.
+- **Technology.** If the user asked for a technology, a critical check looks for it in the delivered files.
+- **Questions.** If the agent stops without a `run.sh`, it gets the fixed answer from section 9.5, at most twice. The tool for asking the user is
+  turned off in all arms, because nobody can answer it.
+- **Arms C and D** differ from A by one sentence at the end of the prompt (`ARM_TEXT` in `batch.py`), and C by the project in the folder.
+  All arms have the same internet access. D gets no GitHub account, so its search has the limits of an anonymous user.
+- **Stopped runs.** A run that ends with an error, at the time limit or at the safety limit counts as failed, even if its application passes.
+- **Judges** see the request, code and screenshots, but no license or attribution files and no line in a text file that names this project.

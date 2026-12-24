@@ -11,7 +11,7 @@ Last updated: 2026-12-24, during WP5. A new session should be able to continue f
 | 1 | Done. See [RESEARCH.md](RESEARCH.md), which ends with input for WP3, WP5, WP7, WP9, WP11 and WP12 |
 | 2 | Done. Format, 79 categories, validator and 10 trial cards. See [schema/README.md](../schema/README.md) and D14 |
 | 5 | Built and reviewed. Runs with a real model and the token measurement follow. See [server/README.md](../server/README.md) and D15 to D18 |
-| 8 | Started. Its own update gives its state |
+| 8 | Tasks, hidden checks and harness are ready. See "Notes from WP8" |
 | 3, 4, 6, 7, 9-13 | Not started. WP3 can start now |
 
 ## Open
@@ -93,6 +93,17 @@ inside them, so they are not recorded.
 - **WP7:** `THRESHOLD`, the field weights and the stop words in `server/src/catalog.ts` are guesses. Word forms such as tracker and tracking
   do not match yet.
 - A cloud session can clone public GitHub repositories with `git`, although it cannot use the GitHub API for them.
+
+## Notes from WP8
+
+- 75 tasks (15 development, 60 test pool) with hidden checks are in the private repository. Every check passes on a correct sample, fails on at
+  least one broken version, and passes nothing on an empty application. Tasks, checks and reviews came from different agents, none of
+  which could see the catalog.
+- 12 applications built by agents that saw only the prompt passed all their checks. The checks are therefore fair, but success may be close
+  to 100% in every arm, which makes a difference in quality hard to see. The pilot will show it.
+- **WP9:** arm B needs `plugin` and `mcp_config` paths in the plan settings, and a step that builds the plugin in `bench-run.yml` if it is not
+  ready to use from a checkout. Label the test pool only after the catalog is frozen. Set `BENCH_IMAGE` to a digest at the freeze.
+- **Waiting for the owner:** the secret `BENCH_REPO_TOKEN`. Without it no benchmark run can start.
 
 ## Next steps
 
