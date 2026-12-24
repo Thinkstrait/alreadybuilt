@@ -8,13 +8,18 @@ Last updated: 2026-12-24, at the end of WP2. A new session should be able to con
 | WP | State |
 | --- | --- |
 | 0 | Done. One setting is left for the owner (see below) |
-| 2 | Done. Format, 79 categories, validator and 10 trial cards. See [schema/README.md](../schema/README.md) and D12 |
-| 1, 3-13 | Not finished. WP3 and WP5 can start now that WP2 is done |
+| 1 | Done. See [RESEARCH.md](RESEARCH.md), which ends with input for WP3, WP5, WP7, WP9, WP11 and WP12 |
+| 2 | Done. Format, 79 categories, validator and 10 trial cards. See [schema/README.md](../schema/README.md) and D14 |
+| 8 | Started. Its own update gives its state |
+| 3-7, 9-13 | Not started. WP3 and WP5 can start now |
 
 ## Open
 
 **The default branch is still `claude/project-thread-pzulcf`.** It should be `main`, and only the owner can change it in the
 repository settings. Until then, start workflows with `ref=main` and open pull requests against `main` explicitly.
+
+**The benchmark is probably too small to confirm H3** (at most 5% overhead when nothing matches). WP9 must replan this before the
+preregistration. The calculation is in [RESEARCH.md](RESEARCH.md).
 
 ## Real measurement run
 
@@ -84,6 +89,6 @@ inside them, so they are not recorded.
 
 ## Next steps
 
-1. Start WP3 and WP5, and finish WP1 and WP8. WP8 works in the private benchmark repository and must not open `catalog/`, `pipeline/`,
+1. Start WP3 and WP5, and continue WP8. WP8 works in the private benchmark repository and must not open `catalog/`, `pipeline/`,
    `server/` or `plugin/` here.
 2. WP3 confirms that the pipeline runs in GitHub Actions (D8).

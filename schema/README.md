@@ -1,7 +1,7 @@
 # Catalog format
 
 One application is one file, `catalog/entries/<id>.yml`. [entry.schema.json](entry.schema.json) defines the fields and
-describes each one. It follows section 5 of the [specification](../docs/SPEC.md), with the changes in D12 of
+describes each one. It follows section 5 of the [specification](../docs/SPEC.md), with the changes in D14 of
 [DECISIONS.md](../docs/DECISIONS.md).
 
 Two extra keys in the schema matter to the code that uses it:
