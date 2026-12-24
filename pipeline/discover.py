@@ -29,13 +29,13 @@ GENERAL_TOPICS = ("self-hosted", "webapp", "desktop-app", "productivity")
 NOT_APP_NAME = re.compile(r"(^|[-_.])(awesome|tutorials?|course|homework|examples?|boilerplate|starter|templates?|sdk|"
                           r"bindings?|dotfiles|cheatsheet|workshop|bootcamp|learn|exercises?|plugin)([-_.]|$)", re.I)
 NOT_APP_TEXT = re.compile(
-    r"\b(curated list|awesome list|list of|collection of|tutorials?|course ?work|homework|boilerplate|starter|template|"
+    r"\b(curated list|awesome list|tutorials?|course ?work|homework|boilerplate|starter|template|"
     r"librar(y|ies) (for|to|that|which|of|written)|(\w+ )?(php|python|go|golang|node(\.?js)?|javascript|js|typescript|rust|java|"
-    r"react|vue|swift|kotlin|flutter|ruby|c\+\+|\.net|laravel|django) (library|package|module|component|sdk|framework|wrapper|"
+    r"react|vue|swift|kotlin|flutter|ruby|c\+\+|\.net|laravel|django) (library|package|module|component|sdk|wrapper|"
     r"plugin|client)|sdk|api wrapper|wrapper (for|around)|ui kit|component library|npm package|framework for|"
     r"plugin for|package for|middleware|source code (for|of) (the|my) (book|article|blog post|video|talk))\b", re.I)
 
-NOT_APP_TOPICS = re.compile(r"^(?!web-components?$|hacktoberfest)(library|libraries|sdk|templates?|boilerplate|starter|starter-kit|awesome|awesome-list|tutorial|npm-package|ui-kit|"
+NOT_APP_TOPICS = re.compile(r"^(?!web-components?$|hacktoberfest|(music|media|photo|video|game|book|image|digital|personal)-library$|(dark|light)-theme$)(library|libraries|sdk|templates?|boilerplate|starter|starter-kit|awesome|awesome-list|tutorial|npm-package|ui-kit|"
                             r"[\w-]+-(library|package|component|components|sdk|template|boilerplate|starter|theme))$")
 
 
@@ -127,11 +127,13 @@ def summary(item):
 def discover(search, plan, progress=print):
     """Search results by id. The same repository can answer several categories."""
     found = {}
+    failed = number = 0
     for number, (category, query) in enumerate(plan, 1):
         try:
             items = search(query)
         except SearchError as error:
             progress(f"search failed: {error}")
+            failed += 1
             continue
         for item in items:
             candidate = found.setdefault(repo_id(item["full_name"]), {**summary(item), "categories": []})
@@ -139,6 +141,8 @@ def discover(search, plan, progress=print):
                 candidate["categories"].append(category)
         if number % 50 == 0:
             progress(f"{number} searches, {len(found)} repositories")
+    if failed > number / 10:
+        raise SearchError(f"{failed} of {number} searches failed")
     return found
 
 
@@ -191,7 +195,7 @@ def select(pool, count, taken_languages=(), taken_categories=()):
     picked = []
     while groups and len(picked) < count:
         category = min(groups, key=lambda name: (categories[name], name))
-        limit = MAX_LANGUAGE_SHARE * max(count, 1)
+        limit = MAX_LANGUAGE_SHARE * (len(taken_languages) + count)
         open_keys = [key for key in groups[category] if key not in picked
                      and languages[language_id(pool[key]["language"])] < limit]
         if not open_keys:

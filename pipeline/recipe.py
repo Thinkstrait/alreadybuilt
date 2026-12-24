@@ -5,6 +5,7 @@ The model sees the repository only as text and has no tools. What it writes runs
 import json
 import os
 import re
+import secrets
 from pathlib import Path
 
 import entries
@@ -15,7 +16,7 @@ from source_size import CODE, SKIPPED_FOLDERS, SKIPPED_OUTSIDE_SOURCE
 from validate import UNSAFE_COMMAND
 
 PROMPT_PATH = Path(__file__).parent / "prompts" / "recipe.md"
-PROMPT_VERSION = 2
+PROMPT_VERSION = 3
 MODEL = "claude-sonnet-5-6"
 MAX_ATTEMPTS = 3
 
@@ -27,7 +28,7 @@ VERIFY = ("web", "api", "cli", "terminal", "desktop", "extension", "build")
 # These come from SERVICES. A server installed by hand would end up in the commands for the user.
 SERVER_PACKAGES = re.compile(r"(postgresql|mysql-server|mariadb-server|default-mysql-server|redis(-server)?|mongodb.*|memcached|rabbitmq-server)$")
 BUILD_ONLY = ("mobile", "bot", "desktop", "other")
-EDITS_SOURCE = re.compile(r"\b(sed\s+(-\w+\s+)*-i|perl\s+-\w*i|patch\s|git\s+apply|ed\s+-s)|\b(docker|systemctl|apt(-get)?|apk|yum)\s", re.I)
+EDITS_SOURCE = re.compile(r"\b(sed\s+(-\w+\s+)*-i|perl\s+-\w*i|patch\s|git\s+apply|ed\s+-s)|(^|[;&|(]\s*)(docker|systemctl|apt(-get)?|apk|yum)\s", re.I)
 
 MANIFESTS = re.compile(
     r"^(package\.json|dockerfile[\w.-]*|[\w.-]*\.dockerfile|(docker-)?compose[\w.-]*\.ya?ml|\.env[\w.-]*(example|sample|template|dist)[\w.-]*|"
@@ -155,13 +156,15 @@ def problems(recipe, root=None):
 
 
 def message(repo_digest, candidate, attempts):
-    parts = [f"<repository name=\"{candidate['repo']}\">\n{repo_digest.replace('</repository>', '')}\n</repository>"]
+    # A random name for the tags, so that text from a repository cannot end its own block.
+    mark = secrets.token_hex(6)
+    parts = [f"<repository-{mark} name=\"{candidate['repo']}\">\n{repo_digest}\n</repository-{mark}>"]
     if attempts:
         tried = []
         for number, (recipe, result) in enumerate(attempts, 1):
-            log = clean(result.get("log", ""), 6000).replace("</log>", "")
-            tried.append(f"Attempt {number}:\n{json.dumps(recipe, ensure_ascii=False)}\nFailed at: {result['step']}. {result['detail']}\n<log>\n{log}\n</log>")
-        parts.append("<previous_attempts>\n" + "\n\n".join(tried) + "\n</previous_attempts>")
+            log = clean(result.get("log", ""), 6000)
+            tried.append(f"Attempt {number}:\n{json.dumps(recipe, ensure_ascii=False)}\nFailed at: {result['step']}. {result['detail']}\n<log-{mark}>\n{log}\n</log-{mark}>")
+        parts.append(f"<previous_attempts-{mark}>\n" + "\n\n".join(tried) + f"\n</previous_attempts-{mark}>")
     parts.append("Write the recipe.")
     return "\n\n".join(parts)
 

@@ -209,6 +209,16 @@ The report can give this group only as one number.
 **A failure on our side is not a rejection.** If GitHub, a scanner or the sandbox fails, the candidate stays open for the next run. A scanner
 that gives no report counts as failed, never as clean.
 
+After three failures in the same stage it is rejected as `check_failed`, so nothing stays open forever.
+
+**Programs that can start must start.** In the first trial, 9 of 17 applications were only compiled. So terminal programs now start in a
+terminal, and compiling alone is accepted only for mobile applications, bots, desktop and `other` programs.
+
+**An independent agent reviewed the pipeline** and found 15 problems and no way out of the isolation. The serious ones were: a
+repository could switch off the scanners with its own settings files, an application could block the machine that checks it or make the host follow its
+links, and licenses that we do not know were accepted. All were fixed, and most have a test. Three limits stay: files that a scanner cannot
+read in time are skipped, the disk limit does not cover the Android and Flutter images, and a page that hides its own errors can still pass.
+
 Rejected: running everything in the cloud session, which cannot reach the vulnerability database, and storing the state in a database.
 
 ## D20. Benchmark runs use this repository's Actions, with tasks and results kept in the private one (2026-12-24)
