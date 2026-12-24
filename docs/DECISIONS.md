@@ -265,3 +265,22 @@ Claude Code then sends 128 tokens for the server in each request instead of 567,
 one does, the agent needs one more step to load the tools. In two requests that ran once each, loading them at the start
 used about 25,000 fewer tokens in total. That is too little evidence to make every other session pay. WP9 can compare both. Rejected
 for now: `alwaysLoad` in the plugin.
+
+## D23. How the cards are written and verified (2026-12-24)
+
+`pipeline/describe.py` follows sections 6.6 and 6.7. [pipeline/README.md](../pipeline/README.md) describes the steps.
+
+| Choice | Reason |
+| --- | --- |
+| Fable 5.2 writes, Opus 5.6 audits | Section 6.6 asks for the strongest model, section 6.7 for a different auditor |
+| Neither model has tools. A small repository is shown completely, for a larger one the model first names files and search words | A model that reads files itself could be talked into reading the login token, and logs here are public |
+| Every statement of the card is audited, not only features and `not_included` | An agent trusts the rest as well |
+| A statement that is only partly right counts as wrong | It is the stricter reading of "supported" |
+| After two corrections, statements that are still not confirmed are deleted | Deleting adds no new statement. The application is rejected only if the card is not valid without them |
+| The writer can still reject something that is not a complete application | It is the first model that sees the code |
+| The program itself adds which database the commands expect | The commands come from a test container, and this must not be forgotten |
+| Finished cards that would break a share stay in `catalog/waiting/` | They can be published later without writing them again |
+| The sample audit adds false statements | A high share means little if the auditor approves everything |
+
+**No screenshots.** Section 6.6 wants one "if available". The card uses the text of the first page instead, because the pictures are deleted with the
+artifacts of the run. Rejected: an agent with file tools as the writer, and one question for each statement, which would send the same code about 40 times.

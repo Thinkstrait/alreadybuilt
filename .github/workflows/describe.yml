@@ -1,0 +1,106 @@
+# Write catalog cards with a model, verify them with another one, and audit a sample (sections 6.6 and 6.7 of docs/SPEC.md).
+# Start it by hand on main.
+#
+# Rules, because this repository, its logs and its artifacts are public:
+# - only the step that asks Claude gets the token. It handles repositories as text and never runs their code;
+# - it only reads repositories that passed the license and security checks of the collection.
+#
+# The push trigger only makes GitHub list this workflow while the default branch is not main. Every job is skipped then.
+name: Describe applications
+on:
+  push:
+    paths: [.github/workflows/describe.yml]
+  workflow_dispatch:
+    inputs:
+      task: {description: What to do, type: choice, options: [write, sample], default: write}
+      limit: {description: "write: how many cards at most", default: "40"}
+      count: {description: "sample: how many cards", default: "30"}
+      seed: {description: "sample: number that decides which cards are picked", default: "1"}
+      only: {description: "Only these ids, separated by commas", default: ""}
+      from_branch: {description: "Branch with the catalog to work on, empty for main", default: ""}
+      writer: {description: Model that writes, default: claude-fable-5-2}
+      verifier: {description: Model that audits, default: claude-opus-5-6}
+      resume_run: {description: "Run id to continue, for example after the plan limit was reached", default: ""}
+      save_to: {description: "Branch claude/... that gets the results", default: ""}
+permissions:
+  contents: read
+concurrency: describe-${{ github.event_name }}
+jobs:
+  ask:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read
+    env:
+      TASK: ${{ inputs.task }}
+      LIMIT: ${{ inputs.limit }}
+      COUNT: ${{ inputs.count }}
+      SEED: ${{ inputs.seed }}
+      ONLY: ${{ inputs.only }}
+      WRITER: ${{ inputs.writer }}
+      VERIFIER: ${{ inputs.verifier }}
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      # Only the data comes from the other branch, never the code that runs next to the token.
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false, ref: "${{ inputs.from_branch || 'main' }}", path: data, sparse-checkout: catalog}
+      - name: Continue the earlier run
+        if: inputs.resume_run != ''
+        uses: actions/download-artifact@v8
+        with: {name: answers, path: work, run-id: "${{ inputs.resume_run }}", github-token: "${{ github.token }}"}
+      - run: pip install -q -r pipeline/requirements.txt
+      - run: docker build -q -t alreadybuilt-bench:cc-2.1.358 bench/harness
+      - name: Download the pinned commits
+        run: |
+          if [ "$TASK" = write ]
+          then python3 pipeline/describe.py fetch --catalog data/catalog --limit "$LIMIT" --only "$ONLY"
+          else python3 pipeline/describe.py fetch-sample --catalog data/catalog --count "$COUNT" --seed "$SEED" --only "$ONLY"
+          fi
+      - name: Ask Claude
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python3 pipeline/describe.py "$TASK" --catalog data/catalog --seed "$SEED" --writer "$WRITER" --verifier "$VERIFIER"
+      - name: Report about the sample
+        if: ${{ !cancelled() && inputs.task == 'sample' }}
+        run: python3 pipeline/describe.py report --catalog data/catalog --seed "$SEED" --verifier "$VERIFIER" --out work/audits/seed-$SEED.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: answers
+          path: |
+            work
+            !work/src
+          overwrite: true
+          if-no-files-found: ignore
+  save:
+    needs: ask
+    if: ${{ !cancelled() && startsWith(inputs.save_to, 'claude/') && needs.ask.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v8
+        with: {name: answers, path: work}
+      - run: pip install -q -r pipeline/requirements.txt
+      - name: Save the results on a branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ inputs.save_to }}
+          TASK: ${{ inputs.task }}
+        run: |
+          git clone -q --depth 1 --branch "$BRANCH" "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "$RUNNER_TEMP/target"
+          if [ "$TASK" = write ]
+          then python3 pipeline/describe.py finish --catalog "$RUNNER_TEMP/target/catalog"
+          else mkdir -p "$RUNNER_TEMP/target/catalog/audits" && cp work/audits/*.json "$RUNNER_TEMP/target/catalog/audits/"
+          fi
+          cd "$RUNNER_TEMP/target"
+          git add catalog
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Record description run $GITHUB_RUN_ID" || exit 0
+          git push -q origin "HEAD:$BRANCH"

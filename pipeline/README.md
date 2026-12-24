@@ -10,6 +10,7 @@ Collection pipeline: discover, filter, license, security, build and run (WP3), t
 | `security_check.py`, `rules/` | Decide from gitleaks, osv-scanner and semgrep, and look for text that attacks an agent (6.4) |
 | `recipe.py`, `prompts/`, `llm.py` | A model without tools writes the commands. They are checked before use (6.5) |
 | `sandbox.py`, `images/`, `run_app.py` | Install, start and check in isolated containers (6.5) |
+| `describe.py`, `code_view.py`, `prompts/` | Write the cards, audit them with another model, check a sample (6.6, 6.7). See below |
 | `entries.py`, `validate.py` | Read, write and check catalog entries. Use `load` and `dump`, not a YAML library directly |
 
 ## Run it
@@ -29,6 +30,20 @@ Every stage writes one file per candidate and skips candidates that have it, so 
   mention, and `recipe`, `check` and `page_text` are the evidence.
 - `catalog/rejected.jsonl`: every rejected repository with stage, code and reason. If the code is `security`, the file does not say
   more on purpose.
+
+## Write and verify cards
+
+Start the workflow "Describe applications" on `main`. `save_to` names the `claude/...` branch that gets the results, and `from_branch` the
+branch whose candidates are used. If the plan limit stops a run, start it again with its id as `resume_run`: no answer is asked twice.
+
+- **`write`** takes candidates without a card. One model writes the card, `validate.py` checks it, and another model judges every statement
+  against the code. Statements that are not confirmed go back to the writer, at most twice. What is still not confirmed is then deleted. If the card
+  is not valid without it, the application is rejected with the stage `describe`.
+- **`sample`** audits 30 random cards from scratch. It hides the cited files and adds statements that are false on purpose, to see whether the auditor notices them.
+  The report is `catalog/audits/seed-<seed>.json`. `passed` needs at least 95% supported statements, both overall and for the features.
+
+Results: `catalog/entries/<id>.yml` are published. `catalog/waiting/<id>.yml` are finished, but would break the limit of 15% for applications that were
+only built, or of 10 for a category. Every later run publishes those that fit by then. `catalog/card-log.jsonl` has the audits and tokens of each card.
 
 ## Tests
 
