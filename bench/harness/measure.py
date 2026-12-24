@@ -11,8 +11,11 @@ Numbers come from `modelUsage`, which includes subagents. Per-message usage is n
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
+import threading
 import time
 import uuid
 from collections import Counter
@@ -21,6 +24,9 @@ from pathlib import Path
 TOKEN_FIELDS = ("inputTokens", "outputTokens", "cacheReadInputTokens", "cacheCreationInputTokens")
 IMAGE = "alreadybuilt-bench:cc-2.1.358"
 TOKEN_VAR = "CLAUDE_CODE_OAUTH_TOKEN"
+# Sent when the agent stops without having delivered anything, usually because it asked a question.
+FIXED_ANSWER = "Use your best judgment and continue."
+MAX_ANSWERS = 2
 # Failures that say nothing about the arm. These runs are repeated and counted in infra_retry.
 INFRA_ERRORS = {
     "authentication_failed", "oauth_org_not_allowed", "account_on_hold", "billing_error",
@@ -94,6 +100,7 @@ def parse(lines):
         "infra_error": not results or api_error in INFRA_ERRORS,
         "result_messages": len(results),
         "bad_lines": bad,
+        "result_text": last.get("result") or "",
     }
     row["total_tokens"] = row["input"] + row["output"] + row["cache_read"] + row["cache_write"]
     return row
@@ -120,7 +127,9 @@ def command(args, name, workdir):
     """Build the docker command. Secrets are passed by variable name, never by value."""
     cmd = ["docker", "run", "--rm", "-i", "--name", name, "--memory", "6g", "--cpus", "2",
            "--pids-limit", "1024", "--security-opt", "no-new-privileges",
-           "-v", f"{workdir}:/home/node/work"]
+           "-v", f"{workdir}:/home/node/work",
+           # With JSON input the first turn would otherwise start before the MCP servers have connected.
+           "-e", "MCP_CONNECTION_NONBLOCKING=0"]
     if not args.no_token:
         cmd += ["-e", TOKEN_VAR]
     if os.environ.get("HTTPS_PROXY"):  # The proxy listens on the host's loopback address.
@@ -135,7 +144,9 @@ def command(args, name, workdir):
     if args.mcp_config:
         cmd += ["-v", f"{Path(args.mcp_config).resolve()}:/opt/mcp.json:ro"]
     cmd += [args.image, "claude", "-p", "--model", args.model, "--effort", args.effort,
-            "--output-format", "stream-json", "--verbose",
+            "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
+            # Nobody can answer this tool here. Without it the agent asks in its text, which gets the fixed answer.
+            "--disallowedTools", "AskUserQuestion",
             "--permission-mode", "bypassPermissions", "--no-session-persistence",
             "--max-budget-usd", str(args.run_cap)]
     if not args.no_strict:
@@ -149,33 +160,94 @@ def command(args, name, workdir):
     return cmd
 
 
+def talk(proc, prompt, unfinished, lines):
+    """Send the prompt, collect the output, and send the fixed answer while nothing has been delivered."""
+    def send(text):
+        proc.stdin.write(json.dumps({"type": "user", "message": {"role": "user", "content": text}}) + "\n")
+        proc.stdin.flush()
+
+    answers = 0
+    try:
+        send(prompt)
+    except BrokenPipeError:  # The container ended at once. Its output says why.
+        pass
+    for line in proc.stdout:
+        lines.append(line)
+        event = (read_events([line])[0] or [{}])[0]
+        if event.get("type") != "result" or proc.stdin.closed:
+            continue
+        try:
+            if answers < MAX_ANSWERS and not event.get("is_error") and unfinished():
+                answers += 1
+                send(FIXED_ANSWER)
+            else:
+                proc.stdin.close()
+        except BrokenPipeError:
+            pass
+
+
 def execute(args, prompt):
     out = Path(args.out).resolve()
     work = out / "work"
-    work.mkdir(parents=True)  # Fails if it exists: every run starts from an empty folder.
+    if getattr(args, "start", None):
+        shutil.copytree(args.start, work, symlinks=True)
+        subprocess.run(["chmod", "-R", "a+rwX", str(work)], check=True)
+    else:
+        work.mkdir(parents=True)  # Fails if it exists: every run starts from an empty folder.
     work.chmod(0o777)
     name = f"bench-{uuid.uuid4().hex[:12]}"
-    start, timed_out = time.monotonic(), False
-    proc = subprocess.Popen(command(args, name, work), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, text=True, errors="replace")
-    try:
-        stdout, stderr = proc.communicate(prompt, timeout=args.timeout)
-    except subprocess.TimeoutExpired:
-        timed_out = True
-        # SIGINT ends the turn, so Claude Code can still report its totals. SIGKILL would lose them.
-        subprocess.run(["docker", "kill", "--signal", "INT", name], capture_output=True)
-        try:
-            stdout, stderr = proc.communicate(timeout=30)
-        except subprocess.TimeoutExpired:
-            subprocess.run(["docker", "kill", name], capture_output=True)
-            stdout, stderr = proc.communicate()
+    start, timed_out, lines = time.monotonic(), False, []
+
+    def unfinished():
+        return bool(getattr(args, "expect_file", None)) and not (work / args.expect_file).exists()
+
+    with tempfile.TemporaryFile("w+", errors="replace") as errors:
+        proc = subprocess.Popen(command(args, name, work), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                stderr=errors, text=True, errors="replace")
+        reader = threading.Thread(target=talk, args=(proc, prompt, unfinished, lines), daemon=True)
+        reader.start()
+        reader.join(args.timeout)
+        if reader.is_alive():
+            timed_out = True
+            # SIGINT ends the turn, so Claude Code can still report its totals. SIGKILL would lose them.
+            subprocess.run(["docker", "kill", "--signal", "INT", name], capture_output=True)
+            reader.join(30)
+            if reader.is_alive():
+                subprocess.run(["docker", "kill", name], capture_output=True)
+                reader.join()
+        proc.wait()
+        errors.seek(0)
+        stderr = errors.read()
+    # The container's user owns the files. Give everyone access, so that this user can read, clean and grade them.
+    subprocess.run(["docker", "run", "--rm", "-u", "0", "--network", "none", "-v", f"{work}:/w", args.image,
+                    "chmod", "-R", "a+rwX", "/w"], capture_output=True)
+    stdout = "".join(lines)
     # The agent can read its own token, so remove it from anything that is kept.
     token = os.environ.get(TOKEN_VAR)
     if token:
         stdout, stderr = stdout.replace(token, "[REDACTED]"), stderr.replace(token, "[REDACTED]")
+        found = subprocess.run(["grep", "-rlF", "-f", "-", str(work)], input=token, capture_output=True, text=True)
+        for file in found.stdout.splitlines():
+            Path(file).unlink()
     (out / "run.jsonl").write_text(stdout)
     (out / "stderr.txt").write_text(stderr)
     return stdout.splitlines(), proc.returncode, timed_out, round(time.monotonic() - start, 1)
+
+
+def run_and_record(args, prompt):
+    """One real run. Writes row.json and returns it."""
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        raise SystemExit("ANTHROPIC_API_KEY is set. Unset it: usage must come from the subscription.")
+    if not os.environ.get(TOKEN_VAR):
+        raise SystemExit(f"{TOKEN_VAR} is not set, so a real run is not possible.")
+    lines, code, timed_out, seconds = execute(args, prompt)
+    row = {**parse(lines), "duration_s": seconds, "exit_code": code, "timed_out": timed_out}
+    if timed_out:  # The time limit is a failed run, not an infrastructure error.
+        # If the run had to be killed there are no totals, so its token count is not reliable.
+        row.update(terminal_reason="time_limit", is_error=True, infra_error=False,
+                   tokens_complete=row["total_tokens"] > 0)
+    (Path(args.out) / "row.json").write_text(json.dumps(row, indent=1) + "\n")
+    return row
 
 
 def main():
@@ -193,6 +265,8 @@ def main():
         p.add_argument("--image", default=IMAGE)
         p.add_argument("--run-cap", type=float, default=5.0)
         p.add_argument("--timeout", type=int, default=3600)
+        p.add_argument("--start", help="folder whose content the run starts from")
+        p.add_argument("--expect-file", help="send the fixed answer while the agent stops without this file")
         if action == "run":
             p.add_argument("--prompt", required=True)
     sub.add_parser("parse").add_argument("file")
@@ -201,23 +275,13 @@ def main():
     if args.action == "parse":
         print(json.dumps(parse(Path(args.file).read_text().splitlines()), indent=1))
         return 0
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        raise SystemExit("ANTHROPIC_API_KEY is set. Unset it: usage must come from the subscription.")
     args.no_token = args.action == "init"
     if args.action == "init":
         lines, *_ = execute(args, "hi")
         print(json.dumps(loaded(lines), indent=1))
         return 0
-    if not os.environ.get(TOKEN_VAR):
-        raise SystemExit(f"{TOKEN_VAR} is not set, so a real run is not possible.")
-    lines, code, timed_out, seconds = execute(args, Path(args.prompt).read_text())
-    row = {**parse(lines), "duration_s": seconds, "exit_code": code, "timed_out": timed_out}
-    if timed_out:  # The time limit is a failed run, not an infrastructure error.
-        # If the run had to be killed there are no totals, so its token count is not reliable.
-        row.update(terminal_reason="time_limit", is_error=True, infra_error=False,
-                   tokens_complete=row["total_tokens"] > 0)
-    (Path(args.out) / "row.json").write_text(json.dumps(row, indent=1) + "\n")
-    print(json.dumps(row, indent=1))
+    row = run_and_record(args, Path(args.prompt).read_text())
+    print(json.dumps({k: v for k, v in row.items() if k != "result_text"}, indent=1))
     return 1 if row["is_error"] else 0
 
 
