@@ -86,3 +86,24 @@ to `main`.
 The project owner decides about npm later. npm plans to end direct publishing with granular tokens in January 2027
 ([source](https://docs.npmjs.com/about-access-tokens/)), so the first release will probably need the owner's own two-factor
 approval, and trusted publishing from GitHub Actions can follow. WP12 checks the rules again.
+
+## D12. Continue, because no identical product was found (2026-12-24)
+
+WP1 looked for tools that already do this. The details and links are in [RESEARCH.md](RESEARCH.md). The closest ones are:
+
+- `mouseketool`, which is free and searches GitHub live, but has no prepared catalog;
+- Congo, which has a library of app frontends, but charges for the source code;
+- Butterbase templates, which agents can clone, but only as applications on Butterbase;
+- shadcn.io, whose MCP tool finds community templates to clone, but for one interface technology and without checks on its page.
+
+What remains different here is the combination: free, any technology, open source applications that were run beforehand, short
+descriptions that also say what is missing, a pinned copy, and a published measurement of the effect. The scan cannot prove
+that nothing identical exists, so we make no claim to be the first. Live search is free and common, so arm D (the agent searches
+GitHub itself) matters as much as arm A for deciding whether the catalog is needed. Rejected: stopping, and building on
+`mouseketool`, because its approach has no catalog, which is the part we want to test.
+
+## D13. Two sources in the spec are read differently (2026-12-24)
+
+RepoMaster's 95% saving comes from a benchmark that supplies a repository for each task, with no arm that builds from scratch, so it says nothing about building from scratch.
+LEGO's better score came with a higher cost per task. Later texts must not cite either as evidence that reuse saves tokens.
+Section 3.1 of the spec stays as written, and [RESEARCH.md](RESEARCH.md) has the corrected reading.
