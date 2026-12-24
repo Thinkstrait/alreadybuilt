@@ -234,7 +234,8 @@ sessions (they cannot sign in for `claude -p`, D7).
   data folder is an addition to section 9.4. Without it, data left over from the agent's own trials would decide the checks.
 - **Technology.** If the user asked for a technology, a critical check looks for it in the delivered files.
 - **Questions.** If the agent stops without a `run.sh`, it gets the fixed answer from section 9.5, at most twice. The tool for asking the user is
-  turned off in all arms, because nobody can answer it.
+  turned off in all arms, because nobody can answer it. Answering needs JSON input, with which Claude Code 2.1.358 starts before the MCP servers
+  have connected. `MCP_CONNECTION_NONBLOCKING=0` makes it wait, as it does with text input. CI checks this.
 - **Arms C and D** differ from A by one sentence at the end of the prompt (`ARM_TEXT` in `batch.py`), and C by the project in the folder.
   All arms have the same internet access. D gets no GitHub account, so its search has the limits of an anonymous user.
 - **Stopped runs.** A run that ends with an error, at the time limit or at the safety limit counts as failed, even if its application passes.

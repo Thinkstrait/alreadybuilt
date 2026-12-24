@@ -127,7 +127,9 @@ def command(args, name, workdir):
     """Build the docker command. Secrets are passed by variable name, never by value."""
     cmd = ["docker", "run", "--rm", "-i", "--name", name, "--memory", "6g", "--cpus", "2",
            "--pids-limit", "1024", "--security-opt", "no-new-privileges",
-           "-v", f"{workdir}:/home/node/work"]
+           "-v", f"{workdir}:/home/node/work",
+           # With JSON input the first turn would otherwise start before the MCP servers have connected.
+           "-e", "MCP_CONNECTION_NONBLOCKING=0"]
     if not args.no_token:
         cmd += ["-e", TOKEN_VAR]
     if os.environ.get("HTTPS_PROXY"):  # The proxy listens on the host's loopback address.
