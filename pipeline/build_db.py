@@ -4,7 +4,7 @@
     python3 pipeline/build_db.py --out test.db --draft FILE...      trial cards, for tests only
 
 Refuses entries that do not pass validate.py. The texts for the agent are prepared here, so the server needs no YAML
-parser and sends exactly what the validator measured.
+parser.
 """
 import argparse
 import json
@@ -42,6 +42,8 @@ def build(catalog, categories, out):
         db.executemany("INSERT INTO stack_names VALUES (?, ?)", sorted(validate.STACK_NAMES.items()))
         for row, entry in enumerate(sorted(catalog, key=lambda entry: entry["id"]), 1):
             decide = {"id": entry["id"], **entries.tier(entry, "decide"), "license": entry["license"]}
+            # The evidence proves a feature to the auditor. An agent that only decides does not need the paths.
+            decide["features"] = [item["text"] for item in entry["features"]]
             if "verification" in entry:
                 decide["verification"] = entry["verification"]
             db.execute(f"INSERT INTO apps VALUES ({', '.join('?' * 14)})", [

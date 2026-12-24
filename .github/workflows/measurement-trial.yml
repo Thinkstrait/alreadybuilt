@@ -14,6 +14,9 @@ on:
         type: choice
         options: [trial, plugin]
         default: trial
+      requests:
+        description: "plugin only: names from server/e2e/requests.json, separated by spaces. Empty means all"
+        default: ""
 permissions:
   contents: read
 concurrency: measurement-trial
@@ -81,7 +84,8 @@ jobs:
         if: ${{ !cancelled() && inputs.what == 'plugin' }}
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: python3 server/e2e/run_requests.py run "$RUNNER_TEMP/plugin"
+          REQUESTS: ${{ inputs.requests }}
+        run: python3 server/e2e/run_requests.py run "$RUNNER_TEMP/plugin" $REQUESTS
       - name: Build and start the results in containers, without the secret
         if: ${{ !cancelled() && inputs.what == 'plugin' }}
         run: python3 server/e2e/run_requests.py check "$RUNNER_TEMP/plugin"

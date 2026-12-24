@@ -49,15 +49,14 @@ export function createServer(catalog: Catalog): McpServer {
   const unknown = (id: string) => failure(`There is no application with the id ${JSON.stringify(id.slice(0, 100))}. Use an id from search_apps.`);
 
   server.registerTool("search_apps", {
-    description: "Search complete open source applications to use as the starting point for a new application. "
-      + "Returns short cards, or no_good_match.",
+    description: "Search complete open source applications to start a new application from. Returns short cards, or no_good_match.",
     inputSchema: fromJsonSchema<SearchOptions>({
       type: "object",
       properties: {
-        query: { type: "string", maxLength: 500, description: "What the application is for, in 2-6 English words, without technology names" },
-        stack: { type: "array", items: { type: "string" }, maxItems: 8, description: "Only technologies the user requires, such as python" },
+        query: { type: "string", description: "What the application is for, in 2-6 English words, without technology names" },
+        stack: { type: "array", items: { type: "string" }, description: "Only technologies the user requires" },
         app_type: { type: "string", enum: APP_TYPES },
-        limit: { type: "integer", minimum: 1, maximum: 10, default: 5 },
+        limit: { type: "integer", minimum: 1, maximum: 10 },
       },
       required: ["query"],
     }),
@@ -76,7 +75,7 @@ export function createServer(catalog: Catalog): McpServer {
   });
 
   server.registerTool("use_app", {
-    description: "Copy the source code of an application into a new or empty folder, with its license. "
+    description: "Copy the source code of an application into a new or empty folder. "
       + "Returns how to set it up and where to change it. Runs nothing.",
     inputSchema: fromJsonSchema<{ id: string; target_dir: string }>({
       type: "object",
