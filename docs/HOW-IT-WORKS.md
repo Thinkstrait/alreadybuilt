@@ -51,8 +51,9 @@ described in [DECISIONS.md](DECISIONS.md) (D23). A second sample, after the cata
 
 ## How the effect is measured
 
-**The main benchmark has not run yet. There is no result so far.** This is the plan. The final hypotheses, numbers and analysis code will be
-published here before the main test starts, and will not change after it.
+**The main benchmark has not run yet. There is no result so far.** This is a summary of the plan.
+The [preregistration](../bench/PREREGISTRATION.md) has the exact hypotheses, rules and numbers, and the code that applies them. Values that are still open there
+are filled in before the main test starts, and nothing changes after that.
 
 ### Question
 

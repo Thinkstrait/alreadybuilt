@@ -9,7 +9,8 @@ nothing fits, it builds from scratch.
 **Status: early development.** The catalog has 105 applications in 60 categories, and the MCP server and the Claude Code plugin work.
 There is no packaged release yet, so you have to [build it yourself](server/README.md#working-on-it) to try it.
 
-**Does it save tokens? We do not know yet.** The benchmark has not run. The result will be published here, including a negative one.
+**Does it save tokens? We do not know yet.** The main benchmark has not run. Its [rules](bench/PREREGISTRATION.md) are fixed in advance, and the result will be
+published here, including a negative one.
 
 - [How it works](docs/HOW-IT-WORKS.md): the catalog, the server and how the effect is measured
 - [Research](docs/RESEARCH.md): similar tools and what studies say

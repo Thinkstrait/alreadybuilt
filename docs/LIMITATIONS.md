@@ -15,8 +15,10 @@
 - **Results apply only to the models and versions that were tested.**
 - **Applications are built in one go.** Long-term maintenance is not measured.
 - **External services and package versions change over time**, so a repetition can turn out differently.
-- **The benchmark is probably too small to confirm a limit of 5% extra cost when nothing matches.** The calculation is in [RESEARCH.md](RESEARCH.md).
+- **Whole runs are too few to confirm a limit of 5% extra cost when nothing matches** ([calculation](RESEARCH.md#can-the-benchmark-confirm-its-hypotheses)). That
+  cost is therefore measured from the logs, which covers only what AlreadyBuilt itself uses (D28 in [DECISIONS.md](DECISIONS.md)).
 - **The agent holds a real credential.** Claude Code needs its token inside the run's container, so code that it downloads could read the token. The harness removes
   the token from saved output, but that does not stop code from sending it elsewhere.
 - **A run stopped by the time limit may have no token count.** The harness interrupts the run so that Claude Code can still report its totals, and
-  kills it after 30 more seconds. A killed run has no totals and is marked with `tokens_complete: false`.
+  kills it after 30 more seconds. A killed run has no totals and is marked with
+  `tokens_complete: false`. The analysis then adds up the requests in its log and estimates the output (D28).

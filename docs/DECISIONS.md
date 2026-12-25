@@ -335,3 +335,25 @@ looked at, GitHub itself gave up looking for one after 15 to 20 minutes. Such a 
 ThinkStrait Yazılım Hizmetleri Limited Şirketi holds the copyright, and Mithat Sinan Ergen is named as the creator. Both are in `NOTICE`, because
 `LICENSE` stays the unchanged Apache-2.0 text, which tools recognize, and Apache-2.0 asks everyone who passes the code on to keep a `NOTICE`
 file. The build puts it next to the license in the package and the plugin.
+
+## D28. The rules for the result are fixed before the pilot (2026-12-25)
+
+They are in [`bench/PREREGISTRATION.md`](../bench/PREREGISTRATION.md), with the code that applies them. These points were open or differ from the
+first plan:
+
+- **Overhead is measured from the logs.** Comparing whole runs would need about 40 repetitions to see 5%, because identical runs differ
+  a lot. The first real run shows the size of the problem: the steps that only called AlreadyBuilt were 11% of the tokens of a small
+  task, but 3% of the list price, because nearly all of it was read from the cache.
+- **A difference needs both the interval and the test.** In a simulation without an effect, a bootstrap over 6 tasks alone was wrong in 15% of cases.
+- **Success near 100% is not certainty.** The interval for quality has a minimum width that depends on the number of tasks.
+- **Labels with too few tasks are filled up from others**, so that the test keeps 40 tasks. The share of requests that fit is reported as a result.
+- **Harm where nothing fits** can prevent a strong result, even if the tool's own steps are cheap.
+- **Killed runs** count with the tokens in their log. An agent that dies while working, or an application that breaks the grader twice, has failed
+  and is not run again, because that would hide it.
+- **At least 36 tasks**, because with fewer the interval for quality can never be narrow enough.
+- The pilot takes development tasks from all labels where possible. Otherwise it might not contain a single copied application.
+
+An independent agent checked the document against the code with made-up data and found 12 problems. All were fixed before the first run of the pilot.
+
+Rejected: a higher limit for the overhead (it would be chosen after seeing a number), and new tasks that fit the catalog better (they would no
+longer be independent of it).

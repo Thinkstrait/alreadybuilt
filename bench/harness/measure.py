@@ -100,6 +100,8 @@ def parse(lines):
         "infra_error": not results or api_error in INFRA_ERRORS,
         "result_messages": len(results),
         "bad_lines": bad,
+        "requests": len({e["message"].get("id") for e in events if e.get("type") == "assistant" and isinstance(e.get("message"), dict)
+                         and e["message"].get("usage")}),
         "result_text": last.get("result") or "",
     }
     row["total_tokens"] = row["input"] + row["output"] + row["cache_read"] + row["cache_write"]
@@ -244,8 +246,11 @@ def run_and_record(args, prompt):
     row = {**parse(lines), "duration_s": seconds, "exit_code": code, "timed_out": timed_out}
     if timed_out:  # The time limit is a failed run, not an infrastructure error.
         # If the run had to be killed there are no totals, so its token count is not reliable.
-        row.update(terminal_reason="time_limit", is_error=True, infra_error=False,
-                   tokens_complete=row["total_tokens"] > 0)
+        row.update(terminal_reason="time_limit", is_error=True, infra_error=False)
+    elif row["infra_error"] and not row["api_error"] and row["requests"]:
+        # The agent had started to work and then died, for example without memory. That can be the arm's fault, so it counts.
+        row.update(terminal_reason="crashed", infra_error=False)
+    row["tokens_complete"] = row["total_tokens"] > 0
     (Path(args.out) / "row.json").write_text(json.dumps(row, indent=1) + "\n")
     return row
 
