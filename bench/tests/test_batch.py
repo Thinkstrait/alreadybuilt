@@ -104,7 +104,7 @@ class EndToEnd(unittest.TestCase):
     def test_the_limit_is_not_a_result_and_pauses_the_plan(self):
         self.step("prepare")
         with mock.patch.dict(measure.__dict__, parse=lambda lines: {
-                "infra_error": True, "api_error": "rate_limit", "total_tokens": 10, "is_error": True}):
+                "infra_error": True, "api_error": "rate_limit", "total_tokens": 10, "is_error": True, "requests": 1}):
             self.step("agent", mode="limit")
         self.step("grade")
         self.step("finish")
@@ -113,6 +113,15 @@ class EndToEnd(unittest.TestCase):
             self.assertEqual(self.step("next"), (0, "[0, 1]"))
         self.step("prepare", run="again")
         self.assertEqual(batch.read(self.tmp / "again/run.json")["infra_retry"], 1)
+
+    def test_an_application_that_breaks_the_grader_has_failed(self):
+        self.step("prepare")
+        self.step("agent")
+        batch.write(self.bench / "tasks/dev/secret-task/task.json", {"requirements": [1, 2, 3]})
+        self.assertEqual(self.step("grade"), (0, "grade: ok"))  # The grader does not exist here, so it fails twice.
+        self.assertEqual(self.step("finish")[0], 0)
+        row = batch.read(next(self.results.glob("results/p/*/row.json")))
+        self.assertEqual((row["success"], row["tests_total"], row["grader_failed"]), (False, 3, True))
 
     def test_an_error_text_stays_out_of_the_public_log(self):
         self.assertEqual(self.step("agent"), (1, "agent: failed"))

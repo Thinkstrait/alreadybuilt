@@ -65,7 +65,7 @@ jobs:
     if: needs.plan.outputs.runs != '[]'
     name: Run ${{ matrix.index }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 280
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(inputs.parallel) }}  # GitHub hands the number over as text.

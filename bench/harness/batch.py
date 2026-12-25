@@ -139,10 +139,21 @@ def usable(out):
 
 def grade(args):
     out = Path(args.run).resolve()
-    if usable(out):
-        subprocess.run(["node", Path(args.bench).resolve() / "lib/grade.mjs", read(out / "run.json")["task_id"], out / "agent/work",
-                        "--image", IMAGE, "--out", out / "grade.json", "--shots", out / "shots"], check=True, timeout=3000,
-                       stdout=sys.stdout, stderr=sys.stderr)
+    if not usable(out):
+        return
+    bench, task = Path(args.bench).resolve(), read(out / "run.json")["task_id"]
+    for _ in range(2):
+        try:
+            subprocess.run(["node", bench / "lib/grade.mjs", task, out / "agent/work", "--image", IMAGE, "--out", out / "grade.json",
+                            "--shots", out / "shots"], check=True, timeout=3000, stdout=sys.stdout, stderr=sys.stderr)
+            return
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            traceback.print_exc()
+            (out / "grade.json").unlink(missing_ok=True)
+    # A delivered application that breaks the grader twice has failed. Running the agent again would hide that.
+    total = len(read(next(bench.glob(f"tasks/*/{task}/task.json")))["requirements"])
+    write(out / "grade.json", {"task_id": task, "tests_passed": 0, "tests_total": total, "critical_ok": False, "success": False,
+                               "started": False, "grader_failed": True, "results": []})
 
 
 def copy_code(source, target, for_judges=False):
@@ -211,7 +222,7 @@ def finish(args):
         write(target / "row.json", {
             **{k: run.get(k, "") for k in keep}, **{k: v for k, v in row.items() if k != "result_text"},
             **{k: graded[k] for k in ("tests_passed", "tests_total", "critical_ok")},
-            "success": graded["success"] and not stopped, "judge": means,
+            "success": graded["success"] and not stopped, "judge": means, "grader_failed": graded.get("grader_failed", False),
             "harness_commit": os.environ.get("GITHUB_SHA", ""), "catalog_sha256": os.environ.get("CATALOG_SHA256", "")})
         write(target / "grade.json", graded)
         if judged:

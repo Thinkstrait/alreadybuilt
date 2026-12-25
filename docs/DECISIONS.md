@@ -336,7 +336,7 @@ branch `catalog-v1`, which has only this one commit. The server asks for it at t
 The trust is the same as for the server itself: whoever can write to this repository can change both. `use_app` still checks the commit and
 license of every application.
 
-Only the catalog updates itself. D27 says how new versions of the server reach users. Rejected: a hosted database (costs, and
+Only the catalog updates itself. D29 says how new versions of the server reach users. Rejected: a hosted database (costs, and
 queries would leave the machine), files of a GitHub release (replacing one is not atomic), `fetch` in Node.js (ignores proxies in
 Node.js 22 by default), and signatures (the key would be in the same repository's secrets).
 
@@ -359,7 +359,29 @@ same coverage for everything that reaches `main`, because the run of a pull requ
 A longer time limit for the macOS job would not help. It counts only from the moment a machine is found. In seven cancelled jobs that were
 looked at, GitHub itself gave up looking for one after 15 to 20 minutes. Such a job has to be started again.
 
-## D27. Users start the server with npx, and a release needs the owner's approval on npm (2026-12-25)
+## D28. The rules for the result are fixed before the pilot (2026-12-25)
+
+They are in [`bench/PREREGISTRATION.md`](../bench/PREREGISTRATION.md), with the code that applies them. These points were open or differ from the
+first plan:
+
+- **Overhead is measured from the logs.** Comparing whole runs would need about 40 repetitions to see 5%, because identical runs differ
+  a lot. The first real run shows the size of the problem: the steps that only called AlreadyBuilt were 11% of the tokens of a small
+  task, but 3% of the list price, because nearly all of it was read from the cache.
+- **A difference needs both the interval and the test.** In a simulation without an effect, a bootstrap over 6 tasks alone was wrong in 15% of cases.
+- **Success near 100% is not certainty.** The interval for quality has a minimum width that depends on the number of tasks.
+- **Labels with too few tasks are filled up from others**, so that the test keeps 40 tasks. The share of requests that fit is reported as a result.
+- **Harm where nothing fits** can prevent a strong result, even if the tool's own steps are cheap.
+- **Killed runs** count with the tokens in their log. An agent that dies while working, or an application that breaks the grader twice, has failed
+  and is not run again, because that would hide it.
+- **At least 36 tasks**, because with fewer the interval for quality can never be narrow enough.
+- The pilot takes development tasks from all labels where possible. Otherwise it might not contain a single copied application.
+
+An independent agent checked the document against the code with made-up data and found 12 problems. All were fixed before the first run of the pilot.
+
+Rejected: a higher limit for the overhead (it would be chosen after seeing a number), and new tasks that fit the catalog better (they would no
+longer be independent of it).
+
+## D29. Users start the server with npx, and a release needs the owner's approval on npm (2026-12-25)
 
 **How new versions reach users** (open since D25): `npx -y --fetch-retries=0 --fetch-timeout=5000 alreadybuilt@latest`. npx asks npm for the
 newest version at every start, which takes about half a second. Measured with npm 10.9.9, 11.21.3 and 12.2.3:
