@@ -3,8 +3,8 @@ name: Release to npm
 #   1. "test" builds and tests the package and sends nothing.
 #   2. "stage" does the same and then puts the package on npm as staged. Nobody can install it until the owner approves it on npmjs.com with 2FA.
 #   3. "registry" lists a version that is public on npm in the MCP Registry. Start it after the approval.
-# The first version needs the secret NPM_TOKEN, a token that can only stage. After that npm trusts this file and the environment "npm", so the
-# token can be deleted. If you rename one of the two, change it in the settings of the package on npmjs.com too.
+# There is no stored token. npm trusts this file together with the environment "npm". If you rename one of the two, change it in the settings of the
+# package on npmjs.com too.
 on:
   workflow_dispatch:
     inputs:
@@ -69,15 +69,8 @@ jobs:
       - uses: actions/setup-node@v6
         with: {node-version: 24}
       - run: npm install --global --ignore-scripts --no-audit --no-fund npm@12.2.3
-      # With a token npm uses the token only where it does not trust this workflow yet.
       - name: Stage
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ -n "$NPM_TOKEN" ]; then
-            echo '//registry.npmjs.org/:_authToken=${NPM_TOKEN}' > "$RUNNER_TEMP/npmrc" # npm fills in the variable, the file does not have the token
-            export npm_config_userconfig="$RUNNER_TEMP/npmrc"
-          fi
           npm stage publish ./alreadybuilt-*.tgz --access public --provenance --ignore-scripts
           echo "Staged. The owner now approves it on npmjs.com under Staged Packages. After that, start this workflow with the step registry." >> "$GITHUB_STEP_SUMMARY"
 
