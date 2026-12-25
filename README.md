@@ -10,11 +10,11 @@ Free and open source. Works with Claude Code and other agents that support MCP. 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-dark.svg">
-  <img src="docs/images/flow-light.svg" width="100%" alt="You ask for a new app. The agent searches 105 applications. If one fits, it copies a pinned version and builds only what is missing. If nothing fits, it builds from scratch.">
+  <img src="docs/images/flow-light.svg" width="100%" alt="You ask for a new app. The agent searches the catalog. If one fits, it copies a pinned version and builds only what is missing. If nothing fits, it builds from scratch.">
 </picture>
 
 > [!NOTE]
-> **This is an early version.** We have not measured yet whether it saves tokens, and 105 applications cover only a small part of what people ask for.
+> **This is an early version.** We have not measured yet whether it saves tokens, and the catalog covers only a small part of what people ask for.
 > [What we know so far](#does-it-save-tokens)
 
 ## Try it
@@ -92,7 +92,7 @@ If nothing fits, the answer is one line, and the agent builds from scratch:
 
 ```yaml
 # search_apps("beehive inspection log for beekeepers")
-no_good_match: none of the 105 applications fits this query.
+no_good_match: none of the [...] applications fits this query.
 ```
 
 ## Why not let the agent search GitHub?
@@ -101,8 +101,8 @@ It can, and GitHub has far more projects. The difference is the work that is alr
 
 | | Agent searches GitHub | AlreadyBuilt |
 | --- | --- | --- |
-| **Choice** | Millions of repositories | 105 applications |
-| **Does it run?** | Unknown until you try | All were built, and 97 were also started and checked |
+| **Choice** | Millions of repositories | A small, checked selection |
+| **Does it run?** | Unknown until you try | All were built, and most were also started and checked |
 | **What is missing?** | The agent has to read the code | Listed for each application |
 | **License** | The agent has to check it | Checked, permissive only, and credit is added for you |
 | **Safety** | Unknown code | Scanned, and fixed to one version |
@@ -111,7 +111,7 @@ Which way is better in practice is an open question. Our benchmark compares both
 
 ## What is in the catalog
 
-105 applications in 60 categories and 23 main languages: web, mobile, desktop and terminal applications, APIs, browser extensions, bots and games. For example:
+Web, mobile, desktop and terminal applications, APIs, browser extensions, bots and games, in many programming languages. For example:
 
 | Application | What it is | Built with |
 | --- | --- | --- |
@@ -138,7 +138,7 @@ It needs an MIT, Apache-2.0, BSD or ISC license. Automatic checks run first, the
 **We do not know yet.** The main benchmark has not run. Its [rules](bench/PREREGISTRATION.md) were written in advance, and the result will be
 published here, also if it is negative.
 
-What we do know: the catalog is still small. Of 50 requests that were written without knowing the catalog, 15 of them unusual on purpose, only one had a suitable
+What we do know: the catalog is still small. In a test on 25 December 2026 with 50 requests that were written without knowing the catalog, 15 of them unusual on purpose, only one had a suitable
 application. The other [limitations](docs/LIMITATIONS.md) are written down too.
 
 ## Privacy and safety
