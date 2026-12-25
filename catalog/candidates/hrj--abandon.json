@@ -1,0 +1,92 @@
+{
+ "category": "accounting",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "hrj--abandon",
+  "backing_services": [],
+  "size": {
+   "files": 79,
+   "loc": 9762,
+   "tokens": 146808
+  },
+  "requires": [
+   "sbt",
+   "java 21"
+  ],
+  "setup": [
+   "sbt update"
+  ],
+  "build": "sbt compile Test/compile",
+  "run": "sbt \"abandon/run --help\"",
+  "test": "sbt test",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/hrj/abandon",
+  "commit": "fc8ba085799c1b1ebef2aa66484cc45e1194d8a6",
+  "main_language": "scala",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "82611a41330f6d4fabbb555e6ed26582ea5402d9933e7a82f0c8ea53c09845b6"
+   }
+  ],
+  "copyright": "Copyright 2013-2016 Abandon contributors",
+  "stars": 188,
+  "last_upstream_commit": "2026-12-17",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A plain-text double-entry accounting program that runs offline on the JVM from the command line.",
+  "category": "accounting",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "sbtscala/scala-sbt:eclipse-temurin-21.0.8_9_1.11.5_3.7.2",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "sbt update"
+  ],
+  "build": "sbt compile Test/compile",
+  "run": "sbt \"abandon/run --help\"",
+  "test": "sbt test",
+  "example": "sbt \"abandon/run -c examples/simple/accounts.conf\"",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 21.0.8)\n[info] loading settings for project app-build from plugins.sbt...\n[info] loading project definition from /work/app/project\n[info] loading settings for project abandon from build.sbt, sonatype.sbt...\n[info] loading settings for project base from build.sbt...\n[info] loading settings for project cli from build.sbt...\n[info] loading settings for project gui from build.sbt...\n[info] set current project to abandon (in build file:/work/app/)\n[warn] there are 2 keys that are not used by any other settings/tasks:\n[warn]  \n[warn] * abandon / nativeImageJvm\n[warn]   +- /work/app/build.sbt:44\n[warn] * abandon / nativeImageVersion\n[warn]   +- /work/app/build.sbt:45\n[warn]  \n[warn] note: a setting might still be used by a command; to exclude a key from this `lintUnused` check\n[warn] either append it to `Global / excludeLintKeys` or call .withRank(KeyRanks.Invisible) on the key\n[info] compiling 1 Scala source to /work/app/base/target/scala-3.9.0/classes ...\n[info] done compiling\n[info] compiling 1 Scala source to /work/app/cli/target/scala-3.9.0/classes ...\n[info] done compiling\n[info] running (fork) co.uproot.abandon.Main --help\n[info] Version: 0.8.0 [2026-12-25 00:32:19.176+0000]\n[info]   -c, --config  <arg>\n[info]       --filter  name=value [ name=value]...   Transaction filters\n[info]   -i, --input  <arg>...\n[info]   -q, --quiet\n[info]   -r, --report  <arg>...\n[info]   -X, --unversioned\n[info]   -w, --web-start-date  <arg>                 start date used for web reports.\n[info]                                               specifying this starts the web\n[info]                                               server\n[info]   -h, --help\n[info]       --version\n[success] Total time: 4 s, completed Dec 25, 2026, 12:32:23 AM\n",
+  "example_output": "[info] welcome to sbt 1.13.1 (Eclipse Adoptium Java 21.0.8)\n[info] loading settings for project app-build from plugins.sbt...\n[info] loading project definition from /work/app/project\n[info] loading settings for project abandon from build.sbt, sonatype.sbt...\n[info] loading settings for project base from build.sbt...\n[info] loading settings for project cli from build.sbt...\n[info] loading settings for project gui from build.sbt...\n[info] set current project to abandon (in build file:/work/app/)\n[warn] there are 2 keys that are not used by any other settings/tasks:\n[warn]  \n[warn] * abandon / nativeImageJvm\n[warn]   +- /work/app/build.sbt:44\n[warn] * abandon / nativeImageVersion\n[warn]   +- /work/app/build.sbt:45\n[warn]  \n[warn] note: a setting might still be used by a command; to exclude a key from this `lintUnused` check\n[warn] either append it to `Global / excludeLintKeys` or call .withRank(KeyRanks.Invisible) on the key\n[info] compiling 1 Scala source to /work/app/base/target/scala-3.9.0/classes ...\n[info] done compiling\n[info] compiling 1 Scala source to /work/app/cli/target/scala-3.9.0/classes ...\n[info] done compiling\n[info] running (fork) co.uproot.abandon.Main -c examples/simple/accounts.conf\n[info] Processing:/work/app/examples/simple/accounts.ledger\n[info] Writing Balance Sheet to: /work/app/examples/simple/balSheet.txt\n[info] Balance Sheet\n[info] ─────────────\n[info]   -33400.00   Assets                          6000.00   Capital:Owner\n[info]   -30400.00    ├╴Current                      5000.00   Liability:Loan\n[info]    -5400.00    │  ├╴BankAccount             \n[info]   -25000.00    │  └╴Sundry_Debtors:Vikings  \n[info]    -3000.00    └╴Fixed:Computer             \n[info] ──────────────────────────────────────────────────────────────────────\n[info]   -33400.00                                  11000.00 = -22400\n[info] Profit and Loss\n[info] ───────────────\n[info]   -2600.00   Expenses            25000.00   Income:Receipts\n[info]    -200.00    ├╴Bank_Charges   \n[info]    -400.00    ├╴Consumables    \n[info]   -2000.00    └╴Salaries       \n[info] ───────────────────────────────────────────────────────────\n[info]   -2600.00                       25000.00 = 22400\n[success] Total time: 4 s, completed Dec 25, 2026, 12:32:31 AM\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 2,
+  "output": 3226,
+  "cache_read": 4018,
+  "cache_write": 14006,
+  "list_price_usd": 0.08869
+ }
+}

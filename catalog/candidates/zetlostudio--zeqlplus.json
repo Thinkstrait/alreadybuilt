@@ -1,0 +1,108 @@
+{
+ "category": "database-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "zetlostudio--zeqlplus",
+  "backing_services": [],
+  "size": {
+   "files": 8,
+   "loc": 791,
+   "tokens": 7280
+  },
+  "requires": [
+   "gcc 14",
+   "debian packages libsqlite3-dev python3",
+   "debian packages sqlite3 unzip"
+  ],
+  "setup": [
+   "python3 -c \"from urllib.request import urlretrieve as get; get('https://github.com/vlang/v/releases/download/0.4.11/v_linux.zip', '../v_linux.zip')\"",
+   "unzip -q -o ../v_linux.zip -d ..",
+   "sqlite3 sample.db \".read sample.sql\""
+  ],
+  "build": "../v/v -prod -skip-unused . -o zeql",
+  "run": "./zeql sample.db",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "sample.sql",
+    "purpose": "Creates a small sample database to browse."
+   }
+  ],
+  "source": "https://github.com/ZetloStudio/ZeQLplus",
+  "commit": "440a71c774db0e6fbaacbf14fb1231bbc4ab90e6",
+  "main_language": "v",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "fd0b76cb2ccc9ed7252bf47e4ef2bb29465579424a6a4f960be5ee3fa333bc87"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Zetlo Studio - www.zetlo.com",
+  "stars": 335,
+  "last_upstream_commit": "2025-07-02",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete terminal SQLite database browser that needs only a V compiler release from GitHub and a local database file.",
+  "category": "database-tool",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "gcc:14-trixie",
+  "packages": [
+   "libsqlite3-dev",
+   "sqlite3",
+   "python3",
+   "unzip"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "sample.sql",
+    "content": "CREATE TABLE IF NOT EXISTS artists (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE IF NOT EXISTS albums (id INTEGER PRIMARY KEY, artist_id INTEGER REFERENCES artists(id), title TEXT NOT NULL);\nINSERT OR IGNORE INTO artists VALUES (1, 'AC/DC'), (2, 'Accept'), (3, 'Aerosmith');\nINSERT OR IGNORE INTO albums VALUES (1, 1, 'Let There Be Rock'), (2, 2, 'Restless and Wild'), (3, 3, 'Big Ones');\n",
+    "purpose": "Creates a small sample database to browse."
+   }
+  ],
+  "setup": [
+   "python3 -c \"from urllib.request import urlretrieve as get; get('https://github.com/vlang/v/releases/download/0.4.11/v_linux.zip', '../v_linux.zip')\"",
+   "unzip -q -o ../v_linux.zip -d ..",
+   "sqlite3 sample.db \".read sample.sql\""
+  ],
+  "build": "../v/v -prod -skip-unused . -o zeql",
+  "run": "./zeql sample.db",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "P=1s\\P=2s\\[48:2:1:2:3mP$qm\\P=1s\\»albums∙artists███████╗███████╗ ██████╗ ██╗╚══███╔╝██╔════╝██╔═══██╗██║      ██╗  ███╔╝ █████╗  ██║   ██║██║    ██████╗ ███╔╝  ██╔══╝  ██║▄▄ ██║██║    ╚═██╔═╝███████╗███████╗╚██████╔╝███████╗ ╚═╝╚══════╝╚══════╝ ╚══▀▀═╝ ╚══════╝╭──────────────────────╮││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││╰──────────────────────╯Tables╭────────────────────────────────────────────────────────────────────────────────────────────╮││╰────────────────────────────────────────────────────────────────────────────────────────────╯SQL>╭────────────────────────────────────────────────────────────────────────────────────────────╮││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││╰────────────────────────────────────────────────────────────────────────────────────────────╯ResultDB: sample.db[TAB: Next Panel]  [ENTER: Load Table]  [ESC: Quit]v1.1P=2s\\"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 4,
+  "output": 3979,
+  "cache_read": 8036,
+  "cache_write": 3717,
+  "list_price_usd": 0.05547
+ }
+}

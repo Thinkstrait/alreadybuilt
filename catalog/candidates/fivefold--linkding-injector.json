@@ -1,0 +1,93 @@
+{
+ "category": "browser-extension",
+ "app_type": "extension",
+ "fields": {
+  "schema_version": 1,
+  "id": "fivefold--linkding-injector",
+  "backing_services": [],
+  "size": {
+   "files": 20,
+   "loc": 5830,
+   "tokens": 49813
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npm install --no-save sass"
+  ],
+  "build": "npm run build",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Fivefold/linkding-injector",
+  "commit": "bff7274707e09b39964e98c37b74e702330beade",
+  "main_language": "css",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "560d09f916e2c6766ed1d7dc79f2872f6bc0f3aff7c4d93e4f199c394194a9df"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 Jakob Essbüchl",
+  "stars": 357,
+  "last_upstream_commit": "2026-08-30",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete browser extension that builds and loads without a linkding server, which is only needed to show search results.",
+  "category": "browser-extension",
+  "app_type": "extension",
+  "verify": "extension",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npm install --no-save sass"
+  ],
+  "build": "npm run build",
+  "run": null,
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": "."
+ },
+ "check": {
+  "manifest_version": 3,
+  "errors": [],
+  "loaded": true,
+  "page": "options/index.html",
+  "title": "Linkding Extension Options",
+  "elements": 26
+ },
+ "page_text": "Configuration\n\nThis is a companion extension for the linkding bookmark service. Before you can start using it you have to configure some basic settings, so that the extension can communicate with your linkding installation.\n\nBase URL *\nThe base URL of your linkding installation, without the /bookmark path or a trailing slash\nAPI Authentication Token *\nUsed to authenticate against the linkding API. You can find this on your linkding settings page.\nMaximum number of search results\nThe maximum number of search results. High numbers could lead to worse performance.\n Advanced Settings\nDefault open link type\nOpen links in a new tab (default)\nOpen links in the same tab\nShow logo\nShows or hides the extension logo on the results title.\nTheme of injection box\ngoogle\nlight\ndark\nauto (default)\nDuckDuckGo\nlight\ndark\nauto (default)\nBrave Search†\nlight\ndark\nauto (default)\nSearX/SearXNG†\nlight\ndark\nauto (default)\nKagi Search\nlight\ndark\nauto (default)\nQwant\nlight\ndark\nauto (default)\n† Automatic theme d",
+ "attempts": 1,
+ "usage": {
+  "input": 2,
+  "output": 973,
+  "cache_read": 4018,
+  "cache_write": 5386,
+  "list_price_usd": 0.03168
+ }
+}

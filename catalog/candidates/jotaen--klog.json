@@ -1,0 +1,98 @@
+{
+ "category": "time-tracking",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "jotaen--klog",
+  "backing_services": [],
+  "size": {
+   "files": 186,
+   "loc": 18922,
+   "tokens": 217799
+  },
+  "requires": [
+   "go 1.27"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o out/klog klog.go",
+  "run": "./out/klog --help",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "example.klg",
+    "purpose": "Sample time tracking file for the example command"
+   }
+  ],
+  "source": "https://github.com/jotaen/klog",
+  "commit": "24b46382e507c6da3b6dee052a9cd1f0e8b53b76",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.txt",
+    "sha256": "2aa3fe59e86ea2361cea47ad83a0dd10ee37516c5d12a075c54a302f556d818f"
+   }
+  ],
+  "copyright": "Copyright 2020 Jan Heuermann (https://www.jotaen.net)",
+  "stars": 688,
+  "last_upstream_commit": "2026-11-19",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "klog is a complete command line time tracking tool that runs locally on plain-text files without any external service.",
+  "category": "time-tracking",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "example.klg",
+    "content": "2026-01-05\nWorking on the project #work\n    8:30 - 12:00 Planning\n    13:00 - 17:15 Development\n\n2026-01-06\n    2h30m Code review #work\n",
+    "purpose": "Sample time tracking file for the example command"
+   }
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o out/klog klog.go",
+  "run": "./out/klog --help",
+  "test": "go test ./...",
+  "example": "./out/klog total example.klg",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: klog <command>\n\nklog is a command-line tool for time tracking in a human-readable, plain-text\nfile format. See https://klog.jotaen.net for documentation.\n\nTime-tracking data is stored in files ending in the '.klg' extension. You can\nuse the subcommands listed below to evaluate, manipulate and manage your files.\nUse the '--help' flag on the subcommands to learn more.\n\nYou can specify input data in one of these 3 ways:\n  - by passing the name of a file or a bookmark,\n  - by piping data to stdin,\n  - or by setting up a default bookmark.\n\nRun 'klog bookmarks --help' to learn about bookmark usage.\n\nSome general notes on flag usage:\n  - For flags with values, you can either use a space or an equals sign as\n    delimiter. E.g., both '--flag value' and '--flag=value' are fine.\n  - For shorthand flags with values, you specify the value without a delimiter.\n    E.g., '-n2' (if the long form is '--number 2').\n  - For shorthand flags without values, you can compact them. E.g., '-abc' is\n    the same as '-a -b -c'.\n\nFlags:\n  -h, --help    Show context-sensitive help.\n\nCommands:\n\nEvaluate Files\n  print     Pretty-print records.\n  total     Evaluate the total time.\n  report    Print an aggregated calendar report.\n  tags      Print total times aggregated by tags.\n  today     Evaluate the current day.\n\nManipulate Files\n  track         Add a new entry to a record.\n  start (in)    Start a new open time range.\n  stop (out)    Close the open time range.\n  pause         Pause the open time range.\n  switch        Close open range and starts a new one.\n  create        Create a new, empty record.\n  note          Append text to an existing entry summary.\n\nManage Files\n  bookmarks (bk)    Named aliases for often-used files.\n  edit              Open a file or bookmark in your editor.\n  goto              Open the file explorer at a file or bookmark.\n\nMisc\n  version       Print version info and check for updates.\n  config        Print the current configuration.\n  info          Print information about klog.\n  json          Convert records to JSON.\n  completion    Output shell code for enabling tab completion.\n\nRun \"klog <command> --help\" for more information on a command.\n",
+  "example_output": "Total: 10h15m\n(In 2 records)\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 2,
+  "output": 1008,
+  "cache_read": 4018,
+  "cache_write": 6791,
+  "list_price_usd": 0.03765
+ }
+}

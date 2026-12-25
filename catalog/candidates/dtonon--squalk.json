@@ -1,0 +1,107 @@
+{
+ "category": "forum",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "dtonon--squalk",
+  "backing_services": [],
+  "size": {
+   "files": 112,
+   "loc": 13032,
+   "tokens": 167412
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm run preview -- --host 0.0.0.0 --port 4173",
+  "test": null,
+  "port": 4173,
+  "open": "/",
+  "env_required": [
+   "PUBLIC_MODE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/dtonon/squalk",
+  "commit": "6c1dd1745976425ca500f4489ea98fa836bd32c3",
+  "main_language": "svelte",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "aedcde70960e0a42ea7d4076cb7d0bd9f615547ed7aa0375196f7771b89884bd"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 dtonon",
+  "stars": 33,
+  "last_upstream_commit": "2026-10-30",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: prepare: svelte-kit sync || echo ''"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Nostr forum web client, and in dynamic mode it starts with a relay setup screen without any external relay.",
+  "category": "forum",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PUBLIC_MODE",
+    "value": "dynamic"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm run preview -- --host 0.0.0.0 --port 4173",
+  "test": null,
+  "example": null,
+  "port": 4173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4173/",
+  "title": "Squalk Playground",
+  "elements": 6
+ },
+ "page_text": "Squalk\nPLAYGROUND\n\nSqualk lets anyone host their own community forum on Nostr. This instance is a playground: connect to any NIP-29 community and explore it freely, like a generic client.\n\nEnter the relay's host you want to browse\n\nA NIP-29 relay that hosts the rooms. The scheme is optional.\n\nOpen forum\n\nYour choice is remembered on this device.",
+ "attempts": 1,
+ "usage": {
+  "input": 2,
+  "output": 1188,
+  "cache_read": 4018,
+  "cache_write": 10459,
+  "list_price_usd": 0.05412
+ }
+}
