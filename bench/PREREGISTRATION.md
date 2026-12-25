@@ -155,6 +155,15 @@ agent chose, if any, and whether its license allows reuse. Time is reported next
 - **They are exploratory.** They were written to fit, which favors AlreadyBuilt. They can show if copying saves tokens when something fits, but
   not how often something fits. They and all runs of arm D are reported apart from the 24 planned runs and are never part of the main test.
 
+### Report of the pilot
+
+- **Exploratory measures**, in addition to those above: turns and model requests of a run, the spread between the two repetitions, and code reuse. For reuse, the
+  non-empty lines of the delivered text files are compared with the files of the project that the agent copied. The report gives the lines
+  taken over unchanged and the lines that are new.
+- **One example side by side:** the first `close` task with a web interface, in the order of the task numbers, first repetition of A, B and D. The rule was fixed when
+  12 of the 36 runs of the extra tasks were finished. None of these 12 belongs to the task that the rule selects.
+- The first paragraph about the extra tasks says that they were written to fit the catalog.
+
 ## Known limits
 
 - Models wrote the tasks, checks and catalog entries, and act as judges. They may share blind spots.
@@ -168,3 +177,5 @@ agent chose, if any, and whether its license allows reuse. Time is reported next
 
 - 2026-12-25, before the first run of the pilot: the 6 extra tasks were added to the pilot, because none of the development tasks has an application
   that fits. Arm D was added to the pilot. Nothing about the main test changed.
+- 2026-12-25, after 12 of the 36 runs of the extra tasks: the measures and the example for the report of the pilot were added. The author had seen the
+  tokens, times and checks of these 12 runs, which belong to two tasks. Nothing that was already fixed changed.
