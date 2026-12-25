@@ -38,6 +38,12 @@ class Plan(unittest.TestCase):
         self.assertIn("- p1", asked[1])
 
 
+class Sets(unittest.TestCase):
+    def test_the_sets_stay_separate(self):
+        requests = {"r1": {"kind": "ordinary"}, "r2": {"kind": "unusual"}, "c1": {"kind": "category"}}
+        self.assertEqual(evaluate.in_sets(requests), {"free": ["r1", "r2"], "by category": ["c1"]})
+
+
 class Metrics(unittest.TestCase):
     def test_metrics(self):
         grades = {"hit": {"a": 1, "b": 2}, "first": {"a": 3}, "missed": {"a": 2}, "right none": {"a": 1}, "wrong none": {"a": 1}}
