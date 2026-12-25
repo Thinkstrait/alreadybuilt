@@ -16,6 +16,13 @@ You need [Node.js](https://nodejs.org) 22.16 or later, or 24 or later, and git. 
 claude mcp add --scope user alreadybuilt -- npx -y --prefix=~/ --fetch-retries=0 --fetch-timeout=5000 alreadybuilt@latest
 ```
 
+Or install the plugin, which has the same server and also tells Claude when to look:
+
+```bash
+claude plugin marketplace add Thinkstrait/alreadybuilt
+claude plugin install alreadybuilt@alreadybuilt
+```
+
 For most other agents, add this to their MCP settings:
 
 ```json

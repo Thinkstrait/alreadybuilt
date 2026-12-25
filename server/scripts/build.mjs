@@ -47,4 +47,14 @@ else {
 }
 rmSync(plugin, { recursive: true, force: true });
 cpSync(dist, plugin, { recursive: true });
+
+// The plugin that people install from this repository is the same one, but gets its server from npm. It is in git, so commit it after a change.
+const published = join(repo, "plugins", "alreadybuilt");
+const { packages: [npm] } = JSON.parse(readFileSync(join(root, "server.json"), "utf8"));
+const manifest = JSON.parse(readFileSync(join(repo, "plugin", ".claude-plugin", "plugin.json"), "utf8"));
+manifest.mcpServers.alreadybuilt = { command: "npx", args: [...npm.runtimeArguments.map((item) => item.value), `${npm.identifier}@latest`] };
+rmSync(published, { recursive: true, force: true });
+cpSync(join(repo, "plugin", "skills"), join(published, "skills"), { recursive: true });
+mkdirSync(join(published, ".claude-plugin"));
+writeFileSync(join(published, ".claude-plugin", "plugin.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(`Built ${dist} and ${plugin}`);
