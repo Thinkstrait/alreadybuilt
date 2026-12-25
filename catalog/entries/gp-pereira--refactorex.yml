@@ -1,0 +1,74 @@
+schema_version: 1
+id: gp-pereira--refactorex
+name: RefactorEx
+description: Language server and VS Code extension that adds refactoring actions and renames for Elixir code.
+category: developer-tool
+keywords: [refactoring, code actions, rename symbol, editor plugin, code cleanup]
+stack: [elixir, typescript]
+app_type: extension
+features:
+  - text: LSP server over a TCP port or stdio, selected by command-line flags
+    evidence: [refactorex_lsp/lib/application.ex]
+  - text: Lists applicable refactorings as code actions for a selection or line
+    evidence: [refactorex_lsp/lib/refactorex_lsp.ex]
+  - text: Renames a variable, constant, function or guard via LSP rename
+    evidence: [refactorex/lib/refactor.ex]
+  - text: Extracts selected code into a private function or a variable
+    evidence: [refactorex/lib/refactor/function/extract_function.ex, refactorex/lib/refactor/variable/extract_variable.ex]
+  - text: Inlines a call to a function defined in the same module
+    evidence: [refactorex/lib/refactor/function/inline_function.ex]
+  - text: Converts refactored source into line-range text edits
+    evidence: [refactorex_lsp/lib/diff.ex]
+  - text: VS Code extension compiles, starts and connects to the server
+    evidence: [extensions/vscode/src/extension.ts]
+not_included: [Renaming across multiple files, 'Diagnostics, completion, hover or go-to-definition', Editor plugins other than the VS Code one]
+good_for: Elixir developers who want refactoring actions in an LSP-capable editor
+not_for: Refactoring other languages or project-wide renames across files
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 96, loc: 10287, tokens: 95226}
+requires: [elixir 1.18]
+setup: [mix local.hex --force, mix local.rebar --force, mix deps.all]
+build: cd refactorex_lsp && mix compile
+run: "./bin/start --port 3108"
+test: mix test.all
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: refactorex/lib/refactor.ex, role: Refactor behaviour and lists of registered refactorings}
+  - {path: refactorex/lib/refactor, role: One module per refactoring plus AST helpers}
+  - {path: refactorex/lib/parser.ex, role: Parses text and editor range into AST and selection}
+  - {path: refactorex/lib/refactor/dataflow.ex, role: Variable scope and usage analysis}
+  - {path: refactorex_lsp/lib/refactorex_lsp.ex, role: LSP request and notification handlers}
+  - {path: refactorex_lsp/lib/response.ex, role: Server capabilities and LSP response builders}
+  - {path: refactorex_lsp/lib/diff.ex, role: Turns refactored text into text edits}
+  - {path: refactorex_lsp/lib/application.ex, role: Supervisor; chooses TCP or stdio transport}
+  - {path: extensions/vscode/src/extension.ts, role: VS Code client that launches the server}
+  - {path: bin/start, role: Script to run the server locally}
+  - {path: refactorex/test, role: Tests for each refactoring}
+customize:
+  - {what: Enable or disable refactorings, where: refactorex/lib/refactor.ex}
+  - {what: Titles and kinds of code actions, where: refactorex/lib/refactor}
+  - {what: Default TCP port, where: refactorex_lsp/lib/application.ex}
+  - {what: Server name and capabilities, where: refactorex_lsp/lib/response.ex}
+  - {what: 'Extension name, publisher and settings', where: extensions/vscode/package.json}
+  - {what: Which actions ask for a new name, where: extensions/vscode/src/extension.ts}
+known_issues: ['bin/refactorex-ls starts only the refactorex app, which contains no LSP server.', 'VS Code extension runs mix deps.get on first start, so Elixir and internet are needed.']
+source: https://github.com/gp-pereira/refactorex
+commit: "6af250b436d0334a1e4f28d785c4d60550bb461c"
+main_language: elixir
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "757eddb2ae6c467180f7c0311e367d110ad158469559754ed535e71030e69306"}
+copyright: Copyright (c) 2024 Gabriel Pereira
+stars: 278
+last_upstream_commit: "2025-07-08"
+verification: run
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 2, verifier_model: claude-opus-5-6}

@@ -31,12 +31,13 @@ from code_view import BUDGET, CodeView  # noqa: E402
 from sandbox import SERVICES  # noqa: E402
 
 PROMPTS = Path(__file__).parent / "prompts"
-PROMPT_VERSION = 2
+PROMPT_VERSION = 3
 WRITER = "claude-fable-5-2"
 VERIFIER = "claude-opus-5-6"
 CORRECTIONS = 2  # rounds after an audit (6.7)
 RULE_FIXES = 3  # answers in a row that may break a rule of validate.py
 LOOKS = 2  # more code for an auditor that cannot tell
+LAST_WORD = "This is the last correction. Now follow the auditor, also where you disagree."
 TIMEOUT = 1800
 WORKERS = 5
 BUILD_SHARE = 0.15  # of the catalog (6.5)
@@ -149,7 +150,7 @@ def limits_text(candidate):
     lines = ["Length limits in characters, counting the field names, the file paths and all fields of a group together:"]
     for rest, names in allowed_length(candidate).values():
         lines.append(f"- {', '.join(names)}: {int(rest * 0.95)}")
-    lines.append(f"stack must contain {candidate['fields']['main_language']}.")
+    lines.append(f"stack must contain {usual_name(candidate['fields']['main_language'])}.")
     return "\n".join(lines)
 
 
@@ -157,14 +158,19 @@ def writer_schema():
     return object_schema(is_application={"type": "boolean"}, reason=TEXT, card=entries.writer_schema(entries.load_categories()))
 
 
+def usual_name(technology):
+    return validate.STACK_NAMES.get(technology, technology)
+
+
 def finished(candidate, card, model, verifier):
     """The whole entry: the fields of the model and those of the pipeline."""
     fields = candidate["fields"]
     written = {name: card[name] for name in entries.fields(writer="llm")}
+    written["stack"] = list(dict.fromkeys(map(usual_name, written["stack"])))
     written["known_issues"] = [*service_note(candidate), *written["known_issues"]]
     # The license file that is copied still has the whole line. The public catalog needs no address of a person.
     copyright_line = fields["copyright"] and NO_EMAIL.sub("", fields["copyright"])
-    return {**written, **fields, "copyright": copyright_line, "generated_by": {"model": model, "prompt_version": PROMPT_VERSION, "verifier_model": verifier}}
+    return {**written, **fields, "main_language": usual_name(fields["main_language"]), "copyright": copyright_line, "generated_by": {"model": model, "prompt_version": PROMPT_VERSION, "verifier_model": verifier}}
 
 
 def problems(entry, view, categories):
@@ -176,10 +182,10 @@ def problems(entry, view, categories):
 
 # --- claims ---------------------------------------------------------------------------------------------------------------------
 
-def claims(card, categories, evidence=True):
+def claims(card, evidence=True):
     """Every statement that a model wrote, as {place in the card: sentence}."""
     named, allowed = lambda items: ", ".join(items) or "none", entries.SCHEMA["properties"]
-    found = {"description": card["description"], "category": f"Main purpose: {categories[card['category']]}",
+    found = {"description": card["description"], "category": f"Of the categories in the list, the best one is {card['category']}",
              "app_type": f"Type of program: {card['app_type']} (possible: {', '.join(allowed['app_type']['enum'])})",
              "stack": f"Main technologies: {named(card['stack'])}", "good_for": f"Suits: {card['good_for']}", "not_for": f"Does not suit: {card['not_for']}",
              "data_model": f"Main stored entities: {named(card['data_model'])}", "auth": f"How users or clients sign in to it: {named(card['auth'])} (possible: {', '.join(allowed['auth']['items']['enum'])})",
@@ -203,6 +209,9 @@ def judge(steps, name, prompt, view, candidate, asked, model, effort, first=()):
     mark = secrets.token_hex(6)
     ids = {f"c{number}": place for number, place in enumerate(asked, 1)}
     listed = block("claims", mark, "\n".join(f"{key}: {asked[place]}" for key, place in ids.items()))
+    if "category" in asked:
+        listed += "\n\nThe list of categories. Each one also covers applications that do only a part of its description:\n" + "\n".join(
+            f"- {name}: {meaning}" for name, meaning in entries.load_categories().items())
     code, found = code_for(steps, name, view, listed + "\n\nThe task is to check these claims against the code.", model, first, mark)
     verdicts, everything = {}, view.complete
     schema = object_schema(verdicts={"type": "array", "items": object_schema(id=TEXT, verdict={"type": "string", "enum": list(VERDICTS)}, reason=TEXT)},
@@ -266,7 +275,7 @@ def describe(steps, candidate, view, writer, verifier):
             return {**result, **refusal}
         # The note about servers is written by this program from facts, so it needs no audit.
         own = len(service_note(candidate))
-        stated = claims({**entry, "known_issues": entry["known_issues"][own:]}, categories)
+        stated = claims({**entry, "known_issues": entry["known_issues"][own:]})
         asked = {place: text for place, text in stated.items() if text not in approved}
         if asked:
             cited = [path for item in entry["features"] for path in item["evidence"]] + [item["where"] for item in entry["customize"]]
@@ -283,8 +292,8 @@ def describe(steps, candidate, view, writer, verifier):
             complaints = [f"{place}: \"{stated[place]}\" is {row['verdict']}. {row['reason']}" for place, row in wrong.items()]
             about = " ".join(complaints)
             files = [key for key in view.source if key in about]
-            entry, refusal = write(f"correct-{number + 1}", ["Rewrite or delete these statements, which an auditor did not confirm. Trust the code if the auditor is wrong.",
-                                                             *complaints], "medium", files)
+            entry, refusal = write(f"correct-{number + 1}", ["Rewrite or delete these statements, which an auditor did not confirm.", *complaints, LAST_WORD if number else
+                                                             "If the code proves the auditor wrong, make the statement clearer instead."], "medium", files)
     result["objections"] = [f"{place}: {stated[place][:200]} | {row['verdict']}: {row['reason'][:300]}" for place, row in wrong.items()]
     return {**result, **without(entry, wrong, own, view, categories)}
 
@@ -440,9 +449,8 @@ def load_card(catalog, key):
 
 def with_decoys(card, others, chance):
     """(claims, places that are false on purpose). They show whether the auditor notices false statements at all."""
-    categories = entries.load_categories()
     own = {item["text"].lower() for item in card["features"]}
-    asked, false = claims(card, categories, evidence=False), {}
+    asked, false = claims(card, evidence=False), {}
     foreign = [item["text"] for other in others if other["category"] != card["category"] and other["app_type"] != card["app_type"] for item in other["features"]
                if item["text"].lower() not in own]
     for number, text in enumerate(chance.sample(foreign, min(2, len(foreign)))):

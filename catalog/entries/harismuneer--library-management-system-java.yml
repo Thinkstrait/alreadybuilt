@@ -1,0 +1,77 @@
+schema_version: 1
+id: harismuneer--library-management-system-java
+name: Library Management System
+description: Console program for library staff and borrowers to lend, return and reserve books.
+category: library-catalog
+keywords: [library, book lending, borrowers, overdue fines, book holds, librarian]
+stack: [java, derby]
+app_type: cli
+features:
+  - text: 'Console menus per role: borrower, clerk, librarian, admin'
+    evidence: [Project/src/LMS/Main.java]
+  - text: Login with numeric ID and password
+    evidence: [Project/src/LMS/Library.java]
+  - text: Search books by exact title, subject or author
+    evidence: [Project/src/LMS/Library.java]
+  - text: Check out and return books, and place hold requests
+    evidence: [Project/src/LMS/Book.java]
+  - text: Renew loans and compute per-day overdue fines
+    evidence: [Project/src/LMS/Loan.java]
+  - text: Add books and edit a book's details
+    evidence: [Project/src/LMS/Library.java, Project/src/LMS/Book.java]
+  - text: Add borrowers, clerks and one librarian
+    evidence: [Project/src/LMS/Library.java]
+  - text: Load books, people and loans from Derby at start
+    evidence: [Project/src/LMS/Library.java]
+not_included: [Graphical or web interface, Partial or keyword book search, Password change or hashing, Due date reminders or notifications]
+good_for: Students learning object-oriented design with a small console lending system
+not_for: Real libraries needing a graphical interface or secure accounts
+data_model: [Book, Person, Borrower, Staff, Clerk, Librarian, Loan, HoldRequest]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 11, loc: 2014, tokens: 32180}
+requires: [java 17, debian packages libderby-java]
+setup: []
+build: javac -d out Project/src/LMS/*.java
+run: bash run.sh
+test: null
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: run.sh, purpose: 'Replaces the NetBeans Java DB setup: starts the database server and then the console program.'}
+structure:
+  - {path: Project/src/LMS/Main.java, role: Entry point and console menus for each role}
+  - {path: Project/src/LMS/Library.java, role: 'Singleton with collections, search, login and database load/save'}
+  - {path: Project/src/LMS/Book.java, role: 'Book data with issue, return and hold request logic'}
+  - {path: Project/src/LMS/Loan.java, role: 'Loan record, fine calculation and renewal'}
+  - {path: Project/src/LMS/Person.java, role: Base class for people with ID and password}
+  - {path: Project/src/LMS/Borrower.java, role: Borrower with borrowed and on-hold lists}
+  - {path: Project/src/LMS/HoldRequestOperations.java, role: Hold request list operations}
+  - {path: Database/LMS, role: Bundled Derby database files}
+  - {path: Database Schema.txt, role: Database schema description}
+  - {path: Project/nbproject, role: NetBeans project configuration}
+  - {path: Project/derbyclient-10.2.2.0.jar, role: Derby JDBC client driver}
+customize:
+  - {what: 'Library name, fine per day, loan deadline, hold expiry', where: Project/src/LMS/Main.java}
+  - {what: Admin password, where: Project/src/LMS/Main.java}
+  - {what: Menu texts and options per role, where: Project/src/LMS/Main.java}
+  - {what: 'Database address, user and password', where: Project/src/LMS/Library.java}
+  - {what: Default password rule for new people, where: Project/src/LMS/Person.java}
+  - {what: Fine calculation, where: Project/src/LMS/Loan.java}
+known_issues: ['Hold request list is static and reset when a Book is created, so books share one queue and holds get lost.', Passwords equal the person ID and are stored unhashed; admin password is fixed in code.]
+source: https://github.com/harismuneer/Library-Management-System-JAVA
+commit: "798ee338a0248e745d54ad2960ac5fc6f3c6a069"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "68b5c505080c7a85d8d0d9dafc46c16c7af59a61198883fb85da5f59d1a27644"}
+copyright: Copyright (c) 2018 harismuneer, MahamAmjad
+stars: 508
+last_upstream_commit: "2025-01-30"
+verification: run
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 2, verifier_model: claude-opus-5-6}

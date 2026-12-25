@@ -1,0 +1,72 @@
+schema_version: 1
+id: enzeberg--tonzhon-music
+name: Tonzhon
+description: Web music player that searches songs via a remote API and plays them from a saved queue.
+category: music-player
+keywords: [music, songs, streaming, play queue, song search]
+stack: [javascript, react, vite, antd]
+app_type: web
+features:
+  - text: Home page lists hot songs fetched from /api/hot-songs
+    evidence: [src/pages/home/HomeSongs.jsx]
+  - text: Keyword search queries three providers, with paged results per provider
+    evidence: [src/contexts/SearchContext.jsx, src/components/SearchResult.jsx]
+  - text: Player with play, pause, previous, next, seek and volume
+    evidence: [src/components/player/player.jsx]
+  - text: 'Play modes: order, list loop, single repeat, shuffle'
+    evidence: [src/components/player/player.jsx]
+  - text: Listening queue saved in localStorage; songs can be removed or cleared
+    evidence: [src/stores/useListenlistStore.js, src/components/listenlist-window/Listenlist.jsx]
+  - text: Double-click on a song row plays it
+    evidence: [src/components/song-item/SongItemWithCover.jsx]
+not_included: [Backend API server, Sign-in or registration screen, Playlist creation and playlist pages, Lyrics display]
+good_for: Front end for a music streaming site that has a compatible song API
+not_for: Use without a song API, or playing local audio files
+data_model: [listenlist, songInPlayer, volume, playIndex]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 56, loc: 2217, tokens: 23672}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev -- --host 0.0.0.0 --port 5173
+test: null
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.jsx, role: Entry point that mounts the app inside its providers}
+  - {path: src/App.jsx, role: 'Routes, dark theme and page layout'}
+  - {path: src/pages/home/HomeSongs.jsx, role: Home page list of hot songs}
+  - {path: src/pages/Search.jsx, role: Search results page}
+  - {path: src/contexts/SearchContext.jsx, role: Search state and requests to the search API}
+  - {path: src/components/player/player.jsx, role: Bottom audio player and its controls}
+  - {path: src/components/listenlist-window, role: Queue window with song list}
+  - {path: src/components/song-item, role: Song row and its action icons}
+  - {path: src/stores, role: 'Zustand stores for queue, current song and user'}
+  - {path: vite.config.js, role: Build settings and dev proxy for /api}
+customize:
+  - {what: Address of the API server used by the dev proxy, where: vite.config.js}
+  - {what: Provider names sent with search requests, where: src/contexts/SearchContext.jsx}
+  - {what: Theme colours, where: src/App.jsx}
+  - {what: Site name in the header, where: src/components/Header.jsx}
+  - {what: Meta description and initial page title, where: index.html}
+  - {what: Browser tab title set by the home page, where: src/pages/home/Home.jsx}
+  - {what: 'Font, background and global styles', where: src/App.css}
+known_issues: ['Needs the internet: no backend in the repository, the dev server proxies /api to the author''s hosted site.', 'No sign-in screen exists, so like and add-to-playlist do nothing visible.', Play and add-all buttons above search results do not update the player.]
+source: https://github.com/enzeberg/tonzhon-music
+commit: "764bd60c60c55c3609f9183d15aa3fb85711652d"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6e0b148f46c6324615213a6eff1377b8fbd22978f0fcee25180c784759f70f60"}
+copyright: Copyright (c) Li Enze
+stars: 1495
+last_upstream_commit: "2026-05-08"
+verification: run
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 2, verifier_model: claude-opus-5-6}

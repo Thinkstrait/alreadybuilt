@@ -1,0 +1,80 @@
+schema_version: 1
+id: tushar-2223--hotel-management-system
+name: Hotel Blue Bird
+description: Hotel website where guests request room bookings and staff confirm and bill them.
+category: hotel-rental
+keywords: [hotel, room booking, reservation, lodging, guest house, front desk]
+stack: [php, mysql, bootstrap]
+app_type: web
+features:
+  - text: Guest sign-up and login; separate staff login
+    evidence: [index.php]
+  - text: Guests request a room with type, bed, meal and dates
+    evidence: [home.php]
+  - text: Confirming a booking creates a payment row with totals
+    evidence: [admin/roomconfirm.php]
+  - text: Staff add and edit bookings, filter by guest name
+    evidence: [admin/roombook.php, admin/roombookedit.php]
+  - text: Bookings export as tab-separated .xls
+    evidence: [admin/exportdata.php]
+  - text: Printable invoice per payment
+    evidence: [admin/invoiceprint.php]
+  - text: Dashboard with counts, profit and two charts
+    evidence: [admin/dashboard.php]
+  - text: Add and list rooms and staff
+    evidence: [admin/room.php, admin/staff.php]
+not_included: [Online payments, Availability check when booking, Guest view of own bookings, Editable room prices]
+good_for: Single small hotel needing booking requests and a front-desk panel
+not_for: Public use as is; hotels needing live availability or payments
+data_model: [signup, emp_login, roombook, payment, room, staff]
+auth: [email-password]
+external_services: []
+backing_services: [mariadb]
+ui_languages: [en]
+size: {files: 31, loc: 3469, tokens: 45438}
+requires: [php 8.2, composer, php extensions mysqli, debian packages default-mysql-client, debian packages socat]
+setup: [mysql -h 127.0.0.1 -uroot -papp --skip-ssl < db_init.sql, mysql -h 127.0.0.1 -uroot -papp --skip-ssl bluebirdhotel < bluebirdhotel.sql]
+build: null
+run: socat UNIX-LISTEN:$HOME/db.sock,fork TCP:127.0.0.1:3306 & php -d mysqli.default_socket=$HOME/db.sock -S 0.0.0.0:8000
+test: null
+port: 8000
+open: /index.php
+env_required: []
+config_files:
+  - {path: db_init.sql, purpose: Creates the database and database user for the application}
+structure:
+  - {path: index.php, role: Login and sign-up page for guests and staff}
+  - {path: home.php, role: Guest landing page with the reservation form}
+  - {path: config.php, role: MySQL connection settings}
+  - {path: bluebirdhotel.sql, role: 'Database schema, database user and sample data'}
+  - {path: admin/admin.php, role: Admin shell with sidebar and iframes for the sub-pages}
+  - {path: admin/roombook.php, role: 'Booking table with add form, search and export button'}
+  - {path: admin/roomconfirm.php, role: Confirms a booking and computes its payment}
+  - {path: admin/roombookedit.php, role: Edits a booking and recalculates its payment}
+  - {path: admin/payment.php, role: Payments table with print and delete links}
+  - {path: admin/invoiceprint.php, role: Invoice page for one payment}
+  - {path: admin/dashboard.php, role: 'Counts, profit figure and charts'}
+  - {path: css, role: Styles for the guest pages}
+customize:
+  - {what: 'Database host, user and password', where: config.php}
+  - {what: Room rates and bed and meal surcharges at confirmation, where: admin/roomconfirm.php}
+  - {what: The same rates repeated for booking edits, where: admin/roombookedit.php}
+  - {what: 'Invoice rates, hotel name and contact details', where: admin/invoiceprint.php}
+  - {what: 'Hotel name, room cards, facilities and booking options', where: home.php}
+  - {what: Logo and photos, where: image}
+  - {what: Room types and bed options for new rooms, where: admin/room.php}
+  - {what: Staff job roles, where: admin/staff.php}
+known_issues: ['The commands expect mariadb at 127.0.0.1, with app as user, password (also for root) and database. Use your own values.', Admin sub-pages and delete scripts skip the session check., Booking and admin queries put raw input into SQL., Passwords stored in plain text., Guest login also opens admin/admin.php., Needs internet for CDN scripts and styles.]
+source: https://github.com/tushar-2223/Hotel-Management-System
+commit: bb1f3b3666124b888f1e4bcf51b6fba9fbb01d15
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: "5697fe9a5136c0c7dfb036b0161283c2fb25db22b8a257a68fbf3f2d2d1c2e0e"}
+copyright: Copyright (c) 2022 Tushar Pankhaniya
+stars: 198
+last_upstream_commit: "2025-02-01"
+verification: run
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 2, verifier_model: claude-opus-5-6}

@@ -24,7 +24,8 @@ Rules for the card:
 - `auth` lists how users or clients of this application sign in to it. Signing in to somebody else's service belongs in `external_services`
   if the application needs that account.
 - `data_model` uses the names in the code. It is empty if the application stores nothing.
-- `ui_languages` are the languages that the interface texts are really written in.
+- `ui_languages` are the languages in which most of the interface can be read. A language in which only error messages or a few texts
+  exist does not count.
 - `customize` names the places that a new owner would change first, such as branding, texts, prices, rules or the database, and the one
   file or folder where that is done.
 - `known_issues` has real problems and restrictions, as short as possible: what the record of the test run shows, functions that are

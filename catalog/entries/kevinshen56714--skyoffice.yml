@@ -1,0 +1,77 @@
+schema_version: 1
+id: kevinshen56714--skyoffice
+name: SkyOffice
+description: Virtual office where remote teams move avatars and video chat with people nearby.
+category: video-conferencing
+keywords: [virtual office, proximity chat, remote work, video call, screen sharing]
+stack: [typescript, react, phaser, colyseus]
+app_type: web
+features:
+  - text: Move an avatar on a tile map by keyboard or on-screen joystick
+    evidence: [client/src/characters/MyPlayer.ts]
+  - text: Webcam call starts when two avatars stay near each other and the caller's webcam is connected
+    evidence: [client/src/characters/OtherPlayer.ts]
+  - text: Room text chat with emoji picker and speech bubbles on avatars
+    evidence: [client/src/components/Chat.tsx]
+  - text: Screen sharing with users at the same in-map computer
+    evidence: [client/src/web/ShareScreenManager.ts]
+  - text: Create custom rooms with optional password, checked on join
+    evidence: [server/rooms/SkyOffice.ts]
+  - text: Whiteboard items open an embedded external whiteboard
+    evidence: [client/src/stores/WhiteboardStore.ts]
+  - text: Live list of custom rooms to join
+    evidence: [client/src/components/CustomRoomTable.tsx]
+not_included: [User accounts or sign-up, Database; chat and rooms are lost on restart, Shareable room invite links, Call recording]
+good_for: Small remote teams wanting a casual shared space with proximity video chat
+not_for: Formal large meetings or setups needing accounts and saved history
+data_model: [Player, Computer, Whiteboard, ChatMessage, OfficeState]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 64, loc: 4733, tokens: 57069}
+requires: [node 18]
+setup: [yarn install --frozen-lockfile, cd client && yarn install --frozen-lockfile]
+build: null
+run: yarn start & cd client && yarn dev --host 0.0.0.0
+test: null
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server/index.ts, role: 'Express and Colyseus server entry, room definitions'}
+  - {path: server/rooms/SkyOffice.ts, role: 'Room logic: messages, password check, join and leave'}
+  - {path: server/rooms/schema/OfficeState.ts, role: Synced room state schema}
+  - {path: server/rooms/commands, role: State update commands}
+  - {path: types, role: Types shared by client and server}
+  - {path: client/src/scenes/Game.ts, role: 'Main Phaser scene: map, items and players'}
+  - {path: client/src/services/Network.ts, role: Colyseus client and event wiring}
+  - {path: client/src/web, role: PeerJS webcam calls and screen sharing}
+  - {path: client/src/components, role: 'React dialogs, chat and buttons'}
+  - {path: client/src/stores, role: Redux state slices}
+  - {path: client/src/characters, role: Player sprites and movement}
+  - {path: client/public/assets, role: 'Tile map, tilesets and sprites'}
+customize:
+  - {what: Office map layout (Tiled file), where: client/public/assets/map/map.json}
+  - {what: Computer and whiteboard state count (map items separate), where: server/rooms/SkyOffice.ts}
+  - {what: Whiteboard service address, where: client/src/stores/WhiteboardStore.ts}
+  - {what: Server address used by the client, where: client/src/services/Network.ts}
+  - {what: Welcome text and logo, where: client/src/components/RoomSelectionDialog.tsx}
+  - {what: Primary and secondary theme colours, where: client/src/MuiTheme.ts}
+  - {what: Public lobby name and description, where: server/index.ts}
+  - {what: GitHub and Twitter links, where: client/src/components/HelperButtonGroup.tsx}
+known_issues: ["4 packages with a critical vulnerability", Production client needs VITE_SERVER_URL set to the server websocket address, Colyseus monitor at /colyseus has no password, Video calls and whiteboards need internet access]
+source: https://github.com/kevinshen56714/SkyOffice
+commit: "3f66b8bffad889ee9fc2340f9bcad28146299f47"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: cae2d41628f27219759cd3eec590917069cc6c9324f9da541f562ce0d0ff0e00}
+copyright: Copyright (c) 2021 Kuan-Hsuan Shen
+stars: 1324
+last_upstream_commit: "2025-12-19"
+verification: run
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 13, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 2, verifier_model: claude-opus-5-6}

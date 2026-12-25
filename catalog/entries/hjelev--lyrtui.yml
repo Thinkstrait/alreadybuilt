@@ -1,0 +1,80 @@
+schema_version: 1
+id: hjelev--lyrtui
+name: lyrtui
+description: Terminal client for browsing a Lyrion Music Server library and controlling its players.
+category: music-player
+keywords: [music server remote, squeezebox, lyrion, multiroom audio, internet radio, terminal music]
+stack: [rust, ratatui, tokio]
+app_type: cli
+features:
+  - text: Browse library by artist, album, track, playlist or folder
+    evidence: [src/api.rs]
+  - text: Keyboard play/pause, next/previous, volume, shuffle, repeat
+    evidence: [src/events.rs, src/api.rs]
+  - text: Search library, radio services and apps with a scope choice
+    evidence: [src/background.rs]
+  - text: Live filter of the current list by title or artist
+    evidence: [src/filter.rs]
+  - text: Finds servers on the local network by UDP broadcast
+    evidence: [src/discovery.rs]
+  - text: Shows cover art and derives an accent color from it
+    evidence: [src/background.rs, src/artwork.rs]
+  - text: Flags for play/pause, next, previous and info without the UI
+    evidence: [src/cli.rs]
+  - text: Start or stop a Random Mix; pick Don't Stop The Music source
+    evidence: [src/background.rs]
+  - text: Browse radio services, installed apps and favourites
+    evidence: [src/api.rs]
+not_included: [Audio output on this machine; it only controls server players, Creating or editing playlists, Alarms and sleep timer, HTTPS connections to the server]
+good_for: Lyrion or Squeezebox users who want to control players from a terminal
+not_for: Anyone without a Lyrion server or needing a standalone audio player
+data_model: [Config]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 16, loc: 12630, tokens: 190535}
+requires: [rust 1]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked
+run: "./target/release/lyrtui"
+test: cargo test --release --locked
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'Entry point, flag parsing, event loop and message handling'}
+  - {path: src/api.rs, role: JSON-RPC client for the Lyrion server and data types}
+  - {path: src/app.rs, role: 'Application state, views and background message types'}
+  - {path: src/handlers.rs, role: Keyboard and mouse handlers for views and dialogs}
+  - {path: src/ui.rs, role: 'Drawing of sidebar, lists, now-playing panel and dialogs'}
+  - {path: src/events.rs, role: Input polling and key-to-action map}
+  - {path: src/background.rs, role: 'Spawned tasks for loading data, search and artwork'}
+  - {path: src/config.rs, role: 'Config file loading, saving and defaults'}
+  - {path: src/discovery.rs, role: UDP server discovery}
+  - {path: src/filter.rs, role: Local list filter}
+  - {path: src/cli.rs, role: One-shot command-line commands}
+  - {path: src/artwork.rs, role: Image protocol selection and thumbnail cache}
+customize:
+  - {what: Key bindings, where: src/events.rs}
+  - {what: 'Default host, port and other settings', where: src/config.rs}
+  - {what: Sidebar sections and My Music menu entries, where: src/app.rs}
+  - {what: 'Layout, colors and labels', where: src/ui.rs}
+  - {what: Server request limits and commands, where: src/api.rs}
+  - {what: Polling intervals and accent color tuning, where: src/background.rs}
+  - {what: Help text and command-line flags, where: src/main.rs}
+known_issues: [Needs a reachable Lyrion Music Server; with none in the test run the interface showed a reconnecting message and no library data., Help text lists < / > seek keys that the key map does not handle.]
+source: https://github.com/hjelev/lyrtui
+commit: a023a59d6180cee214c3737489a8245c3e97096c
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ba4a986e682723b6e8cb3d33682becf70b8496eef236f5188db22d8f8f266e80}
+copyright: Copyright (c) 2026 hjelev
+stars: 27
+last_upstream_commit: "2026-12-16"
+verification: run
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 2, verifier_model: claude-opus-5-6}
