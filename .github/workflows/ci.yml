@@ -90,6 +90,11 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: npm test
+      - name: Install with npx and connect Claude Code (no login needed)
+        run: |
+          npm install --global --silent --no-audit --no-fund @anthropic-ai/claude-code@2.1.358
+          npm run pack
+          node e2e/npx-install.mjs
 
   # The plugin and package as a user gets them, with the trial cards as the catalog.
   server-e2e:

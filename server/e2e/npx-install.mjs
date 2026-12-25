@@ -1,0 +1,114 @@
+// Installs the package the way users do, from a small npm registry on this machine: npx starts the newest version, starts a newer one as soon as
+// there is one, and starts without a connection. With Claude Code on the PATH, also that it connects, which needs no login. Publishes nothing.
+//   node e2e/npx-install.mjs      run `node scripts/build.mjs` and `node scripts/pack.mjs` first
+import assert from "node:assert/strict";
+import { execSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { Client } from "@modelcontextprotocol/client";
+import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
+
+const release = resolve(import.meta.dirname, "../release");
+const readme = readFileSync(join(import.meta.dirname, "../npm-readme.md"), "utf8");
+const install = readme.match(/^claude mcp add .*$/m)[0];
+const { command, args } = JSON.parse(readme.match(/```json\n([^]*?)```/)[1]).mcpServers.alreadybuilt;
+assert.ok(install.endsWith(`-- ${[command, ...args].join(" ")}`), "the README gives two different commands");
+
+const work = realpathSync.native(mkdtempSync(join(tmpdir(), "alreadybuilt-npx-")));
+const versions = {};
+const files = {};
+function publish(folder) {
+  const manifest = JSON.parse(readFileSync(join(folder, "package.json"), "utf8"));
+  const name = JSON.parse(execSync("npm pack --json", { cwd: folder, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }));
+  const { filename } = Object.values(name)[0]; // a list, or since npm 12 an object
+  const content = files[`/${filename}`] = readFileSync(join(folder, filename));
+  rmSync(join(folder, filename));
+  versions[manifest.version] = { ...manifest, dist: {
+    tarball: `${registry}/${filename}`, integrity: `sha512-${createHash("sha512").update(content).digest("base64")}` } };
+  latest = manifest.version;
+}
+let latest;
+const server = createServer((request, response) => {
+  if (files[request.url]) return response.end(files[request.url]);
+  if (request.url !== "/alreadybuilt") response.statusCode = 404;
+  response.setHeader("content-type", "application/json");
+  response.end(JSON.stringify(request.url === "/alreadybuilt" ? { name: "alreadybuilt", "dist-tags": { latest }, versions } : {}));
+});
+await new Promise((done) => server.listen(0, "127.0.0.1", done));
+const registry = `http://127.0.0.1:${server.address().port}`;
+
+// A machine without anything of ours: no npm cache, no settings, no downloaded catalog.
+const home = join(work, "home");
+mkdirSync(home);
+const env = {
+  ...Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(claude|anthropic|npm_)/i.test(name))), HOME: home, USERPROFILE: home, LOCALAPPDATA: join(home, "local"), XDG_CACHE_HOME: join(home, ".cache"), CLAUDE_CONFIG_DIR: join(home, ".claude"),
+  npm_config_registry: registry, npm_config_cache: join(home, ".npm"), npm_config_noproxy: "127.0.0.1", ALREADYBUILT_UPDATE: "off",
+};
+
+async function start(what, version, limit) {
+  const client = new Client({ name: "test", version: "1" });
+  const begin = Date.now();
+  await client.connect(new StdioClientTransport({ command, args, env, cwd: work, stderr: "inherit" }));
+  const took = Date.now() - begin;
+  assert.equal(client.getServerVersion().version, version);
+  const { content } = await client.callTool({ name: "search_apps", arguments: { query: "link shortener with click counter" } });
+  assert.match(content[0].text, /match: |no_good_match/);
+  await client.close();
+  assert.ok(took < limit, `took ${took} ms`);
+  console.log(`ok   ${what} (${took} ms)`);
+}
+
+try {
+  const first = join(release, "package");
+  const { version } = JSON.parse(readFileSync(join(first, "package.json"), "utf8"));
+  publish(first);
+  await start("the first start installs the package", version, 30_000);
+
+  const claude = (line) => execSync(line, { cwd: work, env, encoding: "utf8" }); // through a shell, as a user would
+  let hasClaude = true;
+  try {
+    console.log(`     Claude Code ${claude("claude --version").trim()}`);
+  } catch {
+    hasClaude = false;
+    assert.ok(!process.env.CI, "Claude Code is missing");
+    console.log("skip Claude Code is not installed");
+  }
+  if (hasClaude) {
+    claude(install);
+    // What accepting the question "Do you trust the files in this folder?" does. Without it Claude Code starts no servers here.
+    const settings = join(home, ".claude", ".claude.json");
+    const config = JSON.parse(readFileSync(settings, "utf8"));
+    for (const path of [work, work.replaceAll("\\", "/")]) config.projects = { ...config.projects, [path]: { hasTrustDialogAccepted: true } };
+    writeFileSync(settings, JSON.stringify(config));
+    const list = claude("claude mcp list");
+    assert.match(list, /^alreadybuilt: .*Connected/m, list);
+    console.log("ok   the command in the README connects Claude Code to it");
+  }
+
+  const second = join(work, "newer");
+  cpSync(first, second, { recursive: true });
+  const newer = version.replace(/\d+$/, (patch) => Number(patch) + 1);
+  for (const [file, old] of [["package.json", `"version": "${version}"`], ["dist/alreadybuilt.mjs", `version: "${version}"`]]) {
+    const text = readFileSync(join(second, file), "utf8");
+    assert.equal(text.split(old).length, 2, `the version in ${file}`);
+    writeFileSync(join(second, file), text.replace(old, old.replace(version, newer)));
+  }
+  publish(second);
+  await start("the next start uses a newer version", newer, 30_000);
+
+  server.closeAllConnections();
+  await new Promise((done) => server.close(done));
+  await start("without a connection it still starts", newer, 15_000);
+  if (hasClaude) {
+    const list = claude("claude mcp list");
+    assert.match(list, /^alreadybuilt: .*Connected/m, list);
+    console.log("ok   Claude Code connects without a connection to npm");
+  }
+} finally {
+  server.closeAllConnections();
+  server.close();
+  rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+}

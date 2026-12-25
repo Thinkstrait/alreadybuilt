@@ -51,5 +51,14 @@ The build writes `dist/` (the package) and `plugin/server/` (a copy for the plug
 | `src/use-app.ts`, `git.ts`, `paths.ts` | Download, checks and copy. Treats the repository as hostile |
 | `src/updates.ts` | Looks for a newer catalog, checks it and switches to it |
 | `src/server.ts` | The three tools and their texts |
-| `e2e/clean-install.sh`, `inspector.sh`, `second-client.mjs`, `check_plugin.py` | Run in CI without a login |
+| `npm-readme.md`, `server.json` | The page on npm, and the entry in the MCP Registry |
+| `scripts/pack.mjs` | Makes the file for npm in `release/`. Publishes nothing |
+| `e2e/npx-install.mjs`, `clean-install.sh`, `inspector.sh`, `second-client.mjs`, `check_plugin.py` | Run in CI without a login |
 | `e2e/measure_tokens.py`, `run_requests.py` | Need a Claude login: start "Measurement trial" by hand on `main` with `plugin` |
+
+## Release
+
+1. Set the new version in `package.json`, `package-lock.json`, `server.json` (twice) and `plugin/.claude-plugin/plugin.json`, and merge it.
+2. Start [Release to npm](../.github/workflows/release.yml) on `main` with the step `stage`. The step `test` does the same without sending anything.
+3. The owner approves the version on npmjs.com under "Staged Packages".
+4. Start the workflow again with the step `registry`, which lists the version in the MCP Registry.

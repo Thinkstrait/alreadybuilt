@@ -1,0 +1,109 @@
+name: Release to npm
+# Started by hand, and it cannot release anything by itself (D27):
+#   1. "test" builds and tests the package and sends nothing.
+#   2. "stage" does the same and then puts the package on npm as staged. Nobody can install it until the owner approves it on npmjs.com with 2FA.
+#   3. "registry" lists a version that is public on npm in the MCP Registry. Start it after the approval.
+# The first version needs the secret NPM_TOKEN, a token that can only stage. After that npm trusts this file and the environment "npm", so the
+# token can be deleted. If you rename one of the two, change it in the settings of the package on npmjs.com too.
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: What to do
+        type: choice
+        options: [test, stage, registry]
+        default: test
+      version:
+        description: Version, the same as in server/package.json
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: release
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main' && inputs.step != 'registry'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - name: Check the version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          found=$(node -p 'require("./package.json").version')
+          [ "$found" = "$VERSION" ] || { echo "::error::server/package.json has version $found"; exit 1; }
+      - run: pip install -q -r ../pipeline/requirements.txt
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: npm run pack
+      - name: Install with npx and connect Claude Code (no login needed)
+        run: |
+          npm install --global --silent --no-audit --no-fund @anthropic-ai/claude-code@2.1.358
+          node e2e/npx-install.mjs
+      - run: sh e2e/clean-install.sh
+      - uses: actions/upload-artifact@v7
+        with: {name: package, path: server/release/*.tgz, if-no-files-found: error}
+
+  # A job of its own, so that nothing from a third party except npm runs where the package can be staged.
+  stage:
+    needs: package
+    if: inputs.step == 'stage'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: {name: package}
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - run: npm install --global --ignore-scripts --no-audit --no-fund npm@12.2.3
+      # With a token npm uses the token only where it does not trust this workflow yet.
+      - name: Stage
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            echo '//registry.npmjs.org/:_authToken=${NPM_TOKEN}' > "$RUNNER_TEMP/npmrc" # npm fills in the variable, the file does not have the token
+            export npm_config_userconfig="$RUNNER_TEMP/npmrc"
+          fi
+          npm stage publish ./alreadybuilt-*.tgz --access public --provenance --ignore-scripts
+          echo "Staged. The owner now approves it on npmjs.com under Staged Packages. After that, start this workflow with the step registry." >> "$GITHUB_STEP_SUMMARY"
+
+  registry:
+    if: github.ref == 'refs/heads/main' && inputs.step == 'registry'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - name: Check that the version is public on npm
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          [ "$(jq -r .version server/server.json)" = "$VERSION" ] || { echo "::error::server/server.json has another version"; exit 1; }
+          [ "$(npm view "alreadybuilt@$VERSION" version)" = "$VERSION" ] || { echo "::error::npm does not have this version yet. Was it approved?"; exit 1; }
+      - name: Publish to the MCP Registry
+        env:
+          URL: https://github.com/modelcontextprotocol/registry/releases/download/v1.8.9/mcp-publisher_linux_amd64.tar.gz
+          SHA256: 4d527ca8f1ced0394c962dc925c2a4a4addef441cbefd62501c875e9481823a8
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/publisher.tar.gz" "$URL"
+          echo "$SHA256  $RUNNER_TEMP/publisher.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+          cd server
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish
