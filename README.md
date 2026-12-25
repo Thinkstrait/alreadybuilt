@@ -6,7 +6,7 @@
 Ask a coding agent for a habit tracker, and it writes one from scratch, although good ones are already open source.
 **AlreadyBuilt gives your agent a catalog of complete, working applications.** It copies the one that fits and builds only what is missing.
 
-Free and open source. Works with Claude Code and other agents that support MCP.
+Free and open source. Works with Claude Code and other agents that support MCP. Know an app that belongs here? [**Suggest it**](https://github.com/thinkstrait/alreadybuilt/issues/new?template=suggest-app.yml).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-dark.svg">
@@ -126,6 +126,13 @@ Which way is better in practice is an open question. Our benchmark compares both
 They belong to their authors and keep their own licenses. All entries are in [catalog/entries](catalog/entries).
 AI models write the descriptions and check them against the code. [How it works](docs/HOW-IT-WORKS.md) explains the steps and how reliable they are.
 
+### Suggest an app
+
+Help the catalog grow. **[Suggest an app](https://github.com/thinkstrait/alreadybuilt/issues/new?template=suggest-app.yml)** with its GitHub link. That is all it takes, and it does not have
+to be your own project.
+
+It needs an MIT, Apache-2.0, BSD or ISC license. Automatic checks run first, then a maintainer decides. [More details](CONTRIBUTING.md#suggest-an-app)
+
 ## Does it save tokens?
 
 **We do not know yet.** The main benchmark has not run. Its [rules](bench/PREREGISTRATION.md) were written in advance, and the result will be
@@ -147,8 +154,6 @@ application. The other [limitations](docs/LIMITATIONS.md) are written down too.
 - [Decisions](docs/DECISIONS.md): technical choices and their reasons
 - [Server settings and development](server/README.md)
 - [Contributing](CONTRIBUTING.md), [security](SECURITY.md) and [removing your project](REMOVAL.md)
-
-You cannot submit your own application yet.
 
 ## Credits and license
 
