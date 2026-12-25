@@ -17,7 +17,7 @@ from validate import UNSAFE_COMMAND
 
 PROMPT_PATH = Path(__file__).parent / "prompts" / "recipe.md"
 MIN_REASON_WORDS = 5
-PROMPT_VERSION = 3
+PROMPT_VERSION = 4
 MODEL = "claude-sonnet-5-6"
 MAX_ATTEMPTS = 3
 

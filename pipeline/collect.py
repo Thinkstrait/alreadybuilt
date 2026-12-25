@@ -36,7 +36,7 @@ import recipe as recipes  # noqa: E402
 import run_app  # noqa: E402
 import security_check  # noqa: E402
 from sandbox import SandboxError, docker  # noqa: E402
-from source_size import measure  # noqa: E402
+from source_size import measure, program_language  # noqa: E402
 from validate import SOURCE_TOKENS  # noqa: E402
 
 CANDIDATES_DIR = entries.ROOT / "catalog" / "candidates"
@@ -249,6 +249,8 @@ def static_check(key, candidate, folder, today=None):
     if not SOURCE_TOKENS[0] <= facts["size"]["tokens"] <= SOURCE_TOKENS[1]:
         code = "too_small" if facts["size"]["tokens"] < SOURCE_TOKENS[0] else "too_large"
         return {**facts, **rejected(code, f"{facts['size']['tokens']} tokens of source code")}
+    if candidate["language"] in discover.NOT_PROGRAM_LANGUAGES:
+        facts["language"] = program_language(root)
     if (root / ".gitmodules").is_file():
         return {**facts, **rejected("incomplete", "parts of the code are in git submodules")}
     shutil.rmtree(root / ".git")
@@ -434,7 +436,7 @@ def candidate_file(state, key):
         "port": written["port"] if served else None, "open": written["open"] if served else None,
         "env_required": [item["name"] for item in written["env"]],
         "config_files": [{"path": item["path"], "purpose": item["purpose"]} for item in written["config_files"]],
-        "source": f"https://github.com/{found['repo']}", "commit": static["commit"], "main_language": discover.language_id(found["language"]),
+        "source": f"https://github.com/{found['repo']}", "commit": static["commit"], "main_language": discover.language_id(static.get("language") or found["language"]),
         "license": static["license"], "license_files": static["license_files"], "copyright": static["copyright"], "stars": found["stars"],
         "last_upstream_commit": static["last_upstream_commit"], "verification": result["verification"], "verified_at": result["run_at"][:10],
         "security": {"secrets": 0, "critical_vulns": static["security"]["critical_vulns"], "scanned_at": static["checked_at"]},

@@ -23,6 +23,7 @@ import llm  # noqa: E402
 import recipe as recipes  # noqa: E402
 import run_app  # noqa: E402
 import security_check  # noqa: E402
+import source_size  # noqa: E402
 import validate  # noqa: E402
 
 TODAY = date(2026, 12, 24)
@@ -77,6 +78,13 @@ class DiscoverTest(unittest.TestCase):
         self.assertEqual(len({"app", "bot"} & set(discover.select(pool, 20, build_only=1))), 1)
         self.assertEqual(len(discover.select(pool, 20)), 4)
         self.assertEqual(discover.select(pool, 1, build_only=0), ["small"])
+
+    def test_program_language_ignores_templates(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "page.html").write_text("<p>text</p>\n" * 50)
+            Path(folder, "app.py").write_text("print('x')\n" * 5)
+            self.assertEqual(source_size.program_language(folder), "Python")
+            self.assertEqual(source_size.measure(folder)["files"], 2)
 
     def test_selection_prefers_what_looks_like_an_application(self):
         good = {**CANDIDATE, "description": "A self-hosted helpdesk system", "language": "Python", "stars": 30}
