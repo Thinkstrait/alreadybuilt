@@ -1,0 +1,95 @@
+{
+ "category": "whiteboard-diagrams",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "rolandkrueger--git-whiteboard-app",
+  "backing_services": [],
+  "size": {
+   "files": 59,
+   "loc": 8548,
+   "tokens": 160626
+  },
+  "requires": [
+   "java 17"
+  ],
+  "setup": [],
+  "build": "sh gradlew jvmTest jvmJar asciidoctor",
+  "run": "sh gradlew run --offline",
+  "test": "sh gradlew jvmTest --offline",
+  "port": 9090,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/rolandkrueger/git-whiteboard-app",
+  "commit": "740d984c38ba5428db82f37c82e27fc328ae9b4a",
+  "main_language": "kotlin",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 21,
+  "last_upstream_commit": "2026-12-13",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 5,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "README.md is under CC-BY-4.0",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/proxy-addr GHSA-jqcg-44mw-7w3h, npm/shell-quote GHSA-w7jw-789q-3m8p, npm/websocket-driver GHSA-v36f-rjg3-3v46"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete web app for drawing Git graphs, served by a small local Ktor server without any accounts or external services.",
+  "category": "whiteboard-diagrams",
+  "app_type": "web",
+  "verify": "web",
+  "image": "eclipse-temurin:17-jdk",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [],
+  "build": "sh gradlew jvmTest jvmJar asciidoctor",
+  "run": "sh gradlew run --offline",
+  "test": "sh gradlew jvmTest --offline",
+  "example": null,
+  "port": 9090,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:9090",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:9090/",
+  "title": "Git Whiteboard App",
+  "elements": 32
+ },
+ "page_text": "Git Whiteboard App\n\nControl Panel\n\nActive: my-repo\n\nGeneral\nCommits\nRefs\nMerge/Rebase\nRemote\nReflog\nAbout\nCheck out branch with double-click on branch label.\nZoom with Ctrl+Mouse Wheel, move with click and drag.\nRepository name\nRename\n\nAdd Repository\nUndo\nRedo\nRun garbage collection\nExpire reflog\nTidy layout\nClear graph\nSave as link\n Show lost commits\n High contrast",
+ "attempts": 1,
+ "usage": {
+  "input": 14511,
+  "output": 1548,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0445
+ }
+}

@@ -1,0 +1,78 @@
+schema_version: 1
+id: rolandkrueger--git-whiteboard-app
+name: Git Whiteboard App
+description: Browser tool for Git trainers to draw and manipulate commit graphs live.
+category: whiteboard-diagrams
+keywords: [git training, commit graph, branch diagram, teaching tool, version control]
+stack: [kotlin, konva, ktor]
+app_type: web
+features:
+  - text: Add, amend, cherry-pick and revert commits
+    evidence: [src/jsMain/kotlin/graph/GitGraph.kt]
+  - text: Create, check out and delete branches and tags
+    evidence: [src/jsMain/kotlin/graph/GitGraph.kt]
+  - text: Merge, squash-merge and rebase with a simulated conflict pause
+    evidence: [src/jsMain/kotlin/graph/GitGraph.kt]
+  - text: 'Interactive rebase dialog: action select per commit and up/down reordering'
+    evidence: [src/jsMain/kotlin/ui/RebasePlanDialog.kt, src/jsMain/kotlin/graph/RebasePlan.kt]
+  - text: Clone, push, fetch and pull between up to 3 repositories
+    evidence: [src/jsMain/kotlin/graph/RemoteOps.kt]
+  - text: Undo and redo of the last 50 actions
+    evidence: [src/commonMain/kotlin/history/UndoHistory.kt]
+  - text: Save canvas as a link and restore it from the URL fragment
+    evidence: [src/jsMain/kotlin/scenario/ScenarioSerializer.kt]
+  - text: HEAD reflog tab with branch, checkout or reset to an entry
+    evidence: [src/jsMain/kotlin/App.kt]
+not_included: [Real Git repositories or file contents, Server-side saving or user accounts, Image export of the graph]
+good_for: Git trainers and lecturers demonstrating history changes on a projector
+not_for: Working with actual repositories or multi-user collaboration
+data_model: [MultiRepoSnapshot, RepoSnapshot, CommitSnapshot, BranchSnapshot]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 59, loc: 8548, tokens: 160626}
+requires: [java 17]
+setup: []
+build: sh gradlew jvmTest jvmJar asciidoctor
+run: sh gradlew run --offline
+test: sh gradlew jvmTest --offline
+port: 9090
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/jsMain/kotlin/App.kt, role: 'Startup, control panel handlers, undo, multi-repo layout'}
+  - {path: src/jsMain/kotlin/graph/GitGraph.kt, role: Per-repository graph model and Git operations}
+  - {path: src/jsMain/kotlin/graph/RemoteOps.kt, role: 'Push, fetch and pull between repositories'}
+  - {path: src/jsMain/kotlin/graph/CanonicalLayout.kt, role: Deterministic tidy layout of commits}
+  - {path: src/jsMain/kotlin/components, role: 'Konva shapes for commits, labels, edges, regions'}
+  - {path: src/jsMain/kotlin/scenario, role: Snapshot classes and share-link encoding}
+  - {path: src/jsMain/kotlin/ui, role: 'Dialogs, DOM helpers, icon and CSS loading'}
+  - {path: src/jsMain/kotlin/konvajs, role: Handwritten Kotlin bindings for Konva}
+  - {path: src/commonMain/kotlin, role: 'Pure logic: undo history, reflog, contrast palette'}
+  - {path: src/commonMain/resources/index.html, role: Page markup and control panel CSS}
+  - {path: src/jvmMain/kotlin/Server.kt, role: Local Ktor server for development}
+  - {path: build.gradle.kts, role: 'Build, version and static site assembly tasks'}
+customize:
+  - {what: 'Canvas colours, stroke widths and font sizes', where: src/jsMain/kotlin/components/CanvasStyle.kt}
+  - {what: 'Commit distance, swimlane distance and commit radius', where: src/jsMain/kotlin/config/GitGraphConfiguration.kt}
+  - {what: 'Control panel texts, tabs and styling', where: src/commonMain/resources/index.html}
+  - {what: Limit of 3 repositories, where: src/jsMain/kotlin/App.kt}
+  - {what: Undo history size, where: src/commonMain/kotlin/history/UndoHistory.kt}
+  - {what: App version and dependencies, where: build.gradle.kts}
+  - {what: User manual text, where: src/docs/asciidoc/manual.adoc}
+known_issues: ["4 npm packages with a critical vulnerability", Save as link copies to clipboard only on HTTPS or localhost]
+source: https://github.com/rolandkrueger/git-whiteboard-app
+commit: "740d984c38ba5428db82f37c82e27fc328ae9b4a"
+main_language: kotlin
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 21
+last_upstream_commit: "2026-12-13"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 5, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

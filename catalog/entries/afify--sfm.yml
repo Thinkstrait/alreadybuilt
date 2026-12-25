@@ -1,0 +1,73 @@
+schema_version: 1
+id: afify--sfm
+name: sfm
+description: Dual-pane terminal file manager with vim-like keys for browsing, opening, copying, moving and deleting files on unix-like systems.
+category: cli-utility
+keywords: [file manager, dual pane, terminal, file browser, vim keys, copy files]
+stack: [c]
+app_type: cli
+features:
+  - text: Two panes list directories, colored by file type
+    evidence: [sfm.c]
+  - text: Opens files by extension rule, else in $EDITOR
+    evidence: [sfm.c, config.def.h]
+  - text: Copies and moves entries by running cp and mv
+    evidence: [sfm.c]
+  - text: Deletes with rm -rf after a typed confirmation
+    evidence: [sfm.c]
+  - text: Creates files and directories from a prompt
+    evidence: [sfm.c]
+  - text: Visual mode, select all and invert selection
+    evidence: [sfm.c]
+  - text: Case-insensitive name search with next/previous match
+    evidence: [sfm.c]
+  - text: On Linux, reloads a pane when an entry is created or deleted in its directory (inotify)
+    evidence: [sfm.c]
+  - text: Status bar shows permissions, owner, date and size
+    evidence: [sfm.c]
+not_included: ['Bookmarks (README lists them, no key binding)', Renaming entries, Key bindings for chmod and chown, File preview, Runtime config file; settings are compiled in]
+good_for: Keyboard users who want a small terminal file manager configured at compile time
+not_for: Users needing mouse support, previews, or Windows
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 3, loc: 1933, tokens: 19402}
+requires: [gcc 14]
+setup: []
+build: make
+run: "./sfm"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: sfm.c, role: 'Program logic: terminal drawing, key handling, file actions, watchers'}
+  - {path: sfm.h, role: 'Types, key codes, macros and function declarations'}
+  - {path: config.def.h, role: 'Default compile-time configuration, copied to config.h on build'}
+  - {path: config.mk, role: Build settings included by the Makefile}
+  - {path: Makefile, role: 'Build, install, dist and static-analysis targets'}
+  - {path: sfm.1, role: Manual page}
+customize:
+  - {what: Key bindings, where: config.def.h}
+  - {what: 'Colors of entries, panes and status bar', where: config.def.h}
+  - {what: Extension to program rules for opening files, where: config.def.h}
+  - {what: 'Commands for copy, move, delete and the confirmation word', where: config.def.h}
+  - {what: New file permissions and dotfile visibility default, where: config.def.h}
+  - {what: Build and install settings, where: config.mk}
+known_issues: ['Arrow keys do not work: keys are read one byte at a time, so XK_UP and XK_DOWN never match.', Status bar showed 'No such file or directory' at start in the test run., Writes a debug log to /tmp/sfm.log on each key press., 'Opening by extension needs mpv, sxiv, mupdf, libreoffice, gimp or r2 installed.']
+source: https://github.com/afify/sfm
+commit: f1f1197142421d3f727dc109a5910129d0bcb0b0
+main_language: c
+license: ISC
+license_files:
+  - {path: LICENSE, sha256: af847c16b495cf084d58f4f9798df28461803268fb46b2813bac52e7d6e324ed}
+copyright: © 2020-2022 Hassan Afify <hassan at afify dot dev>
+stars: 262
+last_upstream_commit: "2025-01-06"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

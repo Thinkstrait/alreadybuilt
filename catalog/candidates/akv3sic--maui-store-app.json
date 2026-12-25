@@ -1,0 +1,124 @@
+{
+ "category": "ecommerce",
+ "app_type": "mobile",
+ "fields": {
+  "schema_version": 1,
+  "id": "akv3sic--maui-store-app",
+  "backing_services": [],
+  "size": {
+   "files": 63,
+   "loc": 4582,
+   "tokens": 75011
+  },
+  "requires": [
+   "dotnet sdk 9.0",
+   "debian packages openjdk-17-jdk-headless"
+  ],
+  "setup": [
+   "cp -r /usr/share/dotnet $HOME/dotnet",
+   "$HOME/dotnet/dotnet workload install maui-android",
+   "$HOME/dotnet/dotnet msbuild android-sdk.proj",
+   "mv $HOME/android-sdk/build-tools/android-15 $HOME/android-sdk/build-tools/35.0.0",
+   "chmod +x $HOME/android-sdk/platform-tools/* $HOME/android-sdk/build-tools/35.0.0/*",
+   "$HOME/dotnet/dotnet restore src/MauiStoreApp.csproj -p:TargetFrameworks=net9.0-android"
+  ],
+  "build": "$HOME/dotnet/dotnet build src/MauiStoreApp.csproj -f net9.0-android -p:TargetFrameworks=net9.0-android",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "DOTNET_SYSTEM_NET_SECURITY_NOREVOCATIONCHECKBYDEFAULT"
+  ],
+  "config_files": [
+   {
+    "path": "src/Directory.Build.props",
+    "purpose": "Tells the build where the Android SDK and the JDK are."
+   },
+   {
+    "path": "android-sdk.proj",
+    "purpose": "Downloads the Android SDK parts needed for the build from Google's repository."
+   }
+  ],
+  "source": "https://github.com/akv3sic/MAUI-store-app",
+  "commit": "07119c76c77650cef7d3724e13c52518081c0d4d",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c385c94d700e4dbb13f23d1ebde3e4fcb754f4832833e415aebd9143dbf23138"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 A. Kvesić, J. Matković, and Faculty of Mechanical Engineering, Computing and Electrical Engineering, University of Mostar",
+  "stars": 96,
+  "last_upstream_commit": "2026-11-02",
+  "verification": "build",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete .NET MAUI store app for mobile, which cannot run here without an emulator, so only the Android build is checked.",
+  "category": "ecommerce",
+  "app_type": "mobile",
+  "verify": "build",
+  "image": "mcr.microsoft.com/dotnet/sdk:9.0",
+  "packages": [
+   "openjdk-17-jdk-headless"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DOTNET_SYSTEM_NET_SECURITY_NOREVOCATIONCHECKBYDEFAULT",
+    "value": "true"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "src/Directory.Build.props",
+    "content": "<Project>\n  <PropertyGroup>\n    <AndroidSdkDirectory>$(HOME)/android-sdk</AndroidSdkDirectory>\n    <JavaSdkDirectory>/usr/lib/jvm/java-17-openjdk-amd64</JavaSdkDirectory>\n  </PropertyGroup>\n</Project>\n",
+    "purpose": "Tells the build where the Android SDK and the JDK are."
+   },
+   {
+    "path": "android-sdk.proj",
+    "content": "<Project DefaultTargets=\"Install\">\n  <PropertyGroup>\n    <Sdk_>$(HOME)/android-sdk</Sdk_>\n    <Repo>https://dl.google.com/android/repository</Repo>\n  </PropertyGroup>\n  <Target Name=\"Install\">\n    <DownloadFile SourceUrl=\"$(Repo)/platform-35_r02.zip\" DestinationFolder=\"$(Sdk_)/downloads\" Retries=\"3\" />\n    <DownloadFile SourceUrl=\"$(Repo)/build-tools_r35_linux.zip\" DestinationFolder=\"$(Sdk_)/downloads\" Retries=\"3\" />\n    <DownloadFile SourceUrl=\"$(Repo)/platform-tools-latest-linux.zip\" DestinationFolder=\"$(Sdk_)/downloads\" Retries=\"3\" />\n    <Unzip SourceFiles=\"$(Sdk_)/downloads/platform-35_r02.zip\" DestinationFolder=\"$(Sdk_)/platforms\" />\n    <Unzip SourceFiles=\"$(Sdk_)/downloads/build-tools_r35_linux.zip\" DestinationFolder=\"$(Sdk_)/build-tools\" />\n    <Unzip SourceFiles=\"$(Sdk_)/downloads/platform-tools-latest-linux.zip\" DestinationFolder=\"$(Sdk_)\" />\n  </Target>\n</Project>\n",
+    "purpose": "Downloads the Android SDK parts needed for the build from Google's repository."
+   }
+  ],
+  "setup": [
+   "cp -r /usr/share/dotnet $HOME/dotnet",
+   "$HOME/dotnet/dotnet workload install maui-android",
+   "$HOME/dotnet/dotnet msbuild android-sdk.proj",
+   "mv $HOME/android-sdk/build-tools/android-15 $HOME/android-sdk/build-tools/35.0.0",
+   "chmod +x $HOME/android-sdk/platform-tools/* $HOME/android-sdk/build-tools/35.0.0/*",
+   "$HOME/dotnet/dotnet restore src/MauiStoreApp.csproj -p:TargetFrameworks=net9.0-android"
+  ],
+  "build": "$HOME/dotnet/dotnet build src/MauiStoreApp.csproj -f net9.0-android -p:TargetFrameworks=net9.0-android",
+  "run": null,
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 58209,
+  "output": 12344,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.23985
+ }
+}

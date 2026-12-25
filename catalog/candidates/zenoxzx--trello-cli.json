@@ -1,0 +1,89 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "zenoxzx--trello-cli",
+  "backing_services": [],
+  "size": {
+   "files": 22,
+   "loc": 2149,
+   "tokens": 30560
+  },
+  "requires": [
+   "dotnet sdk 10.0"
+  ],
+  "setup": [
+   "dotnet restore src/TrelloCli.csproj",
+   "dotnet restore tests/PositionTests.csproj"
+  ],
+  "build": "dotnet build src/TrelloCli.csproj -c Release --no-restore",
+  "run": "dotnet run --project src/TrelloCli.csproj -c Release --no-build -- --help",
+  "test": "dotnet run --project tests/PositionTests.csproj --no-restore",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/ZenoxZX/trello-cli",
+  "commit": "7214e6a7af4148186d35f2c40b03e472269980ce",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "57ea8e85f9e785c3fb41f15a3dab7b90664495ba22d52dbc44cf6ee4ce9de05b"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Aygün Özgür",
+  "stars": 58,
+  "last_upstream_commit": "2026-11-27",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line Trello client that starts and shows help without an account; only the Trello operations need API credentials.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "dotnet restore src/TrelloCli.csproj",
+   "dotnet restore tests/PositionTests.csproj"
+  ],
+  "build": "dotnet build src/TrelloCli.csproj -c Release --no-restore",
+  "run": "dotnet run --project src/TrelloCli.csproj -c Release --no-build -- --help",
+  "test": "dotnet run --project tests/PositionTests.csproj --no-restore",
+  "example": "dotnet run --project src/TrelloCli.csproj -c Release --no-build -- --set-auth test test",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "list-id> <name>      Create card\n      [--desc <description>]\n      [--due <date>]\n      [--labels <ids>]                  Comma-separated label IDs\n      [--members <ids>]                 Comma-separated member IDs\n      [--pos <top|bottom|number>]        Position in the list\n    --update-card <card-id>             Update card\n      [--name <name>]\n      [--desc <description>]\n      [--due <date>]\n      [--labels <ids>]\n      [--members <ids>]\n      [--closed <true|false>]           Archive/unarchive card\n      [--pos <top|bottom|number>]        Reorder within the current list\n    --archive-card <card-id>            Archive card (shortcut for --update-card --closed true)\n    --unarchive-card <card-id>          Unarchive card (shortcut for --update-card --closed false)\n    --move-card <card-id> <list-id>     Move card to list\n      [--pos <top|bottom|number>]        Position in the destination list\n    --delete-card <card-id>             Delete card\n    --get-comments <card-id>            Get comments on a card\n    --add-comment <card-id> <text>      Add comment to a card\n\n  Attachment:\n    --list-attachments <card-id>                 List attachments on a card\n    --upload-attachment <card-id> <file-path>    Upload file as attachment\n      [--name <name>]                            Custom attachment name\n    --attach-url <card-id> <url>                 Attach URL to card\n      [--name <name>]                            Custom attachment name\n    --delete-attachment <card-id> <attach-id>    Delete attachment\n\n  Note: Downloading attachments is not supported. Trello's download API\n  requires browser authentication. Use --attach-url to link attachments.\n\n  Label:\n    --get-labels <board-id>                          List labels on a board\n    --create-label <board-id> <name>                 Create label on a board\n      [--color <color>]                              Trello color name (e.g. green, red, blue, orange...)\n    --update-label <label-id>                        Update label\n      [--name <name>]\n      [--color <color>]\n    --delete-label <label-id>                        Delete label\n\n  Checklist:\n    --get-checklists <card-id>                          Get checklists on a card\n    --create-checklist <card-id> <name>                 Create checklist on a card\n    --delete-checklist <checklist-id>                   Delete a checklist\n    --add-checklist-item <checklist-id> <name>          Add item to checklist\n    --update-checklist-item <card-id> <item-id> <state> Mark item complete/incomplete\n    --delete-checklist-item <checklist-id> <item-id>    Delete item from checklist\n\nOUTPUT:\n  All responses are JSON: {\"ok\":true,\"data\":...} or {\"ok\":false,\"error\":\"...\"}\n\nEXAMPLES:\n  trello-cli --get-boards\n  trello-cli --get-board abc123\n  trello-cli --create-card xyz789 \"My Task\" --desc \"Details\"\n  trello-cli --move-card card123 list456 --pos top\n  trello-cli --update-card card123 --pos bottom\n  trello-cli --create-card xyz789 \"New task\" --pos top\n\n",
+  "example_output": "{\"ok\":true,\"data\":{\"message\":\"Auth saved to ~/.trello-cli/config.json\"}}\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 7770,
+  "output": 1172,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02726
+ }
+}

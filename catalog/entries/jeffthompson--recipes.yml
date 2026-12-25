@@ -1,0 +1,71 @@
+schema_version: 1
+id: jeffthompson--recipes
+name: Recipe Book
+description: Personal recipe website that lists Markdown recipe files and shows each one on a clean page.
+category: recipes
+keywords: [recipes, cookbook, cooking, family recipes, recipe book, food, kitchen]
+stack: [javascript, php, jquery]
+app_type: web
+features:
+  - text: Index page lists the Markdown files in the recipes folder with first-letter jump links
+    evidence: [index.php, list-recipes.js]
+  - text: Recipe page loads the Markdown file named in the URL hash and renders it into sections
+    evidence: [create-recipe.js, recipe.php]
+  - text: Shows a jpg from the images folder with the same name as the recipe, if present
+    evidence: [create-recipe.js]
+  - text: Clicking a step highlights it; left and right arrow keys move the highlight
+    evidence: [create-recipe.js]
+  - text: Adds search links for the dish to Google, Serious Eats and Yelp
+    evidence: [create-recipe.js, recipe.php]
+  - text: Turns plain URLs in the based-on section into links
+    evidence: [create-recipe.js, utils.js]
+  - text: Two-column layout on wide screens and a print style
+    evidence: [stylesheet.css]
+not_included: [Adding or editing recipes in the browser, Search by name or ingredient, Categories or tags, User accounts, Serving size scaling]
+good_for: One person or family publishing their own recipes on a PHP host by uploading files
+not_for: Sites where visitors submit, rate or search recipes, or need accounts
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 6, loc: 589, tokens: 7501}
+requires: [php 8.4, composer]
+setup: []
+build: null
+run: php -S 0.0.0.0:8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.php, role: Home page; PHP reads the recipes folder and passes the file list to the script}
+  - {path: list-recipes.js, role: Builds the recipe list and the first-letter navigation}
+  - {path: recipe.php, role: Recipe page shell with the display options and help link settings}
+  - {path: create-recipe.js, role: 'Loads a recipe file, converts Markdown and fills the page sections'}
+  - {path: utils.js, role: Helpers to turn URLs into links and to get a domain from a URL}
+  - {path: stylesheet.css, role: 'Styles for both pages, including wide-screen and print layout'}
+  - {path: recipes, role: 'Recipe content, one Markdown file per recipe'}
+  - {path: images, role: Optional jpg images named like their recipe files}
+  - {path: recipe-template.md, role: Empty recipe file showing the expected headings}
+customize:
+  - {what: 'Recipe content: replace the author''s recipes', where: recipes}
+  - {what: Recipe photos, where: images}
+  - {what: 'Yelp location, help links, image and URL options', where: recipe.php}
+  - {what: Home page heading and footer credits, where: index.php}
+  - {what: 'Fonts, colours and layout', where: stylesheet.css}
+known_issues: ['Needs the internet: jQuery, showdown and the font are loaded from other sites.', Help links replace only the first space in a recipe name., Yelp location and favicon point to the original author's town and site., Contains 85 of the author's own recipes as content.]
+source: https://github.com/jeffThompson/Recipes
+commit: "7904e26420068d97d6934550d0b466c6750689d2"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: ccb0e3a5770c03efdfa084c2a47163a4175d76f13235d9dfaf3e7559c476aca6}
+copyright: Copyright (c) 2019 Jeff Thompson
+stars: 153
+last_upstream_commit: "2025-01-02"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

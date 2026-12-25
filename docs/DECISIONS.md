@@ -301,3 +301,17 @@ in the copied project keeps them.
 
 The independent check of ten cards did not confirm nine statements. Eight were corrected. The category of `seanwong17--building-sunlight-simulator`
 stayed, because no other one fits better. The corrections were made by an agent and not by the card writer.
+
+## D24. How the catalog was filled (2026-12-25)
+
+| Choice | Reason |
+| --- | --- |
+| Small repositories, common languages and descriptions with words such as "app" or "self-hosted" are picked first | A quarter of the first 150 candidates were libraries, plugins or skills, and many others were too large. These signs reject nothing |
+| Mobile applications and bots are picked only as far as they fit in the 15% | They can only be built in the sandbox |
+| Publishing stops a little above 100 | Section 13.3 puts growing to 200 after the main benchmark |
+| Cards were written first for categories and languages with few entries, and last for tools that are only for agents or programmers | Section 6.8 asks for variety, and a user who wants an application rarely wants an MCP server |
+| If GitHub names a template or style language as the main one, the language with the most source code counts | GitHub called PHP projects Blade or Hack |
+| 20 stars stayed the minimum | No category had to fall back to 5 stars |
+
+**The selection is a bias.** The catalog has more small projects than GitHub as a whole, and none that needs Windows, special hardware or a private account to start. The report
+must say so. Rejected: a higher limit for source code (section 6.2 fixes it) and lowering the number of checks to accept more candidates.

@@ -1,0 +1,87 @@
+{
+ "category": "weather",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "tairesh--rustormy",
+  "backing_services": [],
+  "size": {
+   "files": 40,
+   "loc": 10490,
+   "tokens": 140912
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "./target/release/rustormy --help",
+  "test": "cargo test --locked",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Tairesh/rustormy",
+  "commit": "d33835c1b5d4796458f8dbb072e87427cee07234",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5f4d8c9e6c2b252b8dbb1e94f87bbfaa7b12f18ff719ccb032abf6fb3f71ee3f"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Ilia Agafonov",
+  "stars": 94,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete weather command-line tool that starts without any account, though fetching weather needs internet access.",
+  "category": "weather",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "./target/release/rustormy --help",
+  "test": "cargo test --locked",
+  "example": "./target/release/rustormy --version",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Minimal neofetch-like weather CLI\n\nUsage: rustormy [OPTIONS]\n\nOptions:\n  -c, --city <CITY>                    City name (required if lat/lon not provided)\n  -s, --state <STATE>                  State or region of the city, such as California or CA\n  -y, --lat <LAT>                      Latitude (required if city not provided)\n  -x, --lon <LON>                      Longitude (required if city not provided)\n  -p, --provider <PROVIDER>            Weather data provider [possible values: open_meteo, open_weather_map, world_weather_online, weather_api, weather_bit, tomorrow_io, yr]\n  -u, --units <UNITS>                  Units for temperature, wind speed, precipitation and pressure [possible values: metric, imperial]\n  -o, --format <OUTPUT_FORMAT>         Output format [possible values: text, json]\n  -g, --lang <LANGUAGE>                Language for weather output [possible values: en, ru, es, ko, zh-tw]\n      --name                           Show city name in output\n      --colors                         Use colors in output\n      --degrees                        Use degrees for wind direction in output\n      --compact                        Compact mode for text output (short for `--text-mode compact`)\n      --one-line                       One-line mode for text output (short for `--text-mode one_line`)\n  -m, --text-mode <TEXT_MODE>          Text mode for text output [possible values: full, compact, one_line]\n      --align-right                    Align labels to the right in text output\n  -l, --live                           Live mode - continuously update weather data every 5 minutes (or specified interval)\n  -i, --interval <LIVE_MODE_INTERVAL>  Live mode update interval in seconds (default: 300)\n      --no-footer                      Hide the live-mode footer (key hints + last-update time)\n      --no-cache                       Disable caching of geocoding results\n      --clear-cache                    Clear cached geocoding results and exit\n  -v, --verbose...                     Increase verbosity level (can be used multiple times)\n  -h, --help                           Print help\n  -V, --version                        Print version\n",
+  "example_output": "rustormy 0.6.0\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 14097,
+  "output": 979,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03798
+ }
+}

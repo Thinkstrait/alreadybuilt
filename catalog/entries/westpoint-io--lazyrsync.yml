@@ -1,0 +1,78 @@
+schema_version: 1
+id: westpoint-io--lazyrsync
+name: lazyrsync
+description: 'Terminal UI for rsync: saved transfer profiles, dry-run preview, live progress and headless runs for cron.'
+category: backup-sync
+keywords: [backup, file sync, snapshots, remote copy, mirror folders, sysadmin]
+stack: [rust, ratatui, clap, toml]
+app_type: cli
+features:
+  - text: Saves profiles of source-to-destination tasks in a TOML file
+    evidence: [src/store.rs, src/profile.rs]
+  - text: Dry-run preview parsed into added, modified and deleted changes
+    evidence: [src/preview.rs]
+  - text: Runs rsync with parsed progress and can cancel a running transfer
+    evidence: [src/run.rs]
+  - text: Headless run of a profile or one task; delete tasks need --yes
+    evidence: [src/headless.rs]
+  - text: Numbered snapshot directories linked with --link-dest
+    evidence: [src/rsync.rs]
+  - text: Path placeholders for date, hostname, user, env vars and ~
+    evidence: [src/paths.rs]
+  - text: Run history file printed by the log subcommand
+    evidence: [src/history.rs]
+  - text: SSH reachability probe before a remote transfer
+    evidence: [src/rsync.rs]
+not_included: [Built-in scheduler; relies on cron or systemd timers, Interactive SSH password prompts, Email or desktop notifications]
+good_for: People who back up or sync folders with rsync from a terminal, locally or over SSH, and schedule runs with cron.
+not_for: Those wanting a graphical app, cloud storage backends or a built-in scheduler.
+data_model: [Profile, Task, Settings, Record]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 33, loc: 9445, tokens: 118114}
+requires: [rust 1.94.1, debian packages rsync]
+setup: [cargo fetch --locked]
+build: cargo build --locked
+run: cargo run --locked
+test: cargo test --locked
+port: null
+open: null
+env_required: [RUSTUP_TOOLCHAIN, CARGO_HOME]
+config_files: []
+structure:
+  - {path: src/main.rs, role: CLI subcommands and TUI startup}
+  - {path: src/app.rs, role: 'Event loop, shared context and overlay dispatch'}
+  - {path: src/rsync.rs, role: 'Builds rsync arguments, snapshot and SSH handling'}
+  - {path: src/headless.rs, role: 'list, run and log subcommands'}
+  - {path: src/store.rs, role: Loads and saves profiles.toml and settings.toml}
+  - {path: src/profile.rs, role: 'Profile, Task, Flags and Filters data types'}
+  - {path: src/preview.rs, role: Dry-run spawning and itemized output parsing}
+  - {path: src/run.rs, role: Live run thread and progress parsing}
+  - {path: src/paths.rs, role: Path placeholder expansion and completion}
+  - {path: src/history.rs, role: Run history file}
+  - {path: src/screens/browse, role: 'Main screen: input, rendering, run queue'}
+  - {path: src/popups, role: 'Dialogs for add, edit, confirm and help'}
+customize:
+  - {what: Default rsync flags for new tasks, where: src/profile.rs}
+  - {what: Colors and theme, where: src/ui/theme.rs}
+  - {what: Key bindings, where: src/screens/browse/input.rs}
+  - {what: Help texts, where: src/popups/help.rs}
+  - {what: Config file location and default settings, where: src/store.rs}
+  - {what: Rsync argument assembly, where: src/rsync.rs}
+  - {what: Headless output format and exit codes, where: src/headless.rs}
+known_issues: [Needs rsync 3.1+ on PATH or rsync_path in settings.toml; openrsync only triggers a warning., The --delete gate ignores a --delete written in the raw-args field., Snapshot numbering reads only local directories; a remote destination always resolves to 1/.]
+source: https://github.com/westpoint-io/lazyrsync
+commit: "50f98b9fbc9ce53f95a90b32007b1daf98af89a2"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d5f42f4a131789a11fd12133dda988199ef9f49bc10180761a72921937219d48}
+copyright: Copyright (c) 2026 Luis Ortiz
+stars: 1024
+last_upstream_commit: "2026-10-22"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

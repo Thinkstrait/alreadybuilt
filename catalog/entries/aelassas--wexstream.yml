@@ -1,0 +1,75 @@
+schema_version: 1
+id: aelassas--wexstream
+name: Wexstream
+description: Video conferencing site where members connect, hold Jitsi meetings and message each other.
+category: video-conferencing
+keywords: [video call, online meeting, webinar, contacts, messaging]
+stack: [javascript, nodejs, express, react, mongodb]
+app_type: web
+features:
+  - text: Email sign-up with a confirmation link sent by mail
+    evidence: [api/controllers/userController.js]
+  - text: Google and Facebook sign-in
+    evidence: [frontend/src/pages/SignIn.js]
+  - text: Joins private or public conferences in an embedded Jitsi room
+    evidence: [frontend/src/pages/Conference.js]
+  - text: Connection requests between members
+    evidence: [api/controllers/connectionController.js]
+  - text: Private messages with read and unread marks
+    evidence: [api/controllers/messageController.js]
+  - text: Timeline of conferences started by connections
+    evidence: [api/controllers/timelineController.js]
+not_included: [Forgotten-password recovery by email, Admin panel for reports or blacklisting, Scheduling conferences in advance]
+good_for: Self-hosted member network with Jitsi video meetings
+not_for: Guests joining without an account
+data_model: [User, Conference, Connection, Message, Notification, Timeline, BlockedUser, ReportedUser, Report, Token, MessageCounter, NotificationCounter]
+auth: [email-password, oauth]
+external_services: [Google sign-in client, Facebook app]
+backing_services: [mongodb]
+ui_languages: [en, fr]
+size: {files: 90, loc: 12835, tokens: 218140}
+requires: [node 18]
+setup: [npm ci --prefix api, npm ci --prefix frontend, cd api && node create-db-user.cjs, mkdir -p api/cdn]
+build: null
+run: npm start --prefix api & npm start --prefix frontend
+test: null
+port: 3000
+open: /
+env_required: [BROWSER, CI]
+config_files:
+  - {path: api/.env, purpose: API settings for local HTTP use with the local MongoDB and SMTP servers.}
+  - {path: frontend/.env, purpose: Frontend settings pointing at the local API.}
+  - {path: api/create-db-user.cjs, purpose: Creates the MongoDB user that the API signs in with.}
+structure:
+  - {path: api/server.js, role: 'Express app, MongoDB connection and route mounting'}
+  - {path: api/app.js, role: Starts the HTTP or HTTPS server}
+  - {path: api/controllers, role: 'Request handlers for users, conferences, messages, notifications'}
+  - {path: api/models, role: Mongoose schemas}
+  - {path: api/routes, role: Route definitions with the token check}
+  - {path: api/middlewares/authJwt.js, role: Verifies the access token}
+  - {path: frontend/src/pages, role: React pages}
+  - {path: frontend/src/services, role: Calls to the API}
+  - {path: frontend/src/components, role: Shared interface parts such as header and message form}
+  - {path: __scripts, role: 'Server deploy, backup and Jitsi maintenance scripts'}
+  - {path: __config/wexstream.com.conf, role: nginx site configuration}
+customize:
+  - {what: Interface texts and translations, where: frontend/src/config/lang.js}
+  - {what: Email texts, where: api/config/app.config.js}
+  - {what: Layout styles and a few colors, where: frontend/src/assets/css/index.css}
+  - {what: Theme fonts and page background color, where: frontend/src/index.js}
+  - {what: Terms of service page structure (text is in lang.js), where: frontend/src/pages/ToS.js}
+  - {what: Page title and favicon, where: frontend/public/index.html}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., Needs a self-run Jitsi server and an SMTP server., Google/Facebook sign-in endpoints trust the profile sent by the browser unverified., 'API uses the user id from the request, not from the token.', "4 packages with critical vulnerabilities.", WS_CDN must be an existing folder.]
+source: https://github.com/aelassas/wexstream
+commit: "7579c193c9574ac0f317dde366228f5e00ad65e6"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7aee5e78eaf9b92217993713463b507e5f2a21409073494e6c8196bf21aa45a1"}
+copyright: Copyright (c) 2022 Akram El Assas
+stars: 74
+last_upstream_commit: "2025-02-07"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 13, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

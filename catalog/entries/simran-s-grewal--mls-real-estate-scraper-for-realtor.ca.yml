@@ -1,0 +1,69 @@
+schema_version: 1
+id: simran-s-grewal--mls-real-estate-scraper-for-realtor.ca
+name: Realtor.ca Scraper
+description: CLI scraper that saves Realtor.ca sale or rental listing cards to an Excel workbook.
+category: real-estate
+keywords: [property listings, rentals, housing, scraper, excel export]
+stack: [python, selenium, sqlite]
+app_type: cli
+features:
+  - text: Parses listing cards into ID, MLS, address, price, beds, baths, brokerage and link
+    evidence: [queries.py]
+  - text: Applies price, bedroom and bathroom filters to sale or rent searches
+    evidence: [queries.py, models.py]
+  - text: Commits each page with a checkpoint in SQLite and resumes interrupted runs
+    evidence: [storage.py, realtorca.py]
+  - text: Records a history row when a listing's content changes
+    evidence: [storage.py]
+  - text: Writes Listings, History, Pages and Run sheets to an Excel file
+    evidence: [storage.py]
+  - text: Restarts a search from page one after the stale-hours deadline
+    evidence: [storage.py]
+  - text: Stops without retrying when a blocked page is detected
+    evidence: [queries.py, realtorca.py]
+not_included: [Property detail pages and photo galleries, Image downloading, CAPTCHA solving, CSV or JSON export, Built-in scheduler]
+good_for: Tracking Realtor.ca listing prices for one city search over time in a spreadsheet.
+not_for: Full-market snapshots; the site caps the results reachable per search.
+data_model: [searches, pages, listings, history]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 6, loc: 961, tokens: 19905}
+requires: [python 3.12, debian packages chromium]
+setup: [python -m venv .venv, ".venv/bin/python -m pip install -r requirements.txt"]
+build: null
+run: ".venv/bin/python realtorca.py --help"
+test: ".venv/bin/python -m unittest discover -s tests -v"
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: realtorca.py, role: CLI entry point and run loop with retries and resume}
+  - {path: queries.py, role: 'Selenium browser, card parsing, filter URL and pagination'}
+  - {path: storage.py, role: 'SQLite store, directory lock, JSONL event log and Excel export'}
+  - {path: models.py, role: 'Search identity, validation and number parsing'}
+  - {path: tests/test_scraper.py, role: 'Offline unit tests for parser, storage and workflow'}
+  - {path: tests/fixtures/listing_card.html, role: Captured listing card used by the parser tests}
+  - {path: requirements.txt, role: Python dependencies}
+customize:
+  - {what: CSS selectors and fields parsed from listing cards, where: queries.py}
+  - {what: Site filter URL parameters and blocked-page markers, where: queries.py}
+  - {what: 'Excel columns, sheets and header styling', where: storage.py}
+  - {what: 'CLI defaults for pages, delay, retries and stale hours', where: realtorca.py}
+  - {what: Search fields and validation rules, where: models.py}
+known_issues: [Needs installed Chrome or Chromium and internet access to Realtor.ca., The test run covered only --help and the offline unit tests; live scraping was not exercised., Depends on Realtor.ca page markup and can be blocked by the site's bot protection.]
+source: https://github.com/simran-s-grewal/mls-real-estate-scraper-for-realtor.ca
+commit: "015855312e87a812c10bbf08c50b19d1259f1f13"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fcecb138324a38e99df6e7afb8c3b48a932402f0d846ff57094194fb747129c1}
+copyright: Copyright (c) 2023 Harry Grewal
+stars: 81
+last_upstream_commit: "2026-10-12"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

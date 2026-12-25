@@ -1,0 +1,74 @@
+schema_version: 1
+id: xiaochuangll--uptime-monitor
+name: Uptime Monitor
+description: Status page showing UptimeRobot monitors, incidents and announcements, with an admin panel.
+category: status-page
+keywords: [status page, uptime, outage, incidents, downtime, service status]
+stack: [vuejs, express, sqlite, typescript]
+app_type: web
+features:
+  - text: Monitor cards with 30-day uptime bars and failure logs
+    evidence: [src/components/MonitorCard.vue]
+  - text: Incident and maintenance notices on the home page
+    evidence: [src/components/ActiveIncidents.vue]
+  - text: Announcements with drafts and scheduled publishing
+    evidence: [server/index.cjs]
+  - text: Visitor log with location, device and CSV export
+    evidence: [server/index.cjs]
+  - text: Edit .env values; encrypted values keep history with rollback
+    evidence: [src/views/admin/EnvManagerView.vue, server/index.cjs]
+  - text: Music page with search and a mini player
+    evidence: [src/views/MusicView.vue]
+not_included: [Own uptime checks; data comes only from UptimeRobot, Email or webhook alerts on downtime, User sign-up]
+good_for: A personal Chinese-language status page on top of an UptimeRobot account
+not_for: Teams needing self-run checks or downtime alerts
+data_model: [visitors, friend_links, group_chats, announcements, incidents, apps, changelogs, site_cards, about_page, env_vars, operation_logs, music_apis, users]
+auth: [email-password]
+external_services: [UptimeRobot]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 49, loc: 14668, tokens: 188733}
+requires: [node 22]
+setup: [npm ci --replace-registry-host=always, cp .env.example .env]
+build: null
+run: npm run dev
+test: npm test -- --run
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server/index.cjs, role: 'Express API, WebSocket server, login and proxy routes'}
+  - {path: server/database.cjs, role: 'SQLite schema, default home cards and column migrations'}
+  - {path: src/router/index.ts, role: Page routes and the login guard for admin pages}
+  - {path: src/views/HomeView.vue, role: Public home page with content cards and monitor dashboard}
+  - {path: src/views/DetailView.vue, role: Detail page for one monitor}
+  - {path: src/views/MusicView.vue, role: Music page}
+  - {path: src/views/admin, role: Admin panel tabs}
+  - {path: src/services/api.ts, role: General API client and data types}
+  - {path: src/services/admin.ts, role: API client for admin functions}
+  - {path: src/components, role: 'Shared components such as monitor card, heatmap and mini player'}
+  - {path: src/stores, role: 'Pinia stores for auth, theme, layout, monitors and player'}
+  - {path: nginx, role: Sample nginx reverse proxy configuration}
+customize:
+  - {what: Site name and logo in the header, where: src/App.vue}
+  - {what: 'Template for .env: UptimeRobot key, port, admin password', where: ".env.example"}
+  - {what: Default home cards and database tables, where: server/database.cjs}
+  - {what: Monitor cache time and API routes, where: server/index.cjs}
+  - {what: Chinese texts of the home page, where: src/views/HomeView.vue}
+  - {what: Page title and favicon, where: index.html}
+  - {what: Global styles, where: src/style.css}
+known_issues: ['/api/proxy-request, /api/music-proxy and /api/visitors (with visitor IPs) need no login.', Admin password defaults to admin123; JWT_SECRET (not in .env.example) defaults to dev-secret-change-me., "3 packages with critical vulnerabilities.", Needs internet and an UptimeRobot API key; music needs a Netease API server.]
+source: https://github.com/XiaoChuangll/Uptime-Monitor
+commit: "244a98b509d66e682429485812d58931f4e6b13b"
+main_language: vuejs
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 35
+last_upstream_commit: "2026-05-26"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

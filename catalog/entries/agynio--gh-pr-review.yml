@@ -1,0 +1,78 @@
+schema_version: 1
+id: agynio--gh-pr-review
+name: gh-pr-review
+description: GitHub CLI extension to view, reply to and resolve pull request review threads as JSON.
+category: code-review
+keywords: [pull request review, inline comments, review threads, code review, resolve comments, ai agents]
+stack: [go, cobra]
+app_type: cli
+features:
+  - text: Start a pending review on a pull request
+    evidence: [internal/review/service.go]
+  - text: Add an inline comment thread to a pending review by path and line
+    evidence: [internal/review/service.go]
+  - text: Submit a pending review as APPROVE, COMMENT or REQUEST_CHANGES
+    evidence: [cmd/review.go]
+  - text: Print reviews with their inline comments and replies as JSON
+    evidence: [internal/report/builder.go]
+  - text: Filter the view by reviewer, state, unresolved, not outdated, last N replies
+    evidence: [cmd/review_view.go]
+  - text: Reply to a review thread, optionally inside a pending review
+    evidence: [internal/comments/service.go]
+  - text: List review threads with unresolved-only and mine-only filters
+    evidence: [internal/threads/service.go]
+  - text: Resolve or unresolve a review thread by its node ID
+    evidence: [internal/threads/service.go]
+not_included: [Showing the pull request diff, Editing or deleting comments, Plain text or table output; results are JSON]
+good_for: Developers and AI agents handling GitHub pull request review threads from a terminal or script
+not_for: People who want a graphical review screen, diffs, or support for other code hosts
+data_model: []
+auth: [none]
+external_services: [GitHub]
+backing_services: []
+ui_languages: [en]
+size: {files: 31, loc: 5170, tokens: 62645}
+requires: [go 1.22]
+setup: [go mod download]
+build: go build -o gh-pr-review .
+run: "./gh-pr-review --help"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: Program entry point}
+  - {path: cmd/root.go, role: 'Root command that registers comments, review and threads'}
+  - {path: cmd/review.go, role: 'review command: start, add-comment and submit flags'}
+  - {path: cmd/review_view.go, role: review view command and state filter parsing}
+  - {path: cmd/comments.go, role: comments reply command}
+  - {path: cmd/threads.go, role: 'threads list, resolve and unresolve commands'}
+  - {path: internal/ghcli/ghcli.go, role: Runs gh api for REST and GraphQL calls and wraps errors}
+  - {path: internal/report, role: 'GraphQL query, filtering and JSON shape of review view'}
+  - {path: internal/review/service.go, role: 'Start, add thread and submit mutations for pending reviews'}
+  - {path: internal/threads/service.go, role: 'Thread listing with paging, resolve and unresolve'}
+  - {path: internal/resolver/resolver.go, role: 'Parses pull request number, URL, repo and host'}
+  - {path: ".github/workflows/release.yml", role: Release build workflow}
+customize:
+  - {what: 'Command names, flags and help texts', where: cmd}
+  - {what: JSON fields of the review view output, where: internal/report/domain.go}
+  - {what: GraphQL fields fetched for the review view, where: internal/report/query.go}
+  - {what: 'Limits of 100 reviews, threads and comments', where: internal/report/service.go}
+  - {what: How the gh command is called, where: internal/ghcli/ghcli.go}
+  - {what: Pull request selector and host parsing rules, where: internal/resolver/resolver.go}
+  - {what: Instructions for AI agents using the tool, where: SKILL.md}
+known_issues: [Needs the gh command installed and signed in to GitHub; every API call runs through it., 'review view reads at most 100 reviews, 100 threads and 100 comments per thread.']
+source: https://github.com/agynio/gh-pr-review
+commit: d2c86f61c5709c567e8487ba82f04112a456c221
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d98b4ee1ffe65cd7f977d1faf02d418126141ac32c6b1743e68bc52219059551}
+copyright: Copyright (c) 2026 Agyn
+stars: 201
+last_upstream_commit: "2026-04-13"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

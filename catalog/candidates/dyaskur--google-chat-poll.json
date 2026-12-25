@@ -1,0 +1,90 @@
+{
+ "category": "polls-voting",
+ "app_type": "bot",
+ "fields": {
+  "schema_version": 1,
+  "id": "dyaskur--google-chat-poll",
+  "backing_services": [],
+  "size": {
+   "files": 50,
+   "loc": 4098,
+   "tokens": 53966
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx --yes yarn@1.22.22 install --frozen-lockfile"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "port": 8080,
+  "open": "POST /",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/dyaskur/google-chat-poll",
+  "commit": "2c19359b531608b0921714505b78f7abaa419cb9",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "licence.md",
+    "sha256": "455170016279491babbeae2576c07eb4bd05279471ba41e1012e77e24a27aa18"
+   }
+  ],
+  "copyright": "Copyright (c) Muhammad Dyas Yaskur",
+  "stars": 136,
+  "last_upstream_commit": "2026-04-19",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 4,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/form-data GHSA-fjxv-7rqg-78g4, npm/protobufjs GHSA-xq3m-2v4x-88gg, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Google Chat poll bot whose HTTP server starts locally with functions-framework, and only calls to Google Chat and Cloud Tasks need an account.",
+  "category": "polls-voting",
+  "app_type": "bot",
+  "verify": "api",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npx --yes yarn@1.22.22 install --frozen-lockfile"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": 8080,
+  "open": "POST /",
+  "request_body": "{\"type\":\"ADDED_TO_SPACE\",\"space\":{\"name\":\"spaces/test\",\"type\":\"ROOM\"},\"user\":{\"name\":\"users/1\",\"displayName\":\"Test User\",\"type\":\"HUMAN\"}}",
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\"actionResponse\":{\"type\":\"NEW_MESSAGE\"},\"text\":\"Hi there! I'm here to assist you in creating polls that can improve teamwork and streamline the process of making decisions.\\n\\nBelow is an example commands:\\n`/poll` - You will need to fill out the topic and answers in the form that will be displayed.\\n`/poll \\\"When should we schedule our team days?\\\" \\\"Monday\\\" \\\"Tuesday\\\" \\\"Wednesday\\\"` - to create a poll with autofill \\n\\nAlternatively, you can create poll by mentioning me with question and answers. e.g *@Absolute Poll \\\"Which date works best for [event]?\\\" \\\"30 th February\\\" \\\"26 th March\\\" \\\"15 th April\\\"*\\n\\nWe anticipate that you'll find our service valuable, and please don't hesitate to get in touch if you have any questions or concerns.\",\"cardsV2\":[{\"cardId\":\"welcome-card\",\"card\":{\"sections\":[{\"widgets\":[{\"buttonList\":{\"buttons\":[{\"text\":\"Create Poll\",\"onClick\":{\"action\":{\"function\":\"show_form\",\"interaction\":\"OPEN_DIALOG\"}}},{\"text\":\"Terms and Conditions\",\"onClick\":{\"openLink\":",
+ "attempts": 2,
+ "usage": {
+  "input": 23407,
+  "output": 2855,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07536
+ }
+}

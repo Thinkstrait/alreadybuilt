@@ -1,0 +1,78 @@
+schema_version: 1
+id: r4cc--feedster
+name: Feedster
+description: Self-hosted web reader for RSS and Atom feeds with folders and search, for a single user.
+category: rss-reader
+keywords: [rss reader, feed reader, news aggregator, news reader, subscriptions, self-hosted]
+stack: [c#, blazor, sqlite, tailwindcss]
+app_type: web
+features:
+  - text: Add, edit, delete and manually update RSS or Atom feeds
+    evidence: [Feedster.Web/Pages/Feed/FeedManager.razor]
+  - text: Scheduled background refresh of feeds
+    evidence: [Feedster.DAL/BackgroundServices/FeedUpdateSchedulerService.cs]
+  - text: Group feeds into folders and read a folder's articles
+    evidence: [Feedster.Web/Pages/Folder/FolderManager.razor]
+  - text: Article list with search and paging
+    evidence: [Feedster.Web/Pages/Components/ArticlesList.razor]
+  - text: Downloads article images and stores them as WebP
+    evidence: [Feedster.DAL/Services/RssFetchService.cs]
+  - text: OPML import and export of feeds and folders
+    evidence: [Feedster.DAL/Services/OpmlService.cs]
+  - text: Deletes articles older than a set number of days
+    evidence: [Feedster.DAL/BackgroundServices/ExpiredArticlesPurgeService.cs]
+  - text: Dark mode; clear image cache or all articles
+    evidence: [Feedster.Web/Pages/Settings/Settings.razor]
+not_included: [Read/unread tracking, Favorites or saved articles, Login requirement on pages or OPML endpoints, Reading full article text inside the app]
+good_for: One person self-hosting a feed reader with Docker and a SQLite file.
+not_for: Multi-user or public hosting.
+data_model: [Feed, Article, Folder, UserSettings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 61, loc: 4287, tokens: 83554}
+requires: [dotnet sdk 10.0.401, node 26]
+setup: [npm ci --prefix Feedster.Web, dotnet restore Feedster.sln, mkdir -p data images Feedster.Web/data Feedster.Web/images]
+build: dotnet build Feedster.sln -c Release --no-restore
+run: dotnet run --project Feedster.Web -c Release --no-build --no-launch-profile
+test: dotnet test Feedster.sln -c Release --no-build
+port: 8080
+open: /
+env_required: [ASPNETCORE_ENVIRONMENT, ASPNETCORE_URLS]
+config_files: []
+structure:
+  - {path: Feedster.Web/Program.cs, role: 'Startup, service registration, migrations on start'}
+  - {path: Feedster.Web/Pages, role: 'Blazor pages for articles, feeds, folders and settings'}
+  - {path: Feedster.Web/Shared, role: Main layout and sidebar navigation}
+  - {path: Feedster.Web/Controllers/OpmlController.cs, role: OPML import and export endpoints}
+  - {path: Feedster.DAL/Services, role: 'Feed fetching, image conversion and OPML logic'}
+  - {path: Feedster.DAL/BackgroundServices, role: 'Refresh scheduler, refresh queue worker and article purge worker'}
+  - {path: Feedster.DAL/Repositories, role: 'Database access for feeds, folders, articles and settings'}
+  - {path: Feedster.DAL/Models, role: Entity classes}
+  - {path: Feedster.DAL/Data/ApplicationDbContext.cs, role: EF Core context and seed data}
+  - {path: Feedster.DAL/Migrations, role: Database migrations}
+  - {path: Feedster.Tests, role: Automated tests}
+  - {path: Dockerfile, role: Multi-stage container build}
+customize:
+  - {what: Seed feeds and folders (then generate a new migration), where: Feedster.DAL/Data/ApplicationDbContext.cs}
+  - {what: Database file path, where: Feedster.Web/appsettings.json}
+  - {what: Colors and layout styles, where: Feedster.Web/wwwroot/css/site.css}
+  - {what: Sidebar brand name and navigation links, where: Feedster.Web/Shared/NavMenu.razor}
+  - {what: Refresh interval and expiration choices, where: Feedster.Web/Pages/Settings/Settings.razor}
+  - {what: Image size limit and WebP quality, where: Feedster.DAL/Services/ImageService.cs}
+  - {what: Article card layout and search fields, where: Feedster.Web/Pages/Components/ArticlesList.razor}
+known_issues: [Pages and OPML endpoints are open to anyone who can reach the server., Migrations seed two sample feeds and two folders., Needs internet to fetch feeds.]
+source: https://github.com/R4cc/Feedster
+commit: "53986c693a184da2e34bf51c41680a72df5f1af7"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4aaf1065ea720682b3a4d522e4a6e62b59f387744382311d15b7d33edc74c433"}
+copyright: Copyright (c) 2022 R4cc
+stars: 63
+last_upstream_commit: "2026-10-05"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

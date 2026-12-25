@@ -1,0 +1,113 @@
+{
+ "category": "rss-reader",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "r4cc--feedster",
+  "backing_services": [],
+  "size": {
+   "files": 61,
+   "loc": 4287,
+   "tokens": 83554
+  },
+  "requires": [
+   "dotnet sdk 10.0.401",
+   "node 26"
+  ],
+  "setup": [
+   "npm ci --prefix Feedster.Web",
+   "dotnet restore Feedster.sln",
+   "mkdir -p data images Feedster.Web/data Feedster.Web/images"
+  ],
+  "build": "dotnet build Feedster.sln -c Release --no-restore",
+  "run": "dotnet run --project Feedster.Web -c Release --no-build --no-launch-profile",
+  "test": "dotnet test Feedster.sln -c Release --no-build",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "ASPNETCORE_ENVIRONMENT",
+   "ASPNETCORE_URLS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/R4cc/Feedster",
+  "commit": "53986c693a184da2e34bf51c41680a72df5f1af7",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4aaf1065ea720682b3a4d522e4a6e62b59f387744382311d15b7d33edc74c433"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 R4cc",
+  "stars": 63,
+  "last_upstream_commit": "2026-10-05",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted RSS/Atom reader web app that uses embedded SQLite and needs no external accounts.",
+  "category": "rss-reader",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0.401-noble",
+  "packages": [],
+  "php_extensions": [],
+  "node": "26",
+  "services": [],
+  "env": [
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   },
+   {
+    "name": "ASPNETCORE_URLS",
+    "value": "http://localhost:8080"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci --prefix Feedster.Web",
+   "dotnet restore Feedster.sln",
+   "mkdir -p data images Feedster.Web/data Feedster.Web/images"
+  ],
+  "build": "dotnet build Feedster.sln -c Release --no-restore",
+  "run": "dotnet run --project Feedster.Web -c Release --no-build --no-launch-profile",
+  "test": "dotnet test Feedster.sln -c Release --no-build",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Feedster · All articles",
+  "elements": 22
+ },
+ "page_text": "Skip to content\nfeedster.\n\nYOUR LIBRARY\n\nAll articles\nManage feeds\nManage folders\n\nFOLDERS\n\nSecurity And Privacy\n0\nTech News\n0\nSettings\nAll articles\nAdd a feed\nNo articles yet\n\nAdd an RSS or Atom feed to start receiving articles. Existing feeds can be refreshed from Manage feeds.\n\nManage feeds",
+ "attempts": 1,
+ "usage": {
+  "input": 14054,
+  "output": 1447,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04258
+ }
+}

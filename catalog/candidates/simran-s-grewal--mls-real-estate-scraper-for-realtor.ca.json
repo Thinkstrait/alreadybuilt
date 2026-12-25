@@ -1,0 +1,99 @@
+{
+ "category": "real-estate",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "simran-s-grewal--mls-real-estate-scraper-for-realtor.ca",
+  "backing_services": [],
+  "size": {
+   "files": 6,
+   "loc": 961,
+   "tokens": 19905
+  },
+  "requires": [
+   "python 3.12",
+   "debian packages chromium"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/python -m pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": ".venv/bin/python realtorca.py --help",
+  "test": ".venv/bin/python -m unittest discover -s tests -v",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/simran-s-grewal/mls-real-estate-scraper-for-realtor.ca",
+  "commit": "015855312e87a812c10bbf08c50b19d1259f1f13",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "fcecb138324a38e99df6e7afb8c3b48a932402f0d846ff57094194fb747129c1"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Harry Grewal",
+  "stars": 81,
+  "last_upstream_commit": "2026-10-12",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line scraper that needs no account; live scraping needs internet access to Realtor.ca, so offline only the help and the tests of parsing, storage and export can be exercised.",
+  "category": "real-estate",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "chromium"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/python -m pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": ".venv/bin/python realtorca.py --help",
+  "test": ".venv/bin/python -m unittest discover -s tests -v",
+  "example": ".venv/bin/python -m unittest discover -s tests -v",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: realtorca.py [-h] [--city CITY] [--transaction {sale,rent}]\n                    [--search-url SEARCH_URL] [--min-price MIN_PRICE]\n                    [--max-price MAX_PRICE] [--min-beds MIN_BEDS]\n                    [--min-baths MIN_BATHS] [--max-pages MAX_PAGES]\n                    [--stale-hours STALE_HOURS] [--data-dir DATA_DIR]\n                    [--output OUTPUT] [--force-refresh] [--export-only]\n                    [--timeout TIMEOUT] [--delay DELAY] [--retries RETRIES]\n                    [--headless]\n\nCLI for resumable, periodically refreshed Realtor.ca Excel collection.\n\noptions:\n  -h, --help            show this help message and exit\n  --city CITY\n  --transaction {sale,rent}\n  --search-url SEARCH_URL\n                        Realtor.ca city/search URL; overrides city navigation\n  --min-price MIN_PRICE\n  --max-price MAX_PRICE\n  --min-beds MIN_BEDS\n  --min-baths MIN_BATHS\n  --max-pages MAX_PAGES\n                        Maximum NEW pages committed per invocation\n  --stale-hours STALE_HOURS\n                        Restart a search from page 1 after this many hours\n  --data-dir DATA_DIR\n  --output OUTPUT       Excel path; defaults to data-dir/listings-<search-\n                        id>.xlsx\n  --force-refresh\n  --export-only\n  --timeout TIMEOUT\n  --delay DELAY         Minimum seconds between navigation actions\n  --retries RETRIES\n  --headless\n",
+  "example_output": "test_bad_card_and_block_fail (test_scraper.ParserTests.test_bad_card_and_block_fail) ... ok\ntest_current_live_markup (test_scraper.ParserTests.test_current_live_markup) ... ok\ntest_filter_parameters (test_scraper.ParserTests.test_filter_parameters) ... ok\ntest_missing_fields_never_shift_other_icons (test_scraper.ParserTests.test_missing_fields_never_shift_other_icons) ... ok\ntest_rental_and_duplicate_cards (test_scraper.ParserTests.test_rental_and_duplicate_cards) ... ok\ntest_search_validation_and_isolation (test_scraper.ParserTests.test_search_validation_and_isolation) ... ok\ntest_changed_listing_history_and_no_duplicate (test_scraper.StorageTests.test_changed_listing_history_and_no_duplicate) ... ok\ntest_complete_fresh_skipped_stale_restarts (test_scraper.StorageTests.test_complete_fresh_skipped_stale_restarts) ... ok\ntest_excel_types_staleness_and_injection (test_scraper.StorageTests.test_excel_types_staleness_and_injection) ... ok\ntest_exclusive_lock (test_scraper.StorageTests.test_exclusive_lock) ... ok\ntest_extended_ttl_does_not_revive_expired_checkpoint (test_scraper.StorageTests.test_extended_ttl_does_not_revive_expired_checkpoint) ... ok\ntest_failed_export_keeps_prior_snapshot (test_scraper.StorageTests.test_failed_export_keeps_prior_snapshot) ... ok\ntest_repeated_page_not_committed (test_scraper.StorageTests.test_repeated_page_not_committed) ... ok\ntest_resume_and_ttl_boundary (test_scraper.StorageTests.test_resume_and_ttl_boundary) ... ok\ntest_transaction_rolls_back_half_page (test_scraper.StorageTests.test_transaction_rolls_back_half_page) ... ok\ntest_block_is_not_retried (test_scraper.WorkflowTests.test_block_is_not_retried) ... Saved page 1: 1 listings\nok\ntest_cli_validation (test_scraper.WorkflowTests.test_cli_validation) ... Scrape failed: min_price must be non-negative. Saved pages remain in data/state.sqlite3.\nScrape failed: stale_hours, timeout and delay must be finite and positive. Saved pages remain in data/state.sqlite3.\nok\nScrape failed: output must have the .xlsx extension. Saved pages remain in data/state.sqlite3.\ntest_export_only_requires_existing_search (test_scraper.WorkflowTests.test_export_only_requires_existing_search) ... ok\ntest_failure_then_resume_then_completed_skip (test_scraper.WorkflowTests.test_failure_then_resume_then_completed_skip) ... Saved page 1: 1 listings\nSaved page 2: 1 listings\nok\ntest_resume_restarts_changed_prefix (test_scraper.WorkflowTests.test_resume_restarts_changed_prefix) ... Saved page 1: 1 listings\nSaved page 1: 1 listings\nok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.415s\n\nOK\n"
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 24817,
+  "output": 3580,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08544
+ }
+}
