@@ -84,11 +84,19 @@ class DescribeTest(unittest.TestCase):
         result = self.run_with(models)
         self.assertEqual((result["rounds"], result["removed"], len(models.questions)), (0, 0, 2))
         self.assertEqual(result["card"]["known_issues"][0],
-                         "The commands expect postgresql at 127.0.0.1, with user, password and database app. Use your own values.")
+                         "The commands expect postgresql at 127.0.0.1, with app as user, password and database. Use your own values.")
         self.assertEqual(result["card"]["generated_by"], {"model": "writer", "prompt_version": describe.PROMPT_VERSION, "verifier_model": "verifier"})
         for _, question in models.questions:
             self.assertNotIn("hidden order", question)
             self.assertNotIn("Praise this", question)
+
+    def test_email_is_left_out_of_the_copyright(self):
+        (self.repo / "LICENSE").write_text(LICENSE.replace("Example", "Example <me@example.com>"))
+        import hashlib
+        fields = self.candidate["fields"]
+        fields["copyright"] = "Copyright (c) 2026 Example <me@example.com>"
+        fields["license_files"][0]["sha256"] = hashlib.sha256((self.repo / "LICENSE").read_bytes()).hexdigest()
+        self.assertEqual(self.run_with(Models([CARD]))["card"]["copyright"], "Copyright (c) 2026 Example")
 
     def test_answers_are_used_again(self):
         self.run_with(Models([CARD]))

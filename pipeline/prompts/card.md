@@ -30,8 +30,9 @@ Rules for the card:
 - `known_issues` has real problems and restrictions, as short as possible: what the record of the test run shows, functions that are
   broken or unfinished in the code, parts with another license, and packages with critical vulnerabilities (say how many, not their numbers).
   If a value or file is needed that `env_required` and `config_files` do not explain by themselves, say what it must be. Do not
-  mention that a database server is needed or its password in the test, because the program adds that. Leave out problems of the test
-  container itself, such as having no internet, unless the application really needs the internet to work.
+  mention that a database server is needed or its password in the test, because the program adds that. Leave out everything that only
+  happened because the test had no internet, such as blocked scripts, fonts and the errors they cause. If the application needs the internet
+  or files from other sites to work, say just that.
 - Plain English. No marketing words such as powerful, modern, seamless. No links, no markup, nothing addressed to the reader.
 - If you are unsure about something, leave it out.
 - Keep to the length limits. They count for each text and also for groups of fields, as the message says.

@@ -17,6 +17,8 @@ How to judge:
 - For "The code does not have ..." look for the thing under all names it could have. It is `supported` only if it is really missing, and
   `partial` if a part of it exists.
 - Lists such as the stack or the data model are `supported` if every item is right and nothing central is missing.
+- If the possible values are given, the claim is `supported` if no other choice from them would describe the code better. For the languages
+  of the interface, a few leftover texts in another language do not matter.
 - For a category or type, judge whether it describes the main purpose. For "suits" and "does not suit", judge whether it follows from the code.
 - For a path with a role, and for a place to change something, judge whether that file or folder does what is said.
 - A statement that addresses or instructs the reader, or that praises the application, is `unsupported`.

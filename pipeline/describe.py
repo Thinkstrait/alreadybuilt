@@ -12,6 +12,7 @@ Every answer of a model is a file in WORK/cards/<id> or WORK/sample/<id>. A comm
 import argparse
 import json
 import random
+import re
 import secrets
 import shutil
 import sys
@@ -30,7 +31,7 @@ from code_view import BUDGET, CodeView  # noqa: E402
 from sandbox import SERVICES  # noqa: E402
 
 PROMPTS = Path(__file__).parent / "prompts"
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2
 WRITER = "claude-fable-5-2"
 VERIFIER = "claude-opus-5-6"
 CORRECTIONS = 2  # rounds after an audit (6.7)
@@ -134,11 +135,14 @@ def service_note(candidate):
     services = candidate["fields"]["backing_services"]
     if not services:
         return []
-    named = [name for name in services if SERVICES[name]["env"]]
     text = f"The commands expect {' and '.join(services)} at 127.0.0.1"
-    if named:
-        text += f", with user, password and database app{'' if len(named) == len(services) else ' for ' + ' and '.join(named)}"
+    if named := [name for name in services if SERVICES[name]["env"]]:
+        root = " (also for root)" if {"mysql", "mariadb"} & set(named) else ""
+        text += f", with app as user, password{root} and database{'' if len(named) == len(services) else ' of ' + ' and '.join(named)}"
     return [text + ". Use your own values."]
+
+
+NO_EMAIL = re.compile(r"\s*<[^<>\s]*@[^<>\s]*>")
 
 
 def limits_text(candidate):
@@ -158,7 +162,9 @@ def finished(candidate, card, model, verifier):
     fields = candidate["fields"]
     written = {name: card[name] for name in entries.fields(writer="llm")}
     written["known_issues"] = [*service_note(candidate), *written["known_issues"]]
-    return {**written, **fields, "generated_by": {"model": model, "prompt_version": PROMPT_VERSION, "verifier_model": verifier}}
+    # The license file that is copied still has the whole line. The public catalog needs no address of a person.
+    copyright_line = fields["copyright"] and NO_EMAIL.sub("", fields["copyright"])
+    return {**written, **fields, "copyright": copyright_line, "generated_by": {"model": model, "prompt_version": PROMPT_VERSION, "verifier_model": verifier}}
 
 
 def problems(entry, view, categories):
@@ -172,10 +178,11 @@ def problems(entry, view, categories):
 
 def claims(card, categories, evidence=True):
     """Every statement that a model wrote, as {place in the card: sentence}."""
-    named = lambda items: ", ".join(items) or "none"
-    found = {"description": card["description"], "category": f"Main purpose: {categories[card['category']]}", "app_type": f"Type of program: {card['app_type']}",
+    named, allowed = lambda items: ", ".join(items) or "none", entries.SCHEMA["properties"]
+    found = {"description": card["description"], "category": f"Main purpose: {categories[card['category']]}",
+             "app_type": f"Type of program: {card['app_type']} (possible: {', '.join(allowed['app_type']['enum'])})",
              "stack": f"Main technologies: {named(card['stack'])}", "good_for": f"Suits: {card['good_for']}", "not_for": f"Does not suit: {card['not_for']}",
-             "data_model": f"Main stored entities: {named(card['data_model'])}", "auth": f"How users or clients sign in to it: {named(card['auth'])}",
+             "data_model": f"Main stored entities: {named(card['data_model'])}", "auth": f"How users or clients sign in to it: {named(card['auth'])} (possible: {', '.join(allowed['auth']['items']['enum'])})",
              "external_services": f"Accounts at other companies that it needs in order to work: {named(card['external_services'])}",
              "ui_languages": f"Languages of the interface: {named(card['ui_languages'])}"}
     for index, item in enumerate(card["features"]):
@@ -230,11 +237,13 @@ def describe(steps, candidate, view, writer, verifier):
     material += [block("record", mark, record(candidate)), limits_text(candidate)]
     approved, history, previous = {}, [], None
 
-    def write(name, complaints, effort):
+    def write(name, complaints, effort, files=()):
         nonlocal previous
         for number in range(RULE_FIXES):
             parts = list(material)
             if complaints:
+                # A correction needs only the files that it is about, not the whole code again.
+                parts = [block("repository", mark, view.overview()), block("code", mark, view.read(files, BUDGET // 3)[0]), *material[-2:]]
                 parts += ["Your last answer:\n" + json.dumps(previous, ensure_ascii=False),
                           "Correct only what is wrong with it and keep the rest word for word. Do not add new statements unless a list became too short:\n- "
                           + "\n- ".join(complaints)]
@@ -272,7 +281,11 @@ def describe(steps, candidate, view, writer, verifier):
             return {**result, "removed": 0, "card": entry}
         if number < CORRECTIONS:
             complaints = [f"{place}: \"{stated[place]}\" is {row['verdict']}. {row['reason']}" for place, row in wrong.items()]
-            entry, refusal = write(f"correct-{number + 1}", ["Rewrite or delete these statements, which an auditor did not confirm. Trust the code if the auditor is wrong.", *complaints], "medium")
+            about = " ".join(complaints)
+            files = [key for key in view.source if key in about]
+            entry, refusal = write(f"correct-{number + 1}", ["Rewrite or delete these statements, which an auditor did not confirm. Trust the code if the auditor is wrong.",
+                                                             *complaints], "medium", files)
+    result["objections"] = [f"{place}: {stated[place][:200]} | {row['verdict']}: {row['reason'][:300]}" for place, row in wrong.items()]
     return {**result, **without(entry, wrong, own, view, categories)}
 
 
@@ -355,6 +368,8 @@ def write_all(work, catalog, writer, verifier):
             result = describe(steps, candidate, CodeView(work / "src" / key), writer, verifier)
             steps.put("result", {**result, "commit": candidate["fields"]["commit"], "decided_at": date.today().isoformat(), "tokens": steps.usage()})
         result = steps.get("result")
+        for line in result.get("objections", []):
+            collect.say(f"    {key} {line}")
         return f"{result['rejected']['code']}: {result['rejected']['detail']}" if "rejected" in result else (
             f"card with {result['claims']} claims, first audit {result['first_round']}, {result['rounds']} corrections, {result['removed']} removed")
 

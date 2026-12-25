@@ -26,8 +26,10 @@ def usage(result):
 
 
 def command(system, schema, model, effort):
+    # Every question is asked once. Writing it to the cache would cost twice the price of reading it and is never used.
     return ["docker", "run", "--rm", "-i", "--memory", "2g", "--pids-limit", "256", "--cap-drop", "ALL",
-            "--security-opt", "no-new-privileges", "-e", "CLAUDE_CODE_OAUTH_TOKEN", IMAGE,
+            "--security-opt", "no-new-privileges", "-e", "CLAUDE_CODE_OAUTH_TOKEN",
+            "-e", "DISABLE_PROMPT_CACHING=1", IMAGE,
             "claude", "-p", "--model", model, "--effort", effort, "--system-prompt", system, "--tools", "",
             "--strict-mcp-config", "--safe-mode", "--no-session-persistence", "--output-format", "json",
             "--json-schema", json.dumps(schema)]
