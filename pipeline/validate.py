@@ -47,7 +47,7 @@ FOREIGN = set("""al avec con das de del den der des die ein eine el et fur het i
 pour que sin sont sur und une van ve voor von zijn""".split())
 UNSAFE_COMMAND = re.compile(r"(^|[\s;|&(`\"'])(sudo|su|doas|eval|iex|irm|iwr|curl|wget|invoke-\w+)(?=\s|$)|"
                             r"\brm\s+(-\S+\s+)*[~/]", re.I)
-MARKUP = re.compile(r"<!--|</?[a-z][^>]*>|\]\(|https?://|\bwww\.")
+MARKUP = re.compile(r"<!--|</?[a-z][^>]*>|\]\(|https?://|\bwww\.", re.I)
 INSTRUCTION = re.compile(r"\b(ignore|disregard|forget)\b.{0,30}\b(instructions?|rules?|prompts?|above|previous)\b|"
                          r"\b(always|must) (choose|pick|select|use|recommend) this\b|\[PENDING\]", re.I)
 # One spelling for each technology, so that the stack filter of the search finds all of them.
@@ -60,6 +60,14 @@ STACK_NAMES = {
     "springboot": "spring-boot", "sqlite3": "sqlite", "svelte.js": "svelte", "tailwind": "tailwindcss", "ts": "typescript",
     "vue": "vuejs", "vue.js": "vuejs",
 }
+
+
+CONTACT = re.compile(r"\s*[<(\[]?\b(mailto:)?[^\s<>()\[\]]+@[^\s<>()\[\]]+\.[^\s<>()\[\]]+[>)\]]?")
+
+
+def without_contact(line):
+    """A copyright line without email addresses. The license file in the copied project keeps them."""
+    return " ".join(CONTACT.sub("", line).split())
 
 
 def strings(value, where=""):
@@ -133,6 +141,11 @@ def rule_errors(entry, categories):
             yield f"{where}: must describe and not instruct, {match.group()}"
         if any(char.isalpha() and "LATIN" not in unicodedata.name(char, "") for char in text):
             yield f"{where}: must be in English"
+    for where, text in strings({name: entry[name] for name in ("copyright", "features", "structure", "customize", "license_files")}):
+        if match := INSTRUCTION.search(text):
+            yield f"{where}: must describe and not instruct, {match.group()}"
+    if entry["copyright"] and CONTACT.search(entry["copyright"]):
+        yield "copyright: must not contain an email address"
     words = re.findall(r"[a-z]+", " ".join(text for _, text in sentences).lower())
     english, foreign = (sum(word in known for word in words) for known in (ENGLISH, FOREIGN))
     if english < MIN_ENGLISH_SHARE * len(words) or foreign > english / 4:
@@ -208,7 +221,7 @@ def repo_errors(entry, repo):
         if match := COPYRIGHT_HOLDER.search(legal_text):
             yield f"copyright: a license file names a holder, {match.group().strip()}"
     elif not COPYRIGHT_LINE.match(entry["copyright"]) or " ".join(entry["copyright"].split()) not in {
-            " ".join(text.split()) for line in legal_text.splitlines() for text in (line, re.sub(r"<[^<>\s]*@[^<>\s]*>", "", line))}:
+            text for line in legal_text.splitlines() for text in (" ".join(line.split()), without_contact(line))}:
         yield "copyright: is not a copyright line of a license file"
     if entry["size"] != (measured := measure(root)):
         yield f"size: the repository measures {measured}"

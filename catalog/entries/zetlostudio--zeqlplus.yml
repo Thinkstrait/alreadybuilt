@@ -1,0 +1,69 @@
+schema_version: 1
+id: zetlostudio--zeqlplus
+name: ZeQL+
+description: Terminal browser for SQLite database files that lists tables, pages through rows and runs typed SQL queries.
+category: database-tool
+keywords: [database browser, table viewer, sql query, terminal, data viewer]
+stack: [v, sqlite]
+app_type: cli
+features:
+  - text: Opens a SQLite file named on the command line
+    evidence: [src/main.v]
+  - text: Lists the database's tables, sorted, in a side panel
+    evidence: [src/database.v, src/draw.v]
+  - text: Runs typed SQL and shows the result rows in padded columns
+    evidence: [src/database.v]
+  - text: Adds a 100-row limit to SELECT queries without LIMIT or OFFSET; F4 and F5 change page
+    evidence: [src/database.v, src/input_event.v]
+  - text: Arrow keys scroll rows and columns in the result panel
+    evidence: [src/view.v, src/input_event.v]
+  - text: Shows SQL errors in the footer line
+    evidence: [src/draw.v]
+not_included: [Editing cells in the result grid, Export of results to a file, Database engines other than SQLite, Query history or saved queries, 'Listing of views, indexes or triggers', Mouse support]
+good_for: Quick inspection of a local SQLite file from a terminal on macOS, Linux or Windows.
+not_for: Server databases, graphical data editing, or long multi-line SQL scripts.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 8, loc: 791, tokens: 7280}
+requires: [gcc 14, debian packages libsqlite3-dev python3, debian packages sqlite3 unzip]
+setup: ['python3 -c "from urllib.request import urlretrieve as get; get(''https://github.com/vlang/v/releases/download/0.4.11/v_linux.zip'', ''../v_linux.zip'')"', unzip -q -o ../v_linux.zip -d .., sqlite3 sample.db ".read sample.sql"]
+build: "../v/v -prod -skip-unused . -o zeql"
+run: "./zeql sample.db"
+test: null
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: sample.sql, purpose: Creates a small sample database to browse.}
+structure:
+  - {path: src/main.v, role: 'Entry point, App state, argument check and terminal UI loop'}
+  - {path: src/database.v, role: 'SQLite connection, query execution, page limit and column lookup'}
+  - {path: src/draw.v, role: 'Draws table list, SQL line, result rows, footer and logo'}
+  - {path: src/input_event.v, role: 'Keyboard handling for navigation, SQL editing and paging'}
+  - {path: src/layout.v, role: 'Panel coordinates, box layout and column width calculation'}
+  - {path: src/view.v, role: Scrolling state and panel focus order}
+  - {path: src/colours.v, role: Colour constants}
+  - {path: v.mod, role: Module manifest}
+customize:
+  - {what: Rows per page (max_per_page), where: src/database.v}
+  - {what: Colours, where: src/colours.v}
+  - {what: Panel sizes and positions, where: src/layout.v}
+  - {what: Key bindings, where: src/input_event.v}
+  - {what: 'Footer hints, version text and logo', where: src/draw.v}
+known_issues: ['SELECT queries without LIMIT or OFFSET are lowercased before running, so quoted text with capitals fails to match.', Column headings for queries other than 'select * from' come from a simple comma split and can be wrong., 'Table names are put into SQL unquoted, so names with spaces fail to load.', SQL input accepts printable ASCII characters only.]
+source: https://github.com/ZetloStudio/ZeQLplus
+commit: "440a71c774db0e6fbaacbf14fb1231bbc4ab90e6"
+main_language: v
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fd0b76cb2ccc9ed7252bf47e4ef2bb29465579424a6a4f960be5ee3fa333bc87}
+copyright: Copyright (c) 2023 Zetlo Studio - www.zetlo.com
+stars: 335
+last_upstream_commit: "2025-07-02"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

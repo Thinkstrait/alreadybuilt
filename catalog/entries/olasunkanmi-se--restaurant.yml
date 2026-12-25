@@ -1,0 +1,73 @@
+schema_version: 1
+id: olasunkanmi-se--restaurant
+name: Restaurant Application
+description: Diners browse a restaurant's menus, build a cart and place orders; an API manages the data.
+category: restaurant
+keywords: [food ordering, menu, dine-in, cart, restaurant]
+stack: [typescript, nestjs, react, mongodb]
+app_type: web
+features:
+  - text: JWT sign-up, sign-in, refresh and logout
+    evidence: [backend/src/singleclient/singleclient.controller.ts]
+  - text: Create and fetch restaurants when signed in
+    evidence: [backend/src/restaurant/restaurant.controller.ts]
+  - text: Menu create, read, update, delete API
+    evidence: [backend/src/menu/menu.controller.ts]
+  - text: Save orders with cart items and notes
+    evidence: [backend/src/order/order.service.ts]
+  - text: Cart kept encrypted in browser storage
+    evidence: [frontend/src/contexts/shoppingCartContext.tsx]
+  - text: Menu page with item choice and notes
+    evidence: [frontend/src/pages/FoodMenu.tsx]
+not_included: [Online payments, Changing an order's status after creation, Admin screens for menus and restaurants]
+good_for: Base for a single-restaurant dine-in ordering app
+not_for: Delivery, payments or staff dashboards without added work
+data_model: [SingleClient, Restaurant, Location, Menu, Item, Addon, Category, Order, CartItem, SelectedCartItem, OrderNote, OrderStatus, OrderProcessingQueue]
+auth: [email-password]
+external_services: []
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 370, loc: 11896, tokens: 161265}
+requires: [node 18]
+setup: [cd backend && npm install --legacy-peer-deps, cd frontend && npm install --legacy-peer-deps, cp frontend/.env.sample frontend/.env]
+build: null
+run: (cd backend && npm run start) & cd frontend && npm run start:dev -- --port 5173
+test: cd backend && npm run test:unit
+port: 5173
+open: /
+env_required: [DATABASE_URL, JWT_ACCESS_TOKEN_SECRET, JWT_REFRESH_TOKEN_SECRET, JWT_ACCESS_TOKEN_EXPIRATION_TIME, JWT_REFRESH_TOKEN_EXPIRATION_TIME, mockHash, APPSESSION, GUEST_EMAIL]
+config_files: []
+structure:
+  - {path: backend/src/main.ts, role: 'API entry, port 4000, /api prefix'}
+  - {path: backend/src/app.module.ts, role: Root module and environment validation}
+  - {path: backend/src/singleclient, role: Accounts and authentication}
+  - {path: backend/src/order, role: Order creation}
+  - {path: backend/src/menu, role: Menu API}
+  - {path: backend/src/infrastructure, role: 'Auth, guards, repositories, Mongoose schemas'}
+  - {path: frontend/src/App.tsx, role: Frontend routes}
+  - {path: frontend/src/contexts/shoppingCartContext.tsx, role: Cart state and logic}
+  - {path: frontend/src/components, role: 'Cart, menu and form components'}
+  - {path: frontend/src/apis, role: API calls and order payload}
+customize:
+  - {what: API base URL, where: frontend/constants.ts}
+  - {what: Hard-coded account id and order type, where: frontend/src/apis/orderApi.ts}
+  - {what: 'Currency label RM, hard-coded in several components', where: frontend/src/components}
+  - {what: Service charge calculation, where: frontend/src/utility/utils.ts}
+  - {what: Roles and request header names, where: backend/src/application/constants/constants.ts}
+  - {what: Most database schemas (not the Addon schema), where: backend/src/infrastructure/data_access/repositories/schemas}
+  - {what: Addon database schema, where: backend/src/addon/addon.schema.ts}
+  - {what: Cart dialog texts, where: frontend/src/constants/constant.ts}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., Sign-up form only logs input; sign-in stores no tokens., Orders send a hard-coded account id; VITE_GUEST_USER is not in .env.sample., 'Order creation uses a MongoDB transaction, which needs a replica set.', 'Menu, item, category, addon and order routes have no auth guard.', "4 packages have critical vulnerabilities."]
+source: https://github.com/olasunkanmi-SE/restaurant
+commit: a9c9affdf458ad3aa87c3e5ee343304466d5d3c9
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "3c7c8b18bdc1f6f8c8eb6354442456a74d7787b684b8fc4fd9ea75ef5ec52193"}
+copyright: Copyright (c) 2022 Oyinlola Olasunkanmi Raymond
+stars: 242
+last_upstream_commit: "2025-05-03"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 14, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

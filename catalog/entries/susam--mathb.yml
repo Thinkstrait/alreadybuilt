@@ -1,0 +1,78 @@
+schema_version: 1
+id: susam--mathb
+name: MathB
+description: Web pastebin for sharing mathematical text written in Markdown and LaTeX, with live preview.
+category: snippet-pastebin
+keywords: [math pastebin, equations, formula sharing, math notes, paste]
+stack: [common-lisp, hunchentoot, javascript, texme, marked, mathjax]
+app_type: web
+features:
+  - text: Save a post with code, optional title and name as a numbered text file
+    evidence: [mathb.lisp]
+  - text: Show a saved post at its numeric URL
+    evidence: [mathb.lisp]
+  - text: Live preview of Markdown and LaTeX while typing
+    evidence: [web/js/mathb/mathb.js]
+  - text: Length limits, read-only and lock-down modes set in an options file
+    evidence: [mathb.lisp, meta/data/opt.lisp]
+  - text: Reject posts with blocked words or from banned IP prefixes
+    evidence: [mathb.lisp]
+  - text: Minimum interval between posts, global and per client IP
+    evidence: [mathb.lisp]
+  - text: Print styles hide the form, header and footer
+    evidence: [web/css/mathb.css]
+  - text: Status page at /0 with last post time and latest post number
+    evidence: [mathb.lisp]
+not_included: [User accounts, Editing or deleting posts from the web, Post list or search, Post expiry, Private or password-protected posts, Database storage; posts are plain files]
+good_for: Small public site for sharing math snippets by link without sign-up
+not_for: Sites needing accounts, moderation screens or private posts
+data_model: [post, slug, options]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 9, loc: 1466, tokens: 21262}
+requires: [debian packages ca-certificates, debian packages cl-hunchentoot git make, debian packages sbcl]
+setup: [make live, mkdir -p data log, cp -R meta/data/. data/]
+build: sbcl --non-interactive --load ql-debian.lisp --eval '(ql:quickload "hunchentoot")'
+run: sbcl --disable-debugger --load ql-debian.lisp --eval '(defvar *data-directory* "data/")' --eval '(defvar *log-directory* "log/")' --load mathb.lisp --eval '(loop (sleep 60))'
+test: sbcl --non-interactive --load ql-debian.lisp --load test.lisp
+port: 4242
+open: /
+env_required: []
+config_files:
+  - {path: ql-debian.lisp, purpose: 'Provides ql:quickload using the Debian Lisp packages, because Quicklisp cannot be downloaded here.'}
+structure:
+  - {path: mathb.lisp, role: 'Server: request handlers, post validation, file storage'}
+  - {path: test.lisp, role: Unit tests for the server functions}
+  - {path: web/html/mathb.html, role: Page template for the form and post view}
+  - {path: web/html/error.html, role: Error page template}
+  - {path: web/js/mathb/mathb.js, role: 'Preview rendering, HTML sanitising, post token, copy URL'}
+  - {path: web/js/mathb/options.js, role: Paths of the Markdown and MathJax scripts}
+  - {path: web/css, role: Stylesheets for the page and rendered content}
+  - {path: meta/data/opt.lisp, role: Sample runtime options file}
+  - {path: meta/data/post/0/0, role: 'Seed posts behind the Demo, Tutorial, About and Privacy links'}
+  - {path: Makefile, role: Builds the static directory; deployment and maintenance targets}
+  - {path: etc, role: 'nginx, systemd, crontab and logrotate files'}
+customize:
+  - {what: 'Site name, navigation links and footer text', where: web/html/mathb.html}
+  - {what: 'Posting limits, blocked words, banned IP prefixes', where: meta/data/opt.lisp}
+  - {what: 'Demo, tutorial, about and privacy page content', where: meta/data/post/0/0}
+  - {what: Colours and layout, where: web/css/mathb.css}
+  - {what: 'Listen address, port, data and log directories', where: mathb.lisp}
+  - {what: FQDN and MAIL variables read by the install targets, where: Makefile}
+  - {what: HTML tags allowed in rendered posts, where: web/js/mathb/mathb.js}
+known_issues: [Server puts post fields into the page without HTML escaping; sanitising is only done by browser script., The read-only test in test.lisp expects a message the code does not return., make site downloads three script libraries from GitHub., Address 127.0.0.1 and port 4242 are fixed in mathb.lisp.]
+source: https://github.com/susam/mathb
+commit: "8220a36a71195082a3afa1aa2b9a238b8158e81c"
+main_language: common-lisp
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "21317b4945b850929f39bd4a4e9d5229871758ca76f05561043a7a8bdb4d1e56"}
+copyright: Copyright (c) 2012-2022 Susam Pal
+stars: 370
+last_upstream_commit: "2025-03-16"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

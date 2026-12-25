@@ -27,9 +27,10 @@ def usage(result):
 
 def command(system, schema, model, effort):
     # Every question is asked once. Writing it to the cache would cost twice the price of reading it and is never used.
+    # Without DISABLE_ATTACHMENTS, a text such as @/etc/passwd in a repository makes Claude Code add that file to the question.
     return ["docker", "run", "--rm", "-i", "--memory", "2g", "--pids-limit", "256", "--cap-drop", "ALL",
             "--security-opt", "no-new-privileges", "-e", "CLAUDE_CODE_OAUTH_TOKEN",
-            "-e", "DISABLE_PROMPT_CACHING=1", IMAGE,
+            "-e", "DISABLE_PROMPT_CACHING=1", "-e", "CLAUDE_CODE_DISABLE_ATTACHMENTS=1", IMAGE,
             "claude", "-p", "--model", model, "--effort", effort, "--system-prompt", system, "--tools", "",
             "--strict-mcp-config", "--safe-mode", "--no-session-persistence", "--output-format", "json",
             "--json-schema", json.dumps(schema)]
@@ -45,7 +46,8 @@ def read(stdout):
         result = next((item for item in reversed(result) if item.get("type") == "result"), {})
     if result.get("is_error"):
         text = str(result.get("result", ""))[:200]
-        if result.get("api_error_status") in (401, 403, 429) or any(word in text.lower() for word in ("limit", "login", "log in", "authenticat")):
+        status = result.get("api_error_status")
+        if status in (401, 403, 429) or status not in (400, 413) and any(word in text.lower() for word in ("limit", "login", "log in", "authenticat")):
             raise LimitReached(text)
         raise NoAnswer(text or str(result.get("subtype")))
     if not isinstance(result.get("structured_output"), dict):

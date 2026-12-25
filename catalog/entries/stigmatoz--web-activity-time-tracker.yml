@@ -1,0 +1,76 @@
+schema_version: 1
+id: stigmatoz--web-activity-time-tracker
+name: Web Activity Time Tracker
+description: Browser extension that tracks time per website and blocks sites past a daily limit.
+category: time-tracking
+keywords: [time tracker, website blocker, screen time, pomodoro, productivity]
+stack: [vuejs, typescript]
+app_type: extension
+features:
+  - text: Counts seconds on the active tab's domain while the browser window is focused
+    evidence: [src/tracker.ts]
+  - text: Shows a block page once a site's daily time limit is reached
+    evidence: [src/functions/limit-list.ts, src/pages/Block.vue]
+  - text: Popup lists sites by time for today, all time, or a chosen date range
+    evidence: [src/pages/Popup.vue]
+  - text: Dashboard charts of today's usage by hour and by interval
+    evidence: [src/components/Dashboad.vue]
+  - text: Pomodoro timer with work and rest periods and end-of-period sounds
+    evidence: [src/functions/pomodoro.ts]
+  - text: Desktop notifications per site and a daily usage summary
+    evidence: [src/tracker.ts, src/jobs/daily-summary-notification.ts]
+  - text: CSV export for a date range; JSON backup and restore of tracked data
+    evidence: [src/components/GeneralSettings.vue]
+not_included: [Sync of data between devices, Grouping sites into categories, Password protection for limits]
+good_for: People who want to see and limit their own browsing time in Chrome or Edge.
+not_for: Teams needing shared reports, or tracking outside the browser.
+data_model: [Tab, TabDay, TimeInterval, Restriction, Notifications]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, ru, de, es, ja, zh-CN]
+size: {files: 118, loc: 7178, tokens: 80821}
+requires: [node 22]
+setup: [npx -y pnpm@8 install --no-frozen-lockfile]
+build: npx vite build --mode production
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/manifest.json, role: Manifest V3 definition and permissions}
+  - {path: src/background.ts, role: 'Service worker entry; starts tracker, jobs and pomodoro'}
+  - {path: src/tracker.ts, role: 'Per-second tracking loop, limit checks and badge text'}
+  - {path: src/pages, role: 'Popup, dashboard, block and welcome pages'}
+  - {path: src/components, role: 'Vue components for lists, charts and settings tabs'}
+  - {path: src/functions, role: 'Limits, notifications, pomodoro, summaries and CSV logic'}
+  - {path: src/storage, role: 'Local storage wrapper, setting keys and defaults'}
+  - {path: src/entity, role: 'Stored classes such as Tab, TimeInterval, Restriction'}
+  - {path: src/jobs, role: Alarm-driven daily summary and cleanup jobs}
+  - {path: src/_locales, role: Translation files per language}
+  - {path: vite.config.ts, role: Build setup and store ids per browser}
+customize:
+  - {what: 'Store name, description and English interface texts', where: src/_locales/en/messages.json}
+  - {what: 'Default settings for inactivity, pomodoro, notifications', where: src/storage/storage-params.ts}
+  - {what: Uninstall and changelog page addresses, where: src/background.ts}
+  - {what: Store ids used for review and support links, where: vite.config.ts}
+  - {what: 'Promo, donation and about panels of the original author', where: src/components}
+  - {what: 'In-page icons, logo and pomodoro sounds', where: src/assets}
+  - {what: Colors and dark theme styles, where: src/assets/css}
+  - {what: Block page layout and deferral button, where: src/pages/Block.vue}
+known_issues: ['Uninstall opens a page on webtracker.online, the original author''s site.', Daily cleanup of old time intervals splices by stale indexes and can remove the wrong entries.]
+source: https://github.com/Stigmatoz/web-activity-time-tracker
+commit: "5154b83f4143885270072d73abd50a3758396400"
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0f33750f9e330cdcaa8faa656ccc1fb742f571c53fd6b7bc5b636384e4836880"}
+copyright: Copyright (c) 2022 Alex Khrisanfov
+stars: 861
+last_upstream_commit: "2025-05-29"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

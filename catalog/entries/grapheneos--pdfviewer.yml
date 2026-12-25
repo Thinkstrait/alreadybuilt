@@ -1,0 +1,79 @@
+schema_version: 1
+id: grapheneos--pdfviewer
+name: PDF Viewer
+description: Android app for viewing PDF files without granting any permissions.
+category: document-management
+keywords: [pdf viewer, pdf reader, document viewer, open pdf, ebook, read documents]
+stack: [kotlin, android, jetpack-compose, pdf.js]
+app_type: mobile
+features:
+  - text: Opens a PDF from the system file picker
+    evidence: [app/src/main/java/app/grapheneos/pdfviewer/PdfViewerScreen.kt]
+  - text: Accepts application/pdf view intents from other apps
+    evidence: [app/src/main/AndroidManifest.xml]
+  - text: Renders pages to a canvas with a selectable text layer
+    evidence: [viewer/js/index.js]
+  - text: Asks for a password when a PDF is encrypted
+    evidence: [viewer/js/index.js]
+  - text: Previous, next, first, last and jump-to-page navigation
+    evidence: [app/src/main/java/app/grapheneos/pdfviewer/PdfViewerScreen.kt]
+  - text: Pinch zoom, zoom presets, custom zoom percentage, 90 degree rotation
+    evidence: [app/src/main/java/app/grapheneos/pdfviewer/PdfViewerScreen.kt]
+  - text: Reads the PDF outline and resolves entries to page numbers
+    evidence: [viewer/js/outline.js]
+  - text: Share and save-as for the open file
+    evidence: [app/src/main/java/app/grapheneos/pdfviewer/PdfViewerScreen.kt]
+not_included: [Text search, Printing, Annotations or form filling, Continuous multi-page scrolling]
+good_for: Reading PDFs on Android without permissions or network access
+not_for: Editing, annotating, signing or searching PDFs
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 52, loc: 6878, tokens: 102944}
+requires: [android sdk 35, node 24, debian packages openjdk-17-jdk-headless]
+setup: [npm ci --ignore-scripts]
+build: "./gradlew assembleDebug --no-daemon"
+run: null
+test: npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/main/java/app/grapheneos/pdfviewer/PdfViewerScreen.kt, role: 'Main Compose screen, WebView setup, toolbar, dialogs'}
+  - {path: app/src/main/java/app/grapheneos/pdfviewer/PdfViewer.kt, role: Activity; handles incoming view intent}
+  - {path: app/src/main/java/app/grapheneos/pdfviewer/viewModel/PdfViewModel.kt, role: 'Viewer state, outline, password, save-as'}
+  - {path: app/src/main/java/app/grapheneos/pdfviewer/PdfJsChannel.kt, role: JavaScript interface between WebView and app}
+  - {path: app/src/main/java/app/grapheneos/pdfviewer/GestureHelper.kt, role: 'Tap, fling and pinch detection'}
+  - {path: app/src/main/java/app/grapheneos/pdfviewer/outline, role: Outline parsing and screen}
+  - {path: app/src/main/java/app/grapheneos/pdfviewer/properties, role: Document metadata retrieval}
+  - {path: viewer/js/index.js, role: pdf.js loading and page rendering}
+  - {path: viewer/js/outline.js, role: Outline simplification}
+  - {path: process_static.js, role: Bundles viewer assets with esbuild into app assets}
+  - {path: app/build.gradle.kts, role: 'Android build config, SDK levels, signing'}
+  - {path: app/src/main/AndroidManifest.xml, role: Activity and PDF intent filter}
+customize:
+  - {what: App name and UI texts, where: app/src/main/res/values/strings.xml}
+  - {what: Colors and theme, where: app/src/main/java/app/grapheneos/pdfviewer/ui/Theme.kt}
+  - {what: 'Application id, version, signing', where: app/build.gradle.kts}
+  - {what: Zoom limits and max render pixels, where: app/src/main/java/app/grapheneos/pdfviewer/PdfJsChannel.kt}
+  - {what: 'Zoom presets, CSP, minimum WebView version', where: app/src/main/java/app/grapheneos/pdfviewer/PdfViewerScreen.kt}
+  - {what: Page background and text layer styles, where: viewer/css}
+  - {what: Launcher icon, where: app/src/main/res/drawable/ic_launcher_foreground.xml}
+  - {what: Page cache size and rendering, where: viewer/js/index.js}
+known_issues: ['Needs Android WebView 133 or newer, else shows an out-of-date screen.', "2 Maven packages have critical vulnerabilities.", pdf.js is bundled under its own license (PDFJS_LICENSE)., Signed release builds need keystore.properties in the root.]
+source: https://github.com/GrapheneOS/PdfViewer
+commit: "6f9fb8f8eb030f9e154a1f7065405da87da5c24a"
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "81d39490987f3318b76f192334aae21a05731c5648ba9717f08bd8449c951ffb"}
+copyright: Copyright © 2017-2025 GrapheneOS
+stars: 1089
+last_upstream_commit: "2026-12-24"
+verification: build
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

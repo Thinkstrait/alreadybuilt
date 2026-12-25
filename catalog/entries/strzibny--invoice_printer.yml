@@ -1,0 +1,80 @@
+schema_version: 1
+id: strzibny--invoice_printer
+name: InvoicePrinter
+description: Command line tool and HTTP server that render PDF invoices from JSON for developers.
+category: invoicing
+keywords: [invoice, pdf invoice, billing, receipt, faktura, invoice generator]
+stack: [ruby, prawn, roda]
+app_type: cli
+features:
+  - text: CLI builds a PDF invoice from JSON
+    evidence: [bin/invoice_printer]
+  - text: POST /render returns the PDF as base64
+    evidence: [lib/invoice_printer/server.rb]
+  - text: POST /print saves the PDF to a server path
+    evidence: [lib/invoice_printer/server.rb]
+  - text: Letter and A4 page sizes
+    evidence: [lib/invoice_printer/pdf_document.rb]
+  - text: Items table omits columns without data
+    evidence: [lib/invoice_printer/pdf_document.rb]
+  - text: Label overrides with optional sublabels
+    evidence: [lib/invoice_printer/pdf_document.rb]
+  - text: Logo, stamp, QR and background images
+    evidence: [lib/invoice_printer/pdf_document.rb]
+  - text: Built-in fonts opensans, overpass, roboto
+    evidence: [lib/invoice_printer/fonts.rb]
+not_included: [Calculation of totals or taxes, Money or date formatting, Storage of invoices or customers, Authentication on the server, Sending invoices by email]
+good_for: Generating invoice PDFs from data another system already computed
+not_for: Full invoicing with clients, numbering, totals or a user interface
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 34, loc: 3011, tokens: 35162}
+requires: [ruby 3.4, debian packages imagemagick, debian packages libmagickwand-dev]
+setup: [bundle install]
+build: null
+run: bundle exec ruby -Ilib bin/invoice_printer --help
+test: null
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: invoice.json, purpose: Sample invoice data for the command line example.}
+structure:
+  - {path: bin/invoice_printer, role: Command line entry point}
+  - {path: bin/invoice_printer_server, role: Starts the HTTP server}
+  - {path: lib/invoice_printer.rb, role: 'Public print and render functions, file path check'}
+  - {path: lib/invoice_printer/pdf_document.rb, role: PDF layout and default labels}
+  - {path: lib/invoice_printer/document.rb, role: Invoice data object with JSON conversion}
+  - {path: lib/invoice_printer/document/item.rb, role: Line item data object}
+  - {path: lib/invoice_printer/server.rb, role: Roda routes /print and /render}
+  - {path: lib/invoice_printer/fonts.rb, role: Maps built-in font names to font files}
+  - {path: assets/fonts, role: Bundled font files}
+  - {path: examples, role: Example scripts and their PDF output}
+  - {path: test, role: Minitest tests}
+  - {path: Dockerfile, role: Container image for the server}
+customize:
+  - {what: Default label texts, where: lib/invoice_printer/pdf_document.rb}
+  - {what: 'Page layout, box positions and colors', where: lib/invoice_printer/pdf_document.rb}
+  - {what: Invoice fields, where: lib/invoice_printer/document.rb}
+  - {what: Line item fields, where: lib/invoice_printer/document/item.rb}
+  - {what: Server routes, where: lib/invoice_printer/server.rb}
+  - {what: 'File path rule (allowed_path?)', where: lib/invoice_printer.rb}
+  - {what: Built-in fonts, where: lib/invoice_printer/fonts.rb}
+  - {what: Server port and gem version in the image, where: Dockerfile}
+known_issues: ['Bundled fonts are under Apache-2.0 and OFL-1.1, not MIT.', 'Dockerfile installs gem 2.4.0 from RubyGems, not the local 2.5.0 code.', Server has no auth; /print writes to any path without '..'., QR image must be PNG.]
+source: https://github.com/strzibny/invoice_printer
+commit: "511e891d8a77d582ea2e5ec39e50f4aa32e76e8f"
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: "01ed06989b47d15be8081922b889789cac3ad324314736586e194f67a5365eba"}
+copyright: Copyright (c) 2015-2019 Josef Strzibny
+stars: 976
+last_upstream_commit: "2026-05-06"
+verification: run
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

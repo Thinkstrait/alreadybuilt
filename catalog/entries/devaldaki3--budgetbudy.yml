@@ -1,0 +1,76 @@
+schema_version: 1
+id: devaldaki3--budgetbudy
+name: BudgetBudy
+description: Offline Android app for logging personal spending and a give/get ledger per contact.
+category: expense-tracking
+keywords: [expense tracker, spending, khatabook, debt ledger, budget, money lent]
+stack: [flutter, dart, sqlite]
+app_type: mobile
+features:
+  - text: Add spending with title, amount, date and category
+    evidence: [lib/screens/new_transaction.dart]
+  - text: Daily, weekly, monthly and yearly spending tabs with totals
+    evidence: [lib/screens/home_screen.dart]
+  - text: Pie chart of spending by category
+    evidence: [lib/models/pie_data.dart, lib/screens/statistics/pie_chart.dart]
+  - text: Bar chart of the last seven days of spending
+    evidence: [lib/screens/statistics/weekly_stats.dart]
+  - text: Add parties and record gave or got amounts per party
+    evidence: [lib/screens/party_profile_screen.dart, lib/screens/add_party_screen.dart]
+  - text: Party list with balances and give/get totals
+    evidence: [lib/screens/party_list_screen.dart]
+  - text: Edit or delete a ledger entry
+    evidence: [lib/screens/transaction_detail_screen.dart]
+not_included: [Editing a spending entry, Income or budget limits, Cloud backup or sync, CSV or PDF export, iOS project files, Sign-in or app lock]
+good_for: One person in India tracking daily expenses and informal lending on an Android phone
+not_for: Multi-user or multi-device use, business accounting, or non-rupee currencies
+data_model: [Transaction, Party, TransactionModel]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 32, loc: 3830, tokens: 49824}
+requires: [flutter 3.24.5]
+setup: [flutter pub get]
+build: flutter build apk --debug
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: lib/main.dart, role: 'Entry point, theme and named routes'}
+  - {path: lib/models/transaction.dart, role: Spending model and provider with period filters}
+  - {path: lib/DBhelp/dbhelper.dart, role: SQLite helper for spendings.db}
+  - {path: lib/database/db_helper.dart, role: SQLite helper for khatabook.db parties and entries}
+  - {path: lib/screens/home_screen.dart, role: Home screen with four period tabs}
+  - {path: lib/screens/transactions, role: 'Daily, weekly, monthly and yearly spending views'}
+  - {path: lib/screens/statistics, role: Pie and bar chart widgets}
+  - {path: lib/screens/party_list_screen.dart, role: Ledger party list with totals}
+  - {path: lib/screens/party_profile_screen.dart, role: 'Party detail, entries, edit and delete party'}
+  - {path: lib/widgets, role: 'Drawer, list items and chart helper widgets'}
+  - {path: android/app/build.gradle, role: Android build settings and application id}
+customize:
+  - {what: Spending categories, where: lib/constants/categories.dart}
+  - {what: 'MaterialApp title, theme seed color and font family', where: lib/main.dart}
+  - {what: Contact email and drawer entries, where: lib/widgets/app_drawer.dart}
+  - {what: Phone validation and +91 prefix on the add-party form, where: lib/screens/add_party_screen.dart}
+  - {what: Rupee symbol in screen and widget texts, where: lib}
+  - {what: Ledger tables and balance query, where: lib/database/db_helper.dart}
+  - {what: Application id and release signing, where: android/app/build.gradle}
+  - {what: App icon and bundled fonts, where: pubspec.yaml}
+known_issues: ['No PRAGMA foreign_keys is set, so deleting a party may leave its entries stored.', 'Party list query uses NULLS LAST, which needs SQLite 3.30 or newer; it may fail on older Android versions.', Rupee sign and Indian phone number rules are hard-coded.]
+source: https://github.com/devaldaki3/BudgetBudy
+commit: "928602bcee05a1f8ea4431452971f4367e048f9c"
+main_language: dart
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: bf473df0323553576402f47abc6a7bdbb5fdfe26fdef3068c69200ba89a56785}
+copyright: Copyright (c) 2026 devaldaki3
+stars: 104
+last_upstream_commit: "2026-01-16"
+verification: build
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}
