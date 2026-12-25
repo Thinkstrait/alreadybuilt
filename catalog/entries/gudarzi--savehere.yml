@@ -1,0 +1,71 @@
+schema_version: 1
+id: gudarzi--savehere
+name: SaveHere
+description: Self-hosted web download manager that saves files from direct links and video sites onto a server.
+category: file-sharing
+keywords: [download manager, video downloader, remote download, media converter, file manager]
+stack: [c#, blazor, aspnet-core, sqlite]
+app_type: web
+features:
+  - text: HTTP download queue; resume and speed limit apply to single-connection downloads only
+    evidence: [SaveHere/SaveHere/Services/DownloadQueueService.cs]
+  - text: Video and audio downloads through yt-dlp with quality and subtitle options
+    evidence: [SaveHere/SaveHere/Services/YtdlpService.cs]
+  - text: Media conversion to another format by running ffmpeg
+    evidence: [SaveHere/SaveHere/Services/MediaConversionService.cs]
+  - text: File browser to rename, delete, play and download saved files
+    evidence: [SaveHere/SaveHere/Components/Utility/FileManager.razor]
+  - text: Admin page to enable or disable user accounts
+    evidence: [SaveHere/SaveHere/Services/UserManagementService.cs]
+  - text: Installs and runs a WARP Plus proxy process on the server
+    evidence: [SaveHere/SaveHere/Services/WarpPlusService.cs]
+not_included: [Torrent downloads, Scheduled downloads, Email sending, Per-user download queues]
+good_for: Individuals or small groups wanting a self-hosted server that fetches files and media
+not_for: Public hosting with untrusted users; download queues are shared between accounts
+data_model: [FileDownloadQueueItem, YoutubeDownloadQueueItem, ApplicationUser, RegistrationSettings]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 140, loc: 13590, tokens: 206886}
+requires: [dotnet sdk 8.0, debian packages ffmpeg]
+setup: [dotnet restore SaveHere/SaveHere/SaveHere.csproj, dotnet restore SaveHere/SaveHere.Tests/SaveHere.Tests.csproj]
+build: dotnet build SaveHere/SaveHere/SaveHere.csproj -c Release --no-restore
+run: dotnet run --project SaveHere/SaveHere/SaveHere.csproj -c Release --no-build --no-launch-profile --urls=http://localhost:8080
+test: null
+port: 8080
+open: /
+env_required: [ASPNETCORE_ENVIRONMENT]
+config_files: []
+structure:
+  - {path: SaveHere/SaveHere/Program.cs, role: 'Startup, service registration, identity and endpoint mapping'}
+  - {path: SaveHere/SaveHere/Services, role: 'Download, yt-dlp, conversion, proxy and user services'}
+  - {path: SaveHere/SaveHere/Components/Download, role: Direct link and video/audio download screens}
+  - {path: SaveHere/SaveHere/Components/Utility, role: 'File manager, media converter, proxy and link resolver UI'}
+  - {path: SaveHere/SaveHere/Components/Account, role: 'Login, registration and account management pages'}
+  - {path: SaveHere/SaveHere/Endpoints, role: 'File download, streaming and supported-sites endpoints'}
+  - {path: SaveHere/SaveHere/Models, role: 'Entities, enums and the EF Core database context'}
+  - {path: SaveHere/SaveHere/Migrations, role: EF Core migrations for the SQLite database}
+  - {path: SaveHere/SaveHere.Tests, role: xUnit tests for the services}
+  - {path: SaveHere/SaveHere/Dockerfile, role: Container image build with ffmpeg installed}
+customize:
+  - {what: Navigation menu entries, where: SaveHere/SaveHere/Components/Layout/NavMenu.razor}
+  - {what: Home page cards and texts, where: SaveHere/SaveHere/Components/Pages/Home.razor}
+  - {what: Database location and password rules, where: SaveHere/SaveHere/Program.cs}
+  - {what: Video quality presets and subtitle languages, where: SaveHere/SaveHere/Components/Download/DownloadVideoAudio.razor}
+  - {what: Default admin account name and password generation, where: SaveHere/SaveHere/Services/InitialSetupService.cs}
+  - {what: Styles, where: SaveHere/SaveHere/wwwroot/style.css}
+known_issues: [Login page shows the default admin username and password until the password is changed., The SignalR progress hub at /DownloadProgressHub has no authorization., Needs internet access to fetch yt-dlp and WARP Plus binaries at runtime.]
+source: https://github.com/gudarzi/SaveHere
+commit: "444f1364c6ee85d5190b7609f740027ef0c70bf0"
+main_language: c#
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 117
+last_upstream_commit: "2026-01-26"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

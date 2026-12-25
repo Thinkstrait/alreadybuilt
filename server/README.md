@@ -1,7 +1,7 @@
 # MCP server
 
 Searches the catalog and copies one application into a folder. Runs on the user's machine over stdio. Search needs no network,
-no query leaves the machine, and there is no telemetry. The catalog updates itself, see below. See section 7 of the [specification](../docs/SPEC.md), and D15 to D18, D22 and D24 in the
+no query leaves the machine, and there is no telemetry. The catalog updates itself, see below. See section 7 of the [specification](../docs/SPEC.md), and D15 to D18, D22 and D25 in the
 [decisions](../docs/DECISIONS.md).
 
 Needs Node.js 22.16 or later, or 24 or later, and git for `use_app`.

@@ -1,0 +1,102 @@
+{
+ "category": "crm",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mrxujiang--flowcrm",
+  "backing_services": [],
+  "size": {
+   "files": 58,
+   "loc": 4510,
+   "tokens": 50737
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm --prefix source install",
+   "npm --prefix source/backend install",
+   "npm --prefix source/frontend install"
+  ],
+  "build": null,
+  "run": "npm --prefix source/backend run start & npm --prefix source/frontend run dev -- --host 0.0.0.0",
+  "test": "npm --prefix source/backend test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/MrXujiang/FlowCRM",
+  "commit": "73f23ab62a874863030c7b01f0f6b35ee95cbaf0",
+  "main_language": "vue",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4095a33e677f0489f287c153ac188f8c298e921e3a16501d76c1176daabe5d7f"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 徐小夕",
+  "stars": 47,
+  "last_upstream_commit": "2026-01-08",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete CRM with a NestJS backend and Vue frontend that stores data in JSON files and needs no external services.",
+  "category": "crm",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm --prefix source install",
+   "npm --prefix source/backend install",
+   "npm --prefix source/frontend install"
+  ],
+  "build": null,
+  "run": "npm --prefix source/backend run start & npm --prefix source/frontend run dev -- --host 0.0.0.0",
+  "test": "npm --prefix source/backend test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/login",
+  "title": "NO-CRM 轻量级客户管理系统",
+  "elements": 5
+ },
+ "page_text": "CRM\nNO-CRM\n\n客户管理系统\n\n✓\n客户信息管理\n✓\n销售线索跟进\n✓\n任务提醒功能\n✓\n团队协作工具\n欢迎回来\n\n轻量级CRM，快速管理客户和销售机会\n\n登录\n注册\n邮箱\n密码\n登录",
+ "attempts": 1,
+ "usage": {
+  "input": 14474,
+  "output": 1321,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04216
+ }
+}

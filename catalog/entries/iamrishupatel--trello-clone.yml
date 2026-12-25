@@ -1,0 +1,72 @@
+schema_version: 1
+id: iamrishupatel--trello-clone
+name: Krello
+description: Trello-style kanban board for teams with tasks, labels, comments and public or private boards.
+category: kanban
+keywords: [kanban, task board, trello clone, project management, team tasks]
+stack: [svelte, sveltekit, typescript, appwrite]
+app_type: web
+features:
+  - text: Drag task cards between status columns
+    evidence: [src/lib/components/KanbanBoard/Column.component.svelte]
+  - text: Create tasks with cover image, priority and labels
+    evidence: [src/lib/api/appwrite/tasks.api.ts]
+  - text: Public and private boards; owner invites members by email
+    evidence: [src/lib/api/appwrite/boards.api.ts]
+  - text: Rich-text task comments with edit and delete
+    evidence: [src/lib/api/appwrite/comments.api.ts]
+  - text: Task changes appear live on the open board
+    evidence: ['src/routes/board/[boardId]/+page.svelte']
+  - text: Sign up, login, guest session and password reset
+    evidence: [src/lib/api/appwrite/auth.ts]
+not_included: [Due dates, Assigning tasks to members, Deleting boards or tasks, Creating or renaming columns, Social login]
+good_for: Small teams wanting a simple shared task board on their own Appwrite project
+not_for: Projects needing due dates, assignees, custom columns or no Appwrite
+data_model: [board, task, comment, label, status, user]
+auth: [email-password, other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 119, loc: 6276, tokens: 73305}
+requires: [node 18]
+setup: [npx -y pnpm@8 install --frozen-lockfile]
+build: null
+run: npm run dev -- --host 0.0.0.0
+test: npm run test:unit:once
+port: 3000
+open: /landing
+env_required: []
+config_files:
+  - {path: ".env.local", purpose: Appwrite settings with placeholder values; replace with a real Appwrite project to use accounts and boards.}
+structure:
+  - {path: src/routes, role: 'Pages: board list, board, auth, profile, landing'}
+  - {path: 'src/routes/board/[boardId]/+page.svelte', role: Board page with kanban columns and realtime subscription}
+  - {path: src/lib/api/appwrite, role: 'Appwrite calls for auth, boards, tasks, comments, labels'}
+  - {path: src/lib/components, role: 'UI components for boards, tasks, comments, auth, landing'}
+  - {path: src/lib/store, role: 'Svelte stores for auth, boards and kanban state'}
+  - {path: src/lib/constants, role: 'Env IDs, routes, texts, priorities, label colors'}
+  - {path: src/lib/validations, role: Yup form schemas}
+  - {path: src/lib/transformers, role: Map Appwrite documents to app types}
+  - {path: ".env.example", role: 'Required Appwrite endpoint, project, bucket and collection IDs'}
+customize:
+  - {what: 'Landing page features, FAQ and task priorities', where: src/lib/constants/app.constans.ts}
+  - {what: 'Login, register and default board description texts', where: src/lib/constants/text.constants.ts}
+  - {what: Primary color palette, where: tailwind.config.cjs}
+  - {what: Logos, where: src/lib/logos}
+  - {what: 'Template of Appwrite IDs, to be copied to .env.local', where: ".env.example"}
+  - {what: Form validation rules and length limits, where: src/lib/validations}
+  - {what: Board privacy and team permission rules, where: src/lib/api/appwrite/boards.api.ts}
+known_issues: ['Needs an Appwrite project (cloud or self-hosted) with collections, buckets and status rows created by hand.', 'Loads Quill, highlight.js and fonts from other sites; the rich-text editor needs internet.', Public boards and guest comments get update permission for anyone., 'Boards, users and tasks are fetched 100 at most, no paging.', "1 package with a critical vulnerability."]
+source: https://github.com/iamrishupatel/trello-clone
+commit: df6437bc939e2780f500be4a3712b99aba454cfa
+main_language: svelte
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "38cf97e6750e716148894e320adcce59f9004f134d12251ca18f0a876f841be4"}
+copyright: Copyright (c) 2023 Rishu Patel
+stars: 40
+last_upstream_commit: "2025-06-07"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

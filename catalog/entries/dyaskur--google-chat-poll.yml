@@ -1,0 +1,75 @@
+schema_version: 1
+id: dyaskur--google-chat-poll
+name: Absolute Poll
+description: Google Chat bot that lets members of a space create polls, vote and close them inside chat messages.
+category: polls-voting
+keywords: [poll, vote, survey, team decision, chat poll, ballot]
+stack: [typescript, nodejs, google-cloud-functions]
+app_type: bot
+features:
+  - text: /poll command opens a poll form prefilled from its arguments
+    evidence: [src/handlers/CommandHandler.ts]
+  - text: Mentioning the bot with a question and answers posts a poll
+    evidence: [src/handlers/MessageHandler.ts]
+  - text: Per-user vote limit and optional anonymous voting
+    evidence: [src/helpers/vote.ts]
+  - text: Dialog to add an option to an existing poll
+    evidence: [src/handlers/ActionHandler.ts]
+  - text: Manual close by the creator only or by anyone
+    evidence: [src/handlers/ActionHandler.ts]
+  - text: Scheduled auto-close and reminder through Cloud Tasks
+    evidence: [src/helpers/task.ts, src/handlers/TaskHandler.ts]
+  - text: Poll state kept as JSON in the chat message card
+    evidence: [src/cards/PollCard.ts]
+not_included: [Database storage of polls, Duplicating a poll, 'Deleting a poll, or editing its topic or existing options', Export of results, Scheduling a poll to start later]
+good_for: Google Workspace teams wanting quick polls in Chat spaces, hosted on their own Google Cloud project.
+not_for: Standalone web surveys or chat platforms other than Google Chat.
+data_model: [PollState, Voter]
+auth: [none]
+external_services: [Google Chat API, Google Cloud Tasks]
+backing_services: []
+ui_languages: [en]
+size: {files: 50, loc: 4098, tokens: 53966}
+requires: [node 22]
+setup: [npx --yes yarn@1.22.22 install --frozen-lockfile]
+build: npm run build
+run: npm start
+test: npm test
+port: 8080
+open: POST /
+env_required: []
+config_files: []
+structure:
+  - {path: src/index.ts, role: HTTP entry point that routes Chat events and task callbacks}
+  - {path: src/handlers/ActionHandler.ts, role: Handles card button and form actions}
+  - {path: src/handlers/CommandHandler.ts, role: Handles the /poll slash command}
+  - {path: src/handlers/MessageHandler.ts, role: Handles bot mentions and help messages}
+  - {path: src/handlers/TaskHandler.ts, role: Runs scheduled close and reminder tasks}
+  - {path: src/cards, role: 'Builders for the poll card, forms and dialogs'}
+  - {path: src/helpers/state.ts, role: Reads poll state from cards and form inputs}
+  - {path: src/helpers/vote.ts, role: Vote saving rules and progress bar text}
+  - {path: src/helpers/task.ts, role: Creates Cloud Tasks for auto-close and reminder}
+  - {path: src/helpers/api.ts, role: Google Chat API calls with default service account}
+  - {path: tests, role: Jest tests and sample card JSON}
+customize:
+  - {what: Maximum options per poll and icon URLs, where: src/config/default.ts}
+  - {what: 'Help and greeting texts, link buttons', where: src/helpers/helper.ts}
+  - {what: New poll form fields and vote limit choices, where: src/cards/NewPollFormCard.ts}
+  - {what: Poll card layout and labels, where: src/cards/PollCard.ts}
+  - {what: 'Template of region, project and queue keys for .env.yaml', where: ".env.yaml.example"}
+  - {what: Reminder lead time and task callback URL, where: src/helpers/task.ts}
+  - {what: Bot name in the default reply text, where: src/index.ts}
+known_issues: [Endpoint does not verify that requests come from Google Chat; anyone can POST events., 'Auto-close needs a Cloud Tasks queue and GCP_PROJECT, QUEUE_NAME, FUNCTION_REGION; else it throws.', "4 packages with critical vulnerabilities.", Poll size is capped by chat message limits.]
+source: https://github.com/dyaskur/google-chat-poll
+commit: "2c19359b531608b0921714505b78f7abaa419cb9"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: licence.md, sha256: "455170016279491babbeae2576c07eb4bd05279471ba41e1012e77e24a27aa18"}
+copyright: Copyright (c) Muhammad Dyas Yaskur
+stars: 136
+last_upstream_commit: "2026-04-19"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 4, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

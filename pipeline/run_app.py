@@ -137,12 +137,12 @@ def versions(recipe):
     if recipe["node"] and image != "node":
         result.append(f"node {recipe['node']}")
     if recipe["packages"]:
-        text = "debian packages"
+        text = "apt"
         for name in sorted(recipe["packages"]):
-            if len(text) + len(name) + 1 > 40:
+            if text != "apt" and len(text) + len(name) + 1 > 40:
                 result.append(text)
-                text = "debian packages"
-            text += f" {name}"
+                text = "apt"
+            text = f"{text} {name}" if len(name) <= 36 else name[:40]
         result.append(text)
     return result[:8]
 

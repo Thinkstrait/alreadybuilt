@@ -1,0 +1,101 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "bintangtimurlangit--shopee-mcp",
+  "backing_services": [],
+  "size": {
+   "files": 34,
+   "loc": 8266,
+   "tokens": 125849
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "node build/cli.js --help",
+  "test": "npm run test:unit",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "mcp-requests.jsonl",
+    "purpose": "Sample MCP requests that initialize the server and list its tools."
+   }
+  ],
+  "source": "https://github.com/bintangtimurlangit/shopee-mcp",
+  "commit": "72922266178202998940aeacdae792e5188a72a7",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "701b7eb90bdd6fcc7f36e2802daf5a7b7f56dc7e058ed692285e6c4be1732d9f"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Bintang Timurlangit",
+  "stars": 45,
+  "last_upstream_commit": "2026-12-11",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/proxy-addr GHSA-jqcg-44mw-7w3h",
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server that an MCP client can start and use, and only the live Shopee tools need a Shopee account.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "mcp-requests.jsonl",
+    "content": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"demo\",\"version\":\"1.0\"}}}\n{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}\n{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}\n",
+    "purpose": "Sample MCP requests that initialize the server and list its tools."
+   }
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "node build/cli.js --help",
+  "test": "npm run test:unit",
+  "example": "(cat mcp-requests.jsonl; sleep 5) | node build/cli.js",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "shopee-mcp 0.4.0: an MCP server for exploring Shopee through your own logged-in browser.\n\nUsage:\n  shopee-mcp            Start the MCP server over stdio (your MCP client runs this)\n  shopee-mcp install    Download the CloakBrowser browser now, instead of on first use\n                        (add --prune to delete old browser builds a previous version left behind)\n  shopee-mcp login      Open a browser window and sign in to Shopee once\n  shopee-mcp doctor     Check your setup (add --login to also check the saved session)\n  shopee-mcp --help     Show this help\n  shopee-mcp --version  Print the version\n\nNot installed globally? Run any command as: npx -y @bintangtimurlangit/shopee-mcp <command>\nWith an MCP client running, ask your agent to log in instead: it uses the server's own window.\n",
+  "example_output": "fo.\",\"inputSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"shopId\":{\"type\":\"string\",\"pattern\":\"^\\\\d+$\",\"description\":\"Numeric shop ID\"},\"page\":{\"default\":1,\"description\":\"Page number (default: 1)\",\"type\":\"integer\",\"minimum\":1,\"maximum\":9007199254740991},\"limit\":{\"default\":20,\"description\":\"Max results to show from the page, 1-60 (default: 20)\",\"type\":\"integer\",\"minimum\":1,\"maximum\":60},\"sort\":{\"default\":\"popular\",\"description\":\"Sort order (default: popular)\",\"type\":\"string\",\"enum\":[\"popular\",\"newest\",\"top_sales\",\"price_low\",\"price_high\"]}},\"required\":[\"shopId\"]},\"annotations\":{\"readOnlyHint\":true,\"idempotentHint\":true,\"openWorldHint\":true},\"execution\":{\"taskSupport\":\"forbidden\"}},{\"name\":\"get_flash_sale\",\"description\":\"Show Shopee's current Flash Sale: the session's time window, the upcoming sessions, and the deals with flash price, original price, discount, how much of the flash stock is sold, and product URLs. A higher `limit` takes longer, because deals load as the page scrolls.\",\"inputSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"limit\":{\"default\":20,\"description\":\"Max deals to list, 1-60 (default: 20)\",\"type\":\"integer\",\"minimum\":1,\"maximum\":60}}},\"annotations\":{\"readOnlyHint\":true,\"idempotentHint\":false,\"openWorldHint\":true},\"execution\":{\"taskSupport\":\"forbidden\"}},{\"name\":\"check_login_status\",\"description\":\"Check whether the saved browser session is signed in to Shopee. It reads the session cookie and loads no Shopee page, so it is the quickest way to confirm setup. If it reports signed out, call `login`.\",\"inputSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{}},\"annotations\":{\"readOnlyHint\":true,\"idempotentHint\":true,\"openWorldHint\":false},\"execution\":{\"taskSupport\":\"forbidden\"}},{\"name\":\"login\",\"description\":\"Sign in to shopee.co.id. Opens Shopee's login page in the browser window this server already has open, then waits while the user signs in there (password, OTP, captcha). Before calling, tell the user to switch to that browser window. Returns as soon as the login is detected, and turns on the account tools. If already logged in, it returns at once. After the user has solved a captcha, call it to check that Shopee loads again, which ends the anti-bot pause.\",\"inputSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"timeout_seconds\":{\"default\":300,\"description\":\"How long to wait for the user to finish signing in (default 300).\",\"type\":\"integer\",\"minimum\":10,\"maximum\":1800}}},\"annotations\":{\"readOnlyHint\":false,\"destructiveHint\":false,\"idempotentHint\":true,\"openWorldHint\":true},\"execution\":{\"taskSupport\":\"forbidden\"}}]},\"jsonrpc\":\"2.0\",\"id\":2}\n[cloakbrowser] Primary download failed (fetch failed), trying GitHub Releases...\n[cloakbrowser] Downloading from https://github.com/CloakHQ/cloakbrowser/releases/download/chromium-v146.0.7680.177.5/cloakbrowser-linux-x64.tar.gz\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 27443,
+  "output": 2509,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07998
+ }
+}

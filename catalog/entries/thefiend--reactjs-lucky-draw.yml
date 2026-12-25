@@ -1,0 +1,78 @@
+schema_version: 1
+id: thefiend--reactjs-lucky-draw
+name: Lucky Draw Simulator
+description: Web page that picks random winners from a pasted list of names, for raffles and giveaways.
+category: giveaway-contest
+keywords: [lucky draw, raffle, name picker, random winner, giveaway, contest]
+stack: [javascript, react]
+app_type: web
+features:
+  - text: Paste items one per line and draw one at random with confetti
+    evidence: [src/pages/home/Home.js]
+  - text: "3-second text animation before the result, can be skipped"
+    evidence: [src/pages/home/Home.js]
+  - text: Option to remove drawn items from later draws
+    evidence: [src/pages/home/Home.js]
+  - text: List of previously drawn items
+    evidence: [src/pages/home/Home.js]
+  - text: FAQ page with fixed questions and answers
+    evidence: [src/pages/faq/Faq.js]
+  - text: Sponsor logo grid from a fixed list
+    evidence: [src/components/SponsorsSection/index.jsx]
+  - text: Listing page showing three price tiers; checkout links are placeholders
+    evidence: [src/pages/list/List.js]
+  - text: Build step prerenders three routes to static HTML
+    evidence: [scripts/prerender.js]
+not_included: [Saving lists or results, Import or export of names, Several winners in one click, Weighted entries, User accounts]
+good_for: One-off raffles and prize draws shown on a shared screen
+not_for: Regulated or audited draws that need stored records
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 45, loc: 2815, tokens: 42765}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm start
+test: npm test -- --watchAll=false
+port: 3000
+open: /
+env_required: [PUPPETEER_SKIP_DOWNLOAD, BROWSER]
+config_files: []
+structure:
+  - {path: src/pages/home/Home.js, role: 'Draw logic, state and home page text'}
+  - {path: src/components/DrawForm/index.jsx, role: Item list form and draw options}
+  - {path: src/pages/list/List.js, role: Paid listing page with price tiers}
+  - {path: src/pages/faq/Faq.js, role: FAQ page}
+  - {path: src/components/FaqSection/index.jsx, role: FAQ questions and answers}
+  - {path: src/pages/Json-ld.js, role: Structured data for search engines}
+  - {path: src/constants.js, role: 'App name, navigation items and sponsor list'}
+  - {path: src/SiteWrapper.jsx, role: 'Shared header, navigation and footer layout'}
+  - {path: src/App.js, role: Route definitions}
+  - {path: public/index.html, role: HTML shell with meta tags and third-party scripts}
+  - {path: scripts/prerender.js, role: Post-build static rendering of routes}
+  - {path: netlify.toml, role: Netlify deploy settings}
+customize:
+  - {what: Navigation items and sponsor list, where: src/constants.js}
+  - {what: Analytics and ad script IDs, where: public/index.html}
+  - {what: Listing prices and Stripe payment links, where: src/pages/list/List.js}
+  - {what: Home page copy and draw rules, where: src/pages/home/Home.js}
+  - {what: FAQ text, where: src/components/FaqSection/index.jsx}
+  - {what: Structured data for search engines, where: src/pages/Json-ld.js}
+  - {what: Footer copyright and credits, where: src/components/Copyright.jsx}
+known_issues: [Stripe links on the listing page are placeholders., Uses Math.random; the FAQ text claims a cryptographic generator., Draw is disabled when one item remains., Blank lines count as items., "4 packages with critical vulnerabilities.", index.html carries the original site's analytics and ad IDs., Sponsor image JKRoof.png is missing; the file is jkroof.png.]
+source: https://github.com/thefiend/reactjs-lucky-draw
+commit: "3160b31636d89002e19dde2c70c640fb93a3d446"
+main_language: javascript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c1b9df1275e769f3dbab000d1e457a2d4b0f28eb5da6c77e48dc37eeba202ed7}
+copyright: null
+stars: 28
+last_upstream_commit: "2026-09-20"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 4, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

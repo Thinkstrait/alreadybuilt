@@ -1,0 +1,64 @@
+schema_version: 1
+id: tsoding--mine
+name: Terminal Minesweeper
+description: Minesweeper game played in a Unix terminal with the keyboard, with a separate program that solves it automatically.
+category: game
+keywords: [minesweeper, terminal game, puzzle, mines, auto solver]
+stack: [pascal, c]
+app_type: game
+features:
+  - text: "10x10 text minefield with a cursor moved by w/a/s/d"
+    evidence: [mine.pas]
+  - text: Space opens a cell; open cells show the number of neighbouring bombs
+    evidence: [mine.pas]
+  - text: f flags or unflags a closed cell
+    evidence: [mine.pas]
+  - text: Bombs are placed on first open, never on or next to the cursor cell
+    evidence: [mine.pas]
+  - text: Win and loss messages with a restart prompt
+    evidence: [mine.pas]
+  - text: Debug build adds a p key to peek behind closed cells
+    evidence: [mine.pas]
+  - text: Solver starts the game as a child process and plays it by sending keys
+    evidence: [agent.c]
+not_included: [Setting board size or bomb percentage at run time, Timer or score, Saved games or high scores, Mouse input, Difficulty levels]
+good_for: Playing minesweeper in a Unix terminal, or as a base for a small text game or solver experiment.
+not_for: Graphical or browser play, Windows users, or multiplayer.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 2, loc: 908, tokens: 11795}
+requires: [gcc 14, debian packages fpc]
+setup: []
+build: fpc ./mine.pas
+run: "./mine"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: mine.pas, role: 'The game: field logic, display, keyboard loop'}
+  - {path: agent.c, role: Automatic solver that drives the game through pipes}
+  - {path: README.md, role: Build commands and key controls}
+customize:
+  - {what: 'Board rows, columns and bomb percentage constants', where: mine.pas}
+  - {what: Key bindings in the main loop, where: mine.pas}
+  - {what: Cell symbols and prompt texts, where: mine.pas}
+  - {what: 'Solver board size, expected symbols and rules', where: agent.c}
+known_issues: [A comment in the source says the terminal setup does not work on Windows., Ctrl+C is not handled as a quit request., 'Solver expects a 10x10 board, guesses randomly when no simple rule applies, and can leave the game process behind on abort.']
+source: https://github.com/tsoding/mine
+commit: b05f655a645a32325268b4a08fb1bc369256c5a1
+main_language: c
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8435a0b2d62a60a687bfb98544374fa3b7600c02c79e63a56a0fe48bd1731adc"}
+copyright: Copyright 2022 Alexey Kutepov
+stars: 94
+last_upstream_commit: "2026-05-03"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

@@ -1,0 +1,78 @@
+schema_version: 1
+id: justlinuxnoob--hush
+name: Hush
+description: Desktop app that finds bulk-mail senders in Gmail and unsubscribes from or blocks chosen ones.
+category: email-client
+keywords: [unsubscribe, newsletters, gmail cleanup, block senders, inbox cleaner]
+stack: [rust, tauri, react, typescript, sqlite]
+app_type: desktop
+features:
+  - text: Google sign-in via system browser, loopback redirect and PKCE
+    evidence: [src-tauri/src/auth.rs]
+  - text: Scans Gmail message metadata and groups it by sender
+    evidence: [src-tauri/src/scan.rs, src-tauri/src/store.rs]
+  - text: Sends one-click unsubscribe requests for chosen senders
+    evidence: [src-tauri/src/unsub.rs]
+  - text: Creates Gmail filters that archive or trash a sender's future mail
+    evidence: [src-tauri/src/unsub.rs]
+  - text: Archives or trashes old bulk mail of chosen senders
+    evidence: [src-tauri/src/commands.rs]
+  - text: Lists Gmail filters and removes its own, optionally restoring mail
+    evidence: [src-tauri/src/filters.rs]
+  - text: Flags senders whose mail looks transactional
+    evidence: [src-tauri/src/heuristics.rs]
+  - text: Never-touch list that keeps senders out of runs
+    evidence: [src-tauri/src/commands.rs]
+not_included: [Mail providers other than Gmail, Permanent deletion of mail, Scheduled or background runs, Interface translations; English only]
+good_for: People who want to clear newsletters from one Gmail account on their own computer
+not_for: Non-Gmail mailboxes, teams, or users unwilling to create a Google Cloud project
+data_model: [messages, never_touch, outcomes]
+auth: [oauth]
+external_services: [Google Cloud OAuth client with Gmail API]
+backing_services: []
+ui_languages: [en]
+size: {files: 41, loc: 15612, tokens: 216161}
+requires: [rust 1.97.1, node 22, apt libayatana-appindicator3-dev, apt libdbus-1-dev libgtk-3-dev, apt librsvg2-dev libwebkit2gtk-4.1-dev, apt pkg-config]
+setup: [npm ci, cargo fetch --manifest-path src-tauri/Cargo.toml]
+build: npm run tauri build -- --debug --no-bundle
+run: "./src-tauri/target/debug/hush"
+test: cargo test --manifest-path src-tauri/Cargo.toml
+port: null
+open: null
+env_required: [RUSTUP_TOOLCHAIN, CI]
+config_files: []
+structure:
+  - {path: src-tauri/src/lib.rs, role: Tauri entry point and command registration}
+  - {path: src-tauri/src/commands.rs, role: Commands bridging the interface and the Rust core}
+  - {path: src-tauri/src/auth.rs, role: Google OAuth flow and keychain token storage}
+  - {path: src-tauri/src/gmail.rs, role: Gmail API client}
+  - {path: src-tauri/src/scan.rs, role: Full and incremental mailbox scans}
+  - {path: src-tauri/src/store.rs, role: 'SQLite cache, sender grouping and settings'}
+  - {path: src-tauri/src/unsub.rs, role: 'Unsubscribe requests, blocking and backlog moves'}
+  - {path: src-tauri/src/filters.rs, role: Listing and removing Gmail filters}
+  - {path: src-tauri/src/heuristics.rs, role: Rules flagging transactional senders}
+  - {path: src/App.tsx, role: Screen routing for the React interface}
+  - {path: src/screens, role: Interface screens}
+  - {path: src/api.ts, role: Typed wrappers around Tauri commands}
+customize:
+  - {what: 'App name, window size and bundle targets', where: src-tauri/tauri.conf.json}
+  - {what: Transactional sender lists and subject signals, where: src-tauri/src/heuristics.rs}
+  - {what: Colours and layout styles, where: src/styles.css}
+  - {what: Setup wizard text, where: src/screens/Setup.tsx}
+  - {what: Setup wizard screenshots, where: src/assets/setup}
+  - {what: Google permission scope constants, where: src-tauri/src/auth.rs}
+  - {what: Base Gmail search query and scan concurrency, where: src-tauri/src/scan.rs}
+known_issues: [Needs the user's own Google OAuth client ID and secret; none ships., Google Testing-mode connections lapse after seven days.]
+source: https://github.com/justlinuxnoob/hush
+commit: "29c282c7bddafed656eb6d91dfdac91836898611"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "760319b12998d87e77fa151e1ebc23c0a13d222a9cebd086767a8ba79065da3d"}
+copyright: Copyright (c) 2026 Hush contributors
+stars: 20
+last_upstream_commit: "2026-08-08"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

@@ -1,0 +1,79 @@
+schema_version: 1
+id: phillbush--xfiles
+name: XFiles
+description: X11 desktop file manager that shows a directory as an icon grid and hands file operations to user scripts.
+category: cli-utility
+keywords: [file manager, file browser, folders, icon view, drag and drop]
+stack: [c, xlib]
+app_type: desktop
+features:
+  - text: Shows a directory as an icon grid, directories first
+    evidence: [xfiles.c, widget.c]
+  - text: Opens files with the OPENER program, default xdg-open
+    evidence: [xfiles.c]
+  - text: Runs the xfilesctl script on right-click, drops and Ctrl+key
+    evidence: [xfiles.c]
+  - text: Shows 64x64 PPM thumbnails made by the xfilesthumb script
+    evidence: [xfiles.c]
+  - text: Drag-and-drop of files over the XDND protocol
+    evidence: [control/dragndrop.c]
+  - text: Icons chosen by glob pattern, also from the fileIcons X resource
+    evidence: [icons.c, xfiles.c]
+  - text: Back and forward directory history
+    evidence: [xfiles.c]
+  - text: Example script with copy, move, link, trash and rename
+    evidence: [examples/xfilesctl]
+  - text: Colors, font and opacity set through X resources
+    evidence: [widget.c]
+not_included: ['List, column or tree view', 'Built-in copy, move or delete; scripts do it', Toolbar; address bar only as a dmenu prompt in the example script, File search, Wayland support]
+good_for: Linux or BSD users on X11 who want a small file browser driven by their own shell scripts
+not_for: Users who want built-in file operations, list views or a Wayland desktop
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 13, loc: 7434, tokens: 71415}
+requires: [gcc 14, debian packages fonts-dejavu-core, debian packages libfontconfig-dev, debian packages libx11-dev, debian packages libxcursor-dev, debian packages libxext-dev libxft-dev, debian packages libxpm-dev, debian packages libxrender-dev]
+setup: []
+build: make
+run: "./xfiles"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: xfiles.c, role: 'Main program: directory reading, history, script calls, thumbnail thread'}
+  - {path: widget.c, role: 'Icon grid window: drawing, selection, keys, scroller, XEmbed'}
+  - {path: icons.c, role: Icon types and built-in glob patterns}
+  - {path: icons, role: 'XPM file and folder icons, window icons'}
+  - {path: control/dragndrop.c, role: XDND drag-and-drop helper}
+  - {path: control/selection.c, role: X selection helper}
+  - {path: control/font.c, role: Font loading and text drawing}
+  - {path: examples/xfilesctl, role: Example controller script for menus and file operations}
+  - {path: examples/xfilesthumb, role: Example thumbnail script}
+  - {path: examples/Xresources, role: 'Example colors, font and icon rules'}
+  - {path: Makefile, role: Build rules}
+  - {path: xfiles.1, role: Manual page}
+customize:
+  - {what: 'Menus, key bindings and file operations', where: examples/xfilesctl}
+  - {what: Thumbnail commands per file type, where: examples/xfilesthumb}
+  - {what: 'Colors, font, opacity and icon rules', where: examples/Xresources}
+  - {what: Built-in icon patterns and icon set, where: icons.c}
+  - {what: 'Icon size, label lines, double-click time', where: widget.c}
+  - {what: Default opener and script names, where: xfiles.c}
+known_issues: ['File operations and menus need an xfilesctl script in PATH; the example needs xmenu, dmenu, xmessage, xclip and xprop.', Thumbnails need CACHEDIR or XDG_CACHE_HOME set and an xfilesthumb script in PATH.]
+source: https://github.com/phillbush/xfiles
+commit: c47a0d984caee93311cb081bd51a5a4a027c9f68
+main_language: c
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ccbc7f608ed54885b53b4b5354f03e2ae1be7a7b9b73effbfbb7bb3b4d0fe420}
+copyright: © 2021-2024 Lucas de Sena <lucas at seninha dot org>
+stars: 112
+last_upstream_commit: "2025-04-06"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

@@ -1,0 +1,65 @@
+schema_version: 1
+id: longwater1234--wedemyserver
+name: WedemyServer
+description: API backend for selling online video courses to students
+category: learning-lms
+keywords: [online courses, e-learning, education, training, tutorials]
+stack: [java, spring-boot, mysql, redis]
+app_type: api
+features:
+  - text: List courses by category, search by title
+    evidence: [src/main/java/com/davistiba/wedemyserver/controllers/CourseController.java]
+  - text: Braintree payment for cart, then enrollment
+    evidence: [src/main/java/com/davistiba/wedemyserver/controllers/CheckoutController.java]
+  - text: Mark lessons watched, track course progress
+    evidence: [src/main/java/com/davistiba/wedemyserver/service/EnrollProgressService.java]
+  - text: Course reviews update the average rating
+    evidence: [src/main/java/com/davistiba/wedemyserver/service/ReviewService.java]
+not_included: [Frontend user interface, Endpoints to create courses or lessons, Password reset, Video hosting]
+good_for: Backend for a course shop with a separate web client
+not_for: Sites needing a built-in UI or course authoring
+data_model: [User, Course, Lesson, CourseObjective, Enrollment, EnrollProgress, Cart, Wishlist, Sales, OrderItem, Review]
+auth: [email-password, oauth]
+external_services: [Braintree, Google OAuth]
+backing_services: [mysql, redis]
+ui_languages: [en]
+size: {files: 81, loc: 3020, tokens: 50818}
+requires: [maven 3, java 21]
+setup: []
+build: mvn -B clean package -DskipTests
+run: java -jar target/*.jar
+test: null
+port: 9000
+open: /
+env_required: [SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME, SPRING_DATASOURCE_PASSWORD, MYSQL_PASSWORD, SPRING_JPA_HIBERNATE_DDL_AUTO, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, BT_MERCHANT_ID, BT_PUBLIC_KEY, BT_PRIVATE_KEY]
+config_files: []
+structure:
+  - {path: src/main/java/com/davistiba/wedemyserver/controllers, role: REST endpoints}
+  - {path: src/main/java/com/davistiba/wedemyserver/models, role: JPA entities}
+  - {path: src/main/java/com/davistiba/wedemyserver/repository, role: Database queries}
+  - {path: src/main/java/com/davistiba/wedemyserver/service, role: 'Checkout, progress, review and user logic'}
+  - {path: src/main/java/com/davistiba/wedemyserver/config/SecurityConfig.java, role: Access rules and login setup}
+  - {path: src/main/resources/application.yml, role: Default settings}
+  - {path: src/main/resources/data_wedemy.sql, role: Sample courses and lessons}
+  - {path: pom.xml, role: Maven build}
+customize:
+  - {what: Braintree keys and sandbox or production mode, where: src/main/java/com/davistiba/wedemyserver/config/BraintreeConfig.java}
+  - {what: 'Route permissions, CSRF, session header option', where: src/main/java/com/davistiba/wedemyserver/config/SecurityConfig.java}
+  - {what: 'Database, session and frontend URL settings', where: src/main/resources/application.yml}
+  - {what: 'Sample courses, prices and lessons', where: src/main/resources/data_wedemy.sql}
+  - {what: Allowed CORS origins, where: src/main/java/com/davistiba/wedemyserver/WedemyserverApplication.java}
+  - {what: Production settings, where: src/main/resources/application-prod.yml}
+known_issues: ['The commands were tested with mysql and redis at 127.0.0.1, mysql with users app and root, password app. Use your own values.', CSRF protection is disabled in code, Checkout trusts the client-sent amount, Braintree is fixed to sandbox mode, "3 packages have critical vulnerabilities"]
+source: https://github.com/Longwater1234/WedemyServer
+commit: "2a5afa44fc05f34f1d39b8e7dc1f59200eac692a"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fda26ede223987003fb044d6dd2c0eeb1180d25e956838f9e5f0c23592319099}
+copyright: Copyright (c) 2021 Davis Tibbz
+stars: 37
+last_upstream_commit: "2026-12-15"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 5, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

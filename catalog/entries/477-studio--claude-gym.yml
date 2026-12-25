@@ -1,0 +1,74 @@
+schema_version: 1
+id: "477-studio--claude-gym"
+name: Claude Gym
+description: Desktop companion that watches Claude Code logs and prompts developers to do short desk exercises.
+category: fitness
+keywords: [exercise reminder, stretch break, desk workout, break reminder, pixel art]
+stack: [go, raylib]
+app_type: desktop
+features:
+  - text: Tails the newest Claude Code JSONL conversation file for a project directory
+    evidence: [watcher.go]
+  - text: Prompts to exercise on plan mode, agent spawn or 3 consecutive tool calls
+    evidence: [menu.go]
+  - text: "3-2-1 countdown, then a random exercise that auto-advances after 45 seconds"
+    evidence: [menu.go]
+  - text: Saves completed exercises to a JSON file; shows today, daily trend and all-time stats
+    evidence: [exercise_log.go, renderer_ui.go]
+  - text: Replays an existing conversation file at a chosen speed
+    evidence: [main.go, watcher.go]
+  - text: Cat alert when Claude Code finishes or asks the user during an exercise
+    evidence: [menu.go, biome_office.go]
+not_included: [Sound or operating system notifications, Settings screen for prompt cooldown or exercise length, Rep counting or check that the exercise was done, Sync of the exercise log between devices]
+good_for: Developers running Claude Code locally who want movement reminders in a side window.
+not_for: People not using Claude Code, or anyone needing instructed workouts with correct form.
+data_model: [ExerciseLog, LogEntry, ExerciseConfig]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 19, loc: 5751, tokens: 75952}
+requires: [go 1.25, debian packages libgl1-mesa-dev, debian packages libgl1-mesa-dri, debian packages libwayland-dev, debian packages libx11-dev, debian packages libxcursor-dev libxi-dev, debian packages libxinerama-dev, debian packages libxkbcommon-dev]
+setup: [go mod download, mkdir -p ~/.claude/projects/$(pwd | tr / -), 'echo ''{"type":"user","message":{"role":"user","content":"hello"}}'' > ~/.claude/projects/$(pwd | tr / -)/demo.jsonl']
+build: go build -o cgym .
+run: "./cgym"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: 'Entry point, argument parsing and render loop'}
+  - {path: watcher.go, role: 'Finds and tails Claude Code JSONL logs, emits events'}
+  - {path: menu.go, role: Exercise flow state machine and keyboard input}
+  - {path: exercises.json, role: 'Exercise names, rep texts and spritesheet rows'}
+  - {path: exercise_log.go, role: Persistent exercise history and aggregation}
+  - {path: renderer_ui.go, role: 'Menu, speech bubbles, summary and log overlays'}
+  - {path: biome_office.go, role: Home office background scene and cat drawing}
+  - {path: animations.go, role: Animation types and frame state machine}
+  - {path: assets/developer/exercise_spritesheet.png, role: 'Character sprite frames, 32x32 pixels, 16 per row'}
+  - {path: scripts/install.js, role: npm postinstall that downloads the release binary}
+  - {path: studio.go, role: 'Animation preview mode, debug builds only'}
+customize:
+  - {what: 'Exercise list, names and rep texts', where: exercises.json}
+  - {what: 'Prompt cooldown, streak threshold, exercise duration', where: menu.go}
+  - {what: Which Claude Code tools map to which events, where: watcher.go}
+  - {what: Background scene and cat, where: biome_office.go}
+  - {what: Character sprites, where: assets/developer/exercise_spritesheet.png}
+  - {what: On-screen texts and colors, where: renderer_ui.go}
+  - {what: Window title and size, where: main.go}
+  - {what: Release repository used by the npm installer, where: scripts/install.js}
+known_issues: [Exits with an error unless a Claude Code log folder for the watched directory exists under ~/.claude/projects., config.json scale and fullscreen values are read but not used., npm install downloads a binary from GitHub releases; none for Linux ARM64.]
+source: https://github.com/477-Studio/claude-gym
+commit: "053581bcb561d56755434ea74c0cffc62fdfd278"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: bbf0817bf9a33f7d97a84181ad0e0c6e881489d22f9fc1a0803233e099ba7770}
+copyright: Copyright (c) 2026 Michaelliv (claude-quest)
+stars: 41
+last_upstream_commit: "2026-02-26"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

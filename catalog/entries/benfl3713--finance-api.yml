@@ -1,0 +1,68 @@
+schema_version: 1
+id: benfl3713--finance-api
+name: Finance API
+description: REST backend for a personal finance manager with accounts, transactions, goals and bank sync.
+category: personal-finance
+keywords: [money tracker, bank sync, spending, savings goals, bank transactions]
+stack: [c#, asp.net-core, mongodb]
+app_type: api
+features:
+  - text: Issues 2-hour JWT for username and password
+    evidence: [src/FinanceAPI/FinanceAPI/Controllers/AuthController.cs]
+  - text: Transaction CRUD scoped to the signed-in client
+    evidence: [src/FinanceAPI/FinanceAPI/Controllers/TransactionsController.cs]
+  - text: Imports bank transactions from TrueLayer
+    evidence: [src/FinanceAPI/FinanceAPIData/Tasks/AccountRefresh.cs]
+  - text: Balance history and spending per category
+    evidence: [src/FinanceAPI/FinanceAPIData/StatisticsProcessor.cs]
+  - text: Imports Coinbase assets and trades
+    evidence: [src/FinanceAPI/FinanceAPIData/Tasks/WealthRefreshTask.cs]
+not_included: [Budgets, CSV or file import, Password reset, User-facing frontend]
+good_for: Self-hosted backend for a personal finance tracker that syncs bank accounts
+not_for: Anyone needing a ready user interface or budgeting
+data_model: [Client, Account, Transaction, Datafeed, Goal, Notification, Asset, Trade]
+auth: [email-password]
+external_services: ['TrueLayer (optional, only for bank sync)', 'Coinbase (optional, only for its import)']
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 86, loc: 4932, tokens: 74974}
+requires: [dotnet sdk 3.1]
+setup: [dotnet restore src/FinanceAPI/FinanceAPI.sln]
+build: dotnet build src/FinanceAPI/FinanceAPI.sln --no-restore
+run: cd src/FinanceAPI/FinanceAPI && dotnet run --no-build --no-launch-profile
+test: dotnet test src/FinanceAPI/FinanceAPI.sln --no-restore
+port: 5000
+open: /swagger/v1/swagger.json
+env_required: [MongoDB_ConnectionString, ASPNETCORE_URLS, ASPNETCORE_ENVIRONMENT, DOTNET_CLI_TELEMETRY_OPTOUT]
+config_files: []
+structure:
+  - {path: src/FinanceAPI/FinanceAPI/Startup.cs, role: 'Service registration, middleware, Hangfire and Swagger setup'}
+  - {path: src/FinanceAPI/FinanceAPI/Controllers, role: HTTP endpoints}
+  - {path: src/FinanceAPI/FinanceAPI/Middleware/JwtMiddleware.cs, role: Validates the JWT and attaches ClientId to the request}
+  - {path: src/FinanceAPI/FinanceAPICore, role: 'Entities, settings and data service interfaces'}
+  - {path: src/FinanceAPI/FinanceAPIData, role: Business logic processors}
+  - {path: src/FinanceAPI/FinanceAPIData/Datafeeds, role: TrueLayer and Coinbase clients}
+  - {path: src/FinanceAPI/FinanceAPIData/Tasks, role: Background jobs}
+  - {path: src/FinanceAPI/FinanceAPIMongoDataService, role: MongoDB implementations of the data services}
+  - {path: src/FinanceAPI/Dockerfile, role: Container build}
+customize:
+  - {what: 'JWT secret, TrueLayer mode, logo overrides', where: src/FinanceAPI/FinanceAPI/appsettings.json}
+  - {what: Token lifetime, where: src/FinanceAPI/FinanceAPI/Controllers/AuthController.cs}
+  - {what: Background job schedules, where: src/FinanceAPI/FinanceAPIData/TaskManagment/TaskPoller.cs}
+  - {what: Database backend, where: src/FinanceAPI/FinanceAPIMongoDataService}
+  - {what: Encryption key for stored bank tokens, where: src/FinanceAPI/FinanceAPICore/Utilities/SecurityService.cs}
+  - {what: 'CORS policy, currently any origin', where: src/FinanceAPI/FinanceAPI/Startup.cs}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., JwtSecret in appsettings.json is a public placeholder and must be replaced., Bank tokens are encrypted with a key hard-coded in SecurityService.cs., 'GET and DELETE /api/client/{id} work for any signed-in user on any client ID.', Logo lookup needs internet access to logo.clearbit.com.]
+source: https://github.com/benfl3713/finance-api
+commit: d99cd3fe6dad0d68d6853462c45b251c6a23edea
+main_language: c#
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 48
+last_upstream_commit: "2025-10-03"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

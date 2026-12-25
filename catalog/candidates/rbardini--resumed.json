@@ -1,0 +1,96 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "rbardini--resumed",
+  "backing_services": [],
+  "size": {
+   "files": 20,
+   "loc": 728,
+   "tokens": 10141
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "node bin/resumed.js --help",
+  "test": "npm test -- --run",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PUPPETEER_SKIP_DOWNLOAD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/rbardini/resumed",
+  "commit": "1be15dd0ac20fc52e4a256e7d44cf2c0efbb259c",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "86894f3179e200066d57ba5235ad078ae6ae116d6ce408a099148aae244390ee"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 Rafael Bardini",
+  "stars": 553,
+  "last_upstream_commit": "2026-10-19",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: prepare: husky && npm run build"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command line tool for building JSON Resumes, and it runs locally without any account; only PDF export needs a Chrome browser.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PUPPETEER_SKIP_DOWNLOAD",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "node bin/resumed.js --help",
+  "test": "npm test -- --run",
+  "example": "node bin/resumed.js init resume.json && node bin/resumed.js render resume.json --theme jsonresume-theme-even && ls -l resume.html",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "\n  Usage\n    $ resumed <command> [options]\n\n  Available Commands\n    render      Render resume\n    export      Export resume to PDF\n    init        Create sample resume\n    validate    Validate resume\n\n  For more info, run any command with the `--help` flag\n    $ resumed render --help\n    $ resumed export --help\n\n  Options\n    -v, --version    Displays current version\n    -h, --help       Displays this message\n\n",
+  "example_output": "Done! Start editing resume.json now, and run the render command when you are ready. 👍\nYou can find your rendered resume at resume.html. Nice work! 🚀\n-rw-r--r-- 1 sandbox sandbox 17257 Dec 25 06:43 resume.html\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 8119,
+  "output": 1033,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02657
+ }
+}

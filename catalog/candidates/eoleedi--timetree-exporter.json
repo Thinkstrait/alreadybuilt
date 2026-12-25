@@ -1,0 +1,95 @@
+{
+ "category": "calendar",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "eoleedi--timetree-exporter",
+  "backing_services": [],
+  "size": {
+   "files": 19,
+   "loc": 3223,
+   "tokens": 49975
+  },
+  "requires": [
+   "python 3.13"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . pytest"
+  ],
+  "build": null,
+  "run": ".venv/bin/timetree-exporter -o timetree.ics",
+  "test": ".venv/bin/python -m pytest",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/eoleedi/TimeTree-Exporter",
+  "commit": "40d5b73fffabbf03534f2a541a64c50af928ae78",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3662a5616337582aeba0a8b77b0f74f1b9a7e4409f6bb4439446c0fcadb311ba"
+   }
+  ],
+  "copyright": "Copyright (c) 2023-2026 蔡鳳駿",
+  "stars": 204,
+  "last_upstream_commit": "2026-11-24",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line exporter that starts and prompts for a login without an account, though actually exporting needs TimeTree's online service.",
+  "category": "calendar",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "python:3.13-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . pytest"
+  ],
+  "build": null,
+  "run": ".venv/bin/timetree-exporter -o timetree.ics",
+  "test": ".venv/bin/python -m pytest",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "Enter your email address: "
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 23395,
+  "output": 2145,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06824
+ }
+}

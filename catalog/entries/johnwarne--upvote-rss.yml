@@ -1,0 +1,77 @@
+schema_version: 1
+id: johnwarne--upvote-rss
+name: Upvote RSS
+description: Builds RSS feeds of popular posts from Reddit, Lemmy, Hacker News, Lobsters, PieFed, Mbin and GitHub for feed reader users.
+category: rss-reader
+keywords: [rss feed, feed generator, reddit feed, top posts, hacker news]
+stack: [php, javascript]
+app_type: web
+features:
+  - text: Form to build a feed URL and preview the matching posts
+    evidence: [views/html.php, ajax.php]
+  - text: Generates RSS 2.0 XML and caches each feed
+    evidence: [classes/rss.php]
+  - text: Filters posts by score, percent of monthly top average, or posts per day
+    evidence: [classes/community.php]
+  - text: Extracts article content with Readability PHP, Readability JS or Mercury
+    evidence: [classes/webpage-analyzer.php]
+  - text: Optional AI article summaries, trying configured providers in order
+    evidence: [classes/summarizer-factory.php]
+  - text: Appends top comments to feed items
+    evidence: [classes/post.php]
+  - text: Caches to files, Redis or APCu, with a clear-cache action
+    evidence: [classes/cache.php, ajax.php]
+not_included: [User accounts or login, Atom-format or JSON Feed output, OPML export, Scheduled background feed refresh]
+good_for: Self-hosters who want low-volume feeds of top posts in their own feed reader
+not_for: Reading feeds inside the app, or Reddit feeds without Reddit API credentials
+data_model: []
+auth: [none]
+external_services: [Reddit API app (Reddit feeds only), AI provider key (summaries only)]
+backing_services: []
+ui_languages: [en]
+size: {files: 48, loc: 11151, tokens: 155589}
+requires: [php 8.4, composer, 'php extensions apcu, gd']
+setup: []
+build: null
+run: php -S 0.0.0.0:8080
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.php, role: Entry point; routes to the HTML page or the RSS view}
+  - {path: config.php, role: 'Defaults, environment variables and query parameter parsing'}
+  - {path: ajax.php, role: 'JSON endpoint for preview posts, subreddit search and cache clearing'}
+  - {path: progress-sse.php, role: Server-sent events stream for preview loading progress}
+  - {path: classes/rss.php, role: 'Builds, caches and outputs the RSS XML'}
+  - {path: classes/community.php, role: Base community class with the post filtering logic}
+  - {path: classes/communities, role: Per-platform fetchers for hot and top posts}
+  - {path: classes/posts, role: Per-platform post models and comment fetching}
+  - {path: classes/post.php, role: 'Feed item HTML: media, content, summary and comments'}
+  - {path: classes/webpage-analyzer.php, role: 'Article parsing, lead image lookup and summary caching'}
+  - {path: classes/summarizers, role: AI summary provider clients}
+  - {path: views/html.php, role: Feed builder page markup}
+customize:
+  - {what: 'Default platform, communities and score defaults', where: config.php}
+  - {what: Cache expiration times and summary prompt, where: config.php}
+  - {what: 'Page texts, title and meta tags', where: views/html.php}
+  - {what: Colors and layout, where: styles/style.css}
+  - {what: 'Logo, favicons and platform icons', where: img}
+  - {what: How posts are fetched from each source platform, where: classes/communities}
+  - {what: Feed item layout and embedded media rules, where: classes/post.php}
+  - {what: Docker image and web server settings, where: docker/Dockerfile}
+known_issues: [Needs internet access to the source platforms to fetch posts., 'Reddit credentials can also be passed as URL query parameters, which overrides the configured ones.', Clear-cache endpoint is open to anyone who sends an X-Requested-With header., 'Dockerfile copies vendor/, so composer install must run before the image build.']
+source: https://github.com/johnwarne/upvote-rss
+commit: c4e81edbcb3fe1e3cc15434c707b8fbef52205f6
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "81d02e7c560903dd57359e3e00f08ab882c4ae0aa3267ef97b3e7bf563bcee6e"}
+copyright: Copyright (c) 2025 John Warne
+stars: 532
+last_upstream_commit: "2026-10-22"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

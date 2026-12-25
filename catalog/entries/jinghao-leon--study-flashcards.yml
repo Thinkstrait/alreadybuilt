@@ -1,0 +1,77 @@
+schema_version: 1
+id: jinghao-leon--study-flashcards
+name: Study Flashcards
+description: Local Chinese quiz and flashcard web app with SQL and C++ judging for self-study.
+category: flashcards
+keywords: [quiz, flashcards, exam practice, wrong answers, sql practice]
+stack: [javascript, python, sqlite]
+app_type: web
+features:
+  - text: Single and multi-choice questions graded on answer
+    evidence: [site/app.js]
+  - text: Progress, wrong-answer list and per-question stats in localStorage
+    evidence: [site/app.js]
+  - text: SELECT queries run on read-only SQLite and compared with reference SQL
+    evidence: [server.py]
+  - text: C++ code compiled and run against test cases with output comparison
+    evidence: [server.py]
+  - text: Chat assistant proxied to MiniMax; sessions saved as JSON files
+    evidence: [server.py]
+  - text: Question bank catalog with keyword search and jump to question
+    evidence: [site/app.js]
+  - text: Glossary terms found in question text shown as explanations
+    evidence: [site/app.js]
+not_included: [User accounts or login, Progress sync between devices, Spaced repetition scheduling, Progress export or import]
+good_for: Self-learners drilling fintech, machine learning, SQL and C++ questions on their own computer
+not_for: 'Public hosting or multi-user classes: no accounts, and submitted C++ runs on the server'
+data_model: [questions, progress, stats, chat_sessions]
+auth: [none]
+external_services: [MiniMax API (chat only)]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 6, loc: 4500, tokens: 57229}
+requires: [python 3.12, debian packages g++]
+setup: []
+build: null
+run: python server.py
+test: null
+port: 5173
+open: /
+env_required: []
+config_files:
+  - {path: site/questions.json, purpose: 'Empty base question bank, which is not published in the repository; the bundled packs load alongside it.'}
+structure:
+  - {path: server.py, role: 'HTTP server: static files plus SQL, C++ and chat endpoints'}
+  - {path: site/app.js, role: 'All front-end logic: loading, grading, catalog, chat UI'}
+  - {path: site/index.html, role: Page skeleton and MathJax loader}
+  - {path: site/style.css, role: Styles}
+  - {path: site/sql_datasets.json, role: Source data for the SQL practice datasets}
+  - {path: site/sql_datasets.sqlite, role: Read-only SQLite database used for SQL judging}
+  - {path: site/mysql_practice_questions.json, role: SQL practice questions with reference SQL}
+  - {path: site/cpp_algo_questions.json, role: C++ algorithm questions; some have starter code and test cases}
+  - {path: tools/rebuild_sql_db.py, role: Rebuilds the SQLite judging database from the JSON datasets}
+  - {path: tools/extract_mcq.py, role: Extracts questions from PDF files into questions.json}
+  - {path: soul.md, role: System prompt for the chat assistant}
+customize:
+  - {what: Register question bank files (extraPaths list), where: site/app.js}
+  - {what: Glossary terms and definitions (TERM_GLOSSARY), where: site/app.js}
+  - {what: Chat assistant system prompt, where: soul.md}
+  - {what: 'Chat key, model, base URL (copy to .env.local)', where: ".env.example"}
+  - {what: SQL practice rows (then run tools/rebuild_sql_db.py), where: site/sql_datasets.json}
+  - {what: Table definitions for the SQL judging database, where: tools/rebuild_sql_db.py}
+  - {what: Page title and static labels, where: site/index.html}
+  - {what: Colors and layout, where: site/style.css}
+known_issues: [site/questions.json is not in the repository; question loading fails until it exists (an empty array works)., 'No login: /api/cpp/run compiles and runs submitted C++ on the host without a sandbox.', C++ judging needs g++ or clang++ on the server., 'Formulas render with MathJax loaded from a CDN, so they need internet.']
+source: https://github.com/JingHao-Leon/study-flashcards
+commit: "9c6391e695abf7454ee8b0f7b7c7a3df42cfa54b"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: bafcc1ea5c7fc5d1494e34dd9b4d34b8140173709eca7219555d4673016413f7}
+copyright: Copyright (c) 2026 JingHao-Leon
+stars: 71
+last_upstream_commit: "2026-09-16"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

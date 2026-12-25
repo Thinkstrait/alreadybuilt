@@ -1,0 +1,78 @@
+schema_version: 1
+id: jlsookiki--secondhand-mcp
+name: Secondhand MCP
+description: MCP server that lets AI assistants search used-goods listings on several resale sites.
+category: auction-marketplace
+keywords: [secondhand, used goods, thrift, resale, listing search]
+stack: [typescript, nodejs, mcp, puppeteer]
+app_type: cli
+features:
+  - text: Search one marketplace or all enabled ones by keyword
+    evidence: [src/tools/search-marketplace.ts]
+  - text: Facebook Marketplace search by city and radius, no login
+    evidence: [src/marketplaces/facebook/index.ts]
+  - text: eBay search via the Browse API with pagination
+    evidence: [src/marketplaces/ebay/index.ts]
+  - text: Depop search through headless Chrome
+    evidence: [src/marketplaces/depop.ts]
+  - text: Poshmark search with brand, size, color, condition filters
+    evidence: [src/marketplaces/poshmark.ts]
+  - text: Listing details with photos as URLs or inline base64
+    evidence: [src/tools/listing-details.ts]
+  - text: search and fetch tools returning JSON for deep research
+    evidence: [src/tools/deep-research.ts]
+  - text: Opt-in sporting and outdoor gear sources via MARKETPLACES
+    evidence: [src/marketplaces/index.ts]
+not_included: ['Buying, offers or messaging sellers', Saved searches or price alerts, HTTP transport; stdio only]
+good_for: Local AI assistants comparing used-item listings across resale sites
+not_for: Buying, contacting sellers, or a hosted multi-user service
+data_model: []
+auth: [none]
+external_services: [eBay developer account (optional)]
+backing_services: []
+ui_languages: [en]
+size: {files: 92, loc: 12573, tokens: 219169}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/index.ts, role: MCP server entry point using stdio transport}
+  - {path: src/tools/definitions.ts, role: 'Tool names, descriptions and input schemas'}
+  - {path: src/tools/search-marketplace.ts, role: Handler for the search_marketplace tool}
+  - {path: src/tools/listing-details.ts, role: Handler for get_listing_details and photo modes}
+  - {path: src/tools/format.ts, role: Text layout of search results and listing details}
+  - {path: src/marketplaces/index.ts, role: Marketplace registry and enabling from environment}
+  - {path: src/marketplaces/base.ts, role: 'Marketplace interface, base class and price parsing'}
+  - {path: src/marketplaces/facebook, role: 'Facebook search, location lookup and listing details'}
+  - {path: src/marketplaces/ebay, role: eBay Browse API adapter with token and options handling}
+  - {path: src/marketplaces/depop.ts, role: Depop page scraping adapter}
+  - {path: src/browser.ts, role: Shared headless Chrome launcher and lock}
+  - {path: test, role: Vitest suite with marketplace fixtures}
+customize:
+  - {what: Which marketplaces are on by default or opt-in, where: src/marketplaces/index.ts}
+  - {what: Tool descriptions and parameters, where: src/tools/definitions.ts}
+  - {what: Guidance text sent to the assistant, where: src/tools/instructions.ts}
+  - {what: Wording and layout of result text, where: src/tools/format.ts}
+  - {what: 'Facebook query ids, radius and page size', where: src/marketplaces/facebook/queries.ts}
+  - {what: Chrome paths and launch flags, where: src/browser.ts}
+  - {what: Add a new marketplace adapter, where: src/marketplaces}
+known_issues: [src/marketplaces/us-cities.ts data is CC BY 4.0 (GeoNames)., "1 package with a critical vulnerability.", 'Needs internet; Facebook, Depop and Poshmark use unofficial endpoints.', Depop needs Chrome or Chromium; eBay needs EBAY_CLIENT_ID and EBAY_CLIENT_SECRET.]
+source: https://github.com/jlsookiki/secondhand-mcp
+commit: af0431575ba5cb9204e6435eb027bbf5c497a4ea
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241"}
+copyright: Copyright (c) 2025
+stars: 119
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

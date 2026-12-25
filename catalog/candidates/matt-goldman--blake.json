@@ -1,0 +1,94 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "matt-goldman--blake",
+  "backing_services": [],
+  "size": {
+   "files": 42,
+   "loc": 5518,
+   "tokens": 94232
+  },
+  "requires": [
+   "dotnet sdk 10.0"
+  ],
+  "setup": [
+   "dotnet restore Blake.slnx"
+  ],
+  "build": "dotnet build Blake.slnx --no-restore",
+  "run": "dotnet run --project src/Blake.CLI --no-build -- --help",
+  "test": "dotnet test tests/Blake.BuildTools.Tests --no-build",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "DOTNET_CLI_TELEMETRY_OPTOUT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/matt-goldman/blake",
+  "commit": "caa626c8f3ee9fba2dce3493d6819c59536ca76d",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "01c9d0849d6c20b345cc8bf7829881373f7636d7fa40d60d9983a40a02db72f3"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Matt Goldman",
+  "stars": 34,
+  "last_upstream_commit": "2026-07-03",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Blake is a complete command line static site generator for Blazor that builds and runs from source with the .NET 10 SDK, without accounts or external services.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DOTNET_CLI_TELEMETRY_OPTOUT",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore Blake.slnx"
+  ],
+  "build": "dotnet build Blake.slnx --no-restore",
+  "run": "dotnet run --project src/Blake.CLI --no-build -- --help",
+  "test": "dotnet test tests/Blake.BuildTools.Tests --no-build",
+  "example": "dotnet run --project src/Blake.CLI --no-build -- new content --directory Posts \"Hello World\" && ls -lR Posts",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Using launch settings from src/Blake.CLI/Properties/launchSettings.json...\nThe launch profile \"(Default)\" could not be applied.\nAn error was encountered when reading 'src/Blake.CLI/Properties/launchSettings.json': '/' is invalid after a value. Expected either ',', '}', or ']'. Path: $ | LineNumber: 2 | BytePositionInLine: 6.\nUsage:\n  blake <command> [path] [options]\n\nIf no [path] is provided, the current working directory is used.\n\nCommands:\n  init <PATH>          Configure an existing Blazor WASM app for Blake.\n                       Options:\n                         --includeSampleContent, -s   Include sample page and update nav\n\n  bake <PATH>          Generate static content for a Blake site.\n                       Options:\n                         --disableDefaultRenderers, -dr   Disable the built-in Bootstrap container renderers\n                         --includeDrafts                  Bakes markdown files that contain 'draft: true' in the frontmatter (they are skipped by default)\n                         --clean, -cl                     Deletes the .generated folder before re-generating site content\n                         --continueOnError, -ce           Continues baking even if some pages fail to generate. By default, the process stops on the first error.\n\n  new <PATH>           Generates a new Blake site\n                       Options:\n                         --template, -t   The name or short name of the template to create a site from (optional). Uses the default Blazor WASM template if not specified.\n                         --siteName, -sn  The name of the new site (optional). Uses the directory name if not specified. If configured in the template, replaces the template name with the provided name.\n                         --url, -u        The URL of the repo that hosts the template (optional). Can be used to install templates outside the public Blake registry. Uses Git, so should work with any repo you have access to.\n                         --list           Lists all available templates in the public Blake registry\n  new content [PATH]   Generates a markdown content file.\n                       Options:\n                         --title, -t      The title (or provide as positional argument).\n                         --directory, -d  The directory to create the file in (optional).\n                       If title is omitted, uses \"Untitled\".\n\n  serve <PATH>         Bake and run the Blazor app in development mode.\n                       Options:\n                         --disableDefaultRenderers, -dr   Disable the built-in Bootstrap container renderers\n\n  --help               Show this help message.\n",
+  "example_output": "Using launch settings from src/Blake.CLI/Properties/launchSettings.json...\nThe launch profile \"(Default)\" could not be applied.\nAn error was encountered when reading 'src/Blake.CLI/Properties/launchSettings.json': '/' is invalid after a value. Expected either ',', '}', or ']'. Path: $ | LineNumber: 2 | BytePositionInLine: 6.\nPosts:\ntotal 4\n-rw-r--r-- 1 sandbox sandbox 75 Dec 25 06:39 2026-12-25-hello-world.md\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 15359,
+  "output": 1485,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04557
+ }
+}

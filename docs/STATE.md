@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-25, after WP4. A new session should be able to continue from this file and
+Last updated: 2026-12-25, after WP6. A new session should be able to continue from this file and
 [SPEC.md](SPEC.md). [DECISIONS.md](DECISIONS.md) wins where it differs from the spec.
 
 ## Work packages
@@ -11,11 +11,11 @@ Last updated: 2026-12-25, after WP4. A new session should be able to continue fr
 | 1 | Done. See [RESEARCH.md](RESEARCH.md), which ends with input for WP3, WP5, WP7, WP9, WP11 and WP12 |
 | 2 | Done. Format, 79 categories, validator and 10 trial cards. See [schema/README.md](../schema/README.md) and D14 |
 | 3 | Done. The trial with 50 candidates works end to end. See "Collection trial", [pipeline/README.md](../pipeline/README.md) and D19 |
-| 5 | Done. Tests pass and the token targets are met (see below). See [server/README.md](../server/README.md), D15 to D18, D22 and D24 (automatic updates of the catalog) |
+| 5 | Done. Tests pass and the token targets are met (see below). See [server/README.md](../server/README.md), D15 to D18, D22 and D25 (automatic updates of the catalog) |
 | 8 | Tasks, hidden checks and harness are ready. See "Notes from WP8" |
 | 4 | Done. See "Cards (WP4)", [pipeline/README.md](../pipeline/README.md) and D23 |
-| 6 | Running. 50 applications were collected and 47 have a card |
-| 7, 9-13 | Not started |
+| 6 | Done. 105 applications are published, above the minimums of section 6.8. See "Catalog (WP6)" and D24 |
+| 7, 9-13 | Not started. WP7 can start now |
 
 ## Open
 
@@ -130,6 +130,48 @@ that failed, but not the two cards that were written last with version 4 of the 
   all were confirmed after one and two corrections. They are not part of the sample audit.
 - A card costs about 240,000 tokens, or $1.75 at list price, including those that were rejected.
 
+## Catalog (WP6)
+
+| | Target | Minimum | Now |
+| --- | --- | --- | --- |
+| Applications | 200 | 100 | 105 |
+| Categories | 40 | 30 | 60 |
+| Most in one category | 10 | 10 | 6 |
+| Main languages | 10 | 8 | 23 |
+| Application types | 6 | 5 | 9 |
+| Only built, not started | | at most 15% | 8 (7.6%) |
+
+No main language has more than 12% of the applications. 35 more accepted applications wait in `catalog/candidates/` without a card. The catalog grows to 200 after the main
+benchmark (section 13.3).
+
+**Collecting.** 460 more candidates in three batches, with a selection that was improved after the first one:
+
+| Batch | Candidates | Started | Only built | Accepted |
+| --- | --- | --- | --- | --- |
+| Trial (WP3) | 50 | 13 | 7 | 40% |
+| [1](https://github.com/thinkstrait/alreadybuilt/actions/runs/51693110269) | 150 | 30 | 0 | 20% |
+| [2](https://github.com/thinkstrait/alreadybuilt/actions/runs/51729123614) | 200 | 48 | 7 | 28% |
+| [3](https://github.com/thinkstrait/alreadybuilt/actions/runs/51740008723) | 110 | 37 | 1 | 35% |
+
+Why candidates of the three batches were rejected (one was left open, and three of batch 2 were tried again in batch 3):
+
+| Stage | Reached | Rejected there | Most common reasons |
+| --- | --- | --- | --- |
+| Size, license and security | 459 | 234 (51%) | Too much source code 132, security 50, too small 15, no recent commit 14 |
+| Recipe | 225 | 91 (40%) | Not an application 68, cannot run in the sandbox 23 |
+| Build and start | 134 | 11 (8%) | Did not start in three attempts |
+
+The recipes of the 140 candidates used 2,925,630 tokens ($8.83 at list price). Those of rejected candidates are not included.
+
+**Cards.** 58 new cards, none rejected in the end. Before any correction the audit confirmed 96% of the statements (2,454 of 2,549). 11 cards needed no correction, 44 one and
+3 two. They used 15,808,807 tokens ($111.03 at list price), about 273,000 or $1.91 for each card. All of this came from the plan, nothing was billed.
+
+**Sample audit** ([run](https://github.com/thinkstrait/alreadybuilt/actions/runs/51767702688), [report](../catalog/audits/seed-2.json)): 30 of the 104 cards that existed then, picked by chance. 1,276 of 1,280 statements were
+supported (99.7%), and so were all 179 features. The auditor noticed all 90 false statements that were mixed in. As in WP4 this share is probably too kind, because the auditor is the same model that checked
+the cards before, and no separate agents checked the new cards. Two of the four objections were real errors in `sopaco--litho-book`, which are corrected. The other two are about the sentence on the test
+database that the program adds itself. The audit used 2,336,129 tokens ($11.45 at list price). The report comes from the log of the run, because the secret scan held it back
+for two catalog names that end in "api".
+
 ## Verified in WP0
 
 | Check | Result |
@@ -174,19 +216,19 @@ on top of that. The first test with three cards, a repeat of five rejected ones 
 
 ## Notes from WP4 for the next packages
 
-- **WP6:** start "Describe applications" on `main` with `from_branch` and `save_to`. 28 cards together with the project's other work used up the plan's 5-hour
+- Start "Describe applications" on `main` with `from_branch` and `save_to`. 28 cards together with the project's other work used up the plan's 5-hour
   limit, so 20 to 25 cards for each run fit better. A run that was stopped continues with its id as `resume_run`.
-- **WP6:** run the task `sample` with a new `seed` for every 100 cards (section 6.7).
+- Run the task `sample` with a new `seed` for every 100 cards (section 6.7).
 - **WP7:** if the search misses applications, the rule for `keywords` in `pipeline/prompts/card.md` is the first place to look.
 - **WP12:** test again that Claude Code adds no files to a question when its version changes (D23).
 
 ## Notes from WP2 for the next packages
 
-- **WP6:** a pinned commit can be broken upstream. The trial card `adhocore--go-urlsh` does not compile with Go 1.25 (its `pgconn`
+- A pinned commit can be broken upstream. The trial card `adhocore--go-urlsh` does not compile with Go 1.25 (its `pgconn`
   and `pgproto3` versions do not fit together), which was only seen when WP5 built it.
-- **WP9:** build the plugin with a catalog from `build_db.py --fixed`. Otherwise the server updates it during the benchmark (D24).
+- **WP9:** build the plugin with a catalog from `build_db.py --fixed`. Otherwise the server updates it during the benchmark (D25).
 - **WP11, WP12:** a workflow that changes entries with `GITHUB_TOKEN` does not start `publish-catalog.yml`, so it must start it
-  itself. Only the catalog updates itself, not the server (D24).
+  itself. Only the catalog updates itself, not the server (D25).
 - **WP9:** loading the tools at the start used about 25,000 fewer tokens than tool search in both requests that were tried, but
   each ran only once. Compare the two before the preregistration (D22).
 - **WP7:** `THRESHOLD`, the field weights and the stop words in `server/src/catalog.ts` are guesses. Word forms such as tracker and tracking
@@ -218,16 +260,14 @@ on top of that. The first test with three cards, a repeat of five rejected ones 
   artifacts of the runs, which GitHub deletes after a while. `pipeline/llm.py` calls Claude with a JSON schema and can be used again.
 - **WP4:** recipes were written for the test container. A database is at 127.0.0.1 with the password `app` there, and
   `tushar-2223--hotel-management-system` needs a `socat` helper. The card must say what a developer has to set up instead.
-- **WP4, WP6:** 7 of the 20 are only built, which is 35%. Section 6.5 allows 15% in the catalog, so not all of them can be published now.
-- **WP6:** start "Collect applications" on `main` with `save_to`. The first run searches for about 30 minutes, because no
-  search results are stored yet. Later runs can skip that with its id as `pool_run`, which has not been tried in Actions. `resume_run` continues a run, and `redo` with `redo_only` repeats single repositories. Bring the results to `main` with a pull request.
-- **WP6:** about 40% of the candidates were accepted, and too much source code was the most common reason against the others. At this rate 100 published cards with at most 15% only built
-  need about 330 candidates. This is a guess from one trial.
-- **WP6:** repositories in `catalog/rejected.jsonl` are not picked again. Delete a line to give a repository another chance.
+- **Growing the catalog:** start "Collect applications" on `main` with `save_to` and `pool_run` 51688386242, whose search results are kept until 24 March 2027.
+  Without it the search takes about 25 minutes. Merge each batch before the next one starts, because the selection reads `main`. `resume_run` continues a run, and
+  `redo` with `redo_only` repeats single repositories.
+- Repositories in `catalog/rejected.jsonl` are not picked again. Delete a line to give a repository another chance.
 - `use_app` refuses very long names and leaves out links to agent settings (D18). The pipeline follows the same rules, and none of the 20
   accepted applications is affected.
 
 ## Next steps
 
-1. WP6 collects more applications and writes their cards.
-2. WP7 needs at least 100 cards.
+1. WP7 tests and tunes the search with the 105 cards.
+2. Growing the catalog to 200 waits until the main benchmark is done.

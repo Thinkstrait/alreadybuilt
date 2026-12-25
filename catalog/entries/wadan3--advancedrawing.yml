@@ -1,0 +1,66 @@
+schema_version: 1
+id: wadan3--advancedrawing
+name: AdvanceDrawing
+description: Desktop drawing program for sketching freehand lines and basic shapes on a grid canvas and saving them as PNG.
+category: image-editor
+keywords: [drawing, paint, sketch, canvas, doodle, art]
+stack: [java, javafx, maven]
+app_type: desktop
+features:
+  - text: Freehand pen with color picker and brush size slider
+    evidence: [src/main/java/com/example/javafxtest/ShapeDrawingApp.java]
+  - text: Line, rounded rectangle and circle tools with drag preview
+    evidence: [src/main/java/com/example/javafxtest/ShapeDrawingApp.java]
+  - text: Eraser that paints white at twice the brush width
+    evidence: [src/main/java/com/example/javafxtest/ShapeDrawingApp.java]
+  - text: Undo of up to 20 canvas snapshots
+    evidence: [src/main/java/com/example/javafxtest/ShapeDrawingApp.java]
+  - text: Save the canvas as a PNG file through a file dialog
+    evidence: [src/main/java/com/example/javafxtest/ShapeDrawingApp.java]
+  - text: Resize canvas by typing width x height, keeping the drawing
+    evidence: [src/main/java/com/example/javafxtest/ShapeDrawingApp.java]
+  - text: Dark mode button changes the background around the canvas
+    evidence: [src/main/java/com/example/javafxtest/ShapeDrawingApp.java]
+not_included: [Redo in the running app, Fill tool, Text tool, Opening existing images, Layers, Zoom]
+good_for: Simple sketching, or a small base for a JavaFX paint program
+not_for: Photo editing or work needing layers, text or image import
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 3, loc: 474, tokens: 6875}
+requires: [maven 3, java 21, debian packages libgl1 libgl1-mesa-dri, debian packages libgtk-3-0 libxtst6]
+setup: ['mvn -B dependency:go-offline', mvn -B clean compile]
+build: mvn -B compile
+run: mvn -o javafx:run
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main/java/com/example/javafxtest/ShapeDrawingApp.java, role: 'Main class: window, toolbar, drawing tools, undo, save, resize'}
+  - {path: src/main/java/com/example/javafxtest/ShapeDrawingAppController.java, role: Unused FXML controller with an older tool set}
+  - {path: src/main/resources/com/example/javafxtest/AdvanceDrawing.fxml, role: FXML layout that the main class does not load}
+  - {path: src/main/java/module-info.java, role: Java module declaration}
+  - {path: pom.xml, role: 'Maven build, JavaFX dependencies and main class'}
+customize:
+  - {what: 'Window title, toolbar colors and button styles', where: src/main/java/com/example/javafxtest/ShapeDrawingApp.java}
+  - {what: Drawing modes and shape rules, where: src/main/java/com/example/javafxtest/ShapeDrawingApp.java}
+  - {what: 'Default canvas size, grid spacing, undo limit', where: src/main/java/com/example/javafxtest/ShapeDrawingApp.java}
+  - {what: 'Java and JavaFX versions, artifact name', where: pom.xml}
+known_issues: [ShapeDrawingAppController.java and AdvanceDrawing.fxml are never loaded; redo exists only there., 'The grid is drawn into the canvas, so it appears in saved PNGs and the eraser removes it.']
+source: https://github.com/Wadan3/AdvanceDrawing
+commit: "60056d290baa5a9a696042dbeb8bac17f352905b"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ef3071e21e120c04e3eb448e7c4a69613f3c5a2640d9f86dc72e9bc90f097c79}
+copyright: Copyright (c) 2026 Abdul Mosawer Wadan
+stars: 36
+last_upstream_commit: "2026-06-05"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

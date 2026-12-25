@@ -1,0 +1,77 @@
+schema_version: 1
+id: jayeshlab--vue-crypto-dashboard
+name: Vue Crypto Dashboard
+description: Live cryptocurrency price dashboard with charts and news for people following Binance pairs.
+category: analytics-dashboard
+keywords: [crypto prices, bitcoin, coin tracker, price chart, trading]
+stack: [vuejs, vuex, sass]
+app_type: web
+features:
+  - text: Live price cards per coin pair from Binance websocket tickers
+    evidence: [src/services/binance.js]
+  - text: Add a pair from base and quote dropdowns, or delete a card
+    evidence: [src/views/Dashboard.vue, src/components/CurrencyCard.vue]
+  - text: Watched pairs kept in browser localStorage
+    evidence: [src/store.js]
+  - text: SVG sparkline of recent prices on each card
+    evidence: [src/components/Sparkline.vue]
+  - text: Detail page with 24h open, high, low and volume
+    evidence: [src/views/InfoView.vue]
+  - text: Candlestick or line chart with 1H, 1D, 1W, 1M intervals
+    evidence: [src/components/CoinCharts.vue]
+  - text: News list from CryptoCompare, refreshed every 2 minutes
+    evidence: [src/components/CryptoNews.vue]
+not_included: [User accounts, Portfolio holdings or balances, Buying or selling coins, Price alerts, Backend server or database]
+good_for: A no-backend watchlist page for Binance coin pairs with live prices and charts
+not_for: Trading, portfolio tracking, or exchanges other than Binance
+data_model: [currencies]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 27, loc: 4339, tokens: 34359}
+requires: [node 16]
+setup: [npm install]
+build: null
+run: npm run serve -- --port 8080
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.js, role: 'App entry; loads styles, router and store'}
+  - {path: src/router.js, role: Routes for the dashboard and the pair detail view}
+  - {path: src/store.js, role: Vuex store with watched pairs and live tickers}
+  - {path: src/services/api.js, role: Binance websocket stream client}
+  - {path: src/services/ws.js, role: Websocket wrapper with reconnect}
+  - {path: src/services/binance.js, role: Ticker subscribe and unsubscribe helpers}
+  - {path: src/views/Dashboard.vue, role: Pair picker and card board}
+  - {path: src/views/InfoView.vue, role: Pair detail page with chart and news}
+  - {path: src/components, role: 'Price card, sparkline, chart and news components'}
+  - {path: src/assets/group.json, role: Selectable coins grouped by quote currency}
+  - {path: docs, role: Prebuilt production build}
+  - {path: vue.config.js, role: Build settings including the production base path}
+customize:
+  - {what: Default watched pairs, where: src/assets/defaultpair.json}
+  - {what: Selectable coins per quote currency, where: src/assets/group.json}
+  - {what: Header title text, where: src/layout/LayoutPage.vue}
+  - {what: 'Primary color, background and font', where: src/assets/app.scss}
+  - {what: Layout and card styles, where: src/assets/_style.scss}
+  - {what: Production base path, where: vue.config.js}
+  - {what: 'Chart intervals, colors and data URL', where: src/components/CoinCharts.vue}
+  - {what: App name and icons for install, where: public/manifest.json}
+known_issues: ['Needs internet access to Binance, CryptoCompare and s2.coinmarketcap.com for prices, charts, news and icons.', 'Opening /view/:symbol directly shows no live ticker; subscriptions start only on the dashboard.', 'Chart fetch error handler uses unbound this, so the spinner stays on failure.', The bundled icon fonts are OFL-1.1; the repository does not state the license of amcharts3 and amstock3.]
+source: https://github.com/JayeshLab/vue-crypto-dashboard
+commit: cadda89f1f7bade3fd690eae7c925bd509a5de44
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "389c1a6544bd4e99568b1fc8be9bfd42ac05505f44dea555f1f4198b98482c13"}
+copyright: Copyright (c) 2020-21 Jayesh Vachhani
+stars: 242
+last_upstream_commit: "2025-06-23"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

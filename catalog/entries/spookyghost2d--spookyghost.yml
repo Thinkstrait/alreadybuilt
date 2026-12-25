@@ -1,0 +1,75 @@
+schema_version: 1
+id: spookyghost2d--spookyghost
+name: SpookyGhost
+description: Desktop tool for game artists to animate 2D sprites procedurally and export PNG frames or spritesheets.
+category: image-editor
+keywords: [sprite animation, spritesheet, "2d animation", game art, pixel art]
+stack: [c++, ncine, imgui, lua]
+app_type: desktop
+features:
+  - text: Animates sprite position, rotation, scale, anchor, opacity and color
+    evidence: [src/PropertyAnimation.cpp]
+  - text: 'Mesh grid deformations: wave, skew and zoom'
+    evidence: [src/GridFunctionLibrary.cpp]
+  - text: Lua scripts drive sprites through init and update functions
+    evidence: [src/ScriptAnimation.cpp]
+  - text: Exports PNG frames or a spritesheet with resize and layout options
+    evidence: [src/gui/RenderWindow.cpp]
+  - text: Saves and loads projects as Lua files
+    evidence: [src/LuaSaver.cpp]
+  - text: Easing curves with rewind and ping-pong loops
+    evidence: [src/EasingCurve.cpp]
+  - text: Sequential and parallel animation groups
+    evidence: [src/SequentialAnimationGroup.cpp]
+not_included: [Undo and redo, GIF or video export, Keyframe timeline, Drawing or pixel editing tools]
+good_for: Game artists turning static sprites into looping animations for spritesheets
+not_for: Frame-by-frame drawing, skeletal rigging or video editing
+data_model: [Sprite, SpriteGroup, Texture, Script, IAnimation, Canvas, Configuration]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 89, loc: 12145, tokens: 163696}
+requires: [gcc 14, debian packages cmake git, debian packages libegl1-mesa-dev, debian packages libgl1-mesa-dev, debian packages libgl1-mesa-dri, debian packages libglvnd-dev, debian packages libglx-mesa0, debian packages liblua5.4-dev]
+setup: ['git clone --depth 1 https://github.com/nCine/nCine.git ../nCine', 'git clone --depth 1 https://github.com/nCine/nCine-data.git ../nCine-data', 'git clone --depth 1 https://github.com/SpookyGhost2D/SpookyGhost-data.git ../SpookyGhost-data', cmake -C ncine-options.cmake -S ../nCine -B ../nCine-build, cmake --build ../nCine-build -j 4]
+build: cmake -S . -B build -D CMAKE_BUILD_TYPE=Release -D nCine_DIR=$PWD/../nCine-build && cmake --build build -j 4
+run: cd ../SpookyGhost-data && ../app/build/spookyghost
+test: null
+port: null
+open: null
+env_required: [SDL_VIDEODRIVER]
+config_files:
+  - {path: ncine-options.cmake, purpose: Initial CMake cache with the nCine engine options used by the project's CI}
+structure:
+  - {path: src/main.cpp, role: 'App entry, event handler, frame loop and key shortcuts'}
+  - {path: src/gui/UserInterface.cpp, role: 'Menu bar, docking layout, project open and save'}
+  - {path: src/gui/RenderWindow.cpp, role: Frame and spritesheet export settings}
+  - {path: src/gui/FileDialog.cpp, role: File and directory browser dialog}
+  - {path: src/AnimationManager.cpp, role: 'Root animation group, sprite and script cleanup'}
+  - {path: src/SpriteManager.cpp, role: 'Sprite tree, textures, drawing and blending'}
+  - {path: src/ScriptManager.cpp, role: Lua functions exposed to scripts}
+  - {path: src/Serializers.cpp, role: Project and config Lua serialization}
+  - {path: include/Configuration.h, role: Config fields and defaults}
+  - {path: CMakeLists.txt, role: Build setup on nCine project scripts}
+customize:
+  - {what: Menu and button labels, where: include/gui/gui_labels.h}
+  - {what: Startup tips text, where: include/gui/gui_tips.h}
+  - {what: Dark theme colors, where: src/gui/style.cpp}
+  - {what: Default window and canvas size, where: include/Configuration.h}
+  - {what: Add grid deformation functions, where: src/GridFunctionLibrary.cpp}
+  - {what: 'App name, vendor, package id', where: CMakeLists.txt}
+  - {what: Lua script API, where: src/ScriptManager.cpp}
+known_issues: [Builds only against the nCine engine with ImGui and Lua enabled; the nCine_DIR CMake variable or the NCINE_DIR environment variable must point to it., Needs icons and sample files from the separate SpookyGhost-data repository as data folder., 'Build downloads FontAwesome icon font, which has its own license.', Android build cannot open the documentation.]
+source: https://github.com/SpookyGhost2D/SpookyGhost
+commit: "187a90dd42cf775f850f3aaca2fec995cd488dbb"
+main_language: c++
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "51d17a514d659732ed0ba0773908bc1e027b140b93f83f55158283886f7556cb"}
+copyright: Copyright (c) 2020-2026 Angelo Theodorou
+stars: 353
+last_upstream_commit: "2026-10-18"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

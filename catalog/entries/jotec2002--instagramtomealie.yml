@@ -1,0 +1,73 @@
+schema_version: 1
+id: jotec2002--instagramtomealie
+name: InstagramToMealie
+description: Web form and API that import an Instagram post as a recipe into a Mealie server.
+category: recipes
+keywords: [recipe import, instagram recipes, reel to recipe, cooking, social media]
+stack: [python, flask, instaloader]
+app_type: web
+features:
+  - text: Web form imports an Instagram post or reel URL into Mealie
+    evidence: [main.py, templates/index.html]
+  - text: POST /api imports a URL and returns the recipe slug as JSON
+    evidence: [main.py]
+  - text: Downloads the post using a session file or password login
+    evidence: [helpers/instadownloader.py]
+  - text: Sends the post caption to Mealie to create a recipe
+    evidence: [helpers/mealie_api.py]
+  - text: Uploads the post image as cover and a video as recipe asset
+    evidence: [helpers/mealie_api.py]
+  - text: Resolves /share/ links in headless Chromium
+    evidence: [helpers/instadownloader.py]
+  - text: Checks a Mealie API key and keeps it in browser local storage
+    evidence: [templates/index.html, main.py]
+not_included: [Preview or editing of the recipe before import, Sources other than Instagram, Own recipe parsing; Mealie parses the caption]
+good_for: Mealie users who save recipes from Instagram; needs a Mealie server with AI parsing set up.
+not_for: Recipes that are only spoken in the video, not written in the caption.
+data_model: []
+auth: [api-key]
+external_services: [Instagram account]
+backing_services: []
+ui_languages: [en]
+size: {files: 8, loc: 1230, tokens: 15156}
+requires: [python 3.14]
+setup: [pip install -r requirements.txt]
+build: null
+run: python -u main.py
+test: null
+port: 9001
+open: /
+env_required: [INSTA_USER, MEALIE_URL]
+config_files:
+  - {path: session-file, purpose: Dummy Instagram session so the app starts; replace with a real one to import.}
+structure:
+  - {path: main.py, role: 'Flask routes, import flow and waitress server start'}
+  - {path: helpers/instadownloader.py, role: 'Instagram login, share link resolving and post download'}
+  - {path: helpers/mealie_api.py, role: Calls to the Mealie REST API}
+  - {path: helpers/config.py, role: Reads and checks environment variables}
+  - {path: helpers/instaloader_login_helper.py, role: Script that builds a session file from Firefox cookies}
+  - {path: templates/index.html, role: 'Single page with login form, import form and script'}
+  - {path: static/css, role: Skeleton and normalize style sheets}
+  - {path: Dockerfile, role: Image with Python packages and Chromium}
+  - {path: compose.example.yaml, role: Example Docker Compose service}
+customize:
+  - {what: 'Page title, labels and messages', where: templates/index.html}
+  - {what: Colors and layout, where: static/css/skeleton.css}
+  - {what: Required environment variables and port default, where: helpers/config.py}
+  - {what: Mealie endpoints and recipe payload, where: helpers/mealie_api.py}
+  - {what: Accepted Instagram URL patterns and download options, where: helpers/instadownloader.py}
+  - {what: Import steps and API responses, where: main.py}
+known_issues: ['With MEALIE_API_KEY set, the form and /api are open to anyone who can reach the server.', On two-factor login the TOTP secret is printed to the log., Share links need the session file; they fail with password login., If session-file exists it is always loaded and must be a real Instaloader session; INSTA_PWD is used only when the file is absent.]
+source: https://github.com/JoTec2002/InstagramToMealie
+commit: "86b1a64ca041241f24a1d36503be3312a1647f0d"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ee00459c3a50e00f932a3bdd768373a411182a35d60c408aa80c379b6f866d64}
+copyright: Copyright (c) 2024 Jonas Graubner
+stars: 114
+last_upstream_commit: "2026-11-17"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}
