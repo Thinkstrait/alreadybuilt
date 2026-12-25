@@ -1,0 +1,75 @@
+schema_version: 1
+id: andromedatechnology--habitus
+name: Habitus
+description: Browser app for logging habits, emotions and journal notes, with a health score and charts.
+category: habit-tracking
+keywords: [habit tracker, mood journal, diary, streaks, wellbeing, emotions]
+stack: [vuejs, typescript, vuetify]
+app_type: web
+features:
+  - text: Create habits with name, emoji and good/bad flag
+    evidence: [src/views/HabitCreate.vue]
+  - text: Log a habit or an emotion as an activity from home
+    evidence: [src/views/Home.vue]
+  - text: Edit an activity's amount, note and tags, or delete it
+    evidence: [src/components/Activity/ActivityEdit.vue]
+  - text: Filter activities by one day and by tags
+    evidence: [src/views/User.vue]
+  - text: Health score from habit impact and good/bad flag
+    evidence: [src/store/activity/getters.ts]
+  - text: Day streak count per habit
+    evidence: [src/components/Habit/HabitStreak.vue]
+  - text: Stores data in browser localStorage
+    evidence: [src/store/activity/actions.ts]
+not_included: [Sign-in and sync between devices, Reminders or push notifications, Data export or import, Habit goals or repeat schedules]
+good_for: One person tracking habits and mood privately in a browser
+not_for: Teams or multi-device use
+data_model: [User, Habit, Activity, Note, Tag, Emotion]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 103, loc: 4967, tokens: 52187}
+requires: [node 16]
+setup: [cp .env.example .env, npm ci]
+build: null
+run: npm run serve -- --port 8080
+test: null
+port: 8080
+open: /
+env_required: [CYPRESS_INSTALL_BINARY]
+config_files: []
+structure:
+  - {path: src/main.ts, role: App entry; registers plugins and optional analytics}
+  - {path: src/App.vue, role: Shell with app bar; loads stored data on start}
+  - {path: src/router/index.ts, role: 'Routes: home, user, habitCreate, habit/:id'}
+  - {path: src/views, role: 'Page components for home, user stats and habits'}
+  - {path: src/components, role: 'Habit, activity, tag, emotion, chart and user components'}
+  - {path: src/store, role: Vuex modules with localStorage persistence}
+  - {path: src/apiClient.ts, role: Axios client for the remote Habitus API}
+  - {path: vue.config.js, role: 'PWA name, theme colour and service worker settings'}
+  - {path: public, role: 'HTML template, icons and notification sounds'}
+  - {path: ".env.example", role: 'API URL, prefix and analytics ID'}
+customize:
+  - {what: 'App name, theme colour and icons for the installed app', where: vue.config.js}
+  - {what: Good and bad colours for chips and habit tiles, where: src/helpers/enums.ts}
+  - {what: Habit title link colours (hard-coded in the style block), where: src/components/Habit/HabitHeader.vue}
+  - {what: Impact level names and colours, where: src/store/impact/index.ts}
+  - {what: Template for the .env file that sets the API address, where: ".env.example"}
+  - {what: Info texts and social links on the home page, where: src/components/General/Info.vue}
+  - {what: Logo and notification sounds, where: public}
+  - {what: Health score calculation, where: src/store/activity/getters.ts}
+known_issues: ['Emotions, preset habits and tags come from the API at VUE_APP_API_URL; new tags are saved only there.', 'With VUE_APP_GA_ID empty, $ga calls throw, so a saved journal note gets no activity.', 'Timer tracking can be selected, but the timer input component is never used.', 'OverallChart passes dates where getActivities expects tagIds, so its day filter is wrong.']
+source: https://github.com/AndromedaTechnology/habitus
+commit: "1c45bc1de10290dc8de3bbb1201e1e9fad073f9a"
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: aba77fb81e303bc15b3e1b259611ae2644a8dea7586ee3e0f3397e3b2af515a4}
+copyright: Copyright (c) 2024 Andromeda.Technology, Mario Novak
+stars: 47
+last_upstream_commit: "2025-09-14"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

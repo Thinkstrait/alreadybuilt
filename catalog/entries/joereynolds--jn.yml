@@ -1,0 +1,82 @@
+schema_version: 1
+id: joereynolds--jn
+name: jn
+description: Command line tool for keeping markdown notes and todo tasks as plain files, for terminal users.
+category: notes
+keywords: [notes, notebook, journal, todo, tasks, note taking, task manager]
+stack: [nim, cligen]
+app_type: cli
+features:
+  - text: Creates date-prefixed notes, optionally in a book folder, opened in $EDITOR
+    evidence: [src/files.nim]
+  - text: Picks notes in a fuzzy finder to print, edit, copy or delete
+    evidence: [src/fuzzy/fuzzy.nim]
+  - text: Searches note contents by case-insensitive regex
+    evidence: [src/grep.nim]
+  - text: Adds checkbox tasks with due dates to todo.md and marks them done
+    evidence: [src/subcommands/todo.nim]
+  - text: Prints an agenda of upcoming due tasks by date
+    evidence: [src/todo/agenda.nim]
+  - text: Lists notes by most recent, stalest, before or after a date
+    evidence: [src/subcommands/ls.nim]
+  - text: Archives notes to .jn-archive and stars notes via symlinks
+    evidence: [src/subcommands/archive.nim, src/subcommands/star.nim]
+  - text: Uploads selected notes to paste.rs and prints the link
+    evidence: [src/subcommands/share.nim]
+  - text: Fills new notes from title-matched templates with date and shell variables
+    evidence: [src/templates/templates.nim]
+not_included: [Sync between devices, Encryption of notes, Recurring tasks or reminders]
+good_for: Terminal users who keep markdown notes and tasks as plain files
+not_for: Those wanting a graphical app or device sync
+data_model: [notes, books, todo.md]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 53, loc: 1900, tokens: 25615}
+requires: [nim, debian packages fzf git libpcre3-dev]
+setup: ['git clone --depth 1 https://github.com/nim-lang/packages .nim-packages', mkdir -p ~/.config/nimble ~/Documents/jn && cp nimble.ini ~/.config/nimble/nimble.ini, nimble refresh, nimble install -y --depsOnly]
+build: nimble build -y
+run: "./jn help"
+test: nimble test -y
+port: null
+open: null
+env_required: [EDITOR]
+config_files:
+  - {path: nimble.ini, purpose: Makes Nimble read its package list from a Git clone of nim-lang/packages instead of downloading it over HTTP.}
+structure:
+  - {path: src/jn.nim, role: 'Entry point, argument routing and subcommand dispatch'}
+  - {path: src/config.nim, role: 'Config reading, defaults, validation and directory creation'}
+  - {path: src/files.nim, role: 'Note path building, note creation, file and book listing'}
+  - {path: src/subcommands, role: 'One file per command such as cat, edit, mv, rm, share, todo'}
+  - {path: src/fuzzy/fuzzy.nim, role: Runs the external fuzzy finder for selection}
+  - {path: src/grep.nim, role: Regex search over note files}
+  - {path: src/todo, role: 'Task states, date markers and agenda'}
+  - {path: src/templates, role: Template lookup and variable rendering}
+  - {path: src/categories.nim, role: Title-based category folders read from config}
+  - {path: config/config.ini, role: Default config written on first run}
+  - {path: build.nimble, role: Nimble package and build definition}
+  - {path: tests, role: Unit tests and test data}
+customize:
+  - {what: Default config written on first run, where: config/config.ini}
+  - {what: 'Defaults for notes folder, prefix, suffix and finder', where: src/config.nim}
+  - {what: Help text and command list, where: src/subcommands/help.nim}
+  - {what: Command aliases and version number, where: src/jn.nim}
+  - {what: Paste service used for sharing, where: src/subcommands/share.nim}
+  - {what: Task state symbols and date markers, where: src/todo/todo.nim}
+  - {what: File extensions skipped in listings, where: src/files.nim}
+  - {what: Template variables, where: src/templates/templates.nim}
+known_issues: [mv ignores --plain and never adds the date prefix or extension, Help lists alias a for archive but it is not mapped, share needs internet access to paste.rs, 'Selection commands need fzf, fzy or fnf installed']
+source: https://github.com/joereynolds/jn
+commit: e8f83dce6e6db85022f6146c5dff8bd5cc6669d0
+main_language: nim
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7e88dfa73d2e4fd3f9543c95dd750ea208e3d0fd9f0870e154d6d844227d2629"}
+copyright: Copyright (c) 2026 Joe Reynolds
+stars: 79
+last_upstream_commit: "2026-11-05"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

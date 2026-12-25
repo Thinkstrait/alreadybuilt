@@ -1,0 +1,78 @@
+schema_version: 1
+id: snseam--boss-zhipin-mcp
+name: BOSS Zhipin Recruiter MCP
+description: Lets recruiters search, score and track BOSS Zhipin candidates through AI assistant tools.
+category: hr-recruiting
+keywords: [recruiting, hiring, candidates, resume, sourcing]
+stack: [python, fastmcp, playwright]
+app_type: cli
+features:
+  - text: Keyword candidate search with deduplicated saving
+    evidence: [src/boss_zhipin_mcp/tools/search.py]
+  - text: Read-only queries by status, keyword or date with paging
+    evidence: [src/boss_zhipin_mcp/tools/local_reads.py]
+  - text: Cursor-based listing of added or updated records
+    evidence: [src/boss_zhipin_mcp/storage/candidates.py]
+  - text: Rule scoring from a YAML profile that shortlists the top N
+    evidence: [src/boss_zhipin_mcp/services/scoring.py]
+  - text: Markdown report of shortlisted candidates
+    evidence: [src/boss_zhipin_mcp/services/report.py]
+  - text: Record deletion with preview and confirmation token
+    evidence: [src/boss_zhipin_mcp/tools/candidates.py]
+  - text: Contact attempt after checking the confirmed candidate ID
+    evidence: [src/boss_zhipin_mcp/browser/contact.py]
+  - text: Read-only demo server with three fictional candidates
+    evidence: [src/boss_zhipin_mcp/demo.py]
+not_included: [Job posting management, Interview scheduling, Job description semantic matching]
+good_for: Recruiters on BOSS Zhipin working through an AI assistant.
+not_for: Job seekers, other job sites, or teams wanting a web interface.
+data_model: [candidates, sync, snapshots]
+auth: [api-key]
+external_services: [BOSS Zhipin recruiter account]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 76, loc: 10072, tokens: 152244}
+requires: [python 3.12, debian packages libzbar0]
+setup: [python -m venv .venv, ".venv/bin/pip install -e '.[browser,qr]' pytest"]
+build: null
+run: ".venv/bin/boss-zhipin-mcp --help"
+test: ".venv/bin/python -m pytest -q tests/unit"
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: src/boss_zhipin_mcp/server.py, role: Registers the tools and their hints}
+  - {path: src/boss_zhipin_mcp/cli.py, role: Command-line entry and transport options}
+  - {path: src/boss_zhipin_mcp/runtime.py, role: 'Holds profile, database, browser and page lock'}
+  - {path: src/boss_zhipin_mcp/tools, role: 'Tool handlers for search, pages, contact, pipeline'}
+  - {path: src/boss_zhipin_mcp/browser, role: 'Browser session, search, resume and contact automation'}
+  - {path: src/boss_zhipin_mcp/storage, role: 'Candidate store, backends, cursors and checkpoints'}
+  - {path: src/boss_zhipin_mcp/services, role: 'Scoring, keyword evaluation and report rendering'}
+  - {path: src/boss_zhipin_mcp/remote, role: 'Token checks, scopes and operator approvals'}
+  - {path: src/boss_zhipin_mcp/demo.py, role: Read-only demo server with fictional data}
+  - {path: deploy/docker/serve.py, role: Container entry point for HTTP serving}
+  - {path: install.py, role: Prepares the environment and prints client settings}
+  - {path: tests, role: 'Unit, integration, contract and deployment tests'}
+customize:
+  - {what: Template for search_profile.yaml in the data directory, where: examples/search_profile.example.yaml}
+  - {what: Scoring weights and filter rules, where: src/boss_zhipin_mcp/services/scoring.py}
+  - {what: Fixed evaluation keywords, where: src/boss_zhipin_mcp/services/evaluator.py}
+  - {what: Report layout and wording, where: src/boss_zhipin_mcp/services/report.py}
+  - {what: Site addresses and delay settings, where: src/boss_zhipin_mcp/config.py}
+  - {what: Tool list and server instructions, where: src/boss_zhipin_mcp/server.py}
+  - {what: Storage backend selection, where: src/boss_zhipin_mcp/storage/factory.py}
+known_issues: ['Search ignores city, experience and salary arguments; only the keyword is applied.', Contact tools never report success; delivery must be checked by hand., Platform tools need internet access to zhipin.com.]
+source: https://github.com/Snseam/boss-zhipin-mcp
+commit: "25e3e941166c6444e7a51f18c32417cfae7da2cc"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7d811c7f69f3ee977ba84805ae90d62a6ab2a7fe295d496fa178f2eb77713bb1"}
+copyright: Copyright (c) 2026 boss-zhipin-mcp contributors
+stars: 185
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

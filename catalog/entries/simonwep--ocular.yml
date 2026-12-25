@@ -1,0 +1,78 @@
+schema_version: 1
+id: simonwep--ocular
+name: Ocular
+description: Self-hosted yearly budget planner for households with monthly income and expense grids and charts.
+category: personal-finance
+keywords: [budget planner, annual budget, household budget, income, expenses]
+stack: [vuejs, typescript, go, gin, badger]
+app_type: web
+features:
+  - text: Monthly income and expense grid with groups
+    evidence: [src/app/components/feature/budget-pane/BudgetGroups.vue]
+  - text: Sankey, tree map and bar charts
+    evidence: [src/app/pages/dashboard/overview/widgets/charts/DistributionCharts.vue]
+  - text: Compare two years
+    evidence: [src/app/pages/dashboard/compare/Compare.vue]
+  - text: All-time view across years
+    evidence: [src/app/pages/dashboard/all-time/AllTime.vue]
+  - text: JSON export and import
+    evidence: [src/store/state/index.ts]
+  - text: Google Sheets annual budget CSV import
+    evidence: [src/store/state/parser/googleAnnualBudgetSheet.ts]
+  - text: Password login with lockout after failed attempts
+    evidence: [genesis/routes/auth.go]
+  - text: Admins create and delete users
+    evidence: [genesis/routes/user.go]
+  - text: Syncs changes to the server as JSON patches
+    evidence: [src/store/storage/useStorage.ts]
+not_included: [Transaction tracking, Bank synchronization, Password reset by email, Self-registration]
+good_for: Households planning a year's income and expenses on their own server
+not_for: Recording actual transactions or connecting bank accounts
+data_model: [BudgetYear, BudgetGroup, Budget, SettingsState, User]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en, de, es, fr, it, pl, ru, tr, hu, id, ja, ar, cs, pt-BR]
+size: {files: 245, loc: 16897, tokens: 212494}
+requires: [go 1.27, node 26]
+setup: [cp .env.example .env, cp genesis/.env.example genesis/.env, npx --yes pnpm@12.29.0 install --frozen-lockfile --registry="$(npm config get registry)", go -C genesis mod download]
+build: go -C genesis build ./...
+run: go -C genesis run . start & npx vite --host
+test: npx vitest run && go -C genesis test ./...
+port: 3000
+open: /
+env_required: [HUSKY]
+config_files: []
+structure:
+  - {path: src/app/pages, role: 'Dashboard, income, expenses and navigation dialogs'}
+  - {path: src/app/components, role: 'Base, chart and budget grid components'}
+  - {path: src/store/state, role: 'Budget data store, actions, templates and importer'}
+  - {path: src/store/storage/useStorage.ts, role: Login state and sync with the backend}
+  - {path: src/i18n/locales, role: Translation files}
+  - {path: src/styles/themes, role: Light and dark theme variables}
+  - {path: genesis/routes, role: 'Backend HTTP endpoints for auth, users and data'}
+  - {path: genesis/core, role: 'Config, key-value database, JWT and login limiter'}
+  - {path: docker, role: Single-container image with Caddy and the backend}
+  - {path: vite.config.ts, role: 'Build config, dev proxy and PWA manifest'}
+customize:
+  - {what: 'App name, colors and icons in the PWA manifest', where: vite.config.ts}
+  - {what: Theme colors, where: src/styles/themes}
+  - {what: Interface texts and translations, where: src/i18n/locales}
+  - {what: Default groups and categories of a new budget, where: src/store/state/template/generateTemplateData.ts}
+  - {what: 'Backend limits, initial users and JWT settings', where: genesis/.env.example}
+  - {what: Backend host and hybrid mode for the frontend, where: ".env.example"}
+  - {what: Selectable currencies, where: src/composables/available-currency-codes/currencies.json}
+known_issues: [Login over plain HTTP needs GENESIS_JWT_COOKIE_ALLOW_HTTP=true., 'Google Sheets import strips non-digits, so decimals and negative values are wrong.']
+source: https://github.com/simonwep/ocular
+commit: "0276fd118a88b265cdccf0761626a720a4a2c7fe"
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "240e0e6bc100501787a3d5cfa58161093833f6f37f3c62881923de56339e0907"}
+copyright: Copyright (c) 2022-present Simon Reinisch
+stars: 587
+last_upstream_commit: "2026-12-20"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

@@ -1,0 +1,79 @@
+schema_version: 1
+id: seanwong17--building-sunlight-simulator
+name: Building Sunlight Simulator
+description: Draws buildings on a site plan and estimates sunlight hours per apartment.
+category: real-estate
+keywords: [sunlight, shadows, daylight, site plan, housing]
+stack: [javascript, threejs, tauri]
+app_type: web
+features:
+  - text: Trace building outlines on an uploaded site plan image and calibrate scale
+    evidence: [js/editor.js]
+  - text: Edit floors, floor height and units per floor, then export project JSON
+    evidence: [js/editor.js, editor.html]
+  - text: "3D view with sun shadows for a chosen date and time of day"
+    evidence: [js/viewer.js, index.html]
+  - text: Computes sunlight hours per apartment by ray casting in a web worker
+    evidence: [js/sunlight-worker.js, js/viewer.js]
+  - text: Heat map on facades with per-unit details on click
+    evidence: [js/viewer.js]
+  - text: Exports project with cached results and reuses them on import
+    evidence: [js/viewer.js]
+  - text: City presets or manual latitude, longitude and time zone
+    evidence: [js/cities.js, index.html]
+  - text: Chinese and English interface switch
+    evidence: [js/i18n.js]
+  - text: Tauri desktop packaging of the same pages
+    evidence: [src-tauri/tauri.conf.json]
+not_included: [User accounts or server-side project storage, Automatic saving of projects between sessions, 'Sunlight outside 06:00 to 18:00 local time']
+good_for: Comparing sunlight of apartments in a planned housing estate from its site plan
+not_for: Official sunlight compliance reports or detailed architectural models
+data_model: [buildings, precomputedSunlight]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN, en]
+size: {files: 23, loc: 10571, tokens: 158867}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: python3 -m http.server 8080
+test: npm test
+port: 8080
+open: /index.html
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: Viewer page for 3D sunlight analysis}
+  - {path: editor.html, role: Editor page for tracing buildings on a plan}
+  - {path: js/viewer.js, role: "3D scene, sun position, analysis, heat map, import and export"}
+  - {path: js/editor.js, role: 'Canvas drawing, scale calibration, building table, JSON export'}
+  - {path: js/sunlight-worker.js, role: Web worker ray casting with a triangle BVH}
+  - {path: js/utils.js, role: 'Project data validation, solar math, fingerprints, helpers'}
+  - {path: js/config.js, role: 'Defaults, limits, colors and analysis settings'}
+  - {path: js/i18n.js, role: Chinese and English interface texts}
+  - {path: js/cities.js, role: City presets with coordinates and time zones}
+  - {path: src-tauri, role: Tauri desktop shell and bundle configuration}
+  - {path: scripts/prepare-desktop.mjs, role: Copies runtime files into dist for the desktop build}
+  - {path: tests, role: Unit tests and browser smoke test}
+customize:
+  - {what: 'Default location, analysis limits, scene colors', where: js/config.js}
+  - {what: Interface texts and translations, where: js/i18n.js}
+  - {what: City preset list, where: js/cities.js}
+  - {what: Sample project loaded by default, where: examples/sample_data.js}
+  - {what: 'Desktop app name, window size, icons', where: src-tauri/tauri.conf.json}
+  - {what: Viewer panel styles, where: css/viewer.css}
+known_issues: ['Results are estimates from 6-minute samples, not a regulatory compliance result.']
+source: https://github.com/SeanWong17/building-sunlight-simulator
+commit: "9dbd0d9f29a3c079f9bf26ced1b8722216e934f3"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "3e03ad89b781fc779e96f43cb8b26ddb0f500ae08618976ba62ce1b55afe4252"}
+copyright: Copyright (c) 2026 SeanWong17
+stars: 499
+last_upstream_commit: "2026-09-23"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

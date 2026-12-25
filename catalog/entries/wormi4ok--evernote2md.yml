@@ -1,0 +1,77 @@
+schema_version: 1
+id: wormi4ok--evernote2md
+name: evernote2md
+description: Command line tool that converts Evernote .enex exports into Markdown files with attachments.
+category: file-converter
+keywords: [evernote export, enex, note migration, convert notes, markdown notes]
+stack: [go]
+app_type: cli
+features:
+  - text: Reads .enex input from a file, a directory or a glob pattern
+    evidence: [main.go]
+  - text: Writes one Markdown file per note with a title heading
+    evidence: [internal/convert.go, notes.go]
+  - text: Saves attachments into image and file folders and links them
+    evidence: [notes.go, internal/replace.go]
+  - text: Optional front matter with dates, title and tags
+    evidence: [internal/convert.go]
+  - text: Formats tags with a custom template
+    evidence: [internal/tag.go]
+  - text: Converts checkboxes and highlighted text
+    evidence: [encoding/markdown/rules.go]
+  - text: Sets file modification time from the note's updated date
+    evidence: [file/os.go]
+  - text: Repairs nested CDATA in exports when detected in the first 8 KB
+    evidence: [encoding/enex/cdata.go]
+  - text: Adds a numeric suffix to notes with duplicate titles
+    evidence: [notes.go]
+not_included: [Grouping notes into notebook folders, Converting Markdown back to Evernote format, Direct access to an Evernote account, Graphical interface]
+good_for: Moving exported Evernote notes to Markdown-based note tools or static sites
+not_for: Syncing with Evernote or converting other note formats
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 22, loc: 2382, tokens: 26636}
+requires: [go 1.27]
+setup: [go mod download]
+build: go build -o bin/evernote2md .
+run: "./bin/evernote2md --help"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: 'CLI flags, input matching and the conversion loop'}
+  - {path: notes.go, role: Saves notes and attachments to the output directory}
+  - {path: internal/convert.go, role: Conversion pipeline and front matter template}
+  - {path: internal/replace.go, role: 'HTML tag replacers for media, code blocks and todo items'}
+  - {path: internal/resource.go, role: Attachment decoding and file naming}
+  - {path: internal/tag.go, role: Tag formatting}
+  - {path: encoding/enex, role: ENEX XML decoder with CDATA repair}
+  - {path: encoding/markdown, role: HTML to Markdown conversion with custom rules}
+  - {path: file, role: 'File saving, safe file names and timestamps per OS'}
+  - {path: Dockerfile, role: Container image build}
+customize:
+  - {what: Front matter fields, where: internal/convert.go}
+  - {what: Default tag format, where: internal/tag.go}
+  - {what: Highlight color and checkbox output, where: encoding/markdown/rules.go}
+  - {what: CLI flags and default output directory, where: main.go}
+  - {what: 'File name sanitizing rules, per OS', where: file}
+  - {what: Image and file link format, where: internal/replace.go}
+known_issues: ['On Linux only the modification time is set, not the creation time.', e2e.sh uses hard-coded paths to a Homebrew binary and a sample file not in the repository.]
+source: https://github.com/wormi4ok/evernote2md
+commit: "15eb9a6558be6a7add72499527aff57ea983d4ac"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENCE, sha256: a32aff4094dbc9bc1eb15452b5312032f28490e3a0ed1310f199583b80ebfbc0}
+copyright: Copyright (c) 2018 Stanislav Petrashov
+stars: 1114
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

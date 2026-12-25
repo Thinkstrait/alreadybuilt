@@ -1,0 +1,77 @@
+schema_version: 1
+id: kwokkwok--silo
+name: Silo
+description: Browser-only client to chat with several AI models side by side and generate images with one's own API keys.
+category: chatbot-rag
+keywords: [ai chat, compare models, text to image, chatbot, image generation]
+stack: [javascript, react, vite, tailwindcss, wxt]
+app_type: web
+features:
+  - text: Sends one prompt to several chat models and streams the replies side by side
+    evidence: [src/utils/chat.js]
+  - text: Generates images from text via the SiliconFlow image API
+    evidence: [src/utils/image-generate.js]
+  - text: Custom models through OpenAI-compatible, Gemini and Claude presets
+    evidence: [src/utils/models.js]
+  - text: Optional Zhipu AI web search added to the prompt
+    evidence: [src/services/api.js]
+  - text: Preset and custom system prompts
+    evidence: [src/utils/system-prompt.js]
+  - text: Settings export and import as JSON file
+    evidence: [src/utils/utils.js]
+  - text: Extension context menu explains selected page text
+    evidence: [entrypoints/background.js]
+not_included: [Chat history saved across reloads, User accounts, Server-side proxy for API keys]
+good_for: Comparing answers of several AI models using one's own API keys
+not_for: Teams needing accounts, saved chats or keys hidden from the browser
+data_model: [user_custom_models, system_prompts, image_generate_records, chat_model_options]
+auth: [none]
+external_services: [SiliconFlow API key, Zhipu AI key (optional)]
+backing_services: []
+ui_languages: [en, zh-CN, zh-TW, de, es, fr, it, ja, ko, ru]
+size: {files: 88, loc: 9111, tokens: 111722}
+requires: [node 20]
+setup: [pnpm install --frozen-lockfile]
+build: null
+run: pnpm run dev --host --port 5173
+test: null
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/App.jsx, role: 'Routes for the chat, image and web-copilot pages'}
+  - {path: src/pages/chat, role: Multi-model chat page and its components}
+  - {path: src/pages/image-generate, role: Text-to-image page}
+  - {path: src/pages/web-copilot, role: Page shown inside the extension's iframe}
+  - {path: src/utils/chat.js, role: 'Chat state, streaming, web search and reply evaluation'}
+  - {path: src/utils/models.js, role: 'Model lists, custom models and chat resolvers'}
+  - {path: src/services/api.js, role: Calls to the SiliconFlow and Zhipu AI APIs}
+  - {path: src/store/storage.js, role: localStorage-backed state and secret key handling}
+  - {path: src/components/Header, role: 'Header menu, key popup and settings drawers'}
+  - {path: entrypoints, role: Browser extension background and content scripts}
+  - {path: src/i18n/locales, role: Translation files}
+  - {path: vite.config.js, role: Web build and PWA configuration}
+customize:
+  - {what: Built-in SiliconFlow chat model list, where: src/data/chat-models.json}
+  - {what: Default active models and key environment variables, where: src/utils/env.js}
+  - {what: Custom model provider presets, where: src/components/Header/CustomModelDrawer/preset/index.js}
+  - {what: Preset system prompts, where: src/utils/system-prompt.js}
+  - {what: Image model list, where: src/utils/models.js}
+  - {what: Interface texts, where: src/i18n/locales}
+  - {what: Theme colors, where: src/assets/styles/theme.css}
+  - {what: Extension permissions, where: wxt.config.js}
+known_issues: ['Copied search-engine URL uses model=, but chat reads active_models, so models are ignored.', Keys set at build time are in the client bundle; the paid key is encrypted only when PAID_SK_PASSWORD is set.]
+source: https://github.com/KwokKwok/Silo
+commit: "630b124f445d974eaeca027eea728b2586431792"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5c6d0f078be1cbe55c72cd29d72b3ed84965331980ceba1104148df128ec671b"}
+copyright: Copyright (c) 2024 郭垒
+stars: 254
+last_upstream_commit: "2026-12-07"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

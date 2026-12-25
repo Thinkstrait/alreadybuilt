@@ -1,0 +1,76 @@
+schema_version: 1
+id: hrj--abandon
+name: Abandon
+description: Command-line double-entry accounting for people keeping books in plain-text files; prints balance and register reports.
+category: accounting
+keywords: [ledger, bookkeeping, double entry, balance sheet, journal, plain text accounting]
+stack: [scala, svelte, sbt]
+app_type: cli
+features:
+  - text: Parses ledger text files with includes, scopes and definitions
+    evidence: [base/src/main/scala/co/uproot/abandon/Parser.scala]
+  - text: Fills in one missing post amount; rejects unbalanced transactions
+    evidence: [base/src/main/scala/co/uproot/abandon/Process.scala]
+  - text: Prints balance, register and book reports to screen or files
+    evidence: [cli/src/main/scala/co/uproot/abandon/App.scala]
+  - text: Exports journal as XML and balances as XML or ledger text
+    evidence: [base/src/main/scala/co/uproot/abandon/Report.scala]
+  - text: Filters transactions by date, payee, account or annotation
+    evidence: [base/src/main/scala/co/uproot/abandon/Ast.scala]
+  - text: Checks account sign, balance-on-date and date-range constraints
+    evidence: [base/src/main/scala/co/uproot/abandon/Config.scala]
+  - text: Web server with JSON report and web UI; recomputes when inputs change
+    evidence: [cli/src/main/scala/co/uproot/abandon/App.scala]
+not_included: [Multiple currencies, PDF reports, CSV import or export, Entering transactions in the web UI]
+good_for: Single-currency bookkeeping kept in version-controlled text files
+not_for: Multi-currency books or users who want form-based data entry
+data_model: [Transaction, Post, AccountName, Definition]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 79, loc: 9762, tokens: 146808}
+requires: [sbt, java 21]
+setup: [sbt update]
+build: sbt compile Test/compile
+run: sbt "abandon/run --help"
+test: sbt test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: base/src/main/scala/co/uproot/abandon/Parser.scala, role: Lexer and parser for the ledger syntax}
+  - {path: base/src/main/scala/co/uproot/abandon/Process.scala, role: 'Reads inputs, balances transactions, builds account state'}
+  - {path: base/src/main/scala/co/uproot/abandon/Report.scala, role: 'Builds balance, register, book reports and exports'}
+  - {path: base/src/main/scala/co/uproot/abandon/Config.scala, role: 'Command-line options, config file settings, constraints'}
+  - {path: base/src/main/scala/co/uproot/abandon/Eval.scala, role: Evaluates expressions and definitions}
+  - {path: cli/src/main/scala/co/uproot/abandon/App.scala, role: 'CLI entry point, report printing, web server'}
+  - {path: cli/src/main/scala/co/uproot/abandon/web, role: Builds the JSON report for the web UI}
+  - {path: cli/src/main/java/org/limium/picoserve, role: Small embedded HTTP server}
+  - {path: web-ui/src, role: Svelte source of the web UI}
+  - {path: gui/src/main/scala/co/uproot/abandon, role: 'JavaFX desktop UI module, not started by Main'}
+  - {path: examples, role: Sample config and ledger files}
+  - {path: tests, role: Functional test cases with reference outputs}
+customize:
+  - {what: 'Inputs, reports, exports and constraints for a set of books', where: examples/complete/accounts.conf}
+  - {what: Row format of balance and register report lines, where: base/src/main/scala/co/uproot/abandon/Report.scala}
+  - {what: Ledger syntax and keywords, where: base/src/main/scala/co/uproot/abandon/Parser.scala}
+  - {what: Default port 9000 and API route, where: cli/src/main/scala/co/uproot/abandon/App.scala}
+  - {what: Web UI views; rebuild frontend/build.zip after changes, where: web-ui/src/lib/components}
+  - {what: '"Chq #" prefix put before annotations in web data', where: cli/src/main/scala/co/uproot/abandon/web/Data.scala}
+known_issues: ['Balance export throws not-implemented for accountMatch, and for closures in XML format.', Web server has no login and listens on all network interfaces.]
+source: https://github.com/hrj/abandon
+commit: fc8ba085799c1b1ebef2aa66484cc45e1194d8a6
+main_language: scala
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+  - {path: NOTICE, sha256: "82611a41330f6d4fabbb555e6ed26582ea5402d9933e7a82f0c8ea53c09845b6"}
+copyright: Copyright 2013-2016 Abandon contributors
+stars: 188
+last_upstream_commit: "2026-12-17"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

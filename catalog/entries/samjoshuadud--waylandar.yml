@@ -1,0 +1,78 @@
+schema_version: 1
+id: samjoshuadud--waylandar
+name: Waylandar
+description: Read-only Wayland desktop calendar widget and month dashboard for Google, CalDAV and ICS calendars.
+category: calendar
+keywords: [calendar widget, agenda, desktop widget, event reminders, schedule]
+stack: [qml, python, quickshell]
+app_type: desktop
+features:
+  - text: Desktop widget lists upcoming events grouped by day
+    evidence: [frontend/widget.qml]
+  - text: Month grid dashboard with day selection and agenda list
+    evidence: [frontend/dashboard.qml]
+  - text: Terminal wizard adds, renames, toggles and deletes accounts
+    evidence: [backend/core/cli.py]
+  - text: Reads Google Calendar events via OAuth, read-only scope
+    evidence: [backend/providers/google.py]
+  - text: Fetches Nextcloud and iCloud calendars over CalDAV
+    evidence: [backend/providers/caldav.py]
+  - text: Reads ICS feed links and local folders of .ics files
+    evidence: [backend/providers/ics.py, backend/providers/vdirsyncer.py]
+  - text: Desktop notifications at each event's reminder minutes
+    evidence: [frontend/widget.qml]
+  - text: Sidebar checkboxes hide calendars and disable accounts
+    evidence: [frontend/dashboard.qml]
+not_included: [Creating or editing events, Week view, Graphical account setup; accounts are added in the terminal]
+good_for: Linux users on Hyprland, niri or Sway wanting a desktop agenda
+not_for: Windows or macOS, or anyone who needs to edit events
+data_model: [accounts, feeds, directories, events, calendars]
+auth: [none]
+external_services: [Google Calendar API (optional), Apple iCloud (optional)]
+backing_services: []
+ui_languages: [en]
+size: {files: 26, loc: 3552, tokens: 54087}
+requires: [python 3.12]
+setup: [pip install --user uv, python -m uv sync --project backend --frozen, python -m uv pip install --python backend/.venv/bin/python pytest]
+build: null
+run: backend/.venv/bin/python backend/sync.py
+test: PYTHONPATH=backend backend/.venv/bin/python -m pytest tests
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: backend/sync.py, role: 'Entry point: wizard, background sync or account toggle'}
+  - {path: backend/core/cli.py, role: Interactive terminal setup wizard}
+  - {path: backend/core/config.py, role: 'Loads, migrates and saves config.json'}
+  - {path: backend/core/daemon.py, role: 'Runs providers in parallel, merges events, writes cache'}
+  - {path: backend/providers, role: 'Google, CalDAV, ICS feed and local folder fetchers'}
+  - {path: frontend/widget.qml, role: 'Desktop agenda widget, sync timer and notifications'}
+  - {path: frontend/dashboard.qml, role: Full-screen month dashboard overlay}
+  - {path: frontend/components, role: 'Shared QML parts: cards, grid, sidebar, header'}
+  - {path: frontend/Theme.qml, role: Default colours and fonts}
+  - {path: theme_template.qml, role: Matugen template that generates Theme.qml}
+  - {path: flake.nix, role: Nix package and launcher scripts}
+  - {path: PKGBUILD, role: Arch Linux package build}
+customize:
+  - {what: 'Colours, fonts and text scale', where: frontend/Theme.qml}
+  - {what: Wallpaper-based theme template, where: theme_template.qml}
+  - {what: 'Widget position, size and screen layer', where: frontend/widget.qml}
+  - {what: How each calendar provider fetches events, where: backend/providers}
+  - {what: Wizard menu texts and settings, where: backend/core/cli.py}
+  - {what: Event card layout and labels, where: frontend/components/CalendarCard.qml}
+  - {what: Month grid look and weekday header, where: frontend/components/CalendarGridPane.qml}
+known_issues: [One dependency has a critical vulnerability, Google sync needs own OAuth file ~/.config/waylandar/credentials.json, Needs quickshell installed; test ran only the terminal wizard, CalDAV passwords are saved unencrypted in config.json]
+source: https://github.com/samjoshuadud/waylandar
+commit: "970c871b05664734f07a09ccc2c0a05445df1305"
+main_language: qml
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8565d4f467814493b64840719f1206828b9fc82326aa7fe3457f5750808728aa"}
+copyright: Copyright (c) 2026 samjoshuadud
+stars: 92
+last_upstream_commit: "2026-11-16"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

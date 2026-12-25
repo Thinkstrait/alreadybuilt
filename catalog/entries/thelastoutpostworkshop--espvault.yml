@@ -1,0 +1,74 @@
+schema_version: 1
+id: thelastoutpostworkshop--espvault
+name: ESP Board Vault
+description: Local desktop inventory of ESP32 boards and projects for electronics makers.
+category: asset-management
+keywords: [esp32, board inventory, maker, microcontroller, electronics lab]
+stack: [vuejs, electron, typescript]
+app_type: desktop
+features:
+  - text: Scans ESP boards over Web Serial for chip, MAC, flash, security and partition data
+    evidence: [src/renderer/services/espBoardScanner.ts]
+  - text: Serial port picker for scanning several boards; reserved ports start unchecked
+    evidence: [src/main/main.ts, src/main/serialPorts.ts]
+  - text: Board list and editor with status, location, notes and photos
+    evidence: [src/renderer/pages/BoardsPage.vue, src/renderer/components/BoardEditorDialog.vue]
+  - text: Projects group boards and hold checklist items
+    evidence: [src/renderer/pages/ProjectsPage.vue]
+  - text: Dashboard with charts of boards and projects
+    evidence: [src/renderer/pages/DashboardPage.vue]
+  - text: Exports and restores a ZIP backup with data and images
+    evidence: [src/renderer/pages/BackupRestorePage.vue, src/main/main.ts]
+  - text: Moves the app data folder to a chosen location
+    evidence: [src/renderer/pages/SettingsPage.vue]
+not_included: [Flashing or erasing firmware, Cloud sync and user accounts, CSV export of the board list, Automatic updates, Interface translations]
+good_for: Makers tracking many ESP32 boards on one computer
+not_for: Teams needing shared access or stock quantity tracking
+data_model: [boards, projects, projectChecklistItems, appSettings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 88, loc: 23062, tokens: 271117}
+requires: [node 24, debian packages libasound2, debian packages libatk-bridge2.0-0, debian packages libatk1.0-0, debian packages libatspi2.0-0 libcairo2, debian packages libcups2 libdbus-1-3, debian packages libdrm2 libgbm1, debian packages libgtk-3-0 libnspr4]
+setup: [npm ci, npx install-electron]
+build: npm run build
+run: npx electron . --no-sandbox
+test: npm test
+port: null
+open: null
+env_required: [NODE_USE_ENV_PROXY]
+config_files: []
+structure:
+  - {path: src/main/main.ts, role: 'Electron main process: windows, IPC, backups, images, serial picker'}
+  - {path: src/preload/index.ts, role: Bridge exposing window.api to the renderer}
+  - {path: src/renderer/App.vue, role: 'App shell with navigation, search and reminders'}
+  - {path: src/renderer/pages, role: 'Page views: dashboard, boards, projects, scan, settings'}
+  - {path: src/renderer/services, role: 'Board scanning, chip metadata and reminder logic'}
+  - {path: src/renderer/storage/dexie, role: IndexedDB schema and repositories}
+  - {path: src/renderer/stores, role: 'Pinia stores for boards, projects and checklists'}
+  - {path: src/shared/types, role: Shared data and API types}
+  - {path: electron-builder.yml, role: Installer packaging settings}
+  - {path: tests/visual, role: Playwright UI tests}
+customize:
+  - {what: 'App name, app ID and installer targets', where: electron-builder.yml}
+  - {what: Navigation items and resource links, where: src/renderer/App.vue}
+  - {what: Maker tools list and links, where: src/renderer/pages/ToolsPage.vue}
+  - {what: Board status values and board fields, where: src/shared/types/board.ts}
+  - {what: Project statuses and checklist categories, where: src/shared/types/inventory.ts}
+  - {what: Database tables and indexes, where: src/renderer/storage/dexie/vaultDatabase.ts}
+  - {what: 'Support reminder message, link and timing', where: src/renderer/services/supportReminder.ts}
+known_issues: [Tutorial menu entry is disabled with 'Coming soon'., Maker Tools links open external websites and need internet.]
+source: https://github.com/thelastoutpostworkshop/ESPVault
+commit: "01a7da1176454859f5ce31f06dc272b093c00c95"
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ce3eaa3cc4ac7e41e15c990d854dbe1c0862caea105df7995bde5f0a9532ac44}
+copyright: Copyright (c) 2026 thelastoutpostworkshop
+stars: 108
+last_upstream_commit: "2026-12-05"
+verification: run
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}
