@@ -1,0 +1,70 @@
+schema_version: 1
+id: dyrkin--luxmed-bot
+name: Luxmed Bot
+description: Telegram bot for LUX MED patients to book doctor visits and watch for free appointment slots.
+category: discord-telegram-bot
+keywords: [doctor booking, appointment, clinic, healthcare, medical visits]
+stack: [scala, spring-boot, postgresql, pekko]
+app_type: bot
+features:
+  - text: Books a visit by city, service, clinic, doctor and date range
+    evidence: [server/src/main/scala/com/lbs/server/conversation/Book.scala]
+  - text: Watches for free terms, then notifies or auto-books
+    evidence: [server/src/main/scala/com/lbs/server/service/MonitoringService.scala]
+  - text: Books rehabilitation procedures from a referral
+    evidence: [server/src/main/scala/com/lbs/server/conversation/RehabBook.scala]
+  - text: Lists reserved visits and can cancel one
+    evidence: [server/src/main/scala/com/lbs/server/conversation/ReservedVisitsViewer.scala]
+  - text: Signs in with LUX MED login; password stored encrypted
+    evidence: [server/src/main/scala/com/lbs/server/conversation/Login.scala]
+  - text: Switches between saved LUX MED accounts
+    evidence: [server/src/main/scala/com/lbs/server/conversation/Account.scala]
+not_included: [Deleting a saved account, Telegram webhook mode, Messengers other than Telegram, Admin interface]
+good_for: LUX MED patients in Poland self-hosting a booking helper
+not_for: Other medical providers; clinics needing own booking system
+data_model: [Monitoring, Credentials, Settings, SystemUser, Source, Account]
+auth: [other]
+external_services: [Telegram bot token, LUX MED patient portal account]
+backing_services: []
+ui_languages: [en, uk, pl]
+size: {files: 122, loc: 9602, tokens: 152199}
+requires: [java 25]
+setup: []
+build: "./gradlew bootJar test --no-daemon"
+run: null
+test: "./gradlew test --no-daemon --offline"
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: server/src/main/scala/com/lbs/server/Boot.scala, role: Spring Boot entry point}
+  - {path: server/src/main/scala/com/lbs/server/BootConfig.scala, role: 'Wires conversations, pagers and the Telegram bot'}
+  - {path: server/src/main/scala/com/lbs/server/conversation, role: 'Chat dialogue flows: login, booking, monitorings, settings'}
+  - {path: server/src/main/scala/com/lbs/server/service, role: 'LUX MED calls, monitoring scheduler and data service'}
+  - {path: server/src/main/scala/com/lbs/server/repository, role: JPA entities and queries}
+  - {path: server/src/main/scala/com/lbs/server/lang, role: 'English, Ukrainian and Polish message texts'}
+  - {path: server/src/main/resources/db/changelog, role: Liquibase database migrations}
+  - {path: api/src/main/scala/com/lbs/api, role: HTTP client for the LUX MED patient portal}
+  - {path: bot/src/main/scala/com/lbs/bot, role: Telegram messaging adapter}
+  - {path: docker, role: 'Dockerfile, compose files and secrets template'}
+customize:
+  - {what: Bot message texts and translations, where: server/src/main/scala/com/lbs/server/lang}
+  - {what: Monitoring check interval and limit of 10 monitorings, where: server/src/main/scala/com/lbs/server/service/MonitoringService.scala}
+  - {what: 'Database connection, secret and Telegram token settings', where: server/src/main/resources/application.yml}
+  - {what: LUX MED base URLs and request headers, where: api/src/main/scala/com/lbs/api/ApiBase.scala}
+  - {what: Chat commands and routing, where: server/src/main/scala/com/lbs/server/conversation/Chat.scala}
+known_issues: [Delete account button only replies 'Not implemented yet'., Uses the unofficial LUX MED portal API over the internet; it may change.]
+source: https://github.com/dyrkin/luxmed-bot
+commit: a5b7abc83389e718651ce8c6dbb005e72ae694b0
+main_language: scala
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2fc156e20ddd3345f7bcc97faf01fbc741b9f1acdd797e910a55c858fa818ab5"}
+copyright: Copyright (c) 2019 Yevhen Zadyra
+stars: 175
+last_upstream_commit: "2026-09-03"
+verification: build
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 2, verifier_model: claude-opus-5-6}

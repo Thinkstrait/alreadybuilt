@@ -1,0 +1,74 @@
+schema_version: 1
+id: konghayao--cn-font-split
+name: cn-font-split
+description: Splits a TTF, OTF or WOFF2 font into small WOFF2 chunks plus a CSS file, for web developers.
+category: cli-utility
+keywords: [font splitting, web fonts, font subset, chinese fonts, cjk, typography]
+stack: [rust, typescript, nodejs]
+app_type: cli
+features:
+  - text: Splits a TTF, OTF or WOFF2 font into WOFF2 subset files named by blake3 hash
+    evidence: [src/run_subset.rs, src/loader.rs]
+  - text: Writes a CSS file with @font-face and unicode-range rules per subset
+    evidence: [src/link_subset/output_css.rs]
+  - text: Sizes subsets toward a target chunk size, default 70 KiB
+    evidence: [src/pre_subset/plugin_auto_subset.rs]
+  - text: Rust command line with chunk size, CSS and file naming options
+    evidence: [src/main.rs]
+  - text: Node API and CLI that call the native library through FFI
+    evidence: [packages/ffi-js/src/createAPI.ts, packages/ffi-js/src/cli.ts]
+  - text: gRPC service that streams output files as events
+    evidence: [packages/grpc/src/main.rs]
+  - text: Bundler plugin that pre-builds and caches imported font files
+    evidence: [packages/vite/src/subset/index.ts]
+not_included: [Output formats other than WOFF2, Chunk size tolerance; non-zero values are rejected, Custom subsets flag in the Rust CLI, Upload of output to a CDN or cloud storage]
+good_for: Web developers self-hosting large CJK fonts who want chunked loading via unicode-range
+not_for: Glyph editing, font design, or users who want a hosted font service
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 193, loc: 16404, tokens: 211360}
+requires: [rust 1.85.0, node 22, debian packages clang cmake libclang-dev, debian packages pkg-config]
+setup: [npx --yes pnpm@12.6.0 install --frozen-lockfile, cargo fetch --locked]
+build: cargo build --release --locked -p ffi && cd packages/proto-to-cli && ../../node_modules/.bin/vite build && cd ../ffi-js && ../../node_modules/.bin/vite build
+run: node packages/ffi-js/dist/cli.js --help
+test: cargo test --locked
+port: null
+open: null
+env_required: [RUSTUP_TOOLCHAIN, CXXFLAGS, HARFBUZZ_SYS_NO_PKG_CONFIG, CN_FONT_SPLIT_BIN]
+config_files: []
+structure:
+  - {path: src/runner.rs, role: Core entry running the three pipeline stages}
+  - {path: src/main.rs, role: Rust command line binary}
+  - {path: src/config.rs, role: Option defaults and input validation}
+  - {path: src/pre_subset, role: Plans which characters go into each subset}
+  - {path: src/run_subset.rs, role: Builds the WOFF2 subset files}
+  - {path: src/link_subset, role: Renders the CSS and test page}
+  - {path: crates/proto/src/index.proto, role: 'Config, event and report message definitions'}
+  - {path: packages/ffi/src/lib.rs, role: C ABI dynamic library wrapper}
+  - {path: packages/ffi-js, role: 'npm package with Node, Bun, Deno, WASM entries and CLI'}
+  - {path: packages/vite, role: Bundler plugin for importing fonts}
+  - {path: packages/grpc/src/main.rs, role: gRPC server}
+customize:
+  - {what: Default chunk size and option defaults, where: src/config.rs}
+  - {what: Generated CSS and font-family fallback, where: src/link_subset/output_css.rs}
+  - {what: Output file name template tags, where: src/naming.rs}
+  - {what: Test page shipped with the output, where: src/link_subset/index.html}
+  - {what: Subset size estimation and splitting curve, where: src/pre_subset/plugin_auto_subset.rs}
+  - {what: Rust CLI flags, where: src/main.rs}
+known_issues: ["1 npm package with a critical vulnerability.", Node CLI needs a platform package or CN_FONT_SPLIT_BIN pointing at a built libffi library., 'No prebuilt package for musl, Android or 32-bit.', packages/server is frozen on 7.4 dependencies.]
+source: https://github.com/KonghaYao/cn-font-split
+commit: "843b617e34a08473930ddc56f81d9c388e8a44c6"
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: ad86a2e5e616c148b1ac3adb7ea5c77a96fd7c20bb4a4cff0d2423ccc10f29fa}
+copyright: null
+stars: 1273
+last_upstream_commit: "2026-11-29"
+verification: run
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 2, verifier_model: claude-opus-5-6}

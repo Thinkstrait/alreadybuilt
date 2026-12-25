@@ -1,0 +1,74 @@
+schema_version: 1
+id: webianks--msgs
+name: Msgs
+description: Android SMS app for reading, sending, searching, archiving and backing up text messages on a phone.
+category: chat
+keywords: [sms, text messages, messaging, texting, otp, sms backup]
+stack: [kotlin, jetpack-compose, android]
+app_type: mobile
+features:
+  - text: Conversation list with unread counts and search by name, number or text
+    evidence: [app/src/main/java/com/webianks/msgs/data/SmsRepository.kt]
+  - text: Send SMS, including multipart messages
+    evidence: [app/src/main/java/com/webianks/msgs/sms/SmsSender.kt]
+  - text: Store incoming SMS and notify when default SMS app
+    evidence: [app/src/main/java/com/webianks/msgs/receivers/SmsDeliverReceiver.kt]
+  - text: 'Notification actions: reply, mark as read, copy code'
+    evidence: [app/src/main/java/com/webianks/msgs/notifications/MessageNotifications.kt]
+  - text: Detect one-time codes in message text
+    evidence: [app/src/main/java/com/webianks/msgs/sms/OtpDetector.kt]
+  - text: Export messages to a JSON file and restore them
+    evidence: [app/src/main/java/com/webianks/msgs/backup/SmsBackup.kt]
+  - text: Archive conversations by thread id
+    evidence: [app/src/main/java/com/webianks/msgs/data/ConversationPrefs.kt]
+  - text: Block or unblock a number through the system block list
+    evidence: [app/src/main/java/com/webianks/msgs/sms/Blocking.kt]
+not_included: [MMS and picture messages, Group messaging, Scheduled messages, SIM card selection]
+good_for: Base for an Android SMS app that works as the default messaging app
+not_for: Internet chat, MMS, or platforms other than Android
+data_model: [Message, Conversation]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 40, loc: 3452, tokens: 58006}
+requires: [android sdk 36]
+setup: ["./gradlew --refresh-dependencies help"]
+build: "./gradlew :app:assembleDebug :app:testDebugUnitTest"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/main/AndroidManifest.xml, role: 'Permissions, activities, receivers and SMS intent filters'}
+  - {path: app/src/main/java/com/webianks/msgs/data/SmsRepository.kt, role: Reads and writes the system SMS provider}
+  - {path: app/src/main/java/com/webianks/msgs/sms, role: 'Sending, code detection, blocking and default-app role'}
+  - {path: app/src/main/java/com/webianks/msgs/receivers, role: 'Receivers for incoming SMS, send status and notification actions'}
+  - {path: app/src/main/java/com/webianks/msgs/notifications/MessageNotifications.kt, role: Builds incoming message notifications}
+  - {path: app/src/main/java/com/webianks/msgs/ui, role: 'Compose screens, activities and view models'}
+  - {path: app/src/main/java/com/webianks/msgs/backup/SmsBackup.kt, role: JSON export and restore}
+  - {path: app/build.gradle.kts, role: 'App module build settings, SDK levels and dependencies'}
+  - {path: app/src/test/java/com/webianks/msgs, role: Unit tests and screenshot rendering}
+customize:
+  - {what: App name and interface texts, where: app/src/main/res/values/strings.xml}
+  - {what: Fallback colours and theme, where: app/src/main/java/com/webianks/msgs/ui/theme/Theme.kt}
+  - {what: Application id and version, where: app/build.gradle.kts}
+  - {what: Keywords and pattern for code detection, where: app/src/main/java/com/webianks/msgs/sms/OtpDetector.kt}
+  - {what: Avatar shapes and colour palette, where: app/src/main/java/com/webianks/msgs/ui/components/Avatar.kt}
+  - {what: Launcher icon images in the mipmap density folders, where: app/src/main/res}
+known_issues: [Incoming MMS is ignored., Building needs Android SDK platform 37.2.]
+source: https://github.com/webianks/msgs
+commit: "82bb84b6b1f1f9f421f96a4438f08eb0af443439"
+main_language: kotlin
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1}
+copyright: null
+stars: 162
+last_upstream_commit: "2026-12-13"
+verification: build
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 2, verifier_model: claude-opus-5-6}
