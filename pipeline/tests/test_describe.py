@@ -133,6 +133,11 @@ class DescribeTest(unittest.TestCase):
         self.assertIn("card", self.run_with(models))
         self.assertIn("missing.py is not a file", models.questions[1][1])
 
+    def test_usual_names_of_technologies(self):
+        self.candidate["fields"]["main_language"] = "vue"
+        card = describe.finished(self.candidate, {**CARD, "stack": ["vue", "vuejs", "golang"]}, "writer", "verifier")
+        self.assertEqual((card["main_language"], card["stack"]), ("vuejs", ["vuejs", "go"]))
+
     def test_not_an_application(self):
         refusal = {"is_application": False, "reason": "It is only a screen design with fixed data.", "card": CARD}
         self.assertEqual(self.run_with(Models([refusal]))["rejected"]["code"], "not_an_application")
@@ -192,7 +197,7 @@ class DescribeTest(unittest.TestCase):
         keys = describe.pick_sample(self.catalog, 30, 1)
         (self.work / "sample.json").write_text(json.dumps(keys))
         asked, false = describe.with_decoys({**CARD}, [{**card}], random.Random(1))
-        self.assertEqual((len(false), len(asked)), (3, len(describe.claims(CARD, entries.load_categories())) + 2))
+        self.assertEqual((len(false), len(asked)), (3, len(describe.claims(CARD)) + 2))
         self.assertNotIn("(files:", " ".join(asked.values()))
         with redirect_stdout(StringIO()), mock.patch.object(llm, "ask", Models([CARD], wrong=["Languages of the interface"]).ask):
             self.assertTrue(describe.sample_all(self.work, self.catalog, "verifier", 1))
