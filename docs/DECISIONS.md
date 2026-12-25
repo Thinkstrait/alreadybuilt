@@ -384,8 +384,8 @@ name. After the first release it can change, and then it can also be installed d
 the built-in copy with its fixed catalog, so that must stay possible.
 
 **Releases** are made by `release.yml`, started by hand on `main`. It can only stage a version. The owner approves it on npmjs.com with
-two-factor authentication, so nobody can release with a stolen token or by writing to this repository alone. The first version uses a token
-that can only stage. After that npm trusts the workflow and its environment `npm` directly, and the token is deleted.
+two-factor authentication, so nobody can release with a stolen token or by writing to this repository alone. The first version used a token
+that could only stage. Since then npm trusts the workflow and its environment `npm` directly, and no token is stored.
 `server/package.json` stays private, and only the copy made by `scripts/pack.mjs` can be published. That avoids an accidental `npm publish`.
 
 The MCP Registry gets a version after npm has it. It pins that version, so clients that install from there update when they choose to.
