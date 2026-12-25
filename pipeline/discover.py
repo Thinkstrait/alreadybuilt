@@ -38,6 +38,13 @@ APP_TEXT = re.compile(r"\b(web ?)?(apps?|application|self-?hosted|system|manager
                       r"command[- ]line|software|editor|viewer|player|server|tool|client|full-?stack|portal|panel|shop|store|blog|forum|chat)\b", re.I)
 APP_TOPICS = {"self-hosted", "selfhosted", "webapp", "web-app", "web-application", "desktop-app", "cli", "tui", "game", "fullstack", "full-stack", "mern",
               "mern-stack", "chrome-extension", "firefox-extension", "browser-extension", "electron"}
+TERMINAL_TOPICS = {"cli", "tui", "terminal", "command-line", "command-line-tool"}
+TERMINAL_TEXT = re.compile(r"\b(cli|tui|terminal|command[- ]line)\b", re.I)
+# What small organizations need. The retrieval test (retrieval/README.md) found that most requests are about this and few have a match.
+WANTED = {"accounting", "appointment-queue", "asset-management", "crm", "document-management", "ecommerce", "event-ticketing", "expense-tracking",
+          "forms-surveys", "helpdesk", "hotel-rental", "hr-recruiting", "inventory", "invoicing", "job-board", "learning-lms", "library-catalog",
+          "petitions-fundraising", "polls-voting", "pos", "project-management", "real-estate", "restaurant", "scheduling", "school-management", "time-tracking"}
+WANTED_WEIGHT = 3  # so many are picked for one of any other category
 GENERAL_TOPICS = ("self-hosted", "webapp", "desktop-app", "productivity")
 
 NOT_APP_NAME = re.compile(r"(^|[-_.])(awesome|tutorials?|course|homework|examples?|boilerplate|starter|templates?|sdk|"
@@ -206,7 +213,8 @@ def doubts(candidate):
     """How many signs speak against a complete application of the right size. It only decides what is picked first."""
     text = candidate["description"]
     return (2 * (candidate["language"] not in COMMON_LANGUAGES) + 2 * bool(ADD_ON_TEXT.search(f"{candidate['repo'].split('/')[1]} {text}"))
-            + (not APP_TEXT.search(text) and not APP_TOPICS & set(candidate["topics"])) + probably_too_large(candidate))
+            + (not APP_TEXT.search(text) and not APP_TOPICS & set(candidate["topics"])) + probably_too_large(candidate)
+            + bool(TERMINAL_TOPICS & set(candidate["topics"]) or TERMINAL_TEXT.search(text)))
 
 
 def select(pool, count, taken_languages=(), taken_categories=(), build_only=None):
@@ -222,7 +230,7 @@ def select(pool, count, taken_languages=(), taken_categories=(), build_only=None
             groups.setdefault(category, []).append(key)
     picked, unstartable = [], {key for key in pool if probably_build_only(pool[key])}
     while groups and len(picked) < count:
-        category = min(groups, key=lambda name: (categories[name], name))
+        category = min(groups, key=lambda name: (categories[name] / (WANTED_WEIGHT if name in WANTED else 1), name))
         limit = MAX_LANGUAGE_SHARE * (len(taken_languages) + count)
         full = build_only is not None and len(unstartable.intersection(picked)) >= build_only
         open_keys = [key for key in groups[category] if key not in picked and not (full and key in unstartable)

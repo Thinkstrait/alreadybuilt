@@ -20,8 +20,8 @@ LOCK = re.compile(r"(\.lock|-lock\.(json|yaml)|go\.sum|\.lockb)$", re.I)
 
 
 class CodeView:
-    def __init__(self, root):
-        self.root = Path(root)
+    def __init__(self, root, budget=BUDGET, listing=MAX_LISTING):
+        self.root, self.budget, self.max_listing = Path(root), budget, listing
         self.texts, self.others, readme = {}, [], None  # texts: files a model may read, others: names only
         source, hidden = [], False
         for folder, folders, names in os.walk(self.root, followlinks=False):
@@ -48,7 +48,7 @@ class CodeView:
         self.readme, self.source = readme, source
         # True only if a question can show every line of source code. Nobody may conclude from a cut file that something is missing.
         lengths = [len(self.texts[key]) for key in source]
-        self.complete = not hidden and max(lengths, default=0) <= MAX_FILE and sum(lengths) <= BUDGET
+        self.complete = not hidden and max(lengths, default=0) <= MAX_FILE and sum(lengths) <= budget
 
     def listing(self):
         """All paths, with the size of those that can be read. If there are too many, source code comes first."""
@@ -57,7 +57,7 @@ class CodeView:
         lines, total = [], 0
         for key in order[:MAX_LISTED]:
             total += len(key) + 10
-            if total > MAX_LISTING:
+            if total > self.max_listing:
                 break
             lines.append(f"{key} ({len(self.texts[key])})" if key in self.texts else key)
         lines.sort()
@@ -69,9 +69,9 @@ class CodeView:
             parts.append(f"=== {self.readme}\n" + self.texts[self.readme][:MAX_README])
         return "\n\n".join(parts)
 
-    def read(self, wanted, budget=BUDGET):
+    def read(self, wanted, budget=None):
         """(text, paths) of the wanted files, as many as fit. Unknown names are ignored."""
-        parts, used, total = [], [], 0
+        parts, used, total, budget = [], [], 0, budget or self.budget
         for key in dict.fromkeys(wanted):
             if key not in self.texts or key == self.readme:
                 continue

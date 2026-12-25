@@ -41,11 +41,13 @@ branch whose candidates are used. If the plan limit stops a run, start it again 
 - **`write`** takes candidates without a card. One model writes the card, `validate.py` checks it, and another model judges every statement
   against the code. Statements that are not confirmed go back to the writer, at most twice. What is still not confirmed is then deleted. If the card
   is not valid without it, the application is rejected with the stage `describe`.
+- **`method`**: `full` is the first method. `light` costs much less, because it shows less code, uses a cheaper writer and deletes up to three
+  unconfirmed statements instead of having them corrected (D32).
 - **`sample`** audits 30 random cards from scratch. It hides the cited files and adds statements that are false on purpose, to see whether the auditor notices them.
   The report is `catalog/audits/seed-<seed>.json`. `passed` needs at least 95% supported statements, both overall and for the features.
 
 Results: `catalog/entries/<id>.yml` are published. `catalog/waiting/<id>.yml` are finished, but would break the limit of 15% for applications that were
-only built, or of 10 for a category. Every later run publishes those that fit by then. `catalog/card-log.jsonl` has the audits and tokens of each card.
+only built, or the limit for a category (10, and 4% of a catalog with more than 250 applications). Every later run publishes those that fit by then. `catalog/card-log.jsonl` has the audits and tokens of each card.
 
 ## Suggestions
 

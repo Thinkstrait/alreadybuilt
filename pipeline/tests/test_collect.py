@@ -66,7 +66,7 @@ class DiscoverTest(unittest.TestCase):
         picked = discover.select(pool, 8)
         self.assertEqual(picked, discover.select(pool, 8))
         self.assertEqual({pool[key]["language"] for key in picked}, {"Python", "Go", "PHP", "Ruby"})
-        self.assertEqual(sum(pool[key]["categories"] == ["crm"] for key in picked), 4)
+        self.assertEqual(sum(pool[key]["categories"] == ["crm"] for key in picked), 6)  # what small organizations need comes first
         self.assertTrue(discover.select({"x": {**CANDIDATE, "language": "Go"}}, 50, ["go"] * 20 + ["c"] * 80, []))
         only_python = {key: item for key, item in pool.items() if item["language"] == "Python"}
         self.assertLessEqual(len(discover.select(only_python, 20)), 7)
@@ -80,6 +80,12 @@ class DiscoverTest(unittest.TestCase):
         self.assertEqual(len(discover.select(pool, 20)), 4)
         self.assertEqual(discover.select(pool, 1, build_only=0), ["small"])
 
+    def test_a_higher_size_limit_gives_another_chance(self):
+        row = {"id": "a--one", "code": "too_large", "detail": f"{collect.SOURCE_TOKENS[1]} tokens of source code"}
+        self.assertTrue(collect.fits_now(row))
+        for change in ({"detail": f"{collect.SOURCE_TOKENS[1] + 1} tokens of source code"}, {"detail": "the repository has 500000 KB"}, {"code": "stale"}):
+            self.assertFalse(collect.fits_now({**row, **change}))
+
     def test_program_language_ignores_templates(self):
         with tempfile.TemporaryDirectory() as folder:
             Path(folder, "page.html").write_text("<p>text</p>\n" * 50)
@@ -89,7 +95,7 @@ class DiscoverTest(unittest.TestCase):
 
     def test_selection_prefers_what_looks_like_an_application(self):
         good = {**CANDIDATE, "description": "A self-hosted helpdesk system", "language": "Python", "stars": 30}
-        for change in ({"description": "Fast matching of names"}, {"description": "Dashboard plugin for Redmine"}, {"language": "Verilog"},
+        for change in ({"description": "Fast matching of names"}, {"description": "Dashboard plugin for Redmine"}, {"language": "Verilog"}, {"topics": ["tui"]},
                        {"description": "A survey system for your Laravel app"}):
             self.assertEqual(discover.select({"a": {**good, "stars": 900, **change}, "b": good}, 1), ["b"], change)
 

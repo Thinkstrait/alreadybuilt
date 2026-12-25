@@ -436,3 +436,30 @@ recognized as one that is already in the catalog.
 
 Rejected: publishing without an approval (strangers choose the code), a pull request for each application (a second approval for the same decision), and a list outside
 GitHub (another service).
+
+## D32. Growing the catalog to 1000 applications (2026-12-25)
+
+A card cost about 257,000 tokens on average, $1.82 at list price, most of it for sending the same code again. The rules for what counts as confirmed stay the same, but
+a second method, `light`, spends less:
+
+| | `full` | `light` |
+| --- | --- | --- |
+| Writer | Fable 5.2 | Sonnet 5.6 |
+| Auditor | Opus 5.6 | Opus 5.6 |
+| Code in one question | 200,000 characters | 100,000 |
+| Who chooses files of a larger repository | The model that asks | Sonnet 5.6 |
+| Statements that the first audit does not confirm | Corrected and audited again | Up to three are deleted at once, as long as the card stays valid. More are corrected |
+
+It is used for new cards only if a trial on applications that already have a card reaches the same limit of 95% supported statements and does not make the search worse.
+Until then `full` stays the default. Result of the trial: `[PENDING]`.
+
+Other changes for a larger catalog:
+
+- **The limit for a category grows with the catalog**, to 4% of it. With 10 for each of 79 categories, 1000 applications would not fit.
+- **Applications with up to 800,000 tokens of source code are accepted**, before 300,000. The size rule rejected more candidates than any other check after the download, and the
+  [retrieval test](../retrieval/README.md) gave a weak hint that larger applications fit more often. An agent does not read a project completely in order to change it. Repositories that
+  were rejected only for a size below the new limit are tried again.
+- **Categories that small organizations need are picked three times as often** as others, and terminal programs later than others, because that is where the retrieval
+  test found the gap between requests and catalog. The list is `WANTED` in `discover.py`. It comes from that public test and not from the benchmark.
+
+Rejected: cards without an audit, and an auditor that is the same model as the writer.
