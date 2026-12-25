@@ -87,6 +87,8 @@ test("package, plugin and MCP Registry entry have the same version, and the plug
   assert.equal(plugin.version, pkg.version);
   const registry = JSON.parse(readFileSync(join(REPO, "server", "server.json"), "utf8"));
   assert.deepEqual([registry.version, registry.packages[0].version], [pkg.version, pkg.version]);
+  const { args } = JSON.parse(readFileSync(join(REPO, "server", "npm-readme.md"), "utf8").match(/^ *"args": .*$/m)![0].replace(/^/, "{") + "}");
+  assert.deepEqual(registry.packages[0].runtimeArguments.map((item: { value: string }) => item.value), args.slice(0, -1));
   assert.deepEqual([registry.name, registry.packages[0].identifier], [pkg.mcpName, pkg.name]);
   for (const name of ["alreadybuilt.mjs", "catalog.db", "LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.txt"]) {
     assert.ok(existsSync(join(REPO, "plugin", "server", name)), name);

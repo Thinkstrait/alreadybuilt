@@ -360,10 +360,10 @@ longer be independent of it).
 
 ## D29. Users start the server with npx, and a release needs the owner's approval on npm (2026-12-25)
 
-**How new versions reach users** (open since D25): `npx -y --fetch-retries=0 --fetch-timeout=5000 alreadybuilt@latest`. npx asks npm for the
+**How new versions reach users** (open since D25): `npx -y --prefix=~/ --fetch-retries=0 --fetch-timeout=5000 alreadybuilt@latest`. npx asks npm for the
 newest version at every start, which takes about half a second. Measured with npm 10.9.9, 11.21.3 and 12.2.3:
 
-| Situation | With the two settings | Without them |
+| Situation | With the two `--fetch` settings | Without them |
 | --- | --- | --- |
 | No connection, or npm cannot be found | Starts the last version after about 0.5 s | About 70 s (no connection) |
 | The network never answers | Starts the last version after about 5.5 s | Not measured |
@@ -372,6 +372,12 @@ newest version at every start, which takes about half a second. Measured with np
 
 Claude Code waits 30 seconds for a server, so without the settings it would be missing whenever there is no connection.
 `e2e/npx-install.mjs` tests the command from the README on Linux, macOS and Windows, with Claude Code.
+
+**An independent agent reviewed the server and the release again.** It found one serious problem. npx reads `.npmrc` and `package.json` of the project
+the agent works in, and puts its `node_modules/.bin` first on the PATH, so a project copied with `use_app` could run its code at the next start.
+Now `--prefix=~/` makes npx ignore those files, `use_app` leaves out `node_modules` and programs named like npx and node, and git is never taken from `node_modules/.bin`. None
+of the 105 applications has such files. What remains is a program called `node` in a stranger's project that the user opens and trusts. That affects every server
+started with npx, and the README says so. `use_app` also refuses to copy into settings folders of agents. Smaller findings were fixed as well.
 
 **The plugin still contains the server.** Starting it with npx before the package exists would run whatever someone else publishes under that
 name. After the first release it can change, and then it can also be installed directly from this repository. The benchmark needs

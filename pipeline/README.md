@@ -11,6 +11,7 @@ Collection pipeline: discover, filter, license, security, build and run, then de
 | `recipe.py`, `prompts/`, `llm.py` | A model without tools writes the commands. They are checked before use |
 | `sandbox.py`, `images/`, `run_app.py` | Install, start and check in isolated containers |
 | `describe.py`, `code_view.py`, `prompts/` | Write the cards, audit them with another model, check a sample. See below |
+| `remove.py` | Removes a project whose owner asks for it, and keeps it out |
 | `entries.py`, `validate.py` | Read, write and check catalog entries. Use `load` and `dump`, not a YAML library directly |
 
 ## Run it
