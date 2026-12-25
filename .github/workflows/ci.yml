@@ -26,6 +26,7 @@ jobs:
         run: |
           docker build -q -t alreadybuilt-check pipeline/images/check
           SANDBOX_TESTS=1 /tmp/venv/bin/python -m unittest discover -s pipeline/tests -p 'test_sandbox.py' -v
+          SANDBOX_TESTS=1 /tmp/venv/bin/python -m unittest discover -s pipeline/tests -p 'test_scan_staged.py' -v
       - name: Scan the full history for secrets
         run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.30.1 git /repo --redact --no-banner
       - name: Build the benchmark image

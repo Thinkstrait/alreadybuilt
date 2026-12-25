@@ -45,8 +45,15 @@ branch whose candidates are used. If the plan limit stops a run, start it again 
 Results: `catalog/entries/<id>.yml` are published. `catalog/waiting/<id>.yml` are finished, but would break the limit of 15% for applications that were
 only built, or of 10 for a category. Every later run publishes those that fit by then. `catalog/card-log.jsonl` has the audits and tokens of each card.
 
+## Secret scan before a commit
+
+Both workflows run `scan_staged.py` before they commit to the `save_to` branch, because CI scans every branch and one finding there makes the
+checks of all pull requests fail. A card or candidate with a finding is not committed, and the run shows a warning with its file, rule and line. Read
+that line in the artifact of the run. If it is harmless, add `path:rule:line` to `.gitleaksignore` on `main` and start the workflow again with `resume_run`.
+
 ## Tests
 
     pip install -r pipeline/requirements.txt
     python3 -m unittest discover -s pipeline/tests
     SANDBOX_TESTS=1 python3 -m unittest discover -s pipeline/tests -p 'test_sandbox.py'    # needs Docker
+    SANDBOX_TESTS=1 python3 -m unittest discover -s pipeline/tests -p 'test_scan_staged.py'    # needs Docker
