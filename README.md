@@ -1,28 +1,157 @@
-# AlreadyBuilt
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.svg">
+  <img src="docs/images/banner-light.svg" width="100%" alt="AlreadyBuilt. Someone already built it. Start from there.">
+</picture>
 
-> Someone already built it. Start from there.
+Ask a coding agent for a habit tracker, and it writes one from scratch, although good ones are already open source.
+**AlreadyBuilt gives your agent a catalog of complete, working applications.** It copies the one that fits and builds only what is missing.
 
-A free, shared catalog of complete, working, openly licensed applications for coding agents. When someone asks an agent
-for a new application, the agent searches the catalog, copies the best match and builds only the difference. When
-nothing fits, it builds from scratch.
+Free and open source. Works with Claude Code and other agents that support MCP.
 
-**Status: early development.** The catalog has 105 applications in 60 categories, and the MCP server and the Claude Code plugin work.
-There is no packaged release yet, so you have to [build it yourself](server/README.md#working-on-it) to try it.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-dark.svg">
+  <img src="docs/images/flow-light.svg" width="100%" alt="You ask for a new app. The agent searches 105 applications. If one fits, it copies a pinned version and builds only what is missing. If nothing fits, it builds from scratch.">
+</picture>
 
-**Does it save tokens? We do not know yet.** The main benchmark has not run. Its [rules](bench/PREREGISTRATION.md) are fixed in advance, and the result will be
-published here, including a negative one.
+> [!NOTE]
+> **This is an early version.** We have not measured yet whether it saves tokens, and 105 applications cover only a small part of what people ask for.
+> [What we know so far](#does-it-save-tokens)
 
-- [How it works](docs/HOW-IT-WORKS.md): the catalog, the server and how the effect is measured
-- [Research](docs/RESEARCH.md): similar tools and what studies say
-- [Limitations](docs/LIMITATIONS.md)
+## Try it
+
+You need [Node.js](https://nodejs.org) 22.16 or later, or 24 or later, and git. For Claude Code:
+
+```bash
+claude mcp add --scope user alreadybuilt -- npx -y --fetch-retries=0 --fetch-timeout=5000 alreadybuilt@latest
+```
+
+<details>
+<summary>Other agents</summary>
+
+Most of them accept this in their MCP settings:
+
+```json
+{
+  "mcpServers": {
+    "alreadybuilt": {
+      "command": "npx",
+      "args": ["-y", "--fetch-retries=0", "--fetch-timeout=5000", "alreadybuilt@latest"]
+    }
+  }
+}
+```
+
+</details>
+
+Then ask for something new:
+
+> Make me a habit tracker for the terminal with streaks. Look in AlreadyBuilt first.
+
+There is no account and no API key, and the catalog updates itself.
+
+## What your agent sees
+
+These are real answers of the server, shortened. First, the agent searches:
+
+```yaml
+# search_apps("terminal habit tracker with streaks")
+match: 1.00
+id: kb019--sprout
+name: Sprout
+description: Terminal habit tracker for individuals, with goals, streaks and
+  a yearly heatmap, stored in a local file.
+stack: [rust, ratatui, sqlite]
+```
+
+Then it checks what the application can do, and what it cannot:
+
+```yaml
+# get_app("kb019--sprout")
+features:
+  - Current and best streak calculation per habit
+  - Yearly activity heatmap with five intensity levels
+not_included:
+  - Reminders or scheduled alerts
+  - Data export or import
+license: MIT
+```
+
+If it fits, the agent copies it and learns how to run it and where to change it:
+
+```yaml
+# use_app("kb019--sprout", "habits")
+# Copied 109 files. Nothing was installed or run.
+setup: [cargo fetch --locked]
+build: cargo build --locked
+customize:
+  - {what: Theme colors, where: src/palette.rs}
+  - {what: Table schema and streak rules, where: src/model/habit.rs}
+```
+
+If nothing fits, the answer is one line, and the agent builds from scratch:
+
+```yaml
+# search_apps("beehive inspection log for beekeepers")
+no_good_match: none of the 105 applications fits this query.
+```
+
+## Why not let the agent search GitHub?
+
+It can, and GitHub has far more projects. The difference is the work that is already done:
+
+| | Agent searches GitHub | AlreadyBuilt |
+| --- | --- | --- |
+| **Choice** | Millions of repositories | 105 applications |
+| **Does it run?** | Unknown until you try | All were built, and 97 were also started and checked |
+| **What is missing?** | The agent has to read the code | Listed for each application |
+| **License** | The agent has to check it | Checked, permissive only, and credit is added for you |
+| **Safety** | Unknown code | Scanned, and fixed to one version |
+
+Which way is better in practice is an open question. Our benchmark compares both.
+
+## What is in the catalog
+
+105 applications in 60 categories and 23 main languages: web, mobile, desktop and terminal applications, APIs, browser extensions, bots and games. For example:
+
+| Application | What it is | Built with |
+| --- | --- | --- |
+| [SkyOffice](https://github.com/kevinshen56714/SkyOffice) | Virtual office with avatars and video chat | TypeScript, React, Phaser |
+| [Chhoto URL](https://github.com/SinTan1729/chhoto-url) | Self-hosted link shortener | Rust, SQLite |
+| [Ocular](https://github.com/simonwep/ocular) | Yearly budget planner for households | Vue, Go |
+| [Helpdesk](https://github.com/royalpriest/helpdesk) | Shared inbox that turns email into tickets | Ruby on Rails |
+| [Laravel Udemy Clone](https://github.com/manjurulhoque/laravel-udemy-clone) | Marketplace for video courses | PHP, Laravel |
+| [Web Activity Time Tracker](https://github.com/Stigmatoz/web-activity-time-tracker) | Browser extension that tracks time per website | TypeScript, Vue |
+| [Expenso](https://github.com/darkvortex144/Expenso) | Offline expense tracker for Android | Kotlin |
+
+They belong to their authors and keep their own licenses. All entries are in [catalog/entries](catalog/entries).
+AI models write the descriptions and check them against the code. [How it works](docs/HOW-IT-WORKS.md) explains the steps and how reliable they are.
+
+## Does it save tokens?
+
+**We do not know yet.** The main benchmark has not run. Its [rules](bench/PREREGISTRATION.md) were written in advance, and the result will be
+published here, also if it is negative.
+
+What we do know: the catalog is still small. Of 50 requests that were written without knowing the catalog, 15 of them unusual on purpose, only one had a suitable
+application. The other [limitations](docs/LIMITATIONS.md) are written down too.
+
+## Privacy and safety
+
+- The search runs on your machine. Your requests are not sent to us, and there is no telemetry.
+- Copying runs nothing. Files that would give your agent instructions, such as `CLAUDE.md`, are left out.
+- The checks lower the risk of a stranger's code but do not remove it. Read what you run.
+
+## Learn more
+
+- [How it works](docs/HOW-IT-WORKS.md): the catalog, the server and the benchmark
+- [Research](docs/RESEARCH.md): similar tools, and what studies say about reuse
 - [Decisions](docs/DECISIONS.md): technical choices and their reasons
+- [Server settings and development](server/README.md)
 - [Contributing](CONTRIBUTING.md), [security](SECURITY.md) and [removing your project](REMOVAL.md)
 
-## About
+You cannot submit your own application yet.
 
-Created by Mithat Sinan Ergen. Copyright 2026 ThinkStrait Yazılım Hizmetleri Limited Şirketi.
+## Credits and license
 
-## License
+Created by Mithat Sinan Ergen at ThinkStrait. Copyright 2026 ThinkStrait Yazılım Hizmetleri Limited Şirketi.
 
-Code: [Apache-2.0](LICENSE), see also [NOTICE](NOTICE). Catalog metadata: [CC-BY-4.0](catalog/LICENSE). Applications listed in the catalog keep
-their own licenses and belong to their authors.
+The code is under [Apache-2.0](LICENSE) (see also [NOTICE](NOTICE)), and the catalog's descriptions are under [CC-BY-4.0](catalog/LICENSE).
