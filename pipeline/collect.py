@@ -131,7 +131,7 @@ def say(text):
 
 def fits_now(row):
     """True if a repository was rejected only for its size, and the limit has been raised above it since."""
-    size = re.match(r"(\d+) tokens of source code", row["detail"] or "")
+    size = re.match(r"(\d+) tokens of source code", row.get("detail") or "")
     return row["code"] == "too_large" and bool(size) and int(size[1]) <= SOURCE_TOKENS[1]
 
 
