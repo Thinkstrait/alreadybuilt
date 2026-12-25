@@ -1,0 +1,130 @@
+{
+ "category": "hotel-rental",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "tushar-2223--hotel-management-system",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 31,
+   "loc": 3469,
+   "tokens": 45438
+  },
+  "requires": [
+   "php 8.2",
+   "composer",
+   "php extensions mysqli",
+   "debian packages default-mysql-client",
+   "debian packages socat"
+  ],
+  "setup": [
+   "mysql -h 127.0.0.1 -uroot -papp --skip-ssl < db_init.sql",
+   "mysql -h 127.0.0.1 -uroot -papp --skip-ssl bluebirdhotel < bluebirdhotel.sql"
+  ],
+  "build": null,
+  "run": "socat UNIX-LISTEN:$HOME/db.sock,fork TCP:127.0.0.1:3306 & php -d mysqli.default_socket=$HOME/db.sock -S 0.0.0.0:8000",
+  "test": null,
+  "port": 8000,
+  "open": "/index.php",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "db_init.sql",
+    "purpose": "Creates the database and database user for the application"
+   }
+  ],
+  "source": "https://github.com/tushar-2223/Hotel-Management-System",
+  "commit": "bb1f3b3666124b888f1e4bcf51b6fba9fbb01d15",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.txt",
+    "sha256": "5697fe9a5136c0c7dfb036b0161283c2fb25db22b8a257a68fbf3f2d2d1c2e0e"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 Tushar Pankhaniya",
+  "stars": 198,
+  "last_upstream_commit": "2025-02-01",
+  "verification": "run",
+  "verified_at": "2026-12-24",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-24"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net, unpkg.com, fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete PHP and MySQL hotel booking website with an admin area.",
+  "category": "hotel-rental",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.2-cli-bookworm",
+  "packages": [
+   "default-mysql-client",
+   "socat"
+  ],
+  "php_extensions": [
+   "mysqli"
+  ],
+  "node": null,
+  "services": [
+   "mariadb"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": "db_init.sql",
+    "content": "CREATE DATABASE IF NOT EXISTS bluebirdhotel;\nCREATE USER IF NOT EXISTS 'bluebird_user'@'%' IDENTIFIED BY 'password';\nGRANT ALL ON bluebirdhotel.* TO 'bluebird_user'@'%';\n",
+    "purpose": "Creates the database and database user for the application"
+   }
+  ],
+  "setup": [
+   "mysql -h 127.0.0.1 -uroot -papp --skip-ssl < db_init.sql",
+   "mysql -h 127.0.0.1 -uroot -papp --skip-ssl bluebirdhotel < bluebirdhotel.sql"
+  ],
+  "build": null,
+  "run": "socat UNIX-LISTEN:$HOME/db.sock,fork TCP:127.0.0.1:3306 & php -d mysqli.default_socket=$HOME/db.sock -S 0.0.0.0:8000",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/index.php",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [
+   "AOS is not defined"
+  ],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net",
+   "unpkg.com",
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 4,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/index.php",
+  "title": "Hotel Blue Bird",
+  "elements": 9
+ },
+ "page_text": "BLUEBIRD\n\nLog In\nUser\nStaff\n Username\n Email\n Password\nLog in\nDon't have an account? sign up",
+ "attempts": 1,
+ "usage": {
+  "input": 4,
+  "output": 2832,
+  "cache_read": 8036,
+  "cache_write": 3886,
+  "list_price_usd": 0.04467
+ }
+}

@@ -200,7 +200,7 @@ It runs in GitHub Actions, which confirms D8. [pipeline/README.md](../pipeline/R
 | Installing allows only package sources, through a proxy. GitHub counts as one | Many packages load a prebuilt file from GitHub. Nothing secret is in the container |
 | An application starts without any network, and with exactly the files that `use_app` copies | Section 6.5, D16 and D17 |
 | A model without tools writes all recipes, Sonnet 5.6 by default. The same answer says if the repository is an application | The model needs the same text for both, so a separate small model would cost more, not less |
-| Bots, mobile applications and others that cannot start here are only built | Their share is limited to 15% by section 6.8, which WP6 must watch |
+| Bots, mobile applications and others that cannot start here are only built | Their share is limited to 15% by section 6.5, which WP6 must watch |
 | GPL text in lock files does not count | Lock files describe dependencies, which the project does not contain |
 | Semgrep uses our own few rules for malware instead of the public rule sets | The public sets look for ordinary bugs, and [their license](https://semgrep.dev/legal/rules-license) allows only internal use |
 
@@ -223,6 +223,9 @@ terminal, and compiling alone is accepted only for mobile applications, bots, de
 repository could switch off the scanners with its own settings files, an application could block the machine that checks it or make the host follow its
 links, and licenses that we do not know were accepted. All were fixed, and most have a test. Three limits stay: files that a scanner cannot
 read in time are skipped, the disk limit does not cover the Android and Flutter images, and a page that hides its own errors can still pass.
+
+**A refusal by the model needs a reason of at least five words.** In the trial it refused a working application with the word "placeholder".
+Without a real reason the candidate stays open. Results of the trial are in [STATE.md](STATE.md).
 
 Rejected: running everything in the cloud session, which cannot reach the vulnerability database, and storing the state in a database.
 
@@ -262,3 +265,22 @@ Claude Code then sends 128 tokens for the server in each request instead of 567,
 one does, the agent needs one more step to load the tools. In two requests that ran once each, loading them at the start
 used about 25,000 fewer tokens in total. That is too little evidence to make every other session pay. WP9 can compare both. Rejected
 for now: `alwaysLoad` in the plugin.
+
+## D23. How the cards are written and verified (2026-12-24)
+
+`pipeline/describe.py` follows sections 6.6 and 6.7. [pipeline/README.md](../pipeline/README.md) describes the steps.
+
+| Choice | Reason |
+| --- | --- |
+| Fable 5.2 writes, Opus 5.6 audits | Section 6.6 asks for the strongest model, section 6.7 for a different auditor |
+| Neither model has tools. A small repository is shown completely, for a larger one the model first names files and search words | A model that reads files itself could be talked into reading the login token, and logs here are public |
+| Every statement of the card is audited, not only features and `not_included` | An agent trusts the rest as well |
+| A statement that is only partly right counts as wrong | It is the stricter reading of "supported" |
+| After two corrections, statements that are still not confirmed are deleted | Deleting adds no new statement. The application is rejected only if the card is not valid without them |
+| The writer can still reject something that is not a complete application | It is the first model that sees the code |
+| The program itself adds which database the commands expect | The commands come from a test container, and this must not be forgotten |
+| Finished cards that would break a share stay in `catalog/waiting/` | They can be published later without writing them again |
+| The sample audit adds false statements | A high share means little if the auditor approves everything |
+
+**No screenshots.** Section 6.6 wants one "if available". The card uses the text of the first page instead, because the pictures are deleted with the
+artifacts of the run. Rejected: an agent with file tools as the writer, and one question for each statement, which would send the same code about 40 times.
