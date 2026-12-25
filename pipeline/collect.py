@@ -1,4 +1,4 @@
-"""The collection pipeline: discover, filter, license, security, build and run (sections 6.1 to 6.5 of the specification).
+"""The collection pipeline: discover, filter, license, security, build and run.
 
     python3 pipeline/collect.py discover --count 50     search GitHub and pick candidates
     python3 pipeline/collect.py static                  download, measure, check license and security
@@ -50,7 +50,7 @@ SCANCODE = "alreadybuilt-scancode"
 # Files with which a repository could switch off the scanners.
 SCANNER_SETTINGS = {".semgrepignore", ".gitleaks.toml", ".gitleaksignore", "gitleaks.toml", "osv-scanner.toml"}
 MAX_TROUBLE = 3
-MAX_BUILD_SHARE = 0.15  # section 6.5
+MAX_BUILD_SHARE = 0.15
 ACCEPTED_SHARE = 0.4  # of the candidates, from the trial
 # Public files say only that the security check failed. Details would point attackers to a weak spot.
 QUIET = {"security_secret", "security_malware", "security_injection"}
@@ -422,7 +422,7 @@ def notes(static, written, result):
 
 
 def candidate_file(state, key):
-    """What WP4 needs to write the card: the finished pipeline fields and the evidence for them."""
+    """What describe.py needs to write the card: the finished pipeline fields and the evidence for them."""
     found, static = state.get(key, "found"), state.get(key, "static")
     written, result = state.success(key)
     recipe_rounds = [state.get(key, f"recipe-{number}") for number in range(1, recipes.MAX_ATTEMPTS + 1)]

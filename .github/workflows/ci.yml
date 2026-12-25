@@ -55,7 +55,7 @@ jobs:
           macos='"macos-15", '
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             # The checked out commit merges the pull request into its base, which is the first parent.
-            changed=$(git diff --name-only --no-renames HEAD^1 HEAD -- server plugin schema catalog/categories.yml LICENSE \
+            changed=$(git diff --name-only --no-renames HEAD^1 HEAD -- server plugin schema catalog/categories.yml LICENSE NOTICE \
               pipeline/build_db.py pipeline/entries.py pipeline/validate.py pipeline/source_size.py pipeline/requirements.txt .github/workflows/ci.yml)
             [ -n "$changed" ] || macos=
           fi

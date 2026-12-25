@@ -1,4 +1,4 @@
-"""Write the catalog cards with a model and verify them with another one (sections 6.6 and 6.7 of the specification).
+"""Write the catalog cards with a model and verify them with another one.
 
     python3 pipeline/describe.py fetch --limit 40       download the pinned commit of candidates that have no card yet
     python3 pipeline/describe.py write                  write, check and audit their cards (needs the Claude login)

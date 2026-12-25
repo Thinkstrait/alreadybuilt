@@ -1,7 +1,7 @@
 # MCP server
 
 Searches the catalog and copies one application into a folder. Runs on the user's machine over stdio. Search needs no network,
-no query leaves the machine, and there is no telemetry. The catalog updates itself, see below. See section 7 of the [specification](../docs/SPEC.md), and D15 to D18, D22 and D25 in the
+no query leaves the machine, and there is no telemetry. The catalog updates itself, see below. The reasons for its design are in D15 to D18, D22 and D25 of the
 [decisions](../docs/DECISIONS.md).
 
 Needs Node.js 22.16 or later, or 24 or later, and git for `use_app`.
@@ -47,7 +47,7 @@ The build writes `dist/` (the package) and `plugin/server/` (a copy for the plug
 
 | File | Purpose |
 | --- | --- |
-| `src/catalog.ts` | Reads `catalog.db` and ranks. `THRESHOLD`, field weights and stop words are first guesses for WP7 to tune |
+| `src/catalog.ts` | Reads `catalog.db` and ranks. `THRESHOLD`, field weights and stop words are first guesses, to be tuned |
 | `src/use-app.ts`, `git.ts`, `paths.ts` | Download, checks and copy. Treats the repository as hostile |
 | `src/updates.ts` | Looks for a newer catalog, checks it and switches to it |
 | `src/server.ts` | The three tools and their texts |

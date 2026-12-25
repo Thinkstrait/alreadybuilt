@@ -35,7 +35,7 @@ export interface SearchOptions {
 
 const SOURCE = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/;
 const COMMIT = /^[0-9a-f]{40}$/;
-// First guesses, to be tuned on the development queries of the retrieval test (section 8 of the specification).
+// First guesses, to be tuned on the development queries of the retrieval test (retrieval/README.md).
 export const THRESHOLD = 0.4;
 const FIELD_GROUPS = [
   { columns: "name category keywords description", weight: 1 },

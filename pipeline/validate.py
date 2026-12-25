@@ -7,7 +7,7 @@
     python3 pipeline/validate.py --format FILE...         rewrite the files in the accepted layout first
 
 Exits with 1 if anything is wrong. Rules that need judgment, such as whether a feature is really there, belong to the
-independent audit in section 6.7 of the specification and are not checked here.
+independent audit and are not checked here.
 """
 import argparse
 import hashlib
@@ -25,7 +25,7 @@ import entries  # noqa: E402
 from source_size import measure  # noqa: E402
 
 DRAFT_FIELDS = {"verification", "verified_at", "security", "generated_by"}
-# For cards, the estimate is 8 to 17% below real counts (docs/STATE.md). 850 keeps the answer of use_app below its target of 1,100.
+# For cards, the estimate is 8 to 17% below real counts (measured on 2026-12-24). 850 keeps the answer of use_app below its target of 1,100.
 MAX_TOKENS = {"search": 120, "decide": 600, "adapt": 850}
 SOURCE_TOKENS = (5_000, 300_000)
 MAX_PER_CATEGORY = 10
@@ -261,7 +261,7 @@ def category_errors(categories):
 
 
 def catalog_errors(catalog):
-    """Rules between entries. The quotas in section 6.8 of the specification belong to the filling step."""
+    """Rules between entries. The quotas belong to the filling step."""
     for source, count in Counter(entry["source"].lower() for entry in catalog).items():
         if count > 1:
             yield f"{source}: is in the catalog {count} times"

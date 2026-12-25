@@ -24,7 +24,7 @@ an agent that searches GitHub. They then move here. See D3 in the [decisions](..
 1. Put the plan in `plans/<name>.json` on `main` of the private repository (`make_plan.py` describes the input).
 2. Start the "Benchmark run" workflow on `main` with the name of the plan and the number of runs. It takes the next runs that have no result.
    After the subscription limit is hit it starts nothing for 30 minutes.
-3. Results are on the `results` branch of the private repository: `results/<plan>/<run>/row.json` has the fields of section 9.6, `raw.tar.gz`
+3. Results are on the `results` branch of the private repository: `results/<plan>/<run>/row.json` has the measurements and scores, `raw.tar.gz`
    the full log, code and screenshots, and `infra-*.json` the attempts that did not count.
 
-The workflow needs the secrets `CLAUDE_CODE_OAUTH_TOKEN` and `BENCH_REPO_TOKEN` (see D7 and the later decision on benchmark runs).
+The workflow needs the secrets `CLAUDE_CODE_OAUTH_TOKEN` and `BENCH_REPO_TOKEN` (see D7 and D20 in the [decisions](../docs/DECISIONS.md)).

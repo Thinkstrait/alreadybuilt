@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run five real requests through Claude Code with the plugin, then check that the results work. See section 7.4 of the spec.
+"""Run five real requests through Claude Code with the plugin, then check that the results work.
 
     run_requests.py run OUT [NAME...]    needs a Claude login and Docker. The plugin must be built with the trial cards
     run_requests.py check OUT            builds and starts what was made, in containers without any login

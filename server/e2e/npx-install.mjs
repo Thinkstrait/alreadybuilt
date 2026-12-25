@@ -12,7 +12,7 @@ import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 
 const release = resolve(import.meta.dirname, "../release");
-const readme = readFileSync(join(import.meta.dirname, "../npm-readme.md"), "utf8");
+const readme = readFileSync(join(import.meta.dirname, "../npm-readme.md"), "utf8").replaceAll("\r\n", "\n"); // as git writes it on Windows
 const install = readme.match(/^claude mcp add .*$/m)[0];
 const { command, args } = JSON.parse(readme.match(/```json\n([^]*?)```/)[1]).mcpServers.alreadybuilt;
 assert.ok(install.endsWith(`-- ${[command, ...args].join(" ")}`), "the README gives two different commands");

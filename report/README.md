@@ -1,1 +1,1 @@
-Report, figures and results page. Built in WP11. See section 10 of the [specification](../docs/SPEC.md).
+The report, figures and results page will be here after the [benchmark](../docs/HOW-IT-WORKS.md#how-the-effect-is-measured).
