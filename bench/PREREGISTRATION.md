@@ -155,6 +155,11 @@ agent chose, if any, and whether its license allows reuse. Time is reported next
 - **They are exploratory.** They were written to fit, which favors AlreadyBuilt. They can show if copying saves tokens when something fits, but
   not how often something fits. They and all runs of arm D are reported apart from the 24 planned runs and are never part of the main test.
 
+**Arm C** was added after all runs above were finished: 12 runs on the 6 extra tasks, with the application that the task was written from already in the
+folder. No saving had been found with the plugin, and the agent had mostly read the copied application and then written its own. Arm C shows the best
+case: no search, and an instruction to start from the application. It is compared with the runs of arm A from the same day.
+It is exploratory, and it was added knowing the results of the other arms.
+
 ### Report of the pilot
 
 - **Exploratory measures**, in addition to those above: turns and model requests of a run, the spread between the two repetitions, and code reuse. For reuse, the
@@ -179,3 +184,4 @@ agent chose, if any, and whether its license allows reuse. Time is reported next
   that fits. Arm D was added to the pilot. Nothing about the main test changed.
 - 2026-12-25, after 12 of the 36 runs of the extra tasks: the measures and the example for the report of the pilot were added. The author had seen the
   tokens, times and checks of these 12 runs, which belong to two tasks. Nothing that was already fixed changed.
+- 2026-12-25, after all 72 runs of the pilot: arm C was added for the 6 extra tasks, with the results of the other arms known.

@@ -16,7 +16,7 @@ def bash(command):
 class Reuse(unittest.TestCase):
     def test_projects_in_commands(self):
         events = [bash("git clone --depth 1 https://github.com/a/one.git x"), bash("for r in b/two c/three; do git clone https://github.com/$r; done"),
-                  bash("curl https://api.github.com/repos/d/four"), {"type": "user", "message": {"content": "git clone https://github.com/e/five"}}]
+                  {"type": "system", "message": "text"}, bash("curl https://api.github.com/repos/d/four"), {"type": "user", "message": {"content": "git clone https://github.com/e/five"}}]
         self.assertEqual(set(reuse.fetched(events)), {"a/one", "b/two", "c/three"})
 
     def test_lines_taken_over(self):

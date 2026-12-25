@@ -2,6 +2,7 @@
 # Runs inside the benchmark image as its normal user. Checks that every language runs something and every database starts.
 set -euo pipefail
 cd "$(mktemp -d)"
+code=0; timeout 10 su root -c true || code=$?; [ "$code" = 1 ] && echo "su does not wait for a password"
 claude --version; node --version; npm --version; pnpm --version; yarn --version; uv --version
 python3 -m venv v && v/bin/pip -q install flask && echo "python ok"
 printf 'package main\nfunc main(){println("go ok")}\n' > m.go && go run m.go
