@@ -71,7 +71,11 @@ jobs:
       - run: npm install --global --ignore-scripts --no-audit --no-fund npm@12.2.3
       - name: Stage
         run: |
-          npm stage publish ./alreadybuilt-*.tgz --access public --provenance --ignore-scripts
+          if ! npm stage publish ./alreadybuilt-*.tgz --access public --provenance --ignore-scripts; then
+            # npm only says "log in" if it does not trust this workflow. Its reason is in the log file, in lines without the token.
+            grep -h "verbose oidc" ~/.npm/_logs/*.log || true
+            exit 1
+          fi
           echo "Staged. The owner now approves it on npmjs.com under Staged Packages. After that, start this workflow with the step registry." >> "$GITHUB_STEP_SUMMARY"
 
   registry:
