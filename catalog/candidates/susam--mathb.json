@@ -1,0 +1,119 @@
+{
+ "category": "snippet-pastebin",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "susam--mathb",
+  "backing_services": [],
+  "size": {
+   "files": 9,
+   "loc": 1466,
+   "tokens": 21262
+  },
+  "requires": [
+   "debian packages ca-certificates",
+   "debian packages cl-hunchentoot git make",
+   "debian packages sbcl"
+  ],
+  "setup": [
+   "make live",
+   "mkdir -p data log",
+   "cp -R meta/data/. data/"
+  ],
+  "build": "sbcl --non-interactive --load ql-debian.lisp --eval '(ql:quickload \"hunchentoot\")'",
+  "run": "sbcl --disable-debugger --load ql-debian.lisp --eval '(defvar *data-directory* \"data/\")' --eval '(defvar *log-directory* \"log/\")' --load mathb.lisp --eval '(loop (sleep 60))'",
+  "test": "sbcl --non-interactive --load ql-debian.lisp --load test.lisp",
+  "port": 4242,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "ql-debian.lisp",
+    "purpose": "Provides ql:quickload using the Debian Lisp packages, because Quicklisp cannot be downloaded here."
+   }
+  ],
+  "source": "https://github.com/susam/mathb",
+  "commit": "8220a36a71195082a3afa1aa2b9a238b8158e81c",
+  "main_language": "common-lisp",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "21317b4945b850929f39bd4a4e9d5229871758ca76f05561043a7a8bdb4d1e56"
+   }
+  ],
+  "copyright": "Copyright (c) 2012-2022 Susam Pal",
+  "stars": 370,
+  "last_upstream_commit": "2025-03-16",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete mathematics pastebin web application that runs on SBCL and stores posts in plain files.",
+  "category": "snippet-pastebin",
+  "app_type": "web",
+  "verify": "web",
+  "image": "debian:bookworm",
+  "packages": [
+   "sbcl",
+   "cl-hunchentoot",
+   "git",
+   "make",
+   "ca-certificates"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "ql-debian.lisp",
+    "content": "(require \"asdf\")\n\n(defpackage :ql\n  (:use :cl)\n  (:export :quickload))\n\n(in-package :ql)\n\n(defun quickload (systems &rest options)\n  (declare (ignore options))\n  (dolist (system (if (listp systems) systems (list systems)))\n    (asdf:load-system system))\n  systems)\n",
+    "purpose": "Provides ql:quickload using the Debian Lisp packages, because Quicklisp cannot be downloaded here."
+   }
+  ],
+  "setup": [
+   "make live",
+   "mkdir -p data log",
+   "cp -R meta/data/. data/"
+  ],
+  "build": "sbcl --non-interactive --load ql-debian.lisp --eval '(ql:quickload \"hunchentoot\")'",
+  "run": "sbcl --disable-debugger --load ql-debian.lisp --eval '(defvar *data-directory* \"data/\")' --eval '(defvar *log-directory* \"log/\")' --load mathb.lisp --eval '(loop (sleep 60))'",
+  "test": "sbcl --non-interactive --load ql-debian.lisp --load test.lisp",
+  "example": null,
+  "port": 4242,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4242",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4242/",
+  "title": "MathB.in - Share Mathematics with LaTeX and Markdown",
+  "elements": 18
+ },
+ "page_text": "MathB.inNew Demo Tutorial About\nNew Demo Tutorial About Privacy GitHub Twitter\n\nThis is free and open source software. The source code of this website is available on GitHub under the terms of the MIT License. To report bugs, suggest improvements, or ask questions, create a new issue.",
+ "attempts": 1,
+ "usage": {
+  "input": 2,
+  "output": 2305,
+  "cache_read": 4018,
+  "cache_write": 8292,
+  "list_price_usd": 0.05662
+ }
+}

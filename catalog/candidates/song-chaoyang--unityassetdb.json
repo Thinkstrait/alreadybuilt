@@ -1,0 +1,102 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "song-chaoyang--unityassetdb",
+  "backing_services": [],
+  "size": {
+   "files": 41,
+   "loc": 5850,
+   "tokens": 80719
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch --locked",
+   "cargo run --release -- index build tests/fixtures/TestProject"
+  ],
+  "build": "cargo build --release",
+  "run": "./target/release/unityassetdb serve tests/fixtures/TestProject --port 8089",
+  "test": "cargo test --release",
+  "port": 8089,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/song-chaoyang/UnityAssetDB",
+  "commit": "f0ede76d76acb992eb4f7d627ff42295845ea99a",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "addbbf35c56cb7bd70a2ea0b474edb0b49e34dd59a5368535126ab71d45f8661"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 chaoyang",
+  "stars": 29,
+  "last_upstream_commit": "2026-09-22",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A self-contained Rust CLI with a web UI that indexes Unity project files and needs no external services.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "web",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked",
+   "cargo run --release -- index build tests/fixtures/TestProject"
+  ],
+  "build": "cargo build --release",
+  "run": "./target/release/unityassetdb serve tests/fixtures/TestProject --port 8089",
+  "test": "cargo test --release",
+  "example": "./target/release/unityassetdb refs Assets/Materials/Enemy.mat -p tests/fixtures/TestProject",
+  "port": 8089,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8089",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8089/",
+  "title": "UnityAssetDB",
+  "elements": 4
+ },
+ "page_text": "UnityAssetDB\nIncoming\nOutgoing\nFiles: 10 | Assets: 5 | Entities: 11 | Refs: 26\nSearch\n📁Materials\n📄Enemy.mat\n🔷Enemy\n📁Prefabs\n📄Player.prefab\n🔷Player\n📁Scenes\n📄Game.unity\n🔷GameRoot\n📁Scripts\n📄PlayerController.cs\n📁Shaders\n📄Default.shader",
+ "attempts": 1,
+ "usage": {
+  "input": 2,
+  "output": 679,
+  "cache_read": 4018,
+  "cache_write": 9464,
+  "list_price_usd": 0.04505
+ }
+}

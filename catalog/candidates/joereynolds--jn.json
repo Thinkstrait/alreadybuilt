@@ -1,0 +1,116 @@
+{
+ "category": "notes",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "joereynolds--jn",
+  "backing_services": [],
+  "size": {
+   "files": 53,
+   "loc": 1900,
+   "tokens": 25615
+  },
+  "requires": [
+   "nim",
+   "debian packages fzf git libpcre3-dev"
+  ],
+  "setup": [
+   "git clone --depth 1 https://github.com/nim-lang/packages .nim-packages",
+   "mkdir -p ~/.config/nimble ~/Documents/jn && cp nimble.ini ~/.config/nimble/nimble.ini",
+   "nimble refresh",
+   "nimble install -y --depsOnly"
+  ],
+  "build": "nimble build -y",
+  "run": "./jn help",
+  "test": "nimble test -y",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "EDITOR"
+  ],
+  "config_files": [
+   {
+    "path": "nimble.ini",
+    "purpose": "Makes Nimble read its package list from a Git clone of nim-lang/packages instead of downloading it over HTTP."
+   }
+  ],
+  "source": "https://github.com/joereynolds/jn",
+  "commit": "e8f83dce6e6db85022f6146c5dff8bd5cc6669d0",
+  "main_language": "nim",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "7e88dfa73d2e4fd3f9543c95dd750ea208e3d0fd9f0870e154d6d844227d2629"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Joe Reynolds",
+  "stars": 79,
+  "last_upstream_commit": "2026-11-05",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete command-line note taker and task manager written in Nim that works locally on plain files.",
+  "category": "notes",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "nimlang/nim:latest",
+  "packages": [
+   "libpcre3-dev",
+   "fzf",
+   "git"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "EDITOR",
+    "value": "true"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "nimble.ini",
+    "content": "[PackageList]\nname = \"Official\"\npath = \".nim-packages/packages.json\"\n",
+    "purpose": "Makes Nimble read its package list from a Git clone of nim-lang/packages instead of downloading it over HTTP."
+   }
+  ],
+  "setup": [
+   "git clone --depth 1 https://github.com/nim-lang/packages .nim-packages",
+   "mkdir -p ~/.config/nimble ~/Documents/jn && cp nimble.ini ~/.config/nimble/nimble.ini",
+   "nimble refresh",
+   "nimble install -y --depsOnly"
+  ],
+  "build": "nimble build -y",
+  "run": "./jn help",
+  "test": "nimble test -y",
+  "example": "./jn todo --add \"Water the plants\" && ./jn todo --add \"Pay rent\" --due \"2030-01-01\" && ./jn todo --agenda",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "No config found, created one at /work/home/.config/jn/config.ini\njn - a file-based command line notebook\n\nUsage:\n  jn [command]\n\nAvailable Commands:\n  @<book>              Show all notes for a book\n  a,archive            Fuzzy search and archive notes\n  c,cat                Fuzzy search and print notes\n  conf,config          Open config in $EDITOR (true)\n  cp                   Fuzzy search and copy notes\n  e,edit               Fuzzy search and open notes in $EDITOR (true)\n  /,grep,rg            Grep for term and fuzzy search to edit\n  ls                   List all notes in your notes directory\n  mv                   Fuzzy search and rename notes\n  rm                   Fuzzy search and delete notes\n  share                Share notes online. A permalink is given back (uses paste.rs, be respectful)\n  star                 Mark notes as \"starred\"\n  store                Store an external note in your notes directory\n  tags                 Search for notes by tag (e.g. #vim)\n  template,temp,tm     Fuzzy search and edit template files\n  t,todo               Fuzzy search all incomplete tasks and complete them\n\n  h, help, -h, --help  Display this help\n  --version            Print jn's version\n\n  jn [command] --help  Display help for a specific command\n\nExamples:\n   \nShow all books:\n  jn\n\nShow all notes for a book called 'docker':\n  jn @docker\n\nCreate a note:\n  jn \"my note title\"\n\nCreate a note in a specific book:\n  jn \"how to exit vim\" @vim\n\nGrep for a term:\n  jn grep \"assignment\"\n\n",
+  "example_output": "/work/home/Documents/jn/todo.md\nWrote 'Water the plants' to /work/home/Documents/jn/todo.md\n/work/home/Documents/jn/todo.md\nWrote 'Pay rent' to /work/home/Documents/jn/todo.md\n/work/home/Documents/jn/todo.md\nTuesday 01 January 2030\n  Pay rent  \n"
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 6,
+  "output": 4610,
+  "cache_read": 12054,
+  "cache_write": 22497,
+  "list_price_usd": 0.13731
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "frewsxcv--cargo-all-features",
+  "backing_services": [],
+  "size": {
+   "files": 11,
+   "loc": 1345,
+   "tokens": 17729
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "PATH=\"$PWD/target/release:$PATH\" cargo all-features --help",
+  "test": "cargo test --locked",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/frewsxcv/cargo-all-features",
+  "commit": "492ff5df2cd282e0e3cda6c7bb70c845cc2b2393",
+  "main_language": "rust",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE-MIT",
+    "sha256": "f0479855ee0df68250511eaba0819bb22cd6b921b6077ee2add9c346429b44ef"
+   },
+   {
+    "path": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   }
+  ],
+  "copyright": "Copyright (c) 2020 Corey Farwell",
+  "stars": 190,
+  "last_upstream_commit": "2026-12-21",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Cargo subcommand that builds, checks and tests feature flag combinations, and needs only the Rust toolchain.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "PATH=\"$PWD/target/release:$PATH\" cargo all-features --help",
+  "test": "cargo test --locked",
+  "example": "PATH=\"$PWD/target/release:$PATH\" cargo all-features check --offline",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "See https://crates.io/crates/cargo-all-features\n\nUsage: cargo all-features [OPTIONS] [CARGO_COMMAND] [CARGO_ARGS]...\n\nArguments:\n  [CARGO_COMMAND]  \n  [CARGO_ARGS]...  arguments to pass down to cargo\n\nOptions:\n      --n-chunks <N_CHUNKS>\n          Split the workspace into n chunks, each chunk containing a roughly equal number of crates [default: 1]\n      --chunk <CHUNK>\n          Which chunk to test, indexed at 1 [default: 1]\n      --chunk-granularity <CHUNK_GRANULARITY>\n          Chunk granularity: `package` to chunk by crate, `feature` to chunk by (crate, feature-set) tuples [default: package] [possible values: package, feature]\n  -h, --help\n          Print help\n  -V, --version\n          Print version\n",
+  "example_output": "     Running check crate=cargo-all-features features=[]\n   Compiling proc-macro2 v1.0.94\n   Compiling crossbeam-utils v0.8.21\n   Compiling unicode-ident v1.0.18\n    Checking utf8parse v0.2.2\n    Checking anstyle-parse v0.2.6\n    Checking anstyle-query v1.1.2\n    Checking colorchoice v1.0.3\n    Checking is_terminal_polyfill v1.70.1\n    Checking anstyle v1.0.10\n    Checking crossbeam-epoch v0.9.18\n    Checking anstream v0.6.18\n    Checking clap_lex v0.7.4\n    Checking strsim v0.11.1\n   Compiling quote v1.0.40\n   Compiling heck v0.5.0\n   Compiling syn v2.0.100\n   Compiling rayon-core v1.12.1\n    Checking clap_builder v4.5.39\n    Checking crossbeam-deque v0.8.6\n    Checking either v1.15.0\n    Checking rayon v1.10.0\n    Checking itertools v0.14.0\n    Checking json v0.12.4\n    Checking termcolor v1.4.1\n   Compiling clap_derive v4.5.32\n    Checking clap v4.5.39\n    Checking clap-cargo v0.15.2\n    Checking cargo-all-features v1.12.1 (/work/app)\nwarning: unused dependency `rayon`\n  --> Cargo.toml:39:1\n   |\n39 | rayon = \"1.10\"\n   | ^^^^^^^^^^^^^^\n   |\n   = note: `cargo::unused_dependencies` is set to `warn` by default\nhelp: consider removing the dependency on `rayon`\nwarning: `cargo-all-features` (manifest) generated 1 warning\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.29s\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 2,
+  "output": 1321,
+  "cache_read": 4018,
+  "cache_write": 3031,
+  "list_price_usd": 0.02574
+ }
+}

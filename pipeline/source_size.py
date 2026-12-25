@@ -9,6 +9,7 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -28,6 +29,11 @@ CODE = set("""
 GENERATED_NAME = re.compile(r"(\.min\.\w+|\.bundle\.js|\.g\.dart|\.freezed\.dart|\.designer\.cs|\.pb\.\w+|_pb2\w*\.py)$")
 GENERATED_MARK = re.compile(r"@generated|code generated .{0,80}do not edit|\b(this|file|code)\b.{0,40}\bauto(matically|-)? ?generated", re.I)
 MAX_AVERAGE_LINE = 300
+LANGUAGES = {
+    "js": "JavaScript", "jsx": "JavaScript", "mjs": "JavaScript", "cjs": "JavaScript", "ts": "TypeScript", "tsx": "TypeScript", "vue": "Vue",
+    "svelte": "Svelte", "py": "Python", "php": "PHP", "rb": "Ruby", "go": "Go", "rs": "Rust", "java": "Java", "kt": "Kotlin", "cs": "C#", "c": "C",
+    "cpp": "C++", "cc": "C++", "ex": "Elixir", "exs": "Elixir", "dart": "Dart", "scala": "Scala", "sh": "Shell", "lua": "Lua", "pl": "Perl",
+}
 
 
 def is_source(path, text):
@@ -36,8 +42,8 @@ def is_source(path, text):
     return len(text) <= MAX_AVERAGE_LINE * (text.count("\n") + 1)
 
 
-def measure(root):
-    files = lines = tokens = 0
+def sources(root):
+    """(path, text) of every file that counts as source code."""
     for folder, folders, names in os.walk(root, followlinks=False):
         in_source = {"src", "app"} & {part.lower() for part in Path(folder).relative_to(root).parts}
         skipped = SKIPPED_FOLDERS if in_source else SKIPPED_FOLDERS | SKIPPED_OUTSIDE_SOURCE
@@ -51,10 +57,25 @@ def measure(root):
                 continue
             text = data.decode("utf-8", errors="replace")
             if text.strip() and is_source(path, text):
-                files += 1
-                lines += sum(1 for line in text.splitlines() if line.strip())
-                tokens += estimate_tokens(text)
+                yield path, text
+
+
+def measure(root):
+    files = lines = tokens = 0
+    for _, text in sources(root):
+        files += 1
+        lines += sum(1 for line in text.splitlines() if line.strip())
+        tokens += estimate_tokens(text)
     return {"files": files, "loc": lines, "tokens": tokens}
+
+
+def program_language(root):
+    """The programming language with the most source code, without templates and styles. None if there is none."""
+    found = Counter()
+    for path, text in sources(root):
+        if language := LANGUAGES.get(path.suffix[1:].lower()):
+            found[language] += len(text)
+    return found.most_common(1)[0][0] if found else None
 
 
 if __name__ == "__main__":
