@@ -11,10 +11,16 @@ export interface TreeFile {
 }
 
 const FETCH_TIMEOUT_MS = 180_000;
+const ASK_TIMEOUT_MS = 30_000;
 const READ_TIMEOUT_MS = 120_000;
 const MAX_LIST_BYTES = 8 * 1024 * 1024; // a few small tree objects can describe millions of files
 const SETTINGS = ["protocol.allow=never", "protocol.https.allow=always", "protocol.ssh.allow=always", "core.hooksPath=/dev/null",
   "fetch.recurseSubmodules=false", "gc.auto=0", "maintenance.auto=false"].flatMap((setting) => ["-c", setting]);
+/** Where new catalogs are published. */
+export const CATALOG_SOURCE = "https://github.com/thinkstrait/alreadybuilt.git";
+// Some people let git use SSH for all of GitHub. The search for a new catalog must not ask for their key, so this longer rule wins.
+const OWN = CATALOG_SOURCE.slice(0, CATALOG_SOURCE.lastIndexOf("/") + 1);
+SETTINGS.push("-c", `url.${OWN}.insteadOf=${OWN}`);
 const windows = process.platform === "win32";
 
 export function limited(milliseconds: number, cancel?: AbortSignal): AbortSignal {
@@ -24,7 +30,7 @@ export function limited(milliseconds: number, cancel?: AbortSignal): AbortSignal
 /** Start git. `ended` settles when it and its helpers have ended. Git starts others for downloads, so all are stopped together. */
 function start(gitDir: string, args: string[], signal: AbortSignal) {
   signal.throwIfAborted();
-  const env: NodeJS.ProcessEnv = { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_NO_LAZY_FETCH: "1", LC_ALL: "C" };
+  const env: NodeJS.ProcessEnv = { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_ASKPASS: "", GIT_NO_LAZY_FETCH: "1", LC_ALL: "C" };
   for (const name of ["GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE"]) {
     delete env[name]; // set when a client was itself started by git
   }
@@ -96,6 +102,20 @@ export async function fetchCommit(gitDir: string, source: string, commit: string
     await run(gitDir, ["init", "--quiet", "--bare", "--template=", gitDir], signal);
     await run(gitDir, ["fetch", "--quiet", "--depth=1", "--no-tags", source, commit], signal);
     if ((await run(gitDir, ["cat-file", "-t", commit], signal)).toString().trim() !== "commit") throw new Error("fatal: not a commit");
+  } catch (error) {
+    throw explain(error, source, signal);
+  }
+}
+
+/** The commit that a branch points to now, without downloading anything. */
+export async function latestCommit(gitDir: string, source: string, branch: string, cancel?: AbortSignal): Promise<string> {
+  const signal = limited(ASK_TIMEOUT_MS, cancel);
+  try {
+    // The repository is public. Without this, a missing one could open a sign-in window.
+    const out = await run(gitDir, ["-c", "credential.helper=", "ls-remote", source, `refs/heads/${branch}`], signal);
+    const commit = out.toString().match(/^([0-9a-f]{40})\t/)?.[1];
+    if (!commit) throw new Error(`fatal: there is no branch ${branch}`);
+    return commit;
   } catch (error) {
     throw explain(error, source, signal);
   }

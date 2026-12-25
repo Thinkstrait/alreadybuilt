@@ -39,6 +39,14 @@ class BuildDb(unittest.TestCase):
         self.assertEqual(found("redirects"), 1)
         self.assertEqual(found("QR"), 0, "what is not included must not be found")
 
+    def test_only_the_normal_catalog_has_a_date(self):
+        for args, dated in (((), True), (("--fixed",), False), (("--draft", EXAMPLE), False)):
+            self.assertEqual(self.build(*args).returncode, 0)
+            db = sqlite3.connect(self.out)
+            self.addCleanup(db.close)
+            rows = db.execute("SELECT value FROM meta WHERE key = 'date'").fetchall()
+            self.assertEqual([int(value) > 1_700_000_000 for value, in rows], [True] if dated else [], args)
+
     def test_a_draft_never_enters_the_catalog_by_accident(self):
         result = self.build(EXAMPLE)
         self.assertEqual(result.returncode, 1)

@@ -11,7 +11,7 @@ Last updated: 2026-12-25, after WP4. A new session should be able to continue fr
 | 1 | Done. See [RESEARCH.md](RESEARCH.md), which ends with input for WP3, WP5, WP7, WP9, WP11 and WP12 |
 | 2 | Done. Format, 79 categories, validator and 10 trial cards. See [schema/README.md](../schema/README.md) and D14 |
 | 3 | Done. The trial with 50 candidates works end to end. See "Collection trial", [pipeline/README.md](../pipeline/README.md) and D19 |
-| 5 | Done. Tests pass and the token targets are met (see below). See [server/README.md](../server/README.md), D15 to D18 and D22 |
+| 5 | Done. Tests pass and the token targets are met (see below). See [server/README.md](../server/README.md), D15 to D18, D22 and D24 (automatic updates of the catalog) |
 | 8 | Tasks, hidden checks and harness are ready. See "Notes from WP8" |
 | 4 | Done. See "Cards (WP4)", [pipeline/README.md](../pipeline/README.md) and D23 |
 | 6 | Running. 50 applications were collected and 47 have a card |
@@ -184,6 +184,9 @@ on top of that. The first test with three cards, a repeat of five rejected ones 
 
 - **WP6:** a pinned commit can be broken upstream. The trial card `adhocore--go-urlsh` does not compile with Go 1.25 (its `pgconn`
   and `pgproto3` versions do not fit together), which was only seen when WP5 built it.
+- **WP9:** build the plugin with a catalog from `build_db.py --fixed`. Otherwise the server updates it during the benchmark (D24).
+- **WP11, WP12:** a workflow that changes entries with `GITHUB_TOKEN` does not start `publish-catalog.yml`, so it must start it
+  itself. Only the catalog updates itself, not the server (D24).
 - **WP9:** loading the tools at the start used about 25,000 fewer tokens than tool search in both requests that were tried, but
   each ran only once. Compare the two before the preregistration (D22).
 - **WP7:** `THRESHOLD`, the field weights and the stop words in `server/src/catalog.ts` are guesses. Word forms such as tracker and tracking
