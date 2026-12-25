@@ -16,7 +16,7 @@ import validate  # noqa: E402
 CATEGORIES = entries.load_categories()
 EXAMPLES = sorted((entries.ROOT / "schema" / "examples").glob("*.yml"))
 
-# The made-up example from section 5 of the specification, with the fields that were added since.
+# A made-up example.
 ENTRY = {
     "schema_version": 1,
     "id": "example-org--booking-app",

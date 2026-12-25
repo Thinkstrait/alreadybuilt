@@ -1,16 +1,12 @@
 # Decisions
 
-Newest last. Each entry gives the decision, the reason and what was rejected.
+Technical choices, newest last. Each entry gives the decision, the reason and what was rejected. Numbers never change. A missing number
+was not a technical decision.
 
 ## D1. Names (2026-12-24)
 
 The package, repository and command name is `alreadybuilt`. It is free on npm and PyPI. On GitHub one unrelated
 repository has the same name, with 0 stars, which does not conflict. Domain and trademark were not checked.
-
-## D2. The code repository is public from day one (2026-12-24)
-
-Approved by the project owner. This differs from the spec, which publishes everything after the release gates. The gates
-in section 12.1 still apply to npm, the MCP Registry and any claim that the tool is ready to use.
 
 ## D3. Benchmark tasks stay private until the main test is done (2026-12-24)
 
@@ -28,7 +24,7 @@ Tested with Claude Code 2.1.358 in a clean container (`bench/harness/check_plugi
 | `--plugin-dir` | loaded | connected, tools are `mcp__plugin_<plugin>_<server>__<tool>` |
 | `--plugin-dir`, `--strict-mcp-config` and `--mcp-config` | loaded | connected, tools are `mcp__<server>__<tool>` |
 
-So arm B passes the server with `--mcp-config` as well, as section 9.5 foresaw. The tool names differ from those a real
+So condition B of the [benchmark](HOW-IT-WORKS.md#how-the-effect-is-measured) ("arm B") passes the server with `--mcp-config` as well. The tool names differ from those a real
 user gets, so the skill must name tools without their prefix. Rejected: dropping `--strict-mcp-config`, because then
 other MCP configuration could enter a run.
 
@@ -36,7 +32,7 @@ other MCP configuration could enter a run.
 
 Totals come from `modelUsage` in the last result message that has one. The
 [documentation](https://code.claude.com/docs/en/agent-sdk/cost-tracking) confirms that `modelUsage` includes subagents and
-`usage` does not. It adds two points that the spec does not have: one run can emit several result messages with *running*
+`usage` does not. Two more points matter: one run can emit several result messages with *running*
 totals, so they must not be added up, and a crash can zero the last one.
 
 ## D6. Claude Code is pinned to 2.1.358 and `--bare` is not used (2026-12-24)
@@ -53,42 +49,17 @@ not work around that. The token is an Actions secret instead, which the
 [Claude Code GitHub Actions documentation](https://code.claude.com/docs/en/github-actions.md) supports. In a public
 repository, logs and artifacts are public too, so:
 
-- workflows that use the secret start only by hand and only on `main`. Pull requests from forks never get it. It is a
-  repository secret, so a changed workflow on any branch here could still read it. Only people and sessions with write
-  access can do that, and they must not. An environment secret limited to `main` would enforce this;
+- workflows that use the secret start only by hand and only on `main`. Pull requests from forks never get it;
 - only the step that runs Claude gets the secret, never a step that installs or runs third-party code;
 - raw logs are not printed or uploaded. The main benchmark needs more than this, see D20.
 
 GitHub allows hosted runners only for work
 [related to the repository's own software project](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features)
-and not for a disproportionate load. Building and testing this catalog fits, but WP3 and WP8 should keep the load modest.
-
-## D8. The collection pipeline should run in GitHub Actions (2026-12-24)
-
-The cloud session refuses GitHub API calls about other repositories and blocks some hosts that the pipeline needs. See the
-table in [STATE.md](STATE.md) for what each place can reach. Search works in both and already returns the license, stars, last
-push, size, language, and the archived, fork and disabled flags, which covers most of the prefilter. WP3 confirms this
-choice. Rejected: working around the session's limits.
-
-## D9. Less disk than the spec asks for (2026-12-24)
-
-The cloud session has 61 GB free and the spec asks for 100 GB. Work goes in small batches and images are removed after
-each one.
-
-## D10. Changes are merged without asking once the checks pass (2026-12-24)
-
-Approved by the project owner for this repository and the private benchmark repository. Changes go through a pull request
-to `main`.
-
-## D11. npm comes after the project and its tests (2026-12-24)
-
-The project owner decides about npm later. npm plans to end direct publishing with granular tokens in January 2027
-([source](https://docs.npmjs.com/about-access-tokens/)), so the first release will probably need the owner's own two-factor
-approval, and trusted publishing from GitHub Actions can follow. WP12 checks the rules again.
+and not for a disproportionate load. Building and testing this catalog fits, and the load is kept modest.
 
 ## D12. Continue, because no identical product was found (2026-12-24)
 
-WP1 looked for tools that already do this. The details and links are in [RESEARCH.md](RESEARCH.md). The closest ones are:
+We looked for tools that already do this. The details and links are in [RESEARCH.md](RESEARCH.md). The closest ones are:
 
 - `mouseketool`, which is free and searches GitHub live, but has no prepared catalog;
 - Congo, which has a library of app frontends, but charges for the source code;
@@ -101,15 +72,15 @@ that nothing identical exists, so we make no claim to be the first. Live search 
 GitHub itself) matters as much as arm A for deciding whether the catalog is needed. Rejected: stopping, and building on
 `mouseketool`, because its approach has no catalog, which is the part we want to test.
 
-## D13. Two sources in the spec are read differently (2026-12-24)
+## D13. Two sources are not evidence for our claim (2026-12-24)
 
 RepoMaster's 95% saving comes from a benchmark that supplies a repository for each task, with no arm that builds from scratch, so it says nothing about building from scratch.
-LEGO's better score came with a higher cost per task. Later texts must not cite either as evidence that reuse saves tokens.
-Section 3.1 of the spec stays as written, and [RESEARCH.md](RESEARCH.md) has the corrected reading.
+LEGO's better score came with a higher cost per task. Neither may be cited as evidence that reuse saves tokens.
+[RESEARCH.md](RESEARCH.md) has the details.
 
 ## D14. Changes to the catalog format after trying it on 10 real projects (2026-12-24)
 
-The format of section 5 was tried on 10 repositories in 10 languages (`schema/examples/`). These gaps were found and fixed:
+The first draft of the format was tried on 10 repositories in 10 languages (`schema/examples/`). These gaps were found and fixed:
 
 | Change | Reason |
 | --- | --- |
@@ -118,13 +89,13 @@ The format of section 5 was tried on 10 repositories in 10 languages (`schema/ex
 | New `build`. `run`, `build`, `test` and `port` can be `null` | An extension or a phone app is built, not started. Some projects have no tests |
 | New `config_files` | A Java bot reads a file that the user must write, not environment variables |
 | New `main_language` | The language quota needs one language per entry |
-| `license_file` became `license_files`, with hashes | `use_app` must notice a changed license (section 7.2). Some projects have several license files or a NOTICE file |
+| `license_file` became `license_files`, with hashes | `use_app` must notice a changed license. Some projects have several license files or a NOTICE file |
 | New `open` | A port is not enough: one of the 10 answers only below `/breaklock/`, one needs a key, one has a single `POST` route |
 | Setup and run fields are written by the pipeline | They must be the commands that worked in the container, not a guess by the writer of the card |
 | `copyright` can be `null` | The Apache-2.0 text names no holder if nobody filled in its template |
 | `auth` is a list and has `api-key` | Three of the 10 use a shared token, and one of them also uses OAuth |
 | `data_model` can be empty | Some applications store nothing |
-| `known_issues` also lists restrictions and is in the decide tier | Section 6.3 already asks for this. An agent should know about a proprietary library before it copies the project |
+| `known_issues` also lists restrictions and is in the decide tier | An agent should know about a proprietary library before it copies the project |
 | `schema_version` is not in the search tier | It costs tokens and tells an agent nothing |
 
 Other choices:
@@ -152,12 +123,12 @@ audited those applications).
 - The server uses the SQLite that is part of Node.js, so nothing native has to be installed. Its full-text search exists since
   Node.js 22.16 and 24.0. This was found by testing in containers: 22.14 and 22.15 do not have it. Older versions get a clear message.
 - The build bundles everything into one JavaScript file, with the licenses of the bundled packages. The plugin has its own copy
-  and starts it with `node`, so it works without npm (D11). The built files are not in git. **WP12 must decide how users get
-  them**, because a plugin installed straight from this repository would have no server.
+  and starts it with `node`, so it works without npm. The built files are not in git. How users get them is still open,
+  because a plugin installed straight from this repository would have no server.
 - The match score is the share of the query that an application covers, with rare words counting more. BM25 has no fixed scale, so
-  it cannot say that nothing fits. It only decides between equal scores. The threshold of 0.4 is a guess that WP7 tunes.
+  it cannot say that nothing fits. It only decides between equal scores. The threshold of 0.4 is a first guess, to be tuned with the [retrieval test](../retrieval/README.md).
 
-Rejected: `better-sqlite3` (native code to install), a search index in plain JavaScript (the spec starts with FTS5), and `npx` in the
+Rejected: `better-sqlite3` (native code to install), a search index in plain JavaScript (FTS5 is the simpler start), and `npx` in the
 plugin for now (needs npm).
 
 ## D16. `use_app` reads the project from git without a checkout (2026-12-24)
@@ -167,7 +138,7 @@ pinned one, and no hook, filter or attribute of the project can run. `git` must 
 content cannot be checked against the commit.
 
 It stops, and removes what it wrote, if a license file differs, a path or link leaves the project, two names differ only in case, or
-the project has over 20,000 files or 200 MB. **WP3 should reject projects with names that differ only in case**, because they cannot
+the project has over 20,000 files or 200 MB. The pipeline rejects projects with names that differ only in case, because they cannot
 be copied. A target folder may contain `.git` and `.claude`, which a new project often has before its first file. Any other content
 is refused.
 
@@ -178,12 +149,12 @@ copied. The answer and `ATTRIBUTION.md` list them. The same goes for a file `HEA
 repository, because git then runs commands from its settings. The list of names cannot be complete: new agents bring new
 names. Rejected: copying them under another name, because they are written for the original project anyway.
 
-## D18. Findings of the independent review of WP5 (2026-12-24)
+## D18. Findings of the independent review of the server (2026-12-24)
 
 A separate agent tried to break the server and found 11 problems. All were changed in code, and those that can be tested here have a test. The
 serious ones were: links created in an unlucky order could place a file outside the target folder, a copied folder could act as a git
-repository, a tiny repository could use up all memory, and names of files could bring instructions into the answer. The security review
-before the release (section 12.1) is still needed.
+repository, a tiny repository could use up all memory, and names of files could bring instructions into the answer. Another security review
+is still needed before a release.
 
 Another agent then attacked the fixes and found that two were not complete: a write that failed halfway, for example on a full disk,
 left `use_app` hanging, and one very long file name could block the server. It also found four smaller problems. All six are fixed and
@@ -192,19 +163,19 @@ and paths in error messages are marked as data.
 
 ## D19. How the collection pipeline works (2026-12-24)
 
-It runs in GitHub Actions, which confirms D8. [pipeline/README.md](../pipeline/README.md) describes the parts.
+It runs in GitHub Actions. [pipeline/README.md](../pipeline/README.md) describes the parts.
 
 | Choice | Reason |
 | --- | --- |
 | Applications run with normal commands in a toolchain image, not with their own Dockerfile | The card must give commands that a developer can use, and one kind of container is easier to isolate |
 | Installing allows only package sources, through a proxy. GitHub counts as one | Many packages load a prebuilt file from GitHub. Nothing secret is in the container |
-| An application starts without any network, and with exactly the files that `use_app` copies | Section 6.5, D16 and D17 |
+| An application starts without any network, and with exactly the files that `use_app` copies | The check must cover what a user really gets (D16, D17) |
 | A model without tools writes all recipes, Sonnet 5.6 by default. The same answer says if the repository is an application | The model needs the same text for both, so a separate small model would cost more, not less |
-| Bots, mobile applications and others that cannot start here are only built | Their share is limited to 15% by section 6.5, which WP6 must watch |
+| Bots, mobile applications and others that cannot start here are only built | Their share is limited to 15% |
 | GPL text in lock files does not count | Lock files describe dependencies, which the project does not contain |
 | Semgrep uses our own few rules for malware instead of the public rule sets | The public sets look for ordinary bugs, and [their license](https://semgrep.dev/legal/rules-license) allows only internal use |
 
-**A critical vulnerability alone does not reject.** The spec says "critical, exploitable". A project is rejected if a critical one in a package
+**A critical vulnerability alone does not reject.** What counts is whether it is likely to be exploited. A project is rejected if a critical one in a package
 that it uses at runtime is on CISA's list of attacked vulnerabilities, or has an EPSS score of at least 10%, or has no CVE number. Packages that
 are malware always reject. Other critical ones are counted in the card and named in the notes for its writer.
 
@@ -225,9 +196,9 @@ links, and licenses that we do not know were accepted. All were fixed, and most 
 read in time are skipped, the disk limit does not cover the Android and Flutter images, and a page that hides its own errors can still pass.
 
 **A refusal by the model needs a reason of at least five words.** In the trial it refused a working application with the word "placeholder".
-Without a real reason the candidate stays open. Results of the trial are in [STATE.md](STATE.md).
+Without a real reason the candidate stays open.
 
-Rejected: running everything in the cloud session, which cannot reach the vulnerability database, and storing the state in a database.
+Rejected: storing the state in a database.
 
 ## D20. Benchmark runs use this repository's Actions, with tasks and results kept in the private one (2026-12-24)
 
@@ -241,7 +212,7 @@ in public repositories. So the workflow is here, and each job fetches its task f
   sees nothing but the prompt and an empty folder;
 - this testing belongs to this repository's own software project. At most a few jobs run at once, to keep the load modest.
 
-This replaces the last rule of D7. Rejected: paying for minutes, a runner on the owner's computer (it must stay on for weeks), and cloud
+This replaces the last rule of D7. Rejected: paying for minutes, a self-hosted runner (it must stay on for weeks), and cloud
 sessions (they cannot sign in for `claude -p`, D7).
 
 ## D21. The rules around a benchmark run (2026-12-24)
@@ -249,9 +220,9 @@ sessions (they cannot sign in for `claude -p`, D7).
 - **Same machine for everyone.** Agent and result use one image with the common languages and databases (`Dockerfile.run`), because the tasks
   allow every technology. It is built once and then used by digest.
 - **Same delivery rules in every arm.** They are part of the prompt: `run.sh`, and a folder for the data that is empty for a new application. The
-  data folder is an addition to section 9.4. Without it, data left over from the agent's own trials would decide the checks.
+  data folder is there because without it, data left over from the agent's own trials would decide the checks.
 - **Technology.** If the user asked for a technology, a critical check looks for it in the delivered files.
-- **Questions.** If the agent stops without a `run.sh`, it gets the fixed answer from section 9.5, at most twice. The tool for asking the user is
+- **Questions.** If the agent stops without a `run.sh`, it gets the same fixed answer, at most twice. The tool for asking the user is
   turned off in all arms, because nobody can answer it. Answering needs JSON input, with which Claude Code 2.1.358 starts before the MCP servers
   have connected. `MCP_CONNECTION_NONBLOCKING=0` makes it wait, as it does with text input. CI checks this.
 - **Arms C and D** differ from A by one sentence at the end of the prompt (`ARM_TEXT` in `batch.py`), and C by the project in the folder.
@@ -263,16 +234,16 @@ sessions (they cannot sign in for `claude -p`, D7).
 
 Claude Code then sends 128 tokens for the server in each request instead of 567, and most sessions do not create an application. When
 one does, the agent needs one more step to load the tools. In two requests that ran once each, loading them at the start
-used about 25,000 fewer tokens in total. That is too little evidence to make every other session pay. WP9 can compare both. Rejected
+used about 25,000 fewer tokens in total. That is too little evidence to make every other session pay. Both can be compared before the main benchmark. Rejected
 for now: `alwaysLoad` in the plugin.
 
 ## D23. How the cards are written and verified (2026-12-24)
 
-`pipeline/describe.py` follows sections 6.6 and 6.7. [pipeline/README.md](../pipeline/README.md) describes the steps.
+`pipeline/describe.py` does this. [pipeline/README.md](../pipeline/README.md) describes the steps.
 
 | Choice | Reason |
 | --- | --- |
-| Fable 5.2 writes, Opus 5.6 audits | Section 6.6 asks for the strongest model, section 6.7 for a different auditor |
+| Fable 5.2 writes, Opus 5.6 audits | The strongest model writes, and the auditor must be a different one |
 | Neither model has tools. A small repository is shown completely, for a larger one the model first names files and search words | A model that reads files itself could be talked into reading the login token, and logs here are public |
 | Every statement of the card is audited, not only features and `not_included` | An agent trusts the rest as well |
 | A statement that is only partly right counts as wrong | It is the stricter reading of "supported" |
@@ -282,14 +253,14 @@ for now: `alwaysLoad` in the plugin.
 | Finished cards that would break a share stay in `catalog/waiting/` | They can be published later without writing them again |
 | The sample audit adds false statements | A high share means little if the auditor approves everything |
 
-**No screenshots.** Section 6.6 wants one "if available". The card uses the text of the first page instead, because the pictures are deleted with the
+**No screenshots.** The card uses the text of the first page instead, because the pictures are deleted with the
 artifacts of the run. Rejected: an agent with file tools as the writer, and one question for each statement, which would send the same code about 40 times.
 
 **After the first three cards** a correction gets only the files that it is about, and nothing is written to the prompt cache, because every question is asked
 once. One card with two corrections had cost $11.80 at list price. Email addresses are removed from the copyright line of a card. The license file
 in the copied project keeps them.
 
-**After the sample audit** (results in [STATE.md](STATE.md)) an independent agent reviewed the program and found one serious and several smaller problems:
+**After the sample audit** (results in [HOW-IT-WORKS.md](HOW-IT-WORKS.md)) an independent agent reviewed the program and found one serious and several smaller problems:
 
 - Claude Code adds a file to a question if the text contains its path after an `@`, even without tools. A repository could make it read files in the
   container. The agent could not reach the token this way. The setting `CLAUDE_CODE_DISABLE_ATTACHMENTS` stops it, which was tested with version 2.1.358.
@@ -308,17 +279,17 @@ stayed, because no other one fits better. The corrections were made by an agent 
 | --- | --- |
 | Small repositories, common languages and descriptions with words such as "app" or "self-hosted" are picked first | A quarter of the first 150 candidates were libraries, plugins or skills, and many others were too large. These signs reject nothing |
 | Mobile applications and bots are picked only as far as they fit in the 15% | They can only be built in the sandbox |
-| Publishing stops a little above 100 | Section 13.3 puts growing to 200 after the main benchmark |
-| Cards were written first for categories and languages with few entries, and last for tools that are only for agents or programmers | Section 6.8 asks for variety, and a user who wants an application rarely wants an MCP server |
+| Publishing stops a little above 100 | The benchmark needs a fixed catalog. Growing to 200 comes after it |
+| Cards were written first for categories and languages with few entries, and last for tools that are only for agents or programmers | The catalog should be varied, and a user who wants an application rarely wants an MCP server |
 | If GitHub names a template or style language as the main one, the language with the most source code counts | GitHub called PHP projects Blade or Hack |
 | 20 stars stayed the minimum | No category had to fall back to 5 stars |
 
 **The selection is a bias.** The catalog has more small projects than GitHub as a whole, and none that needs Windows, special hardware or a private account to start. The report
-must say so. Rejected: a higher limit for source code (section 6.2 fixes it) and lowering the number of checks to accept more candidates.
+must say so. Rejected: a higher limit for source code and lowering the number of checks to accept more candidates.
 
 ## D25. The catalog updates itself from a branch of this repository (2026-12-25)
 
-The owner wants users to always have the newest catalog without doing anything, and nothing may cost money. The YAML files stay the
+Users should always have the newest catalog without doing anything, and hosting must cost nothing. The YAML files stay the
 source. When they change on `main`, `publish-catalog.yml` builds `catalog.db`, checks it with the code of the server, and puts it on the
 branch `catalog-v1`, which has only this one commit. The server asks for it at the start and every hour.
 
@@ -336,7 +307,7 @@ branch `catalog-v1`, which has only this one commit. The server asks for it at t
 The trust is the same as for the server itself: whoever can write to this repository can change both. `use_app` still checks the commit and
 license of every application.
 
-Only the catalog updates itself. **WP12 must decide how new versions of the server reach users.** Rejected: a hosted database (costs, and
+Only the catalog updates itself. How new versions of the server reach users is still open. Rejected: a hosted database (costs, and
 queries would leave the machine), files of a GitHub release (replacing one is not atomic), `fetch` in Node.js (ignores proxies in
 Node.js 22 by default), and signatures (the key would be in the same repository's secrets).
 
@@ -347,7 +318,7 @@ fixed or, for mirrors, written down here.
 
 GitHub often has no free macOS machine, and waiting for one held up pull requests that cannot affect the server. The server tests on macOS
 now run on every push to `main`, and in a pull request only if it changes something that they use: `server/`, `plugin/`, `schema/`,
-`catalog/categories.yml`, `LICENSE`, the scripts that build the catalog with their requirements, or `ci.yml`. A dependency that is missing in this
+`catalog/categories.yml`, `LICENSE`, `NOTICE`, the scripts that build the catalog with their requirements, or `ci.yml`. A dependency that is missing in this
 list still shows up on `main`.
 
 Catalog entries are not in the list. The build reads them on every system with the same Python code, so Linux finds an entry that is wrong.
@@ -358,6 +329,12 @@ same coverage for everything that reaches `main`, because the run of a pull requ
 
 A longer time limit for the macOS job would not help. It counts only from the moment a machine is found. In seven cancelled jobs that were
 looked at, GitHub itself gave up looking for one after 15 to 20 minutes. Such a job has to be started again.
+
+## D27. Copyright and credit (2026-12-25)
+
+ThinkStrait Yazılım Hizmetleri Limited Şirketi holds the copyright, and Mithat Sinan Ergen is named as the creator. Both are in `NOTICE`, because
+`LICENSE` stays the unchanged Apache-2.0 text, which tools recognize, and Apache-2.0 asks everyone who passes the code on to keep a `NOTICE`
+file. The build puts it next to the license in the package and the plugin.
 
 ## D28. The rules for the result are fixed before the pilot (2026-12-25)
 

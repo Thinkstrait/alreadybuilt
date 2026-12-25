@@ -9,7 +9,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import pkg from "../package.json" with { type: "json" };
 import { REPO, tempDir, trialDatabase } from "./helpers.ts";
 
-const CHARS_PER_TOKEN = 2.7; // the estimate in pipeline/entries.py. docs/STATE.md has measured values.
+const CHARS_PER_TOKEN = 2.7; // the estimate in pipeline/entries.py.
 const client = new Client({ name: "test", version: "1" });
 const call = async (name: string, args: Record<string, unknown>) => {
   const result = await client.callTool({ name, arguments: args });
@@ -85,7 +85,7 @@ test("a stopped server cancels the running copy, cleans up and ends", { skip: pr
 test("package and plugin have the same version, and the plugin contains the built server", () => {
   const plugin = JSON.parse(readFileSync(join(REPO, "plugin", ".claude-plugin", "plugin.json"), "utf8"));
   assert.equal(plugin.version, pkg.version);
-  for (const name of ["alreadybuilt.mjs", "catalog.db", "LICENSE", "THIRD_PARTY_LICENSES.txt"]) {
+  for (const name of ["alreadybuilt.mjs", "catalog.db", "LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.txt"]) {
     assert.ok(existsSync(join(REPO, "plugin", "server", name)), name);
   }
 });

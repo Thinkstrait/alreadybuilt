@@ -38,7 +38,7 @@ const notices = [...packages].sort().map((path) => {
   return `${name} ${version} (${license})\n\n${readFileSync(join(folder, file), "utf8").trim()}\n`;
 });
 writeFileSync(join(dist, "THIRD_PARTY_LICENSES.txt"), notices.join(`\n${"-".repeat(80)}\n\n`));
-copyFileSync(join(repo, "LICENSE"), join(dist, "LICENSE"));
+for (const file of ["LICENSE", "NOTICE"]) copyFileSync(join(repo, file), join(dist, file));
 
 if (database) copyFileSync(database, join(dist, "catalog.db"));
 else {

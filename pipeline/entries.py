@@ -19,7 +19,7 @@ SCHEMA = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
 TIERS = ("search", "decide", "adapt", "trust")
 
 # Claude's documentation gives about 3.5 English characters per token for older models and about 30% more tokens for
-# models since Claude Opus 4.7. This is an estimate: the real count needs the API. WP5 measures the real responses.
+# models since Claude Opus 4.7. This is an estimate: the real count needs the API. server/e2e/measure_tokens.py measures the real responses.
 CHARS_PER_TOKEN = 2.7
 
 
