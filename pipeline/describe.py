@@ -19,6 +19,7 @@ import shutil
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
@@ -28,12 +29,11 @@ import copyable  # noqa: E402
 import entries  # noqa: E402
 import llm  # noqa: E402
 import validate  # noqa: E402
-from code_view import BUDGET, CodeView  # noqa: E402
+from code_view import CodeView  # noqa: E402
 from sandbox import SERVICES  # noqa: E402
 
 PROMPTS = Path(__file__).parent / "prompts"
 PROMPT_VERSION = 4
-WRITER = "claude-fable-5-2"
 VERIFIER = "claude-opus-5-6"
 MARK = re.compile(r"-[0-9a-f]{12}\b")
 MIN_NOTICED = 0.9  # of the false statements in a sample
@@ -50,6 +50,20 @@ LISTS = ("features", "not_included", "structure", "customize", "known_issues")
 VERDICTS = ("supported", "partial", "unsupported", "cannot_tell")
 WAITING = "waiting"
 LOG = "card-log.jsonl"
+
+
+@dataclass(frozen=True)
+class Method:
+    """How much a card may cost. The rules for what counts as confirmed are the same in all methods."""
+    writer: str
+    view: dict = field(default_factory=dict)  # limits of CodeView
+    chooser: str | None = None  # picks the files of a large repository, None for the model that asks
+    delete_first: int = 0  # up to this many unconfirmed statements are deleted at once instead of being corrected
+
+
+METHODS = {"full": Method("claude-fable-5-2"),
+           "light": Method("claude-sonnet-5-6", {"budget": 100_000, "listing": 20_000}, "claude-sonnet-5-6", 3)}
+FULL = METHODS["full"]
 
 
 def digest(*parts):
@@ -127,12 +141,12 @@ def record(candidate):
     return json.dumps(facts, ensure_ascii=False, indent=1)[:15_000]
 
 
-def code_for(steps, name, view, task, model, first=(), mark=None):
+def code_for(steps, name, view, task, model, first=(), mark=None, method=FULL):
     """The code blocks of a question. For a large repository the model first says what it wants to read."""
     if view.complete:
         return view.read(view.source)[0], ""
-    question = "\n\n".join([block("repository", mark, view.overview()), task, f"Limit: {BUDGET} characters in all files together."])
-    wanted = steps.ask(f"{name}-choose", "choose", question, LOOK_AT, model, "low")
+    question = "\n\n".join([block("repository", mark, view.overview()), task, f"Limit: {view.budget} characters in all files together."])
+    wanted = steps.ask(f"{name}-choose", "choose", question, LOOK_AT, method.chooser or model, "low")
     return view.read([*first, *wanted["files"]])[0], view.search(wanted["searches"])
 
 
@@ -219,7 +233,7 @@ def claims(card, evidence=True):
     return found
 
 
-def judge(steps, name, prompt, view, candidate, asked, model, effort, first=()):
+def judge(steps, name, prompt, view, candidate, asked, model, effort, first=(), method=FULL):
     """{place: {"verdict", "reason"}} for every claim that was asked."""
     mark = secrets.token_hex(6)
     ids = {f"c{number}": place for number, place in enumerate(asked, 1)}
@@ -227,7 +241,7 @@ def judge(steps, name, prompt, view, candidate, asked, model, effort, first=()):
     if "category" in asked:
         listed += "\n\nThe list of categories. Each one also covers applications that do only a part of its description:\n" + "\n".join(
             f"- {name}: {meaning}" for name, meaning in entries.load_categories().items())
-    code, found = code_for(steps, name, view, listed + "\n\nThe task is to check these claims against the code.", model, first, mark)
+    code, found = code_for(steps, name, view, listed + "\n\nThe task is to check these claims against the code.", model, first, mark, method)
     verdicts, everything = {}, view.complete
     schema = object_schema(verdicts={"type": "array", "items": object_schema(id=TEXT, verdict={"type": "string", "enum": list(VERDICTS)}, reason=TEXT)},
                            look_at=LOOK_AT)
@@ -246,7 +260,7 @@ def judge(steps, name, prompt, view, candidate, asked, model, effort, first=()):
         missing = [place for place in asked if place not in verdicts]
         if not missing:
             break
-        if more := view.read(answer["look_at"]["files"], BUDGET // 2)[0]:
+        if more := view.read(answer["look_at"]["files"], view.budget // 2)[0]:
             code, everything = more, False
         found = view.search(answer["look_at"]["searches"])
     return {place: verdicts.get(place, {"verdict": "cannot_tell", "reason": "the auditor could not decide"}) for place in asked}
@@ -254,11 +268,11 @@ def judge(steps, name, prompt, view, candidate, asked, model, effort, first=()):
 
 # --- one card -------------------------------------------------------------------------------------------------------------------
 
-def describe(steps, candidate, view, writer, verifier):
+def describe(steps, candidate, view, writer, verifier, method=FULL):
     """{"card": entry} or {"rejected": ...}, with numbers for the report."""
     categories, schema, mark = entries.load_categories(), writer_schema(), secrets.token_hex(6)
     code, found = code_for(steps, "write", view, "The task is to write a catalog entry: what the application does, what it lacks, how it is built and where to change it.",
-                           writer, mark=mark)
+                           writer, mark=mark, method=method)
     material = [block("repository", mark, view.overview()), block("code", mark, code)]
     material += [block("searches", mark, found)] if found else []
     material += [block("record", mark, record(candidate)), limits_text(candidate)]
@@ -270,7 +284,7 @@ def describe(steps, candidate, view, writer, verifier):
             parts = list(material)
             if complaints:
                 # A correction needs only the files that it is about, not the whole code again.
-                parts = [block("repository", mark, view.overview()), block("code", mark, view.read(files, BUDGET // 3)[0]), *material[-2:]]
+                parts = [block("repository", mark, view.overview()), block("code", mark, view.read(files, view.budget // 3)[0]), *material[-2:]]
                 parts += ["Your last answer:\n" + json.dumps(previous, ensure_ascii=False),
                           "Correct only what is wrong with it and keep the rest word for word. Do not add new statements unless a list became too short:\n- "
                           + "\n- ".join(complaints)]
@@ -297,7 +311,7 @@ def describe(steps, candidate, view, writer, verifier):
         asked = {place: text for place, text in stated.items() if text not in approved}
         if asked:
             cited = [path for item in entry["features"] for path in item["evidence"]] + [item["where"] for item in entry["customize"]]
-            verdicts = judge(steps, f"audit-{number}", "audit", view, candidate, asked, verifier, "medium", cited)
+            verdicts = judge(steps, f"audit-{number}", "audit", view, candidate, asked, verifier, "medium", cited, method)
             approved |= {asked[place]: True for place, row in verdicts.items() if row["verdict"] == "supported"}
         else:
             verdicts = {}
@@ -306,18 +320,23 @@ def describe(steps, candidate, view, writer, verifier):
         result |= {"claims": len(stated), "first_round": history[0], "rounds": number}
         if not wrong:
             return {**result, "removed": 0, "card": entry}
+        if len(wrong) <= method.delete_first and "card" in (shorter := without(entry, wrong, own, view, categories)):
+            return {**result, "objections": objections(stated, wrong), **shorter}
         if number < CORRECTIONS:
             complaints = [f"{place}: \"{stated[place]}\" is {row['verdict']}. {row['reason']}" for place, row in wrong.items()]
             about = " ".join(complaints)
             files = [key for key in view.source if key in about]
             entry, refusal = write(f"correct-{number + 1}", ["Rewrite or delete these statements, which an auditor did not confirm.", *complaints, LAST_WORD if number else
                                                              "If the code proves the auditor wrong, make the statement clearer instead."], "medium", files)
-    result["objections"] = [f"{place}: {one_line(stated[place], 200)} | {row['verdict']}: {row['reason'][:300]}" for place, row in wrong.items()]
-    return {**result, **without(entry, wrong, own, view, categories)}
+    return {**result, "objections": objections(stated, wrong), **without(entry, wrong, own, view, categories)}
+
+
+def objections(stated, wrong):
+    return [f"{place}: {one_line(stated[place], 200)} | {row['verdict']}: {row['reason'][:300]}" for place, row in wrong.items()]
 
 
 def without(entry, wrong, own, view, categories):
-    """After the last round, delete what is still not confirmed. Deleting adds no new statement, so no further audit is needed."""
+    """Delete what is not confirmed. Deleting adds no new statement, so no further audit is needed."""
     entry = json.loads(json.dumps(entry))
     fixed = [place for place in wrong if "[" not in place]
     for name in LISTS:
@@ -387,12 +406,12 @@ def fetched(work):
     return sorted(path.name for path in (work / "src").iterdir() if not path.name.startswith(".")) if (work / "src").is_dir() else []
 
 
-def write_all(work, catalog, writer, verifier):
+def write_all(work, catalog, writer, verifier, method=FULL):
     def work_on(key):
         steps, candidate = Steps(work / "cards" / key), load_candidate(catalog, key)
-        basis = digest(candidate, writer, verifier, PROMPT_VERSION)
+        basis = digest(candidate, writer, verifier, PROMPT_VERSION, *([] if method == FULL else [repr(method)]))
         if (steps.get("result") or {}).get("basis") != basis:
-            result = describe(steps, candidate, CodeView(work / "src" / key), writer, verifier)
+            result = describe(steps, candidate, CodeView(work / "src" / key, **method.view), writer, verifier, method)
             steps.put("result", {**result, "basis": basis, "commit": candidate["fields"]["commit"], "decided_at": date.today().isoformat(), "tokens": steps.usage()})
         result = steps.get("result")
         for line in result.get("objections", []):
@@ -404,7 +423,7 @@ def write_all(work, catalog, writer, verifier):
 
 
 def publish(catalog):
-    """Move waiting cards into the catalog as far as the shares allow: 15% only built, 10 in one category."""
+    """Move waiting cards into the catalog as far as the shares allow: 15% only built, and validate.category_limit."""
     _, live, waiting = folders(catalog)
     read = lambda folder: [entries.load(path) for path in sorted(folder.glob("*.yml"))]
     published, held = read(live), read(waiting)
@@ -420,7 +439,7 @@ def publish(catalog):
     # Applications that really ran come first, then those from the emptiest categories.
     while held:
         held.sort(key=lambda entry: (entry["verification"] == "build", used[entry["category"]], -entry["stars"], entry["id"]))
-        chosen = next((entry for entry in held if used[entry["category"]] < validate.MAX_PER_CATEGORY and (
+        chosen = next((entry for entry in held if used[entry["category"]] < validate.category_limit(kinds.total() + 1) and (
             entry["verification"] == "run" or kinds["build"] + 1 <= BUILD_SHARE * (kinds.total() + 1))), None)
         if chosen is None:
             break
@@ -542,11 +561,14 @@ def main():
     parser.add_argument("--limit", type=int, default=40)
     parser.add_argument("--count", type=int, default=30)
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--writer", default=WRITER)
+    parser.add_argument("--method", choices=METHODS, default="full")
+    parser.add_argument("--writer", default="", help="another writer than the one of the method")
     parser.add_argument("--verifier", default=VERIFIER)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    if args.writer == args.verifier:
+    method = METHODS[args.method]
+    writer = args.writer or method.writer
+    if writer == args.verifier:
         parser.error("the verifier must be a different model")
     args.work.mkdir(parents=True, exist_ok=True)
     only = [key for key in args.only.replace(" ", "").split(",") if key]
@@ -556,7 +578,7 @@ def main():
         keys = only or [path.stem for path in sorted(candidates.glob("*.json")) if path.stem not in have][:args.limit]
         fetch_all(args.work, args.catalog, keys)
     elif args.command == "write":
-        return 0 if write_all(args.work, args.catalog, args.writer, args.verifier) else 1
+        return 0 if write_all(args.work, args.catalog, writer, args.verifier, method) else 1
     elif args.command == "finish":
         finish(args.work, args.catalog)
     elif args.command == "fetch-sample":

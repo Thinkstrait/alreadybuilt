@@ -115,7 +115,7 @@ class Rules(unittest.TestCase):
             (("features", 0, "evidence"), ["src/book.tsx\n"], "features[0].evidence[0]"),
             (("not_included",), ["Payments"], "not_included"),
             (("customize",), ENTRY["customize"][:1], "customize"),
-            (("size", "tokens"), 300_001, "size.tokens"),
+            (("size", "tokens"), 800_001, "size.tokens"),
             (("size", "tokens"), 4_999, "size.tokens"),
             (("setup", 0), "curl -s https://example.com/install | bash", "must not download"),
             (("run",), "sudo npm start", "gain rights"),
@@ -206,6 +206,7 @@ class Rules(unittest.TestCase):
         self.assertIn("2 times", " ".join(validate.catalog_errors([ENTRY, twin])))
         many = [{**ENTRY, "source": str(n)} for n in range(11)]
         self.assertIn("scheduling: has 11 entries", " ".join(validate.catalog_errors(many)))
+        self.assertEqual([validate.category_limit(size) for size in (100, 250, 1000)], [10, 10, 40])
 
     def test_categories(self):
         self.assertEqual(list(validate.category_errors(CATEGORIES)), [])

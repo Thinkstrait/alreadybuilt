@@ -27,8 +27,9 @@ from source_size import measure  # noqa: E402
 DRAFT_FIELDS = {"verification", "verified_at", "security", "generated_by"}
 # For cards, the estimate is 8 to 17% below real counts (measured on 2026-12-24). 850 keeps the answer of use_app below its target of 1,100.
 MAX_TOKENS = {"search": 120, "decide": 600, "adapt": 850}
-SOURCE_TOKENS = (5_000, 300_000)
-MAX_PER_CATEGORY = 10
+SOURCE_TOKENS = (5_000, 800_000)
+MAX_PER_CATEGORY = 10  # as long as the catalog is small
+MAX_CATEGORY_SHARE = 0.04
 MIN_CATEGORIES = 40
 
 NOT_CODE = re.compile(r"(\.(md|rst|adoc|png|jpe?g|gif|webp|ico|pdf|lock)|(^|/)(readme|license|licence|notice|changelog)[^/]*|"
@@ -260,14 +261,19 @@ def category_errors(categories):
             yield f"categories.yml: {name} needs a valid id and a description"
 
 
+def category_limit(size):
+    """How many entries one category may have in a catalog of this size."""
+    return max(MAX_PER_CATEGORY, int(MAX_CATEGORY_SHARE * size))
+
+
 def catalog_errors(catalog):
     """Rules between entries. The quotas belong to the filling step."""
     for source, count in Counter(entry["source"].lower() for entry in catalog).items():
         if count > 1:
             yield f"{source}: is in the catalog {count} times"
     for category, count in Counter(entry["category"] for entry in catalog).items():
-        if count > MAX_PER_CATEGORY:
-            yield f"{category}: has {count} entries, the limit is {MAX_PER_CATEGORY}"
+        if count > (limit := category_limit(len(catalog))):
+            yield f"{category}: has {count} entries, the limit is {limit}"
 
 
 def main():

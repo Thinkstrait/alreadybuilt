@@ -75,9 +75,9 @@ class DescribeTest(unittest.TestCase):
         (self.catalog / "candidates" / f"{key}.json").write_text(json.dumps(candidate))
         return candidate
 
-    def run_with(self, models):
+    def run_with(self, models, method=describe.FULL, **view):
         with mock.patch.object(llm, "ask", models.ask):
-            return describe.describe(describe.Steps(self.work / "cards" / "example--booking"), self.candidate, code_view.CodeView(self.repo), "writer", "verifier")
+            return describe.describe(describe.Steps(self.work / "cards" / "example--booking"), self.candidate, code_view.CodeView(self.repo, **view), "writer", "verifier", method)
 
     def test_good_card(self):
         models = Models([CARD])
@@ -187,11 +187,22 @@ class DescribeTest(unittest.TestCase):
         self.assertEqual(self.run_with(Models([refusal]))["rejected"]["code"], "not_an_application")
 
     def test_large_repository(self):
-        with mock.patch.object(code_view, "BUDGET", 1000), mock.patch.object(describe, "BUDGET", 1000):
-            models = Models([CARD])
-            self.assertIn("card", self.run_with(models))
+        models = Models([CARD])
+        self.assertIn("card", self.run_with(models, budget=1000))
         self.assertEqual(len(models.questions), 4)  # both models choose first
         self.assertIn("'stripe': in 0 files", models.questions[1][1])
+
+    def test_light_method(self):
+        method = describe.Method("writer", {}, "chooser", delete_first=1)
+        models = Models([CARD], wrong=["pay for a booking"])
+        result = self.run_with(models, method, budget=1000)
+        self.assertEqual((result["rounds"], result["removed"], len(result["card"]["features"]), len(result["objections"])), (0, 1, 3, 1))
+        self.assertEqual([model for model, _ in models.questions], ["chooser", "writer", "chooser", "verifier"])
+        describe.shutil.rmtree(self.work / "cards")
+        models = Models([CARD], wrong=["pay for a booking", "Staff cancel"])  # too many to delete at once
+        self.assertGreater(self.run_with(models, method)["rounds"], 0)
+        describe.shutil.rmtree(self.work / "cards")
+        self.assertEqual(self.run_with(Models([CARD], wrong=["Online appointment"]), method)["rejected"]["code"], "card_failed")
 
     def test_auditor_can_look_again(self):
         models, asked = Models([CARD]), []
