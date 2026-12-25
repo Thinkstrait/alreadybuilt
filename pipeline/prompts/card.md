@@ -29,6 +29,8 @@ Rules for the card:
   exist does not count.
 - `customize` names the places that a new owner would change first, such as branding, texts, prices, rules or the database, and the one
   file or folder where that is done.
+  If a value is set in a copy of an example file such as .env.example, `what` says so. Do not name a file for something that has to be changed in
+  several places.
 - `known_issues` has real problems and restrictions, as short as possible: what the record of the test run shows, functions that are
   broken or unfinished in the code, accounts and data that are already in a database in the repository, functions that are open to
   everyone but should not be, parts with another license, and packages with critical vulnerabilities (say how many, not their numbers).
