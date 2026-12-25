@@ -1,0 +1,74 @@
+schema_version: 1
+id: valmisson--trellu
+name: Trellu
+description: Kanban boards with lists and draggable cards, saved in the browser, for one person.
+category: kanban
+keywords: [kanban, task board, project management, cards and lists, personal planner, quadro de tarefas]
+stack: [svelte, sveltekit, dexie, indexeddb]
+app_type: web
+features:
+  - text: Create a board with a name and one of nine backgrounds
+    evidence: [src/lib/components/layout/FormCreateBoard.svelte]
+  - text: Rename a board, change its background or delete it
+    evidence: [src/lib/components/pages/board/BoardEdit.svelte]
+  - text: Create, rename and delete lists on a board
+    evidence: [src/lib/components/pages/board/list/Create.svelte, src/lib/components/pages/board/list/Header.svelte]
+  - text: Create, rename and delete cards
+    evidence: [src/lib/components/pages/board/card/Create.svelte, src/lib/components/pages/board/card/Card.svelte]
+  - text: Drag cards within and between lists; order is saved
+    evidence: [src/lib/components/pages/board/list/List.svelte]
+  - text: Keeps data in the browser's IndexedDB
+    evidence: [src/lib/datastore/Schema.js]
+not_included: [User accounts or sign-in, Sync or sharing between devices or users, 'Card descriptions, due dates, labels or comments', Drag-and-drop reordering of lists, 'Search, export or import of data']
+good_for: Personal task boards kept in a single browser, without a server
+not_for: Teams that need shared boards, accounts or data on a server
+data_model: [boards, lists, cards]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [pt-BR]
+size: {files: 47, loc: 1799, tokens: 17038}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev -- --port 5173
+test: null
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/routes, role: 'SvelteKit routes: home page and board page b/[id]/[title]'}
+  - {path: src/App.svelte, role: Shell with header and create-board modal}
+  - {path: src/lib/views, role: Home and Board page views}
+  - {path: src/lib/components/layout, role: 'Header, boards menu and create-board form'}
+  - {path: src/lib/components/pages/board, role: 'Board header, edit panel, lists and cards'}
+  - {path: src/lib/datastore, role: 'Dexie connection, schema and Boards, Lists, Cards models'}
+  - {path: src/lib/store.js, role: 'Svelte stores: lists, cards, background options'}
+  - {path: src/lib/utils/index.js, role: ID generator and board link builder}
+  - {path: src/assets/styles, role: 'CSS variables, base styles and modules'}
+  - {path: src/assets/javascript, role: Service worker registration and iOS install popup}
+  - {path: static/manifest.json, role: Web app manifest with name and icons}
+customize:
+  - {what: Color palette, where: src/assets/styles/variables/colors.css}
+  - {what: Board background choices, where: src/lib/store.js}
+  - {what: Board background images, where: src/assets/styles/modules/boards-images.css}
+  - {what: 'Interface texts (Portuguese, inside components)', where: src/lib/components}
+  - {what: Database tables and fields, where: src/lib/datastore/Schema.js}
+  - {what: Brand name in the header, where: src/lib/components/layout/Header.svelte}
+  - {what: Manifest name and icon list (not linked in app.html), where: static/manifest.json}
+  - {what: Board link format and ID generation, where: src/lib/utils/index.js}
+known_issues: ['pwa.install.js registers sw.js, which is not in the repository; manifest.json is not linked.', Three board backgrounds load images from Unsplash and need internet., Header board menu loads once; a new board appears there only after reload.]
+source: https://github.com/valmisson/Trellu
+commit: a5fcacca45e7b7572ef36604e8eb73eb2fa7821b
+main_language: svelte
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: cd483974586349f3320cdee0835c5562b01e802c79207ad179fb68a609260a2f}
+copyright: Copyright (c) 2019 Valmisson Grizorte - valmisson.com
+stars: 32
+last_upstream_commit: "2026-09-12"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

@@ -1,0 +1,72 @@
+schema_version: 1
+id: sclevine--yj
+name: yj
+description: Command-line tool that converts YAML, TOML, JSON and HCL from stdin to stdout, keeping map order.
+category: file-converter
+keywords: [config converter, yaml to json, data format conversion, config files, devops]
+stack: [go]
+app_type: cli
+features:
+  - text: Converts between YAML, TOML, JSON and HCL from stdin to stdout
+    evidence: [main.go, flags.go]
+  - text: Keeps map key order from input to output
+    evidence: [order/map.go]
+  - text: Flag -i indents JSON or TOML output
+    evidence: [convert/json.go, convert/toml.go]
+  - text: Flag -e escapes HTML characters in JSON output
+    evidence: [convert/json.go]
+  - text: NaN and infinity become strings between YAML/TOML and JSON/HCL unless -n is given
+    evidence: [flags.go, convert/encoding.go]
+  - text: Flag -k parses JSON-like keys into objects or numbers for YAML output
+    evidence: [yaml/encoder.go, yaml/json.go]
+  - text: Expands YAML aliases and rejects excessive aliasing
+    evidence: [yaml/decoder.go]
+not_included: [Reading or writing named files; only stdin and stdout, HCL version 2 syntax, Keeping comments from the input, 'XML, CSV or INI formats', Querying or filtering values, More than one YAML document per input]
+good_for: Shell scripts and pipelines that need to change a config file from one format to another
+not_for: Editing files in place, querying data, or HCL 2 files such as newer Terraform configs
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 19, loc: 1357, tokens: 12636}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o yj .
+run: "./yj -h"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: 'Entry point, help text, version, decode and encode run'}
+  - {path: flags.go, role: Flag parsing and choice of input and output format}
+  - {path: convert, role: Encoding interface and one encoder/decoder per format}
+  - {path: yaml, role: 'YAML node tree to ordered objects and back, key handling'}
+  - {path: toml, role: TOML to ordered objects and back}
+  - {path: hcl/decoder.go, role: HCL syntax tree to ordered objects}
+  - {path: order/map.go, role: 'Ordered map type with JSON, YAML and TOML struct output'}
+  - {path: testdata, role: Input and expected output files for the conversion tests}
+  - {path: build.sh, role: Cross-platform binary builds and Docker image build}
+  - {path: Dockerfile, role: Container image with the yj binary}
+customize:
+  - {what: Help text and version string, where: main.go}
+  - {what: 'Flag letters, default conversion and flag rules', where: flags.go}
+  - {what: Add or change a data format, where: convert}
+  - {what: JSON indent width, where: convert/json.go}
+  - {what: Build targets and Docker image name, where: build.sh}
+known_issues: ['YAML merge key with a list of maps fails: yaml/decoder.go normalizes the list instead of each item.', "-n is not checked against formats where it has no effect.", TOML output drops null items from arrays.]
+source: https://github.com/sclevine/yj
+commit: "562c8aec6fb4d25626f38eae0c1f1374e54faa57"
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c481f4dc271d0a57a79a104b93dda635ee6cc1eaa48f3ea0a61fa9ae0dd1add0}
+copyright: Copyright 2018 Stephen C. Levine
+stars: 1058
+last_upstream_commit: "2026-05-15"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

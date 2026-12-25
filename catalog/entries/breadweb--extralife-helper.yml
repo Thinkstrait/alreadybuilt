@@ -1,0 +1,74 @@
+schema_version: 1
+id: breadweb--extralife-helper
+name: Extra Life Helper
+description: Stream overlay with countdown, amount raised and donation alerts for Extra Life fundraisers.
+category: petitions-fundraising
+keywords: [stream overlay, charity, donation alerts, fundraising, countdown]
+stack: [javascript, react]
+app_type: web
+features:
+  - text: Polls the Extra Life API for participant or team totals
+    evidence: [helper/src/hooks/usePolledExtraLifeData.jsx]
+  - text: Counts down to the event start, then counts hours played
+    evidence: [helper/src/components/TimeDisplay.jsx]
+  - text: Shows raised amount, raised and goal, or a progress bar
+    evidence: [helper/src/components/Progress.jsx]
+  - text: Donation alerts with sound, confetti and spoken messages
+    evidence: [helper/src/components/DonationView.jsx]
+  - text: Alert when a fundraising milestone is completed
+    evidence: [helper/src/hooks/useMilestones.jsx]
+  - text: Periodically shows the latest five donations or the logo
+    evidence: [helper/src/hooks/useFillerContent.jsx]
+  - text: Reads settings from env file, page globals or query string
+    evidence: [helper/src/hooks/useHelperSettings.jsx]
+not_included: [Settings screen or link generator, Accepting donations or payments, Chat or streaming platform integration]
+good_for: Extra Life streamers wanting an OBS browser source or iframe with fundraising progress
+not_for: Other fundraising platforms, or collecting donations directly
+data_model: []
+auth: [none]
+external_services: [Extra Life participant or team account]
+backing_services: []
+ui_languages: [en, fr, es]
+size: {files: 46, loc: 3262, tokens: 48195}
+requires: [node 22]
+setup: [cp helper/.env.local.example helper/.env.local, cd helper && npm ci]
+build: null
+run: python3 tools/webserver.py mock-api -p 5174 & cd helper && npm run dev -- --host 0.0.0.0
+test: null
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: helper/src/App.jsx, role: 'Root component: applies theme, language, scaling and picks content'}
+  - {path: helper/src/components, role: 'Views for info, alerts, latest donations, logo and errors'}
+  - {path: helper/src/hooks, role: 'Hooks for polling, donations, milestones, settings and timer'}
+  - {path: helper/src/hooks/useHelperSettings.jsx, role: Loads and validates settings for the three runtime modes}
+  - {path: helper/src/assets/locales, role: 'English, Spanish and French text files'}
+  - {path: helper/vite.config.js, role: Build config; adds editable settings to the single-file build}
+  - {path: helper/tailwind.config.js, role: 'Theme colors, fonts and animations'}
+  - {path: helper/.env.local.example, role: Example settings for the development server}
+  - {path: mock-api, role: Static JSON responses imitating the Extra Life API}
+  - {path: tools, role: Python mock API server and script to add test donations}
+customize:
+  - {what: Default user settings baked into the single-file LOCAL build, where: helper/.env.deploy.LOCAL}
+  - {what: Application settings for the hosted REMOTE build, where: helper/.env.deploy.REMOTE}
+  - {what: Color theme presets, where: helper/tailwind.config.js}
+  - {what: Interface texts and translations, where: helper/src/assets/locales}
+  - {what: 'Logo, fonts and alert sounds', where: helper/src/assets}
+  - {what: Voices offered for text-to-speech, where: helper/src/modules/voices.js}
+  - {what: Metrics endpoint, where: helper/src/hooks/useMetrics.jsx}
+known_issues: ['Needs internet: confetti script comes from a CDN and data from the Extra Life API.', 'With metrics enabled, settings and participant info are posted to api.breadweb.net.', Licenses of the bundled Extra Life logo and three fonts are not stated.]
+source: https://github.com/breadweb/extralife-helper
+commit: f9ae825b6b6478e448c404bd6739ec235dc9349f
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: f8103772fc0643efaebf36307042a8edf4395e8700a5e10ac887d112c24337c2}
+copyright: Copyright (c) 2013-2024 Adam "Bread" Slesinger https://breadweb.net
+stars: 33
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

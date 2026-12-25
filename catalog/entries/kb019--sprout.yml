@@ -1,0 +1,79 @@
+schema_version: 1
+id: kb019--sprout
+name: Sprout
+description: Terminal habit tracker for individuals, with goals, streaks and a yearly heatmap, stored in a local file.
+category: habit-tracking
+keywords: [habit tracker, streaks, daily goals, routine, heatmap]
+stack: [rust, ratatui, sqlite]
+app_type: cli
+features:
+  - text: Add, edit and delete habits from command-line subcommands
+    evidence: [src/cli.rs]
+  - text: Log today's value for a habit, one entry per habit per day
+    evidence: [src/model/habit.rs, src/cli.rs]
+  - text: Progress bars for daily, weekly, monthly and yearly goals
+    evidence: [src/view/dashboard.rs]
+  - text: Current and best streak calculation per habit
+    evidence: [src/model/habit.rs]
+  - text: Yearly activity heatmap with five intensity levels
+    evidence: [src/cli.rs, src/view/heatmap_ui.rs]
+  - text: Keyboard-driven full-screen interface with four screens
+    evidence: [src/view.rs, src/update/app.rs]
+  - text: Five color themes, choice saved in settings
+    evidence: [src/palette.rs, src/model/settings.rs]
+  - text: Sample mode loads demo habits into a temporary database
+    evidence: [src/main.rs, samples/seed.sql]
+not_included: [Reminders or scheduled alerts, Logging for past dates; only today can be logged, Data export or import, Sync between devices, Mouse interaction]
+good_for: People who work in a terminal and want local, keyboard-driven habit tracking
+not_for: Teams, phone users, or anyone needing reminders or cloud sync
+data_model: [habit, habit_log, settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 86, loc: 12299, tokens: 165960}
+requires: [rust 1.97.0, debian packages tmux]
+setup: [cargo fetch --locked]
+build: cargo build --locked
+run: tmux -u -S .tmux.sock new-session cargo run --locked
+test: cargo test --locked
+port: null
+open: null
+env_required: [RUSTUP_TOOLCHAIN, CARGO_HUSKY_DONT_INSTALL_HOOKS, TERM, LANG]
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'Argument parsing, startup data load and the TUI event loop'}
+  - {path: src/cli.rs, role: Subcommands that run without opening the TUI}
+  - {path: src/model/habit.rs, role: SQLite schema and queries for habits and logs}
+  - {path: src/model/settings.rs, role: Settings table read and write}
+  - {path: src/controller, role: Background threads that run database actions}
+  - {path: src/update, role: Key handling and handlers for action results}
+  - {path: src/view, role: 'Rendering of dashboard, heatmap, stats, settings and modals'}
+  - {path: src/widgets, role: 'Custom widgets: heatmap, lists, text input, notifier'}
+  - {path: src/state, role: Selection and loading state for the interface}
+  - {path: src/palette.rs, role: Color palettes for the five themes}
+  - {path: samples/seed.sql, role: Sample habits and history for the sample command}
+  - {path: tests/db_integration.rs, role: Database integration tests}
+customize:
+  - {what: Theme colors, where: src/palette.rs}
+  - {what: Database file location, where: src/main.rs}
+  - {what: Key bindings, where: src/update/app.rs}
+  - {what: Tick rate and refresh delays, where: src/constants.rs}
+  - {what: Table schema and streak rules, where: src/model/habit.rs}
+  - {what: Sample data, where: samples/seed.sql}
+  - {what: Menu entries and theme names, where: src/app.rs}
+  - {what: Status symbols, where: src/symbols.rs}
+known_issues: ['habit.db is created next to the executable, so that folder must be writable', CLI edit refuses to add a goal the habit did not have at creation, 'Settings help bar never shows the reset hint; it checks row 4, reset is row 3']
+source: https://github.com/kb019/sprout
+commit: "5c7f2c9001d24036037f682c2d1b6681d0dc64d8"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685"}
+copyright: Copyright (c) 2026
+stars: 69
+last_upstream_commit: "2026-09-30"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}
