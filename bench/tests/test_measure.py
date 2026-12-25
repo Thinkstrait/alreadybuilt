@@ -4,7 +4,9 @@ The events are hand-written in the shape that Claude Code 2.1.358 emits. They ar
 """
 import argparse
 import json
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -65,6 +67,20 @@ class Parse(unittest.TestCase):
     def test_no_result_and_bad_lines(self):
         row = measure.parse(lines(INIT) + ["not json", "3", ""])
         self.assertEqual((row["infra_error"], row["is_error"], row["bad_lines"]), (True, True, 2))
+
+
+class Record(unittest.TestCase):
+    def record(self, *events, timed_out=False):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {measure.TOKEN_VAR: "x"}), \
+                mock.patch.object(measure, "execute", lambda *a: (lines(*events), 1, timed_out, 1.0)):
+            return measure.run_and_record(argparse.Namespace(out=tmp), "p")
+
+    def test_an_agent_that_dies_while_working_has_failed(self):
+        row = self.record(INIT, tool("Bash"))
+        self.assertEqual((row["infra_error"], row["is_error"], row["tokens_complete"]), (False, True, False))
+
+    def test_an_agent_that_never_started_is_an_infrastructure_error(self):
+        self.assertTrue(self.record(INIT)["infra_error"])
 
 
 class Command(unittest.TestCase):
