@@ -1,0 +1,67 @@
+schema_version: 1
+id: tracyspacy--yacht
+name: Y.A.c.H.T.
+description: Terminal habit tracker for one person to tick off daily habits and count perfect days.
+category: habit-tracking
+keywords: [habit tracker, daily routine, checklist, goals, perfect day, self improvement, terminal]
+stack: [rust, ratatui, crossterm]
+app_type: cli
+features:
+  - text: Add a habit set for every day, working days or weekends
+    evidence: [src/app.rs]
+  - text: List today's habits by weekday with done or not done marks
+    evidence: [src/activities_manager.rs]
+  - text: Mark the selected habit done for today, or remove it
+    evidence: [src/app.rs]
+  - text: Show if today is a perfect day and how many habits remain
+    evidence: [src/ui.rs]
+  - text: Save habits and completion times to a local file
+    evidence: [src/activities_manager.rs]
+not_included: [Editing or renaming habits, Undoing a done mark, Streaks or per-habit statistics, Marking past days, Reminders, Custom weekday schedules]
+good_for: One person who wants a small keyboard-driven habit checklist in a terminal.
+not_for: Teams, phone or web users, or detailed habit history analysis.
+data_model: [AllActivities, ActivityDetails]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 11, loc: 996, tokens: 13753}
+requires: [rust 1]
+setup: [cargo fetch]
+build: cargo build --release
+run: "./target/release/yacht"
+test: cargo test --release
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: Startup and main event loop}
+  - {path: src/app.rs, role: Application state and habit actions}
+  - {path: src/activities_manager.rs, role: 'Habit types, day logic and file storage'}
+  - {path: src/ui.rs, role: Screen layout and texts}
+  - {path: src/handler.rs, role: Key bindings and input modes}
+  - {path: src/init.rs, role: Data file name and starter habits}
+  - {path: src/time_utils.rs, role: Date and time helpers}
+  - {path: src/tests.rs, role: Unit tests}
+customize:
+  - {what: Starter habits added on first run, where: src/init.rs}
+  - {what: Data file name and location, where: src/init.rs}
+  - {what: 'Screen title, texts, colors and layout', where: src/ui.rs}
+  - {what: Keyboard shortcuts, where: src/handler.rs}
+  - {what: Which days count as weekend, where: src/activities_manager.rs}
+  - {what: 'Frequency input codes AW, WD, WE', where: src/app.rs}
+known_issues: ['activities.bin is read from the current folder, so each folder has its own habits.', 'Completion dates are taken in UTC but compared with local dates, so marks can fall on the wrong day.', Past perfect days are judged against the current habit list; habit start dates are ignored., Running cargo test overwrites activities.bin in the project folder., 'Frequency input accepts only lowercase a, w, d and e keys.', First run adds five sample habits., The selection is not moved after removing the last habit in the list.]
+source: https://github.com/tracyspacy/yacht
+commit: "88ee781bcdd8eeb0e0b07d7bf1e76ced05a5d4d5"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "89dee4449281f10482cf69baf3989a708ae9ce21e19080e27c6838080449fbad"}
+copyright: Copyright (c) 2024 tracyspacy
+stars: 28
+last_upstream_commit: "2025-03-21"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

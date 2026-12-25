@@ -1,0 +1,68 @@
+schema_version: 1
+id: williamchen55--rfid-nfc-toolkit
+name: RFID/NFC Toolkit
+description: Command line tool for hardware developers to list serial ports, query an RFID/NFC reader and decode tag values.
+category: cli-utility
+keywords: [rfid, nfc, tag reader, smart card, card uid]
+stack: [python, pyserial]
+app_type: cli
+features:
+  - text: Lists serial ports with USB vendor names or IDs, as text or JSON
+    evidence: [src/rfidtoolkit/device.py]
+  - text: Sends the text identify to a serial port and prints the reply lines
+    evidence: [src/rfidtoolkit/cli.py]
+  - text: Decodes an ATQA value offline into a UID size hint
+    evidence: [src/rfidtoolkit/protocols.py]
+  - text: Maps a SAK byte to a likely tag family
+    evidence: [src/rfidtoolkit/protocols.py]
+  - text: Python helpers format hex strings and UID bytes
+    evidence: [src/rfidtoolkit/protocols.py]
+not_included: [Decoding of the reader's reply in identify, ISO 15693 parsing or inventory, PC/SC reader support, 'Writing, cloning or emulating tags', Saving scan results, Graphical interface]
+good_for: A small base for scripts that talk to a text-based serial reader or decode tag values offline
+not_for: Ready-made tag reading with readers that use binary or PC/SC protocols
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 9, loc: 700, tokens: 12002}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[dev]\""]
+build: null
+run: ".venv/bin/rfidtoolkit --help"
+test: ".venv/bin/pytest -q"
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: src/rfidtoolkit/cli.py, role: 'devices, identify and decode commands'}
+  - {path: src/rfidtoolkit/device.py, role: Serial port discovery and transport}
+  - {path: src/rfidtoolkit/protocols.py, role: 'ATQA, SAK, ATQB, CRC and hex helpers'}
+  - {path: src/rfidtoolkit/__init__.py, role: Public Python API exports}
+  - {path: tests/test_protocols.py, role: Tests for the protocol helpers}
+  - {path: examples/python/read_tag.py, role: Example script that requests a tag UID}
+  - {path: data/compatibility.json, role: Reader compatibility data}
+  - {path: scripts/build_merchant_feed.py, role: 'Builds a store product feed, separate from the tool'}
+  - {path: marketing, role: Promotion drafts}
+  - {path: docs, role: Documentation site and product feed}
+customize:
+  - {what: Command sent to the reader and reply handling, where: src/rfidtoolkit/cli.py}
+  - {what: USB vendor names and serial transport, where: src/rfidtoolkit/device.py}
+  - {what: 'SAK table, ATQA decoding and CRC fixes', where: src/rfidtoolkit/protocols.py}
+  - {what: 'Package name, command name and project links', where: pyproject.toml}
+  - {what: List of supported readers, where: data/compatibility.json}
+known_issues: [identify works only if the reader firmware answers a plain text identify command, crc_a computes wrong values because an intermediate is not cut to 8 bits, crc_b omits the final inversion that ISO 14443-B requires, Docs describe ISO 15693 and PC/SC support that the code lacks, Includes marketing files and a product feed script for one hardware store]
+source: https://github.com/WilliamChen55/rfid-nfc-toolkit
+commit: "85fbd4c91bd4544080f1597591cbdc87361761a3"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d02530cec0eee701a4abebd415cbfc5a0660124f74aac9364b7bc5a954f3278f}
+copyright: Copyright (c) 2026 RFID/NFC Toolkit contributors
+stars: 63
+last_upstream_commit: "2026-12-03"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

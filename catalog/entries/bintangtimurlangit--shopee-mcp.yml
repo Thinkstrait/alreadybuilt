@@ -1,0 +1,72 @@
+schema_version: 1
+id: bintangtimurlangit--shopee-mcp
+name: shopee-mcp
+description: MCP server for AI agents to search Shopee through the user's signed-in browser
+category: ecommerce
+keywords: [shopee, shopping, price comparison, marketplace, reviews, orders]
+stack: [typescript, nodejs, mcp-sdk, cloakbrowser]
+app_type: cli
+features:
+  - text: Searches products with sorting and price, rating, location and Mall filters
+    evidence: [src/tools/search.ts]
+  - text: Shows product details and variants; compares 2 to 5 products
+    evidence: [src/tools/product.ts, src/tools/variants.ts]
+  - text: Reads reviews, shop profiles and flash sale deals
+    evidence: [src/tools/reviews.ts, src/tools/shop.ts, src/tools/flashsale.ts]
+  - text: Suggests searches, browses categories, lists recommendations
+    evidence: [src/tools/discover.ts]
+  - text: Reads own orders, vouchers, coins and notifications
+    evidence: [src/tools/account.ts]
+  - text: Edits the cart and previews checkout cost without ordering
+    evidence: [src/tools/cart.ts, src/tools/checkout.ts]
+  - text: Likes products, follows shops, claims shop vouchers
+    evidence: [src/tools/actions.ts]
+not_included: [Order placement or payment, Seller tools such as listing management, Web or graphical interface, Price history or price alerts]
+good_for: Shoppers who want a desktop AI agent to research Shopee products
+not_for: Sellers, bulk scraping, or shops other than Shopee
+data_model: []
+auth: [none]
+external_services: [Shopee account]
+backing_services: []
+ui_languages: [en]
+size: {files: 34, loc: 8266, tokens: 125849}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: node build/cli.js --help
+test: npm run test:unit
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: mcp-requests.jsonl, purpose: Sample MCP requests that initialize the server and list its tools.}
+structure:
+  - {path: src/index.ts, role: MCP server entry; registers tool groups over stdio}
+  - {path: src/cli.ts, role: 'Command line: serve, install, login, doctor'}
+  - {path: src/tools, role: Tool definitions and Shopee response handling}
+  - {path: src/browser/session.ts, role: 'Browser profile, region settings, response capture'}
+  - {path: src/api/client.ts, role: 'Captures Shopee responses, checks errors, pauses on captcha, delays writes'}
+  - {path: src/account-mode.ts, role: Shows account tools only while signed in}
+  - {path: src/utils, role: 'Cache, formatting, settings and error handling'}
+  - {path: test/unit.ts, role: Offline unit tests}
+customize:
+  - {what: 'Shopee domain and settings, in a .env copy of this file', where: ".env.example"}
+  - {what: 'Region locale, timezone and currency defaults', where: src/browser/session.ts}
+  - {what: Which tool groups are registered, where: src/index.ts}
+  - {what: 'Default anti-bot pause, retry time budget, write delay', where: src/api/client.ts}
+  - {what: 'Price, count and date formatting', where: src/utils/format.ts}
+  - {what: Package name and command names, where: package.json}
+known_issues: [Needs internet and downloads the CloakBrowser browser, Needs a visible browser window, Shopee anti-bot checks can require a captcha and pause calls, 'Account actions match only English, Indonesian or Chinese buttons', Browser launches with its sandbox disabled, "2 packages have critical vulnerabilities"]
+source: https://github.com/bintangtimurlangit/shopee-mcp
+commit: "72922266178202998940aeacdae792e5188a72a7"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "701b7eb90bdd6fcc7f36e2802daf5a7b7f56dc7e058ed692285e6c4be1732d9f"}
+copyright: Copyright (c) 2026 Bintang Timurlangit
+stars: 45
+last_upstream_commit: "2026-12-11"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,67 @@
+schema_version: 1
+id: sindrel--excalidraw-converter
+name: Excalidraw Converter
+description: Command line tool that converts Excalidraw diagram files to Gliffy diagrams or Mermaid flowcharts.
+category: file-converter
+keywords: [diagram, flowchart, convert, whiteboard, drawio, confluence]
+stack: [go, cobra]
+app_type: cli
+features:
+  - text: Converts an Excalidraw file to a Gliffy file
+    evidence: [cmd/gliffy.go, internal/conversion/gliffy.go]
+  - text: Gliffy output covers basic shapes, text, lines, images and freehand
+    evidence: [internal/conversion/gliffy.go]
+  - text: Converts shapes and connected arrows to a Mermaid flowchart
+    evidence: [internal/conversion/mermaid.go]
+  - text: Turns shapes nested inside others into Mermaid subgraphs
+    evidence: [internal/conversion/mermaid.go]
+  - text: Sets flow direction and can print Mermaid output to the terminal
+    evidence: [cmd/mermaid.go]
+not_included: [Graphical or web interface, Native .drawio file output, Conversion back to Excalidraw, Batch conversion of several files, PNG or PDF export, Mermaid diagram types other than flowchart]
+good_for: Developers moving Excalidraw sketches into Gliffy or into docs that render Mermaid.
+not_for: People who want to draw or edit diagrams, or need exact visual copies.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 17, loc: 1775, tokens: 21317}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o exconv .
+run: "./exconv --help"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: Entry point}
+  - {path: cmd, role: 'CLI commands: gliffy, mermaid, version'}
+  - {path: internal/conversion/gliffy.go, role: Excalidraw to Gliffy conversion}
+  - {path: internal/conversion/mermaid.go, role: Excalidraw to Mermaid conversion}
+  - {path: internal/datastructures, role: Excalidraw and Gliffy JSON types}
+  - {path: internal/map.go, role: Element type to Gliffy shape mapping}
+  - {path: internal/utils.go, role: 'File writing, text escaping, version check'}
+  - {path: test/data, role: Sample inputs and expected outputs}
+customize:
+  - {what: Command name and help text, where: cmd/root.go}
+  - {what: 'Gliffy styles, fonts and arrowheads', where: internal/conversion/gliffy.go}
+  - {what: Gliffy shape identifiers, where: internal/map.go}
+  - {what: 'Mermaid shapes, arrows and styling rules', where: internal/conversion/mermaid.go}
+  - {what: Repository used by the version check, where: cmd/version.go}
+  - {what: Release builds and packaging, where: ".goreleaser.yaml"}
+known_issues: [Mermaid output reverses one arrow when exactly two start at the same shape, Mermaid arrow styles can land on the wrong arrow because output order differs, Gliffy output includes elements marked as deleted, 'Unconnected shapes appear in Mermaid output, though the help says otherwise', Printing to the terminal mixes progress messages into the Mermaid output, The version check needs internet; --no-check skips it]
+source: https://github.com/sindrel/excalidraw-converter
+commit: "0fe2e69b2d83c75d223adf1b07d6969e0bbaa0ed"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0a6a466bdfec38429ebabc8497d921179879430a965112d6112a3d50d32ebb0f"}
+copyright: Copyright (c) 2025 Sindre Lindstad
+stars: 298
+last_upstream_commit: "2026-04-01"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

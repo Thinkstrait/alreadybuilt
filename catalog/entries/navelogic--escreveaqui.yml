@@ -1,0 +1,69 @@
+schema_version: 1
+id: navelogic--escreveaqui
+name: Escreve Aqui
+description: Anonymous online notepad where anyone with the URL can read and edit a plain-text note.
+category: notes
+keywords: [notepad, online notes, share text, anonymous, no signup, bloco de notas]
+stack: [java, spring-boot, react, typescript, postgresql]
+app_type: web
+features:
+  - text: Opens or creates a note from a typed name that becomes its URL
+    evidence: [frontend/src/pages/Home/index.tsx]
+  - text: Auto-saves after a 1 s pause and shows the save status
+    evidence: [frontend/src/pages/Editor/index.tsx]
+  - text: Pushes saved text live to others who have the note open
+    evidence: [backend/src/main/java/br/com/escreveaqui/backend/services/SseService.java]
+  - text: Daily job deletes notes not updated for 30 days
+    evidence: [backend/src/main/java/br/com/escreveaqui/backend/services/DeleteNotaService.java]
+  - text: Dark mode follows the system setting
+    evidence: [frontend/src/index.css]
+not_included: [User accounts, Note passwords or read-only links, Rich text or Markdown preview, Version history, List or search of notes, Merging of simultaneous edits]
+good_for: Quick text sharing between devices or people, on a self-hosted server.
+not_for: 'Private or lasting notes: anyone with the URL can edit, and idle notes are deleted.'
+data_model: [Nota]
+auth: [none]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [pt-BR]
+size: {files: 48, loc: 2141, tokens: 31524}
+requires: [maven 3, java 21, node 22]
+setup: [cp frontend/.env.example frontend/.env, npm --prefix frontend ci, mvn -B -f backend/pom.xml test -Dtest=SlugUtilsTest]
+build: mvn -B -f backend/pom.xml package -DskipTests
+run: java -jar backend/target/backend-0.0.1-SNAPSHOT.jar & npm --prefix frontend run dev -- --port 5173
+test: mvn -o -B -f backend/pom.xml test
+port: 5173
+open: /
+env_required: [DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD, ALLOWED_ORIGINS]
+config_files: []
+structure:
+  - {path: frontend/src/pages/Home/index.tsx, role: 'Home page, note name form, privacy texts'}
+  - {path: frontend/src/pages/Editor/index.tsx, role: 'Editor, auto-save, live updates'}
+  - {path: frontend/src/services/notaService.ts, role: API client}
+  - {path: backend/src/main/java/br/com/escreveaqui/backend/controllers/NotaController.java, role: 'Read, save and live stream endpoints'}
+  - {path: backend/src/main/java/br/com/escreveaqui/backend/services, role: 'Read, save, cleanup and live update logic'}
+  - {path: backend/src/main/java/br/com/escreveaqui/backend/repositories/NotaRepository.java, role: SQL queries}
+  - {path: backend/src/main/resources/db/migration, role: Database schema}
+  - {path: docker-compose.yml, role: 'Database, backend and frontend services'}
+customize:
+  - {what: 'Home title, tagline, privacy and cookie texts', where: frontend/src/pages/Home/index.tsx}
+  - {what: Page title and SEO tags with the original domain, where: frontend/index.html}
+  - {what: Colors for light and dark themes, where: frontend/src/index.css}
+  - {what: Days before idle notes are deleted, where: backend/src/main/java/br/com/escreveaqui/backend/services/DeleteNotaService.java}
+  - {what: Maximum note size, where: backend/src/main/java/br/com/escreveaqui/backend/dtos/NotaRequestDTO.java}
+  - {what: 'Header domain text, save delay, caret colors', where: frontend/src/pages/Editor/index.tsx}
+  - {what: GitHub repository shown as contributors, where: frontend/src/components/Contributors.tsx}
+  - {what: 'API address, set in a copy of .env.example', where: frontend/.env.example}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Simultaneous edits overwrite each other; updates received while typing are ignored, Leaving the editor within 1 s of typing drops the last change, The interface does not warn that idle notes are deleted, docker-compose.yml does not publish the frontend port, Home page loads the original repository's contributors from api.github.com]
+source: https://github.com/Navelogic/escreveaqui
+commit: "605dd954c6122d66525c8f80ba2ac8e0a5d7b839"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "202d44e0f3570b99fdd07b2ab217f7f4c8ab7a44c9e33a8cc61334acc6518c32"}
+copyright: Copyright (c) 2026 Navelogic
+stars: 46
+last_upstream_commit: "2026-09-14"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

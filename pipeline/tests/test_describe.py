@@ -182,6 +182,11 @@ class DescribeTest(unittest.TestCase):
         card = describe.finished(self.candidate, {**CARD, "stack": ["vue", "vuejs", "golang"]}, "writer", "verifier")
         self.assertEqual((card["main_language"], card["stack"]), ("vuejs", ["vuejs", "go"]))
 
+    def test_type_without_a_port(self):
+        self.assertNotIn("must not be web", describe.limits_text(self.candidate))
+        self.candidate["fields"]["port"] = None
+        self.assertIn("must not be web or api", describe.limits_text(self.candidate))
+
     def test_not_an_application(self):
         refusal = {"is_application": False, "reason": "It is only a screen design with fixed data.", "card": CARD}
         self.assertEqual(self.run_with(Models([refusal]))["rejected"]["code"], "not_an_application")

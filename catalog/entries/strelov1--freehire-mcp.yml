@@ -1,0 +1,77 @@
+schema_version: 1
+id: strelov1--freehire-mcp
+name: freehire MCP server
+description: MCP server for AI assistants to search jobs, track applications and tailor CVs via freehire.me.
+category: job-board
+keywords: [job search, careers, remote jobs, job tracker, resume, salaries]
+stack: [typescript, nodejs, mcp]
+app_type: cli
+features:
+  - text: Job search by keyword, skills, location, seniority and salary
+    evidence: [src/tools.ts]
+  - text: Find similar jobs, check if open, view companies
+    evidence: [src/tools.ts]
+  - text: Skill coverage, salary percentiles and market counts
+    evidence: [src/tools.ts]
+  - text: Save jobs, mark applied, set stage and notes
+    evidence: [src/tools.ts]
+  - text: Edit tailored CVs and render them to PDF
+    evidence: [src/tools.ts]
+  - text: Read and edit a bank of work experience
+    evidence: [src/client.ts]
+  - text: Export and import the profile as JSON, inline or by file
+    evidence: [src/profileFiles.ts]
+  - text: Create, change, pause and stop job alerts
+    evidence: [src/tools.ts]
+  - text: Submit vacancies; moderator tools add jobs and review submissions
+    evidence: [src/tools.ts]
+not_included: [Own job database or crawler, Graphical user interface, HTTP transport in the local server (stdio only), Automatic submission of applications to employers, OAuth sign-in in the local server]
+good_for: Job seekers using an MCP client, or as a REST-to-MCP example
+not_for: Running your own job board, or use without the freehire service
+data_model: []
+auth: [api-key]
+external_services: [freehire.me]
+backing_services: []
+ui_languages: [en]
+size: {files: 22, loc: 3376, tokens: 65698}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"demo","version":"1.0"}}}' | node dist/index.js
+test: npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/index.ts, role: 'Entry point: stdio server and instructions to the AI'}
+  - {path: src/tools.ts, role: MCP tool definitions and input schemas}
+  - {path: src/client.ts, role: HTTP client for the freehire API}
+  - {path: src/config.ts, role: Token and API URL resolution}
+  - {path: src/facets.ts, role: Search filter schema and query parameters}
+  - {path: src/profileFiles.ts, role: Profile file reads and writes limited to one folder}
+  - {path: src/profileTransfer.ts, role: Splits large profile imports into batches}
+  - {path: skills/find-tech-jobs/SKILL.md, role: Agent skill instructions}
+  - {path: scripts/build-plugins.py, role: Builds the plugin ZIP files}
+  - {path: scripts/build-mcpb.mjs, role: Builds the MCPB bundle}
+customize:
+  - {what: 'Tool names, descriptions and inputs', where: src/tools.ts}
+  - {what: API endpoint paths, where: src/client.ts}
+  - {what: Search filters, where: src/facets.ts}
+  - {what: Server name and instructions, where: src/index.ts}
+  - {what: Package name and command name, where: package.json}
+  - {what: Job search skill text, where: skills/find-tech-jobs/SKILL.md}
+known_issues: [Needs internet and a freehire.me API key (FREEHIRE_TOKEN or ~/.freehire/creds.json), API requests have no timeout, CV tailoring is beta-gated on the service and spends AI credits]
+source: https://github.com/strelov1/freehire-mcp
+commit: "01722daaa2b6df20c58a32225eb919046aa38d54"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "867d48cfa3b4f92b1aeb331ad62a8919c732ebc273a16b9414fbcd1926a42328"}
+copyright: Copyright (c) 2026 freehire contributors
+stars: 23
+last_upstream_commit: "2026-12-19"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

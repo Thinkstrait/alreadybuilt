@@ -1,0 +1,73 @@
+schema_version: 1
+id: kenanbek--dbui
+name: dbui
+description: Terminal interface for developers to browse and query MySQL, PostgreSQL and SQLite.
+category: database-tool
+keywords: [database client, sql, query tool, db browser, table viewer, terminal, developer]
+stack: [go, tview, mysql, postgresql, sqlite]
+app_type: cli
+features:
+  - text: Switch between connections listed in a YAML file
+    evidence: [internal/controller/controller.go]
+  - text: Open one connection with -dsn and -type flags
+    evidence: [main.go]
+  - text: List schemas or databases and their tables
+    evidence: [internal/tui/tui.go]
+  - text: Preview table rows or show a table's definition
+    evidence: [internal/tui/tui.go]
+  - text: Run typed SQL and show results in a grid
+    evidence: [internal/tui/events.go]
+  - text: Keyboard shortcuts, mouse support and narrow sidebar mode
+    evidence: [internal/tui/keyboard.go, internal/tui/tui.go]
+  - text: Demo mode with sample data
+    evidence: [internal/dummy/dummy.go]
+not_included: [Editing cells in the result grid, Exporting results to files, Query history or saved queries, SQL autocomplete, SSH tunneling, Paging through preview rows]
+good_for: Developers who want to inspect SQL databases from a terminal.
+not_for: Database administration, NoSQL stores or users who want a graphical editor.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 20, loc: 2155, tokens: 25066}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o dbui .
+run: "./dbui -dsn internal/sqlite/testdata/chinook.db -type sqlite"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: 'Flags, config file lookup and startup'}
+  - {path: internal/dbui.go, role: 'Interfaces for data sources, controller and config'}
+  - {path: internal/controller/controller.go, role: Connection pool and database type selection}
+  - {path: internal/config/config.go, role: YAML configuration loading}
+  - {path: internal/tui, role: 'Screen layout, events and hotkeys'}
+  - {path: internal/mysql/mysql.go, role: MySQL data source}
+  - {path: internal/postgresql/postgresql.go, role: PostgreSQL data source}
+  - {path: internal/sqlite/sqlite.go, role: SQLite data source}
+  - {path: internal/acceptance, role: Cross-database integration tests}
+customize:
+  - {what: Register a new database type, where: internal/controller/controller.go}
+  - {what: 'Panel hotkeys, titles, footer help, colors and layout', where: internal/tui/tui.go}
+  - {what: Table keys and Tab order, where: internal/tui/keyboard.go}
+  - {what: Command flags and config file lookup, where: main.go}
+  - {what: PostgreSQL metadata queries and preview limit, where: internal/postgresql/postgresql.go}
+  - {what: MySQL queries and preview limit, where: internal/mysql/mysql.go}
+  - {what: Release builds and packages, where: ".goreleaser.yml"}
+known_issues: ['PostgreSQL: databases are listed as schemas, only public tables show, queries ignore the choice.', 'MySQL: Enter on a table fails until a schema has been selected.', 'A source that fails to open leaves no connection, so the next action can crash.', Table names go into SQL unquoted.]
+source: https://github.com/KenanBek/dbui
+commit: "74c3a80204a7d7eaf29d6682c459ee0596bc83ff"
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 218
+last_upstream_commit: "2026-07-29"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

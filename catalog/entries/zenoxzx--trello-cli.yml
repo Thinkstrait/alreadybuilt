@@ -1,0 +1,73 @@
+schema_version: 1
+id: zenoxzx--trello-cli
+name: Trello CLI
+description: Command-line tool to manage Trello boards, lists and cards with JSON output, for AI agents and scripts.
+category: kanban
+keywords: [trello, kanban, tasks, boards, cards, terminal, ai assistant]
+stack: [c#, dotnet]
+app_type: cli
+features:
+  - text: List open boards and view one by ID
+    evidence: [src/Commands/BoardCommands.cs]
+  - text: List, create and reposition lists, one or several at a time
+    evidence: [src/Commands/ListCommands.cs]
+  - text: Create, view, update, move, archive and delete cards
+    evidence: [src/Commands/CardCommands.cs]
+  - text: Read and add card comments
+    evidence: [src/Commands/CardCommands.cs]
+  - text: List, create, update and delete board labels
+    evidence: [src/Commands/LabelCommands.cs]
+  - text: Manage checklists and mark items complete or incomplete
+    evidence: [src/Commands/ChecklistCommands.cs]
+  - text: Upload files or URLs to cards; list and delete attachments
+    evidence: [src/Commands/AttachmentCommands.cs]
+  - text: Install script that also adds a Claude Code skill
+    evidence: [install.sh]
+not_included: [Creating or editing boards, Renaming or archiving lists, Searching cards, Listing board members, Downloading attachments, Editing or deleting comments, OAuth sign-in flow]
+good_for: AI coding agents or scripts that work with an existing Trello account.
+not_for: People who want a visual board or a task tracker that works without Trello.
+data_model: [ConfigData]
+auth: [api-key]
+external_services: [Trello]
+backing_services: []
+ui_languages: [en]
+size: {files: 22, loc: 2149, tokens: 30560}
+requires: [dotnet sdk 10.0]
+setup: [dotnet restore src/TrelloCli.csproj, dotnet restore tests/PositionTests.csproj]
+build: dotnet build src/TrelloCli.csproj -c Release --no-restore
+run: dotnet run --project src/TrelloCli.csproj -c Release --no-build -- --help
+test: dotnet run --project tests/PositionTests.csproj --no-restore
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/Program.cs, role: 'Argument parsing, command dispatch and help text'}
+  - {path: src/Commands, role: Input checks per command group}
+  - {path: src/Services/TrelloApiService.cs, role: Trello REST API calls}
+  - {path: src/Services/ConfigService.cs, role: Loads and saves credentials}
+  - {path: src/Models, role: Trello data and response shapes}
+  - {path: src/Utils, role: JSON output and card position parsing}
+  - {path: tests/Program.cs, role: Offline checks of card position handling}
+  - {path: plugins/trello-cli/skills/trello-cli, role: Claude Code skill and command reference}
+customize:
+  - {what: Add commands and edit help text, where: src/Program.cs}
+  - {what: Add or change Trello API calls, where: src/Services/TrelloApiService.cs}
+  - {what: Credential storage and environment variable names, where: src/Services/ConfigService.cs}
+  - {what: JSON output format, where: src/Utils/OutputFormatter.cs}
+  - {what: Command name and package details, where: src/TrelloCli.csproj}
+  - {what: Instructions the AI agent follows, where: plugins/trello-cli/skills/trello-cli/SKILL.md}
+known_issues: [Most failed commands still exit with code 0; an invalid --pos exits with 1, API key and token are saved as plain text in ~/.trello-cli/config.json, install.sh requires Homebrew]
+source: https://github.com/ZenoxZX/trello-cli
+commit: "7214e6a7af4148186d35f2c40b03e472269980ce"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "57ea8e85f9e785c3fb41f15a3dab7b90664495ba22d52dbc44cf6ee4ce9de05b"}
+copyright: Copyright (c) 2025 Aygün Özgür
+stars: 58
+last_upstream_commit: "2026-11-27"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

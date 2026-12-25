@@ -1,0 +1,77 @@
+schema_version: 1
+id: bahaaio--pomo
+name: pomo
+description: Terminal Pomodoro timer that saves work and break sessions and shows statistics.
+category: time-tracking
+keywords: [pomodoro, focus timer, productivity, study timer, work breaks, countdown, time management]
+stack: [go, bubbletea, cobra, sqlite]
+app_type: cli
+features:
+  - text: Work and break countdowns with custom durations and work title
+    evidence: [cmd/runner.go]
+  - text: Pause, reset, skip or add a minute by keyboard
+    evidence: [ui/handlers.go]
+  - text: Long break after a set number of work sessions
+    evidence: [ui/handlers.go]
+  - text: Prompt, auto-start or quit when a session ends
+    evidence: [ui/handlers.go]
+  - text: Desktop notifications and custom commands at session end
+    evidence: [actions/actions.go]
+  - text: ASCII art clock in four fonts and a progress bar
+    evidence: [ui/layout.go, ui/ascii/fonts.go]
+  - text: Saves sessions to a local SQLite file
+    evidence: [db/repository.go]
+  - text: 'Stats: work/break ratio, 7-day chart, 4-month heatmap, streaks'
+    evidence: [ui/stats/stats.go]
+  - text: Settings from a YAML file
+    evidence: [config/config.go]
+not_included: [Task list or project tracking, Data export, Sync between devices, Editing saved sessions, Graphical or web interface]
+good_for: People who work in a terminal and want a local Pomodoro timer
+not_for: Teams, billing hours or mobile use
+data_model: [Session]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 38, loc: 4301, tokens: 44808}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o pomo .
+run: "./pomo"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: pomo.go, role: Entry point}
+  - {path: cmd, role: 'Commands: work, break, stats'}
+  - {path: config, role: 'Settings loading, defaults and JSON schema'}
+  - {path: ui, role: 'Timer screen, key handling and session flow'}
+  - {path: ui/confirm, role: End of session prompt}
+  - {path: ui/stats, role: Statistics screen and charts}
+  - {path: db, role: 'SQLite schema, queries and streaks'}
+  - {path: actions/actions.go, role: Notifications and post-session commands}
+  - {path: pomo.yaml, role: Example settings file}
+customize:
+  - {what: 'Default durations, titles and notification texts', where: config/config.go}
+  - {what: Colors, where: ui/colors/colors.go}
+  - {what: Clock digit fonts, where: ui/ascii/fonts.go}
+  - {what: Timer key bindings, where: ui/keys.go}
+  - {what: Length of the 2-minute extension, where: ui/handlers.go}
+  - {what: Stored session fields and table, where: db/models.go}
+  - {what: Statistics screen layout and title, where: ui/stats/stats.go}
+known_issues: [After a long break the prompt asks to start a "long" work session, 'Saved started_at is the time a session ended, not when it began', The 2-minute extensions are not saved to the database, 'Stats group days by UTC date, so sessions near midnight can shift a day', A pomo.yaml in the current folder takes priority and can run commands, The heatmap needs a Nerd Font]
+source: https://github.com/Bahaaio/pomo
+commit: "5d29509bcb29b6a092f2626f4660b59ca0a43242"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9429b8171b3824bc5b97a059bf773bfd1fbb82db80c8b656f35271ee43258c4f"}
+copyright: Copyright (c) 2025 Bahaa El Deen Mohamed
+stars: 550
+last_upstream_commit: "2026-12-16"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

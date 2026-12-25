@@ -1,0 +1,74 @@
+schema_version: 1
+id: tiehfood--thrifty
+name: Thrifty
+description: Tracks monthly income and expenses and shows what is left, for households.
+category: personal-finance
+keywords: [budget, expenses, income, cash flow, bills, subscriptions, household, money]
+stack: [go, sveltekit, sqlite, gin, typescript]
+app_type: web
+features:
+  - text: Add, edit and delete income and expense entries
+    evidence: [api/flows.go, ui/src/routes/+layout.svelte]
+  - text: Monthly total, with income and expenses listed separately
+    evidence: [ui/src/routes/+page.svelte]
+  - text: Converts weekly to annual payments into a monthly amount
+    evidence: [ui/src/routes/+layout.svelte]
+  - text: Groups entries under one card with a summed amount
+    evidence: [api/groups.go, ui/src/routes/+page.svelte]
+  - text: Upload SVG icons and reuse them on entries and groups
+    evidence: [api/icons.go]
+  - text: Switchable user profiles without login
+    evidence: [api/users.go, api/settings.go]
+  - text: Choice of number formats
+    evidence: [ui/src/lib/stores.ts]
+not_included: [Login or passwords, Entry dates or history, Charts or reports, Bank sync or file import, Data export, Search, Budget limits or savings goals]
+good_for: Simple self-hosted overview of monthly cash flow
+not_for: Day-by-day spending logs or public hosting
+data_model: [Flow, Group, Icon, User, Settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 25, loc: 2391, tokens: 35719}
+requires: [go 1.26, node 22]
+setup: [cd api && go mod download, cd ui && npm install]
+build: cd api && go build -o thrifty .
+run: (cd api && ./thrifty) & cd ui && npm run dev -- --config vite.proxy.config.ts --port 5173 --strictPort
+test: null
+port: 5173
+open: /
+env_required: [SQLITE_DB_PATH]
+config_files:
+  - {path: ui/vite.proxy.config.ts, purpose: Lets the Vite dev server forward /api and /swagger to the Go API without changing source code.}
+structure:
+  - {path: api/main.go, role: API routes and server setup}
+  - {path: api/db.go, role: 'SQLite schema, migrations and default icon'}
+  - {path: api/models.go, role: API data types}
+  - {path: api/flows.go, role: Entry endpoints}
+  - {path: api/groups.go, role: Group endpoints}
+  - {path: ui/src/routes/+page.svelte, role: Dashboard with totals and group view}
+  - {path: ui/src/routes/+layout.svelte, role: 'Navbar, footer and dialogs'}
+  - {path: ui/src/lib, role: 'API calls, state and types of the UI'}
+  - {path: docker-compose-build.yaml, role: Builds and runs the app from source}
+customize:
+  - {what: 'App name, footer and dialog texts', where: ui/src/routes/+layout.svelte}
+  - {what: Logo, where: ui/src/icons/fox.svg}
+  - {what: Number formats and default currency, where: ui/src/lib/stores.ts}
+  - {what: Payment periods and monthly conversion rules, where: ui/src/routes/+layout.svelte}
+  - {what: Database schema and migrations, where: api/db.go}
+  - {what: API address used by the UI, where: ui/src/lib/sharedState.svelte.ts}
+  - {what: Global styles, where: ui/src/app.css}
+known_issues: [API has no authentication and allows any origin, Icons used only by groups show as unused and can be deleted, Deleting a user or disabling multi-user removes those icons, Deleting a user leaves their groups in the database, CURRENCY_ISO works only in the nginx image; otherwise EUR, golang.org/x/crypto has critical vulnerabilities]
+source: https://github.com/tiehfood/thrifty
+commit: a9ebb2c67bbc448026ed1b31353a1b0e729c48ea
+main_language: go
+license: BSD-2-Clause
+license_files:
+  - {path: LICENSE, sha256: b04137ec579311fb546ce2c953da4e9762b3ce66917aea6784a54c50c1fb0eba}
+copyright: Copyright (c) 2025, tiehfood
+stars: 109
+last_upstream_commit: "2026-04-03"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
