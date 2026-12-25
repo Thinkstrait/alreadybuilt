@@ -141,8 +141,9 @@ jobs:
           git clone -q --depth 1 --branch "$BRANCH" "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "$RUNNER_TEMP/target"
           # Add to what the branch already has, which can be more than what main has.
           python3 pipeline/collect.py finish --catalog "$RUNNER_TEMP/target/catalog" > /dev/null
+          git -C "$RUNNER_TEMP/target" add catalog
+          python3 pipeline/scan_staged.py "$RUNNER_TEMP/target"
           cd "$RUNNER_TEMP/target"
-          git add catalog
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Record collection run $GITHUB_RUN_ID" || exit 0
           git push -q origin "HEAD:$BRANCH"
