@@ -35,17 +35,19 @@ export interface SearchOptions {
 
 const SOURCE = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/;
 const COMMIT = /^[0-9a-f]{40}$/;
-// First guesses, to be tuned on the development queries of the retrieval test (retrieval/README.md).
-export const THRESHOLD = 0.4;
+// Tuned on the development requests of the retrieval test (retrieval/README.md, D30).
+export const THRESHOLD = 0.5;
 const FIELD_GROUPS = [
   { columns: "name category keywords description", weight: 1 },
   { columns: "features stack", weight: 0.6 },
 ];
-// Words that every request for an application contains, so they say nothing about which one.
+// Words that every request for an application contains, so they say nothing about which one. The last line names kinds of
+// programs: without it, every terminal program matches "command line password manager". The filter app_type is for that.
 const STOP_WORDS = new Set(
   `a an and are as at be by can create for from have i in is it like make me my new of on or our simple small so some that
   the their them they this to us use user users want we where which who will with you your
-  app application apps applications build need online platform program site software system tool web website`.split(/\s+/),
+  app application apps applications build need online platform program site software system tool web website
+  api bot browser cli command console desktop extension game line mobile terminal`.split(/\s+/),
 );
 
 export function queryTerms(query: string): string[] {
