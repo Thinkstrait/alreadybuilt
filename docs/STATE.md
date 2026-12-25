@@ -159,7 +159,14 @@ project's own sessions are not visible from inside them, so they are not recorde
   to 100% in every arm, which makes a difference in quality hard to see. The pilot will show it.
 - **WP9:** arm B needs `plugin` and `mcp_config` paths in the plan settings, and a step that builds the plugin in `bench-run.yml` if it is not
   ready to use from a checkout. Label the test pool only after the catalog is frozen. Set `BENCH_IMAGE` to a digest at the freeze.
-- **Waiting for the owner:** the secret `BENCH_REPO_TOKEN`. Without it no benchmark run can start.
+- The harness was tried in containers with a stand-in for Claude Code. No task has run with a real model yet. The measurement was repeated with a
+  real one after the change to JSON input ([run 51685627025](https://github.com/thinkstrait/alreadybuilt/actions/runs/51685627025)): all checks
+  passed, with 71,219 tokens in the trial and 18,849 in the run that was stopped.
+- The image is `ghcr.io/thinkstrait/alreadybuilt-bench-env`, built in
+  [run 51687093915](https://github.com/thinkstrait/alreadybuilt/actions/runs/51687093915). The summary of that run has its digest.
+- **Waiting for the owner:** (1) the secret `BENCH_REPO_TOKEN`, without which no benchmark run can start; (2) merging the tasks in the private
+  repository. GitHub does not start Actions there because of a failed payment or a spending limit, so the check of that pull request cannot run.
+  `fetch_private.sh` reads that repository's `main`, so runs need the merge.
 
 ## Notes from WP3 for the next packages
 
