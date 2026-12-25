@@ -1,0 +1,70 @@
+schema_version: 1
+id: alpetgexha--laravel-asset-management
+name: Laravel Asset Management
+description: Tracks IT hardware, software and peripherals for companies and their staff.
+category: asset-management
+keywords: [it inventory, equipment, devices, licenses, suppliers, it department]
+stack: [php, laravel, filament, mysql]
+app_type: web
+features:
+  - text: Hardware and peripheral records
+    evidence: [app/Filament/Resources/HardwareResource.php, app/Filament/Resources/PeriphelResource.php]
+  - text: Software licenses and expiry dates
+    evidence: [app/Filament/Resources/SoftwareResource.php]
+  - text: Supplier records with linked items
+    evidence: [app/Filament/Resources/ProvaiderResource.php]
+  - text: Excel export of selected rows
+    evidence: [app/Filament/Resources/HardwareResource.php]
+  - text: Dashboard counts and charts
+    evidence: [app/Filament/Widgets/StatsOverview.php]
+  - text: Companies with invitations and roles
+    evidence: [app/Actions/FilamentCompanies/InviteCompanyEmployee.php]
+not_included: [Barcode or QR labels, Price and depreciation, Warranty tracking, License expiry reminders]
+good_for: IT teams tracking equipment and licenses per company
+not_for: Fixed asset accounting
+data_model: [User, Company, Employeeship, CompanyInvitation, Hardware, Software, Periphel, Provaider]
+auth: [email-password]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 194, loc: 35945, tokens: 494460}
+requires: [php 8.2, composer, php extensions in composer.json, apt git unzip]
+setup: [cp .env.example .env, composer install --no-interaction, php artisan migrate --seed --force]
+build: null
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /
+env_required: [DB_DATABASE, DB_USERNAME, DB_PASSWORD]
+config_files: []
+structure:
+  - {path: app/Filament/Resources, role: 'Screens for assets, suppliers, companies and users'}
+  - {path: app/Filament/Widgets, role: Dashboard counts and charts}
+  - {path: app/Models, role: Data models and company scope}
+  - {path: app/Traits/HasComapanyId.php, role: Sets and filters records by company}
+  - {path: app/Policies, role: Access rules}
+  - {path: app/Actions, role: 'Sign-up, company and invitation logic'}
+  - {path: database/migrations, role: Table definitions}
+  - {path: database/seeders, role: 'Users, roles and permissions seed data'}
+customize:
+  - {what: 'App name, set in .env copied from this file', where: ".env.example"}
+  - {what: Hardware types, where: app/Enums/HardwareType.php}
+  - {what: Hardware statuses, where: app/Enums/HardwareStatus.php}
+  - {what: Hardware list columns and filters, where: app/Filament/Resources/HardwareResource.php}
+  - {what: 'Panel path, font and dark mode', where: config/filament.php}
+  - {what: Remove the self-service super admin route, where: routes/web.php}
+  - {what: Seeded accounts, where: database/seeders/UserSeeder.php}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', Signed-in users can make themselves super admin at /superadmin, 'Viewer role can still create, edit and delete hardware', 'New hardware is assigned to its creator, not the chosen user', Invitation list is not limited by company, 'Seeding adds a weak login: admin@admin.com / admin', "2 packages have critical vulnerabilities"]
+source: https://github.com/AlpetGexha/Laravel-Asset-Management
+commit: "5ebfc2b55254d97eeb8cca8a62109b0637d20009"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: af5b45bed37e2723c8122b233fdc8cdcd3b4e2d32a892cff7871d144e077479f}
+copyright: Copyright (c) 2022 Alpet Gexha
+stars: 41
+last_upstream_commit: "2025-03-01"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

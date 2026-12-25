@@ -1,0 +1,79 @@
+schema_version: 1
+id: drewburchfield--help-scout-mcp-server
+name: Help Scout MCP Server
+description: MCP server for support teams' AI assistants to read Help Scout, with opt-in writes.
+category: helpdesk
+keywords: [helpdesk, support tickets, customer service, ai assistant, inbox]
+stack: [typescript, nodejs]
+app_type: other
+features:
+  - text: Search conversations and read full threads
+    evidence: [src/tools/index.ts]
+  - text: Look up customers and organizations
+    evidence: [src/tools/index.ts]
+  - text: Search and read Help Scout Docs articles
+    evidence: [src/tools/index.ts]
+  - text: Three tools to find, describe and run read operations
+    evidence: [src/tools/gateway.ts]
+  - text: 'Opt-in writes: draft replies, notes, status, tags, assignment, snooze'
+    evidence: [src/tools/writes.ts]
+  - text: Sending replies needs a second flag and per-call confirmation; writes support dry run
+    evidence: [src/tools/gateway.ts]
+  - text: Optional redaction of message bodies
+    evidence: [src/tools/index.ts]
+  - text: Fetches reports such as company, productivity and happiness
+    evidence: [src/tools/index.ts]
+  - text: Caches responses and retries rate-limited reads
+    evidence: [src/utils/helpscout-client.ts]
+not_included: [Its own ticket database or web interface, HTTP or SSE transport; stdio only, Creating new conversations or customers, Deleting conversations or customers, Editing Docs articles]
+good_for: Help Scout support teams that want an AI client to look up tickets and draft replies
+not_for: Teams not using Help Scout, or wanting a standalone or hosted helpdesk
+data_model: []
+auth: [none]
+external_services: [Help Scout]
+backing_services: []
+ui_languages: [en]
+size: {files: 68, loc: 30282, tokens: 481957}
+requires: [node 20]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: null
+port: null
+open: null
+env_required: [HELPSCOUT_APP_ID, HELPSCOUT_APP_SECRET]
+config_files: []
+structure:
+  - {path: src/index.ts, role: 'MCP server setup, request handlers, server instructions'}
+  - {path: src/cli.ts, role: Command-line entry point}
+  - {path: src/tools, role: 'Read operations, write operations and the gateway tools'}
+  - {path: src/utils, role: 'Configuration, Help Scout API clients, cache, logging'}
+  - {path: src/prompts/index.ts, role: MCP prompts}
+  - {path: src/resources/index.ts, role: MCP resources}
+  - {path: src/schema/types.ts, role: Shared types and input schemas}
+  - {path: src/__tests__, role: Jest tests}
+  - {path: helpscout-mcp-extension, role: Claude Desktop extension manifest and icon}
+  - {path: skills, role: Navigation skill that teaches Claude to use the tools}
+customize:
+  - {what: Server name and instructions sent to the AI client, where: src/index.ts}
+  - {what: Read operations and their handlers, where: src/tools/index.ts}
+  - {what: Write operations, where: src/tools/writes.ts}
+  - {what: 'Gateway tool texts, search synonyms, confirmation rules', where: src/tools/gateway.ts}
+  - {what: Prompts offered to users, where: src/prompts/index.ts}
+  - {what: 'Credentials and settings, set in a .env copy', where: ".env.example"}
+  - {what: 'Desktop extension name, texts and settings', where: helpscout-mcp-extension/manifest.json}
+  - {what: 'API requests, retries and cache lifetimes', where: src/utils/helpscout-client.ts}
+known_issues: [Needs an MCP client to be used, "2 packages have critical vulnerabilities"]
+source: https://github.com/drewburchfield/help-scout-mcp-server
+commit: "56c3434ef0798243022bf84cd872dcc9a5c47dbe"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b8fe2631ed4b002ef84beaa5a03e47af9a1c256e83dfcd98cde8ece8a95ab7d3}
+copyright: Copyright (c) 2025 Drew Burchfield
+stars: 45
+last_upstream_commit: "2026-07-30"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

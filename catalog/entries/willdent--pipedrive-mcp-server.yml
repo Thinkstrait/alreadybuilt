@@ -1,0 +1,73 @@
+schema_version: 1
+id: willdent--pipedrive-mcp-server
+name: Pipedrive MCP Server
+description: MCP server that lets AI assistants read Pipedrive CRM data, with two optional write tools.
+category: crm
+keywords: [crm, sales, deals, leads, contacts, ai assistant]
+stack: [typescript, nodejs]
+app_type: api
+features:
+  - text: Lists and reads deals, with filters such as owner, stage and value
+    evidence: [src/tools.ts]
+  - text: Reads persons, organizations, pipelines, stages, users and deal notes
+    evidence: [src/tools.ts]
+  - text: Searches deals, persons, organizations, leads and other items
+    evidence: [src/tools.ts]
+  - text: Opt-in deal stage move and deal note tools that preview by default
+    evidence: [src/tools.ts]
+  - text: Serves MCP over stdio, Streamable HTTP or legacy SSE
+    evidence: [src/transports.ts]
+  - text: HTTP mode checks host and origin, and optionally a JWT
+    evidence: [src/transports.ts]
+  - text: Rate-limits Pipedrive calls and retries some temporary failures
+    evidence: [src/pipedrive-gateway.ts]
+  - text: Preset prompts, such as analyzing deals by stage
+    evidence: [src/server.ts]
+not_included: ['Creating or deleting deals, persons or organizations', Tools for activities and tasks, Listing leads without a search term, Pipedrive OAuth sign-in, Several Pipedrive accounts at once, Web user interface]
+good_for: Letting an AI assistant read a team's Pipedrive CRM through a self-hosted server
+not_for: A standalone CRM, an end-user web app or multi-tenant hosting
+data_model: []
+auth: [api-key]
+external_services: [Pipedrive]
+backing_services: []
+ui_languages: [en]
+size: {files: 13, loc: 1733, tokens: 28380}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: npm test
+port: 3000
+open: /health
+env_required: [PIPEDRIVE_API_TOKEN, MCP_TRANSPORT]
+config_files: []
+structure:
+  - {path: src/index.ts, role: 'Entry point, starts the chosen transport'}
+  - {path: src/tools.ts, role: 'MCP tool definitions, results and errors'}
+  - {path: src/pipedrive-gateway.ts, role: 'Pipedrive API calls, paging, rate limit and retry'}
+  - {path: src/transports.ts, role: 'stdio, HTTP and SSE, sessions, JWT and CORS'}
+  - {path: src/config.ts, role: Environment variable parsing and validation}
+  - {path: src/server.ts, role: Creates the MCP server and registers prompts}
+  - {path: tests, role: Tests with a fake Pipedrive gateway}
+  - {path: Dockerfile, role: Container image build}
+customize:
+  - {what: Add or change tools, where: src/tools.ts}
+  - {what: Pipedrive API calls, where: src/pipedrive-gateway.ts}
+  - {what: Preset prompts, where: src/server.ts}
+  - {what: HTTP sign-in and CORS rules, where: src/transports.ts}
+  - {what: Settings defaults and validation, where: src/config.ts}
+  - {what: 'API token and settings, in a .env copy of the example', where: ".env.example"}
+known_issues: ["2 npm packages have critical vulnerabilities", HTTP mode on localhost without MCP_JWT_SECRET requires no sign-in, 'Issues no JWTs: clients need an HS256 token signed with MCP_JWT_SECRET', No built-in TLS; remote use needs an HTTPS proxy]
+source: https://github.com/WillDent/pipedrive-mcp-server
+commit: f2cfc432e21fd0486153e5e221b718aad581feab
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ea80da97374e78720a2cdddd1925ec892364ac28423f9c07cc604705ed7beaf7}
+copyright: Copyright (c) 2025-2026 Will Dent
+stars: 61
+last_upstream_commit: "2026-07-21"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

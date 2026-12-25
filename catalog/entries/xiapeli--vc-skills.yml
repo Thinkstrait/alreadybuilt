@@ -1,0 +1,66 @@
+schema_version: 1
+id: xiapeli--vc-skills
+name: VC Skills
+description: Website and CLI that give founders investor persona prompts for rehearsing pitches in an AI assistant.
+category: developer-tool
+keywords: [pitch practice, fundraising, investor, startup, mock interview, venture capital]
+stack: [javascript, nodejs]
+app_type: web
+features:
+  - text: Web page shows 28 investor persona cards with filter buttons by group
+    evidence: [public/index.html]
+  - text: Preview a persona file in a popup, then copy it or download it as Markdown
+    evidence: [public/index.html]
+  - text: CLI lists the personas and copies a chosen one to the clipboard
+    evidence: [cli/bin/vc-skills.js, cli/lib/clipboard.js]
+  - text: CLI saves a persona as a local file, Claude Code command or Cursor rule
+    evidence: [cli/bin/vc-skills.js]
+  - text: Shell scripts install the persona files for Claude Code or Cursor
+    evidence: [integrations/claude-code/install.sh, integrations/cursor/install.sh]
+not_included: [Built-in AI chat or calls to a language model, User accounts, Saved pitch sessions or score history, Text search for personas, Editing or adding personas from the website]
+good_for: Founders rehearsing fundraising pitches who already use an AI assistant; also a base for a prompt catalog site.
+not_for: Anyone wanting the pitch conversation and scoring inside the app; it only hands out prompt files.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 9, loc: 1124, tokens: 21642}
+requires: [python 3.12]
+setup: []
+build: null
+run: python3 -m http.server 8000 --directory public
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: public/index.html, role: 'Website with styles, persona card data and scripts'}
+  - {path: public/skills, role: Persona files served by the website}
+  - {path: skills, role: Persona files the CLI and install scripts download}
+  - {path: cli/bin/vc-skills.js, role: CLI entry point and commands}
+  - {path: cli/lib/registry.js, role: CLI persona list and download base address}
+  - {path: integrations, role: Install scripts for Claude Code and Cursor}
+customize:
+  - {what: 'Branding, page texts, colors and hand-typed counts', where: public/index.html}
+  - {what: Persona cards on the website (SKILLS array), where: public/index.html}
+  - {what: Persona prompts shown on the website, where: public/skills}
+  - {what: Persona prompts downloaded by the CLI and scripts, where: skills}
+  - {what: CLI download address and persona list, where: cli/lib/registry.js}
+  - {what: Claude Code installer source and list, where: integrations/claude-code/install.sh}
+  - {what: Cursor installer source and list, where: integrations/cursor/install.sh}
+known_issues: ['CLI command benchmark fetches Benchmark Capital, not Benchmark Mode; use benchmark-mode', The --install-all-claude option shown in the README is not implemented, CLI and install scripts download from the original GitHub repository]
+source: https://github.com/xiapeli/vc-skills
+commit: feedf492dae66d3289492ca4c6127eccc58963d6
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5b89ab40b085ff3bda5297a56baac82c0902979a9a08f330cad67068a375fb84"}
+copyright: Copyright (c) 2026 Phelipe Xavier
+stars: 38
+last_upstream_commit: "2026-03-06"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

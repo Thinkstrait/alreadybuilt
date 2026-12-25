@@ -1,0 +1,75 @@
+schema_version: 1
+id: jameshgordy--snipeit-mcp
+name: Snipe-IT MCP Server
+description: MCP server that lets AI assistants manage a Snipe-IT asset inventory.
+category: asset-management
+keywords: [it assets, inventory, equipment, licenses, ai assistant]
+stack: [python, fastmcp]
+app_type: api
+features:
+  - text: 'Assets: search, check-out, audit, files, labels, repairs'
+    evidence: [src/snipeit_mcp/tools/assets.py]
+  - text: Consumables, accessories and components
+    evidence: [src/snipeit_mcp/tools/inventory.py]
+  - text: Software licenses and seats
+    evidence: [src/snipeit_mcp/schemas.py]
+  - text: Tools for Snipe-IT users and organization records
+    evidence: [src/snipeit_mcp/tools/people.py, tests/test_users_org.py]
+  - text: Activity log, status counts, audits due
+    evidence: [src/snipeit_mcp/tools/reports.py]
+  - text: CSV import
+    evidence: [src/snipeit_mcp/tools/imports.py]
+  - text: Optional find_duplicates and match_records tools that use a judgment model
+    evidence: [src/snipeit_mcp/tools/data_quality.py, src/snipeit_mcp/judgment.py]
+  - text: Per-user tokens, read-only users, audit log
+    evidence: [src/snipeit_mcp/http_auth.py]
+not_included: [Own database or web interface, Standalone action to create a backup, MCP prompts or resources]
+good_for: Teams with a Snipe-IT server who want AI assistants to work in it
+not_for: Tracking assets without Snipe-IT
+data_model: []
+auth: [api-key, oauth]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 49, loc: 12482, tokens: 232401}
+requires: [python 3.12]
+setup: [python -m pip install --user uv, python -m uv sync --extra test]
+build: null
+run: ".venv/bin/snipeit-mcp"
+test: env -u MCP_TRANSPORT -u MCP_PORT -u SNIPEIT_IDENTITY_DEMO_MCP_TOKEN -u SNIPEIT_IDENTITY_DEMO_SNIPEIT_TOKEN .venv/bin/python -m pytest
+port: 8000
+open: /healthz
+env_required: [SNIPEIT_URL, MCP_TRANSPORT, MCP_PORT, SNIPEIT_IDENTITY_DEMO_MCP_TOKEN, SNIPEIT_IDENTITY_DEMO_SNIPEIT_TOKEN]
+config_files: []
+structure:
+  - {path: src/snipeit_mcp/__main__.py, role: 'Entry point, starts stdio or HTTP'}
+  - {path: src/snipeit_mcp/mcp_server.py, role: 'Server instance, tool allowlist, optional tools'}
+  - {path: src/snipeit_mcp/tools, role: MCP tools grouped by subject}
+  - {path: src/snipeit_mcp/client.py, role: Snipe-IT API client and token choice}
+  - {path: src/snipeit_mcp/schemas.py, role: Input models for the tools}
+  - {path: src/snipeit_mcp/config.py, role: Transport and sign-in mode settings}
+  - {path: src/snipeit_mcp/identity.py, role: Per-user token registry}
+  - {path: src/snipeit_mcp/auth.py, role: OAuth login through Snipe-IT}
+  - {path: src/snipeit_mcp/judgment.py, role: AI backend setup for data quality tools}
+  - {path: tests, role: Pytest suite}
+customize:
+  - {what: 'Snipe-IT URL and token, listed in the example file', where: ".env.example"}
+  - {what: Add or change tools, where: src/snipeit_mcp/tools}
+  - {what: Fields the tools accept, where: src/snipeit_mcp/schemas.py}
+  - {what: Actions blocked for read-only users, where: src/snipeit_mcp/http_auth.py}
+  - {what: Server name and optional tool list, where: src/snipeit_mcp/mcp_server.py}
+  - {what: 'Compose identity variables, image and networks', where: deploy/docker-compose.yml}
+known_issues: [Single-token mode over HTTP has no client login, Callers choose server disk paths for file uploads and downloads, anyio and authlib have critical vulnerabilities (4)]
+source: https://github.com/jameshgordy/snipeit-mcp
+commit: "584edb002cb3ca1f952d31b376200a3da64b3ac0"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: cc0d98de03b1e61c8ec89285ff7589a2d92d8ebe70048c417caa3f2990874b07}
+copyright: Copyright (c) 2025-2026 James H. Gordy and snipeit-mcp contributors
+stars: 43
+last_upstream_commit: "2026-12-11"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

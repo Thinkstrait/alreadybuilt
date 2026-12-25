@@ -1,0 +1,78 @@
+schema_version: 1
+id: vitobotta--streamvault
+name: StreamVault
+description: Self-hosted web player streaming movies and TV through debrid services.
+category: video-streaming
+keywords: [movies, tv shows, cinema, watch online, family, parental controls]
+stack: [ruby, ruby-on-rails, javascript, postgresql, ffmpeg]
+app_type: web
+features:
+  - text: Movie and series search with detail pages
+    evidence: [app/controllers/content_controller.rb]
+  - text: Stream lists from Torrentio, Comet or AIOStreams
+    evidence: [app/services/stream_provider.rb]
+  - text: Direct play, remux or transcode; HLS for iPhone
+    evidence: [app/services/media/transcoder.rb, app/controllers/hls_controller.rb]
+  - text: External subtitles from SubDL
+    evidence: [app/services/subdl_subtitle_provider.rb]
+  - text: Resume and watch progress tracking
+    evidence: [app/services/playback/progress_writer.rb]
+  - text: Skip intro button during episodes
+    evidence: [app/javascript/player/intro_skip.js]
+  - text: Per-user library, wishlist and playlists
+    evidence: [app/controllers/collections_controller.rb, app/controllers/playlists_controller.rb]
+  - text: Child accounts with age limits and lock password
+    evidence: [app/models/user.rb]
+  - text: TMDB recommendations from watch history
+    evidence: [app/services/recommendation_service.rb]
+not_included: [Local media library or uploads, Live TV or DVR, Chromecast casting]
+good_for: Households with a debrid account wanting browser streaming
+not_for: Serving your own video files
+data_model: [User, CollectionEntry, PlaybackProgress, Playlist, PlaylistItem, AppSetting]
+auth: [email-password]
+external_services: ['RealDebrid or TorBox, unless AIOStreams']
+backing_services: []
+ui_languages: [en]
+size: {files: 316, loc: 37520, tokens: 620227}
+requires: [ruby 4.0, node 22, apt ffmpeg]
+setup: [bundle config set --local path vendor/bundle, bundle install, 'bin/rails db:prepare']
+build: bin/rails tailwindcss:build
+run: bin/rails server -p 3000
+test: bundle exec rspec
+port: 3000
+open: /users/sign_in
+env_required: [ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY, ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY, ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT]
+config_files: []
+structure:
+  - {path: config/routes.rb, role: HTTP routes}
+  - {path: app/controllers, role: Request handling for pages and streams}
+  - {path: app/models, role: 'Users, collections, playlists, progress'}
+  - {path: app/services/streams, role: 'Stream providers, ranking and resolving'}
+  - {path: app/services/media, role: 'Probing, transcoding, subtitles'}
+  - {path: app/services/parental_controls, role: Age rating checks}
+  - {path: app/javascript/controllers/video_player_controller.js, role: Main video player logic}
+  - {path: app/javascript/player, role: Player modules}
+  - {path: app/views, role: ERB pages}
+  - {path: db/schema.rb, role: Database schema}
+customize:
+  - {what: Colors and styles, where: app/assets/tailwind/application.css}
+  - {what: Logo mark, where: app/views/shared/_brand_mark.html.erb}
+  - {what: Sign-in and sign-up page shell, where: app/views/devise/shared/_auth_shell.html.erb}
+  - {what: 'Stream provider and API keys, in a .env copy', where: ".env.example"}
+  - {what: Age limit options and audio languages, where: app/models/user.rb}
+  - {what: Request rate limits, where: config/initializers/rack_attack.rb}
+  - {what: Database connection, where: config/database.yml}
+known_issues: [Sign-in page loads an image from images.unsplash.com, Sign-up is off unless ENABLE_SIGNUPS=true, 'Admin role is set with rails admin:promote']
+source: https://github.com/vitobotta/streamvault
+commit: fb26e9fe57e278461341f037109deb9a3d0ee514
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d19711a0623249b81c86037e825a1f00fc0fedce3fc74a3b8a0595e18723d208}
+copyright: Copyright (c) 2026 Vito Botta
+stars: 40
+last_upstream_commit: "2026-12-12"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,77 @@
+schema_version: 1
+id: tylerbuilds--x-manager
+name: X-Manager
+description: Self-hosted tool to schedule and track posts for up to three X (Twitter) accounts.
+category: social-network
+keywords: [twitter, tweet scheduler, social media, content calendar, auto posting]
+stack: [typescript, nextjs, react, sqlite]
+app_type: web
+features:
+  - text: Schedules and publishes posts and threads with images
+    evidence: [src/lib/scheduler-service.ts]
+  - text: CSV post import
+    evidence: [src/lib/csv-import.ts]
+  - text: Syncs mentions and DMs into an inbox
+    evidence: [src/app/api/engagement/inbox/sync/route.ts]
+  - text: Post analytics
+    evidence: [src/components/Analytics.tsx]
+  - text: Topic search on X
+    evidence: [src/lib/discovery-search.ts]
+  - text: Saved drafts
+    evidence: [src/components/DraftManager.tsx]
+  - text: Campaign tasks with approvals
+    evidence: [src/lib/task-executor.ts]
+  - text: Automation rules on events, schedules or keywords
+    evidence: [src/lib/automation-executor.ts]
+  - text: Background loop creates posts from recurring schedules
+    evidence: [src/instrumentation-node.ts, src/lib/recurring-processor.ts]
+  - text: API route for bots to publish posts
+    evidence: [src/app/api/bridge/openclaw/post/route.ts]
+not_included: [Networks other than X, Separate user logins and roles, Billing]
+good_for: One operator running a few X accounts, with bots posting by API
+not_for: Multi-user teams
+data_model: [scheduledPosts, xAccounts, draftPosts, engagementInbox, campaigns, automationRules]
+auth: [api-key]
+external_services: [X developer API]
+backing_services: []
+ui_languages: [en]
+size: {files: 201, loc: 31026, tokens: 463712}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: npm test
+port: 3999
+open: /
+env_required: [X_MANAGER_REQUIRE_AUTH]
+config_files: []
+structure:
+  - {path: src/app/page.tsx, role: Switches dashboard views and shows the admin token login}
+  - {path: src/components, role: Dashboard views and interface parts}
+  - {path: src/app/api, role: REST API routes}
+  - {path: src/lib, role: 'Schedulers, X API client and business logic'}
+  - {path: src/lib/db, role: Table definitions and SQLite setup}
+  - {path: src/middleware.ts, role: Admin token check and per-IP rate limit for /api/ requests}
+  - {path: src/instrumentation-node.ts, role: 'Starts schedulers, trackers and collectors at server start'}
+  - {path: scripts, role: 'CSV import, scheduler worker and service install scripts'}
+customize:
+  - {what: Sidebar logo and menu, where: src/components/layout/Sidebar.tsx}
+  - {what: Global styles, where: src/app/globals.css}
+  - {what: Number of account slots, where: src/lib/account-slots.ts}
+  - {what: Posting policy rules, where: src/lib/policy.ts}
+  - {what: Azure OpenAI tweet suggestions, where: src/lib/azureopenai.ts}
+  - {what: 'Bridge media host allowlist, set in a copy of env.example', where: env.example}
+known_issues: [Publishing needs internet, 'Accounts page text says up to two profiles, but feed code allows for account slot 3', 'Outside production, the API needs no login if X_MANAGER_ADMIN_TOKEN and X_MANAGER_REQUIRE_AUTH are unset']
+source: https://github.com/tylerbuilds/x-manager
+commit: "6a80a579f55276c50d0919ec7cdfc443d79b796e"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "628ecff1b3e78e7f3292cda4918d80ced38c230feaaaf900b0d370b956ea9ce5"}
+copyright: Copyright (c) 2025 dylee9
+stars: 23
+last_upstream_commit: "2026-12-15"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

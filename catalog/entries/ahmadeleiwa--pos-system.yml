@@ -1,0 +1,74 @@
+schema_version: 1
+id: ahmadeleiwa--pos-system
+name: EMMARKET
+description: Point-of-sale web front end for supermarket staff to manage carts, products, categories and units.
+category: pos
+keywords: [point of sale, cashier, checkout, supermarket, grocery, retail, till, shop]
+stack: [typescript, react, redux]
+app_type: web
+features:
+  - text: Product grid or list with search, category and unit filters
+    evidence: [src/Components/ProductList/index.tsx]
+  - text: Cart with quantities, note, discount, tax and total, sent to server
+    evidence: [src/Components/SingleCart/index.tsx]
+  - text: Add, edit and delete products with images
+    evidence: [src/Pages/ProductPage/index.tsx]
+  - text: Add, rename and delete categories
+    evidence: [src/Pages/CategoryPage/index.tsx]
+  - text: Units of measure with base unit and factor
+    evidence: [src/Pages/UnitOfMeasurePage/index.tsx]
+  - text: Checked cart list; admins add and delete users
+    evidence: [src/Pages/Dashboard/index.tsx]
+  - text: Four color themes
+    evidence: [src/context/Theme/Palettes.ts]
+not_included: [Backend server and database, Payment processing, Receipt printing, Barcode scanning, Stock levels, Saving open carts on reload]
+good_for: A supermarket POS front end to pair with its separate backend
+not_for: Those needing a self-contained POS that takes payments
+data_model: [Product, Category, UnitOfMeasure, Cart, User]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 87, loc: 4496, tokens: 47943}
+requires: [node 20]
+setup: [npm install]
+build: null
+run: npm start
+test: null
+port: 3000
+open: /
+env_required: [BROWSER]
+config_files: []
+structure:
+  - {path: src/Router.tsx, role: Page routes and guards}
+  - {path: src/Pages, role: 'Login, sales, product, category, unit and dashboard pages'}
+  - {path: src/Components, role: 'Product list, cart, navigation and form components'}
+  - {path: src/store, role: Redux actions and reducers}
+  - {path: src/services, role: API calls to the backend}
+  - {path: src/config/api.ts, role: Backend base URL and token header}
+  - {path: src/context, role: Theme and notification providers}
+  - {path: src/Guards, role: Cookie-based route guards}
+  - {path: src/type.d.ts, role: Entity types}
+customize:
+  - {what: Backend URL (some calls hard-code it instead), where: ".env"}
+  - {what: 'Cart total, tax and discount rules', where: src/Components/SingleCart/index.tsx}
+  - {what: New cart id (fixed value to replace), where: src/Components/CartTable/index.tsx}
+  - {what: Color themes, where: src/context/Theme/Palettes.ts}
+  - {what: Default theme, where: src/context/Theme/ThemeProvider.tsx}
+  - {what: Form validation rules, where: src/schema/index.ts}
+  - {what: Navigation menu, where: src/Components/Navbar/index.tsx}
+  - {what: Browser page title, where: public/index.html}
+known_issues: [Needs separate POS-Backend server; first admin is added by hand, 'New Cart always uses id 4, so carts collide', Unit update always targets the first unit, Cart total skips items hidden by cart search, 'localhost:5500 is hard-coded in places', Login token is sent inconsistently, Admin check only reads a browser cookie, "4 packages with critical vulnerabilities"]
+source: https://github.com/AhmadEleiwa/POS-System
+commit: b5dbf21a6d95823be2bffc7daf3880cfb6cef2ec
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9c6e6c6bed6d4af48e58d8430703de8ec8ac42d696839160ab0eb2d57cd9807a"}
+copyright: Copyright (c) 2023 Ahmad Ilawa
+stars: 44
+last_upstream_commit: "2025-12-06"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 6, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,63 @@
+schema_version: 1
+id: "7thsamurai--steganography"
+name: Image Steganography Tool
+description: Command-line tool that encrypts a file with a password and hides it inside an image.
+category: security-tool
+keywords: [steganography, hide file, secret, encrypt, photo, privacy, hidden message]
+stack: [c++, cmake]
+app_type: cli
+features:
+  - text: Encrypts a file with AES-256-CBC using a PBKDF2 key from a password
+    evidence: [src/main.cpp, src/aes.cpp]
+  - text: Hides the data in the lowest bits of pixels and saves a PNG
+    evidence: [src/image.cpp]
+  - text: Extracts and decrypts the hidden file and checks it with CRC32
+    evidence: [src/main.cpp]
+  - text: Rejects files that exceed the computed image capacity
+    evidence: [src/main.cpp]
+not_included: [Graphical interface, Option to choose the encoding level, Hiding several files at once, JPEG output, Compression of the hidden file]
+good_for: Learning or experimenting with hiding an encrypted file in an image.
+not_for: Protecting important secrets; the author calls it a proof of concept.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 42, loc: 22987, tokens: 352292}
+requires: [gcc 12, apt cmake]
+setup: [cmake -S . -B build -DCMAKE_BUILD_TYPE=Release]
+build: cmake --build build -j 4
+run: "./build/steganography --help"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.cpp, role: 'Command-line parsing, header format, encode and decode'}
+  - {path: src/image.cpp, role: 'Image loading, PNG saving and bit embedding'}
+  - {path: src/aes.cpp, role: Own AES-256-CBC implementation}
+  - {path: src/sha256.cpp, role: 'SHA-256, HMAC and PBKDF2'}
+  - {path: src/random.hpp, role: 'Random bytes on Linux, macOS and Windows'}
+  - {path: ext, role: 'Bundled argparse, stb and zlib'}
+  - {path: CMakeLists.txt, role: Build definition}
+customize:
+  - {what: Encoding level and key rounds (rounds affect old images), where: src/main.cpp}
+  - {what: 'Command names, options and messages', where: src/main.cpp}
+  - {what: Hidden data header and file name length, where: src/main.cpp}
+  - {what: Pixel embedding and output image format, where: src/image.cpp}
+  - {what: Source files and libraries in the build, where: CMakeLists.txt}
+known_issues: ['The random data position can overlap the header, so that image cannot be decoded.', 'Without -o, decode writes to the file name stored in the image, unchecked, and overwrites files.', Images under about 1500 pixels pass the size check and cause out-of-bounds writes., A typed password is shown on screen., A failed image save still exits with code 0., File names over 32 bytes are rejected.]
+source: https://github.com/7thSamurai/steganography
+commit: "7b80990571971e70cdc2046dc6908f37e5a7c57e"
+main_language: c++
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b1e56c0bb223a179343beeb0d8f1a0aa30a68183e29c22c32f30ed69a77d5817}
+copyright: Copyright (c) 2022 Zach Collins
+stars: 1089
+last_upstream_commit: "2026-10-29"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

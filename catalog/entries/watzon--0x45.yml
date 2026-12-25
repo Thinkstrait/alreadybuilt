@@ -1,0 +1,75 @@
+schema_version: 1
+id: watzon--0x45
+name: Paste69
+description: Self-hosted pastebin, file bin and link shortener with expiring uploads.
+category: snippet-pastebin
+keywords: [pastebin, file upload, share text, url shortener, short links, code snippets]
+stack: [go, fiber, gorm, sqlite, postgresql]
+app_type: web
+features:
+  - text: Text and file uploads by web page or API, with a secret delete link
+    evidence: [internal/server/services/paste.go]
+  - text: Syntax-highlighted, raw and download views
+    evidence: [internal/server/services/paste.go]
+  - text: URL shortening with click statistics
+    evidence: [internal/server/services/url.go]
+  - text: Size-based expiry and scheduled cleanup
+    evidence: [internal/server/services/cleanup.go]
+  - text: API keys issued after email verification
+    evidence: [internal/server/services/apikey.go]
+  - text: Local disk or S3 storage
+    evidence: [internal/storage/provider.go]
+  - text: Public statistics page
+    evidence: [internal/server/services/stats.go]
+not_included: [Password logins, Admin or moderation panel, Editing paste content, Password-protected pastes, Active rate limiting (code is unused)]
+good_for: Self-hosted sharing of text, files and links from curl
+not_for: Public hosting without first fixing access checks
+data_model: [Paste, Shortlink, APIKey, AnalyticsEvent]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 78, loc: 9310, tokens: 114160}
+requires: [go 1.23]
+setup: [go mod download]
+build: go build -o 0x45 .
+run: env 0X_DATABASE_DRIVER=sqlite 0X_DATABASE_NAME=paste69.db 0X_SERVER_BASE_URL=http://localhost:3000 0X_SERVER_RATE_LIMIT_PER_IP_BURST=50 ./0x45
+test: null
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: 'Entry point, logging and shutdown'}
+  - {path: internal/server/server.go, role: Server setup and routes}
+  - {path: internal/server/handlers, role: 'HTTP handlers for pages, pastes, links and keys'}
+  - {path: internal/server/services, role: 'Paste, link, key, stats and cleanup logic'}
+  - {path: internal/server/middleware, role: API key check and common middleware}
+  - {path: internal/models, role: Database models}
+  - {path: internal/storage, role: Local and S3 file storage}
+  - {path: internal/config/config.go, role: Settings loading}
+  - {path: views, role: Handlebars page and email templates}
+  - {path: public, role: 'CSS, JavaScript, fonts and images'}
+customize:
+  - {what: Home page text and links, where: views/index.hbs}
+  - {what: Page head and meta tags, where: views/partials/head.hbs}
+  - {what: Colors and layout styles, where: public/css/app.css}
+  - {what: 'Upload limits, retention, storage, database, SMTP', where: config.yaml}
+  - {what: Expiry calculation rules, where: internal/server/services/paste.go}
+  - {what: Routes and which ones need an API key, where: internal/server/server.go}
+  - {what: API documentation page, where: views/docs.hbs}
+  - {what: Verification email text, where: views/emails/verify_api_key.hbs}
+known_issues: ['Anyone can delete any paste via DELETE /p/:id', Expiry changes and link stats skip owner checks, Private pastes are viewable by anyone with the ID, Uploaded HTML or markdown can run scripts on the site, Upload by URL lets anyone make the server fetch addresses, 'API keys, needed to shorten URLs, require SMTP', "3 packages have critical vulnerabilities"]
+source: https://github.com/watzon/0x45
+commit: "70a9c3980980b3a8c7934e91ebd4454f0e793ea0"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c25001a0e9e92ce1176d7b274a798965fce957c97981b205a6431cce28405a39}
+copyright: Copyright (c) 2024 Watzon
+stars: 86
+last_upstream_commit: "2025-03-04"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 11, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

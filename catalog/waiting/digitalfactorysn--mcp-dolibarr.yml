@@ -1,0 +1,68 @@
+schema_version: 1
+id: digitalfactorysn--mcp-dolibarr
+name: MCP Dolibarr
+description: MCP server that lets AI assistants read and change Dolibarr ERP/CRM data such as invoices and quotes.
+category: developer-tool
+keywords: [erp, crm, invoicing, accounting, ai assistant, payroll]
+stack: [typescript, nodejs, express]
+app_type: api
+features:
+  - text: Runs over stdio, or over HTTP with a bearer token
+    evidence: [src/index.ts, src/http.ts]
+  - text: Tools for quotes and for customer and supplier orders
+    evidence: [src/tools/proposals.ts, src/tools/orders.ts]
+  - text: Reverses accounting entries and simulates VAT returns
+    evidence: [src/tools/accounting_advanced_ops.ts]
+  - text: Calculates Senegal payroll contributions and income tax
+    evidence: [src/tools/payroll_senegal.ts]
+  - text: Read-only mode, tool blocking and argument checks
+    evidence: [src/security/guard.ts]
+not_included: [Web or chat interface, Per-user Dolibarr sign-in; one API key serves every client, MCP resources and prompts, Multi-company entity selection]
+good_for: Connecting an AI assistant to an existing Dolibarr server, for French speakers
+not_for: Users without Dolibarr or needing stored payroll slips
+data_model: []
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [fr]
+size: {files: 65, loc: 12155, tokens: 207935}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: npm run start:http
+test: npm test
+port: 3000
+open: /health
+env_required: [DOLIBARR_URL, DOLIBARR_API_KEY, MCP_API_TOKEN, PORT]
+config_files: []
+structure:
+  - {path: src/server.ts, role: 'Tool registration, routing and result handling'}
+  - {path: src/index.ts, role: Stdio entry point}
+  - {path: src/http.ts, role: 'HTTP server with auth, sessions and rate limit'}
+  - {path: src/api.ts, role: Dolibarr REST client}
+  - {path: src/tools, role: Tool definitions and handlers by business area}
+  - {path: src/security, role: 'Argument checks, secret masking and audit log'}
+  - {path: src/utils/mutation.ts, role: 'In-memory idempotency and approvals, lock checks'}
+  - {path: tests, role: Automated tests}
+customize:
+  - {what: 'Dolibarr URL, API key and HTTP token, set in a .env copy', where: ".env.example"}
+  - {what: Add or remove tool groups, where: src/server.ts}
+  - {what: 'Payroll rates, tax bands and sample slips', where: src/tools/payroll_senegal.ts}
+  - {what: Which tools count as read-only or destructive, where: src/security/guard.ts}
+  - {what: 'HTTP hosts, origins, sessions and limits', where: src/http.ts}
+  - {what: Dolibarr requests and error messages, where: src/api.ts}
+  - {what: Container deployment settings, where: docker-compose.yml}
+known_issues: ['Payroll list, get, generate, validate and export return sample data and save nothing', 'Dictionary create, update and deactivate report success without calling Dolibarr', 'Numbering, PDF template lists and module dependency check return fixed data', Payroll calculation omits its configured work accident rate, 'Approval tokens go back to the calling agent, so no human is required', Bank account ID 1 is hardcoded as protected, "1 package has a critical vulnerability"]
+source: https://github.com/digitalfactorysn/mcp-dolibarr
+commit: a47af61f2da4a7f4fedd02e457d9e313a1f85518
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: deb11d8e0613d3a4cff62b37e6b0fee4dc5d9c1e4def9c6a21af11765954eb1e}
+copyright: Copyright (c) 2026 Digital Factory Senegal
+stars: 22
+last_upstream_commit: "2026-11-26"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,74 @@
+schema_version: 1
+id: persian-caesar--ticker-boy
+name: Ticker Boy
+description: Discord bot that gives server staff a support ticket system in private channels.
+category: helpdesk
+keywords: [ticket bot, support tickets, helpdesk, customer support, gaming server]
+stack: [javascript, nodejs, discord.js, quick.db]
+app_type: bot
+features:
+  - text: Private ticket channels opened by command, button or menu
+    evidence: [src/events/ticket/interactionCreate.js]
+  - text: Close, reopen, claim and delete tickets
+    evidence: [src/functions/ticket.js]
+  - text: Rename ticket channels
+    evidence: [src/commands/Ticket/rename.js]
+  - text: HTML transcript of a channel sent by DM
+    evidence: [src/commands/Ticket/transcript.js]
+  - text: Per-server settings command
+    evidence: [src/commands/Admin/settings.js]
+  - text: Slash and prefix commands with cooldowns
+    evidence: [src/events/message/messageCreate.js]
+  - text: Error reports to a Discord webhook
+    evidence: [src/functions/error.js]
+not_included: [Online payments, Auto-closing inactive tickets, Ticket priorities]
+good_for: Discord communities that want self-hosted support tickets
+not_for: Email or web help desks
+data_model: [tickets, menu_options, ticket_type, admin_roles, categories, modlog, ticket_claim]
+auth: [none]
+external_services: [Discord]
+backing_services: []
+ui_languages: [en, fa]
+size: {files: 56, loc: 4933, tokens: 113221}
+requires: [node 22]
+setup: [npm install]
+build: find index.js config.js src -name '*.js' -print0 | xargs -0 -n1 node --check
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: index.js, role: 'Entry point: client, handlers and login'}
+  - {path: config.js, role: Settings read from environment variables}
+  - {path: src/commands, role: 'Admin, Misc, Owner and Ticket commands'}
+  - {path: src/events, role: 'Handlers for messages, buttons, menus, modals and servers'}
+  - {path: src/functions/ticket.js, role: Core ticket actions}
+  - {path: src/functions/settingCollector.js, role: Interaction handling for server settings}
+  - {path: src/handlers, role: 'Loads database, events, dashboard and commands'}
+  - {path: src/locales, role: English and Persian texts}
+  - {path: src/storage, role: 'Colors, emotes, footer and info texts'}
+  - {path: src/dashboard, role: Placeholder Express page}
+customize:
+  - {what: 'Token, prefix, database and owners in a .env copy', where: example.env}
+  - {what: 'Bot status, invite links and support server defaults', where: config.js}
+  - {what: 'Footer, premium and update texts', where: src/storage/embed.json}
+  - {what: Embed colors, where: src/storage/colors.json}
+  - {what: Emojis, where: src/storage/emotes.json}
+  - {what: Ticket behavior and messages for ticket actions, where: src/functions/ticket.js}
+  - {what: Database drivers, where: src/handlers/2-database.js}
+known_issues: ['database_type must be set; json, sql and mysql need packages missing from package.json', ".env must define vip_roles, owners, whitelist_guilds", Adding members to a ticket fails on an undefined variable, Empty prefix lets plain messages run commands, dbset and serverlist read a missing config.owner and fail, Web dashboard is a test page with dead links, Default support IDs are the author's, Ticket messages are hard-coded English]
+source: https://github.com/Persian-Caesar/Ticker-Boy
+commit: "159f7ae6ea91362d89c050d5a87b6038cdbe272a"
+main_language: javascript
+license: BSD-3-Clause
+license_files:
+  - {path: LICENSE, sha256: "988d43899e4374df68fdde92414efb09d7f009ab68fabc189e68e225489c4309"}
+copyright: Copyright (c) 2021-2025, Sobhan-SRZA (mr.sinre) & Persian Caesar
+stars: 75
+last_upstream_commit: "2025-10-20"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,79 @@
+schema_version: 1
+id: namanvashistha--foodly
+name: Foodly
+description: Food ordering and delivery site with separate screens for customers, restaurants, riders and support agents.
+category: restaurant
+keywords: [food delivery, takeaway, meal order, rider, courier]
+stack: [php, mariadb, javascript, jquery, leaflet]
+app_type: web
+features:
+  - text: Sign-up and login for four roles
+    evidence: [index.php]
+  - text: Cart with coupons, GST and a 20 km limit
+    evidence: [restaurant_menu.php]
+  - text: Order tracking with map and delivery code
+    evidence: [order_status.php]
+  - text: Restaurants add or delete dishes, accept orders
+    evidence: [restaurant_home.php]
+  - text: Riders confirm delivery with a code
+    evidence: [rider_home.php]
+  - text: Support chat with ticket inbox
+    evidence: [support_home.php]
+  - text: Ratings for delivered orders
+    evidence: [submit_rating.php]
+  - text: Surplus food donation board
+    evidence: [food_donation.php]
+not_included: [Online payments, Editing dishes, Dish photo uploads, Password reset, Email or SMS notices]
+good_for: A demo or prototype of a food delivery flow with several roles
+not_for: Live business use without security and payment work
+data_model: [users, restaurants, riders, support, menu, orders, chat_support, ratings, donate]
+auth: [email-password]
+external_services: []
+backing_services: [mariadb]
+ui_languages: [en]
+size: {files: 50, loc: 4833, tokens: 82312}
+requires: [php 8.2, composer, php extensions mysqli, apt default-mysql-client]
+setup: [mariadb -h 127.0.0.1 -u app -papp app < setup.sql]
+build: null
+run: php -S 0.0.0.0:8000
+test: null
+port: 8000
+open: /
+env_required: [DB_HOST, DB_USER, DB_PASS, DB_NAME]
+config_files: []
+structure:
+  - {path: index.php, role: 'Landing page, customer login and sign-up'}
+  - {path: home.php, role: Restaurant list and customer location}
+  - {path: restaurant_menu.php, role: 'Menu, cart and checkout'}
+  - {path: send_order.php, role: Saves orders and assigns the nearest rider}
+  - {path: restaurant_home.php, role: Restaurant dashboard}
+  - {path: rider_home.php, role: Rider dashboard}
+  - {path: support_home.php, role: Support ticket desk}
+  - {path: auth_lib.php, role: Login and password helpers}
+  - {path: geo.php, role: 'Distance, delivery radius and location offset'}
+  - {path: tick.php, role: Demo order simulation on timers}
+  - {path: setup.sql, role: Database schema and demo data}
+  - {path: css, role: Stylesheets}
+customize:
+  - {what: Coupon codes and GST rate, where: restaurant_menu.php}
+  - {what: 'Delivery radius, travel time and location offset', where: geo.php}
+  - {what: Automatic order timers, where: tick.php}
+  - {what: Colors and design tokens, where: css/theme.css}
+  - {what: 'Demo restaurants, menus and accounts', where: setup.sql}
+  - {what: Landing page texts and branding, where: index.php}
+  - {what: 'Database passwords, set in a copy of .env.example', where: ".env.example"}
+  - {what: Public domain and proxy network, where: docker-compose.yml}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', 'SQL injection in restaurant, rider, menu and donation pages', Timers in tick.php accept and deliver orders without the code, Restaurant positions are shifted to surround the customer, Order total and delivery code come from the browser, Order actions do not check ownership, 'Seed accounts have known passwords, like admin/admin', 'Maps, address lookup and jQuery need internet']
+source: https://github.com/namanvashistha/foodly
+commit: a6830b6ca405b401428698497b796a20bdbe9393
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "3bd4bea1ec51f66d2f296cf0df031934ba69c3f346566e99e1c5e7d7f6edb926"}
+copyright: Copyright (c) 2018 Naman Vashistha
+stars: 34
+last_upstream_commit: "2026-08-13"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

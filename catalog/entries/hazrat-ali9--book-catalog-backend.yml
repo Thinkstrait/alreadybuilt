@@ -1,0 +1,70 @@
+schema_version: 1
+id: hazrat-ali9--book-catalog-backend
+name: Book Catalog API
+description: REST API for a book shop where admins manage books and categories and customers place orders.
+category: ecommerce
+keywords: [books, bookstore, bookshop, library, orders]
+stack: [typescript, nodejs, express, prisma, postgresql]
+app_type: api
+features:
+  - text: Email and password sign-up and sign-in with a JWT
+    evidence: [src/app/modules/auth/auth.service.ts]
+  - text: Public book viewing; admins add, edit and delete
+    evidence: [src/app/modules/books/books.routes.ts]
+  - text: Book search, price and category filters, sorting, paging
+    evidence: [src/app/modules/books/books.service.ts]
+  - text: Public category viewing; admins add, edit, delete
+    evidence: [src/app/modules/categories/categories.routes.ts]
+  - text: Customers order books and see own orders; admins see all
+    evidence: [src/app/modules/orders/orders.service.ts]
+  - text: Admin user management and own profile view
+    evidence: [src/app/modules/users/users.route.ts, src/app/modules/profile/profile.service.ts]
+not_included: [Web interface, Online payments, Review and rating endpoints (table only), Order status changes, Stock tracking, Book lending and returns]
+good_for: A backend starting point for a small online bookshop or book catalog.
+not_for: Those needing a ready website or a lending library.
+data_model: [User, Category, Book, Order, OrderedBook]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 53, loc: 1501, tokens: 15650}
+requires: [node 20]
+setup: [npm ci, npx prisma migrate deploy]
+build: null
+run: npm start
+test: null
+port: 5000
+open: /api/v1/books
+env_required: [DATABASE_URL, PORT, NODE_ENV, BCRYPT_SALT_ROUNDS, JWT_SECRET, JWT_EXPIRES_IN, JWT_REFRESH_SECRET, JWT_REFRESH_EXPIRES_IN]
+config_files: []
+structure:
+  - {path: src/server.ts, role: Starts the HTTP server}
+  - {path: src/app.ts, role: 'Express setup, CORS, API prefix and 404 reply'}
+  - {path: src/app/routes/index.ts, role: Mounts the module routes}
+  - {path: src/app/modules, role: 'Routes, controllers, services and validation per resource'}
+  - {path: src/app/middlewares, role: 'Token and role check, validation, error handler'}
+  - {path: prisma/schema.prisma, role: Database models}
+  - {path: prisma/migrations, role: SQL migrations}
+  - {path: src/config/index.ts, role: Reads environment variables}
+customize:
+  - {what: Database tables and fields, where: prisma/schema.prisma}
+  - {what: 'Sign-up rules, including who may become admin', where: src/app/modules/auth/auth.validation.ts}
+  - {what: Book input rules, where: src/app/modules/books/books.validation.ts}
+  - {what: Searchable and filterable book fields, where: src/app/modules/books/books.constant.ts}
+  - {what: Order rules and starting status, where: src/app/modules/orders/orders.service.ts}
+  - {what: Default page size, where: src/helpers/paginationHelper.ts}
+  - {what: CORS and API path prefix, where: src/app.ts}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Anyone can sign up as admin by sending that role, Admin edit of a user saves a new password unhashed, Token goes in Authorization header without Bearer, Order input is not validated, "2 packages with critical vulnerabilities"]
+source: https://github.com/Hazrat-Ali9/Book-Catalog-Backend
+commit: "6ee6ab58080e4d04c58fa96a6ea58457b4d6120f"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENCE, sha256: "7f82ba00c5ce3ee2b54fb21cfed996938931c2994b960a1fa5fad53f45b589a8"}
+copyright: Copyright (c) Hazrat Ali
+stars: 92
+last_upstream_commit: "2025-09-01"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

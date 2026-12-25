@@ -1,0 +1,79 @@
+schema_version: 1
+id: surveyjs--surveyjs-nextjs
+name: surveyjs-nextjs
+description: SurveyJS form examples with a Next.js and SQLite backend, for developers.
+category: forms-surveys
+keywords: [survey, form builder, questionnaire, feedback, online forms]
+stack: [typescript, nextjs, react, surveyjs, sqlite]
+app_type: web
+features:
+  - text: Saves form answers to SQLite
+    evidence: [src/server/routes/save-response.ts]
+  - text: Resumes partly filled forms
+    evidence: [src/server/routes/resume-progress.ts]
+  - text: Dashboard of response charts
+    evidence: [src/app/examples/dashboard/client.tsx]
+  - text: Form editor that saves form definitions
+    evidence: [src/server/routes/creator-load-save.ts]
+  - text: Adds, edits and deletes order records
+    evidence: [src/server/routes/records-edit.ts]
+  - text: Stores uploaded files
+    evidence: [src/server/routes/store-files.ts]
+  - text: Generates PDFs on the server
+    evidence: [src/server/routes/server-pdf.ts]
+  - text: Reads scanned paper forms with AI
+    evidence: [src/server/routes/extract-from-paper.ts]
+  - text: Live shared form filling and editing
+    evidence: [src/server/relay/fill-relay.ts, src/server/relay/edit-relay.ts]
+  - text: Translates form texts with AI
+    evidence: [src/server/routes/ai-translation.ts]
+not_included: [Real user sign-in, Screen to list or create forms, Email notifications]
+good_for: Developers adding SurveyJS forms to a Next.js app
+not_for: A ready-made form service; serverless hosting
+data_model: [forms, responses, progress, files, orders, claims, users, variable_presets]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 239, loc: 17666, tokens: 380171}
+requires: [node 26]
+setup: [npm ci, npm run setup]
+build: npm run build
+run: npm start
+test: npm test
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server.ts, role: 'Custom server: Next.js and WebSocket relays on one port'}
+  - {path: src/app/examples, role: Example pages and their client components}
+  - {path: src/app/api, role: API route files}
+  - {path: src/server/routes, role: Handler logic for each example}
+  - {path: src/server/integration, role: 'HTTP, records, AI and SurveyJS helpers'}
+  - {path: src/server/relay, role: Live fill and edit rooms}
+  - {path: src/server/demo, role: 'Demo-only users, visitor sandboxes and page data'}
+  - {path: shared, role: 'Form definitions, seed data, browser tests and static UI files'}
+  - {path: surveyjs-integration.json, role: List of examples shown in the catalog}
+customize:
+  - {what: User sign-in and permission checks, where: src/server/auth.ts}
+  - {what: Database tables and seeding, where: src/server/seed.ts}
+  - {what: Seeded form definitions, where: shared/definitions}
+  - {what: 'Validation, linting, AI model and demo switches', where: settings.env}
+  - {what: 'License and AI keys, set in a .env copy', where: ".env.example"}
+  - {what: Landing page texts and sections, where: src/app/page.tsx}
+  - {what: Page header and branding, where: src/components/example/site-header.tsx}
+known_issues: [Sign-in is a demo cookie; no real access control, 'Creator, Dashboard and PDF packages are commercially licensed', Translation and OpenAI or Anthropic extraction need your own key; Ollama extraction needs none]
+source: https://github.com/surveyjs/surveyjs-nextjs
+commit: a732a3aff09c90fabe3f81d223a6e9726aa2e491
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "356a3beba2c1277a63d20da80b2dcd0903da065a2335cdcc8df48e5b6f8f4a16"}
+copyright: Copyright (c) 2015-2026 Devsoft Baltic OÜ - https://surveyjs.io/
+stars: 44
+last_upstream_commit: "2026-12-10"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,76 @@
+schema_version: 1
+id: deep-project--moss
+name: Moss
+description: Self-hosted CMS for publishing an article website, managed by one administrator in a web panel.
+category: blog-cms
+keywords: [cms, blog, website, articles, news site, seo]
+stack: [go, fiber, vuejs, sqlite, mysql, postgresql]
+app_type: web
+features:
+  - text: Articles, nested categories and tags
+    evidence: [main/api/web/router/admin.go]
+  - text: Themed public pages
+    evidence: [main/application/service/render.go]
+  - text: XML and TXT sitemaps
+    evidence: [main/application/service/sitemap.go]
+  - text: Uploads to local, S3, OSS, COS, B2, FTP
+    evidence: [main/infrastructure/persistent/storage/facade/facade.go]
+  - text: 'Plugins: slugs, HTML cleanup, Baidu/Bing push'
+    evidence: [main/startup/startup.go]
+  - text: Link list with backlink checks
+    evidence: [main/plugins/DetectLinks.go]
+  - text: Queue of posts to publish later
+    evidence: [main/plugins/PostStore.go]
+  - text: Optional Badger, Redis or Memcached cache
+    evidence: [main/infrastructure/support/cache/cache.go]
+not_included: [Multiple user accounts or roles, Visitor comments, Public site search, Article draft status]
+good_for: A content or SEO-focused site run by one person on their own server.
+not_for: Teams of authors, or sites needing member accounts or comments.
+data_model: [Article, Category, Tag, Link, Store, Mapping]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, zh-CN, zh-TW, ja, ko, de, es, fr, it, pt-BR, id, th]
+size: {files: 359, loc: 22900, tokens: 329259}
+requires: [go 1.23]
+setup: [cd main && go mod download]
+build: cd main && go build -o ../moss ./cmd/web
+run: "./moss -a :3000"
+test: null
+port: 3000
+open: /admin
+env_required: []
+config_files: []
+structure:
+  - {path: main/cmd/web/main.go, role: Program entry point}
+  - {path: main/api/web, role: 'Routes, controllers and middleware'}
+  - {path: main/application/service, role: 'Page rendering, sitemap and other app services'}
+  - {path: main/domain, role: 'Entities, settings, core services and repositories'}
+  - {path: main/infrastructure, role: 'Database, storage, cache and template engine'}
+  - {path: main/plugins, role: Built-in plugins}
+  - {path: main/resources, role: Embedded admin build and default theme}
+  - {path: admin/src, role: Source of the Vue admin panel}
+  - {path: theme/germ, role: Style sources for the default theme}
+customize:
+  - {what: Public page layout and texts, where: main/resources/themes/germ/template}
+  - {what: Default theme styles, where: theme/germ/css/style.css}
+  - {what: 'Default footer, robots.txt and list sizes', where: main/domain/config/entity/template.go}
+  - {what: Default URL rules, where: main/domain/config/entity/router.go}
+  - {what: Article fields, where: main/domain/core/entity/article.go}
+  - {what: Default database type and connection string, where: main/infrastructure/general/conf/conf.go}
+  - {what: Which plugins are loaded, where: main/startup/startup.go}
+  - {what: Admin panel texts, where: admin/src/locale/lang}
+known_issues: ['Until an admin exists, anyone can create one in the first 10 minutes after start.', Image plugin passes its referer rules as the proxy URL; its proxy setting is unused., "3 Go packages have critical vulnerabilities.", Admin page loads a script from sdk.51.la.]
+source: https://github.com/deep-project/moss
+commit: d1bece358fde6536a60648c6ffb6bda47c15089a
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5095144ac9c99aaf2f81e5a212d9ad81cf149de0f4fff27b729bd11c4f296a95"}
+copyright: Copyright (c) 2023 anonym
+stars: 264
+last_upstream_commit: "2026-10-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 10, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,70 @@
+schema_version: 1
+id: vincenzo-afk--proctored-mcq-exam-platform
+name: ExamProctor Pro
+description: Multiple-choice exams with webcam snapshots and certificates, stored in the browser, for training demos.
+category: quiz
+keywords: [exam, test, mcq, certificate, training, proctoring, assessment]
+stack: [javascript, html, css]
+app_type: web
+features:
+  - text: Username and password registration and login
+    evidence: [script.js]
+  - text: Admin manages modules and passing score, and resets user progress
+    evidence: [script.js]
+  - text: Excel question import with four options and an explanation
+    evidence: [script.js]
+  - text: Shuffled questions and options; wrong answers are retried, not scored
+    evidence: [script.js]
+  - text: Exam requires a webcam and takes up to three snapshots
+    evidence: [script.js]
+  - text: Modules unlock in order; a failed module stays closed until reset
+    evidence: [script.js]
+  - text: Answer summary and PDF result report
+    evidence: [script.js]
+  - text: Certificates with editable wording; PNG, PDF and print
+    evidence: [script.js]
+not_included: [Server backend or shared database, Exam time limit, Tab-switch detection, Screen for viewing proctoring photos, Question editor in the interface, Password reset]
+good_for: Single-computer demos of a quiz with certificates
+not_for: Real or confidential exams, or learners on separate devices
+data_model: [users, globalModules, moduleProgress, certConfig]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 4, loc: 1696, tokens: 27052}
+requires: [python 3.12]
+setup: []
+build: null
+run: python3 -m http.server 8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Screens, forms, certificate layout and library script tags'}
+  - {path: script.js, role: 'Accounts, modules, exam, camera, results and exports'}
+  - {path: style.css, role: 'Light and dark themes, mobile layout and print styles'}
+  - {path: supabase_schema.sql, role: Database schema that the app does not use}
+customize:
+  - {what: 'Screen texts, exam rules and header name', where: index.html}
+  - {what: Colors and themes, where: style.css}
+  - {what: Default admin account and starting modules, where: script.js}
+  - {what: Excel columns and which option is correct, where: script.js}
+  - {what: Number and timing of webcam snapshots, where: script.js}
+  - {what: 'Certificate layout, logo and seal', where: index.html}
+  - {what: 'Browser storage, to replace with a backend', where: script.js}
+known_issues: ['Data stays in one browser, so shared links do not carry questions to other devices', Default login admin / admin123; passwords are stored in plain text, Exam rules wrongly say photos go to a database and are deleted after 7 days, 'Names, titles and questions are inserted as unescaped HTML', Needs internet for CDN libraries and the QR code image]
+source: https://github.com/vincenzo-afk/Proctored-MCQ-Exam-Platform
+commit: "263344a6cb8d35fae3a2e8ac79b1e86e40913f1e"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ddf9725976f321a5011723ccbfba107f4fc5864154bbf85fb1b65e78d0a26837}
+copyright: Copyright (c) 2026 BHARANI KUMAR S
+stars: 37
+last_upstream_commit: "2026-08-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,73 @@
+schema_version: 1
+id: diendh--zca-bridge
+name: ZaloCRM Bridge
+description: Self-hosted bridge that syncs Zalo chats both ways with a Chatwoot helpdesk.
+category: helpdesk
+keywords: [zalo, chatwoot, helpdesk, customer support, live chat, vietnam, shared inbox]
+stack: [typescript, nodejs, fastify, postgresql]
+app_type: web
+features:
+  - text: Relays messages both ways between Zalo and Chatwoot
+    evidence: [src/handlers/inbound.ts, src/handlers/outbound.ts]
+  - text: QR login and auto-reconnect for personal accounts
+    evidence: [src/zalo/qrLoginService.ts]
+  - text: Official Account connection by OAuth and webhook
+    evidence: [src/zalo-oa/oauthRoute.ts]
+  - text: Database job queue with retries and dead-letter
+    evidence: [src/worker/worker.ts]
+  - text: Per-account proxy for personal accounts
+    evidence: [src/admin/proxyRoutes.ts]
+  - text: Telegram and webhook alerts
+    evidence: [src/alerting/dispatcher.ts]
+  - text: Admin page for accounts, settings and logs
+    evidence: [src/admin/public/admin.js]
+not_included: [English admin interface, Bulk broadcast messages, Recalls or reactions sent from Chatwoot]
+good_for: Chatwoot users adding Zalo as a support channel
+not_for: Teams without a Chatwoot server
+data_model: [zalo_accounts, zalo_conversations, zalo_sessions, message_map, job_queue, proxies, oa_tokens]
+auth: [email-password]
+external_services: [Zalo]
+backing_services: [postgresql]
+ui_languages: [vi]
+size: {files: 181, loc: 11112, tokens: 209059}
+requires: [node 24]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: null
+port: 4000
+open: /admin/
+env_required: [DATABASE_URL, CHATWOOT_BASE_URL, CREDENTIALS_KEY, PUBLIC_BASE_URL, PORT, MEDIA_ARCHIVE_ROOT]
+config_files: []
+structure:
+  - {path: src/main.ts, role: 'Startup and wiring of routes, worker and sessions'}
+  - {path: src/handlers, role: Inbound and outbound message flow}
+  - {path: src/zalo, role: 'Personal Zalo sessions, QR login, reconnect'}
+  - {path: src/zalo-oa, role: 'Official Account API, webhook and backfill'}
+  - {path: src/chatwoot, role: Chatwoot API clients and webhook}
+  - {path: src/admin, role: Admin API and static admin page}
+  - {path: src/store, role: Database repositories and SQL migrations}
+  - {path: src/pro/rbac, role: Admin users and permissions}
+  - {path: src/alerting, role: Telegram and webhook alerts}
+customize:
+  - {what: 'Admin page title, branding and layout', where: src/admin/public/index.html}
+  - {what: 'Server values, set in a .env copy of this file', where: ".env.example"}
+  - {what: Zalo app message prefix and group fallback name, where: src/handlers/inbound.ts}
+  - {what: Failure notes shown to agents, where: src/handlers/outboundNotes.ts}
+  - {what: Message to customers for files too large to send, where: src/handlers/outbound.ts}
+  - {what: Database schema, where: src/store/migrations}
+  - {what: Permission list for admin users, where: src/pro/rbac/permissions.ts}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Zalo may ban personal accounts: zca-js is unofficial.', Chatwoot webhook is open unless WEBHOOK_SECRET is set., npm run build does not copy SQL or admin files to dist.]
+source: https://github.com/diendh/zca-bridge
+commit: "1d7fd5946711ab44ef4427561c872ae0ae7e2248"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: null
+stars: 133
+last_upstream_commit: "2026-09-23"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

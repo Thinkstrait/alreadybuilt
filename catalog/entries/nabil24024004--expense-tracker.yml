@@ -1,0 +1,66 @@
+schema_version: 1
+id: nabil24024004--expense-tracker
+name: Expense Tracker
+description: Offline budget and expense tracker for one person, on Android and desktop.
+category: expense-tracking
+keywords: [budget, spending, money, bills, debts]
+stack: [kotlin, room, electron, react]
+app_type: mobile
+features:
+  - text: Income and expense log with categories, tags and amount math
+    evidence: [desktop/src/components/modals/AddExpenseModal.tsx]
+  - text: Accounts, transfers, budget limit and debts
+    evidence: [desktop/src/context/AppContext.tsx]
+  - text: Planned bills; Android posts due income
+    evidence: [app/src/main/java/com/neosparkx/expensetracker/MainViewModel.kt]
+  - text: Android Excel export and import
+    evidence: [app/src/main/java/com/neosparkx/expensetracker/data/ExcelHelper.kt]
+  - text: Desktop JSON backup, CSV and PDF export
+    evidence: [desktop/src/utils/exportImport.ts]
+not_included: [Cloud sync, Bank connections, Backdating on Android, Currency conversion, Receipt photos]
+good_for: One person tracking money on their own device, offline
+not_for: Shared or business books, or syncing across devices
+data_model: [Expense, Account, DebtDue, PlannedTransaction]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 93, loc: 22197, tokens: 382761}
+requires: [node 24]
+setup: [cd desktop && npm ci]
+build: null
+run: cd desktop && npx vite --host 0.0.0.0 --port 5173
+test: null
+port: 5173
+open: /
+env_required: [ELECTRON_SKIP_BINARY_DOWNLOAD]
+config_files: []
+structure:
+  - {path: app/src/main/java/com/neosparkx/expensetracker/MainViewModel.kt, role: Android state and business rules}
+  - {path: app/src/main/java/com/neosparkx/expensetracker/data, role: 'Room entities, DAOs, export helpers'}
+  - {path: app/src/main/java/com/neosparkx/expensetracker/ui/screens, role: Compose screens; HomeScreen.kt is very large}
+  - {path: desktop/src/context/AppContext.tsx, role: 'Desktop state, rules and local storage'}
+  - {path: desktop/src/components, role: Desktop screens and dialogs}
+customize:
+  - {what: Android app name, where: app/src/main/res/values/strings.xml}
+  - {what: Android colors, where: app/src/main/java/com/neosparkx/expensetracker/ui/theme/Color.kt}
+  - {what: Android default budget and user name, where: app/src/main/java/com/neosparkx/expensetracker/MainViewModel.kt}
+  - {what: Android app ID and version, where: app/build.gradle.kts}
+  - {what: Android database schema, where: app/src/main/java/com/neosparkx/expensetracker/data/AppDatabase.kt}
+  - {what: Desktop default currency and budget, where: desktop/src/context/AppContext.tsx}
+  - {what: Desktop styles, where: desktop/src/index.css}
+  - {what: Desktop product name and installer, where: desktop/package.json}
+known_issues: [Desktop turns a $ currency back into ৳ on restart, Desktop custom categories are not saved, Desktop PIN is stored as plain text, Desktop PDF totals count transfers as income and spending, Android alerts always show ৳, Android release build needs your own keystore]
+source: https://github.com/nabil24024004/expense-tracker
+commit: fa53b3725f5a230730cfa227ca16546296aeb94b
+main_language: kotlin
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "21bf472b38eb45bd8062ef02f7d7de922cc501419b66d32f3e442eb0c346507f"}
+copyright: Copyright 2026 Azwad
+stars: 28
+last_upstream_commit: "2026-10-20"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,71 @@
+schema_version: 1
+id: punitsnaik--tidylink
+name: TidyLink
+description: Android app that saves shared links for search, with optional AI categories.
+category: bookmark-manager
+keywords: [bookmarks, save links, read later, link saver, organizer, reading list, favorites]
+stack: [kotlin, android, jetpack-compose, room]
+app_type: mobile
+features:
+  - text: Saves links from the share sheet
+    evidence: [app/src/main/java/dev/punit/tidylink/ShareReceiverActivity.kt]
+  - text: Fetches title, description, image
+    evidence: [app/src/main/java/dev/punit/tidylink/data/scraper/LinkScraperService.kt]
+  - text: AI category and summary with own key
+    evidence: [app/src/main/java/dev/punit/tidylink/data/ai/AiCategorizationService.kt]
+  - text: Full-text search, filter and sort
+    evidence: [app/src/main/java/dev/punit/tidylink/data/local/LinkQueryBuilder.kt]
+  - text: Bookmark HTML import, JSON export
+    evidence: [app/src/main/java/dev/punit/tidylink/data/repository/LinkRepository.kt]
+  - text: Duplicate merge and 90-day trash
+    evidence: [app/src/main/java/dev/punit/tidylink/data/repository/LinkRepository.kt]
+  - text: QR-paired sync with desktop app
+    evidence: [app/src/main/java/dev/punit/tidylink/sync/SyncClient.kt]
+not_included: [User accounts or cloud sync, iOS or web app, Tags on links, Saved offline page copies]
+good_for: A private on-device library of saved links
+not_for: Teams, accounts or iOS users
+data_model: [LinkEntity, TrashedLinkEntity, PeerEntity]
+auth: [none]
+external_services: [LLM API key (optional)]
+backing_services: []
+ui_languages: [en]
+size: {files: 157, loc: 20553, tokens: 345656}
+requires: [android sdk 35, apt openjdk-21-jdk-headless]
+setup: []
+build: "./gradlew assembleDebug"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/main/java/dev/punit/tidylink, role: Android app source}
+  - {path: app/src/main/java/dev/punit/tidylink/data/repository/LinkRepository.kt, role: 'Core link saving, enrichment, import and trash logic'}
+  - {path: app/src/main/java/dev/punit/tidylink/data/local, role: 'Room entities, DAOs and migrations'}
+  - {path: app/src/main/java/dev/punit/tidylink/ui, role: Compose screens and view model}
+  - {path: app/src/main/java/dev/punit/tidylink/data/work, role: Background workers}
+  - {path: app/src/main/java/dev/punit/tidylink/sync, role: Phone side of device sync}
+  - {path: desktop, role: Separate Gradle build for the desktop companion app}
+customize:
+  - {what: App name and interface texts, where: app/src/main/res/values/strings.xml}
+  - {what: Theme colors, where: app/src/main/java/dev/punit/tidylink/ui/theme/Color.kt}
+  - {what: Launcher icon foreground, where: app/src/main/res/drawable/ic_launcher_foreground.xml}
+  - {what: 'Application id, version and signing', where: app/build.gradle.kts}
+  - {what: Release source for in-app updates, where: app/src/main/java/dev/punit/tidylink/data/update/UpdateChecker.kt}
+  - {what: AI categorization and prompts, where: app/src/main/java/dev/punit/tidylink/data/ai/AiCategorizationService.kt}
+  - {what: URL cleanup rules for duplicates, where: app/src/main/java/dev/punit/tidylink/data/UrlCanonicalizer.kt}
+known_issues: [In-app updater uses the original project's GitHub releases]
+source: https://github.com/punitsnaik/TidyLink
+commit: "607b58c3a1637af73816de0a92ea294db3475e2d"
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7190060be6d12b1206e7ecb00a270dba29509180a630e17cee90081b7650fcfa"}
+copyright: Copyright (c) 2026 Punit Naik
+stars: 27
+last_upstream_commit: "2026-10-11"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

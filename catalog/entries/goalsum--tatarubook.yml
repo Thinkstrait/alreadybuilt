@@ -1,0 +1,67 @@
+schema_version: 1
+id: goalsum--tatarubook
+name: TataruBook
+description: Command-line bookkeeping tool for individuals that tracks accounts, assets and investment returns.
+category: personal-finance
+keywords: [bookkeeping, ledger, net worth, investments, expenses, income, stocks]
+stack: [python, sqlite]
+app_type: cli
+features:
+  - text: Records transfers between accounts in currencies, stocks or other assets
+    evidence: [tatarubook.py]
+  - text: Imports CSV files or inserts rows, finding accounts and assets by name
+    evidence: [tatarubook.py]
+  - text: Pastes rows copied from Excel through the Windows clipboard
+    evidence: [tatarubook.py]
+  - text: SQL views report balances, market value, income, expenses and daily net worth
+    evidence: [tatarubook.py]
+  - text: Calculates returns for the portfolio, share holdings and interest accounts
+    evidence: [tatarubook.py]
+  - text: Checks data consistency after changes, including missing prices
+    evidence: [tatarubook.py]
+  - text: Exports tables and report views to CSV files
+    evidence: [tatarubook.py]
+not_included: [Graphical interface, Charts, Automatic price or exchange rate download, Budgets, Recurring transactions]
+good_for: People at ease with a terminal who want a personal ledger with investment returns in one SQLite file.
+not_for: Users wanting a graphical or mobile app, or business invoicing and tax work.
+data_model: [asset_types, standard_asset, accounts, interest_accounts, postings, posting_extras, prices, start_date, end_date]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 16, loc: 42633, tokens: 571747}
+requires: [python 3.12]
+setup: []
+build: null
+run: python3 tatarubook.py -h
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: tatarubook.py, role: 'Whole program: database schema, report views and commands'}
+  - {path: shell, role: Batch scripts for the Windows right-click menu}
+  - {path: shell/reg.bat, role: Adds the menu entries to the Windows registry}
+  - {path: install.bat, role: Runs reg.bat as administrator}
+  - {path: docs, role: 'Documentation site in English, Chinese and Japanese'}
+customize:
+  - {what: Tables and report views (SQL_CREATE_COMMANDS), where: tatarubook.py}
+  - {what: 'Commands, options and help texts', where: tatarubook.py}
+  - {what: Name lookup and combined insert rules, where: tatarubook.py}
+  - {what: Windows menu entries and labels, where: shell/reg.bat}
+  - {what: Documentation site settings, where: docs/_config.yml}
+known_issues: [The paste command and menu scripts work only on Windows, 'Menu scripts call tatarubook.exe, which is not in the repository', KaTeX files in docs include parts under OFL-1.1]
+source: https://github.com/Goalsum/TataruBook
+commit: "95227c2e01a8d32ebb1942fec000f9478b036c91"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7a3accb4f93cdafbe0b3ffd39319021bdadaa153b65b4828bc89e5dab38e2f4d"}
+copyright: Copyright (c) 2023 Goalsum
+stars: 47
+last_upstream_commit: "2025-08-12"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

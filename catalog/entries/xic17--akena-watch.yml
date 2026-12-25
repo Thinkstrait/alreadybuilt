@@ -1,0 +1,74 @@
+schema_version: 1
+id: xic17--akena-watch
+name: Akena Watch
+description: Monitor that checks websites, ports and DNS names and alerts users when they go down.
+category: uptime-monitoring
+keywords: [uptime, downtime alerts, website monitor, status page, ssl expiry, domain expiry]
+stack: [go, sqlite, javascript]
+app_type: web
+features:
+  - text: HTTP, TCP and DNS checks with a per-monitor interval and retries
+    evidence: [internal/monitor/check.go, internal/monitor/scheduler.go]
+  - text: Alerts by webhook, Telegram or SMTP email, with a channel test
+    evidence: [internal/notifier/notifier.go]
+  - text: Alerts for slow responses and expiring certificates or domains
+    evidence: [internal/monitor/scheduler.go]
+  - text: Weekly maintenance window that silences alerts
+    evidence: [internal/store/monitors.go]
+  - text: Public status page per user
+    evidence: [internal/server/handlers_status.go]
+  - text: Admin and collaborator roles, monitor sharing and groups
+    evidence: [internal/server/handlers_users.go]
+  - text: Tools for ping, HTTP, TLS, port scan, whois and DNS
+    evidence: [internal/server/server.go]
+not_included: [Password change or reset, Two-factor login, Incident posts on the status page, Data export]
+good_for: Small teams that want a self-hosted uptime monitor shipped as one binary
+not_for: Teams that need probes from several regions or a non-Spanish interface
+data_model: [users, monitors, heartbeats, notifications, monitor_shares, user_groups]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [es]
+size: {files: 75, loc: 12213, tokens: 168238}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o bin/akena-watch .
+run: "./bin/akena-watch"
+test: go test ./...
+port: 8080
+open: /setup
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: Startup and environment variables}
+  - {path: internal/server, role: 'Routes, sign-in, API handlers, tools and WebSockets'}
+  - {path: internal/monitor, role: Check logic and scheduler}
+  - {path: internal/store, role: 'SQLite schema, migrations and queries'}
+  - {path: internal/notifier, role: Alert delivery}
+  - {path: internal/web, role: 'Embedded HTML templates, CSS and JavaScript'}
+  - {path: internal/netguard, role: Restrictions on network destinations}
+  - {path: internal/domain, role: Domain expiry lookup}
+  - {path: deploy, role: 'Dockerfile, systemd unit and Cloudflare Worker'}
+  - {path: web, role: Separate project website}
+customize:
+  - {what: 'App name, header and page layout', where: internal/web/templates/base.html}
+  - {what: Colors and styling, where: internal/web/static/app.css}
+  - {what: Dashboard behavior and texts built in the browser, where: internal/web/static/app.js}
+  - {what: Alert channels and message texts, where: internal/notifier/notifier.go}
+  - {what: 'Monitor defaults, limits and validation', where: internal/server/handlers_monitors.go}
+  - {what: Check types and up or down rules, where: internal/monitor/check.go}
+  - {what: Database schema and migrations, where: internal/store/store.go}
+known_issues: ['Build needs Go 1.26, though the README says 1.23', DNS monitors only check that the host resolves]
+source: https://github.com/xic17/akena-watch
+commit: "2b667e062dfa66d67781fd25096489cd08c4609c"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "940b6b2941857176e66d2bb8baac0fc9aa8a1f6c1c3c11232d1bc9f6ef6a183b"}
+copyright: Copyright (c) 2026 Tupac de Paz
+stars: 222
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

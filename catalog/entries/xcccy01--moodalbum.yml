@@ -1,0 +1,73 @@
+schema_version: 1
+id: xcccy01--moodalbum
+name: MoodAlbum
+description: Chinese app to log moods, check in daily and note spending; an admin replies to moods.
+category: health-tracking
+keywords: [mood diary, family, check-in, expenses, wellness]
+stack: [javascript, react, express, sqlite, nodejs, capacitor]
+app_type: web
+features:
+  - text: Username and password accounts, data kept per user
+    evidence: [server/index.js]
+  - text: Log preset or custom moods
+    evidence: [server/index.js]
+  - text: Admin replies to moods by hand or marks them ignored
+    evidence: [server/index.js]
+  - text: Users read replies, with unread counts
+    evidence: [server/index.js]
+  - text: Daily check-in with streak and a growing plant
+    evidence: [server/index.js]
+  - text: Record and delete expenses with category and note
+    evidence: [server/index.js]
+  - text: Custom expense categories
+    evidence: [server/index.js]
+  - text: Installable web app and Android wrapper
+    evidence: [public/manifest.json, capacitor.config.json]
+not_included: [Separate family groups, Push notifications, Password reset, Editing saved expenses]
+good_for: A family wanting light mood check-ins, self-hosted
+not_for: Many families on one server, or clinical use
+data_model: [users, moods, mood_replies, custom_moods, expenses, custom_categories, checkins, app_updates]
+auth: [email-password, other]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 27, loc: 5075, tokens: 63118}
+requires: [node 24]
+setup: [npm ci, cp .env.example .env, mkdir -p server/data]
+build: npm run build
+run: npm start
+test: null
+port: 8787
+open: /
+env_required: [ADMIN_PASSCODE, SESSION_SECRET, PORT]
+config_files: []
+structure:
+  - {path: server/index.js, role: 'Express API, SQLite schema and sessions'}
+  - {path: src/App.jsx, role: React interface for users and the admin page}
+  - {path: src/App.css, role: Styles}
+  - {path: public, role: 'Web app manifest, service worker and icons'}
+  - {path: android, role: Capacitor Android project}
+  - {path: tests, role: Playwright interface tests}
+  - {path: scripts, role: 'Debug, check and load test scripts'}
+customize:
+  - {what: 'Admin passcode and session secret, in .env copied from this', where: ".env.example"}
+  - {what: Default expense categories, where: server/index.js}
+  - {what: Server plant stages; src/App.jsx has copies to match, where: server/index.js}
+  - {what: 'Interface texts, which are in Chinese', where: src/App.jsx}
+  - {what: Colors and layout, where: src/App.css}
+  - {what: Server address the Android app loads, where: capacitor.config.json}
+  - {what: 'Installed web app name, colors and description', where: public/manifest.json}
+known_issues: [One admin passcode shows every user's moods, 'Defaults to passcode 123456 and secret change-me, also in .env.example', No login rate limiting, 'README says Node 18, too old for node:sqlite; tested on 24', 'deploy_remote.sh deletes the app folder, database included', "1 package has a critical vulnerability"]
+source: https://github.com/Xcccy01/MoodAlbum
+commit: "92eb1babe6e7630e507002beff9b3f90ef0a6239"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: bcf400fd5791516cf2667a69ccfbb2fb88420ecf2cc21c3a8977fb5b2e8a2ee7}
+copyright: Copyright (c) 2025 Xcccy
+stars: 63
+last_upstream_commit: "2026-03-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

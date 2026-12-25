@@ -1,0 +1,69 @@
+schema_version: 1
+id: surishortlink--suri
+name: Suri
+description: Command-line tool that turns a JSON file of short links into a static site of redirect pages.
+category: url-shortener
+keywords: [url shortener, short links, link shortener, redirects, custom domain, bitly alternative]
+stack: [javascript, nodejs]
+app_type: cli
+features:
+  - text: Builds one HTML redirect page for each entry in src/links.json
+    evidence: [src/main.js, bin/suri.js]
+  - text: Supports nested paths and a / entry for the root
+    evidence: [src/main.js]
+  - text: Redirects by meta refresh, or by JavaScript if set in suri.config.json
+    evidence: [src/main.js]
+  - text: Rejects non-object link files, paths with .. and empty target URLs
+    evidence: [src/main.js]
+  - text: Copies a default favicon and robots.txt, then the project's public folder
+    evidence: [src/main.js, public/robots.txt]
+  - text: Prints build errors with their cause and exits with code 1
+    evidence: [bin/suri.js]
+not_included: [Web interface or API for adding links, Click tracking or analytics, Automatic generation of short codes, Server-side 3xx redirects, Link expiry or password protection, QR codes]
+good_for: People who want short links on their own domain, edited in a file and published to static hosting.
+not_for: Teams that need to create links from a browser, count clicks or use HTTP redirects.
+data_model: [links]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 7, loc: 712, tokens: 8591}
+requires: [node 26]
+setup: [npm ci]
+build: null
+run: node bin/suri.js
+test: npm test
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: src/links.json, purpose: Sample short links that Suri turns into a static site.}
+structure:
+  - {path: src/main.js, role: 'Build logic: config, link validation, page HTML, file copying'}
+  - {path: bin/suri.js, role: Command-line entry point and error output}
+  - {path: src/error.js, role: Custom error class}
+  - {path: public, role: Default favicon.ico and robots.txt copied into each build}
+  - {path: src/main.test.js, role: Tests of the build}
+  - {path: test/templates, role: Sample projects used by the tests}
+  - {path: package.json, role: 'Package name, suri command, scripts and Node.js version'}
+customize:
+  - {what: Short links and target URLs (create links.json here), where: src}
+  - {what: Redirect page HTML, where: src/main.js}
+  - {what: Link validation rules, where: src/main.js}
+  - {what: Default favicon, where: public/favicon.ico}
+  - {what: Crawler rules, where: public/robots.txt}
+  - {what: Package name and version, where: package.json}
+known_issues: [No src/links.json is included; create it as a JSON object mapping short paths to target URLs., The default robots.txt tells crawlers not to visit the site., 'Link paths containing ? or # are not rejected, though browsers read those as query or fragment.']
+source: https://github.com/surishortlink/suri
+commit: "7ef12f42190eab4797c4b2ca49b88e242da32337"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ea8f15afa2a53e1af7b837c18e7155bac28b5da1c08101f07c7b421ddcef54f6}
+copyright: Copyright (c) 2026 Justin Stayton
+stars: 397
+last_upstream_commit: "2026-10-21"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

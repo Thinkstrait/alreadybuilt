@@ -1,0 +1,72 @@
+schema_version: 1
+id: rezadrian01--kasirku
+name: Kasirku
+description: Dine-in ordering and POS for restaurants and cafes, with Midtrans payment and an admin area.
+category: restaurant
+keywords: [cashier, kasir, restaurant, cafe, digital menu, table ordering, self order]
+stack: [laravel, typescript, react, php, inertiajs]
+app_type: web
+features:
+  - text: Menu with search, category filter and cart
+    evidence: [resources/js/pages/customer/index.tsx]
+  - text: Checkout by table number, paid through Midtrans
+    evidence: [app/Http/Controllers/CheckoutController.php]
+  - text: Customer order status page that rechecks
+    evidence: [resources/js/pages/customer/order/status.tsx]
+  - text: Staff enter cash or digital orders and set status
+    evidence: [app/Http/Controllers/OrderController.php]
+  - text: Product and category management, with photo uploads
+    evidence: [app/Http/Controllers/ProductController.php, app/Http/Controllers/CategoryController.php]
+  - text: Dashboard with revenue and top products
+    evidence: [app/Http/Controllers/DashboardController.php]
+  - text: ESC/POS receipt printing
+    evidence: [app/Http/Controllers/PrintController.php]
+not_included: [Stock tracking, Discounts, Refunds, Takeaway or delivery ordering, Cashier role separate from admin]
+good_for: Indonesian cafes where diners order and pay online by table number
+not_for: Shops needing stock control or currencies other than IDR
+data_model: [Category, Product, ProductPhotos, Order, OrderItems, Payment, User]
+auth: [email-password]
+external_services: [Midtrans]
+backing_services: []
+ui_languages: [id, en]
+size: {files: 190, loc: 13517, tokens: 211557}
+requires: [php 8.4, composer, 'php extensions gd, intl, zip', node 22, apt unzip]
+setup: [composer install --no-interaction, npm ci, cp .env.example .env, 'php artisan key:generate', touch database/database.sqlite, php artisan migrate --seed --force, 'php artisan storage:link']
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: php artisan test
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: routes/web.php, role: Public and admin routes}
+  - {path: app/Http/Controllers, role: 'Ordering, admin and printing logic'}
+  - {path: app/Models, role: Data models}
+  - {path: app/Services/MidtransService.php, role: Midtrans calls}
+  - {path: app/Support/OrderTotals.php, role: 'Subtotal, tax and total'}
+  - {path: resources/js/pages/customer, role: 'Menu, checkout and order status pages'}
+  - {path: resources/js/pages/admin, role: 'Dashboard, orders, products and categories'}
+  - {path: database/migrations, role: Database schema}
+customize:
+  - {what: 'Tax, store details, Midtrans keys in .env copied from this', where: ".env.example"}
+  - {what: Receipt layout and fixed footer text, where: app/Http/Controllers/PrintController.php}
+  - {what: Menu page texts and branding, where: resources/js/pages/customer/index.tsx}
+  - {what: Admin logo icon, where: resources/js/components/app-logo-icon.tsx}
+  - {what: Admin sidebar menu, where: resources/js/components/app-sidebar.tsx}
+  - {what: Colors and theme, where: resources/css/app.css}
+  - {what: Sample menu items, where: database/seeders/ProductSeeder.php}
+known_issues: [Payment needs Midtrans keys and a public webhook URL, Seeder adds admin@example.com with a default password, Printer must be attached to the server, Seeded photos load from picsum.photos, Public checkout has no rate limit]
+source: https://github.com/rezadrian01/Kasirku
+commit: "48e3035536383ec6ba0219a42a8204c817af7fa5"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: ed5829dbcbac80794328c8a6cedaf607650cb48709f8505d3ca6466ff9b9336f}
+copyright: Copyright (c) 2025 Ahmad Reza Adrian
+stars: 68
+last_upstream_commit: "2026-12-14"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

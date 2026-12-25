@@ -1,0 +1,68 @@
+schema_version: 1
+id: mhenry3164--twenty-crm-mcp-server
+name: Twenty CRM MCP Server
+description: MCP server that lets AI assistants read and edit records in a Twenty CRM workspace.
+category: crm
+keywords: [crm, sales, contacts, deals, leads, pipeline, companies, ai assistant]
+stack: [javascript, nodejs, mcp-sdk]
+app_type: other
+features:
+  - text: Create, get, update, list and delete people, companies, opportunities, notes and tasks
+    evidence: [index.js]
+  - text: Text search, raw filters, sorting and cursor paging on record lists
+    evidence: [index.js]
+  - text: Links new notes and tasks to a person, company or opportunity
+    evidence: [index.js]
+  - text: Batch creation of people and companies
+    evidence: [index.js]
+  - text: Searches several record types in one call
+    evidence: [index.js]
+  - text: Lists workspace members and reads object and field metadata
+    evidence: [index.js]
+  - text: Converts flat input such as email or amount to Twenty field formats
+    evidence: [index.js]
+not_included: [Web or graphical interface, Remote HTTP transport; stdio only, Duplicate detection or upserts, Record tools for custom objects, Linking existing notes or tasks to records, Sending email]
+good_for: Using Claude or another MCP client to work with data in a cloud or self-hosted Twenty CRM.
+not_for: A standalone CRM; it needs a Twenty instance and an MCP client.
+data_model: []
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 2, loc: 1034, tokens: 16468}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm start
+test: npm test
+port: null
+open: null
+env_required: [TWENTY_API_KEY]
+config_files: []
+structure:
+  - {path: index.js, role: 'MCP server: tool definitions, handlers, API client and field mapping'}
+  - {path: test/unit.test.js, role: 'Unit tests for filters, field mappers and response parsing'}
+  - {path: package.json, role: 'Dependencies, scripts and command name'}
+  - {path: Dockerfile, role: Container image that runs the server over stdio}
+  - {path: ".env.example", role: List of environment variables}
+  - {path: ".github/workflows/ci.yml", role: Continuous integration workflow}
+customize:
+  - {what: 'Tool names, descriptions, inputs and handlers', where: index.js}
+  - {what: Fields matched by text search (SEARCH_FIELDS), where: index.js}
+  - {what: 'Mapping of inputs to Twenty fields, including custom ones', where: index.js}
+  - {what: 'Retry count, retried status codes and request timeout', where: index.js}
+  - {what: Package and command name, where: package.json}
+known_issues: ["2 dependency packages have critical vulnerabilities", 'Create requests are retried after timeouts or 502-504 errors, which can duplicate records', ".env files are not loaded; set variables in the shell or MCP client config"]
+source: https://github.com/mhenry3164/twenty-crm-mcp-server
+commit: "47a2e77f1c57f1c15748a640c6fddffd02dbbce2"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ae4d54b288cfae26d859887c0f224600546de2bada746f22784d3a0c79f6569c}
+copyright: Copyright (c) 2025 Matthew Henry (mhenry3164)
+stars: 109
+last_upstream_commit: "2026-07-30"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

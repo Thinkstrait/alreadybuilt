@@ -1,0 +1,72 @@
+schema_version: 1
+id: matze--wastebin
+name: wastebin
+description: Self-hosted pastebin for sharing text and code by link, without user accounts.
+category: snippet-pastebin
+keywords: [pastebin, code snippet, share text, paste, self-hosted, burn after reading]
+stack: [rust, axum, sqlite]
+app_type: web
+features:
+  - text: Create pastes by web form or JSON API
+    evidence: [crates/wastebin_server/src/handlers/insert/form.rs, crates/wastebin_server/src/handlers/insert/api.rs]
+  - text: Expiry times and burn after reading
+    evidence: [crates/wastebin_core/src/db.rs]
+  - text: Password encryption of pastes
+    evidence: [crates/wastebin_core/src/crypto.rs]
+  - text: Syntax highlighting and rendered Markdown
+    evidence: [crates/wastebin_highlight/src/highlight.rs, crates/wastebin_highlight/src/markdown.rs]
+  - text: Creator can delete pastes without an account
+    evidence: [crates/wastebin_server/src/handlers/extract.rs]
+  - text: QR code for a paste link
+    evidence: [crates/wastebin_server/src/handlers/html/qr.rs]
+  - text: CLI to list, delete and purge entries
+    evidence: [crates/wastebin_ctl/src/main.rs]
+not_included: [User accounts and login, Admin web interface, Editing saved pastes, Paste list or search in the web UI, Rate limiting]
+good_for: Private or small-team sharing of text and code snippets.
+not_for: File sharing, or public hosting without a rate-limiting proxy.
+data_model: [entries, uids]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, de, zh]
+size: {files: 66, loc: 9818, tokens: 133317}
+requires: [rust 1.95]
+setup: [cargo fetch --locked]
+build: cargo build --release --bin wastebin
+run: cargo run --release --bin wastebin
+test: cargo test --all-targets
+port: 8088
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: crates/wastebin_server/src/main.rs, role: 'Startup, routes and security headers'}
+  - {path: crates/wastebin_server/src/handlers, role: Request handlers for web pages and API}
+  - {path: crates/wastebin_server/templates, role: HTML page templates}
+  - {path: crates/wastebin_server/src/javascript, role: Browser scripts}
+  - {path: crates/wastebin_core/src/db.rs, role: SQLite storage and migration list}
+  - {path: crates/wastebin_core/src/crypto.rs, role: Paste encryption}
+  - {path: crates/wastebin_highlight/src, role: 'Highlighting, Markdown and color themes'}
+  - {path: crates/wastebin_ctl/src/main.rs, role: Database maintenance command line tool}
+customize:
+  - {what: 'Default title, expiry choices, size and time limits', where: crates/wastebin_server/src/env.rs}
+  - {what: Interface texts and translations, where: crates/wastebin_server/src/i18n.rs}
+  - {what: Page layout and header, where: crates/wastebin_server/templates/base.html}
+  - {what: Page styling, where: crates/wastebin_server/src/style.css}
+  - {what: Favicon, where: assets/favicon.png}
+  - {what: Color theme choices, where: crates/wastebin_highlight/src/theme.rs}
+  - {what: Stored fields and queries, where: crates/wastebin_core/src/db.rs}
+known_issues: [Data is in memory unless WASTEBIN_DATABASE_PATH is set, WASTEBIN_SIGNING_KEY (64+ bytes) is random per start if unset, Set WASTEBIN_PASSWORD_SALT; the default is fixed, 'Delete cookie is Secure: needs HTTPS outside localhost', Expired pastes stay stored until opened or purged by CLI]
+source: https://github.com/matze/wastebin
+commit: c0ec9687ba41e8806654f34841e9a739f0264ced
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1ebd31bca1a3bb1cfc116ff7e624f570a35cc037699b34937819779580d1edff"}
+copyright: Copyright 2022 Matthias Vogelgesang
+stars: 895
+last_upstream_commit: "2026-10-20"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

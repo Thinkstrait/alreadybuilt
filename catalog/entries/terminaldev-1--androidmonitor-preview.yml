@@ -1,0 +1,69 @@
+schema_version: 1
+id: terminaldev-1--androidmonitor-preview
+name: Android Monitor
+description: Shows live system stats and processes to Android phone and tablet users.
+category: cli-utility
+keywords: [system monitor, task killer, cpu, ram, battery]
+stack: [kotlin, jetpack-compose]
+app_type: mobile
+features:
+  - text: Live graphs for CPU, memory, GPU, network and temperature
+    evidence: [app/src/main/java/io/github/androidmonitor/ui/screens/PerformanceScreen.kt]
+  - text: Per-core CPU load and clock speeds
+    evidence: [app/src/main/java/io/github/androidmonitor/data/CpuReader.kt]
+  - text: Battery, memory, storage and network readings
+    evidence: [app/src/main/java/io/github/androidmonitor/data/DeviceReaders.kt]
+  - text: Process list by app with search and sorting
+    evidence: [app/src/main/java/io/github/androidmonitor/ui/screens/ProcessesScreen.kt]
+  - text: End task force-stops an app
+    evidence: [app/src/main/java/io/github/androidmonitor/data/ProcessSampler.kt]
+  - text: Standard, Shizuku or root access modes
+    evidence: [app/src/main/java/io/github/androidmonitor/privileged/AccessManager.kt]
+not_included: [Saved history or export, Alerts or notifications, Home-screen widget, Floating overlay]
+good_for: Seeing what uses CPU and memory on a phone or tablet
+not_for: Remote or long-term monitoring
+data_model: [SettingsStore]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 30, loc: 2921, tokens: 46917}
+requires: [android sdk 35]
+setup: ["./gradlew --no-daemon dependencies"]
+build: "./gradlew --no-daemon assembleDebug"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/main/java/io/github/androidmonitor/data, role: 'Stat readers, samplers, models and settings'}
+  - {path: app/src/main/java/io/github/androidmonitor/privileged, role: Shizuku and root shell access}
+  - {path: app/src/main/java/io/github/androidmonitor/ui/screens, role: 'Performance, Processes and Access screens'}
+  - {path: app/src/main/java/io/github/androidmonitor/ui/AppRoot.kt, role: Navigation for wide and narrow screens}
+  - {path: app/src/main/java/io/github/androidmonitor/ui/MonitorViewModel.kt, role: Polling loop and End task call}
+  - {path: app/src/main/AndroidManifest.xml, role: Permissions and Shizuku provider}
+  - {path: app/src/main/aidl, role: Interface to the Shizuku shell service}
+customize:
+  - {what: Launcher app name, where: app/src/main/res/values/strings.xml}
+  - {what: Colors and theme, where: app/src/main/java/io/github/androidmonitor/ui/theme/Theme.kt}
+  - {what: App icon, where: app/src/main/res/drawable/ic_launcher_foreground.xml}
+  - {what: Application ID and version, where: app/build.gradle.kts}
+  - {what: GPU driver file paths, where: app/src/main/java/io/github/androidmonitor/data/GpuReader.kt}
+  - {what: Chip names, where: app/src/main/java/io/github/androidmonitor/data/CpuReader.kt}
+  - {what: Refresh rate choices, where: app/src/main/java/io/github/androidmonitor/data/SettingsStore.kt}
+known_issues: [Process list and End task need Shizuku or root, CPU usage may be only estimated without them, GPU stats depend on driver files and may be unavailable, README cites an AGENTS.md that is not in the repository, Release builds have no signing config]
+source: https://github.com/TerminalDev-1/AndroidMonitor-Preview
+commit: "02ce2e945716720e983a5b29fc7a7df637b410d6"
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: dff9cd97d987c647abc54c039e5bd005c0a95014b9e11d8b0ce3d1c6435cae56}
+copyright: Copyright (c) 2026 Android Monitor contributors
+stars: 24
+last_upstream_commit: "2026-10-02"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

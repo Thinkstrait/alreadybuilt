@@ -1,0 +1,72 @@
+schema_version: 1
+id: rudra496--sciencelab3d
+name: ScienceLab 3D
+description: "3D physics, chemistry, biology and math simulations for students."
+category: learning-lms
+keywords: [virtual lab, science, simulation, physics, chemistry, biology, math, education]
+stack: [typescript, nextjs, react, threejs]
+app_type: web
+features:
+  - text: Catalog of 40 experiments with text search
+    evidence: [src/app/page.tsx, src/data/experiments.ts]
+  - text: Filters by subject and difficulty
+    evidence: [src/app/page.tsx]
+  - text: Favorites and dark/light theme saved in the browser
+    evidence: [src/app/page.tsx]
+  - text: "3D scenes with rotate, zoom and pan"
+    evidence: [src/components/experiment-ui/ExperimentContainer.tsx]
+  - text: Parameter sliders, such as pendulum length and gravity
+    evidence: [src/experiments/pendulum-page.tsx]
+  - text: Pendulum lab has play/pause, speed control and live data
+    evidence: [src/experiments/pendulum-page.tsx]
+  - text: Theory guide page for each experiment
+    evidence: [src/app/experiments/pendulum/details/page.tsx]
+not_included: [User accounts, Student progress tracking or grades, Quizzes or assessments, Teacher or class management, Export of results, Offline service worker, Android or desktop app build]
+good_for: Science class demos and self-study, or a base for a 3D simulation site.
+not_for: Courses that need logins or grading, or research-grade calculations.
+data_model: [favorites, theme]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 188, loc: 36771, tokens: 547225}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: npm run start
+test: node --test tests/sciencelab-audit.test.mjs
+port: 3000
+open: /
+env_required: [NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: src/data/experiments.ts, role: List of experiments and subjects}
+  - {path: src/app/page.tsx, role: 'Home page with search, filters and favorites'}
+  - {path: src/app/experiments, role: Route and theory guide for each experiment}
+  - {path: src/experiments, role: Controls page and 3D scene for each experiment}
+  - {path: src/components/experiment-ui, role: 'Shared 3D canvas, panels and controls'}
+  - {path: src/utils, role: 'Physics, chemistry and math helpers'}
+  - {path: public, role: 'Icons, label font and lighting map'}
+  - {path: tests/sciencelab-audit.test.mjs, role: Formula and source checks}
+customize:
+  - {what: 'Experiment list, titles, topics and subjects', where: src/data/experiments.ts}
+  - {what: 'Home page name, hero text and footer links', where: src/app/page.tsx}
+  - {what: 'Page title, SEO text and author details', where: src/app/layout.tsx}
+  - {what: Global colors and styles, where: src/app/globals.css}
+  - {what: "3D camera, lighting and background", where: src/components/experiment-ui/ExperimentContainer.tsx}
+  - {what: Simulation logic and controls, where: src/experiments}
+  - {what: Installed app name and colors, where: public/manifest.json}
+known_issues: ['Bundled DejaVu Sans font has its own license, not MIT.', 'Original author''s site URL, links and Google verification file need replacing.', 'Orbit simulation uses normalized units (G=1), not SI.', Double-slit millimetre values are only illustrative.]
+source: https://github.com/rudra496/sciencelab3d
+commit: "68010f7a58a08ae4a0a9d46e78e95d55f5591b3d"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c4161f1cc9be519f1afb1ae2514db88d6ee8cf5899dfee483b981a4337c44861}
+copyright: Copyright (c) 2026 Rudra Sarker
+stars: 35
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

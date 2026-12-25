@@ -1,0 +1,75 @@
+schema_version: 1
+id: roshanx0--restaurant-ordering-saas
+name: FoodOrder
+description: QR code table ordering for restaurants, with owner dashboards and a platform admin.
+category: restaurant
+keywords: [qr menu, food ordering, cafe, food truck, table order, digital menu]
+stack: [typescript, react, supabase, postgresql]
+app_type: web
+features:
+  - text: Restaurant registration request form
+    evidence: [src/pages/public/RegisterPage.tsx]
+  - text: Admin approves or rejects requests
+    evidence: [src/pages/admin/PendingRequests.tsx]
+  - text: Admin blocks or unblocks restaurants
+    evidence: [src/pages/admin/AllRestaurants.tsx]
+  - text: Customer menu with cart, sizes and table or takeaway orders
+    evidence: [src/pages/customer/CustomerMenu.tsx]
+  - text: 'Live order list: accept, complete, cancel'
+    evidence: [src/pages/restaurant/Orders.tsx]
+  - text: Menu item management
+    evidence: [src/pages/restaurant/Menu.tsx]
+  - text: Downloadable QR code for the menu
+    evidence: [src/pages/restaurant/RestaurantSettings.tsx]
+  - text: Report page with revenue and order charts, top items and CSV export
+    evidence: [src/pages/restaurant/Reports.tsx]
+not_included: [Online payments, PDF bills, Customer order tracking]
+good_for: QR table ordering across several small restaurants
+not_for: Live use without new login and database rules
+data_model: [registration_requests, restaurants, users, menu_items, orders, admin_users]
+auth: [email-password]
+external_services: [Supabase]
+backing_services: []
+ui_languages: [en]
+size: {files: 41, loc: 7186, tokens: 89891}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: null
+port: 5173
+open: /
+env_required: [VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY]
+config_files: []
+structure:
+  - {path: src/App.tsx, role: Routes}
+  - {path: src/pages/customer/CustomerMenu.tsx, role: 'Customer menu, cart and checkout'}
+  - {path: src/pages/restaurant, role: Owner dashboard pages}
+  - {path: src/pages/admin, role: Platform admin pages}
+  - {path: src/pages/public, role: 'Landing, registration and owner login'}
+  - {path: src/services, role: Supabase queries and live subscriptions}
+  - {path: src/config, role: 'Supabase client, types and app settings'}
+  - {path: src/components/ui, role: Shared interface components}
+  - {path: database/setup.sql, role: 'Tables, database functions and access rules'}
+customize:
+  - {what: 'Supabase URL and key, set in a copy of this file', where: ".env.example"}
+  - {what: 'Database tables, access rules and default admin', where: database/setup.sql}
+  - {what: Plans and restaurant types, where: src/config/config.ts}
+  - {what: 'Checkout tax rate, fixed at 5%', where: src/pages/customer/CustomerMenu.tsx}
+  - {what: Landing page text, where: src/pages/public/LandingPage.tsx}
+  - {what: 'Theme color values such as accent, success and error', where: tailwind.config.js}
+  - {what: Restaurant name in dashboard header, where: src/pages/restaurant/Dashboard.tsx}
+known_issues: [setup.sql row rules block sign-up and owner data (no Supabase Auth used), Admin database functions are callable with the public key, setup.sql lacks menu_items.category used by the code, Default admin admin@foodorder.com / admin123; passwords are unsalted SHA-256, Unused jspdf has critical vulnerabilities]
+source: https://github.com/roshanx0/restaurant-ordering-saas
+commit: "59216d745ab480cd72f8e5b537374835b33473d0"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "526010ff30edccf4d36595113d42f787ec90975453ad8e394ceb977426fa4237"}
+copyright: Copyright (c) 2025 Food Ordering SaaS
+stars: 33
+last_upstream_commit: "2025-12-07"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

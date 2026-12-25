@@ -1,0 +1,69 @@
+schema_version: 1
+id: kevxngg--monitor-root
+name: Monitor
+description: Android task manager and system monitor for phones with root or Shizuku.
+category: cli-utility
+keywords: [task manager, system monitor, battery usage, overheating, fps, close apps, data usage]
+stack: [kotlin, jetpack-compose, android]
+app_type: mobile
+features:
+  - text: Process list with CPU, memory, disk; end task
+    evidence: [app/src/main/java/com/kevxngg/monitorroot/ProcessesPage.kt]
+  - text: Live CPU, memory, disk, GPU graphs
+    evidence: [app/src/main/java/com/kevxngg/monitorroot/PerformancePage.kt]
+  - text: Per-app network speed and connections
+    evidence: [app/src/main/java/com/kevxngg/monitorroot/NetworkPage.kt]
+  - text: Battery use per app
+    evidence: [app/src/main/java/com/kevxngg/monitorroot/BatteryPage.kt]
+  - text: Floating monitor over other apps
+    evidence: [app/src/main/java/com/kevxngg/monitorroot/Overlay.kt]
+  - text: Game mode with performance profiles
+    evidence: [app/src/main/java/com/kevxngg/monitorroot/GameMode.kt]
+not_included: [Cloud sync or accounts, Remote monitoring from another device, Firewall to block app network access]
+good_for: Inspecting and controlling a phone with root or Shizuku.
+not_for: Phones without root or Shizuku, or server monitoring.
+data_model: [BatteryLog entries, GameMode records]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [es, en, fr, pt, de, it, ru, ar, zh, ja, ko]
+size: {files: 85, loc: 16713, tokens: 324633}
+requires: [android sdk 35, apt unzip]
+setup: [java GetGradle.java, unzip -q -o gradle-8.9-bin.zip]
+build: gradle-8.9/bin/gradle assembleDebug assembleDebugUnitTest --no-daemon
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: GetGradle.java, purpose: 'Downloads Gradle 8.9, the version used by the project''s CI, because the repository has no Gradle wrapper.'}
+structure:
+  - {path: app/src/main/java/com/kevxngg/monitorroot, role: 'Kotlin sources: pages, services and readers'}
+  - {path: app/src/main/java/com/kevxngg/monitorroot/MainActivity.kt, role: MainActivity and the Page list of sections}
+  - {path: app/src/main/java/com/kevxngg/monitorroot/RootShell.kt, role: 'Privileged shell via su, Shizuku or ROM helper'}
+  - {path: app/src/main/AndroidManifest.xml, role: 'Permissions, services, widget and receivers'}
+  - {path: app/src/test/java/com/kevxngg/monitorroot, role: Unit tests}
+  - {path: rom/port, role: Helper service files for custom ROMs}
+customize:
+  - {what: Application id and SDK levels, where: app/build.gradle.kts}
+  - {what: Visible version number, where: VERSION}
+  - {what: GitHub repository the updater checks, where: app/src/main/java/com/kevxngg/monitorroot/Updater.kt}
+  - {what: 'Translations, keyed by the Spanish text', where: app/src/main/assets/i18n.tsv}
+  - {what: macOS palette and pure black colors, where: app/src/main/java/com/kevxngg/monitorroot/UiStyles.kt}
+  - {what: Author links on the About page, where: app/src/main/java/com/kevxngg/monitorroot/AboutSection.kt}
+  - {what: Dated messages shown to users, where: app/src/main/assets/announcements.json}
+known_issues: [Release APK is unsigned without SIGNING_OLD_KEYSTORE_FILE and SIGNING_OLD_PASS, 'CPU, GPU and power mode settings need root']
+source: https://github.com/kevxngg/monitor-root
+commit: b1589a9c7a155fb48608f1b0ea9aa9836fb2ba17
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b3aec605678221d3ddaf36461db910df4a42acf1e4ea17061300950365c35429}
+copyright: Copyright (c) 2026 kevxngg
+stars: 41
+last_upstream_commit: "2026-12-21"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

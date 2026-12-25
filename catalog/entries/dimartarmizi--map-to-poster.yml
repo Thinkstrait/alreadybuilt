@@ -1,0 +1,78 @@
+schema_version: 1
+id: dimartarmizi--map-to-poster
+name: MapToPoster JS
+description: Makes decorative map posters of a chosen place and exports them as PNG.
+category: image-editor
+keywords: [map poster, city art, wall art, print, gift, wallpaper, travel route]
+stack: [javascript, leaflet, maplibre-gl, vite, tailwindcss]
+app_type: web
+features:
+  - text: Place search and manual coordinate entry
+    evidence: [src/ui/form.js, src/map/geocoder.js]
+  - text: Raster basemaps or colored vector map themes
+    evidence: [src/map/map-init.js]
+  - text: Create, edit, import and export custom color themes
+    evidence: [src/ui/form.js, src/core/custom-themes.js]
+  - text: Location markers with choice of icon and size
+    evidence: [src/map/marker-manager.js, src/ui/form.js]
+  - text: Driving route overlay between two points
+    evidence: [src/map/route-manager.js, src/core/routing.js]
+  - text: Editable title text, fonts, label position, edge fade and mat frame
+    evidence: [src/ui/form.js]
+  - text: Size presets and custom pixel dimensions
+    evidence: [src/core/output-presets.js]
+  - text: PNG download of the poster
+    evidence: [src/core/export.js]
+not_included: [User accounts, Saving several poster designs, PDF or SVG export, Print ordering and payments, Share links, GPX track import]
+good_for: Making city map art and wallpapers in the browser without a backend.
+not_for: Selling prints online, or large-format files at full resolution.
+data_model: [state, markers, customThemes]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 19, loc: 5084, tokens: 82181}
+requires: [node 22]
+setup: [npm ci, cp .env.example .env]
+build: null
+run: npm run dev -- --host 0.0.0.0 --port 5173
+test: null
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Page layout, controls, modals and poster markup'}
+  - {path: main.js, role: 'Startup, state subscription and export buttons'}
+  - {path: src/ui/form.js, role: Control handlers and poster preview styling}
+  - {path: src/core/state.js, role: 'Settings store, defaults and localStorage saving'}
+  - {path: src/core/export.js, role: Renders the poster to a PNG file}
+  - {path: src/map/map-init.js, role: Sets up the Leaflet and MapLibre maps}
+  - {path: src/map/route-manager.js, role: Route drawing on the map}
+  - {path: src/map/marker-manager.js, role: Location markers on the map}
+  - {path: src/map/artistic-style.js, role: Builds the vector map style from a color theme}
+  - {path: src/core/artistic-themes.js, role: Built-in color themes}
+  - {path: Dockerfile, role: Builds the static files and serves them with Nginx}
+customize:
+  - {what: 'Branding, page texts and layout', where: index.html}
+  - {what: 'Default city, coordinates, fonts and poster size', where: src/core/state.js}
+  - {what: Vector color themes, where: src/core/artistic-themes.js}
+  - {what: Raster basemap themes and tile addresses, where: src/core/themes.js}
+  - {what: Output size presets, where: src/core/output-presets.js}
+  - {what: 'CARTO API key, set in a copy named .env', where: ".env.example"}
+  - {what: Place search provider, where: src/map/geocoder.js}
+  - {what: Routing server and travel mode, where: src/core/routing.js}
+known_issues: ['PNG export is scaled down above 16,777,216 pixels, so large print sizes come out smaller.', Imported theme names are inserted into the page as unescaped HTML., 'Needs internet for map tiles, search, routing, fonts and stylesheets.', "1 package (maplibre-gl) has a critical vulnerability."]
+source: https://github.com/dimartarmizi/map-to-poster
+commit: "47e646df23171d836beda4ab061f0cc4875334c0"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: bb4b23ccd39a97f061a206b28d760b23652a7599f67b3195340a161ec2de98fb}
+copyright: Copyright (c) 2026 MapToPoster JS Contributors
+stars: 1136
+last_upstream_commit: "2026-10-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

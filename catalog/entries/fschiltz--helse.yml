@@ -1,0 +1,73 @@
+schema_version: 1
+id: fschiltz--helse
+name: Helse
+description: Self-hosted health data log for individuals and caregivers.
+category: health-tracking
+keywords: [health log, symptom diary, caregiver, patient care, measurements, wellness]
+stack: [dart, flutter, c#, aspnetcore, postgresql, sqlite]
+app_type: web
+features:
+  - text: Health metrics with custom types
+    evidence: [Backend/Api/Logic/MetricsLogic.cs]
+  - text: Timed events with custom types
+    evidence: [Backend/Api/Logic/EventsLogic.cs]
+  - text: Caregivers manage patient data
+    evidence: [Backend/Api/Logic/PatientsLogic.cs]
+  - text: Clue, Redmi, Google, BabyTracker imports
+    evidence: [Backend/Api/Logic/ImportLogic.cs]
+  - text: Offline use with sync
+    evidence: [flutter_frontend/lib/services/local/offline_sync_service.dart]
+  - text: Event notices by email or Gotify
+    evidence: [Backend/Api/Jobs/EventNotificationService.cs]
+  - text: Health Connect sync on phones
+    evidence: [flutter_frontend/lib/logic/fit/fit_logic.dart]
+not_included: [Medication scheduling, Password reset, Two-factor authentication, Apple HealthKit sync]
+good_for: A self-hosted health log for yourself or people you care for
+not_for: Clinical medical records
+data_model: [Person, User, Right, Session, Metric, MetricType, Event, EventType]
+auth: [email-password, oauth, sso]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en, fr]
+size: {files: 526, loc: 59965, tokens: 787296}
+requires: [dotnet sdk 11.0]
+setup: [dotnet restore Backend/Api/Api.csproj]
+build: dotnet build Backend/Api/Api.csproj --no-restore
+run: dotnet run --project Backend/Api/Api.csproj --launch-profile http --no-build
+test: null
+port: 5059
+open: /swagger/index.html
+env_required: [Database__Postgres, Jwt__Issuer, Jwt__Audience, Jwt__Key]
+config_files: []
+structure:
+  - {path: Backend/Api/Program.cs, role: 'API startup, services and route mapping'}
+  - {path: Backend/Api/Logic, role: Endpoints and business rules}
+  - {path: Backend/Api/Data, role: 'Repositories, data models and SQL migrations'}
+  - {path: Backend/Api/Services, role: 'Sign-in, tokens and shared services'}
+  - {path: Backend/Models, role: Request and response types}
+  - {path: flutter_frontend/lib/ui, role: Screens and widgets}
+  - {path: flutter_frontend/lib/logic, role: 'Client logic for accounts, settings and imports'}
+  - {path: flutter_frontend/lib/services, role: API clients and local offline storage}
+  - {path: Dockerfile, role: Container build}
+customize:
+  - {what: Interface texts and translations, where: flutter_frontend/lib/l10n}
+  - {what: Web app install name and colors, where: flutter_frontend/web/manifest.json}
+  - {what: File import sources, where: Backend/Api/Logic/Import}
+  - {what: PostgreSQL schema and seed data, where: Backend/Api/Data/Scripts}
+  - {what: SQLite schema and seed data, where: Backend/Api/Data/SqliteScripts}
+  - {what: Event notification sending, where: Backend/Api/Jobs/EventNotificationService.cs}
+  - {what: Database connection and token secrets, where: docker-compose.yaml}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Imports without a patient use the user id as the person id, 'Caregivers can create accounts with any role, including admin', docker-compose.yaml has a fixed JWT key and database password, dotnet run serves only the API; the Flutter UI is built separately]
+source: https://github.com/FSchiltz/Helse
+commit: "0a3d003d2b061e6916f65fa5d27a9baa6e82b53a"
+main_language: dart
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "49989ab562bb74f5b104f98ac17f966b97a335e9a3d52d812fe3aad16940a8cd"}
+copyright: Copyright (c) 2023 Francois Schiltz
+stars: 31
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

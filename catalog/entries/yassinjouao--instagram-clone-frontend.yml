@@ -1,0 +1,75 @@
+schema_version: 1
+id: yassinjouao--instagram-clone-frontend
+name: Insta Clone
+description: Instagram-style photo sharing web front end that needs a separate API server.
+category: social-network
+keywords: [instagram, photo sharing, social media, followers, feed, likes]
+stack: [react, javascript]
+app_type: web
+features:
+  - text: Sign-up and password sign-in
+    evidence: [src/components/pages/Signup.jsx, src/components/pages/Login.jsx]
+  - text: Timeline of posts that loads more on scroll
+    evidence: [src/components/Feed.jsx]
+  - text: Publish a photo with a caption
+    evidence: [src/components/Share.jsx]
+  - text: Like, unlike and delete posts
+    evidence: [src/components/Post.jsx]
+  - text: Read and add comments
+    evidence: [src/components/ShowPost.jsx]
+  - text: Profile page with post grid and follow button
+    evidence: [src/components/pages/Profile.jsx]
+  - text: List of followed users with unfollow
+    evidence: [src/components/Rightbar.jsx]
+  - text: Edit username, bio, email and avatar
+    evidence: [src/components/EditProfile.jsx]
+  - text: Search for users
+    evidence: [src/components/Topbar.jsx]
+not_included: [Backend API and database, Direct messages, Stories, Video posts, Password reset, Editing published posts]
+good_for: A React client for a small photo sharing network, paired with its own backend.
+not_for: Anyone needing server and data included.
+data_model: [user, article, comment]
+auth: [email-password]
+external_services: [Cloudinary]
+backing_services: []
+ui_languages: [en]
+size: {files: 22, loc: 2358, tokens: 23555}
+requires: [node 18]
+setup: [npm ci]
+build: null
+run: npm start
+test: null
+port: 3000
+open: /
+env_required: [BROWSER, PORT]
+config_files: []
+structure:
+  - {path: src/App.js, role: Routes and redirects for signed-in and signed-out users}
+  - {path: src/components/pages, role: 'Home, login, signup and profile pages'}
+  - {path: src/components, role: 'Feed, post, comment, share, search and top bar parts'}
+  - {path: src/contexts/AuthContext/AuthContext.jsx, role: 'Signed-in user state, saved in the browser'}
+  - {path: src/Tools/refrech.jsx, role: Refreshes expired access tokens}
+  - {path: src/components/UI, role: Modal and backdrop}
+  - {path: public/images, role: Default and login page images}
+customize:
+  - {what: Browser tab title and web fonts, where: public/index.html}
+  - {what: Top bar logo and user menu, where: src/components/Topbar.jsx}
+  - {what: Login page logo and slideshow, where: src/components/pages/Login.jsx}
+  - {what: Base font and global styles, where: src/components/GlobalStyle.jsx}
+  - {what: Post card layout and actions, where: src/components/Post.jsx}
+  - {what: New post form and accepted file types, where: src/components/Share.jsx}
+  - {what: Pages and routes, where: src/App.js}
+known_issues: [Set the Cloudinary cloud name (YOUR_UPLOAD_PRESET) and preset in Share.jsx and EditProfile.jsx, Delete is offered on other users' posts too, "4 packages have critical vulnerabilities"]
+source: https://github.com/yassinjouao/instagram-clone-frontend
+commit: "1cb356d7ed82ff3e6b1d911938777eaf7b0f8b6d"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "21f3beb30cf493a5a7dfba2a31b69eaf0ce54aa51063aef07ba0b738ed5ef9c4"}
+copyright: Copyright (c) 2022 yassine jouaoudi
+stars: 72
+last_upstream_commit: "2025-06-25"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 9, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

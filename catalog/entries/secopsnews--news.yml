@@ -1,0 +1,69 @@
+schema_version: 1
+id: secopsnews--news
+name: SecOpsNews
+description: Static dashboard of security news, advisories and cloud outages from RSS feeds, for security teams.
+category: rss-reader
+keywords: [security news, cybersecurity, cve, advisories, breaches, outages, aggregator]
+stack: [python, jekyll, github-actions]
+app_type: web
+features:
+  - text: GitHub Actions jobs turn security feed entries into GitHub issues
+    evidence: [".github/workflows/rss_sec.yml"]
+  - text: Dashboard panels for headlines, advisories, CVEs, blogs and outages
+    evidence: [_layouts/index.html, _includes/panel.html]
+  - text: Removes duplicate items and flags critical ones by headline words
+    evidence: [_python/feed-generator.py]
+  - text: Date-limited sponsor banner and sponsored posts
+    evidence: [_includes/sponsor.html, _includes/find-sponsored-posts.html]
+  - text: Builds an OPML list of the feeds from the workflow files
+    evidence: [_python/opml.py]
+  - text: Feed health check that reports broken or empty feeds
+    evidence: [_python/feed_health.py]
+not_included: [User accounts, Search or filtering, Adding feeds from the web page, Read or saved item tracking, Email or push alerts]
+good_for: A public security or IT news page run from a GitHub repository, with no server or database.
+not_for: Personal feed reading or real-time monitoring.
+data_model: [items, rundowns, sponsors, sponsored_posts]
+auth: [none]
+external_services: [GitHub]
+backing_services: []
+ui_languages: [en]
+size: {files: 18, loc: 1511, tokens: 21579}
+requires: [ruby 3.3, apt python3 python3-pytest, apt python3-requests python3-tz, apt python3-yaml]
+setup: [bundle install]
+build: bundle exec jekyll build
+run: bundle exec jekyll serve --host 0.0.0.0 --port 4000
+test: python3 -m pytest tests
+port: 4000
+open: /
+env_required: [BUNDLE_PATH, LANG]
+config_files: []
+structure:
+  - {path: ".github/workflows", role: 'Feed collection, site build and check jobs'}
+  - {path: _python, role: 'Data generator, OPML builder and feed check'}
+  - {path: _data, role: Generated news JSON and sponsor YAML}
+  - {path: _layouts, role: Page and dashboard templates}
+  - {path: _includes, role: 'Panel, item and sponsor partials'}
+  - {path: index.md, role: Home page file the generator writes to}
+  - {path: tests, role: Tests for the Python scripts}
+customize:
+  - {what: Security feed URLs and labels, where: ".github/workflows/rss_sec.yml"}
+  - {what: 'Source names, critical words, providers, source repo', where: _python/feed-generator.py}
+  - {what: 'Site name, meta tags, analytics key, footer', where: _layouts/base.html}
+  - {what: 'Dashboard intro, counters and panels', where: _layouts/index.html}
+  - {what: Colours and layout, where: assets/style.scss}
+  - {what: Sponsor entries and dates, where: _data/sponsors.yml}
+  - {what: Custom domain, where: CNAME}
+known_issues: [The data generator crashes without GITHUB_TOKEN because config.py defines no GH_TOKEN., The data generator exits with code 0 even when it fails., 'The owner''s analytics key, domain and sponsor referral tag are hardcoded.']
+source: https://github.com/SecOpsNews/news
+commit: e1c9a1f980680a762707e3104013acf9d6e26044
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: e61d4bc401baed962f5ff173960a36f847b3d6b9443d91ce3f9701203c3b351b}
+copyright: Copyright (c) 2023 SecOpsNews
+stars: 76
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,75 @@
+schema_version: 1
+id: brufdev--many-notes
+name: Many Notes
+description: Markdown note-taking web app where users keep notes in vaults and can share them with other users.
+category: notes
+keywords: [notes, markdown, notebook, knowledge base, wiki]
+stack: [php, laravel, vuejs, sqlite, typesense]
+app_type: web
+features:
+  - text: Note editor with formatted view and Markdown source
+    evidence: [resources/js/composables/useEditor.ts]
+  - text: Vaults of folders and notes, also saved as files on disk
+    evidence: [app/Actions/CreateVaultNode.php]
+  - text: Invite other users to a vault
+    evidence: [app/Http/Controllers/VaultCollaborationController.php]
+  - text: Text search within a vault
+    evidence: [app/Actions/SearchVaultFilesByText.php]
+  - text: Links, backlinks and tags between notes
+    evidence: [app/Models/VaultNode.php]
+  - text: Import a vault from a ZIP file and export it
+    evidence: [app/Actions/ProcessImportedVault.php, app/Actions/ExportVault.php]
+  - text: View images, PDFs, audio and video files
+    evidence: [app/Http/Controllers/FileController.php]
+  - text: Admin pages for users, settings and reset links
+    evidence: [routes/web.php]
+not_included: [Public share links for notes, Version history for notes, Read-only collaborator role, Two-factor authentication, Token-based REST API]
+good_for: Self-hosted notes for one person or a small group who also want the notes kept as plain files.
+not_for: Publishing notes to the public, or teams that need different permissions per member.
+data_model: [User, Vault, VaultNode, Tag, VaultCollaborator]
+auth: [email-password, oauth, sso]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 620, loc: 29833, tokens: 421480}
+requires: [php 8.5, composer, 'php extensions intl, pcntl, zip', node 26]
+setup: [composer install, cp .env.example .env, 'php artisan key:generate', mkdir -p database/sqlite, php artisan migrate --force, npm ci]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /
+env_required: [APP_URL, SCOUT_DRIVER, BROADCAST_CONNECTION]
+config_files: []
+structure:
+  - {path: routes/web.php, role: HTTP routes}
+  - {path: app/Actions, role: 'Operations on vaults, notes, users and OAuth'}
+  - {path: app/Http/Controllers, role: Request handlers}
+  - {path: app/Models, role: Database models}
+  - {path: app/ViewModels, role: Data shapes sent to the frontend}
+  - {path: resources/js, role: 'Vue frontend: pages, stores, composables, editor'}
+  - {path: database/migrations, role: Database schema}
+  - {path: docker, role: 'Container image, startup scripts and compose file'}
+customize:
+  - {what: App name in the browser tab title, where: resources/js/app.ts}
+  - {what: Colors and styles, where: resources/css/app.css}
+  - {what: Installable app (PWA) settings, where: vite.config.js}
+  - {what: Content of the starter vault, where: assets/Starter Vault}
+  - {what: 'Who can view, edit or delete a vault', where: app/Policies/VaultPolicy.php}
+  - {what: 'Database, mail and search settings, in the .env copy', where: ".env.example"}
+  - {what: 'Local login, import size limit and demo mode', where: config/settings.php}
+  - {what: Supported file types, where: app/Services/VaultFiles/Types}
+known_issues: [Search needs a Typesense server., Live updates need a running Reverb server.]
+source: https://github.com/brufdev/many-notes
+commit: "64f1b3b6d120bf3432cea930abb8579249bc8907"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "35c6a8d4e46df181ab290db119958d195f1d231f6dfa85a98f8d78992bac5f81"}
+copyright: Copyright (c) 2024 brufdev
+stars: 1106
+last_upstream_commit: "2026-12-19"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

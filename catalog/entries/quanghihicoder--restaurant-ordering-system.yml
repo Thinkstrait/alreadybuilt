@@ -1,0 +1,77 @@
+schema_version: 1
+id: quanghihicoder--restaurant-ordering-system
+name: QFood
+description: Food ordering for one restaurant, with a web shop, order admin and Android app.
+category: restaurant
+keywords: [food ordering, delivery, takeaway, table booking, menu]
+stack: [vuejs, nodejs, express, mysql, kotlin]
+app_type: web
+features:
+  - text: Account sign-up and login
+    evidence: [backend/controllers/user.js]
+  - text: Menu by category with name search
+    evidence: [frontend/src/pages/Menu.vue]
+  - text: Per-user saved cart
+    evidence: [backend/controllers/cart.js]
+  - text: Checkout with cash or card choice
+    evidence: [frontend/src/pages/Checkout.vue]
+  - text: Order status tracking
+    evidence: [frontend/src/pages/MyOrder.vue]
+  - text: Admin advances, cancels and marks orders paid
+    evidence: [frontend/src/admin/Dashboard.vue]
+  - text: Table booking form
+    evidence: [frontend/src/pages/Table.vue]
+  - text: Android client for ordering and order admin
+    evidence: [mobile/app/src/main/java/com/example/qfood/apis/ServiceInterface.kt]
+not_included: [Online payment processing, Menu editing screens, Viewing table bookings]
+good_for: Demo or base for one restaurant's delivery orders
+not_for: Live use without security rework
+data_model: [food, user, cart, booktable, billstatus, billdetails]
+auth: [email-password]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 77, loc: 8790, tokens: 116430}
+requires: [node 20, apt default-mysql-client]
+setup: [npm ci --prefix backend, npm ci --prefix frontend, mysql -h 127.0.0.1 -uroot -papp -e 'CREATE DATABASE IF NOT EXISTS qfood', mysql --force -h 127.0.0.1 -uroot -papp qfood < database/qfood_init.sql]
+build: null
+run: npm start --prefix backend & npm run serve --prefix frontend -- --port 8080
+test: null
+port: 8080
+open: /
+env_required: [DATABASE_URL, ALLOW_ORIGIN, VUE_APP_API_BASE_URL]
+config_files: []
+structure:
+  - {path: frontend/src/pages, role: Customer pages}
+  - {path: frontend/src/admin, role: Admin login and order dashboard}
+  - {path: frontend/src/components, role: 'Navigation, footer, quick view, order details'}
+  - {path: frontend/src/router/index.js, role: Web page routes}
+  - {path: frontend/src/store/index.js, role: 'Vuex state for foods, user and admin'}
+  - {path: backend/routes/routes.js, role: REST API routes}
+  - {path: backend/controllers, role: Request handlers}
+  - {path: backend/models, role: SQL queries}
+  - {path: database/qfood_init.sql, role: Table schema and seeded menu}
+  - {path: mobile/app/src/main/java/com/example/qfood, role: Android app in Kotlin}
+  - {path: docker-compose.yml, role: 'Runs frontend, backend and MySQL'}
+customize:
+  - {what: Menu items and prices, where: database/qfood_init.sql}
+  - {what: Home page text, where: frontend/src/pages/Home.vue}
+  - {what: Footer content, where: frontend/src/components/FooterComponent.vue}
+  - {what: Web admin password, where: frontend/src/admin/Admin.vue}
+  - {what: 'API address, set in a .env copy of this file', where: frontend/.env.template}
+  - {what: 'Database URL and CORS, set in a .env copy', where: backend/.env.template}
+  - {what: Android API address, where: mobile/app/src/main/java/com/example/qfood/apis/ServiceBuilder.kt}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', API has no access control and returns plain-text passwords, Admin password is hardcoded in web code, Card choice marks the order paid without charging, Web login is lost on page reload, Android API address is fixed to the emulator host, "3 packages with critical vulnerabilities", Needs files from public CDNs]
+source: https://github.com/Quanghihicoder/restaurant-ordering-system
+commit: "6d726be21a790d1c1b68360f7dc2bafa18657b66"
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "04effe8d7d86d2690632ed68e437351169723da8e5a7aa64eb729fe1db2f738d"}
+copyright: Copyright (c) 2022 Quang Hoang
+stars: 132
+last_upstream_commit: "2025-11-11"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 4, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

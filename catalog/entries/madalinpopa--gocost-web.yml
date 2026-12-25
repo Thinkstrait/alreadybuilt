@@ -1,0 +1,73 @@
+schema_version: 1
+id: madalinpopa--gocost-web
+name: GoCost
+description: Tracks monthly expenses, category budgets and income for individuals managing their own money.
+category: expense-tracking
+keywords: [budget, expenses, spending, bills, income]
+stack: [go, sqlite, templ, htmx, alpinejs, tailwindcss]
+app_type: web
+features:
+  - text: Account sign-up and password login
+    evidence: [internal/usecase/auth_usecase.go]
+  - text: Expense groups that can be added, edited and deleted
+    evidence: [internal/interfaces/web/handler/group.go]
+  - text: Categories with budgets, for one month or recurring with an optional end
+    evidence: [internal/domain/tracking/entity.go]
+  - text: Expenses marked paid or unpaid, with edit and delete
+    evidence: [internal/interfaces/web/handler/expense.go]
+  - text: Income entries that can be listed, added and deleted
+    evidence: [internal/interfaces/web/handler/income.go]
+  - text: Month-by-month dashboard of income, budgets and spending
+    evidence: [internal/usecase/dashboard_usecase.go]
+  - text: Light and dark theme toggle
+    evidence: [ui/templates/layouts/header.templ]
+not_included: [Password reset or change, Data export or bank import, Charts and reports, Choosing an expense's day, Automatic recurring expenses, Search and filtering]
+good_for: A person self-hosting a simple monthly budget and bill tracker with paid and unpaid status.
+not_for: Business accounting, shared household budgets or bank-synced finances.
+data_model: [User, Group, Category, Expense, Income]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 164, loc: 17737, tokens: 228579}
+requires: [go 1.26, node 22]
+setup: [go mod download, go tool templ generate, npm install, npx @tailwindcss/cli -i ./ui/static/css/input.css -o ./ui/static/css/output.css --minify, go run github.com/pressly/goose/v3/cmd/goose@v3.26.0 -dir migrations sqlite3 data.sqlite up]
+build: go build -o bin/server ./cmd/web
+run: "./bin/server"
+test: go test ./internal/...
+port: 4000
+open: /
+env_required: [ALLOWED_HOSTS, DOMAIN]
+config_files: []
+structure:
+  - {path: cmd/web/main.go, role: Server entry point and wiring}
+  - {path: internal/interfaces/web/router/router.go, role: Routes and middleware chains}
+  - {path: internal/interfaces/web/handler, role: HTTP handlers}
+  - {path: internal/usecase, role: Application logic}
+  - {path: internal/domain, role: Entities and validation rules}
+  - {path: internal/infrastructure/storage/sqlite, role: Database repositories}
+  - {path: ui/templates, role: 'Pages, layouts and components'}
+  - {path: migrations, role: SQL schema migrations}
+customize:
+  - {what: Header logo and app name, where: ui/templates/layouts/header.templ}
+  - {what: 'Landing, login and register page texts', where: ui/templates/pages/public}
+  - {what: Colors and styles, where: ui/static/css/input.css}
+  - {what: 'CURRENCY, set in .envrc copied from this file', where: envrc.template}
+  - {what: Dashboard layout, where: ui/templates/components/dashboard.templ}
+  - {what: Category recurrence rules, where: internal/domain/tracking/entity.go}
+  - {what: Session lifetime and idle timeout, where: internal/interfaces/web/session.go}
+  - {what: Database schema changes, where: migrations}
+known_issues: ['The landing page promises data export, but none exists.', Anyone can register; no setting turns sign-up off., Pages load files from cdn.jsdelivr.net., "2 Go packages have critical vulnerabilities."]
+source: https://github.com/madalinpopa/gocost-web
+commit: "0bb17eb9832e2cbfa830d82f49574fbde130f2cd"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e9ac9f342847498d89085cbb7f71ccc4181bd9b8411d42b6eae2e6cbfc59cb91}
+copyright: Copyright (c) 2025 Madalin Popa
+stars: 67
+last_upstream_commit: "2026-03-08"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 10, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

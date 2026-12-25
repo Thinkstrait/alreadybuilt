@@ -1,0 +1,68 @@
+schema_version: 1
+id: okf-memory--okf-agent-memory
+name: OKF Agent Memory
+description: CLI and MCP server that keeps AI agents' project knowledge as Markdown files in Git.
+category: developer-tool
+keywords: [ai memory, agent notes, knowledge base, coding assistant, project docs, decision log]
+stack: [go]
+app_type: cli
+features:
+  - text: Creates, updates and links concepts, keeping a log and index
+    evidence: [pkg/okf/mutate.go]
+  - text: Validates links and drift, and scores bundle quality
+    evidence: [pkg/okf/validator.go, pkg/okf/scorecard.go]
+  - text: MCP server over stdio for AI agents
+    evidence: [pkg/okf/mcp.go]
+  - text: Encrypted push, pull and sync of bundles through a hub
+    evidence: [pkg/sync/hub.go, pkg/vault/envelope.go]
+  - text: Sets up agent files in a project and lints AGENTS.md rules
+    evidence: [pkg/okf/bootstrap.go, internal/cli/agents.go]
+not_included: [Web or graphical interface, Vector or embedding search, Command to delete a concept, Authentication or TLS in the hub server]
+good_for: Developers who want coding agents to keep project notes in Git. Sync needs a hub server, such as the included one.
+not_for: Teams wanting a web wiki, meaning-based search or user accounts.
+data_model: [Concept, Source, Verified, Generated]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 123, loc: 30690, tokens: 412871}
+requires: [go 1.26]
+setup: [go mod download]
+build: make build
+run: "./bin/okf --help"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/okf/main.go, role: Entry point of the okf program}
+  - {path: internal/cli, role: Command handlers and command registry}
+  - {path: pkg/okf, role: 'Core: parsing, search, validation, edits, MCP server'}
+  - {path: pkg/sync, role: 'Hub server, client and sync engine'}
+  - {path: pkg/vault, role: Encryption and key derivation for sync}
+  - {path: pkg/registry, role: Downloading and vendoring shared bundles}
+  - {path: pkg/okf/assets, role: Agent skill files and templates}
+  - {path: knowledge, role: The project's own knowledge bundle}
+customize:
+  - {what: Add or change CLI commands, where: internal/cli/registry.go}
+  - {what: MCP tool descriptions and schemas, where: pkg/okf/schemas/tools.json}
+  - {what: MCP tool behavior, where: pkg/okf/mcp.go}
+  - {what: Agent skill instructions, where: pkg/okf/assets/skill}
+  - {what: Search ranking, where: pkg/okf/search.go}
+  - {what: Validation rules, where: pkg/okf/validator.go}
+  - {what: Hub server storage and access control, where: pkg/sync/server.go}
+known_issues: [The hub serve command listens on all interfaces and checks no token, The hub server keeps data only in memory; its --storage option saves nothing]
+source: https://github.com/okf-memory/okf-agent-memory
+commit: "2713efb9646edb31a10e3564730e363cab009fbd"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8de41d98bcdfca0d6a0399820f4d79e0738ff53a5fb04d605d1ecad7871cbafb"}
+copyright: Copyright (c) 2026 sknr and the OKF Memory Contributors
+stars: 907
+last_upstream_commit: "2026-12-10"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,73 @@
+schema_version: 1
+id: icastanon--fintrack-platform
+name: FinTrack
+description: Tracks a person's accounts, transactions, budgets and monthly spending.
+category: personal-finance
+keywords: [budget, expenses, income, money, spending, csv import]
+stack: [java, spring-boot, postgresql, react, typescript, redis]
+app_type: web
+features:
+  - text: Sign-up and login
+    evidence: [frontend/src/pages/RegisterPage.tsx]
+  - text: Accounts with balances and closing
+    evidence: [frontend/src/pages/AccountsPage.tsx]
+  - text: Income and expense entries, filters
+    evidence: [frontend/src/pages/TransactionsPage.tsx]
+  - text: Rule-based categories with override
+    evidence: [services/worker-service/src/main/java/com/fintrack/workerservice/category/cache/CategorizationRuleCache.java]
+  - text: CSV import, rejected-row download
+    evidence: [frontend/src/pages/ImportsPage.tsx]
+  - text: Monthly category budgets
+    evidence: [frontend/src/pages/BudgetsPage.tsx]
+  - text: Monthly spending dashboard
+    evidence: [frontend/src/pages/DashboardPage.tsx]
+  - text: Budget alert list with mark as read
+    evidence: [frontend/src/pages/NotificationsPage.tsx]
+not_included: [Bank account sync, 'Deleting transactions, or editing more than their category', Recurring entries or budgets, Password reset, Email or push alerts]
+good_for: Developers wanting a Java finance backend with a web client
+not_for: Simple one-server hosting without SQS and S3
+data_model: [FintrackUser, FinancialAccount, FinancialTransaction, Budget]
+auth: [email-password]
+external_services: [AWS SQS, AWS S3]
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 442, loc: 38281, tokens: 601111}
+requires: [maven 3, java 21]
+setup: []
+build: mvn -B -pl services/api-service -am -DskipTests package
+run: java -jar services/api-service/target/api-service-0.0.1-SNAPSHOT.jar
+test: null
+port: 8080
+open: /swagger-ui/index.html
+env_required: [SPRING_PROFILES_ACTIVE, SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME, SPRING_DATASOURCE_PASSWORD, REDIS_HOST, REDIS_PORT, JWT_SECRET, CORS_ALLOWED_ORIGINS, FINTRACK_ENVIRONMENT, FINTRACK_S3_IMPORT_BUCKET, SPRING_CLOUD_AWS_SQS_ENDPOINT, SPRING_CLOUD_AWS_S3_ENDPOINT, SPRING_CLOUD_AWS_REGION_STATIC, AWS_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY]
+config_files: []
+structure:
+  - {path: services/api-service, role: 'REST API, login, database migrations'}
+  - {path: services/worker-service, role: 'SQS consumers, processing, CSV import'}
+  - {path: event-contracts, role: Event payloads shared by both services}
+  - {path: frontend/src, role: React web client}
+  - {path: infrastructure/docker-compose.yml, role: 'Docker Compose: API, worker, PostgreSQL, Redis, LocalStack'}
+  - {path: deployment/terraform, role: AWS infrastructure}
+customize:
+  - {what: Merchant category rules (add a new migration), where: services/api-service/src/main/resources/db/migration/V7__Create_categorization_rule.sql}
+  - {what: Category list (add a new migration), where: services/api-service/src/main/resources/db/migration/V6__Create_category.sql}
+  - {what: Pages and routes, where: frontend/src/App.tsx}
+  - {what: Sidebar and navigation, where: frontend/src/components/layout/AppShell.tsx}
+  - {what: Global styles, where: frontend/src/index.css}
+  - {what: 'LocalStack token, set in a copy named .env', where: infrastructure/.env.example}
+  - {what: 'API proxy address, set in a copy named .env.local', where: frontend/.env.example}
+  - {what: Which URL paths are public or admin-only, where: services/api-service/src/main/java/com/fintrack/apiservice/auth/security/SecurityConfig.java}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', Local Docker setup needs a LocalStack auth token., 'Categorizing and imports need the worker, SQS and S3.']
+source: https://github.com/icastanon/fintrack-platform
+commit: c161452d8251a3ce1775d8fd4b893ce267afd250
+main_language: java
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 82
+last_upstream_commit: "2026-08-27"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
