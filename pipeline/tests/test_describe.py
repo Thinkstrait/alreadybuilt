@@ -199,6 +199,14 @@ class DescribeTest(unittest.TestCase):
         self.assertEqual((result["rounds"], result["removed"], len(result["card"]["features"]), len(result["objections"])), (0, 1, 3, 1))
         self.assertEqual([model for model, _ in models.questions], ["chooser", "writer", "chooser", "verifier"])
         describe.shutil.rmtree(self.work / "cards")
+        models = Models([CARD, {**CARD, "description": CARD["description"].replace("Online", "Simple")}], wrong=["Online appointment"])
+        short = describe.Method("writer", {}, "chooser", short_audits=True)
+        self.assertEqual(self.run_with(models, short)["rounds"], 1)
+        first, again = [question for model, question in models.questions if model == "verifier"]
+        self.assertNotIn("for salons", first)  # the README
+        self.assertIn("All source code is shown", first)
+        self.assertIn("Only a part of the code is shown", again)
+        describe.shutil.rmtree(self.work / "cards")
         models = Models([CARD], wrong=["pay for a booking", "Staff cancel"])  # too many to delete at once
         self.assertGreater(self.run_with(models, method)["rounds"], 0)
         describe.shutil.rmtree(self.work / "cards")

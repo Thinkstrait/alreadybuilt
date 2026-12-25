@@ -33,14 +33,13 @@ from code_view import CodeView  # noqa: E402
 from sandbox import SERVICES  # noqa: E402
 
 PROMPTS = Path(__file__).parent / "prompts"
-PROMPT_VERSION = 4
+PROMPT_VERSION = 5
 VERIFIER = "claude-opus-5-6"
 MARK = re.compile(r"-[0-9a-f]{12}\b")
 MIN_NOTICED = 0.9  # of the false statements in a sample
 MIN_SAMPLE = 30
 CORRECTIONS = 2  # rounds after an audit (6.7)
 RULE_FIXES = 3  # answers in a row that may break a rule of validate.py
-LOOKS = 2  # more code for an auditor that cannot tell
 LAST_WORD = "This is the last correction. Now follow the auditor, also where you disagree."
 TIMEOUT = 1800
 WORKERS = 5
@@ -59,10 +58,12 @@ class Method:
     view: dict = field(default_factory=dict)  # limits of CodeView
     chooser: str | None = None  # picks the files of a large repository, None for the model that asks
     delete_first: int = 0  # up to this many unconfirmed statements are deleted at once instead of being corrected
+    looks: int = 2  # how often an auditor that cannot tell gets more code
+    short_audits: bool = False  # the auditor sees no README, which is no proof anyway, and a repeated audit only a third of the code
 
 
 METHODS = {"full": Method("claude-fable-5-2"),
-           "light": Method("claude-sonnet-5-6", {"budget": 100_000, "listing": 20_000}, "claude-sonnet-5-6", 3)}
+           "light": Method("claude-sonnet-5-6", {"budget": 100_000, "listing": 20_000}, "claude-sonnet-5-6", 3, 1, True)}
 FULL = METHODS["full"]
 
 
@@ -141,13 +142,13 @@ def record(candidate):
     return json.dumps(facts, ensure_ascii=False, indent=1)[:15_000]
 
 
-def code_for(steps, name, view, task, model, first=(), mark=None, method=FULL):
+def code_for(steps, name, view, task, model, first=(), mark=None, method=FULL, budget=None):
     """The code blocks of a question. For a large repository the model first says what it wants to read."""
-    if view.complete:
+    if view.complete and not budget:
         return view.read(view.source)[0], ""
-    question = "\n\n".join([block("repository", mark, view.overview()), task, f"Limit: {view.budget} characters in all files together."])
+    question = "\n\n".join([block("repository", mark, view.overview()), task, f"Limit: {budget or view.budget} characters in all files together."])
     wanted = steps.ask(f"{name}-choose", "choose", question, LOOK_AT, method.chooser or model, "low")
-    return view.read([*first, *wanted["files"]])[0], view.search(wanted["searches"])
+    return view.read([*first, *wanted["files"]], budget)[0], view.search(wanted["searches"])
 
 
 def allowed_length(candidate):
@@ -233,20 +234,21 @@ def claims(card, evidence=True):
     return found
 
 
-def judge(steps, name, prompt, view, candidate, asked, model, effort, first=(), method=FULL):
-    """{place: {"verdict", "reason"}} for every claim that was asked."""
+def judge(steps, name, prompt, view, candidate, asked, model, effort, first=(), method=FULL, again=False):
+    """{place: {"verdict", "reason"}} for every claim that was asked. again: a few claims after a correction."""
     mark = secrets.token_hex(6)
     ids = {f"c{number}": place for number, place in enumerate(asked, 1)}
     listed = block("claims", mark, "\n".join(f"{key}: {asked[place]}" for key, place in ids.items()))
     if "category" in asked:
         listed += "\n\nThe list of categories. Each one also covers applications that do only a part of its description:\n" + "\n".join(
             f"- {name}: {meaning}" for name, meaning in entries.load_categories().items())
-    code, found = code_for(steps, name, view, listed + "\n\nThe task is to check these claims against the code.", model, first, mark, method)
-    verdicts, everything = {}, view.complete
+    budget = view.budget // 3 if again and method.short_audits else None
+    code, found = code_for(steps, name, view, listed + "\n\nThe task is to check these claims against the code.", model, first, mark, method, budget)
+    verdicts, everything = {}, view.complete and not budget
     schema = object_schema(verdicts={"type": "array", "items": object_schema(id=TEXT, verdict={"type": "string", "enum": list(VERDICTS)}, reason=TEXT)},
                            look_at=LOOK_AT)
-    for number in range(LOOKS + 1):
-        parts = [block("repository", mark, view.overview()), block("code", mark, code)]
+    for number in range(method.looks + 1):
+        parts = [block("repository", mark, view.overview(readme=not method.short_audits)), block("code", mark, code)]
         parts += [block("searches", mark, found)] if found else []
         parts += [block("record", mark, record(candidate)), listed]
         parts += ["All source code is shown above." if everything else "Only a part of the code is shown. The searches covered all files."]
@@ -311,7 +313,7 @@ def describe(steps, candidate, view, writer, verifier, method=FULL):
         asked = {place: text for place, text in stated.items() if text not in approved}
         if asked:
             cited = [path for item in entry["features"] for path in item["evidence"]] + [item["where"] for item in entry["customize"]]
-            verdicts = judge(steps, f"audit-{number}", "audit", view, candidate, asked, verifier, "medium", cited, method)
+            verdicts = judge(steps, f"audit-{number}", "audit", view, candidate, asked, verifier, "medium", cited, method, number > 0)
             approved |= {asked[place]: True for place, row in verdicts.items() if row["verdict"] == "supported"}
         else:
             verdicts = {}
@@ -419,7 +421,19 @@ def write_all(work, catalog, writer, verifier, method=FULL):
         return f"{result['rejected']['code']}: {result['rejected']['detail']}" if "rejected" in result else (
             f"card with {result['claims']} claims, first audit {result['first_round']}, {result['rounds']} corrections, {result['removed']} removed")
 
-    return in_parallel(fetched(work), work_on)
+    done = in_parallel(fetched(work), work_on)
+    show_cost(work)
+    return done
+
+
+def show_cost(work):
+    """Which kind of question the tokens went to, so that a method can be improved."""
+    kinds = {}
+    for path in (work / "cards").glob("*/*.json"):
+        for model, row in json.loads(path.read_text(encoding="utf-8")).get("usage", {}).items():
+            kinds.setdefault((path.stem, model), Counter()).update({"questions": 1, "input": row["input"], "output": row["output"], "usd": row["list_price_usd"]})
+    for (kind, model), row in sorted(kinds.items(), key=lambda item: -item[1]["usd"]):
+        collect.say(f"cost of {kind} with {model}: {row['questions']} questions, {row['input']} in, {row['output']} out, ${row['usd']:.2f}")
 
 
 def publish(catalog):
@@ -561,7 +575,7 @@ def main():
     parser.add_argument("--limit", type=int, default=40)
     parser.add_argument("--count", type=int, default=30)
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--method", choices=METHODS, default="full")
+    parser.add_argument("--method", choices=METHODS, default="light")
     parser.add_argument("--writer", default="", help="another writer than the one of the method")
     parser.add_argument("--verifier", default=VERIFIER)
     parser.add_argument("--out", type=Path)

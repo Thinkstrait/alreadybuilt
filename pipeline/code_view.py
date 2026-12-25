@@ -63,9 +63,9 @@ class CodeView:
         lines.sort()
         return f"Files ({len(lines)} of {len(order)}, with their length in characters):\n" + "\n".join(lines)
 
-    def overview(self):
+    def overview(self, readme=True):
         parts = [self.listing()]
-        if self.readme:
+        if self.readme and readme:
             parts.append(f"=== {self.readme}\n" + self.texts[self.readme][:MAX_README])
         return "\n\n".join(parts)
 
