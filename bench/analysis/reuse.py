@@ -22,7 +22,7 @@ from analyze import read_log
 URL = re.compile(r"github(?:usercontent)?\.com/([\w.-]+/[\w.-]+?)(?:\.git)?(?=[/\s\"'\\)#?]|$)")
 GIT_ENV = {"GIT_TERMINAL_PROMPT": "0", **{k: v for k, v in os.environ.items() if k in ("PATH", "HOME") or k.lower().endswith("_proxy")
                                          or k in ("GIT_SSL_CAINFO", "SSL_CERT_FILE")}}
-SKIP = {"node_modules", ".git", "vendor", "dist", "build", "target", "__pycache__", ".venv"}
+SKIP = {"node_modules", ".gems", ".bundle", ".git", "vendor", "dist", "build", "target", "__pycache__", ".venv"}
 LOCKS = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "Cargo.lock", "go.sum", "poetry.lock", "composer.lock", "Gemfile.lock"}
 
 
@@ -43,8 +43,11 @@ def fetched(events):
     """Projects that the agent cloned or copied: name to commit, or to None for the newest one."""
     projects = {}
     for event in events:
-        content = (event.get("message") or {}).get("content")
+        message = event.get("message")
+        content = message.get("content") if isinstance(message, dict) else None
         for block in content if event.get("type") == "assistant" and isinstance(content, list) else []:
+            if block.get("type") == "tool_use" and block.get("name", "").endswith("__use_app"):  # The id is owner--name.
+                projects[block["input"].get("id", "").replace("--", "/", 1)] = None
             command = (block.get("input") or {}).get("command", "") if block.get("type") == "tool_use" else ""
             if re.search(r"git clone|git fetch|codeload|tarball|archive/", command):
                 projects.update({name: None for name in URL.findall(command)})
@@ -65,7 +68,7 @@ def compare(run_folder, cache):
         if note.exists():
             text = note.read_text(errors="replace")
             commit = re.search(r"\b[0-9a-f]{40}\b", text)
-            projects.update({name: commit and commit[0] for name in URL.findall(text)[:1]})
+            projects.update({name: commit and commit[0] for name in URL.findall(text)[:1]})  # The exact commit.
     best = {"project": None, "taken_over": 0}
     for name, commit in projects.items():
         target = cache / f"{name.replace('/', '__')}@{commit or 'HEAD'}"
