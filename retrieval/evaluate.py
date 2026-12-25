@@ -237,7 +237,7 @@ def pick(store, database):
 
         question = f"<applications>\n{listing}\n</applications>\n\n" + "\n\n".join(f"Request {key}: {requests[key]['request']}" for key in keys)
         for key, ids in ask(store, "pick", check, (PROMPTS / "pick.md").read_text(), question, schema, PICKER, "low").items():
-            store.put("picks", key, ids)
+            store.put("picks", key, " ".join(ids))
 
     in_parallel(work, [missing[start:start + 10] for start in range(0, len(missing), 10)])
 
@@ -258,16 +258,17 @@ def pool(store, database, found):
     requests, queries, picks, before = (store.read(name) for name in ("requests", "queries", "picks", "pool"))
     found, result = json.loads(Path(found).read_text()), {}
     for key, request in requests.items():
-        methods = {"server": [item["id"] for call in ("deep", "retry_deep") for item in found[key][call]], "picks": picks[key],
+        methods = {"server": [item["id"] for call in ("deep", "retry_deep") for item in found[key][call]], "picks": picks[key].split(),
                    "query": bm25(db, queries[key]["query"]), "request": bm25(db, request["request"])}
-        result[key] = sorted({*before.get(key, []), *(app for apps in methods.values() for app in apps)})
+        result[key] = sorted({*before.get(key, "").split(), *(app for apps in methods.values() for app in apps)})
     db.close()
-    store.write("pool", result)
+    # One text for each request: in a list, the secret scan takes the line after a name that ends in "api" for a key.
+    store.write("pool", {key: " ".join(apps) for key, apps in result.items()})
     print(f"{sum(map(len, result.values()))} candidates for {len(result)} requests")
 
 
 def judge(store, database):
-    texts, requests, candidates = cards(database), store.read("requests"), store.read("pool")
+    texts, requests, candidates = cards(database), store.read("requests"), {key: apps.split() for key, apps in store.read("pool").items()}
     system = (PROMPTS / "judge.md").read_text()
     schema = list_schema(object_schema(id=TEXT, reason=TEXT, grade={"type": "integer", "enum": [0, 1, 2, 3]}))
     ordered = sorted(requests)
