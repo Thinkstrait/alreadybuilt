@@ -1,0 +1,103 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "xiaochuangll--uptime-monitor",
+  "backing_services": [],
+  "size": {
+   "files": 49,
+   "loc": 14668,
+   "tokens": 188733
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci --replace-registry-host=always",
+   "cp .env.example .env"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test -- --run",
+  "port": 3000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/XiaoChuangll/Uptime-Monitor",
+  "commit": "244a98b509d66e682429485812d58931f4e6b13b",
+  "main_language": "vue",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 35,
+  "last_upstream_commit": "2026-05-26",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /api/monitors 500",
+  "Packages with a critical vulnerability: npm/proxy-addr GHSA-jqcg-44mw-7w3h, npm/shell-quote GHSA-w7jw-789q-3m8p, npm/tar GHSA-23hp-3jrh-7fpw"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Vue and Express monitoring site with SQLite that starts without an UptimeRobot key; only live monitor data and online music need external services.",
+  "category": "uptime-monitoring",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci --replace-registry-host=always",
+   "cp .env.example .env"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test -- --run",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/monitors 500"
+  ],
+  "url": "http://localhost:3000/",
+  "title": "Uptime Monitor",
+  "elements": 25
+ },
+ "page_text": "Uptime Monitor\n在线播放\n每日推荐\n雷达歌单\n推荐歌单\n排行榜单\n友情链接\n\n暂无友情链接\n\n群聊\n\n暂无群聊\n\n公告\n\n暂无公告\n\n应用\n应用列表\n仪表盘\n筛选：全部\n刷新\n监控网站\n0\n正常网站\n0\n异常网站\n0\n平均响应\n0ms\nRequest failed with status code 500\n\n暂无监控项目\n\n实时访客 1\n关于",
+ "attempts": 2,
+ "usage": {
+  "input": 18803,
+  "output": 1887,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05648
+ }
+}

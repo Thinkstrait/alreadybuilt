@@ -1,0 +1,96 @@
+{
+ "category": "fitness",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "cygnusb--coros-mcp",
+  "backing_services": [],
+  "size": {
+   "files": 24,
+   "loc": 6848,
+   "tokens": 118531
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[dev]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/coros-mcp --help",
+  "test": ".venv/bin/pytest -v",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/cygnusb/coros-mcp",
+  "commit": "491be7b6df296001bb48e7fffe950ef74193c8d2",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3bcaa70dca8078648db1e34e4be942f96f5fea6b81b6128159fd846e59c577aa"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 James",
+  "stars": 128,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server with a command line interface that starts without a Coros account, which only the data tools need.",
+  "category": "fitness",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[dev]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/coros-mcp --help",
+  "test": ".venv/bin/pytest -v",
+  "example": ".venv/bin/fastmcp list --command \".venv/bin/coros-mcp serve\"",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Coros MCP Server — CLI\n\nUsage:\n  coros-mcp serve                   Start the MCP server (used by Claude Code / OpenClaw)\n  coros-mcp auth                    Authenticate with your Coros account (web + mobile)\n  coros-mcp auth-web                Authenticate web API only (no sleep data)\n  coros-mcp auth-mobile             Authenticate mobile API only (sleep data)\n  coros-mcp auth-status             Check status of both tokens\n  coros-mcp auth-clear              Remove stored token\n  coros-mcp sync [--from YYYYMMDD] [--to YYYYMMDD]  Sync to local cache (default: 2 years → today)\n  coros-mcp cache-status            Show local cache coverage\n  coros-mcp help                    Show this help message\n\n",
+  "example_output": " the Coros training calendar.\n\nThis is a low-level escape hatch for callers that already hold raw entity /\nprogram objects (e.g. copied from list_planned_activities_raw). For the\ncommon case of building and scheduling a workout, prefer schedule_workout.\n\n  update_scheduled_workout(entity: dict, program: dict, version_object: dict | \nNone = ...) -> dict\n    Update an existing scheduled workout on the Coros training calendar.\n\nWorkflow: fetch the day with list_planned_activities_raw, edit the entity /\nprogram objects, and (if exercises changed) run them through\ncalculate_workout_program first to refresh derived metrics.\n\n  schedule_strength_workout(name: str, exercises: list, happen_day: str, sets: \nint = 1, sort_no: int = 1) -> dict\n    Schedule a ONE-OFF strength workout for a specific date.\n\nThis is the COMMON case. Use this whenever the user wants a strength\nworkout on a specific date and doesn't explicitly ask for a reusable\ntemplate. Does NOT save to the Coros library — leaves no template\nbehind.\n\nFor a REUSABLE library template instead, use save_strength_workout_template\n(which saves it for re-scheduling later via schedule_workout_template).\n\nIf the user's intent is unclear, ASK THEM:\n  \"Do you want this saved as a reusable template in your library, or\n   just scheduled as a one-off for [date]?\"\nDon't guess.\n\n  remove_scheduled_workout(plan_id: str, id_in_plan: str, plan_program_id: str =\n'') -> dict\n    Remove a scheduled workout from the Coros training calendar.\n\n  save_strength_workout_template(name: str, exercises: list, sets: int = 1) -> \ndict\n    Save a REUSABLE strength workout TEMPLATE to the Coros library.\n\n⚠️ This persists to the library indefinitely. Use ONLY when the user\nexplicitly asks to \"save as a template\", \"create a workout in my\nlibrary\", \"add to my workout list\".\n\nFor a ONE-OFF workout for a specific date — the common case — use\nschedule_strength_workout instead. That tool builds the workout inline\nand leaves no library residue.\n\nIf the user's intent is unclear, ASK THEM:\n  \"Do you want this saved as a reusable template in your library, or\n   just scheduled as a one-off for [date]?\"\nDon't guess.\n\n  list_exercises(sport_type: int = 4) -> dict\n    List the exercise catalogue for a given sport type.\n\nUseful for resolving strength/conditioning exercises (sport_type=4)\nthat appear in planned workouts by name and ID.\n\n  sync_coros_data(start_day: str = '', end_day: str = '') -> dict\n    Sync Coros data for a date range into the local SQLite cache.\n\nAfter the first full sync, subsequent calls to get_daily_metrics,\nget_sleep_data, and list_activities will serve historical data from\ncache and only fetch the incremental tail from the API.\n\nFor large date ranges (> 6 months), call this tool in segments to\navoid timeout (e.g. one segment per year). For the initial full\nhistorical backfill, use the CLI instead:\n    coros-mcp sync --from 20230101\n\n  get_cache_status() -> dict\n    Show what data is currently stored in the local cache.\n\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 21914,
+  "output": 2197,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0658
+ }
+}

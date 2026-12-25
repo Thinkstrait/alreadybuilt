@@ -1,0 +1,92 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "apache--hertzbeat-collector-go",
+  "backing_services": [],
+  "size": {
+   "files": 69,
+   "loc": 11455,
+   "tokens": 148984
+  },
+  "requires": [
+   "go 1.24"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/collector ./cmd",
+  "run": "bin/collector server --config etc/hertzbeat-collector.yaml",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/apache/hertzbeat-collector-go",
+  "commit": "886c326c85755fffeed1c79e1ce57a299b011019",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "5b3451059ce7f7d0ce991ddf435442eed93436056575eda64d6f784f7c4b54b6"
+   }
+  ],
+  "copyright": "Copyright 2025-2026 The Apache Software Foundation",
+  "stars": 25,
+  "last_upstream_commit": "2026-01-12",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 8,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc, Go/golang.org/x/crypto GHSA-jppx-rxg9-jmrx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a standalone monitoring collector service started from the command line with the included configuration file; a HertzBeat manager is only needed to receive jobs.",
+  "category": "uptime-monitoring",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "golang:1.24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/collector ./cmd",
+  "run": "bin/collector server --config etc/hertzbeat-collector.yaml",
+  "test": "go test ./...",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "attempt\": 2, \"wait\": \"3s\"}\n\n2026-12-25T05:17:34.096Z\tINFO\ttransport\ttransport/transport.go:173\tTrying to connect to manager\t{\"attempt\": 2, \"addr\": \"127.0.0.1:1158\"}\n\n2026/12/25 05:17:34 Attempting to connect to 127.0.0.1:1158...\n\n2026/12/25 05:17:34 Connection failed: dial tcp 127.0.0.1:1158: connect: connection refused\n\n2026/12/25 05:17:34 Triggering event: ConnectFailed, error: dial tcp 127.0.0.1:1158: connect: connection refused\n\n2026-12-25T05:17:34.096Z\tERROR\ttransport\ttransport/transport.go:140\tFailed to connect to manager netty server, will retry\t{\"addr\": \"127.0.0.1:1158\", \"error\": \"dial tcp 127.0.0.1:1158: connect: connection refused\"}\n\n2026-12-25T05:17:34.096Z\tERROR\ttransport\ttransport/transport.go:178\tConnection failed, will retry\t{\"attempt\": 2, \"error\": \"dial tcp 127.0.0.1:1158: connect: connection refused\"}\n\n2026-12-25T05:17:34.096Z\tINFO\ttransport\ttransport/transport.go:162\tReconnection attempt\t{\"attempt\": 3, \"wait\": \"3s\"}\n\n2026-12-25T05:17:37.097Z\tINFO\ttransport\ttransport/transport.go:173\tTrying to connect to manager\t{\"attempt\": 3, \"addr\": \"127.0.0.1:1158\"}\n\n2026/12/25 05:17:37 Attempting to connect to 127.0.0.1:1158...\n\n2026/12/25 05:17:37 Connection failed: dial tcp 127.0.0.1:1158: connect: connection refused\n\n2026/12/25 05:17:37 Triggering event: ConnectFailed, error: dial tcp 127.0.0.1:1158: connect: connection refused\n\n2026-12-25T05:17:37.097Z\tERROR\ttransport\ttransport/transport.go:140\tFailed to connect to manager netty server, will retry\t{\"addr\": \"127.0.0.1:1158\", \"error\": \"dial tcp 127.0.0.1:1158: connect: connection refused\"}\n\n2026-12-25T05:17:37.097Z\tERROR\ttransport\ttransport/transport.go:178\tConnection failed, will retry\t{\"attempt\": 3, \"error\": \"dial tcp 127.0.0.1:1158: connect: connection refused\"}\n\n2026-12-25T05:17:37.097Z\tINFO\ttransport\ttransport/transport.go:162\tReconnection attempt\t{\"attempt\": 4, \"wait\": \"3s\"}\n\n2026-12-25T05:17:40.077Z\tDPANIC\tcmd/server.go:170\todd number of arguments passed as key-value pairs for logging\t{\"ignored key\": \"terminated\"}\n\n2026-12-25T05:17:40.077Z\tINFO\tcmd/server.go:170\tReceived signal: %v\n\n\n\n2026-12-25T05:17:40.077Z\tINFO\tmetrics\tmetrics/metrics.go:140\tShutting down metrics server\n\n2026-12-25T05:17:40.077Z\tINFO\tjob-service\tserver/job_server.go:188\tclosing job service runner\t{\"runner\": \"job-service\"}\n\n2026-12-25T05:17:40.077Z\tINFO\ttime-dispatch\tdispatcher/time_wheel.go:229\tstopping time dispatcher\n\n2026-12-25T05:17:40.077Z\tINFO\thashed-wheel-timer\tdispatcher/hashed_wheel_timer.go:148\thashed wheel timer stopped\n\n2026-12-25T05:17:40.077Z\tINFO\ttime-dispatch\tdispatcher/time_wheel.go:260\ttime dispatcher stopped\n\n2026-12-25T05:17:40.077Z\tINFO\tjob-service\tserver/job_server.go:206\tjob service runner closed\t{\"runner\": \"job-service\"}\n\n2026-12-25T05:17:40.077Z\tINFO\ttransport\ttransport/transport.go:257\ttransport close...\n\n2026/12/25 05:17:40 Triggering event: Disconnected\n\n2026-12-25T05:17:40.077Z\tINFO\ttransport\ttransport/transport.go:138\tDisconnected from manager netty server\t{\"addr\": \"127.0.0.1:1158\"}\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 16288,
+  "output": 1059,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04317
+ }
+}

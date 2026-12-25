@@ -1,0 +1,107 @@
+{
+ "category": "file-sharing",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "azselim--localsend-nx",
+  "backing_services": [],
+  "size": {
+   "files": 71,
+   "loc": 15786,
+   "tokens": 253622
+  },
+  "requires": [
+   "gcc 14",
+   "debian packages libbz2-dev",
+   "debian packages libfreetype-dev",
+   "debian packages libjpeg-dev libpng-dev",
+   "debian packages libturbojpeg0-dev",
+   "debian packages pkg-config zlib1g-dev"
+  ],
+  "setup": [
+   "sh scripts/fetch-mbedtls.sh",
+   "sh scripts/fetch-zstd.sh"
+  ],
+  "build": "make -f Makefile.host build-host/localsend-cli",
+  "run": "./build-host/localsend-cli serve",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/azselim/localsend-nx",
+  "commit": "a953d5c56b871d888a30e05baee4fc56e042c434",
+  "main_language": "c++",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "347eb6dde4b09ce4c1788339e286d59d7a5990ad4a00737ffacadf794ac63eda"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "0f8c62bfd638c4f167a06ce11a43fd3ed973eadc2251371ddc81d338cf015755"
+   }
+  ],
+  "copyright": "Copyright 2026 azselim",
+  "stars": 73,
+  "last_upstream_commit": "2026-12-17",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "NOTICE is under MPL-2.0"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete file-transfer app for the Nintendo Switch, and its desktop development build includes a headless LocalSend peer that runs without a Switch.",
+  "category": "file-sharing",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "gcc:14",
+  "packages": [
+   "libfreetype-dev",
+   "libpng-dev",
+   "libjpeg-dev",
+   "libturbojpeg0-dev",
+   "libbz2-dev",
+   "zlib1g-dev",
+   "pkg-config"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "sh scripts/fetch-mbedtls.sh",
+   "sh scripts/fetch-zstd.sh"
+  ],
+  "build": "make -f Makefile.host build-host/localsend-cli",
+  "run": "./build-host/localsend-cli serve",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "[core] Fingerprint 4B89DB67ACA58CA51E1016A773645B360BF0351D5785DABB3BE79EA279A4578E\n\n[core] Server listening on port 53317\n\nalias=Clever Coconut fingerprint=4B89DB67ACA58CA51E1016A773645B360BF0351D5785DABB3BE79EA279A4578E port=53317\n\nWEB \n\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 26487,
+  "output": 2739,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08036
+ }
+}

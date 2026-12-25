@@ -1,0 +1,107 @@
+{
+ "category": "restaurant",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "alakhiarovsalekh--food-ordering-app",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 29,
+   "loc": 2051,
+   "tokens": 29405
+  },
+  "requires": [
+   "maven 3",
+   "java 21",
+   "debian packages fontconfig",
+   "debian packages fonts-dejavu-core",
+   "debian packages libxext6 libxi6",
+   "debian packages libxrender1 libxtst6"
+  ],
+  "setup": [
+   "mvn -B dependency:copy -Dartifact=com.google.code.gson:gson:2.11.0 -DoutputDirectory=lib",
+   "mvn -B dependency:copy -Dartifact=com.mysql:mysql-connector-j:8.4.0 -DoutputDirectory=lib"
+  ],
+  "build": "javac -cp \"lib/*\" -d out/server $(find server/src -name '*.java') && javac -cp \"lib/*\" -d out/client $(find client/src -name '*.java')",
+  "run": "java -cp \"out/server:lib/*\" ServerApp & sleep 3; java -cp \"out/client:lib/*\" App",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/AlakhiarovSalekh/Food-Ordering-App",
+  "commit": "f8b64af6a4aa06011cd8668dd8c4e94f005e806a",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b2129c5aa5d49e604d882bd927986534e4a2557e10a69c5f65a7b841cb438d2d"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Alakhiarov Salekh",
+  "stars": 28,
+  "last_upstream_commit": "2026-10-05",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A Java Swing food ordering client with its own socket server and MySQL storage, which can all run in the container.",
+  "category": "restaurant",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "maven:3-eclipse-temurin-21",
+  "packages": [
+   "libxext6",
+   "libxrender1",
+   "libxtst6",
+   "libxi6",
+   "fontconfig",
+   "fonts-dejavu-core"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mysql"
+  ],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "mvn -B dependency:copy -Dartifact=com.google.code.gson:gson:2.11.0 -DoutputDirectory=lib",
+   "mvn -B dependency:copy -Dartifact=com.mysql:mysql-connector-j:8.4.0 -DoutputDirectory=lib"
+  ],
+  "build": "javac -cp \"lib/*\" -d out/server $(find server/src -name '*.java') && javac -cp \"lib/*\" -d out/client $(find client/src -name '*.java')",
+  "run": "java -cp \"out/server:lib/*\" ServerApp & sleep 3; java -cp \"out/client:lib/*\" App",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"Food Ordering App\"",
+   "\"Content window\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 14041,
+  "output": 2407,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05215
+ }
+}

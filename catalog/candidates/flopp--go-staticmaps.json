@@ -1,0 +1,89 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "flopp--go-staticmaps",
+  "backing_services": [],
+  "size": {
+   "files": 22,
+   "loc": 2302,
+   "tokens": 26880
+  },
+  "requires": [
+   "go 1.24"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/create-static-map ./create-static-map",
+  "run": "./bin/create-static-map --type list",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/flopp/go-staticmaps",
+  "commit": "8cdef9842aebf36310f3837113c9f3449593b8c1",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ac644ab518c7052bf9d34726ff5a903ed1015e8af336b5a78ac1f770dfdda767"
+   }
+  ],
+  "copyright": "Copyright (c) 2016 Florian Pigorsch",
+  "stars": 383,
+  "last_upstream_commit": "2026-10-12",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "tile_provider.go is under CC-BY-3.0"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It ships a complete command line tool, create-static-map, which renders offline with the \"none\" tile type, though real map tiles need internet.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/create-static-map ./create-static-map",
+  "run": "./bin/create-static-map --type list",
+  "test": "go test ./...",
+  "example": "./bin/create-static-map -t none --background white -m \"color:red|52.5145,13.3501\" -m \"color:green|52.5162,13.3777\" -o map.png && ls -l map.png",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Possible map types (to be used with --type/-t):\narcgis-worldimagery\ncarto-dark_all\ncarto-light_all\ncarto-rastertiles/voyager\ncycle\nnone\nopentopomap\nosm\nsea\nstamen-terrain\nstamen-toner\nthunderforest-landscape\nthunderforest-outdoors\nthunderforest-transport\nwikimedia\n",
+  "example_output": "-rw-r--r-- 1 app app 3416 Dec 25 05:42 map.png\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 36311,
+  "output": 3035,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10298
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "category": "recipes",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "olgasafonova--tilbudstrolden-mcp",
+  "backing_services": [],
+  "size": {
+   "files": 45,
+   "loc": 13668,
+   "tokens": 173875
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "echo '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}' | node dist/server.js",
+  "test": "npm test",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/olgasafonova/tilbudstrolden-mcp",
+  "commit": "f5228413db59567a80dae300361c676cae45f6ee",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "205310498f6f751f884a4d4819cb98a8b8e847bba9ff9621c2db5fb82ee7aaa0"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Olga Safonova",
+  "stars": 55,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete stdio MCP server whose recipe, pantry and logging tools work offline without an account, although grocery offers no longer work.",
+  "category": "recipes",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "echo '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}' | node dist/server.js",
+  "test": "npm test",
+  "example": "echo '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"get_recipes\",\"arguments\":{}}}' | node dist/server.js",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "so scans ingredient names.\",\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"slowOnlyOnDays\":{\"description\":\"Restrict slow recipes to these days (1-indexed). E.g. [6, 7]\",\"type\":\"array\",\"items\":{\"type\":\"number\"}},\"preferCuisines\":{\"description\":\"Soft cuisine preferences: {\\\"asian\\\": 3} = prefer at least 3 Asian dishes\",\"type\":\"object\",\"propertyNames\":{\"type\":\"string\"},\"additionalProperties\":{\"type\":\"number\"}}}},\"annotations\":{\"title\":\"Plan and Shop\",\"readOnlyHint\":true,\"openWorldHint\":true},\"execution\":{\"taskSupport\":\"forbidden\"},\"outputSchema\":{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"days\":{\"type\":\"number\"},\"householdSize\":{\"type\":\"number\"},\"currency\":{\"type\":\"string\"},\"usingDefaultStores\":{\"type\":\"boolean\"},\"plan\":{\"type\":\"object\",\"properties\":{\"totalCost\":{\"type\":\"number\",\"description\":\"Basket cost with shared ingredients counted once\"},\"sharedSavings\":{\"type\":\"number\"},\"uniqueIngredients\":{\"type\":\"number\"},\"days\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"day\":{\"type\":\"number\",\"description\":\"1-indexed day of the plan\"},\"name\":{\"type\":\"string\"},\"estimatedCost\":{\"type\":\"number\"},\"proteinType\":{\"type\":\"string\"},\"cuisineType\":{\"type\":\"string\"},\"complexity\":{\"type\":\"string\"}},\"required\":[\"day\",\"name\",\"estimatedCost\",\"proteinType\",\"cuisineType\",\"complexity\"],\"additionalProperties\":false}}},\"required\":[\"totalCost\",\"sharedSavings\",\"uniqueIngredients\",\"days\"],\"additionalProperties\":false},\"shoppingList\":{\"type\":\"object\",\"properties\":{\"recipes\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"householdSize\":{\"type\":\"number\"},\"currency\":{\"type\":\"string\"},\"estimatedTotal\":{\"type\":\"number\",\"description\":\"Register total of the deal-matched lines\"},\"items\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"category\":{\"type\":\"string\"},\"quantity\":{\"type\":\"string\",\"description\":\"Quantity to buy, aggregated across recipes\"},\"fromRecipes\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"confidence\":{\"type\":\"string\",\"enum\":[\"high\",\"low\",\"none\"]},\"cost\":{\"type\":\"number\",\"description\":\"Register cost of this line; 0 when no deal was found\"},\"deal\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"heading\":{\"type\":\"string\"},\"price\":{\"type\":[\"number\",\"null\"]},\"currency\":{\"type\":\"string\"},\"store\":{\"type\":\"string\"},\"validUntil\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"heading\",\"price\",\"currency\",\"store\",\"validUntil\"],\"additionalProperties\":false},{\"type\":\"null\"}],\"description\":\"Matched deal, or null for regular-price items\"},\"expiringSoon\":{\"type\":\"boolean\"}},\"required\":[\"name\",\"category\",\"quantity\",\"fromRecipes\",\"confidence\",\"cost\",\"deal\",\"expiringSoon\"],\"additionalProperties\":false}},\"skippedPantry\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"recipes\",\"householdSize\",\"currency\",\"estimatedTotal\",\"items\",\"skippedPantry\"],\"additionalProperties\":false}},\"required\":[\"days\",\"householdSize\",\"currency\",\"usingDefaultStores\",\"plan\",\"shoppingList\"],\"additionalProperties\":false}}]},\"jsonrpc\":\"2.0\",\"id\":1}\n",
+  "example_output": ", kyllingebryst, kylling)\\n  - Fransk sennep (Dijon): 2 spsk [pantry] (search: dijon, sennep, fransk sennep)\\n  - Rosépeber: 0.5 spsk [pantry] (search: rosépeber, rosa peber, peber)\\n  - Oksebouillon: 0.5 terning [pantry] (search: bouillon, oksebouillon)\\n  - Hvidvin: 1-2 dl [pantry] (search: hvidvin, vin)\\n  - Crème fraîche: 1 bøtte [dairy] (search: creme fraiche, crème fraîche)\\n  - Fløde: 1 dl [dairy] (search: fløde, piskefløde)\\n  - Estragon: 0.25 tsk [pantry] (search: estragon, dragon)\\n\\n## Grillet laks med tomatsmør (5 servings) [medium] [swedish] [fish]\\n  - Laks (frossen): 1-1.5 kg [fish] (search: laks, laksfilet, frossen laks)\\n  - Løg (hakket): 2 tsk [produce] (search: løg)\\n  - Citronsaft: 1 spsk [produce] (search: citron, citronsaft)\\n  - Olie: 2.5 spsk [pantry] (search: olie, rapsolie, olivenolie)\\n  - Sort peber: 1 knivspids [pantry] (search: sort peber, peber)\\n  - Timian: 1 knivspids [pantry] (search: timian)\\n  - Salt: 1 tsk [pantry] (search: salt)\\n  - Smør: 125 g [dairy] (search: smør, lurpak)\\n  - Tomatpuré: 2 spsk [pantry] (search: tomatpuré, tomat puré)\\n  - Kartofler: 800 g [produce] (search: kartofler)\\n\\n## Sagas Krydderisauce (4 servings) [medium] [swedish] [beef]\\n  - Oksekød (i tern): 500 g [meat] (search: oksekød, oksekød i tern, grydekød)\\n  - Margarine: 2-3 spsk [dairy] (search: margarine, smør)\\n  - Tomatpuré: 3 spsk [pantry] (search: tomatpuré, tomat puré)\\n  - Oksebouillon: 4-5 dl [pantry] (search: bouillon, oksebouillon)\\n  - Hvidløg: 2 fed [produce] (search: hvidløg)\\n  - Paprika (krydderi): 1 tsk [pantry] (search: paprika)\\n  - Chilipulver: 1 tsk [pantry] (search: chilipulver, chili)\\n  - Timian: 1 tsk [pantry] (search: timian)\\n  - Estragon: 1 tsk [pantry] (search: estragon, dragon)\\n  - Sort peber: 1 knivspids [pantry] (search: sort peber, peber)\\n  - Kartoffelmel: 1 spsk [pantry] (search: kartoffelmel, maizena)\\n  - Piskefløde: 1 dl [dairy] (search: piskefløde, fløde)\\n  - Sukker: 0.5 tsk [pantry] (search: sukker)\\n  - Ris: 3 dl [pantry] (search: ris, jasminris)\\n\\n## Fransk grillet kylling med dragonsauce (4 servings) [medium] [swedish] [chicken]\\n  - Hel kylling: ca 1600 g [meat] (search: hel kylling, kylling)\\n  - Estragon: 3 spsk + 1 tsk [pantry] (search: estragon, dragon)\\n  - Sojasauce: 0.5 spsk [pantry] (search: sojasauce, soja)\\n  - Rapsolie: 1 spsk [pantry] (search: rapsolie, olie)\\n  - Hvidløg: 2 fed [produce] (search: hvidløg)\\n  - Margarine: 1 spsk [dairy] (search: margarine, smør)\\n  - Skalotteløg: 2 spsk (hakket) [produce] (search: skalotteløg, løg)\\n  - Hønsebouillon: 1 dl [pantry] (search: hønsebouillon, kyllingebouillon)\\n  - Dijon sennep: 1 tsk [pantry] (search: dijon, sennep)\\n  - Mousserende vin: 2 dl [pantry] (search: mousserende vin, cava, prosecco)\\n  - Kaffefløde: 1 dl [dairy] (search: kaffefløde, fløde)\\n  - Mel: 2 spsk [pantry] (search: mel, hvedemel)\\n  - Mælk: 2 dl [dairy] (search: mælk, letmælk)\\n  - Jasminris: 3 dl [pantry] (search: jasminris, ris)\"}]},\"jsonrpc\":\"2.0\",\"id\":1}\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 23957,
+  "output": 2537,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07328
+ }
+}

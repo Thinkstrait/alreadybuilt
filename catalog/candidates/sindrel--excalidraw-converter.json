@@ -1,0 +1,89 @@
+{
+ "category": "file-converter",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "sindrel--excalidraw-converter",
+  "backing_services": [],
+  "size": {
+   "files": 17,
+   "loc": 1775,
+   "tokens": 21317
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o exconv .",
+  "run": "./exconv --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/sindrel/excalidraw-converter",
+  "commit": "0fe2e69b2d83c75d223adf1b07d6969e0bbaa0ed",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0a6a466bdfec38429ebabc8497d921179879430a965112d6112a3d50d32ebb0f"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Sindre Lindstad",
+  "stars": 298,
+  "last_upstream_commit": "2026-04-01",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A self-contained Go command line tool that converts Excalidraw files to Gliffy or Mermaid, with no external services needed.",
+  "category": "file-converter",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o exconv .",
+  "run": "./exconv --help",
+  "test": "go test ./...",
+  "example": "./exconv mermaid -i test/data/test_input_mermaid.excalidraw --print-to-stdout",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "A command line tool for porting Excalidraw diagrams to other formats. \n\nExcalidraw Converter ports Excalidraw diagrams to other formats, \nsuch as the .gliffy format for Gliffy and Gliffy for Confluence.\n\nSee the project repository for more information:\nhttps://github.com/sindrel/excalidraw-converter\n\nUsage:\n  exconv [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  gliffy      Convert an Excalidraw diagram to Gliffy format\n  help        Help about any command\n  mermaid     Convert an Excalidraw diagram to Mermaid format\n  version     Output the application version\n\nFlags:\n  -h, --help   help for exconv\n\nUse \"exconv [command] --help\" for more information about a command.\n",
+  "example_output": "Parsing input file: test/data/test_input_mermaid.excalidraw\nDiagram successfully converted to Mermaid format\n---\nflowchart TD\nN10[\"Thin\"]\nN18[\"Cartoon\"]\nN5[\"Dashed\"]\nN17[\"Artist\"]\nN9[\"Extra<br>bold\"]\nN8[\"Bold\"]\nN19[\"Architect\"]\nN11[\"Green\"]\nN4(\"Rounded<br>Rectangle<br>Bottom\")\nN15[\"Blue<br>stroke\"]\nN22[\"Large<br>text\"]\nN6[\"Dotted\"]\nN7[\"Solid\"]\nsubgraph N0 [\"Subgraph container\"]\n  N3((\"Ellipse<br>Right\"))\n  N1[\"Sharp<br>Rectangle<br>Top\"]\n  N2{\"Diamond<br>Left\"}\nend\nN20[\"Another Sharp<br>Rectangle<br>Bottom\"]\nN21[\"Medium<br>text\"]\nN16[\"Red<br>stroke\"]\nN14[\"Green<br>stroke\"]\nN13[\"Pink\"]\nN23[\"Small text\"]\nN12[\"Blue\"]\nN3 -.->|\"Dotted arrow\"| N1 -.->|\"Dashed arrow\"| N2\nN4 -->|\"Elbow arrow\"| N3 -->|\"Curved arrow\"| N2\nN18 --> N17\nN17 --> N19\nN19 --> N7\nN7 --> N5\nN5 --> N6\nN6 --> N9\nN9 --> N8\nN8 --> N10\nN10 --> N13\nN13 --> N11\nN11 --> N12\nN23 --> N15\nN15 --> N14\nN14 --> N16\nN2 --> N18\nN4 -->|\"Triangle outline\"| N20\nN4 --o|\"Circle head\"| N20\nN4 -->|\"Bar\"| N20\nN4 -->|\"Diamond outline\"| N20\nN4 -->|\"Diamond\"| N20\nN4 --o|\"Circle outline\"| N20\nN4 -->|\"Crow's foot\"| N20\nN16 -->|\"Red arrow\"| N19\nN4 -->|\"Two arrowheads\"| N20\nN4 -->|\"Triangle\"| N20\nN22 --> N21\nN21 --> N23\nN12 --> N22\nstyle N10 stroke:#1e1e1e,stroke-width:0.5,fill:#ffffff;\nstyle N18 stroke:#1e1e1e,fill:#ffffff;\nstyle N5 stroke-dasharray: 5 5,stroke:#1e1e1e,fill:#ffffff;\nstyle N3 stroke:#1971c2,fill:#b2f2bb,color:#1971c2;\nstyle N1 stroke:#1e1e1e,fill:#ffc9c9;\nstyle N17 stroke:#1e1e1e,fill:#ffffff;\nstyle N9 stroke:#1e1e1e,stroke-width:2,fill:#ffffff;\nstyle N8 stroke:#1e1e1e,fill:#ffffff;\nstyle N19 stroke:#1e1e1e,fill:#ffffff;\nstyle N11 stroke:#1e1e1e,fill:#b2f2bb;\nstyle N4 stroke:#1e1e1e,fill:transparent;\nstyle N15 stroke:#1971c2,fill:transparent,color:#1971c2;\nstyle N2 stroke:#1e1e1e,fill:#ffffff;\nstyle N22 stroke:#1e1e1e,fill:#ffffff,font-size:110%;\nstyle N6 stroke-dasharray: 2 2,stroke:#1e1e1e,fill:#ffffff;\nstyle N7 stroke:#1e1e1e,fill:#ffffff;\nstyle N0 stroke:#1e1e1e,fill:#fff9db;\nstyle N20 stroke:#1e1e1e,fill:transparent;\nstyle N21 stroke:#1e1e1e,fill:#ffffff;\nstyle N16 stroke:#e03131,fill:transparent,color:#e03131;\nstyle N14 stroke:#2f9e44,fill:transparent,color:#2f9e44;\nstyle N13 stroke:#1e1e1e,fill:#ffc9c9;\nstyle N23 stroke:#1e1e1e,fill:#ffffff,font-size:90%;\nstyle N12 stroke:#1e1e1e,fill:#a5d8ff;\nlinkStyle 14 stroke-dasharray: 2 2;\nlinkStyle 17 stroke-dasharray: 5 5;\nlinkStyle 26 stroke:#e03131,color:black;\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 10921,
+  "output": 631,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02815
+ }
+}

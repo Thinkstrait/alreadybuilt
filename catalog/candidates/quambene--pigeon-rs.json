@@ -1,0 +1,109 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "quambene--pigeon-rs",
+  "backing_services": [],
+  "size": {
+   "files": 42,
+   "loc": 3240,
+   "tokens": 45224
+  },
+  "requires": [
+   "rust 1.97.0"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --locked",
+  "run": "cargo run --locked -- --help",
+  "test": "cargo test --lib --locked",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "RUSTUP_TOOLCHAIN",
+   "SMTP_SERVER",
+   "SMTP_USERNAME",
+   "SMTP_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/quambene/pigeon-rs",
+  "commit": "45a5930ac548304b50438c8292313049def91ae6",
+  "main_language": "rust",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 85,
+  "last_upstream_commit": "2026-11-23",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete command line email tool that starts without any account; only actual sending and database queries need external servers.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1.97.0-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "RUSTUP_TOOLCHAIN",
+    "value": "1.97.0"
+   },
+   {
+    "name": "SMTP_SERVER",
+    "value": "localhost"
+   },
+   {
+    "name": "SMTP_USERNAME",
+    "value": "test"
+   },
+   {
+    "name": "SMTP_PASSWORD",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --locked",
+  "run": "cargo run --locked -- --help",
+  "test": "cargo test --lib --locked",
+  "example": "cargo run --locked -- send-bulk albert@einstein.com --receiver-file test_data/receiver.csv --message-file test_data/message.yaml --assume-yes --dry-run",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.55s\n     Running `target/debug/pigeon --help`\nUsage: pigeon [OPTIONS] [COMMAND]\n\nCommands:\n  init          Create template files in current directory\n  connect       Check connection to SMTP server or email provider\n  query         Query database and display results in terminal (select statements only)\n  simple-query  Simple query using the simple query protocol\n  read          Read csv file and display results in terminal\n  send          Send email to single recipient\n  send-bulk     Send email to multiple recipients\n  help          Print this message or the help of the given subcommand(s)\n\nOptions:\n      --verbose  Shows what is going on\n  -h, --help     Print help\n  -V, --version  Print version\n",
+  "example_output": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.23s\n     Running `target/debug/pigeon send-bulk 'albert@einstein.com' --receiver-file test_data/receiver.csv --message-file test_data/message.yaml --assume-yes --dry-run`\nReading csv file 'test_data/receiver.csv' ...\nReading message file 'test_data/message.yaml' ...\nDry run: activated\nSending email to 2 receivers ...\nmarie@curie.com ... dry run\nalexandre@grothendieck.com ... dry run\nAll emails sent (dry run)\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 25212,
+  "output": 2806,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07848
+ }
+}

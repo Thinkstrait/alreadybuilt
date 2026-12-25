@@ -1,0 +1,97 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "johnserf-seed--sportteryapi",
+  "backing_services": [],
+  "size": {
+   "files": 23,
+   "loc": 2009,
+   "tokens": 30539
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "port": 8787,
+  "open": "POST /api/derive",
+  "env_required": [
+   "WRANGLER_SEND_METRICS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Johnserf-Seed/SportteryAPI",
+  "commit": "e0d659a21196e545ecfa9d04bee73353a51318ab",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b857aec9ddd9f63102abe8ee0ff9b811b39ee66201af8bca401675b5cd32f55c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Johnserf-Seed",
+  "stars": 30,
+  "last_upstream_commit": "2026-11-04",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A REST API server that runs locally with wrangler dev; only live odds need the upstream site, while the calculation endpoints work offline.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "WRANGLER_SEND_METRICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "example": null,
+  "port": 8787,
+  "open": "POST /api/derive",
+  "request_body": "{\"odds\":[1.44,3.9,5.6]}",
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8787",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\n  \"success\": true,\n  \"data\": {\n    \"overround\": 1.129426,\n    \"returnRate\": 0.885405,\n    \"returnRatePct\": 88.541,\n    \"margin\": 0.114595,\n    \"outcomes\": [\n      {\n        \"key\": \"0\",\n        \"odds\": 1.44,\n        \"impliedProb\": 0.694444,\n        \"noVigProb\": 0.614865,\n        \"fairOdds\": 1.6264\n      },\n      {\n        \"key\": \"1\",\n        \"odds\": 3.9,\n        \"impliedProb\": 0.25641,\n        \"noVigProb\": 0.227027,\n        \"fairOdds\": 4.4048\n      },\n      {\n        \"key\": \"2\",\n        \"odds\": 5.6,\n        \"impliedProb\": 0.178571,\n        \"noVigProb\": 0.158108,\n        \"fairOdds\": 6.3248\n      }\n    ]\n  }\n}",
+ "attempts": 1,
+ "usage": {
+  "input": 12924,
+  "output": 861,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03446
+ }
+}

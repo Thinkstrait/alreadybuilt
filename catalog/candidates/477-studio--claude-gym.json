@@ -1,0 +1,112 @@
+{
+ "category": "fitness",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "477-studio--claude-gym",
+  "backing_services": [],
+  "size": {
+   "files": 19,
+   "loc": 5751,
+   "tokens": 75952
+  },
+  "requires": [
+   "go 1.25",
+   "debian packages libgl1-mesa-dev",
+   "debian packages libgl1-mesa-dri",
+   "debian packages libwayland-dev",
+   "debian packages libx11-dev",
+   "debian packages libxcursor-dev libxi-dev",
+   "debian packages libxinerama-dev",
+   "debian packages libxkbcommon-dev"
+  ],
+  "setup": [
+   "go mod download",
+   "mkdir -p ~/.claude/projects/$(pwd | tr / -)",
+   "echo '{\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":\"hello\"}}' > ~/.claude/projects/$(pwd | tr / -)/demo.jsonl"
+  ],
+  "build": "go build -o cgym .",
+  "run": "./cgym",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/477-Studio/claude-gym",
+  "commit": "053581bcb561d56755434ea74c0cffc62fdfd278",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "bbf0817bf9a33f7d97a84181ad0e0c6e881489d22f9fc1a0803233e099ba7770"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Michaelliv (claude-quest)",
+  "stars": 41,
+  "last_upstream_commit": "2026-02-26",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: postinstall: node scripts/install.js"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Raylib desktop companion that only reads local Claude Code logs, so a small sample log is enough to start it on a virtual screen.",
+  "category": "fitness",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "golang:1.25-bookworm",
+  "packages": [
+   "libgl1-mesa-dev",
+   "libgl1-mesa-dri",
+   "libx11-dev",
+   "libxi-dev",
+   "libxcursor-dev",
+   "libxrandr-dev",
+   "libxinerama-dev",
+   "libxxf86vm-dev",
+   "libwayland-dev",
+   "libxkbcommon-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "mkdir -p ~/.claude/projects/$(pwd | tr / -)",
+   "echo '{\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":\"hello\"}}' > ~/.claude/projects/$(pwd | tr / -)/demo.jsonl"
+  ],
+  "build": "go build -o cgym .",
+  "run": "./cgym",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"Claude Gym\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 20897,
+  "output": 2528,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06707
+ }
+}
