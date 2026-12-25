@@ -1,0 +1,111 @@
+{
+ "category": "file-sharing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "besoeasy--originless",
+  "backing_services": [],
+  "size": {
+   "files": 15,
+   "loc": 2446,
+   "tokens": 32680
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download",
+   "GOBIN=\"$PWD/bin\" go install github.com/ipfs/kubo/cmd/ipfs@v0.39.0",
+   "bin/ipfs init"
+  ],
+  "build": "go build -o bin/originless .",
+  "run": "bin/ipfs daemon & bin/originless",
+  "test": "go test ./...",
+  "port": 3232,
+  "open": "/",
+  "env_required": [
+   "IPFS_PATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/besoeasy/originless",
+  "commit": "6dc8949037d8571329142ae06623e5d19c521c1c",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "80c636e9226397acd1d31ccb8a50deae55296932a1745f1391a9b5e158d41ad4"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Aman Singh Katal",
+  "stars": 90,
+  "last_upstream_commit": "2026-10-29",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from api.github.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted file hosting server with a dashboard, and the Kubo IPFS node it needs can be built from the Go module proxy without any account.",
+  "category": "file-sharing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "IPFS_PATH",
+    "value": ".ipfs"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "GOBIN=\"$PWD/bin\" go install github.com/ipfs/kubo/cmd/ipfs@v0.39.0",
+   "bin/ipfs init"
+  ],
+  "build": "go build -o bin/originless .",
+  "run": "bin/ipfs daemon & bin/originless",
+  "test": "go test ./...",
+  "example": null,
+  "port": 3232,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3232",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "api.github.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3232/",
+  "title": "Originless",
+  "elements": 8
+ },
+ "page_text": "Node live\nOriginless\n\nContent-addressed file uploads over IPFS. One container, no account system, no extra infrastructure.\n\nUPLOAD\nMULTIPART/FORM-DATA\nDrop files or folders here, or click to select\nChoose files\nChoose folder\nNODE STATUS\nRefresh\n0%\nSTORAGE\nNode: healthy · 24ms\nObjects: 1 · Stored: 20.3 KiB of 9.3 GiB\nNumObjects: 1 · RepoSize: 20.3 KiB / 9.3 GiB · Used: 0.0%\nbesoeasy/originless\n—",
+ "attempts": 1,
+ "usage": {
+  "input": 11278,
+  "output": 1571,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03827
+ }
+}

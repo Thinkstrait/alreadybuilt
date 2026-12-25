@@ -1,0 +1,71 @@
+schema_version: 1
+id: darkvortex144--expenso
+name: Expenso
+description: Offline Android app for individuals to track income, expenses, accounts and budgets.
+category: expense-tracking
+keywords: [expense tracker, money manager, budget, spending, personal finance, wallet]
+stack: [kotlin, jetpack-compose, room, sqlite]
+app_type: mobile
+features:
+  - text: Record income and expenses; account balances update
+    evidence: [app/src/main/java/com/expenso/app/data/Repository.kt]
+  - text: Budgets for one category or overall
+    evidence: [app/src/main/java/com/expenso/app/ui/screens/BudgetsScreen.kt]
+  - text: Filter records by date range; search filters by income or expense
+    evidence: [app/src/main/java/com/expenso/app/data/ExpensoViewModel.kt, app/src/main/java/com/expenso/app/ui/screens/SearchScreen.kt]
+  - text: Export transactions to CSV or PDF; import CSV
+    evidence: [app/src/main/java/com/expenso/app/MainActivity.kt]
+  - text: Analytics tab with charts
+    evidence: [app/src/main/java/com/expenso/app/ui/screens/AnalysisScreen.kt]
+  - text: Theme, color palette and currency symbol settings
+    evidence: [app/src/main/java/com/expenso/app/ui/screens/MoreScreen.kt]
+not_included: [Sync between devices, Bank connection, Exchange rates between currencies, System notifications or reminders, Database encryption]
+good_for: Individuals tracking personal income, spending and budgets offline on one Android phone
+not_for: Shared household or business bookkeeping, multi-device use, iOS
+data_model: [Account, Category, Transaction, Budget, Settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 30, loc: 13659, tokens: 254255}
+requires: [android sdk 35, debian packages unzip]
+setup: [java tools/FetchGradle.java, unzip -q -o gradle.zip -d .gradle-dist]
+build: ".gradle-dist/gradle-9.5.1/bin/gradle :app:assembleDebug --no-daemon"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: tools/FetchGradle.java, purpose: 'Downloads Gradle, because the repository has no Gradle wrapper.'}
+structure:
+  - {path: app/src/main/java/com/expenso/app/MainActivity.kt, role: 'Activity, tab bar, form overlays, file pickers'}
+  - {path: app/src/main/java/com/expenso/app/data/ExpensoViewModel.kt, role: 'State, filters, CSV and PDF export, PIN'}
+  - {path: app/src/main/java/com/expenso/app/data/Repository.kt, role: 'Balance updates, recurring processing'}
+  - {path: app/src/main/java/com/expenso/app/data/Entities.kt, role: Room tables}
+  - {path: app/src/main/java/com/expenso/app/data/AppDatabase.kt, role: 'Database, migrations, seed data'}
+  - {path: app/src/main/java/com/expenso/app/ui/screens, role: Screens and forms}
+  - {path: app/src/main/java/com/expenso/app/ui/components, role: 'Charts, icons, top bar'}
+  - {path: app/src/main/java/com/expenso/app/ui/theme, role: 'Colors, palettes, type'}
+  - {path: app/build.gradle.kts, role: 'App id, SDK levels, dependencies'}
+customize:
+  - {what: Default categories and accounts, where: app/src/main/java/com/expenso/app/data/AppDatabase.kt}
+  - {what: Currency choices, where: app/src/main/java/com/expenso/app/ui/screens/MoreScreen.kt}
+  - {what: Color palettes, where: app/src/main/java/com/expenso/app/ui/theme}
+  - {what: Launcher and activity label, where: app/src/main/res/values/strings.xml}
+  - {what: Application id and version, where: app/build.gradle.kts}
+  - {what: Logo drawn on PDF statement, where: app/src/main/res/drawable/logo.png}
+known_issues: [No Gradle wrapper; Gradle must be installed separately., Settings screen has no control to set the PIN or biometric lock., PDF export always prints the rupee sign., Overall budget warning never fires; query compares categoryId to NULL.]
+source: https://github.com/darkvortex144/Expenso
+commit: "0b495c9758c45c5807f7467a3b43ebf705fe5890"
+main_language: kotlin
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 72
+last_upstream_commit: "2026-07-07"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

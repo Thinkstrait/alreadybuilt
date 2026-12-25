@@ -1,0 +1,74 @@
+schema_version: 1
+id: corpdock-ai--tencent-fde-tccp-prep
+name: FDE TCCP Exam Prep
+description: Practice questions and mock exams for the Tencent Cloud FDE (TCCP) certification, in Chinese.
+category: quiz
+keywords: [exam prep, mock exam, question bank, certification, practice test]
+stack: [javascript, react, express, sqlite]
+app_type: web
+features:
+  - text: Practice by chapter with filters, instant grading and explanations
+    evidence: [client/src/components/PracticeView.jsx]
+  - text: Mock exams from 10 seeded papers or random draws; results saved for review
+    evidence: [server/index.js, client/src/components/MockExamView.jsx]
+  - text: Wrong-answer book; items leave after 1-10 correct answers in a row
+    evidence: [server/index.js]
+  - text: Shuffles options and remaps option letters in explanations
+    evidence: [client/src/utils/shuffleOptions.js]
+  - text: Add, edit, delete and bulk-import questions as JSON
+    evidence: [client/src/components/BankManagerView.jsx]
+  - text: Chapter notes in markdown with text search
+    evidence: [client/src/components/KnowledgeView.jsx]
+not_included: [User accounts or login, Separate progress per user, Export of questions or results]
+good_for: One learner self-hosting exam prep for the Tencent Cloud FDE certification
+not_for: Classes with several users or public hosting; question editing is open to everyone
+data_model: [chapters, questions, curated_papers, curated_paper_questions, question_progress, exam_sessions, exam_answers, app_settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 16, loc: 5863, tokens: 89979}
+requires: [node 22]
+setup: ['npm run install:all']
+build: npm run build:client
+run: npm start
+test: null
+port: 3001
+open: /
+env_required: [npm_config_replace_registry_host]
+config_files: []
+structure:
+  - {path: server/index.js, role: Express API routes; serves the built client}
+  - {path: server/db.js, role: SQLite schema and settings helpers}
+  - {path: server/seed.js, role: 'Chapter list, paper definitions and seeding of questions and notes'}
+  - {path: client/src/App.jsx, role: 'Tab navigation, theme toggle and shared state'}
+  - {path: client/src/components, role: 'Views: dashboard, practice, mock exam, wrong book, bank manager, notes'}
+  - {path: client/src/api.js, role: Client wrapper for the API endpoints}
+  - {path: client/src/utils/shuffleOptions.js, role: Option shuffling and explanation letter remapping}
+  - {path: data, role: Question bank JSON files; default place of the SQLite file}
+  - {path: question_bank_200.json, role: Base set of questions loaded by the seed script}
+  - {path: notes_01_02.md, role: One of five chapter notes files split per chapter at seeding}
+  - {path: Dockerfile, role: Multi-stage image build with bundled seed data}
+customize:
+  - {what: 'Chapters, weights, course links and paper titles', where: server/seed.js}
+  - {what: 'Official mock, expanded and advanced question files', where: data}
+  - {what: Base set of 200 questions, where: question_bank_200.json}
+  - {what: 'Random exam quotas, points and pass ratio', where: server/index.js}
+  - {what: App name and navigation labels, where: client/src/App.jsx}
+  - {what: Exam facts banner and dashboard texts, where: client/src/components/DashboardView.jsx}
+  - {what: Colors and exam screen styling, where: client/src/index.css}
+  - {what: Study notes for chapters 1 and 2, where: notes_01_02.md}
+known_issues: ['No authentication: anyone who can reach the server can edit, delete or import questions.', 'Needs Node.js 22.5 or newer for the built-in node:sqlite module.', Import rejects chapters outside 1-10; chapters are fixed in the seed script.]
+source: https://github.com/corpdock-ai/tencent-fde-tccp-prep
+commit: f0af4e12a974cc1db27fff64a77123a58116d746
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5c2b9c39d169f5aacd6c5551f7d58432c5d5daf2196d19b6506d407f20db1524"}
+copyright: Copyright (c) 2026 CorpDock AI & Contributors
+stars: 130
+last_upstream_commit: "2026-12-16"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

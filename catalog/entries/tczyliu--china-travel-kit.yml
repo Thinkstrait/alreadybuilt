@@ -1,0 +1,77 @@
+schema_version: 1
+id: tczyliu--china-travel-kit
+name: Huaxingzhi
+description: Local trip planner for visitors to eight Chinese cities, using bundled source-linked data.
+category: travel-planning
+keywords: [china travel, trip planner, itinerary, attractions, tourism, city guide]
+stack: [python, javascript]
+app_type: web
+features:
+  - text: Search places by keyword, city, category, month and visit time
+    evidence: [china_travel_kit/query.py]
+  - text: Rank bundled cities against traveler requirements
+    evidence: [china_travel_kit/query.py]
+  - text: Rule-based multi-day itinerary draft per city
+    evidence: [china_travel_kit/query.py]
+  - text: Seasonal preparation and emergency numbers per city
+    evidence: [china_travel_kit/query.py]
+  - text: Web page with six query forms and Chinese/English switch
+    evidence: [web/app.js]
+  - text: HTTP JSON API and MCP stdio server over the same queries
+    evidence: [china_travel_kit/api.py, china_travel_kit/mcp.py]
+  - text: Data validation and stale-record report
+    evidence: [china_travel_kit/validation.py]
+not_included: ['Hotel, ticket or transport booking', Live weather or opening hours, Map display or navigation, User accounts or saved trips]
+good_for: First-time visitors to China; developers or AI agents needing local travel data
+not_for: Booking, live navigation, visa decisions, or cities outside the eight bundled ones
+data_model: [city, spots, stay_areas, seasonal_advice, emergency]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN, en]
+size: {files: 20, loc: 3554, tokens: 79169}
+requires: [python 3.12]
+setup: []
+build: null
+run: python3 -m china_travel_kit serve --port 8765
+test: python3 -m unittest discover -s tests -v
+port: 8765
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: china_travel_kit/cli.py, role: Command line entry with all subcommands}
+  - {path: china_travel_kit/api.py, role: 'Local HTTP server, JSON endpoints and static page serving'}
+  - {path: china_travel_kit/query.py, role: 'Search, city ranking, itinerary and freshness logic'}
+  - {path: china_travel_kit/mcp.py, role: MCP stdio server and tool definitions}
+  - {path: china_travel_kit/store.py, role: Loads city JSON and locates data and web folders}
+  - {path: china_travel_kit/validation.py, role: Checks required fields in city files}
+  - {path: china_travel_kit/integrity.py, role: Manifest hash and signature verification}
+  - {path: data/cities, role: One JSON file per city with places and guidance}
+  - {path: data/schema/city.schema.json, role: JSON Schema describing a city record}
+  - {path: web, role: 'Static page, script and styles for the finder'}
+  - {path: SKILL.md, role: Agent Skill instructions for AI clients}
+  - {path: tests, role: 'Unit tests for queries, API, MCP and validation'}
+customize:
+  - {what: 'Add or edit cities, places and guidance', where: data/cities}
+  - {what: 'Interest keywords, pace hours and ranking weights', where: china_travel_kit/query.py}
+  - {what: 'Page texts, branding and hard-coded city counts', where: web/index.html}
+  - {what: English translations and category labels, where: web/app.js}
+  - {what: Colors and layout, where: web/styles.css}
+  - {what: Required data fields and rules, where: china_travel_kit/validation.py}
+  - {what: Regenerate file manifest after changes, where: scripts/update_integrity_manifest.py}
+known_issues: ['Page opened as a local file expects the server on port 8766, not the default 8765.', Integrity check fails after any file edit until the manifest is re-signed; needs ssh-keygen., 'Travel data under data/ is CC BY-SA 4.0, the code is MIT; modified copies may not claim to be official.']
+source: https://github.com/tczyliu/china-travel-kit
+commit: "81cf3194cc8a2bfcf275f1525fc49be88a39d628"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "804b634fba699ca49dfac45885a55ff7faf22446f82b32c45a0ca2a2e435a752"}
+  - {path: NOTICE, sha256: "47681401205d5ac89e788ed9f96a3749e15f220da1ca912c73d43aaaca1b5b39"}
+copyright: Copyright (c) 2026 Huaxingzhi contributors
+stars: 154
+last_upstream_commit: "2026-08-25"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

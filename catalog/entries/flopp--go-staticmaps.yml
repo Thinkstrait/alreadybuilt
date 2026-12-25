@@ -1,0 +1,78 @@
+schema_version: 1
+id: flopp--go-staticmaps
+name: go-staticmaps
+description: Command line tool and library that draws static map images with markers, paths and areas on downloaded map tiles.
+category: maps-delivery
+keywords: [static map, map image, markers, gpx track, map tiles, cartography]
+stack: [go, gg]
+app_type: cli
+features:
+  - text: Render a PNG map of a chosen pixel size from map tiles
+    evidence: [create-static-map/create-static-map.go]
+  - text: Markers with color, size and label
+    evidence: [marker.go]
+  - text: Image file markers with pixel offsets
+    evidence: [image_marker.go]
+  - text: Paths from coordinates or GPX tracks
+    evidence: [path.go]
+  - text: Areas and circles with outline and fill color
+    evidence: [area.go, circle.go]
+  - text: Center, zoom or bounding box; otherwise extent fits the objects
+    evidence: [context.go]
+  - text: Map type option selects a built-in tile provider
+    evidence: [tile_provider.go]
+  - text: Downloaded tiles are cached on disk
+    evidence: [tile_fetcher.go]
+not_included: [Interactive pan and zoom map, Web server or HTTP API, Address search (geocoding), Output formats other than PNG in the CLI, GeoJSON or KML import, CLI flags for overlays or offline mode]
+good_for: Shell scripts and Go programs that need a map picture with markers, tracks or shaded regions
+not_for: Interactive web maps, address lookup or route planning
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 22, loc: 2302, tokens: 26880}
+requires: [go 1.24]
+setup: [go mod download]
+build: go build -o bin/create-static-map ./create-static-map
+run: "./bin/create-static-map --type list"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: create-static-map/create-static-map.go, role: CLI entry point and option handling}
+  - {path: context.go, role: 'Map context, zoom and center logic, rendering'}
+  - {path: tile_provider.go, role: Tile server definitions and attribution texts}
+  - {path: tile_fetcher.go, role: Tile download and disk cache read/write}
+  - {path: tile_cache.go, role: Cache path and permission settings}
+  - {path: marker.go, role: Pin marker parsing and drawing}
+  - {path: image_marker.go, role: Image marker parsing and drawing}
+  - {path: path.go, role: 'Path parsing, GPX loading and drawing'}
+  - {path: area.go, role: Closed area parsing and drawing}
+  - {path: circle.go, role: Circle parsing and drawing}
+  - {path: map_object.go, role: Interface for drawable map objects}
+  - {path: examples, role: 'Sample programs, including custom map object types'}
+customize:
+  - {what: 'Tile servers, URL patterns and attribution texts', where: tile_provider.go}
+  - {what: CLI options and defaults such as size and output name, where: create-static-map/create-static-map.go}
+  - {what: Default user agent for tile requests, where: tile_fetcher.go}
+  - {what: Tile cache location, where: tile_cache.go}
+  - {what: 'Marker shape, named sizes and default color', where: marker.go}
+  - {what: Attribution box drawing and automatic zoom rules, where: context.go}
+  - {what: Template for a custom map object type, where: examples/stars/stars.go}
+known_issues: [Needs internet access to the tile servers for map backgrounds; failed tile downloads are only logged and the image is still written., Thunderforest map types need an API key passed with --thunderforestapikey., Default cache puts tile folders directly in the user cache directory; the go-staticmaps subfolder is only added on error.]
+source: https://github.com/flopp/go-staticmaps
+commit: "8cdef9842aebf36310f3837113c9f3449593b8c1"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ac644ab518c7052bf9d34726ff5a903ed1015e8af336b5a78ac1f770dfdda767}
+copyright: Copyright (c) 2016 Florian Pigorsch
+stars: 383
+last_upstream_commit: "2026-10-12"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

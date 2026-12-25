@@ -1,0 +1,98 @@
+{
+ "category": "invoicing",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "samber--invoice-as-a-service",
+  "backing_services": [],
+  "size": {
+   "files": 115,
+   "loc": 13464,
+   "tokens": 227189
+  },
+  "requires": [
+   "php 8.5",
+   "composer",
+   "php extensions ftp, gd",
+   "debian packages unzip"
+  ],
+  "setup": [
+   "composer install --no-interaction"
+  ],
+  "build": null,
+  "run": "php artisan serve --host 0.0.0.0 --port 8000",
+  "test": null,
+  "port": 8000,
+  "open": "POST /api/invoice/generate",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/samber/invoice-as-a-service",
+  "commit": "67d9b467567617b0fae5ee33a4c236c83fba07fd",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "284b92341b27e749a461db8de961d659fb737033360d79013753266e3655b35e"
+   }
+  ],
+  "copyright": "Copyright (c) Samuel Berthe",
+  "stars": 217,
+  "last_upstream_commit": "2026-12-12",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hostable HTTP API that generates PDF invoices and starts without any account or external service.",
+  "category": "invoicing",
+  "app_type": "api",
+  "verify": "api",
+  "image": "php:8.5-cli-bookworm",
+  "packages": [
+   "unzip"
+  ],
+  "php_extensions": [
+   "gd",
+   "ftp"
+  ],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "composer install --no-interaction"
+  ],
+  "build": null,
+  "run": "php artisan serve --host 0.0.0.0 --port 8000",
+  "test": "vendor/bin/phpunit",
+  "example": null,
+  "port": 8000,
+  "open": "POST /api/invoice/generate",
+  "request_body": "{\"id\":\"42\",\"currency\":\"€\",\"lang\":\"en\",\"date\":1520852472,\"due_date\":1521457272,\"items\":[{\"title\":\"Growth plan\",\"price\":42,\"tax\":20}],\"customer\":{\"summary\":\"John Doe\",\"address_line_1\":\"1 Main Street\"},\"company\":{\"summary\":\"Acme\",\"address_line_1\":\"2 High Street\"}}",
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 201,
+  "type": "application/pdf"
+ },
+ "page_text": "%PDF-1.7\n1 0 obj\n<< /Type /Catalog\n/Outlines 2 0 R\n/Pages 3 0 R >>\nendobj\n2 0 obj\n<< /Type /Outlines /Count 0 >>\nendobj\n3 0 obj\n<< /Type /Pages\n/Kids [6 0 R\n]\n/Count 1\n/Resources <<\n/ProcSet 4 0 R\n/Font << \n/F1 8 0 R\n/F2 13 0 R\n>>\n/ExtGState << \n/GS1 18 0 R\n/GS2 19 0 R\n>>\n>>\n/MediaBox [0.000 0.000 612.000 792.000]\n >>\nendobj\n4 0 obj\n[/PDF /Text ]\nendobj\n5 0 obj\n<<\n/Producer (��\u0000i\u0000n\u0000v\u0000o\u0000i\u0000c\u0000e\u0000-\u0000a\u0000s\u0000-\u0000a\u0000-\u0000s\u0000e\u0000r\u0000v\u0000i\u0000c\u0000e)\n/CreationDate (D:20261225064603+00'00')\n/ModDate (D:20261225064603+00'00')\n/Title (��\u0000I\u0000n\u0000v\u0000o\u0000i\u0000c\u0000e\u0000 \u00004\u00002)\n/Author (��\u0000A\u0000c\u0000m\u0000e)\n/Subject (��\u0000I\u0000n\u0000v\u0000o\u0000i\u0000c\u0000e\u0000 \u0000f\u0000o\u0000r\u0000 \u0000J\u0000o\u0000h\u0000n\u0000 \u0000D\u0000o\u0000e)\n/Creator (��\u0000i\u0000n\u0000v\u0000o\u0000i\u0000c\u0000e\u0000-\u0000a\u0000s\u0000-\u0000a\u0000-\u0000s\u0000e\u0000r\u0000v\u0000i\u0000c\u0000e)\n>>\nendobj\n6 0 obj\n<< /Type /Page\n/MediaBox [0.000 0.000 612.000 792.000]\n/Parent 3 0 R\n/Contents 7 0 R\n>>\nendobj\n7 0 obj\n<< /Filter /FlateDecode\n/Length 1029 >>\nstream\nx��W�n\u001b7\u0014�Z_q��@�a�~,��ub \u0005R��\"�\"�\u001dǀd'R^��|d\u000f��\u0011�\u001a�FBax4\"��s�[3���T>׷3c�\u0010����;CZ���`5�o��Lp�<��?/g����+zE�\u0006/�\u001dN�\\JO+򮷰�9���T>A�邬�n��{miqMO~W\u0014���{�W��O����~[�\u00065�W5\u001a�\u0016{\"*6+�b:��",
+ "attempts": 1,
+ "usage": {
+  "input": 12024,
+  "output": 1145,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0355
+ }
+}

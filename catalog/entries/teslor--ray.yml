@@ -1,0 +1,77 @@
+schema_version: 1
+id: teslor--ray
+name: Ray
+description: Desktop editor for writing personal notes as local HTML files, with optional encryption.
+category: notes
+keywords: [notes, text editor, note taking, rich text, encrypted notes, journal, word processor]
+stack: [vuejs, electron, tiptap, typescript]
+app_type: desktop
+features:
+  - text: Rich text editing of HTML files in tabs
+    evidence: [src/renderer/components/FileEditor.vue]
+  - text: Toolbar for headings, fonts, colors, lists, alignment
+    evidence: [src/renderer/components/FileEditorToolbar.vue]
+  - text: Password encryption of files with AES-256-GCM (.htmr)
+    evidence: [src/main/crypto.ts]
+  - text: Projects as virtual folder trees of files
+    evidence: [src/renderer/components/ProjectFiles.vue]
+  - text: Search and replace-all within a file
+    evidence: [src/renderer/components/extensions/SearchAndReplace.js]
+  - text: Timed autosave of changed files
+    evidence: [src/renderer/components/FileContainer.vue]
+  - text: Color themes from CSS files in the user data folder
+    evidence: [src/main/main.ts]
+  - text: Settings for fonts, line height, spellcheck, UI scale
+    evidence: [src/renderer/components/DialogSettings.vue]
+not_included: [Full-text search across files, Sync or cloud storage, Print or PDF export, Markdown import or export, Tables in the editor, Multilingual interface]
+good_for: Individuals keeping private formatted notes as local HTML files
+not_for: Teams needing shared editing, sync, or mobile access
+data_model: [settings, projects, activeFiles, recentFiles, view]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 89, loc: 5290, tokens: 75343}
+requires: [node 22, debian packages libasound2, debian packages libatk-bridge2.0-0, debian packages libatk1.0-0 libcairo2, debian packages libcups2 libdrm2 libgbm1, debian packages libgtk-3-0 libnotify4, debian packages libnspr4 libnss3, debian packages libpango-1.0-0]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: null
+port: null
+open: null
+env_required: [ELECTRON_DISABLE_SANDBOX, ELECTRON_GET_USE_PROXY]
+config_files: []
+structure:
+  - {path: src/main/main.ts, role: 'Electron main process: window, IPC handlers, file dialogs'}
+  - {path: src/main/preload.cts, role: Bridge API exposed to the renderer}
+  - {path: src/main/crypto.ts, role: File encryption and decryption}
+  - {path: src/main/static/Themes, role: Bundled theme CSS files}
+  - {path: src/renderer/store/index.js, role: 'Vuex store: files, projects, settings, config load and save'}
+  - {path: src/renderer/components, role: 'Vue components for editor, sidebar and dialogs'}
+  - {path: src/renderer/components/extensions, role: Custom Tiptap editor extensions}
+  - {path: src/renderer/assets/json/defaultSettings.json, role: 'Default settings, font list and color palettes'}
+  - {path: src/renderer/templates/html-templates.js, role: HTML template for saved files}
+  - {path: scripts, role: Dev server and build scripts}
+  - {path: electron-builder.json, role: Packaging targets and icons}
+customize:
+  - {what: 'Default settings, font list, color palettes', where: src/renderer/assets/json/defaultSettings.json}
+  - {what: Color themes, where: src/main/static/Themes}
+  - {what: HTML wrapper of saved files, where: src/renderer/templates/html-templates.js}
+  - {what: 'App id, icons, installer targets', where: electron-builder.json}
+  - {what: Help and about texts, where: src/renderer/components/DialogHelp.vue}
+  - {what: Editor toolbar buttons, where: src/renderer/components/FileEditorToolbar.vue}
+  - {what: Encryption parameters, where: src/main/crypto.ts}
+known_issues: ['File drop onto the window uses File.path, which Electron 37 no longer provides.', Fallback to bundled theme CSS never runs; themes load only from the user data copy.]
+source: https://github.com/teslor/ray
+commit: "438e49568cf2b0a00758dcccd1e0eb17ad841eb9"
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8fbc55f652ef579313015d7839f46279d1279b3421495bb7afbcc1b5888362c3"}
+copyright: Copyright (c) 2018-2025, Pavel D.
+stars: 123
+last_upstream_commit: "2025-12-06"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

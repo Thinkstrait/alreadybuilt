@@ -1,0 +1,74 @@
+schema_version: 1
+id: indiewikibuddy--indie-wiki-buddy
+name: Indie Wiki Buddy
+description: Browser add-on that sends readers from Fandom-style wiki farms to independent wikis.
+category: browser-extension
+keywords: [wiki redirect, fandom, independent wikis, search filter, gaming wikis]
+stack: [javascript]
+app_type: extension
+features:
+  - text: Redirects Fandom, Fextralife and Neoseeker pages to a listed independent wiki
+    evidence: [background.js]
+  - text: Shows a banner on those wikis that links to the independent wiki
+    evidence: [scripts/content-banners.js]
+  - text: Replaces or hides wiki farm results on Google, Bing and DuckDuckGo
+    evidence: [scripts/content-search-filtering.js]
+  - text: Settings table sets the action per wiki, filterable by language or name
+    evidence: [pages/common-page-functions.js]
+  - text: Can redirect Fandom articles to a BreezeWiki mirror
+    evidence: [background.js]
+  - text: Refreshes the wiki list from a remote API every 3 hours
+    evidence: [scripts/common-functions.js]
+not_included: ['Wiki farms other than Fandom, Fextralife and Neoseeker', User-defined redirect rules for wikis not in the list, Import or export of settings]
+good_for: People who read game and fan wikis and prefer independent wikis
+not_for: General redirect rules between arbitrary sites or ad blocking
+data_model: [wikiSettings, searchEngineSettings, searchEngineToggles, customSearchEngines, remoteSiteData]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, de, es, fr, ja, ko, pl, pt, ru, th, uk, bg, cs, id, sk, ta, vi, pt-BR, zh-Hans, zh-Hant]
+size: {files: 24, loc: 6475, tokens: 93699}
+requires: [node 22]
+setup: []
+build: cp manifest-chromium.json manifest.json
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: background.js, role: 'Service worker: request capture, redirects, script injection, permissions'}
+  - {path: scripts/common-functions.js, role: 'Shared logic: site data loading, URL matching, settings storage'}
+  - {path: scripts/content-banners.js, role: Banner shown on wiki farm and BreezeWiki pages}
+  - {path: scripts/content-search-filtering.js, role: 'Search result replacing, hiding and reordering'}
+  - {path: scripts/content-breezewiki.js, role: Adjusts Fandom links on BreezeWiki pages}
+  - {path: pages/common-page-functions.js, role: 'Shared code for popup, settings and setup pages'}
+  - {path: pages/settings, role: Full settings page}
+  - {path: pages/popup, role: Toolbar popup}
+  - {path: pages/setup, role: Page opened on first install}
+  - {path: data/data.json, role: Bundled list of wiki redirects}
+  - {path: _locales, role: Translations of interface texts}
+  - {path: manifest-chromium.json, role: Chromium manifest; manifest-firefox.json is the Firefox one}
+customize:
+  - {what: Bundled wiki list; newer cached API data overrides it, where: data/data.json}
+  - {what: 'Remote data, favicon and mirror list addresses', where: scripts/common-functions.js}
+  - {what: Result selectors per search engine, where: scripts/content-search-filtering.js}
+  - {what: Extension name and interface texts, where: _locales/en/messages.json}
+  - {what: Icons and logo, where: images}
+  - {what: Chromium manifest permissions, where: manifest-chromium.json}
+  - {what: Banner styling, where: css/content-banners.css}
+known_issues: [No manifest.json in the repository; copy manifest-chromium.json or manifest-firefox.json to that name., Wiki list and BreezeWiki mirror list are fetched from the original project's servers.]
+source: https://github.com/IndieWikiBuddy/indie-wiki-buddy
+commit: d2214cc67247ec84592cf58d8d77bb12ddc0e0e5
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0f3e27b98033ff99058e0fb67bdb2d4d8904d9d4f21c77da01fe030c820d07a6"}
+copyright: Copyright (c) 2026 Kevin Payravi
+stars: 556
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

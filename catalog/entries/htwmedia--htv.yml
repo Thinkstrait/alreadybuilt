@@ -1,0 +1,77 @@
+schema_version: 1
+id: htwmedia--htv
+name: HTV
+description: Android phone and TV-box app that plays live IPTV channels from playlist subscriptions.
+category: video-streaming
+keywords: [iptv, live tv, tv box, television channels, program guide, set-top box]
+stack: [dart, flutter, mobx, kotlin]
+app_type: mobile
+features:
+  - text: Plays live TV streams with ijkplayer
+    evidence: [lib/common/stores/player.dart]
+  - text: Parses m3u, TVBox text and JSON channel lists
+    evidence: [lib/common/utils/iptv_parser.dart]
+  - text: Switches to another stream URL of the channel after errors
+    evidence: [lib/pages/iptv/view.dart]
+  - text: Favorite channels kept on the device
+    evidence: [lib/common/stores/iptv.dart]
+  - text: Shows current and next programme from an XML guide
+    evidence: [lib/common/utils/epg.dart]
+  - text: Local web page sets the custom playlist link
+    evidence: [lib/common/utils/http_server.dart]
+  - text: Checks GitHub releases and downloads a newer APK
+    evidence: [lib/common/stores/update.dart]
+not_included: [Stream recording, iOS project, Bundled channel data, Catch-up programme picker; only a probe in settings]
+good_for: Watching live TV on Android TV boxes or phones with a remote or touch, using own m3u links.
+not_for: iOS or desktop, on-demand video libraries, or users who need a non-Chinese interface.
+data_model: [Iptv, IptvGroup, Epg, EpgProgramme]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 89, loc: 8330, tokens: 105887}
+requires: [flutter 3.19.6]
+setup: [flutter pub get]
+build: flutter build apk --debug
+run: null
+test: flutter test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: lib/main.dart, role: 'Startup, root/emulator check and app widget'}
+  - {path: lib/pages/iptv/view.dart, role: 'Player screen, key and gesture handling, source switching'}
+  - {path: lib/pages/panel, role: 'Channel panel with groups, favorites and guide info'}
+  - {path: lib/pages/settings/widgets/settings.dart, role: Settings tiles and dialogs}
+  - {path: lib/common/stores, role: 'MobX stores for channels, player and updates'}
+  - {path: lib/common/utils/iptv.dart, role: 'Fetches, caches and merges channel sources'}
+  - {path: lib/common/utils/iptv_parser.dart, role: Playlist format parsers}
+  - {path: lib/common/utils/epg.dart, role: 'Guide download, parsing and cache'}
+  - {path: lib/common/utils/source_health.dart, role: Memory of failed stream URLs and ordering}
+  - {path: lib/common/utils/http_server.dart, role: Local web settings server}
+  - {path: android/app, role: 'Android project, boot receiver and security channel'}
+  - {path: test, role: Unit and widget tests}
+customize:
+  - {what: 'Default source, guide and update URLs, server port', where: lib/common/values/constants.dart}
+  - {what: App label and launcher entries, where: android/app/src/main/AndroidManifest.xml}
+  - {what: Application id and signing, where: android/app/build.gradle}
+  - {what: Auth token for the source request, where: lib/common/utils/auth_cipher.dart}
+  - {what: Colors and text styles, where: lib/common/style/app_theme.dart}
+  - {what: Settings items and community texts, where: lib/pages/settings/widgets/settings.dart}
+  - {what: Player timeouts and decoder options, where: lib/common/stores/player.dart}
+  - {what: Web settings page, where: assets/web/index.html}
+known_issues: ['Root/emulator block has no effect: the manifest launches plain FlutterActivity, not MainActivity.', Settings web server on port 10381 lets anyone on the local network change the playlist link., Needs internet; default channel list and guide come from the author's server; AuthCipher is an empty stub.]
+source: https://github.com/HTWMedia/HTV
+commit: ba60d211274cd56bb43a9f7c8c5710eff5577804
+main_language: dart
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 897
+last_upstream_commit: "2026-11-26"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

@@ -1,0 +1,72 @@
+schema_version: 1
+id: dh1011--subscription-manager
+name: Subscription Manager
+description: Tracks recurring subscriptions with a payment calendar and cost totals for one user.
+category: expense-tracking
+keywords: [subscriptions, recurring bills, reminders, calendar, recurring payments]
+stack: [nextjs, typescript, sqlite]
+app_type: web
+features:
+  - text: Add, edit and delete subscriptions with interval, account, tags and end date
+    evidence: [src/app/page.tsx, src/app/api/subscriptions/route.ts]
+  - text: Month calendar with billing days marked by icons
+    evidence: [src/components/CalendarGrid.tsx]
+  - text: Weekly, monthly and yearly totals per currency and payment account
+    evidence: [src/components/Totals.tsx]
+  - text: Midnight reminders for due subscriptions sent to ntfy or Gotify
+    evidence: [src/lib/notifications.ts]
+  - text: Export and import of subscriptions as a JSON file
+    evidence: [src/app/page.tsx]
+  - text: Cost trend line chart; pie charts by first tag and account
+    evidence: [src/components/CostTrendGraph.tsx, src/components/CompositionCharts.tsx]
+not_included: [User accounts or login, Currency conversion, Email reminders, CSV import or export, Reminders before the due date]
+good_for: One person or household self-hosting a subscription tracker on a private network
+not_for: Multi-user or public deployments, or tracking one-off expenses and bank transactions
+data_model: [subscriptions, user_configuration, ntfy_settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 56, loc: 6028, tokens: 73462}
+requires: [node 24]
+setup: [npm install]
+build: npm run build
+run: npm start
+test: npm test
+port: 3000
+open: /
+env_required: [NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: src/app/page.tsx, role: 'Single page: state, import/export and save handlers'}
+  - {path: src/app/api/subscriptions, role: 'Subscription create, read, update and delete routes'}
+  - {path: src/app/api/ntfy-settings/route.ts, role: Notification settings API}
+  - {path: src/app/api/user-configuration/route.ts, role: Currency settings API}
+  - {path: src/lib/db.ts, role: 'SQLite file location, schema and migrations'}
+  - {path: src/lib/notifications.ts, role: Reminder scheduler and ntfy/Gotify delivery}
+  - {path: src/lib/recurrence.ts, role: Billing date calculation}
+  - {path: src/components, role: 'Calendar, list, modals, totals and charts'}
+  - {path: src/instrumentation-node.ts, role: Runs database setup and starts the scheduler at boot}
+  - {path: Dockerfile, role: Container build}
+customize:
+  - {what: Page title and metadata, where: src/app/layout.tsx}
+  - {what: Global colors and layout styles, where: src/app/globals.css}
+  - {what: Reminder time and message text, where: src/lib/notifications.ts}
+  - {what: Suggested icon names in the subscription form, where: src/constants/materialDesignIcons.ts}
+  - {what: Database path and table columns, where: src/lib/db.ts}
+  - {what: Subscription form fields, where: src/components/SubscriptionModal.tsx}
+  - {what: Installed app name and icons, where: public/manifest.json}
+known_issues: ['No login: the API, including the saved ntfy password and Gotify token, is open to anyone who can reach it.', Reminders need a reachable ntfy or Gotify server; icons load from the Iconify API online., 'Import appends to existing records, so repeated imports create duplicates.']
+source: https://github.com/dh1011/subscription-manager
+commit: "24dc9598e2f5f9b2fe00894bb5fd3c2f7895c22b"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a403f59fac1556ea8121ee53c4c0a5a8906a5eae276027ad0ac711e77745bbcf}
+copyright: Copyright (c) 2024 Duy
+stars: 371
+last_upstream_commit: "2026-12-11"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

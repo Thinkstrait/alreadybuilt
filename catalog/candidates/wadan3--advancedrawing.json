@@ -1,0 +1,98 @@
+{
+ "category": "image-editor",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "wadan3--advancedrawing",
+  "backing_services": [],
+  "size": {
+   "files": 3,
+   "loc": 474,
+   "tokens": 6875
+  },
+  "requires": [
+   "maven 3",
+   "java 21",
+   "debian packages libgl1 libgl1-mesa-dri",
+   "debian packages libgtk-3-0 libxtst6"
+  ],
+  "setup": [
+   "mvn -B dependency:go-offline",
+   "mvn -B clean compile"
+  ],
+  "build": "mvn -B compile",
+  "run": "mvn -o javafx:run",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Wadan3/AdvanceDrawing",
+  "commit": "60056d290baa5a9a696042dbeb8bac17f352905b",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ef3071e21e120c04e3eb448e7c4a69613f3c5a2640d9f86dc72e9bc90f097c79"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Abdul Mosawer Wadan",
+  "stars": 36,
+  "last_upstream_commit": "2026-06-05",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete JavaFX drawing program that opens its own window and needs no accounts or special hardware.",
+  "category": "image-editor",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "maven:3-eclipse-temurin-21",
+  "packages": [
+   "libgtk-3-0",
+   "libgl1",
+   "libgl1-mesa-dri",
+   "libxtst6"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "mvn -B dependency:go-offline",
+   "mvn -B clean compile"
+  ],
+  "build": "mvn -B compile",
+  "run": "mvn -o javafx:run",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"AdvanceDrawing - Professional JavaFX Drawing App\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 7012,
+  "output": 1191,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02593
+ }
+}

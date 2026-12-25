@@ -1,0 +1,75 @@
+schema_version: 1
+id: ttytm--wthrr-the-weathercrab
+name: wthrr
+description: Terminal program that shows current weather, forecasts and past weather for an address.
+category: weather
+keywords: [weather, forecast, terminal weather, meteorology, temperature, historical weather]
+stack: [rust, tokio, clap, reqwest]
+app_type: cli
+features:
+  - text: Prints current weather for an address in a bordered box
+    evidence: [src/modules/display/current.rs]
+  - text: Hourly temperature graph with precipitation for today or a chosen weekday
+    evidence: [src/modules/display/hourly.rs]
+  - text: Week overview with daily max/min temperatures
+    evidence: [src/modules/display/week.rs]
+  - text: Past weather from the archive for -F dates more than five days back
+    evidence: [src/modules/display/historical.rs, src/modules/weather.rs]
+  - text: Finds the location by address search or by IP lookup
+    evidence: [src/modules/location.rs]
+  - text: Saves defaults to a config file; can wipe it with --reset
+    evidence: [src/modules/params.rs]
+  - text: Translates interface texts to another language via a web translation endpoint
+    evidence: [src/modules/localization.rs]
+not_included: [Weather alerts or warnings, JSON or other machine-readable output, Several saved locations]
+good_for: Terminal users who want a quick weather check, with internet access and a Nerd Font.
+not_for: Scripts that need machine-readable weather data, or offline use.
+data_model: [Config, Locales]
+auth: [none]
+external_services: [Open-Meteo, OpenStreetMap Nominatim, api.geoip.rs, Google Translate endpoint]
+backing_services: []
+ui_languages: [en]
+size: {files: 26, loc: 3221, tokens: 41219}
+requires: [rust 1, debian packages libssl-dev pkg-config]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked
+run: "./target/release/wthrr --help"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'Entry point: parse args, fetch data, render'}
+  - {path: src/modules/args.rs, role: Command line options and value aliases}
+  - {path: src/modules/config.rs, role: Config file loading and saving}
+  - {path: src/modules/params.rs, role: Merges args with config; save and reset prompts}
+  - {path: src/modules/location.rs, role: Address and IP location lookup}
+  - {path: src/modules/api.rs, role: URLs for geocoding and IP lookup services}
+  - {path: src/modules/weather.rs, role: Open-Meteo requests and response types}
+  - {path: src/modules/localization.rs, role: 'Interface texts, translation and date localization'}
+  - {path: src/modules/units.rs, role: Unit types and merging of unit arguments}
+  - {path: src/modules/display, role: 'Terminal rendering: boxes, graphs, icons'}
+customize:
+  - {what: 'Interface texts, greeting and weather condition names', where: src/modules/localization.rs}
+  - {what: Weather icons for each weather code, where: src/modules/display/weathercode.rs}
+  - {what: Weather fields requested from the API, where: src/modules/weather.rs}
+  - {what: Geocoding and IP lookup endpoints, where: src/modules/api.rs}
+  - {what: Default config values and config file location, where: src/modules/config.rs}
+  - {what: Command line flags and aliases, where: src/modules/args.rs}
+  - {what: Border characters and styles, where: src/modules/display/border.rs}
+  - {what: Graph glyphs and styles, where: src/modules/display/graph.rs}
+known_issues: ['Needs internet: weather, geocoding, IP lookup and translation come from public web APIs.']
+source: https://github.com/ttytm/wthrr-the-weathercrab
+commit: "8c71fe8930f534f12ad66e0bcb119667717e2a0f"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "826a0a547dad7e4f1612b496b6129943ca40a67674939bcf9803cf52d8e9d6f1"}
+copyright: Copyright (c) 2022 Turiiya
+stars: 500
+last_upstream_commit: "2025-01-02"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

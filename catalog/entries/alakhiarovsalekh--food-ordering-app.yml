@@ -1,0 +1,69 @@
+schema_version: 1
+id: alakhiarovsalekh--food-ordering-app
+name: Food Ordering App
+description: 'Desktop food ordering client and server: customers sign up, browse a menu, fill a cart, see past orders.'
+category: restaurant
+keywords: [food ordering, restaurant, takeaway, menu, cart]
+stack: [java, swing, mysql]
+app_type: desktop
+features:
+  - text: Sign-up and login with user name and password checked in MySQL
+    evidence: [server/src/Database/Database.java]
+  - text: Menu items listed with price and an Add to Cart button
+    evidence: [client/src/GUI/HomePanel.java]
+  - text: Cart with plus/minus quantity buttons and a total
+    evidence: [client/src/GUI/CartPanel.java]
+  - text: Server handler for PLACE_ORDER saves an order and its items; the bundled client never sends it
+    evidence: [server/src/Controllers/ClientHandler.java]
+  - text: History page lists past orders with date, totals and items
+    evidence: [client/src/GUI/HistoryPanel.java]
+  - text: Socket server on port 12345 serves clients from a thread pool
+    evidence: [server/src/ServerApp.java]
+not_included: [Editing the profile, Real online payments; payment is simulated, Admin screen to manage menu items]
+good_for: Learning a Java socket client and server with a database
+not_for: 'Real ordering: passwords are stored and sent as plain text'
+data_model: [customers, menu_items, orders, order_items, order_reviews]
+auth: [email-password]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 29, loc: 2051, tokens: 29405}
+requires: [maven 3, java 21, debian packages fontconfig, debian packages fonts-dejavu-core, debian packages libxext6 libxi6, debian packages libxrender1 libxtst6]
+setup: ['mvn -B dependency:copy -Dartifact=com.google.code.gson:gson:2.11.0 -DoutputDirectory=lib', 'mvn -B dependency:copy -Dartifact=com.mysql:mysql-connector-j:8.4.0 -DoutputDirectory=lib']
+build: javac -cp "lib/*" -d out/server $(find server/src -name '*.java') && javac -cp "lib/*" -d out/client $(find client/src -name '*.java')
+run: java -cp "out/server:lib/*" ServerApp & sleep 3; java -cp "out/client:lib/*" App
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: server/src/ServerApp.java, role: 'Server entry point, accepts sockets on port 12345'}
+  - {path: server/src/Controllers/ClientHandler.java, role: Parses text requests and sends responses}
+  - {path: server/src/Database/Database.java, role: JDBC connection and SQL queries}
+  - {path: server/src/Entities, role: Server copies of the data classes}
+  - {path: client/src/App.java, role: Client entry point}
+  - {path: client/src/Controller/Client.java, role: 'Socket connection, cart state, response handling'}
+  - {path: client/src/Routes/Router.java, role: Main window and page switching}
+  - {path: client/src/GUI, role: Swing panels for each page}
+customize:
+  - {what: 'Database URL, user and password', where: server/src/Database/Database.java}
+  - {what: Server port, where: server/src/ServerApp.java}
+  - {what: Server host and port used by the client, where: client/src/Controller/Client.java}
+  - {what: Brand title M&M on the login page, where: client/src/GUI/LoginPanel.java}
+  - {what: Window title and size, where: client/src/Routes/Router.java}
+  - {what: Simulated payment step, where: client/src/Controller/Client.java}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', 'Checkout shows a modal dialog that no code closes, so the order is not sent from the client.', Review submit always sends order id 0., No schema or build file; tables and the gson and MySQL driver jars must be added by hand.]
+source: https://github.com/AlakhiarovSalekh/Food-Ordering-App
+commit: f8b64af6a4aa06011cd8668dd8c4e94f005e806a
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b2129c5aa5d49e604d882bd927986534e4a2557e10a69c5f65a7b841cb438d2d}
+copyright: Copyright (c) 2026 Alakhiarov Salekh
+stars: 28
+last_upstream_commit: "2026-10-05"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

@@ -1,0 +1,105 @@
+{
+ "category": "health-tracking",
+ "app_type": "other",
+ "fields": {
+  "schema_version": 1,
+  "id": "the-momentum--apple-health-mcp-server",
+  "backing_services": [],
+  "size": {
+   "files": 27,
+   "loc": 1882,
+   "tokens": 31271
+  },
+  "requires": [
+   "python 3.13"
+  ],
+  "setup": [
+   "cp config/.env.example config/.env",
+   "python -m pip install --user uv",
+   "python -m uv sync --frozen",
+   ".venv/bin/python scripts/duckdb_importer.py"
+  ],
+  "build": null,
+  "run": ".venv/bin/python start.py",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "raw.xml",
+    "purpose": "Small sample Apple Health export to import, in place of your own export"
+   }
+  ],
+  "source": "https://github.com/the-momentum/apple-health-mcp-server",
+  "commit": "638e05a2451a6fb6e5e619e9f49a3052e0e99985",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4c1def7dd3783c72ecf4224f1cc4becd454d98dc9fd374c29276082aefcf0d82"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Momentum",
+  "stars": 295,
+  "last_upstream_commit": "2026-07-09",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 8,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/anyio GHSA-82r6-8w77-94w6, PyPI/authlib GHSA-6v38-4h7w-rj9h, PyPI/authlib GHSA-7vr2-2fgp-9w7p, PyPI/authlib GHSA-8m4g-j4wp-wgcg"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server for querying Apple Health data, and it runs locally on an embedded DuckDB database built from a small sample export, without any account.",
+  "category": "health-tracking",
+  "app_type": "other",
+  "verify": "terminal",
+  "image": "python:3.13-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "raw.xml",
+    "content": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<HealthData locale=\"en_US\">\n <ExportDate value=\"2024-01-03 12:00:00 +0000\"/>\n <Record type=\"HKQuantityTypeIdentifierStepCount\" sourceName=\"iPhone\" sourceVersion=\"17.0\" device=\"iPhone\" unit=\"count\" creationDate=\"2024-01-01 09:00:00 +0000\" startDate=\"2024-01-01 08:00:00 +0000\" endDate=\"2024-01-01 08:30:00 +0000\" value=\"1200\"/>\n <Record type=\"HKQuantityTypeIdentifierHeartRate\" sourceName=\"Watch\" sourceVersion=\"10.0\" device=\"Watch\" unit=\"count/min\" creationDate=\"2024-01-02 09:00:00 +0000\" startDate=\"2024-01-02 08:00:00 +0000\" endDate=\"2024-01-02 08:00:00 +0000\" value=\"72\"/>\n <Workout workoutActivityType=\"HKWorkoutActivityTypeRunning\" duration=\"30\" durationUnit=\"min\" sourceName=\"Watch\" sourceVersion=\"10.0\" device=\"Watch\" creationDate=\"2024-01-02 19:00:00 +0000\" startDate=\"2024-01-02 18:00:00 +0000\" endDate=\"2024-01-02 18:30:00 +0000\">\n  <WorkoutStatistics type=\"HKQuantityTypeIdentifierDistanceWalkingRunning\" startDate=\"2024-01-02 18:00:00 +0000\" endDate=\"2024-01-02 18:30:00 +0000\" sum=\"5\" unit=\"km\"/>\n </Workout>\n</HealthData>\n",
+    "purpose": "Small sample Apple Health export to import, in place of your own export"
+   }
+  ],
+  "setup": [
+   "cp config/.env.example config/.env",
+   "python -m pip install --user uv",
+   "python -m uv sync --frozen",
+   ".venv/bin/python scripts/duckdb_importer.py"
+  ],
+  "build": null,
+  "run": ".venv/bin/python start.py",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "Starting the FastMCP application...\n\nExecuting: uv run --directory /work/app fastmcp run app/main.py\n\nSETUP -> Setting up the app\n\n\n\n\n\n╭────────────────────────────────────────────────────────────────────────────╮\n\n│                                                                            │\n\n│        _ __ ___  _____           __  __  _____________    ____    ____     │\n\n│       _ __ ___ .'____/___ ______/ /_/  |/  / ____/ __ \\  |___ \\  / __ \\    │\n\n│      _ __ ___ / /_  / __ `/ ___/ __/ /|_/ / /   / /_/ /  ___/ / / / / /    │\n\n│     _ __ ___ / __/ / /_/ (__  ) /_/ /  / / /___/ ____/  /  __/_/ /_/ /     │\n\n│    _ __ ___ /_/    \\____/____/\\__/_/  /_/\\____/_/      /_____(*)____/      │\n\n│                                                                            │\n\n│                                                                            │\n\n│                                FastMCP  2.0                                │\n\n│                                                                            │\n\n│                                                                            │\n\n│                 🖥️  Server name:     MCP Server                             │\n\n│                 📦 Transport:       STDIO                                  │\n\n│                                                                            │\n\n│                 🏎️  FastMCP version: 2.12.2                                 │\n\n│                 🤝 MCP SDK version: 1.13.1                                 │\n\n│                                                                            │\n\n│                 📚 Docs:            https://gofastmcp.com                  │\n\n│                 🚀 Deploy:          https://fastmcp.cloud                  │\n\n│                                                                            │\n\n╰────────────────────────────────────────────────────────────────────────────╯\n\n\n\n\n\n[12/25/26 06:50:00] INFO     Starting MCP server 'MCP Server' with transport 'stdio'                      ]8;id=966401;file:///work/app/.venv/lib/python3.13/site-packages/fastmcp/server/server.py\\server.py]8;;\\:]8;id=191557;file:///work/app/.venv/lib/python3.13/site-packages/fastmcp/server/server.py#1493\\1493]8;;\\\n\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 23928,
+  "output": 3923,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08708
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "category": "notes",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "navelogic--escreveaqui",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 48,
+   "loc": 2141,
+   "tokens": 31524
+  },
+  "requires": [
+   "maven 3",
+   "java 21",
+   "node 22"
+  ],
+  "setup": [
+   "cp frontend/.env.example frontend/.env",
+   "npm --prefix frontend ci",
+   "mvn -B -f backend/pom.xml test -Dtest=SlugUtilsTest"
+  ],
+  "build": "mvn -B -f backend/pom.xml package -DskipTests",
+  "run": "java -jar backend/target/backend-0.0.1-SNAPSHOT.jar & npm --prefix frontend run dev -- --port 5173",
+  "test": "mvn -o -B -f backend/pom.xml test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "DB_HOST",
+   "DB_PORT",
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "ALLOWED_ORIGINS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Navelogic/escreveaqui",
+  "commit": "605dd954c6122d66525c8f80ba2ac8e0a5d7b839",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "202d44e0f3570b99fdd07b2ab217f7f4c8ab7a44c9e33a8cc61334acc6518c32"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Navelogic",
+  "stars": 46,
+  "last_upstream_commit": "2026-09-14",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from api.github.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete anonymous online notepad (React frontend and Spring Boot backend) that needs only PostgreSQL and no external accounts.",
+  "category": "notes",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-21",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "ALLOWED_ORIGINS",
+    "value": "http://localhost:5173"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp frontend/.env.example frontend/.env",
+   "npm --prefix frontend ci",
+   "mvn -B -f backend/pom.xml test -Dtest=SlugUtilsTest"
+  ],
+  "build": "mvn -B -f backend/pom.xml package -DskipTests",
+  "run": "java -jar backend/target/backend-0.0.1-SNAPSHOT.jar & npm --prefix frontend run dev -- --port 5173",
+  "test": "mvn -o -B -f backend/pom.xml test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "api.github.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/",
+  "title": "escreve aqui — texto online",
+  "elements": 5
+ },
+ "page_text": "escreve aqui\n\nCódigo aberto • Feito no Brasil 🇧🇷\n\nNome da nota\n[::1]:5173/\ncriar\nPrivacidade\nCookies",
+ "attempts": 1,
+ "usage": {
+  "input": 15369,
+  "output": 1740,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04814
+ }
+}

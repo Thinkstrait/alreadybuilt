@@ -1,0 +1,113 @@
+{
+ "category": "file-sharing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "gudarzi--savehere",
+  "backing_services": [],
+  "size": {
+   "files": 140,
+   "loc": 13590,
+   "tokens": 206886
+  },
+  "requires": [
+   "dotnet sdk 8.0",
+   "debian packages ffmpeg"
+  ],
+  "setup": [
+   "dotnet restore SaveHere/SaveHere/SaveHere.csproj",
+   "dotnet restore SaveHere/SaveHere.Tests/SaveHere.Tests.csproj"
+  ],
+  "build": "dotnet build SaveHere/SaveHere/SaveHere.csproj -c Release --no-restore",
+  "run": "dotnet run --project SaveHere/SaveHere/SaveHere.csproj -c Release --no-build --no-launch-profile --urls=http://localhost:8080",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "ASPNETCORE_ENVIRONMENT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/gudarzi/SaveHere",
+  "commit": "444f1364c6ee85d5190b7609f740027ef0c70bf0",
+  "main_language": "c#",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 117,
+  "last_upstream_commit": "2026-01-26",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted Blazor download manager that starts without any external account.",
+  "category": "file-sharing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:8.0",
+  "packages": [
+   "ffmpeg"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore SaveHere/SaveHere/SaveHere.csproj",
+   "dotnet restore SaveHere/SaveHere.Tests/SaveHere.Tests.csproj"
+  ],
+  "build": "dotnet build SaveHere/SaveHere/SaveHere.csproj -c Release --no-restore",
+  "run": "dotnet run --project SaveHere/SaveHere/SaveHere.csproj -c Release --no-build --no-launch-profile --urls=http://localhost:8080",
+  "test": "dotnet test SaveHere/SaveHere.Tests/SaveHere.Tests.csproj -c Release --no-restore",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/Account/Login?ReturnUrl=%2F",
+  "title": "Log in",
+  "elements": 11
+ },
+ "page_text": "Homepage\n\nDefault Admin Credentials\n\nThe application is using default admin credentials. Please log in and change your password immediately.\n\n\n\n\nUsername:\n\nadmin_savehere_v3\n\n\n\n\nPassword:\n\nxoI0!z88uMI9D79&-Ab30$\n\nLog in\nUsername\nPassword\n\nRemember me\n\nLOG IN",
+ "attempts": 1,
+ "usage": {
+  "input": 17526,
+  "output": 1435,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0494
+ }
+}

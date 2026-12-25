@@ -1,0 +1,72 @@
+schema_version: 1
+id: manjurulhoque--laravel-udemy-clone
+name: Laravel Udemy Clone
+description: Course marketplace where students enroll in video courses and instructors publish them.
+category: learning-lms
+keywords: [online courses, e-learning, course marketplace, video lessons, instructor]
+stack: [php, laravel, mysql]
+app_type: web
+features:
+  - text: Catalog of published courses by category
+    evidence: [app/Http/Controllers/HomeController.php]
+  - text: Session cart to add and remove courses
+    evidence: [app/Http/Controllers/CartController.php]
+  - text: Enrolls signed-in user in cart courses
+    evidence: [app/Http/Controllers/EnrollController.php]
+  - text: Lesson page with embedded YouTube video
+    evidence: [app/Http/Controllers/UserController.php]
+  - text: Course rating and review by signed-in users
+    evidence: [app/Http/Controllers/ReviewController.php]
+  - text: Instructors create, edit and publish own courses
+    evidence: [app/Http/Controllers/InstructorCourseController.php]
+not_included: [Online payments, Course search (search boxes do nothing), Wishlist, Admin panel, Video file upload, 'Lesson progress, quizzes, certificates']
+good_for: Small video course marketplace with student and instructor roles
+not_for: Paid course sales or hosting video files
+data_model: [User, Course, Category, Lesson, Enroll, Review]
+auth: [email-password]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 132, loc: 11720, tokens: 151783}
+requires: [php 8.2, composer, 'php extensions gd, pdo_mysql, zip']
+setup: [composer install --no-interaction, 'php artisan key:generate', 'php artisan jwt:secret --force', php artisan migrate --seed --force, 'php artisan storage:link']
+build: null
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: vendor/bin/phpunit
+port: 8000
+open: /
+env_required: []
+config_files:
+  - {path: ".env", purpose: 'Local settings, including the database login.'}
+structure:
+  - {path: routes/web.php, role: 'Web routes for catalog, cart, profile and instructor area'}
+  - {path: routes/api.php, role: JSON register and login routes}
+  - {path: app/Http/Controllers, role: 'Controllers for catalog, cart, enrollment, reviews, instructors'}
+  - {path: app/Http/Requests, role: Validation rules for courses and lessons}
+  - {path: app/Course.php, role: Course model with thumbnail and visibility logic}
+  - {path: database/migrations, role: Table definitions}
+  - {path: database/seeders/DatabaseSeeder.php, role: 'Seeds users, categories, courses and lessons'}
+  - {path: resources/views, role: Blade pages and partials}
+  - {path: public/frontend, role: 'Bundled CSS, JS, fonts and images'}
+customize:
+  - {what: Site name in the navbar, where: resources/views/partials/navbar.blade.php}
+  - {what: Page title, where: resources/views/layouts/app.blade.php}
+  - {what: Home page texts and banner, where: resources/views/home.blade.php}
+  - {what: Seeded categories and course titles, where: database/data/learning_catalog.php}
+  - {what: 'Enrollment rule, place to add payment', where: app/Http/Controllers/EnrollController.php}
+  - {what: Styles and colors, where: public/frontend/css/main.css}
+  - {what: Footer and modals, where: resources/views/partials/footer.blade.php}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', 'Adding a lesson fails: Lesson model has no fillable fields.', Lesson page enrollment check never blocks anyone., Seeder adds test@example.com with password 'password'., "1 package with a critical vulnerability.", Lesson videos play from YouTube; internet needed.]
+source: https://github.com/manjurulhoque/laravel-udemy-clone
+commit: "41d92593b1f204a36aa947a723f7a7d8867908a4"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8ca505a1ee9ff616bf145c90fbd0e91bc8b8570e514a29f476485f4a5d40d7f5"}
+copyright: Copyright (c) 2018 Manjurul Hoque Rumi
+stars: 116
+last_upstream_commit: "2026-04-13"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

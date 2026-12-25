@@ -1,0 +1,103 @@
+{
+ "category": "browser-extension",
+ "app_type": "extension",
+ "fields": {
+  "schema_version": 1,
+  "id": "go-shiori--shiori-web-ext",
+  "backing_services": [],
+  "size": {
+   "files": 10,
+   "loc": 1440,
+   "tokens": 15625
+  },
+  "requires": [
+   "node 22",
+   "debian packages jq"
+  ],
+  "setup": [],
+  "build": "sh build-chromium.sh",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "build-chromium.sh",
+    "purpose": "Creates the Chromium variant with a service worker, since the Makefile target uses macOS sed syntax."
+   }
+  ],
+  "source": "https://github.com/go-shiori/shiori-web-ext",
+  "commit": "50498c2ac8bd5cb8ba8b96342e03569949721228",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "eda05bafdea921ce34e502fbd2c3d5c508b7601b8b592e2a0bd48eaa451ca632"
+   }
+  ],
+  "copyright": "Copyright (c) 2019-present Radhi Fadlillah",
+  "stars": 549,
+  "last_upstream_commit": "2026-10-28",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "js/browser-polyfill.js is under MPL-2.0"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete browser extension for Shiori bookmarks that loads without a server, which is only needed for logging in and managing bookmarks.",
+  "category": "browser-extension",
+  "app_type": "extension",
+  "verify": "extension",
+  "image": "node:22-bookworm",
+  "packages": [
+   "jq"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "build-chromium.sh",
+    "content": "#!/bin/sh\n# Builds a Chromium version of the extension on Linux.\nset -e\nrm -rf shiori-chromium\nmkdir -p shiori-chromium\ncp -r css icons js view LICENSE shiori-chromium/\njq 'del(.browser_specific_settings) | .background = {service_worker: \"service-worker.js\"}' manifest.json > shiori-chromium/manifest.json\necho \"importScripts('js/browser-polyfill.js', 'js/background-script.js');\" > shiori-chromium/service-worker.js\n",
+    "purpose": "Creates the Chromium variant with a service worker, since the Makefile target uses macOS sed syntax."
+   }
+  ],
+  "setup": [],
+  "build": "sh build-chromium.sh",
+  "run": null,
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": "shiori-chromium"
+ },
+ "check": {
+  "manifest_version": 3,
+  "errors": [],
+  "loaded": true,
+  "page": "view/popup.html",
+  "title": "Pop Up - Shiori",
+  "elements": 3
+ },
+ "page_text": "Extension not configured. Please go to extension options to login.\n\nOpen Settings Retry",
+ "attempts": 1,
+ "usage": {
+  "input": 19259,
+  "output": 2690,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06542
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "category": "video-conferencing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "aelassas--wexstream",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 90,
+   "loc": 12835,
+   "tokens": 218140
+  },
+  "requires": [
+   "node 18"
+  ],
+  "setup": [
+   "npm ci --prefix api",
+   "npm ci --prefix frontend",
+   "cd api && node create-db-user.cjs",
+   "mkdir -p api/cdn"
+  ],
+  "build": null,
+  "run": "npm start --prefix api & npm start --prefix frontend",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "BROWSER",
+   "CI"
+  ],
+  "config_files": [
+   {
+    "path": "api/.env",
+    "purpose": "API settings for local HTTP use with the local MongoDB and SMTP servers."
+   },
+   {
+    "path": "frontend/.env",
+    "purpose": "Frontend settings pointing at the local API."
+   },
+   {
+    "path": "api/create-db-user.cjs",
+    "purpose": "Creates the MongoDB user that the API signs in with."
+   }
+  ],
+  "source": "https://github.com/aelassas/wexstream",
+  "commit": "7579c193c9574ac0f317dde366228f5e00ad65e6",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "7aee5e78eaf9b92217993713463b507e5f2a21409073494e6c8196bf21aa45a1"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 Akram El Assas",
+  "stars": 74,
+  "last_upstream_commit": "2025-02-07",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 13,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from apis.google.com, connect.facebook.net",
+  "Packages with a critical vulnerability: npm/@babel/traverse GHSA-67hx-6x53-jw92, npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/form-data GHSA-fjxv-7rqg-78g4, npm/mongodb GHSA-qmhq-mh7j-xr7c"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete video conferencing web platform (React and Express with MongoDB) that starts without Jitsi, Google or Facebook, which only some features need.",
+  "category": "video-conferencing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:18-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "BROWSER",
+    "value": "none"
+   },
+   {
+    "name": "CI",
+    "value": "true"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "api/.env",
+    "content": "NODE_ENV=development\nWS_PORT=4003\nWS_HTTPS=false\nWS_APP_HOST=localhost\nWS_DB_HOST=127.0.0.1\nWS_DB_PORT=27017\nWS_DB_SSL=false\nWS_DB_DEBUG=false\nWS_DB_APP_NAME=wexstream\nWS_DB_AUTH_SOURCE=admin\nWS_DB_USERNAME=app\nWS_DB_PASSWORD=app\nWS_DB_NAME=wexstream\nWS_JWT_SECRET=test\nWS_JWT_SUB=localhost\nWS_JWT_EXPIRE_AT=86400\nWS_TOKEN_EXPIRE_AT=86400\nWS_SMTP_HOST=localhost\nWS_SMTP_PORT=1025\nWS_SMTP_USER=test\nWS_SMTP_PASS=test\nWS_SMTP_FROM=no-reply@example.com\nWS_ADMIN_EMAIL=admin@example.com\nWS_DEFAULT_LANGUAGE=en\nWS_CDN=cdn\n",
+    "purpose": "API settings for local HTTP use with the local MongoDB and SMTP servers."
+   },
+   {
+    "path": "frontend/.env",
+    "content": "REACT_APP_NODE_ENV=development\nREACT_APP_WS_DEFAULT_LANGUAGE=en\nREACT_APP_WS_DATE_FORMAT=llll\nREACT_APP_WS_PAGE_SIZE=30\nREACT_APP_WS_JITSI_HOST=localhost:8443\nREACT_APP_WS_JITSI_API=https://localhost:8443/external_api.js\nREACT_APP_WS_API_HOST=http://localhost:4003\nREACT_APP_WS_CDN=http://localhost/cdn/wexstream\nREACT_APP_WS_GOOGLE_CLIENT_ID=test\nREACT_APP_WS_FACEBOOK_APP_ID=test\n",
+    "purpose": "Frontend settings pointing at the local API."
+   },
+   {
+    "path": "api/create-db-user.cjs",
+    "content": "const mongoose = require('mongoose')\n\nasync function main() {\n  await mongoose.connect('mongodb://127.0.0.1:27017/admin')\n  try {\n    await mongoose.connection.db.command({ createUser: 'app', pwd: 'app', roles: ['root'] })\n  } catch (err) {\n    if (!/already exists/.test(err.message)) throw err\n  }\n  await mongoose.disconnect()\n}\n\nmain().catch((err) => {\n  console.error(err)\n  process.exit(1)\n})\n",
+    "purpose": "Creates the MongoDB user that the API signs in with."
+   }
+  ],
+  "setup": [
+   "npm ci --prefix api",
+   "npm ci --prefix frontend",
+   "cd api && node create-db-user.cjs",
+   "mkdir -p api/cdn"
+  ],
+  "build": null,
+  "run": "npm start --prefix api & npm start --prefix frontend",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://127.0.0.1:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "apis.google.com",
+   "connect.facebook.net"
+  ],
+  "blocked_scripts": 2,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://127.0.0.1:3000/sign-in",
+  "title": "Wexstream - Secure High Definition Video Conferencing",
+  "elements": 19
+ },
+ "page_text": "ENGLISH\n\nSecure Video Conferencing\n\nYour Privacy is our Priority\n\nWe ensure your Protection\n\nSign In\nSIGN IN WITH GOOGLE\nSIGN IN WITH FACEBOOK\nSIGN IN WITH EMAIL",
+ "attempts": 1,
+ "usage": {
+  "input": 10692,
+  "output": 2773,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04911
+ }
+}
