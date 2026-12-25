@@ -1,0 +1,76 @@
+schema_version: 1
+id: angeljumbo--sssnake
+name: sssnake
+description: Terminal snake game that can be played by hand or left to play itself as a screensaver.
+category: game
+keywords: [snake, terminal game, screensaver, arcade, self-playing, retro]
+stack: [c, termbox, make]
+app_type: game
+features:
+  - text: Manual play with wasd, hjkl or arrow keys
+    evidence: [main.c, snake.c]
+  - text: Arcade mode on a 30x22 board that speeds up after each food
+    evidence: [main.c, draw.c]
+  - text: Autopilot finds a path to the food with A* or breadth-first search
+    evidence: [autopilot.c]
+  - text: Screensaver mode restarts the self-playing game after it dies
+    evidence: [main.c]
+  - text: 'Four display styles: fancy, full, ascii, dots'
+    evidence: [draw.c]
+  - text: Options for random junk obstacles, wrap-around borders and board size
+    evidence: [main.c]
+  - text: Spacebar pauses; + and - change speed in autopilot and screensaver modes
+    evidence: [main.c]
+  - text: Two try-hard strategies check for a route to the tail before taking food
+    evidence: [autopilot.c]
+not_included: [High score saving, Game over or restart screen in manual modes, Multiplayer, Custom colors, Handling of terminal resize during a game]
+good_for: Terminal users who want a snake game or a self-playing screensaver, and people studying snake pathfinding.
+not_for: Graphical or browser play, Windows without a POSIX terminal layer, or games that need saved scores.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 13, loc: 5259, tokens: 71523}
+requires: [gcc 13]
+setup: []
+build: make -B
+run: "./sssnake -m autopilot -s 15"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.c, role: 'Command options, game loop and key handling'}
+  - {path: snake.c, role: 'Snake movement, growth, collision and food placement'}
+  - {path: autopilot.c, role: 'A*, breadth-first and try-hard path search'}
+  - {path: draw.c, role: 'Terminal drawing of snake, food, junk, walls and size'}
+  - {path: xymap.c, role: Grid that marks cells taken by snake body or junk}
+  - {path: structs.c, role: 'List, stack, queue, min-heap and hash map helpers'}
+  - {path: termbox.h, role: Bundled single-header terminal library}
+  - {path: makefile, role: 'Build, install, uninstall and man page targets'}
+  - {path: docs/sssnake.1.md, role: Man page source}
+  - {path: tests/stack_invert.c, role: Standalone test of stack inversion}
+customize:
+  - {what: Cell characters and colors for each display style, where: draw.c}
+  - {what: Arcade board size and screen layout, where: draw.c}
+  - {what: 'Default speed, mode, options and help text', where: main.c}
+  - {what: 'Key bindings for movement, pause and quit', where: main.c}
+  - {what: Path search and heuristics of the autopilot, where: autopilot.c}
+  - {what: Install prefix and compiler flags, where: makefile}
+  - {what: Man page text, where: docs/sssnake.1.md}
+known_issues: ['Help text says junk levels 1 to 5, but the code accepts 1 to 10.', The asfixed heuristic gets parent_i for both parent coordinates in autopilot.c., tests/stack_invert.c is not built or run by the makefile.]
+source: https://github.com/AngelJumbo/sssnake
+commit: cc172ea8b16e773946a372b49598116d891c97a3
+main_language: c
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e9cb78679930b5097d96aa51695a0d084e2d0e8ab6b0f26b45413d7e72a1d1f1}
+copyright: Copyright (c) 2022 Angel A. Jumbo <anarjumb@protonmail.com>
+stars: 234
+last_upstream_commit: "2026-10-25"
+verification: run
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 1, verifier_model: claude-opus-5-6}
