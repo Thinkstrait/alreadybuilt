@@ -1,0 +1,143 @@
+{
+ "date": "2026-12-25",
+ "model": "claude-opus-5-6",
+ "seed": 2,
+ "picked_by_chance": true,
+ "cards": [
+  "agynio--gh-pr-review",
+  "alakhiarovsalekh--food-ordering-app",
+  "angeljumbo--sssnake",
+  "azselim--localsend-nx",
+  "benfl3713--finance-api",
+  "devaldaki3--budgetbudy",
+  "dh1011--subscription-manager",
+  "fivefold--linkding-injector",
+  "gp-pereira--refactorex",
+  "gudarzi--savehere",
+  "hrj--abandon",
+  "htwmedia--htv",
+  "jgeek00--linkdy",
+  "jinghao-leon--study-flashcards",
+  "johnserf-seed--sportteryapi",
+  "kb019--sprout",
+  "kevinshen56714--skyoffice",
+  "longwater1234--wedemyserver",
+  "olasunkanmi-se--restaurant",
+  "opengeos--streamlit-geospatial",
+  "rolandkrueger--git-whiteboard-app",
+  "seanwong17--building-sunlight-simulator",
+  "simran-s-grewal--mls-real-estate-scraper-for-realtor.ca",
+  "sopaco--litho-book",
+  "susam--mathb",
+  "tenox7--ttyplot",
+  "tsoding--mine",
+  "tushar-2223--hotel-management-system",
+  "valmisson--trellu",
+  "wormi4ok--evernote2md"
+ ],
+ "open": [],
+ "claims": 1280,
+ "verdicts": {
+  "supported": 1276,
+  "partial": 4
+ },
+ "supported_share": 0.9969,
+ "features_supported_share": 1.0,
+ "passed": true,
+ "by_field": {
+  "app_type": {
+   "supported": 30
+  },
+  "auth": {
+   "supported": 30
+  },
+  "category": {
+   "supported": 30
+  },
+  "customize": {
+   "supported": 202
+  },
+  "data_model": {
+   "supported": 30
+  },
+  "description": {
+   "supported": 30
+  },
+  "external_services": {
+   "supported": 29,
+   "partial": 1
+  },
+  "features": {
+   "supported": 179
+  },
+  "good_for": {
+   "supported": 30
+  },
+  "keywords": {
+   "supported": 30
+  },
+  "known_issues": {
+   "supported": 101,
+   "partial": 2
+  },
+  "name": {
+   "supported": 30
+  },
+  "not_for": {
+   "supported": 30
+  },
+  "not_included": {
+   "supported": 125
+  },
+  "stack": {
+   "supported": 30
+  },
+  "structure": {
+   "supported": 311
+  },
+  "ui_languages": {
+   "supported": 29,
+   "partial": 1
+  }
+ },
+ "false_claims_added": {
+  "noticed": 90
+ },
+ "tokens": {
+  "input": 2204713,
+  "output": 131416,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 11.44716
+ },
+ "objections": [
+  {
+   "id": "alakhiarovsalekh--food-ordering-app",
+   "place": "known_issues[0]",
+   "claim": "Known issue: The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.",
+   "verdict": "partial",
+   "reason": "The record confirms a MySQL server beside the app, and server/src/Database/Database.java hard-codes localhost and user root, but with an empty password; neither the code nor the record shows a user app or password app."
+  },
+  {
+   "id": "sopaco--litho-book",
+   "place": "ui_languages",
+   "claim": "Languages of the interface: zh",
+   "verdict": "partial",
+   "reason": "Chinese exists, but i18n/en.json and the default \"en\" in src/cli.rs show that English is also an interface language."
+  },
+  {
+   "id": "sopaco--litho-book",
+   "place": "external_services",
+   "claim": "Accounts at other companies that it needs in order to work: Zhipu BigModel API",
+   "verdict": "partial",
+   "reason": "In src/server.rs only the optional AI chat uses the Zhipu BigModel key; browsing, rendering and search work without an account."
+  },
+  {
+   "id": "tushar-2223--hotel-management-system",
+   "place": "known_issues[0]",
+   "claim": "Known issue: The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.",
+   "verdict": "partial",
+   "reason": "The test run record shows mariadb at 127.0.0.1 with root and password app, but no user named app; the application connects as bluebird_user from config.php."
+  }
+ ]
+}

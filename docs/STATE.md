@@ -166,7 +166,11 @@ The recipes of the 140 candidates used 2,925,630 tokens ($8.83 at list price). T
 **Cards.** 58 new cards, none rejected in the end. Before any correction the audit confirmed 96% of the statements (2,454 of 2,549). 11 cards needed no correction, 44 one and
 3 two. They used 15,808,807 tokens ($111.03 at list price), about 273,000 or $1.91 for each card. All of this came from the plan, nothing was billed.
 
-**Sample audit** ([report](../catalog/audits/seed-2.json)): SAMPLE
+**Sample audit** ([run](https://github.com/thinkstrait/alreadybuilt/actions/runs/51767702688), [report](../catalog/audits/seed-2.json)): 30 of the 104 cards that existed then, picked by chance. 1,276 of 1,280 statements were
+supported (99.7%), and so were all 179 features. The auditor noticed all 90 false statements that were mixed in. As in WP4 this share is probably too kind, because the auditor is the same model that checked
+the cards before, and no separate agents checked the new cards. Two of the four objections were real errors in `sopaco--litho-book`, which are corrected. The other two are about the sentence on the test
+database that the program adds itself. The audit used 2,336,129 tokens ($11.45 at list price). The report comes from the log of the run, because the secret scan held it back
+for two catalog names that end in "api".
 
 ## Verified in WP0
 
