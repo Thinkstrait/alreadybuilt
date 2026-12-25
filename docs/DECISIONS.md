@@ -342,3 +342,19 @@ Node.js 22 by default), and signatures (the key would be in the same repository'
 
 An independent agent found 8 problems before the merge. The serious one was that the server did not start without a home folder. All were
 fixed or, for mirrors, written down here.
+
+## D26. CI runs once for each change, and on macOS only where the server can be affected (2026-12-25)
+
+GitHub often has no free macOS machine, and waiting for one held up pull requests that cannot affect the server. The server tests on macOS
+now run on every push to `main`, and in a pull request only if it changes something that they use: `server/`, `plugin/`, `schema/`,
+`catalog/categories.yml`, `LICENSE`, the scripts that build the catalog with their requirements, or `ci.yml`. A dependency that is missing in this
+list still shows up on `main`.
+
+Catalog entries are not in the list. The build reads them on every system with the same Python code, so Linux finds an entry that is wrong.
+
+CI also ran twice for each pull request, for the push and for the request. Now it runs on pull requests and on pushes to `main`. This gives the
+same coverage for everything that reaches `main`, because the run of a pull request tests it merged into `main`. The secret scan also runs on every push to any other branch
+(`secret-scan.yml`), because all branches are public. Linux and Windows still run every time.
+
+A longer time limit for the macOS job would not help. It counts only from the moment a machine is found. In seven cancelled jobs that were
+looked at, GitHub itself gave up looking for one after 15 to 20 minutes. Such a job has to be started again.
