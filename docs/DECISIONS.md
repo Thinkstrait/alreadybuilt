@@ -401,3 +401,7 @@ flashcard site without spaced repetition. A query of a few words does not contai
 Rejected: a list of word forms such as tracker and tracking (no better result), a lower weight for words such as "manager" (one unrelated result less in one set, one more in
 the other), new keywords for the cards and semantic search. The first search misses two suitable applications, and one of them is found with the
 second query that the skill allows. Two cases are too few to justify writing 105 cards again. Semantic search needs a model on every user's machine, and finding more with the right topic would not help to say no.
+
+**The test missed two of its thresholds, and the search stays as it is.** [The results](../retrieval/README.md) show why: missed applications are mostly found with the second
+query, and wrong answers mostly have the right topic. Tuning cannot fix the second problem, and a catalog with more suitable applications matters more than the search.
+Only the sums of the test requests were looked at, so the same requests can test a later version.
