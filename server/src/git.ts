@@ -15,7 +15,7 @@ const ASK_TIMEOUT_MS = 30_000;
 const READ_TIMEOUT_MS = 120_000;
 const MAX_LIST_BYTES = 8 * 1024 * 1024; // a few small tree objects can describe millions of files
 const SETTINGS = ["protocol.allow=never", "protocol.https.allow=always", "protocol.ssh.allow=always", "core.hooksPath=/dev/null",
-  "fetch.recurseSubmodules=false", "gc.auto=0", "maintenance.auto=false"].flatMap((setting) => ["-c", setting]);
+  "http.lowSpeedLimit=1000", "http.lowSpeedTime=60", "fetch.recurseSubmodules=false", "gc.auto=0", "maintenance.auto=false"].flatMap((setting) => ["-c", setting]);
 /** Where new catalogs are published. */
 export const CATALOG_SOURCE = "https://github.com/thinkstrait/alreadybuilt.git";
 // Some people let git use SSH for all of GitHub. The search for a new catalog must not ask for their key, so this longer rule wins.
@@ -30,7 +30,7 @@ export function limited(milliseconds: number, cancel?: AbortSignal): AbortSignal
 /** Start git. `ended` settles when it and its helpers have ended. Git starts others for downloads, so all are stopped together. */
 function start(gitDir: string, args: string[], signal: AbortSignal) {
   signal.throwIfAborted();
-  const env: NodeJS.ProcessEnv = { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_ASKPASS: "", GIT_NO_LAZY_FETCH: "1", LC_ALL: "C" };
+  const env: NodeJS.ProcessEnv = { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_ASKPASS: "", GIT_DEFAULT_HASH: "sha1", GIT_NO_LAZY_FETCH: "1", LC_ALL: "C" };
   for (const name of ["GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE"]) {
     delete env[name]; // set when a client was itself started by git
   }

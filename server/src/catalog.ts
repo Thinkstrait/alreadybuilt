@@ -85,6 +85,8 @@ export class Catalog {
       }
       this.#apps.set(Number(row.rowid), app as unknown as App);
     }
+    const indexed = this.#db.prepare("SELECT count(*) AS count FROM apps_fts").get()?.count;
+    if (indexed !== this.size) throw new Error(`${path} has ${this.size} applications, but search knows ${indexed}`);
     for (const row of this.#db.prepare("SELECT alias, name FROM stack_names").all()) {
       this.#stackNames.set(String(row.alias), String(row.name));
     }
@@ -99,6 +101,10 @@ export class Catalog {
 
   get size(): number {
     return this.#apps.size;
+  }
+
+  all(): App[] {
+    return [...this.#apps.values()];
   }
 
   get(id: string): App | undefined {

@@ -315,6 +315,8 @@ branch `catalog-v1`, which has only this one commit. The server asks for it at t
   sources are right. Otherwise the last good one stays.
 - **A catalog without a date is fixed.** `build_db.py --fixed` makes one for the benchmark, and trial cards never have one. So the
   runs do not depend on a setting inside the container.
+- The requests always go to github.com, even if someone lets git use a mirror or SSH for GitHub. Otherwise a check in the background could
+  ask for a key. Whoever reaches GitHub only through a mirror keeps the catalog that came with the server.
 - A new table format gets a new branch. Older servers keep `catalog-v1`, so it must be built as long as they are in use.
 
 The trust is the same as for the server itself: whoever can write to this repository can change both. `use_app` still checks the commit and
@@ -323,3 +325,6 @@ license of every application.
 Only the catalog updates itself. **WP12 must decide how new versions of the server reach users.** Rejected: a hosted database (costs, and
 queries would leave the machine), files of a GitHub release (replacing one is not atomic), `fetch` in Node.js (ignores proxies in
 Node.js 22 by default), and signatures (the key would be in the same repository's secrets).
+
+An independent agent found 8 problems before the merge. The serious one was that the server did not start without a home folder. All were
+fixed or, for mirrors, written down here.

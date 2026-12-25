@@ -40,6 +40,10 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ "$GITHUB_RUN_ATTEMPT" != 1 ]; then
+            echo "::error::This could publish an old catalog. Start the workflow from the beginning with Run workflow instead."
+            exit 1
+          fi
           cd out
           git init -q -b catalog-v1
           git add LICENSE catalog.db
