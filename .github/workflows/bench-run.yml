@@ -39,6 +39,7 @@ jobs:
     timeout-minutes: 10
     outputs:
       runs: ${{ steps.next.outputs.runs }}
+      product: ${{ steps.next.outputs.product }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -55,7 +56,10 @@ jobs:
           COUNT: ${{ inputs.count }}
         run: |
           cd "$RUNNER_TEMP/private"
-          echo "runs=$(python3 "$GITHUB_WORKSPACE/bench/harness/batch.py" next --bench bench --results results --plan "$PLAN" --limit "$COUNT")" >> "$GITHUB_OUTPUT"
+          batch="$GITHUB_WORKSPACE/bench/harness/batch.py"
+          runs=$(python3 "$batch" next --bench bench --results results --plan "$PLAN" --limit "$COUNT")
+          product=$(python3 "$batch" product --bench bench --plan "$PLAN")
+          printf 'runs=%s\nproduct=%s\n' "$runs" "$product" >> "$GITHUB_OUTPUT"
   run:
     needs: plan
     if: needs.plan.outputs.runs != '[]'
@@ -64,13 +68,14 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: ${{ inputs.parallel }}
+      max-parallel: ${{ fromJSON(inputs.parallel) }}  # GitHub hands the number over as text.
       matrix:
         index: ${{ fromJSON(needs.plan.outputs.runs) }}
     env:
       PRIVATE: ${{ github.workspace }}/../private
       RUN_DIR: ${{ github.workspace }}/../run
       PLAN: ${{ inputs.plan }}
+      PRODUCT_DIR: ${{ github.workspace }}/product
     steps:
       - uses: actions/checkout@v6
         with:
@@ -78,6 +83,19 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
+      # Built in every job, because a job must not show which arm it runs. A fixed catalog never updates itself.
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.plan.outputs.product }}
+          path: product
+          persist-credentials: false
+      - name: Build the plugin with a fixed catalog
+        working-directory: product
+        run: |
+          python3 -m venv ../.venv && ../.venv/bin/pip install -q -r pipeline/requirements.txt
+          ../.venv/bin/python pipeline/build_db.py --fixed --out "$RUNNER_TEMP/fixed.db" > /dev/null
+          cd server && npm ci --ignore-scripts --no-audit --no-fund --silent && node scripts/build.mjs "$RUNNER_TEMP/fixed.db" > /dev/null
+          echo "CATALOG_SHA256=$(sha256sum "$RUNNER_TEMP/fixed.db" | cut -d' ' -f1)" >> "$GITHUB_ENV"
       - name: Get the image
         env:
           GH_TOKEN: ${{ github.token }}
