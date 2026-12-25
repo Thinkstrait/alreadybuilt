@@ -29,7 +29,7 @@ A small MCP server with three tools, and a short skill that tells the agent when
 
 | Step | What happens |
 | --- | --- |
-| Find | Repositories are found through GitHub's official API |
+| Find | Repositories are found through GitHub's official API, or [suggested by anyone](../CONTRIBUTING.md#suggest-an-app) and approved by a maintainer |
 | Filter | Only complete applications with a permissive license (MIT, Apache-2.0, BSD or ISC), recent activity and a manageable size |
 | License | The license files are scanned. The answer of the API alone is not trusted |
 | Security | Scans for secrets, known vulnerabilities, malware and text that tries to instruct an agent |
@@ -38,6 +38,7 @@ A small MCP server with three tools, and a short skill that tells the agent when
 | Audit | A different model checks every statement against the code. What it cannot confirm is corrected or deleted |
 
 No person writes or reviews the cards. Rejected repositories are listed with a reason in `catalog/rejected.jsonl`.
+For a suggestion that fails the first checks, the reason is only in its issue.
 
 ### The catalog on 25 December 2026
 

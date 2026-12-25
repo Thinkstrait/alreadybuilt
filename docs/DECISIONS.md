@@ -411,3 +411,28 @@ second query that the skill allows. Two cases are too few to justify writing 105
 **The test missed two of its thresholds, and the search stays as it is.** [The results](../retrieval/README.md) show why: the second query finds the 6 missed
 applications of the set by category, though none of the 5 in the free set, and most wrong answers are at least related. Tuning cannot fix the second problem, and a catalog with more suitable applications matters more than the search.
 Only the sums of the test requests were looked at, so the same requests can test a later version.
+
+## D31. Anyone can suggest an application, and a maintainer approves it with a label (2026-12-25)
+
+The form has one field, a GitHub link. [pipeline/README.md](../pipeline/README.md#suggestions) describes the steps.
+
+| Choice | Reason |
+| --- | --- |
+| Anyone can suggest any public repository | Its license decides whether it may be used, not who suggests it |
+| Checks before the approval use no model, so the application is not started yet | Starting it needs commands that a model writes. Strangers must not be able to use up the Claude plan |
+| No minimum of stars, and the rules about names and descriptions only give a remark | They are guesses for a search with thousands of results. Here a person decides |
+| The approval is for one commit | Otherwise the code could be exchanged between the check and the approval |
+| The label counts only if an admin or maintainer set it after the last check, and if the title was not changed since | Whoever opens an issue can change its text and could show the maintainer another project |
+| At most 3 approved applications a day | The Claude plan is shared with other work. What is above the limit starts by itself on a later day |
+| At most 5 suggestions a day for each person and 30 in total are checked | So that nobody can keep the machines busy |
+| Results are committed directly to `main` | The approval is the decision. The workflow runs the validator and the secret scan itself, because its push starts no CI |
+
+This extends D7: besides a start by hand, the approval of a maintainer or the daily run that continues approved suggestions can now start a workflow with the
+Claude token. The rest of D7 stays as it is. The address is the only thing that is taken from an issue, and no text of an issue reaches a model.
+
+An independent agent attacked the design before the merge. It found no way to the token, to write access or around the approval, and seven smaller problems. Six were
+fixed, such as an application that prints a fake key and so stops the results of the others. The seventh is a limit: a project that was renamed on GitHub is not
+recognized as one that is already in the catalog.
+
+Rejected: publishing without an approval (strangers choose the code), a pull request for each application (a second approval for the same decision), and a list outside
+GitHub (another service).

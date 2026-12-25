@@ -11,6 +11,7 @@ Collection pipeline: discover, filter, license, security, build and run, then de
 | `recipe.py`, `prompts/`, `llm.py` | A model without tools writes the commands. They are checked before use |
 | `sandbox.py`, `images/`, `run_app.py` | Install, start and check in isolated containers |
 | `describe.py`, `code_view.py`, `prompts/` | Write the cards, audit them with another model, check a sample. See below |
+| `suggest.py` | Suggestions from the issue form. See below |
 | `remove.py` | Removes a project whose owner asks for it, and keeps it out |
 | `entries.py`, `validate.py` | Read, write and check catalog entries. Use `load` and `dump`, not a YAML library directly |
 
@@ -45,6 +46,27 @@ branch whose candidates are used. If the plan limit stops a run, start it again 
 
 Results: `catalog/entries/<id>.yml` are published. `catalog/waiting/<id>.yml` are finished, but would break the limit of 15% for applications that were
 only built, or of 10 for a category. Every later run publishes those that fit by then. `catalog/card-log.jsonl` has the audits and tokens of each card.
+
+## Suggestions
+
+Anyone can suggest a repository with the issue form. The label of an issue says where it is:
+
+| Label | Meaning | What a maintainer can do |
+| --- | --- | --- |
+| [`ready to approve`](https://github.com/thinkstrait/alreadybuilt/issues?q=is%3Aissue+is%3Aopen+label%3A%22ready+to+approve%22) | Size, license and security are fine | Add `approved`, or close the issue to decline |
+| `approved` | Waits for its turn, at most 3 a day (`APPS_PER_DAY` in `suggest.py`) | |
+| `adding` | Is built, started and described | |
+| `added` | The entry is in the catalog, or in `catalog/waiting/` | |
+| `not accepted` | A check failed. The issue says which one | |
+| none of these | The check failed on our side, or there were too many suggestions that day | Add `check again` |
+
+- `suggestion-check.yml` does the first checks. It has no secret and asks no model.
+- `suggestion-add.yml` runs after the approval: recipe, start, card, audit, commit to `main`, publication. If it does not finish, the issue goes back to
+  `ready to approve`, and a new approval tries again. If the plan limit stopped it after the application had started, that is run again too.
+- Only someone with the role admin or maintain can approve, and only the commit that was checked is used. If the title was changed after the check, the approval does not count.
+- The labels must exist in the repository, because an issue form does not create them. `pick` and `answer` need the exact names in `suggest.py`.
+- A project that was renamed on GitHub since it was added is not recognized as known.
+- A project that `remove.py` took out cannot be suggested again. Other rejected projects can.
 
 ## Secret scan before a commit
 

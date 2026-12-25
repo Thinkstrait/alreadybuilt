@@ -1,0 +1,55 @@
+# Check a repository that somebody suggested with the issue form (D31 in docs/DECISIONS.md, pipeline/README.md).
+#
+# Anyone on the internet can start this, so:
+# - there is no secret here, and no model. The code of the repository is only read by scanners in containers, never run;
+# - the job that looks at the repository can only read. Another job writes the answer, and it sees only a small JSON file;
+# - nothing from the issue is put into a command. suggest.py reads it from the event file.
+name: Check a suggestion
+on:
+  issues:
+    types: [opened, labeled]
+permissions: {}
+jobs:
+  check:
+    if: >-
+      github.event.action == 'opened' && contains(github.event.issue.labels.*.name, 'suggestion')
+      || github.event.action == 'labeled' && github.event.label.name == 'check again'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - run: pip install -q -r pipeline/requirements.txt
+      - name: Read the suggestion
+        id: look
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 pipeline/suggest.py look >> "$GITHUB_OUTPUT"
+      - if: steps.look.outputs.go == 'true'
+        run: docker build -q -t alreadybuilt-scancode pipeline/images/scancode
+      - name: Check size, license and security
+        if: steps.look.outputs.go == 'true'
+        run: python3 pipeline/collect.py static && python3 pipeline/suggest.py assess
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: suggestion, path: work/suggestion.json, overwrite: true, if-no-files-found: ignore}
+  answer:
+    needs: check
+    if: ${{ always() && needs.check.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v8
+        with: {pattern: suggestion, merge-multiple: true, path: work}
+      - name: Answer in the issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 pipeline/suggest.py answer

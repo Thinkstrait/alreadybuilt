@@ -241,7 +241,7 @@ def static_check(key, candidate, folder, today=None):
     """Everything that can be decided without running the application."""
     today = today or date.today()
     root = folder / "repo"
-    commit, day = checkout(candidate["repo"], root)
+    commit, day = checkout(candidate["repo"], root, candidate.get("commit"))  # a suggestion is approved at one commit
     facts = {"commit": commit, "last_upstream_commit": day, "checked_at": today.isoformat()}
     if day < (today - timedelta(days=discover.MAX_AGE_DAYS)).isoformat():
         return {**facts, **rejected("stale", f"last commit on the default branch on {day}")}

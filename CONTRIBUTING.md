@@ -1,7 +1,21 @@
 # Contributing
 
-The project is in early development. Submitting applications to the catalog is not open yet. Later, an
-issue form will take a repository address, and the same automatic checks will decide as for every other application. Bug reports about the code are welcome as issues.
+## Suggest an app
+
+**[Paste a GitHub link here](https://github.com/thinkstrait/alreadybuilt/issues/new?template=suggest-app.yml).** That is all. It can be your own project or any other
+public one, because its license decides whether we may use it.
+
+It should be a complete, working application with an MIT, Apache-2.0, BSD or ISC license, not a library or a template. The number of stars does not matter.
+
+1. Size, license and security are checked automatically. The answer appears in your issue, usually within half an hour.
+2. A maintainer decides whether it fits.
+3. The application is built and started in an isolated container, and its catalog entry is written and checked. You do not have to write anything.
+
+If you want your project removed from the catalog, see [REMOVAL.md](REMOVAL.md).
+
+## Bugs and code
+
+Bug reports are welcome as issues.
 
 Contributions of code are accepted under [Apache-2.0](LICENSE).
 

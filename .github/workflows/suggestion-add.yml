@@ -1,0 +1,184 @@
+# Add suggested applications that a maintainer approved with the label "approved" (D31 in docs/DECISIONS.md, pipeline/README.md).
+#
+# Rules, because strangers choose the repositories, and this repository, its logs and its artifacts are public:
+# - suggest.py pick checks who set the label and that the suggestion is still the one that was checked. Everything else depends on it;
+# - it also keeps the daily limit (APPS_PER_DAY). The schedule only continues with approved suggestions that were above the limit;
+# - only the steps that ask Claude get the token. They handle repositories as text and never run their code (D7);
+# - the code runs only in the run jobs of collect-round.yml, in containers, without secrets and with a token that can only read;
+# - the jobs that can write get only data;
+# - every job uses the newest main, because a run can wait for hours behind another one.
+name: Add approved suggestions
+on:
+  issues:
+    types: [labeled]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions: {}
+# Other labels must not push a waiting approval out of the queue. A run takes all approved suggestions, so one waiting run is enough.
+defaults:
+  run:
+    shell: bash  # stops when a command before a pipe fails
+concurrency:
+  group: suggestion-add-${{ github.event_name == 'issues' && github.event.label.name != 'approved' && github.run_id || 'approved' }}
+jobs:
+  pick:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'issues' || github.event.label.name == 'approved')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      picked: ${{ steps.pick.outputs.picked }}
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false, ref: main}
+      - id: pick
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 pipeline/suggest.py pick | tee -a "$GITHUB_OUTPUT"
+  static:
+    needs: pick
+    if: needs.pick.outputs.picked != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false, ref: main}
+      - run: pip install -q -r pipeline/requirements.txt
+      - run: docker build -q -t alreadybuilt-scancode pipeline/images/scancode
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PICKED: ${{ needs.pick.outputs.picked }}
+        run: python3 pipeline/suggest.py prepare
+      - name: Check size, license and security again, at the approved commit
+        run: python3 pipeline/collect.py static
+      - uses: actions/upload-artifact@v7
+        with: {name: state-1-static, path: work/state, overwrite: true, if-no-files-found: ignore}
+  round-1:
+    needs: static
+    permissions: {contents: read}
+    uses: ./.github/workflows/collect-round.yml
+    with: {attempt: 1, shards: "[1]", model: claude-sonnet-5-6}
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  round-2:
+    needs: [static, round-1]
+    if: ${{ !cancelled() && needs.static.result == 'success' }}
+    permissions: {contents: read}
+    uses: ./.github/workflows/collect-round.yml
+    with: {attempt: 2, shards: "[1]", model: claude-sonnet-5-6}
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  round-3:
+    needs: [static, round-2]
+    if: ${{ !cancelled() && needs.static.result == 'success' }}
+    permissions: {contents: read}
+    uses: ./.github/workflows/collect-round.yml
+    with: {attempt: 3, shards: "[1]", model: claude-sonnet-5-6}
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  describe:
+    needs: [pick, static, round-3]
+    if: ${{ !cancelled() && needs.static.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false, ref: main}
+      - uses: actions/download-artifact@v8
+        with: {pattern: state-*, merge-multiple: true, path: work/state}
+      - run: pip install -q -r pipeline/requirements.txt
+      - id: ids
+        env:
+          PICKED: ${{ needs.pick.outputs.picked }}
+        run: |
+          python3 pipeline/collect.py finish --catalog catalog
+          python3 pipeline/suggest.py ids --catalog catalog | tee -a "$GITHUB_OUTPUT"
+      - if: steps.ids.outputs.ids != ''
+        run: docker build -q -t alreadybuilt-bench:cc-2.1.358 bench/harness
+      - name: Download the approved commits
+        if: steps.ids.outputs.ids != ''
+        env:
+          IDS: ${{ steps.ids.outputs.ids }}
+        run: python3 pipeline/describe.py fetch --only "$IDS"
+      - name: Ask Claude
+        if: steps.ids.outputs.ids != ''
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python3 pipeline/describe.py write
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: answers, path: work/cards, overwrite: true, if-no-files-found: ignore}
+  save:
+    needs: [pick, static, describe]
+    if: ${{ !cancelled() && needs.static.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false, ref: main}
+      - uses: actions/download-artifact@v8
+        with: {pattern: state-*, merge-multiple: true, path: work/state}
+      - uses: actions/download-artifact@v8
+        with: {pattern: answers, merge-multiple: true, path: work/cards}
+      - run: pip install -q -r pipeline/requirements.txt
+      - name: Add the results to the catalog on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PICKED: ${{ needs.pick.outputs.picked }}
+        run: |
+          for attempt in 1 2 3; do  # somebody else can push at the same time
+            target="$RUNNER_TEMP/target-$attempt"
+            git clone -q --depth 1 --branch main "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "$target"
+            python3 pipeline/collect.py finish --catalog "$target/catalog" > /dev/null
+            python3 pipeline/describe.py finish --catalog "$target/catalog"
+            git -C "$target" add catalog
+            python3 pipeline/scan_staged.py "$target"
+            # A push of this workflow starts no CI, so the same rules are checked here.
+            python3 "$target/pipeline/validate.py"
+            python3 pipeline/suggest.py outcome --catalog "$target/catalog"
+            git -C "$target" diff --cached --quiet && exit 0
+            git -C "$target" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Add approved suggestions, run $GITHUB_RUN_ID"
+            git -C "$target" push -q origin HEAD:main && exit 0
+          done
+          rm -f work/results.json
+          exit 1
+      - uses: actions/upload-artifact@v7
+        with: {name: outcome, path: work/results.json, overwrite: true}
+  publish:
+    needs: save
+    if: ${{ !cancelled() && needs.save.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-catalog.yml --repo "$GITHUB_REPOSITORY" --ref main
+  report:
+    needs: [pick, save, publish]
+    if: ${{ always() && needs.pick.result == 'success' && needs.pick.outputs.picked != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false, ref: main}
+      - uses: actions/download-artifact@v8
+        with: {pattern: outcome, merge-multiple: true, path: work}
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PICKED: ${{ needs.pick.outputs.picked }}
+        run: python3 pipeline/suggest.py report

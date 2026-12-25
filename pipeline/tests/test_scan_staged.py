@@ -45,6 +45,17 @@ class ScanStagedTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             scan_staged.hold_back(self.repo, [{"File": LOG}])
 
+    def test_the_text_of_new_lines_in_a_list_is_removed(self):
+        old = json.dumps({"id": "a--old", "detail": "old text"})
+        self.write(LOG, old + "\n")
+        scan_staged.git(self.repo, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "list")
+        self.write(LOG, old + "\n" + json.dumps({"id": "b--new", "detail": "printed key", "code": "does_not_run"}) + "\n")
+        scan_staged.shorten(self.repo, [LOG])
+        shown = scan_staged.git(self.repo, "show", f":{LOG}").splitlines()
+        self.assertEqual(shown[0], old)
+        self.assertNotIn("printed key", shown[1])
+        self.assertEqual(json.loads(shown[1])["code"], "does_not_run")
+
     def test_no_report_is_an_error(self):
         for output in ("null", ""):
             with mock.patch.object(scan_staged.subprocess, "run", return_value=mock.Mock(stdout=output)), self.assertRaises(ValueError):
