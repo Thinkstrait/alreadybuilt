@@ -140,6 +140,21 @@ An agent that did not work on the product calculates all numbers again from the 
 measurement, estimates the use of the subscription limit and shows the spread between repetitions. It is **not evidence** for or against the hypotheses,
 and its results are never added to those of the main test. Afterwards the product may be improved in at most 3 rounds, using only development tasks.
 
+### Extra tasks that fit
+
+An independent agent labelled the 15 development tasks before the pilot: none is `close` or `partial`, 7 are `trap` and 8 are `none`. So the 24 runs cannot
+show what happens when an agent starts from an application that fits. For this, 6 tasks were added, 3 `close` and 3 `partial`, also with A and B and
+2 repetitions: 24 more runs.
+
+**Arm D** also runs on these 6 tasks (12 runs), and on the 6 planned tasks (12 runs) if the subscription limit allows. It answers a practical question: is it
+faster or cheaper to let the agent look for a similar project by itself? For each of these runs the report names the repository that the
+agent chose, if any, and whether its license allows reuse. Time is reported next to tokens for every arm.
+
+- An agent drew the applications from the catalog in random order and wrote requests that they fulfil partly. Other agents, which
+  could not see the catalog, wrote the hidden checks.
+- **They are exploratory.** They were written to fit, which favors AlreadyBuilt. They can show if copying saves tokens when something fits, but
+  not how often something fits. They and all runs of arm D are reported apart from the 24 planned runs and are never part of the main test.
+
 ## Known limits
 
 - Models wrote the tasks, checks and catalog entries, and act as judges. They may share blind spots.
@@ -151,4 +166,5 @@ and its results are never added to those of the main test. Afterwards the produc
 
 ## Changes
 
-None.
+- 2026-12-25, before the first run of the pilot: the 6 extra tasks were added to the pilot, because none of the development tasks has an application
+  that fits. Arm D was added to the pilot. Nothing about the main test changed.
