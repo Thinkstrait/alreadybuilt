@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Make the list of runs of a benchmark plan, in random order with interleaved arms. Usage: make_plan.py SPEC.json OUT.json
 
-SPEC: {"seed": 1, "settings": {"model", "effort", "run_cap", "timeout", "judges", "plugin", "mcp_config", "catalog_version"},
+SPEC: {"seed": 1, "settings": {"model", "effort", "run_cap", "timeout", "judges", "catalog_version"},
        "labels": {task: label}, "bases": {task: {"source", "commit"}},
        "parts": [{"tasks": [...], "arms": ["A", "B"], "reps": 3, "model": optional}]}
+
+catalog_version is the full hash of the commit of this repository whose plugin and catalog are used.
 
 The runs of one task and repetition stay next to each other, with their arms in random order. So time, load and caching
 affect the arms alike, and a plan that is stopped early still has balanced arms.

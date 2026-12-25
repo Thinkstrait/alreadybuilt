@@ -242,16 +242,16 @@ on top of that. The first test with three cards, a repeat of five rejected ones 
   which could see the catalog.
 - 12 applications built by agents that saw only the prompt passed all their checks. The checks are therefore fair, but success may be close
   to 100% in every arm, which makes a difference in quality hard to see. The pilot will show it.
-- **WP9:** arm B needs `plugin` and `mcp_config` paths in the plan settings, and a step that builds the plugin in `bench-run.yml` if it is not
-  ready to use from a checkout. Label the test pool only after the catalog is frozen. Set `BENCH_IMAGE` to a digest at the freeze.
+- **WP9:** set `catalog_version` in the plan to the full hash of the frozen commit. The workflow builds the plugin from that commit with a fixed
+  catalog. Label the test pool only after the catalog is frozen. Set `BENCH_IMAGE` to a digest at the freeze.
 - The harness was tried in containers with a stand-in for Claude Code. No task has run with a real model yet. The measurement was repeated with a
   real one after the change to JSON input ([run 51685627025](https://github.com/thinkstrait/alreadybuilt/actions/runs/51685627025)): all checks
   passed, with 71,219 tokens in the trial and 18,849 in the run that was stopped.
 - The image is `ghcr.io/thinkstrait/alreadybuilt-bench-env`, built in
   [run 51687093915](https://github.com/thinkstrait/alreadybuilt/actions/runs/51687093915). The summary of that run has its digest.
-- **Waiting for the owner:** (1) the secret `BENCH_REPO_TOKEN`, without which no benchmark run can start; (2) merging the tasks in the private
-  repository. GitHub does not start Actions there because of a failed payment or a spending limit, so the check of that pull request cannot run.
-  `fetch_private.sh` reads that repository's `main`, so runs need the merge.
+- The tasks are on `main` of the private repository. GitHub does not start Actions there because of a failed payment or a spending limit, and its
+  check is switched off so that it can never cost anything. Each merge there therefore needs the owner's word. Trial plans can stay on a branch
+  (input `ref` of the workflow).
 
 ## Notes from WP3 for the next packages
 
