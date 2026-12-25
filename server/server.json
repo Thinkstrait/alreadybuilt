@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Thinkstrait/alreadybuilt",
+  "title": "AlreadyBuilt",
+  "description": "Search a catalog of complete open source applications and copy one as a starting point.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/Thinkstrait/alreadybuilt",
+  "repository": { "url": "https://github.com/Thinkstrait/alreadybuilt", "source": "github", "subfolder": "server" },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "alreadybuilt",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "runtimeArguments": [
+        { "type": "positional", "value": "-y" },
+        { "type": "positional", "value": "--fetch-retries=0" },
+        { "type": "positional", "value": "--fetch-timeout=5000" }
+      ],
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "ALREADYBUILT_UPDATE", "description": "Set to off to keep the catalog that came with the package.", "choices": ["on", "off"], "default": "on" }
+      ]
+    }
+  ]
+}

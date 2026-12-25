@@ -5,7 +5,8 @@ set -eu
 cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-npm pack --silent --pack-destination "$work" >/dev/null
+node scripts/pack.mjs >/dev/null 2>&1
+cp release/alreadybuilt-*.tgz "$work"
 cat > "$work/ask.sh" <<'IN'
 { echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"t","version":"1"}}}'
   echo '{"jsonrpc":"2.0","method":"notifications/initialized"}'
