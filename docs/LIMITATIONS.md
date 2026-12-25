@@ -8,5 +8,4 @@ The limitations known in advance are in section 10.5 of the [specification](SPEC
   download third-party code (B, C and D) run.
 - **A run stopped by the time limit may have no token count.** The harness interrupts the run so that
   Claude Code can still report its totals, and kills it after 30 more seconds. A killed run has no totals and gets
-  `tokens_complete: false`. WP8 must decide how they are counted
-  before the preregistration.
+  `tokens_complete: false`. The analysis then adds up the requests in its log and estimates the output (D28).
