@@ -1,0 +1,116 @@
+{
+ "category": "ecommerce",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "rohanmistry231--ecommerce-project",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 80,
+   "loc": 6136,
+   "tokens": 89777
+  },
+  "requires": [
+   "node 20"
+  ],
+  "setup": [
+   "npm install --prefix Backend",
+   "npm ci --prefix Frontend --legacy-peer-deps"
+  ],
+  "build": null,
+  "run": "node Backend/index.js & npm start --prefix Frontend",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "BROWSER",
+   "CI"
+  ],
+  "config_files": [],
+  "source": "https://github.com/rohanmistry231/Ecommerce-Project",
+  "commit": "f2c9a37762ebef831421893e6d419773828589c6",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "bd4a2834bf4761c90e3e1dc28567c87853141f7be4933eb2e820e9aa4d022bfb"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 rohanmistry231",
+  "stars": 32,
+  "last_upstream_commit": "2026-03-23",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 7,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/@babel/traverse GHSA-67hx-6x53-jw92, npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/form-data GHSA-fjxv-7rqg-78g4, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a full-stack online shop (React frontend and Express/MongoDB backend) that can run locally with MongoDB.",
+  "category": "ecommerce",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:20-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "BROWSER",
+    "value": "none"
+   },
+   {
+    "name": "CI",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm install --prefix Backend",
+   "npm ci --prefix Frontend --legacy-peer-deps"
+  ],
+  "build": null,
+  "run": "node Backend/index.js & npm start --prefix Frontend",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/login",
+  "title": "React Redux App",
+  "elements": 6
+ },
+ "page_text": "Log in to your account\nEmail address\nPassword\nForgot password?\nLog in\n\nNot a member? Create an Account",
+ "attempts": 2,
+ "usage": {
+  "input": 16837,
+  "output": 1692,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05059
+ }
+}

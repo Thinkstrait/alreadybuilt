@@ -1,0 +1,171 @@
+{
+ "category": "asset-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "jonymaster--catalogit",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 369,
+   "loc": 48935,
+   "tokens": 717622
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --directory backend --locked",
+   "python -m uv pip install --python backend/.venv pytest",
+   "cd backend && .venv/bin/alembic upgrade head",
+   "npm --prefix frontend ci"
+  ],
+  "build": null,
+  "run": "(cd backend && . .venv/bin/activate && uvicorn app.main:app --port 8000) & sleep 15 && npm --prefix frontend run dev",
+  "test": "cd backend && .venv/bin/python -m pytest -q",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "JWT_SECRET",
+   "SCIM_TOKEN",
+   "ADMIN_DEFAULT_PASSWORD",
+   "ADMIN_EMAIL",
+   "SEED_SAMPLE_DATA",
+   "FRONTEND_URL",
+   "PUBLIC_BASE_URL",
+   "MINIO_ENDPOINT",
+   "MINIO_ACCESS_KEY",
+   "MINIO_SECRET_KEY",
+   "VITE_PROXY_TARGET"
+  ],
+  "config_files": [],
+  "source": "https://github.com/jonymaster/catalogIT",
+  "commit": "9e75be15bb3ce291ce86f62c58c831bbdb19c404",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4f1caa197746b4d023557603942506a10536d7d213904ef35c4bec10f3cabef3"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 CatalogIT",
+  "stars": 129,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete IT asset catalog web app (FastAPI and React) that runs with PostgreSQL, and only file attachments and external integrations need other services.",
+  "category": "asset-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql+asyncpg://app:app@localhost:5432/app"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-secret-test-secret-test-secret-test"
+   },
+   {
+    "name": "SCIM_TOKEN",
+    "value": "test"
+   },
+   {
+    "name": "ADMIN_DEFAULT_PASSWORD",
+    "value": "admindemo"
+   },
+   {
+    "name": "ADMIN_EMAIL",
+    "value": "admin@catalogit.local"
+   },
+   {
+    "name": "SEED_SAMPLE_DATA",
+    "value": "true"
+   },
+   {
+    "name": "FRONTEND_URL",
+    "value": "http://localhost:5173"
+   },
+   {
+    "name": "PUBLIC_BASE_URL",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "MINIO_ENDPOINT",
+    "value": "http://localhost:9000"
+   },
+   {
+    "name": "MINIO_ACCESS_KEY",
+    "value": "test"
+   },
+   {
+    "name": "MINIO_SECRET_KEY",
+    "value": "test"
+   },
+   {
+    "name": "VITE_PROXY_TARGET",
+    "value": "http://localhost:8000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --directory backend --locked",
+   "python -m uv pip install --python backend/.venv pytest",
+   "cd backend && .venv/bin/alembic upgrade head",
+   "npm --prefix frontend ci"
+  ],
+  "build": null,
+  "run": "(cd backend && . .venv/bin/activate && uvicorn app.main:app --port 8000) & sleep 15 && npm --prefix frontend run dev",
+  "test": "cd backend && .venv/bin/python -m pytest -q",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/login",
+  "title": "CatalogIT",
+  "elements": 5
+ },
+ "page_text": "IT Service & Hardware Management\n\nEmail\nPassword\nSign in",
+ "attempts": 2,
+ "usage": {
+  "input": 53187,
+  "output": 3774,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14411
+ }
+}

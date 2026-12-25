@@ -1,0 +1,107 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "mason-levyy--garmin-personal-mcp",
+  "backing_services": [],
+  "size": {
+   "files": 40,
+   "loc": 4836,
+   "tokens": 72817
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . 'pytest>=8'"
+  ],
+  "build": null,
+  "run": ".venv/bin/garmin-personal-mcp --help",
+  "test": ".venv/bin/python -m pytest",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [
+   {
+    "path": "list_tools.py",
+    "purpose": "A small MCP client that starts the server over stdio and prints the names of its tools."
+   }
+  ],
+  "source": "https://github.com/Mason-Levyy/garmin-personal-mcp",
+  "commit": "b5d6c2aa6347c99cb48ce4aee36ee0beac3c6b8e",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "91da3e97563da97b45d2c834146ad7c8d8138a9487007a4056261751ac8222ba"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Mason Levy",
+  "stars": 103,
+  "last_upstream_commit": "2026-12-25",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server for any MCP client, and it starts and lists its tools without a Garmin key, which is only needed to fetch data.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "list_tools.py",
+    "content": "import asyncio\n\nfrom mcp import ClientSession, StdioServerParameters\nfrom mcp.client.stdio import stdio_client\n\n\nasync def main():\n    server = StdioServerParameters(command=\".venv/bin/garmin-personal-mcp\")\n    async with stdio_client(server) as (read, write):\n        async with ClientSession(read, write) as session:\n            await session.initialize()\n            for tool in (await session.list_tools()).tools:\n                print(tool.name)\n\n\nasyncio.run(main())\n",
+    "purpose": "A small MCP client that starts the server over stdio and prints the names of its tools."
+   }
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . 'pytest>=8'"
+  ],
+  "build": null,
+  "run": ".venv/bin/garmin-personal-mcp --help",
+  "test": ".venv/bin/python -m pytest",
+  "example": ".venv/bin/python list_tools.py",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: garmin-personal-mcp [-h] [--check] [--http] [--host HOST] [--port PORT]\n                           [--allowed-host ALLOWED_HOST] [--version]\n                           [{serve,auth}]\n\nMCP server for the Garmin Connect Personal API (stdio by default).\n\npositional arguments:\n  {serve,auth}          serve (default) or auth to save your Garmin Personal\n                        API key\n\noptions:\n  -h, --help            show this help message and exit\n  --check               with auth: report whether the saved key works, without\n                        prompting\n  --http                serve over streamable HTTP instead of stdio\n  --host HOST           HTTP bind host (default 127.0.0.1)\n  --port PORT           HTTP port (default 8491)\n  --allowed-host ALLOWED_HOST\n                        extra Host header to accept over HTTP, e.g. a reverse\n                        proxy's hostname\n  --version             show program's version number and exit\n",
+  "example_output": "garmin_get_day\ngarmin_get_daily_summary\ngarmin_get_daily_summaries\ngarmin_get_steps\ngarmin_get_stress\ngarmin_get_hydration\ngarmin_get_body_battery\ngarmin_get_heart_rate\ngarmin_get_spo2\ngarmin_get_wellness_activities\ngarmin_get_sleep\ngarmin_get_sleep_summaries\ngarmin_get_hrv\ngarmin_get_hrv_summaries\ngarmin_get_weight\ngarmin_get_weight_goals\ngarmin_get_food_log\ngarmin_search_activities\ngarmin_get_activity_types\ngarmin_get_activity\ngarmin_get_activity_workouts\ngarmin_get_activity_laps\ngarmin_analyze_activity\ngarmin_download_activity\ngarmin_get_profile\ngarmin_get_heart_rate_zones\ngarmin_get_vo2_max\ngarmin_get_fitness_age\ngarmin_get_menstrual_cycle\ngarmin_get_menstrual_day\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 59989,
+  "output": 4194,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.16192
+ }
+}

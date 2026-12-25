@@ -1,0 +1,149 @@
+{
+ "category": "media-library",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "polonx--switchseerr",
+  "backing_services": [],
+  "size": {
+   "files": 76,
+   "loc": 6925,
+   "tokens": 110850
+  },
+  "requires": [
+   "gcc 14",
+   "apt autoconf automake cmake",
+   "apt extra-cmake-modules git",
+   "apt libcurl4-openssl-dev libdbus-1-dev",
+   "apt libegl1-mesa-dev libfmt-dev",
+   "apt libgl1-mesa-dev libgl1-mesa-dri",
+   "apt libglfw3-dev libglm-dev",
+   "apt libreadline-dev libssl-dev"
+  ],
+  "setup": [
+   "git clone --depth 1 --branch v3.0.4 --recurse-submodules --shallow-submodules https://github.com/xmake-io/xmake.git ~/xmake-src",
+   "cd ~/xmake-src && ./configure && make -j$(nproc) && make install PREFIX=$HOME/.local",
+   "~/.local/bin/xmake f -m release --yes"
+  ],
+  "build": "~/.local/bin/xmake --yes",
+  "run": "~/.local/bin/xmake run",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "XMAKE_MAIN_REPO",
+   "XMAKE_BINARY_REPO"
+  ],
+  "config_files": [],
+  "source": "https://github.com/PoloNX/Switchseerr",
+  "commit": "3542c71f40e88734490f47373188bf6f89f46d1c",
+  "main_language": "c++",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1"
+   }
+  ],
+  "copyright": null,
+  "stars": 34,
+  "last_upstream_commit": "2025-10-25",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Jellyseerr client with a Linux desktop build that can open its server setup window without any account.",
+  "category": "media-library",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "gcc:14-bookworm",
+  "packages": [
+   "git",
+   "cmake",
+   "ninja-build",
+   "meson",
+   "pkg-config",
+   "python3",
+   "unzip",
+   "p7zip-full",
+   "autoconf",
+   "automake",
+   "libtool",
+   "libreadline-dev",
+   "mesa-common-dev",
+   "libgl1-mesa-dev",
+   "libegl1-mesa-dev",
+   "libgl1-mesa-dri",
+   "libwayland-dev",
+   "libwayland-bin",
+   "wayland-protocols",
+   "extra-cmake-modules",
+   "libxkbcommon-dev",
+   "libx11-dev",
+   "libxrandr-dev",
+   "libxinerama-dev",
+   "libxcursor-dev",
+   "libxi-dev",
+   "libxext-dev",
+   "libdbus-1-dev",
+   "libcurl4-openssl-dev",
+   "libssl-dev",
+   "zlib1g-dev",
+   "libglfw3-dev",
+   "libglm-dev",
+   "libtinyxml2-dev",
+   "libfmt-dev",
+   "nlohmann-json3-dev",
+   "libwebp-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "XMAKE_MAIN_REPO",
+    "value": "https://github.com/xmake-io/xmake-repo.git"
+   },
+   {
+    "name": "XMAKE_BINARY_REPO",
+    "value": "https://github.com/xmake-mirror/build-artifacts.git"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "git clone --depth 1 --branch v3.0.4 --recurse-submodules --shallow-submodules https://github.com/xmake-io/xmake.git ~/xmake-src",
+   "cd ~/xmake-src && ./configure && make -j$(nproc) && make install PREFIX=$HOME/.local",
+   "~/.local/bin/xmake f -m release --yes"
+  ],
+  "build": "~/.local/bin/xmake --yes",
+  "run": "~/.local/bin/xmake run",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"Switchseerr\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 28340,
+  "output": 4257,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09925
+ }
+}

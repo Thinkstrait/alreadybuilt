@@ -1,0 +1,135 @@
+{
+ "category": "blog-cms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "gauthiernelkinsky--shipshipship",
+  "backing_services": [],
+  "size": {
+   "files": 97,
+   "loc": 21540,
+   "tokens": 317095
+  },
+  "requires": [
+   "go 1.25",
+   "node 22"
+  ],
+  "setup": [
+   "npm --prefix admin install",
+   "npm --prefix admin install --no-save @inlang/plugin-message-format@4 @inlang/plugin-m-function-matcher@2",
+   "go -C backend mod download"
+  ],
+  "build": "NODE_OPTIONS=\"--import $PWD/inlang-local-plugins.mjs\" npm --prefix admin run build && go -C backend build -o ../server .",
+  "run": "./server",
+  "test": null,
+  "port": 8080,
+  "open": "/admin",
+  "env_required": [
+   "ADMIN_USERNAME",
+   "ADMIN_PASSWORD",
+   "JWT_SECRET"
+  ],
+  "config_files": [
+   {
+    "path": "inlang-local-plugins.mjs",
+    "purpose": "Loads translation compiler plugins from node_modules instead of the CDN."
+   }
+  ],
+  "source": "https://github.com/GauthierNelkinsky/ShipShipShip",
+  "commit": "6024b5b0c7776c2d4a766e2484c9a5bd10c1d194",
+  "main_language": "svelte",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "469fab44cecc2833cea77e75f724fecfe94ca75c3e4daf2397c1ca09d1e65322"
+   }
+  ],
+  "copyright": null,
+  "stars": 303,
+  "last_upstream_commit": "2026-02-18",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 9,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: Go/github.com/gin-contrib/cors GHSA-869c-j7wc-8jqv, Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc",
+  "Runs scripts during installation: admin/package.json: prepare: svelte-kit sync || echo ''"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted changelog and roadmap app (Go, SQLite, SvelteKit admin) that needs no external account to start.",
+  "category": "blog-cms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "ADMIN_USERNAME",
+    "value": "admin"
+   },
+   {
+    "name": "ADMIN_PASSWORD",
+    "value": "test"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "inlang-local-plugins.mjs",
+    "content": "// Serves the inlang plugins that the translation compiler loads from cdn.jsdelivr.net\n// out of admin/node_modules, so the build only needs the npm registry.\nimport { existsSync, readFileSync } from 'node:fs';\n\nconst realFetch = globalThis.fetch;\nconst pattern = /^https:\\/\\/cdn\\.jsdelivr\\.net\\/npm\\/((?:@[^/]+\\/)?[^/@]+)(?:@[^/]+)?\\/(.+)$/;\n\nglobalThis.fetch = async (input, init) => {\n  const url = typeof input === 'string' ? input : (input.url ?? String(input));\n  const match = url.match(pattern);\n  if (match) {\n    const file = new URL(`./admin/node_modules/${match[1]}/${match[2]}`, import.meta.url);\n    if (existsSync(file)) {\n      return new Response(readFileSync(file, 'utf8'), {\n        status: 200,\n        headers: { 'content-type': 'text/javascript' }\n      });\n    }\n  }\n  return realFetch(input, init);\n};\n",
+    "purpose": "Loads translation compiler plugins from node_modules instead of the CDN."
+   }
+  ],
+  "setup": [
+   "npm --prefix admin install",
+   "npm --prefix admin install --no-save @inlang/plugin-message-format@4 @inlang/plugin-m-function-matcher@2",
+   "go -C backend mod download"
+  ],
+  "build": "NODE_OPTIONS=\"--import $PWD/inlang-local-plugins.mjs\" npm --prefix admin run build && go -C backend build -o ../server .",
+  "run": "./server",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/admin",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login",
+  "title": "Admin Login - Changelog",
+  "elements": 8
+ },
+ "page_text": "Admin Login\n\nEnter your credentials to access the admin panel\n\nUsername\nPassword\nSign In\n← Back to changelog\nAdmin Login - Changelog",
+ "attempts": 2,
+ "usage": {
+  "input": 45081,
+  "output": 6472,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15488
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "category": "snippet-pastebin",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ovidiuvio--relic",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 162,
+   "loc": 32676,
+   "tokens": 506718
+  },
+  "requires": [
+   "python 3.13",
+   "node 22",
+   "apt postgresql-client"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt honcho",
+   "python -m venv .moto",
+   ".moto/bin/pip install \"moto[server]\"",
+   "npm --prefix frontend ci"
+  ],
+  "build": null,
+  "run": ".venv/bin/honcho start",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "PIP_USER",
+   "DATABASE_URL",
+   "MINIO_ENDPOINT",
+   "MINIO_ACCESS_KEY",
+   "MINIO_SECRET_KEY",
+   "MINIO_BUCKET",
+   "MINIO_USE_SSL",
+   "BACKUP_ENABLED",
+   "BACKUP_ON_STARTUP",
+   "BACKUP_ON_SHUTDOWN"
+  ],
+  "config_files": [
+   {
+    "path": "Procfile",
+    "purpose": "Starts a local S3 emulator, the backend and the frontend together, replacing the Docker Compose setup."
+   }
+  ],
+  "source": "https://github.com/ovidiuvio/relic",
+  "commit": "c0059e418046ca16658c460935433a4e3eb11647",
+  "main_language": "svelte",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9b418389f140ec3a9eb05aaa63b59d221a65826313cb80c8a5d56c0038502231"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Ovidiu Ionescu",
+  "stars": 41,
+  "last_upstream_commit": "2026-09-25",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 7,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /api/v1/version 502, /api/v1/user/register 502, /api/v1/admin/check 502",
+  "The page loads files from fonts.googleapis.com, cdnjs.cloudflare.com",
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: PyPI/certifi GHSA-6q48-6c7w-9gw2, PyPI/pillow GHSA-332p-7hrc-92wf, PyPI/pillow GHSA-5x8w-8jj5-q52h, PyPI/pillow GHSA-8g5g-8vmr-9782"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted artifact-sharing web app, and its PostgreSQL and S3 storage can be provided locally, with the Moto S3 emulator standing in for MinIO.",
+  "category": "snippet-pastebin",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.13-bookworm",
+  "packages": [
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   },
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "MINIO_ENDPOINT",
+    "value": "http://localhost:9000"
+   },
+   {
+    "name": "MINIO_ACCESS_KEY",
+    "value": "test"
+   },
+   {
+    "name": "MINIO_SECRET_KEY",
+    "value": "test"
+   },
+   {
+    "name": "MINIO_BUCKET",
+    "value": "relics"
+   },
+   {
+    "name": "MINIO_USE_SSL",
+    "value": "false"
+   },
+   {
+    "name": "BACKUP_ENABLED",
+    "value": "false"
+   },
+   {
+    "name": "BACKUP_ON_STARTUP",
+    "value": "false"
+   },
+   {
+    "name": "BACKUP_ON_SHUTDOWN",
+    "value": "false"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "Procfile",
+    "content": "s3: .moto/bin/moto_server -H 127.0.0.1 -p 9000\nbackend: sleep 5 && PATH=\"$PWD/.venv/bin:$PATH\" bash backend/entrypoint.sh uvicorn backend.main:app --host 0.0.0.0 --port 8000\nfrontend: npm --prefix frontend run dev -- --host 0.0.0.0 --port 5173 --strictPort\n",
+    "purpose": "Starts a local S3 emulator, the backend and the frontend together, replacing the Docker Compose setup."
+   }
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt honcho",
+   "python -m venv .moto",
+   ".moto/bin/pip install \"moto[server]\"",
+   "npm --prefix frontend ci"
+  ],
+  "build": null,
+  "run": ".venv/bin/honcho start",
+  "test": ".venv/bin/python -m pytest",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com",
+   "cdnjs.cloudflare.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/v1/version 502",
+   "/api/v1/user/register 502",
+   "/api/v1/admin/check 502"
+  ],
+  "url": "http://localhost:5173/",
+  "title": "RelicBin Service",
+  "elements": 25
+ },
+ "page_text": "RELIC Bin\nunknown\nNew Relic\nRecent\nSpaces\nMy Relics\nBookmarks\nCreate New Relic\nEditor\nFiles\nCLI\nCurl\n0 CHARACTERS\nTitle\n\nA descriptive name for this relic\n\nType\nAuto-detect\n\nSyntax highlighting for the editor\n\nContent\nPublic\nPrivate\nRestricted\n12\n13\n14\n15\n16\n18\n20\nCustom...\n1\n// Paste your code here or drop files to upload as a relic...\nTags\n\nOptional tags to categorize this relic\n\nCreate Relic\nNever\n10m\n1h\n12h\n24h\n3d\n1w\n1mo\n1y\nSave Your Relic Key\n\nThis key is your identity. It proves ownership of your relics and cannot be recovered if lost. Save it now — you will not see it again.\n\nYour Key\nb3b36810d04ea5f38ed0cf5cf85e553b\nDownload\nCopy\nDownload or copy your key first",
+ "attempts": 2,
+ "usage": {
+  "input": 64896,
+  "output": 5110,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.18089
+ }
+}

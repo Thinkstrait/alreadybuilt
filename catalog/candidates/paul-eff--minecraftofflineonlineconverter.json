@@ -1,0 +1,123 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "paul-eff--minecraftofflineonlineconverter",
+  "backing_services": [],
+  "size": {
+   "files": 54,
+   "loc": 5070,
+   "tokens": 73114
+  },
+  "requires": [
+   "java 25"
+  ],
+  "setup": [],
+  "build": "./gradlew clean shadowJar --no-daemon",
+  "run": "java -jar build/libs/MinecraftOfflineOnlineConverter-26.2.jar --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "example-server/server.properties",
+    "purpose": "Sample Minecraft server settings for the example conversion"
+   },
+   {
+    "path": "example-server/usercache.json",
+    "purpose": "Sample player cache that maps the UUID to a name"
+   },
+   {
+    "path": "example-server/whitelist.json",
+    "purpose": "Sample file to convert to offline UUIDs"
+   },
+   {
+    "path": "example-server/world/playerdata/.keep",
+    "purpose": "Creates the sample world folder"
+   }
+  ],
+  "source": "https://github.com/paul-eff/MinecraftOfflineOnlineConverter",
+  "commit": "33412f0f3857dc3a8a5913d287c93b151f5ae91a",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "94f4b304e68d46418e05852dabadd0b92557d2fe714f9e8e9f6513577b2cc8f6"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Paul Ferlitz",
+  "stars": 68,
+  "last_upstream_commit": "2026-11-02",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Java command line tool that converts Minecraft server player data, and offline conversion needs no account or internet.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "eclipse-temurin:25-jdk",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "example-server/server.properties",
+    "content": "level-name=world\nonline-mode=true\n",
+    "purpose": "Sample Minecraft server settings for the example conversion"
+   },
+   {
+    "path": "example-server/usercache.json",
+    "content": "[{\"name\":\"Notch\",\"uuid\":\"069a79f4-44e9-4726-a5be-fca90e38aaf5\",\"expiresOn\":\"2030-01-01 00:00:00 +0000\"}]\n",
+    "purpose": "Sample player cache that maps the UUID to a name"
+   },
+   {
+    "path": "example-server/whitelist.json",
+    "content": "[{\"uuid\":\"069a79f4-44e9-4726-a5be-fca90e38aaf5\",\"name\":\"Notch\"}]\n",
+    "purpose": "Sample file to convert to offline UUIDs"
+   },
+   {
+    "path": "example-server/world/playerdata/.keep",
+    "content": "",
+    "purpose": "Creates the sample world folder"
+   }
+  ],
+  "setup": [],
+  "build": "./gradlew clean shadowJar --no-daemon",
+  "run": "java -jar build/libs/MinecraftOfflineOnlineConverter-26.2.jar --help",
+  "test": "./gradlew test --no-daemon --offline",
+  "example": "echo y | java -jar build/libs/MinecraftOfflineOnlineConverter-26.2.jar -offline -p example-server -customFile whitelist.json && cat example-server/whitelist.json",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: MinecraftOfflineOnlineConverter\n -copy <world-name>        Copy player data from the specified source\n                           world folder to the current world\n -customApiBaseUrl <url>   Set the API base URL, such as\n                           https://myskinserver.com. MOOC appends the\n                           Mojang path and player name or UUID\n -customFile <path>        Convert only this file. Takes an absolute path\n                           or relative to the working directory\n -customFolder <path>      Convert only the content of this custom folder.\n                           Takes an absolute path or relative to the\n                           working directory\n -h,--help                 Display help message\n -includeServerFiles       Also convert default server files. Requires\n                           -customFolder or -customFile\n -offline                  Convert server files to offline mode\n -online                   Convert server files to online mode\n -p,--path <arg>           Target server root folder (default: current\n                           terminal working directory)\n -properties <arg>         Edit server.properties using -properties\n                           key1=value1 key2=value2\n -retrieveNameUrl <url>    Full UUID to name endpoint URL (domain + path).\n                           Only the UUID is appended. Overrides\n                           -customApiBaseUrl\n -retrieveUUIDUrl <url>    Full name to UUID endpoint URL (domain + path).\n                           Only the player name is appended. Overrides\n                           -customApiBaseUrl\n -v                        Print version\n -verbose                  Enable verbose (debug) console output\n",
+  "example_output": "[20:11:07][INFO ] Starting MinecraftOfflineOnlineConverter Version 26.2\n[20:11:07][INFO ] Server folder set to: /work/app/example-server\n[20:11:07][INFO ] Conversion limited to file: /work/app/example-server/whitelist.json\n[20:11:07][INFO ] Detected server type: VANILLA\n[20:11:07][INFO ] Prefetched Notch -> b50ad385-829d-3141-a216-7e7d7539ba7f\n[20:11:07][INFO ] Prefetched 1 player profile(s) from usercache.\n[20:11:07][WARN ] WARNING! Read before proceeding:\n\nPlease confirm everything above was detected correctly.\nMake a backup of your server files before continuing.\nConversion will modify files in place and cannot be undone without a backup.\nOnly /work/app/example-server/whitelist.json will be converted. Other server files will not be changed.\n\nStart conversion? [y/N]: [20:11:07][INFO ] Conversion confirmed. Proceeding...\n[20:11:07][INFO ] Updated 1 default server file(s).\n[20:11:07][INFO ] Converting file: /work/app/example-server/whitelist.json\n[20:11:07][INFO ] Starting world conversion (ONLINE --> OFFLINE) on 1 files...\n[20:11:07][INFO ] Renamed 0 UUID file(s) & updated 0 file's content(s). Processed 0 relevant file(s).\n[{\"uuid\":\"b50ad385-829d-3141-a216-7e7d7539ba7f\",\"name\":\"Notch\"}]\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 26348,
+  "output": 3472,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08742
+ }
+}

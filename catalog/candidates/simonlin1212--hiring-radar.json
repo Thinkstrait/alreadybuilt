@@ -1,0 +1,89 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "simonlin1212--hiring-radar",
+  "backing_services": [],
+  "size": {
+   "files": 64,
+   "loc": 4629,
+   "tokens": 81957
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python hiring_radar.py --help",
+  "test": "python tests/smoke_test.py && python tests/test_offline.py",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/simonlin1212/Hiring-Radar",
+  "commit": "dae32964f9c3b7289a85eac8693225e5248e7c82",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "368a6d52391486ea171b30f52d687a6772cc6b48526f59e5b39c37f976f4af37"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Simon",
+  "stars": 42,
+  "last_upstream_commit": "2026-10-12",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "README.md is under CC-BY-SA-4.0"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line job search tool that starts without any account; only live job queries need internet access.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python hiring_radar.py --help",
+  "test": "python tests/smoke_test.py && python tests/test_offline.py",
+  "example": "python hiring_radar.py --list",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: hiring_radar.py [-h] [--version] [--keyword KEYWORD]\n                       [--recent-days RECENT_DAYS] [--limit LIMIT] [--jd]\n                       [--greenhouse GREENHOUSE] [--ashby ASHBY]\n                       [--lever LEVER] [--smartrecruiters SMARTRECRUITERS]\n                       [--recruitee RECRUITEE] [--breezy BREEZY]\n                       [--bamboohr BAMBOOHR] [--personio PERSONIO]\n                       [--workday WORKDAY] [--ats 系统 SLUG] [--board BOARD]\n                       [--country COUNTRY] [--max MAX] [--resume]\n                       [--no-dedupe] [--no-agency] [--local LOCAL]\n                       [--script SCRIPT] [--find 公司名] [--directory-update]\n                       [--no-directory] [--save] [--history [范围]] [--db DB]\n                       [--plugins PLUGINS] [--mcp] [--list] [--debug] [--json]\n                       [company]\n\n招聘雷达 — 读公司招聘系统和公开职位来源，输出统一字段的在招岗位\n\npositional arguments:\n  company\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n  --keyword KEYWORD     逗号分隔(OR)，过滤 标题/公司/部门/地点/JD/薪资\n  --recent-days RECENT_DAYS\n                        只看近 N 天发布的（无日期的保留）。按公司查默认不限；--board 默认 183，0=不限\n  --limit LIMIT         终端摘要显示条数(--json 不受限，出全量)\n  --jd                  Workday：逐岗补抓完整 JD/薪资(慢)。其他多数系统默认已含\n  --greenhouse GREENHOUSE\n  --ashby ASHBY\n  --lever LEVER\n  --smartrecruiters SMARTRECRUITERS\n                        SmartRecruiters 公司 slug\n  --recruitee RECRUITEE\n                        {slug}.recruitee.com\n  --breezy BREEZY       {slug}.breezy.hr\n  --bamboohr BAMBOOHR   {slug}.bamboohr.com\n  --personio PERSONIO   {slug}.jobs.personio.de\n  --workday WORKDAY     host,tenant,site\n  --ats 系统 SLUG         任意已支持的招聘系统，如 --ats teamtailor acme\n  --board BOARD         跨公司来源，逗号可多选：freehire,workable,remoteok,… 或 all（4\n                        个远程板）；--list 看全部\n  --country COUNTRY     国家码，逗号分隔，如 AU,NZ（用于 --board）\n  --max MAX             --board 每个来源最多拉多少条（默认 1000，0=不限）\n  --resume              --board 从上次中断处继续（同样的参数）\n  --no-dedupe           多个来源时不去重\n  --no-agency           去掉疑似中介/猎头发的职位\n  --local LOCAL         本地解析器(自建/中国招聘页)：parsers 注册名，如 bytedance\n  --script SCRIPT       临时本地解析脚本(PARSER_ROOT 内路径)，解释器按扩展名推断；首个关键词会作为参数传入\n  --find 公司名            在公司名录里查这家公司用哪个招聘系统\n  --directory-update    下载/更新公司名录（openroles 每晚更新，数万家公司）\n  --no-directory        按公司名查时不用名录，只按 v1 方式猜\n  --save                把结果存进本地存档(SQLite)，记首次/最近看到，可看环比\n  --history [范围]        看存档里的历次拉取和新增/下架\n  --db DB               存档路径（默认 ~/.hiring-radar/radar.db）\n  --plugins PLUGINS     私有插件目录（也可用环境变量 HIRING_RADAR_PLUGINS）\n  --mcp                 以 MCP 服务方式运行（stdio），给 Claude / Codex 等调用\n  --list                列出所有可查的来源和公司\n  --debug               打印被吞的异常和重试(排错用)\n  --json                出全量 JSON(含完整 JD/薪资/日期)\n",
+  "example_output": "== 按公司查：24 个招聘系统（给公司名先查名录，查不到再猜 8 个）==\n  greenhouse  ashby  lever  workday  smartrecruiters  recruitee  breezy  bamboohr  personio  workable  teamtailor  pinpointhq  rippling  jazzhr  manatal  hireology  zohorecruit  ultipro  jobvite  icims  applicantpro  isolvedhire  careerplug  pageup\n   内置公司：1x anthropic figure figureai nvidia openai scale scaleai\n   公司名录：未下载（--directory-update）\n== 跨公司来源 --board（逗号可多选；all = 4 个远程板）==\n  adzuna           Adzuna 多国聚合（需 ADZUNA_APP_ID/ADZUNA_APP_KEY，可按国家/关键词/近 N 天）  [服务端过滤: country/keyword/recent_days]\n  arbeitsagentur   德国联邦就业局 Jobbörse（全国，可按关键词/近 N 天，无 JD）  [服务端过滤: keyword]\n  freehire         freehire 聚合（225 个来源，可按国家/关键词/近 N 天，含完整 JD）  [服务端过滤: country/recent_days]\n  jobtech          瑞典公共就业服务 JobTech（全国，可按关键词/近 N 天，含完整 JD）  [服务端过滤: keyword/recent_days]\n  mycareersfuture  新加坡政府求职网 MyCareersFuture（全国，可按关键词，有薪资，无 JD）  [服务端过滤: keyword]\n  reed             Reed 英国（需 REED_API_KEY，可按关键词）  [服务端过滤: keyword]\n  remoteok         RemoteOK 远程岗  [服务端过滤: 无]\n  remotive         Remotive 远程岗  [服务端过滤: 无]\n  usajobs          USAJOBS 美国联邦政府（需 USAJOBS_API_KEY/USAJOBS_EMAIL，可按关键词/近 N 天）  [服务端过滤: keyword]\n  weworkremotely   WeWorkRemotely 远程岗  [服务端过滤: 无]\n  workable         Workable 全站搜索（跨公司，可按国家/关键词）  [服务端过滤: country/keyword]\n  workingnomads    WorkingNomads 远程岗  [服务端过滤: 无]\n== 中国/本地 --local：170 ==\n  01ai  3peak  agibot  aibee  aisphere  alpha2  anker  anta  autel  avatr  baai  babycare  baichuan  baidu  bambulab  bayer  bigo  biren  bjhumanoid  blacklake  bluefocus  bluepha  boe  boke  bole  boomingtech  bosch  breo  brightchip  bytedance  cambricon  carizon  carlsberg  chery  cider  coconutisland  dcar  dedao  desaysv  dianhun  didi  dolphindb  dreame  eastmoney  ecartech  ecarx  envision  ey  eyugame  flexiv  galbot  garena  geely  genki  gigaai  gstzy  guming  hesai  hete  highflyer  hithium  holomatic  hongshan  houmo  huahong  hypergryph  icleague  infinigence  insta360  ireader  jd  jinko  jiukun  joyson  juzibot  kengic  kingnet  kpmg  kurogame  leapmotor  leoao  leyuansu  li  lilith  lingjun  lizhi  lovegames  maimai  mammotion  manbang  marriott  mediastorm  meshy  metaapp  micateam  minimax  modelbest  molbreeding  momenta  moonshot  moonton  mthreads  nestle  netease  neuehct  ninebot  nio  oocl  pg  ponyai  prada  pwrd  qianli  robotera  saj  sanhua  sansongshu  sany  schneider  shangyou  sharpa  shein  shengqu  shengshu  shixiang  shiyue  shopee  sii  sina  sixie  smartmore  smoore  solax  spirit  stepfun  synland  tars  tecorigin  tencent  tesla-cn  threatbook  thundersoft  tianyan  trina  unitree  vast  volvo  voyah  wanji  wantai  wepie  westlake  x2robot  xdinc  xpeng  xtool  xunlei  yanfeng  yoka  yoozoo  yostar  zego  zeiss  zeron  zhihu  zhipu  zijin  zte  ztgame  zuoyebang\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 33699,
+  "output": 1649,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08388
+ }
+}

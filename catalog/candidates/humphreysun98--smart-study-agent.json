@@ -1,0 +1,111 @@
+{
+ "category": "learning-lms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "humphreysun98--smart-study-agent",
+  "backing_services": [],
+  "size": {
+   "files": 29,
+   "loc": 5216,
+   "tokens": 82033
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": ".venv/bin/streamlit run app.py --server.port 8501 --server.headless true",
+  "test": null,
+  "port": 8501,
+  "open": "/",
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/HumphreySun98/Smart-Study-Agent",
+  "commit": "1f0ab5c160f1aedfb25d6ecd7fa77fc53c8bcc78",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ca229b6dc7658c066d5c79f03bd2e2a0ce9624096fee3fbfbcd533ef70cc2b95"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Haofei Sun",
+  "stars": 52,
+  "last_upstream_commit": "2026-08-16",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 6,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from data.streamlit.io, fonts.googleapis.com",
+  "Packages with a critical vulnerability: PyPI/pillow GHSA-332p-7hrc-92wf, PyPI/pillow GHSA-3f63-hfp8-52jq, PyPI/pillow GHSA-5x8w-8jj5-q52h, PyPI/pillow GHSA-8g5g-8vmr-9782"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Streamlit study app that falls back to a built-in mock LLM, so it starts without any API key.",
+  "category": "learning-lms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": ".venv/bin/streamlit run app.py --server.port 8501 --server.headless true",
+  "test": null,
+  "example": null,
+  "port": 8501,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8501",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "data.streamlit.io",
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8501/",
+  "title": "SmartStudy Agent",
+  "elements": 20
+ },
+ "page_text": "Skip to main content\nkeyboard_double_arrow_left\n📚 SmartStudy\n\nAdaptive Learning Agent\n\nSelect Student\n\nName\n\nCreate\n\nMock Mode · Offline\n\nNavigate\n\n🏠 Dashboard\n\n📖 Study Session\n\n🔁 Spaced Review\n\n🃏 Anki Export\n\n🧠 Concept Graph\n\n📊 Progress History\n\n👥 Peer Comparison\n\n🎯 RL Policy\n\n🧪 Baseline Evaluation\n\n📋 Pilot Study\n\nDeploy\nADAPTIVE AI · POMDP · REINFORCEMENT LEARNING\nSmartStudy Agent\nAn adaptive AI tutor that learns how you learn. Upload any lecture — the agent extracts topics, plans a path, generates quizzes, and adapts every session using a closed-loop reasoning cycle.\n🧠\nPOMDP Belief State\nPersistent profile tracks every topic you've mastered or missed.\n🎯\nRL-Driven Decisions\nQ-learning + LinUCB bandit pick the action — not the LLM.\n🔄\nOPEAA Loop\nObserve → Plan → Act → Evaluate → Adapt. Five structured Claude calls.\n🚀\nDeployed & Free\nLive on Hugging Face with a zero-cost Kimi-K2 backend.\n👈 Get started — create or select a student in the sidebar.",
+ "attempts": 2,
+ "usage": {
+  "input": 22697,
+  "output": 1666,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06206
+ }
+}

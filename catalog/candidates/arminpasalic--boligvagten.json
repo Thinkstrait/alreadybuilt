@@ -1,0 +1,95 @@
+{
+ "category": "real-estate",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "arminpasalic--boligvagten",
+  "backing_services": [],
+  "size": {
+   "files": 37,
+   "loc": 5292,
+   "tokens": 99623
+  },
+  "requires": [
+   "python 3.13"
+  ],
+  "setup": [
+   "pip install -e \".[dev]\""
+  ],
+  "build": null,
+  "run": "python monitor.py",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PYTHONUNBUFFERED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/arminpasalic/boligvagten",
+  "commit": "956a151edcd68d795f4938396cc24a99714bdfe7",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "47a0baff88848a7758dd1fe3ea11c75507e93add25164b1f2f5e6570c469b34f"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Armin Pasalic",
+  "stars": 42,
+  "last_upstream_commit": "2026-10-02",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete housing listing watcher using only the Python standard library that starts without any account, although fetching listings and sending alerts needs internet.",
+  "category": "real-estate",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "python:3.13-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PYTHONUNBUFFERED",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -e \".[dev]\""
+  ],
+  "build": null,
+  "run": "python monitor.py",
+  "test": "python -m pytest -q",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "Welcome! Created /work/app/config.py from config.example.py — edit it to taste.\n\n(ntfy failed: <urlopen error [Errno -3] Temporary failure in name resolution>)\n\n\n\n================================================================\n\n  Get alerts on your phone (takes ~2 minutes)\n\n================================================================\n\n  Your private alert channel:\n\n\n\n      https://ntfy.sh/boligvagten-bjga5f283a\n\n\n\n  1. Install the free ntfy app:\n\n       iPhone:  https://apps.apple.com/app/ntfy/id1625396347\n\n       Android: https://play.google.com/store/apps/details?id=io.heckel.ntfy\n\n  2. In the app: tap + and subscribe to the topic:\n\n\n\n      boligvagten-bjga5f283a\n\n\n\n  3. Sending a test notification failed — check your connection,\n\n     then run:  python3 monitor.py --test-notify\n\n\n\n  No phone handy? The channel URL above also works in any browser.\n\n  Keep the topic secret — anyone who knows it can read your alerts.\n\n  It is saved in config.py under NTFY[\"topic\"].\n\n================================================================\n\n\n\nBoligvagten starting. Poll: randomized 30-60s. Sources: CEJ Udlejning, City Apartment, Boligportal, Kereby, Boligsiden (til salg). State: /work/app/seen_listings.json\n\nBoligvagten polls publicly available listing pages on your behalf, at a\n\nhuman-ish pace, for personal use. Respect the sites: keep polling intervals\n\nreasonable, don't run multiple aggressive instances, and check the terms of\n\nservice of the sites you enable. This project is not affiliated with any of\n\nthe listed sites.\n\n[2026-12-25T20:06:20] CEJ Udlejning: fetch failed — <urlopen error [Errno -3] Temporary failure in name resolution>\n\n[2026-12-25T20:06:20] City Apartment: fetch failed — <urlopen error [Errno -3] Temporary failure in name resolution>\n\n[2026-12-25T20:06:20] Boligportal: fetch failed — <urlopen error [Errno -3] Temporary failure in name resolution>\n\n[2026-12-25T20:06:20] Kereby: fetch failed — <urlopen error [Errno -3] Temporary failure in name resolution>\n\n[2026-12-25T20:06:20] Boligsiden (til salg): fetch failed — <urlopen error [Errno -3] Temporary failure in name resolution>\n\n[offline] all sources failed (streak=1). Backing off.\n\n[sleep] next check in 116.3s\n\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 27160,
+  "output": 2098,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0753
+ }
+}

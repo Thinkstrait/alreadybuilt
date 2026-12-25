@@ -1,0 +1,131 @@
+{
+ "category": "developer-tool",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "jasperapp--jasper",
+  "backing_services": [],
+  "size": {
+   "files": 212,
+   "loc": 20407,
+   "tokens": 281413
+  },
+  "requires": [
+   "node 22",
+   "apt build-essential libasound2",
+   "apt libatk-bridge2.0-0 libatk1.0-0",
+   "apt libcairo2 libcups2 libdrm2 libgbm1",
+   "apt libgtk-3-0 libnotify4 libnss3",
+   "apt libpango-1.0-0 libsecret-1-0",
+   "apt libxcomposite1 libxdamage1",
+   "apt libxkbcommon0 libxrandr2 libxss1"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build:dev",
+  "run": "npx electron . --no-sandbox --disable-gpu",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "ELECTRON_GET_USE_PROXY",
+   "ELECTRON_DISABLE_SANDBOX"
+  ],
+  "config_files": [],
+  "source": "https://github.com/jasperapp/jasper",
+  "commit": "a7cbefefaa79dd764099217a3946b8210423b0ed",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0a83ce418feb829350b6323b6105d4b43d1a491f063a7a9dc368849191167a50"
+   }
+  ],
+  "copyright": "Copyright (c) 2018 Ryo Maruyama",
+  "stars": 1327,
+  "last_upstream_commit": "2025-09-02",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/tar GHSA-23hp-3jrh-7fpw"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Jasper is a complete Electron desktop issue reader for GitHub that should open its setup window without an account; only reading issues needs a GitHub token.",
+  "category": "developer-tool",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "node:22-bookworm",
+  "packages": [
+   "libgtk-3-0",
+   "libnss3",
+   "libasound2",
+   "libgbm1",
+   "libxss1",
+   "libxtst6",
+   "libatk-bridge2.0-0",
+   "libatk1.0-0",
+   "libcups2",
+   "libdrm2",
+   "libxkbcommon0",
+   "libxcomposite1",
+   "libxdamage1",
+   "libxrandr2",
+   "libpango-1.0-0",
+   "libcairo2",
+   "libnotify4",
+   "libsecret-1-0",
+   "python3",
+   "build-essential"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ELECTRON_GET_USE_PROXY",
+    "value": "1"
+   },
+   {
+    "name": "ELECTRON_DISABLE_SANDBOX",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build:dev",
+  "run": "npx electron . --no-sandbox --disable-gpu",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"Jasper\"",
+   "\"Jasper\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 37962,
+  "output": 4222,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11815
+ }
+}
