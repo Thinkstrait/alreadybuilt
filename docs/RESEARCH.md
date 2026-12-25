@@ -1,11 +1,11 @@
 # Research
 
-This extends section 3 of the [specification](SPEC.md). Sources were read on 2026-12-24. It is not a systematic review.
+What exists already, and what studies say about the idea. Sources were read on 2026-12-24. It is not a systematic review.
 Similar work exists, so nothing here supports a claim to be the first.
 
 **How sources were read.** Pages were opened with a tool that answers questions about a page's text through a small model,
 so they were not read word for word. "Part" means that the tool did not reach the end of the text. Many papers are
-preprints. Check a number against its source before it goes into the report.
+preprints. Check a number against its source before you use it.
 
 ## Summary
 
@@ -14,9 +14,9 @@ preprints. Check a number against its source before it goes into the report.
    measuring the effect. The decision is D12 in [DECISIONS.md](DECISIONS.md).
 2. **No study was found that measures our main question**: tokens for complete applications that start from an existing
    open source application, compared with starting from nothing.
-3. **Two sources in section 3.1 support the idea less than the table there suggests.** RepoMaster's 95% saving is not a comparison
+3. **Two studies support the idea less than their headline numbers suggest.** RepoMaster's 95% saving is not a comparison
    with building from scratch. LEGO scored higher with its library but also cost more.
-4. **The planned benchmark is probably too small to confirm H3**, the limit of 5% overhead when nothing matches.
+4. **The planned benchmark is probably too small to confirm** the limit of 5% overhead when nothing matches.
 
 ## Similar tools
 
@@ -93,7 +93,7 @@ could not be opened or were not tried:
 | [Skills in realistic settings](https://arxiv.org/html/2604.04323v1) (part) | Claude loaded skills in about 62% of runs when good ones were available. That fell to 44% when it had to find them itself. Pass rates were 55.4% with forced skills, 40.1% when the agent had to find them and 35.4% without skills | Expect that the agent often does not use the tool. Report that rate | Figures for Claude only, one of three models |
 | [MCP tool descriptions](https://arxiv.org/html/2602.14878v1) (part) | Fuller descriptions raised success by 5.85 points and steps by 67.46% (medians) | Write short descriptions that say when to use the tool | Paired tests on one small model only |
 | [Tool preferences](https://arxiv.org/pdf/2505.18135v2) | Adding a claim such as "most effective" to a description raised use more than 7 times on some models | Our descriptions must not use such claims. That would be manipulation, and would distort the test | Mostly small models |
-| [Claude Code tool search](https://code.claude.com/docs/en/agent-sdk/tool-search) | MCP tool definitions are held back by default. The agent sees a summary and searches first, which costs one extra round trip | Explains the `ToolSearch` call seen in WP0 | Behavior can change between versions |
+| [Claude Code tool search](https://code.claude.com/docs/en/agent-sdk/tool-search) | MCP tool definitions are held back by default. The agent sees a summary and searches first, which costs one extra round trip | Explains the `ToolSearch` call seen in our first runs | Behavior can change between versions |
 
 ### Measuring applications and tokens
 
@@ -101,8 +101,8 @@ could not be opened or were not tried:
 | --- | --- | --- | --- |
 | [How Do AI Agents Spend Your Money](https://arxiv.org/pdf/2604.22750) (part) | The most expensive successful run of a task used about twice the tokens of the cheapest (median 2.03). Input is 97-99% of tokens | Repetitions are necessary. Report token types separately | Bug fixing, not new applications |
 | [Task specifications and token spend](https://arxiv.org/pdf/2608.25399) | Repeating an identical task gave a median geometric standard deviation of 1.34. A bare user story cost 29.7% more than a full specification | Used in the calculation below. Task texts must be identical in all arms | Five tasks, one model (Kimi K3) |
-| [app.build](https://arxiv.org/html/2509.03310v2) | About 923,000 input and 60,000 output tokens for one generated application. 22 of 30 were viable | Agrees with the 1 million tokens assumed in section 9.8. "It starts" is a weak test: some applications were placeholders | One stack, simple data applications |
-| [Zero2Repo](https://arxiv.org/html/2609.38269v3) | On 17 tasks, Claude Opus 5.5 in Claude Code used 180.6 million tokens, and Sonnet 5.5 used 67.1 million | On average 10.6 million and 3.9 million tokens a task, so 400 million for our 420 runs could be **far too low** | The paper does not say how cached tokens are counted. Tasks may be harder than ours |
+| [app.build](https://arxiv.org/html/2509.03310v2) | About 923,000 input and 60,000 output tokens for one generated application. 22 of 30 were viable | Agrees with the 1 million tokens that we assume for each run. "It starts" is a weak test: some applications were placeholders | One stack, simple data applications |
+| [Zero2Repo](https://arxiv.org/html/2609.38269v3) | On 17 tasks, Claude Opus 5.5 in Claude Code used 180.6 million tokens, and Sonnet 5.5 used 67.1 million | On average 10.6 million and 3.9 million tokens a task, so our estimate of 400 million for about 420 runs could be **far too low** | The paper does not say how cached tokens are counted. Tasks may be harder than ours |
 | [From Prompt to Product](https://arxiv.org/html/2512.18080) (part) | Automated page checks agreed with people on 88.2% of 288 applications | Simple automated checks are useful as a lower bound | Shallow checks. Funded by a company that also hosted the applications |
 | [WebDevJudge](https://arxiv.org/html/2510.18560v2) (part) | The best LLM judge agreed with the human label in about 70% of cases, human experts in about 84.6%. Judges favored one position | Keep tests as the main measure and judges as secondary. Randomize the order | Frontend only |
 
@@ -133,23 +133,15 @@ A gain of 25% on `close` tasks could be visible. **An overhead limit of 5% could
 best case. It would take
 about 40 repetitions. With 3, the measured overhead would exceed 5% in about 29% of cases even if the true overhead were zero. The formula is `exp(1.96 * ln(1.34) * sqrt(2 / repetitions) / sqrt(tasks)) - 1`.
 
-## Input for other work packages
+## What this means for the project
 
-These are recommendations. The package that does the work decides.
-
-- **WP3:** plan for many candidates that do not run. Test early how many do.
-- **WP5:**
-  - Decide whether our three tools should load at once (`alwaysLoad`) or be found through tool search, and measure both. The 600-token target for
-    definitions may matter less than the extra round trip.
-  - Copied projects can contain `CLAUDE.md`, `AGENTS.md`, skills, hooks or MCP settings that the user's agent would obey. Do not
-    copy them as active files, and say so in the response.
-  - Keep the skill short, and make no claims of superiority in tool descriptions.
-- **WP7:** between equally good matches, test preferring the smaller project.
-- **WP9, before the preregistration:**
-  - Replan H3. Either add repetitions for `none` tasks, or also measure directly the tokens spent on searching and on reading its
-    results, and say that the 5% limit itself may stay inconclusive.
-  - Use the pilot's own spread and token counts for the final numbers of tasks and runs.
-  - Arm D stands for the live-search tools above. The report should say so, because "better than no tool" is not enough when
-    free alternatives exist.
-- **WP11:** cite RepoMaster and LEGO only with the corrections above.
-- **WP12:** mention the similar tools fairly in the README, and check the name again because of `already-been-built`.
+- Many candidates will not run, so the pipeline needs far more candidates than the catalog has entries.
+- Copied projects can contain `CLAUDE.md`, `AGENTS.md`, skills, hooks or MCP settings that the user's agent would obey. They are not
+  copied, and the answer of `use_app` says so.
+- The skill and the tool descriptions stay short and make no claims of superiority.
+- Between equally good matches, preferring the smaller project is worth testing.
+- The 5% limit for requests without a match needs more repetitions, or a direct measurement of the tokens spent on searching. It may stay
+  inconclusive.
+- The pilot's own spread and token counts decide the final numbers of tasks and runs.
+- The condition in which the agent searches GitHub itself stands for the live-search tools above. "Better than no tool" is not enough when
+  free alternatives exist.

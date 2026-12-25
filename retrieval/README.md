@@ -1,7 +1,7 @@
 # Retrieval quality test
 
-Section 8 of the [specification](../docs/SPEC.md): does `search_apps` find a suitable application, and does it say so when there is none?
-Results are in [docs/STATE.md](../docs/STATE.md). The definitions below were written before any request existed.
+Does `search_apps` find a suitable application, and does it say so when there is none?
+Results will be added to this page. The definitions below were written before any request existed.
 
 ## Steps
 

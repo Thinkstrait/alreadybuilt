@@ -1,7 +1,7 @@
 # Contributing
 
-The project is in early development. Submitting applications to the catalog is not open yet. The planned flow is in
-section 12.3 of the [specification](docs/SPEC.md). Bug reports about the code are welcome as issues.
+The project is in early development. Submitting applications to the catalog is not open yet. Later, an
+issue form will take a repository address, and the same automatic checks will decide as for every other application. Bug reports about the code are welcome as issues.
 
 Contributions of code are accepted under [Apache-2.0](LICENSE).
 

@@ -1,4 +1,4 @@
-"""Retrieval quality test (section 8 of docs/SPEC.md). README.md in this folder has the definitions and the order of the steps.
+"""Retrieval quality test for search_apps. README.md in this folder has the definitions and the order of the steps.
 
     python3 retrieval/evaluate.py write                 write the requests, without any knowledge of the catalog
     python3 retrieval/evaluate.py query  --split dev    turn requests into search_apps calls, as an agent with the skill would

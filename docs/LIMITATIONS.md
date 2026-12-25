@@ -1,12 +1,22 @@
 # Limitations
 
-The limitations known in advance are in section 10.5 of the [specification](SPEC.md). Found since then:
+## Of the catalog
 
-- **The benchmark agent holds a real credential.** Claude Code needs its token inside the run's container, and the agent
-  runs without permission prompts, so code that it downloads could read the token. The harness removes the token from
-  saved output, but that does not stop code from sending it elsewhere. WP8 must limit this before the arms that
-  download third-party code (B, C and D) run.
-- **A run stopped by the time limit may have no token count.** The harness interrupts the run so that
-  Claude Code can still report its totals, and kills it after 30 more seconds. A killed run has no totals and gets
-  `tokens_complete: false`. WP8 must decide how they are counted
-  before the preregistration.
+- **Language models write and check the cards.** They can share the same mistakes. No person reviews the cards.
+- **"Works" is a narrow check.** The application started and its first page, output or window was looked at. It was not used beyond that.
+- **The selection is not neutral.** It has more small projects than GitHub as a whole, and none that needs Windows, special hardware or a private
+  account to start.
+- **The code is still a stranger's code.** Scans lower the risk and do not remove it.
+
+## Of the benchmark
+
+- **Language models write the requests and act as judges.** Tests that really run the applications reduce this bias but do not remove it.
+- **The model may already know popular open source projects** from its training, which can help it in every condition.
+- **Results apply only to the models and versions that were tested.**
+- **Applications are built in one go.** Long-term maintenance is not measured.
+- **External services and package versions change over time**, so a repetition can turn out differently.
+- **The benchmark is probably too small to confirm a limit of 5% extra cost when nothing matches.** The calculation is in [RESEARCH.md](RESEARCH.md).
+- **The agent holds a real credential.** Claude Code needs its token inside the run's container, so code that it downloads could read the token. The harness removes
+  the token from saved output, but that does not stop code from sending it elsewhere.
+- **A run stopped by the time limit may have no token count.** The harness interrupts the run so that Claude Code can still report its totals, and
+  kills it after 30 more seconds. A killed run has no totals and is marked with `tokens_complete: false`.

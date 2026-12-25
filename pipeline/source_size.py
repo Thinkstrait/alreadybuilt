@@ -1,4 +1,4 @@
-"""Measure the source code of a repository for the size field and the size rule in section 6.2 of the specification.
+"""Measure the source code of a repository for the size field and the size rule of the pipeline.
 
     python3 -I pipeline/source_size.py path/to/checkout
 

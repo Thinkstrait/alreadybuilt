@@ -1,16 +1,16 @@
-Collection pipeline: discover, filter, license, security, build and run (WP3), then describe and verify (WP4). See section 6 of the
-[specification](../docs/SPEC.md) and D15 in [DECISIONS.md](../docs/DECISIONS.md).
+Collection pipeline: discover, filter, license, security, build and run, then describe and verify. See
+[HOW-IT-WORKS.md](../docs/HOW-IT-WORKS.md) for an overview, and D19, D23 and D24 in [DECISIONS.md](../docs/DECISIONS.md) for the reasons.
 
 | File | Stage |
 | --- | --- |
 | `collect.py` | The command line, the state and the results. Start here |
-| `discover.py`, `search_terms.yml` | Search GitHub, filter by metadata, pick a varied set (6.1, 6.2) |
+| `discover.py`, `search_terms.yml` | Search GitHub, filter by metadata, pick a varied set |
 | `source_size.py` | The size rule and the `size` field |
-| `license_check.py` | Decide from ScanCode's findings (6.3) |
-| `security_check.py`, `rules/` | Decide from gitleaks, osv-scanner and semgrep, and look for text that attacks an agent (6.4) |
-| `recipe.py`, `prompts/`, `llm.py` | A model without tools writes the commands. They are checked before use (6.5) |
-| `sandbox.py`, `images/`, `run_app.py` | Install, start and check in isolated containers (6.5) |
-| `describe.py`, `code_view.py`, `prompts/` | Write the cards, audit them with another model, check a sample (6.6, 6.7). See below |
+| `license_check.py` | Decide from ScanCode's findings |
+| `security_check.py`, `rules/` | Decide from gitleaks, osv-scanner and semgrep, and look for text that attacks an agent |
+| `recipe.py`, `prompts/`, `llm.py` | A model without tools writes the commands. They are checked before use |
+| `sandbox.py`, `images/`, `run_app.py` | Install, start and check in isolated containers |
+| `describe.py`, `code_view.py`, `prompts/` | Write the cards, audit them with another model, check a sample. See below |
 | `entries.py`, `validate.py` | Read, write and check catalog entries. Use `load` and `dump`, not a YAML library directly |
 
 ## Run it
