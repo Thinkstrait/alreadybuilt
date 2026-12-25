@@ -1,0 +1,115 @@
+{
+ "category": "kanban",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "iamrishupatel--trello-clone",
+  "backing_services": [],
+  "size": {
+   "files": 119,
+   "loc": 6276,
+   "tokens": 73305
+  },
+  "requires": [
+   "node 18"
+  ],
+  "setup": [
+   "npx -y pnpm@8 install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "npm run dev -- --host 0.0.0.0",
+  "test": "npm run test:unit:once",
+  "port": 3000,
+  "open": "/landing",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": ".env.local",
+    "purpose": "Appwrite settings with placeholder values; replace with a real Appwrite project to use accounts and boards."
+   }
+  ],
+  "source": "https://github.com/iamrishupatel/trello-clone",
+  "commit": "df6437bc939e2780f500be4a3712b99aba454cfa",
+  "main_language": "svelte",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "38cf97e6750e716148894e320adcce59f9004f134d12251ca18f0a876f841be4"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Rishu Patel",
+  "stars": 40,
+  "last_upstream_commit": "2025-06-07",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from unpkg.com, cdn.quilljs.com, fonts.googleapis.com",
+  "Packages with a critical vulnerability: npm/form-data GHSA-fjxv-7rqg-78g4",
+  "Runs scripts during installation: package.json: prepare: husky install"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Kanban web app whose frontend and landing page start without Appwrite; accounts and boards need an Appwrite backend.",
+  "category": "kanban",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:18-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": ".env.local",
+    "content": "PUBLIC_APP_URL=http://localhost:3000\nPUBLIC_API_ENDPOINT=http://localhost:3000/v1\nPUBLIC_APP_PROJECT_ID=test\nPUBLIC_KRELLO_DB_ID=test\nPUBLIC_BOARDS_BUCKET_ID=test\nPUBLIC_TASKS_BUCKED_ID=test\nPUBLIC_PROFILE_PIC_BUCKET_ID=test\nPUBLIC_COMMENTS_COLLECTION_ID=test\nPUBLIC_LABELS_COLLECTION_ID=test\nPUBLIC_PRIORITY_COLLECTION_ID=test\nPUBLIC_STATUS_COLLECTION_ID=test\nPUBLIC_TASK_COLLECTION_ID=test\nPUBLIC_USER_COLLECTION_ID=test\nPUBLIC_BOARDS_COLLECTION_ID=test\n",
+    "purpose": "Appwrite settings with placeholder values; replace with a real Appwrite project to use accounts and boards."
+   }
+  ],
+  "setup": [
+   "npx -y pnpm@8 install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "npm run dev -- --host 0.0.0.0",
+  "test": "npm run test:unit:once",
+  "example": null,
+  "port": 3000,
+  "open": "/landing",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "unpkg.com",
+   "cdn.quilljs.com",
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 2,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/landing",
+  "title": "Krello the trello clone | By RLabs",
+  "elements": 27
+ },
+ "page_text": "Krello\nLog in\nIntroducing Krello - Your goto Project management app!\n\nSeamlessly collaborate, track tasks, and achieve goals effortlessly. Streamline workflow, save time, and take control of your projects. Experience the power of Krello now!\n\nGet started\nRead Blog →\nCutting-Edge Technologies: Powering the App's Development\nProject Management Made Simple.\n\nKey Features of Our Project Management Solution\n\n\n\nDrag and Drop Tasks\nTasks can be easily rearranged and organized by dragging and dropping them within the board, providing a convenient way to update task status.\n\n\nPublic and Private Boards\nPublic boards are accessible by all user whereas private boards are accessible to team members only.\n\n\nAnonymous Login\nExperience hassle-free access to the app with the option for anonymous login. Dive right into managing tasks and collaborating on projects without the need for an account.\n\n\nEnhanced Editing with Quill\nLeverage the power of Quill, a rich text editor, to create visually appealing a",
+ "attempts": 1,
+ "usage": {
+  "input": 13308,
+  "output": 1586,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04248
+ }
+}

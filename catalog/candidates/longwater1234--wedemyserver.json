@@ -1,0 +1,145 @@
+{
+ "category": "learning-lms",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "longwater1234--wedemyserver",
+  "backing_services": [
+   "mysql",
+   "redis"
+  ],
+  "size": {
+   "files": 81,
+   "loc": 3020,
+   "tokens": 50818
+  },
+  "requires": [
+   "maven 3",
+   "java 21"
+  ],
+  "setup": [],
+  "build": "mvn -B clean package -DskipTests",
+  "run": "java -jar target/*.jar",
+  "test": null,
+  "port": 9000,
+  "open": "/",
+  "env_required": [
+   "SPRING_DATASOURCE_URL",
+   "SPRING_DATASOURCE_USERNAME",
+   "SPRING_DATASOURCE_PASSWORD",
+   "MYSQL_PASSWORD",
+   "SPRING_JPA_HIBERNATE_DDL_AUTO",
+   "GOOGLE_CLIENT_ID",
+   "GOOGLE_CLIENT_SECRET",
+   "BT_MERCHANT_ID",
+   "BT_PUBLIC_KEY",
+   "BT_PRIVATE_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Longwater1234/WedemyServer",
+  "commit": "2a5afa44fc05f34f1d39b8e7dc1f59200eac692a",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "fda26ede223987003fb044d6dd2c0eeb1180d25e956838f9e5f0c23592319099"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 Davis Tibbz",
+  "stars": 37,
+  "last_upstream_commit": "2026-12-15",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 5,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Maven/org.apache.tomcat.embed:tomcat-embed-core GHSA-hjgg-fgrg-v37h, Maven/org.springframework.boot:spring-boot-security GHSA-qrf8-rpgm-gx6r, Maven/org.springframework:spring-webmvc GHSA-cqhh-73qg-8434, Maven/org.springframework:spring-webmvc GHSA-j9f9-w8pj-32f8"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete e-learning backend that starts with MySQL and Redis, and only Google login and Braintree payments need real accounts.",
+  "category": "learning-lms",
+  "app_type": "api",
+  "verify": "api",
+  "image": "maven:3-eclipse-temurin-21",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mysql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "SPRING_DATASOURCE_URL",
+    "value": "jdbc:mysql://localhost:3306/app?allowPublicKeyRetrieval=true&useSSL=false"
+   },
+   {
+    "name": "SPRING_DATASOURCE_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "MYSQL_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "SPRING_JPA_HIBERNATE_DDL_AUTO",
+    "value": "update"
+   },
+   {
+    "name": "GOOGLE_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "GOOGLE_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "BT_MERCHANT_ID",
+    "value": "test"
+   },
+   {
+    "name": "BT_PUBLIC_KEY",
+    "value": "test"
+   },
+   {
+    "name": "BT_PRIVATE_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [],
+  "build": "mvn -B clean package -DskipTests",
+  "run": "java -jar target/*.jar",
+  "test": null,
+  "example": null,
+  "port": 9000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:9000",
+  "status": 200,
+  "type": "text/html;charset=UTF-8"
+ },
+ "page_text": "<!doctype html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\"\n          content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"ie=edge\">\n    <link rel=\"icon\" href=\"favicon.ico\">\n    <title>Wedemy Backend</title>\n    <style>\n        body {\n            font-family: sans-serif;\n            text-align: center;\n        }\n    </style>\n</head>\n<body>\n<h2>Welcome to Wedemy Backend.</h2>\n<p>Nothing much to see here. Head to front page.</p>\n\n</body>\n</html>",
+ "attempts": 3,
+ "usage": {
+  "input": 42669,
+  "output": 7035,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15569
+ }
+}

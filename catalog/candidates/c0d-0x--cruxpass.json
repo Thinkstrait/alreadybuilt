@@ -1,0 +1,93 @@
+{
+ "category": "password-manager",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "c0d-0x--cruxpass",
+  "backing_services": [],
+  "size": {
+   "files": 17,
+   "loc": 7742,
+   "tokens": 127398
+  },
+  "requires": [
+   "gcc 14",
+   "debian packages libsodium-dev",
+   "debian packages libsqlcipher-dev",
+   "debian packages pkg-config"
+  ],
+  "setup": [
+   "mkdir -p bin .cruxpass"
+  ],
+  "build": "make",
+  "run": "./bin/cruxpass -l -r .cruxpass",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/c0d-0x/cruxpass",
+  "commit": "2ade90fd424e9dd722ffb08cfb97410139083830",
+  "main_language": "c",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3ab1fb659fa19acb621501df05d4c480574c9b6a292aa81c2f3f8e4ab006276a"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 c0d_0x",
+  "stars": 28,
+  "last_upstream_commit": "2026-11-07",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete terminal password manager that builds with sqlcipher and libsodium and runs offline on Linux.",
+  "category": "password-manager",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "gcc:14-trixie",
+  "packages": [
+   "pkg-config",
+   "libsqlcipher-dev",
+   "libsodium-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "mkdir -p bin .cruxpass"
+  ],
+  "build": "make",
+  "run": "./bin/cruxpass -l -r .cruxpass",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "Error: unable to open database file '.cruxpass/meta.db' \n\n=(BCreateanewloginpassword/secretforcruxpass.(B> Enter password: (B>timeout: the monitored command dumped core\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 8494,
+  "output": 1069,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02768
+ }
+}

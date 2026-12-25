@@ -1,0 +1,89 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "jlsookiki--secondhand-mcp",
+  "backing_services": [],
+  "size": {
+   "files": 92,
+   "loc": 12573,
+   "tokens": 219169
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/jlsookiki/secondhand-mcp",
+  "commit": "af0431575ba5cb9204e6435eb027bbf5c497a4ea",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241"
+   }
+  ],
+  "copyright": "Copyright (c) 2025",
+  "stars": 119,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "src/marketplaces/us-cities.ts is under CC-BY-4.0",
+  "Packages with a critical vulnerability: npm/basic-ftp GHSA-5rq4-664w-9x2c"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete MCP server that starts without any account; only eBay needs API keys and Depop needs Chrome.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "\n\n> secondhand-mcp@0.8.0 start\n\n> node dist/index.js\n\n\n\neBay marketplace enabled but EBAY_CLIENT_ID/EBAY_CLIENT_SECRET not set — skipping\n\nDepop marketplace enabled but Chrome/Chromium not found — skipping\n\nSecondhand MCP server started\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 12109,
+  "output": 842,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03264
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "category": "habit-tracking",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "kb019--sprout",
+  "backing_services": [],
+  "size": {
+   "files": 86,
+   "loc": 12299,
+   "tokens": 165960
+  },
+  "requires": [
+   "rust 1.97.0",
+   "debian packages tmux"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --locked",
+  "run": "tmux -u -S .tmux.sock new-session cargo run --locked",
+  "test": "cargo test --locked",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "RUSTUP_TOOLCHAIN",
+   "CARGO_HUSKY_DONT_INSTALL_HOOKS",
+   "TERM",
+   "LANG"
+  ],
+  "config_files": [],
+  "source": "https://github.com/kb019/sprout",
+  "commit": "5c7f2c9001d24036037f682c2d1b6681d0dc64d8",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685"
+   }
+  ],
+  "copyright": "Copyright (c) 2026",
+  "stars": 69,
+  "last_upstream_commit": "2026-09-30",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete terminal habit tracker with embedded SQLite; it needs a terminal that answers cursor position queries, which tmux provides.",
+  "category": "habit-tracking",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "rust:1.97.0-bookworm",
+  "packages": [
+   "tmux"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "RUSTUP_TOOLCHAIN",
+    "value": "1.97.0"
+   },
+   {
+    "name": "CARGO_HUSKY_DONT_INSTALL_HOOKS",
+    "value": "true"
+   },
+   {
+    "name": "TERM",
+    "value": "xterm-256color"
+   },
+   {
+    "name": "LANG",
+    "value": "C.UTF-8"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --locked",
+  "run": "tmux -u -S .tmux.sock new-session cargo run --locked",
+  "test": "cargo test --locked",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "                              (B      │ │                                    ││   Heatmap            │ │                                                      │ │                                    ││   Stats              │ │                                                      │ │                                    ││   Settings           │ │                                                      │ │                                    ││                      │ │                                                      │ │                                    │(B└──────────────────────┘ │                                                      │ │                                    │                         └──────────────────────────────────────────────────────┘ │                                    │┌ summary ─────────────┐ ┌ best streaks ──(B──────────────────────────────────────┐ │                                    ││                      │ │                                                      │ │                                    ││ TODAY                │ │  No best streaks yet                                 │ │                                    ││ 0/0 done(B    0%       │ │                                                      │ └────────────────────────────────────┘│                      │ │                                                      │                                       │ ░░░░░░░░░░░░░░░░(B     │ │                                                      │ ┌ top streaks ───────────────────────┐│                      │ │                                                      │ │                                    ││ ACTIVE BEST STREAK   │ │                                                      │ │  No streaks yet                    ││ 🔥 0 days            │ │                                                      │ │                                    ││                      │ │                                                      │ │        (B                            ││ Habits tracked       │ │                                                      │ │                                    ││ 0                    │ │                                                      │ │                                    ││                      │(B │                                                      │ │                                    │└──────────────────────┘ └──────────────────────────────────────────────────────┘ └────────────────────────────────────┘                                                                                                                        ────────────────────────────(B──────────────────────────────────────────────────────────────────────────────────────────── tab(B switch   shift+tab(B prev pane   q/esc(B quit   ↑↓/jk(B navigate menu                                                    (B[0] 0:target/debug/sprout*                                                                \"3261e2766e1b\" 06:03 25-Dec-26(B(B>[terminated]\n\n"
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 30500,
+  "output": 3710,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0981
+ }
+}

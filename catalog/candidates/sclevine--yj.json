@@ -1,0 +1,87 @@
+{
+ "category": "file-converter",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "sclevine--yj",
+  "backing_services": [],
+  "size": {
+   "files": 19,
+   "loc": 1357,
+   "tokens": 12636
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o yj .",
+  "run": "./yj -h",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/sclevine/yj",
+  "commit": "562c8aec6fb4d25626f38eae0c1f1374e54faa57",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c481f4dc271d0a57a79a104b93dda635ee6cc1eaa48f3ea0a61fa9ae0dd1add0"
+   }
+  ],
+  "copyright": "Copyright 2018 Stephen C. Levine",
+  "stars": 1058,
+  "last_upstream_commit": "2026-05-15",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "yj is a self-contained command line converter between YAML, TOML, JSON and HCL that needs no external services.",
+  "category": "file-converter",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o yj .",
+  "run": "./yj -h",
+  "test": "go test ./...",
+  "example": "./yj -yj -i < testdata/case2_in.yml",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: ./yj [-][ytjcrneikhv]\n\nConvert between YAML, TOML, JSON, and HCL.\nPreserves map order.\n\n-x[x]  Convert using stdin. Valid options:\n          -yj, -y = YAML to JSON (default)\n          -yy     = YAML to YAML\n          -yt     = YAML to TOML\n          -yc     = YAML to HCL\n          -tj, -t = TOML to JSON\n          -ty     = TOML to YAML\n          -tt     = TOML to TOML\n          -tc     = TOML to HCL\n          -jj     = JSON to JSON\n          -jy, -r = JSON to YAML\n          -jt     = JSON to TOML\n          -jc     = JSON to HCL\n          -cy     = HCL to YAML\n          -ct     = HCL to TOML\n          -cj, -c = HCL to JSON\n          -cc     = HCL to HCL\n-n     Do not covert inf, -inf, and NaN to/from strings (YAML or TOML only)\n-e     Escape HTML (JSON out only)\n-i     Indent output (JSON or TOML out only)\n-k     Attempt to parse keys as objects or numeric types (YAML out only)\n-h     Show this help message\n-v     Show version\n\n",
+  "example_output": "{\n  \"0\": 0,\n  \"1\": 1,\n  \"1.1\": 1.1,\n  \"\\\"key\\\"\": \"\\\"value\\\"\",\n  \"<\": \">\",\n  \"{\\\"<\\\":\\\">\\\"}\": \">\",\n  \"{\\\"key\\\":\\\"value\\\"}\": \"value\",\n  \"Infinity\": \"Infinity\",\n  \"-Infinity\": \"-Infinity\",\n  \"NaN\": \"NaN\",\n  \"{\\\"Infinity\\\":\\\"Infinity\\\"}\": \"Infinity\",\n  \"{\\\"-Infinity\\\":\\\"-Infinity\\\"}\": \"-Infinity\",\n  \"{\\\"NaN\\\":\\\"NaN\\\"}\": \"NaN\",\n  \"key-null\": null,\n  \"key-obj-list\": [\n    {\n      \"key-string\": \"value-string\",\n      \"key-number\": 2\n    }\n  ],\n  \"key-number-list\": [\n    0,\n    1,\n    1,\n    1.1\n  ],\n  \"key-string-list\": [\n    \"a\",\n    \"b\"\n  ]\n}\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 6548,
+  "output": 607,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.01917
+ }
+}

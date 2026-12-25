@@ -1,0 +1,104 @@
+{
+ "category": "database-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "chungquantin--edma",
+  "backing_services": [],
+  "size": {
+   "files": 113,
+   "loc": 6716,
+   "tokens": 69291
+  },
+  "requires": [
+   "rust 1",
+   "debian packages clang cmake libclang-dev"
+  ],
+  "setup": [
+   "cargo fetch"
+  ],
+  "build": "cargo build -p edma",
+  "run": "cargo run -p edma -- --config-path edma-config.json",
+  "test": "cargo test -p edma_storage --no-default-features --features kv-redb,kv-sled,test-suite",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "edma-config.json",
+    "purpose": "EDMA configuration listing a local sled database and a sample byte template."
+   }
+  ],
+  "source": "https://github.com/chungquantin/edma",
+  "commit": "7a8ddb37da55c756b0d3cc42f087a7298120dd71",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "be4b46dd31429abd6f0a51d53d320737743c8cd232ed58b4f4f77dfc352fd816"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 Nomadic Engineer",
+  "stars": 211,
+  "last_upstream_commit": "2026-11-15",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 5,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/@babel/traverse GHSA-67hx-6x53-jw92, npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/fast-xml-parser GHSA-m7jm-9gc2-mpf2, npm/immutable GHSA-wf6x-7x77-mvgw"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "EDMA is a terminal UI for managing embedded key-value databases, and it runs locally with no external services.",
+  "category": "database-tool",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "rust:1-bookworm",
+  "packages": [
+   "clang",
+   "libclang-dev",
+   "cmake"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "edma-config.json",
+    "content": "{\n  \"databases\": [\n    { \"name\": \"sled\", \"path\": \"./data/sled\" }\n  ],\n  \"templates\": [\n    {\n      \"name\": \"Custom layout\",\n      \"layouts\": [\n        { \"name\": \"name\", \"from\": 0, \"to\": 5, \"variant\": \"String\" },\n        { \"name\": \"id\", \"from\": 5, \"to\": 10, \"variant\": \"Int64\" }\n      ]\n    }\n  ]\n}\n",
+    "purpose": "EDMA configuration listing a local sled database and a sample byte template."
+   }
+  ],
+  "setup": [
+   "cargo fetch"
+  ],
+  "build": "cargo build -p edma",
+  "run": "cargo run -p edma -- --config-path edma-config.json",
+  "test": "cargo test -p edma_storage --no-default-features --features kv-redb,kv-sled,test-suite",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "│       █████╗  ██║  ██║██╔████╔██║███████║                                                                            ││       ██╔══╝  ██║  ██║██║╚██╔╝██║██╔══██║     ## [0.1.0-beta.5] - 2023-01-25                                         ││       ███████╗██████╔╝██║ ╚═╝ ██║██║  ██║                                                                            ││       ╚══════╝╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝     ### Added                                                              ││    >---------------------------------------<                                                                         ││      Embedded Databases Management for All    -   Migrate from fixed column family design to TagBucket datastructure ││                                               -   Allows more databases to be integrated into EDMA using TagBucket   ││                Built by @nomadiz              -   Supported tags: `tree` (for Sled), `column_family` (for RocksDB)   ││                                               -   Add Sled integration: Allows iterate and view database item stored ││                                               globally and stored in a tree using command                            ││                                               `TREE=<tree_name_goes_here>`                                           ││                                                                                                                      ││                                               ## [0.1.0-beta.4] - 2022-12-13                                         ││                                                                                                                      ││                                               ### Added                                                              ││                                                                                                                      ││                                               -   Support PREFIX and SUFFIX iteration                                ││                                                                                                                      ││                                               ## [0.1.0-beta.3] - 2022-12-09                                         ││                                                                                                                      ││                                               ### Added                                                              ││                                                                                                                      ││                                               -   General navigation improvements                                    ││                                                                                                                      │╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 15539,
+  "output": 1470,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04578
+ }
+}

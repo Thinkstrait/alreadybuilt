@@ -1,0 +1,119 @@
+{
+ "category": "personal-finance",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "tiehfood--thrifty",
+  "backing_services": [],
+  "size": {
+   "files": 25,
+   "loc": 2391,
+   "tokens": 35719
+  },
+  "requires": [
+   "go 1.26",
+   "node 22"
+  ],
+  "setup": [
+   "cd api && go mod download",
+   "cd ui && npm install"
+  ],
+  "build": "cd api && go build -o thrifty .",
+  "run": "(cd api && ./thrifty) & cd ui && npm run dev -- --config vite.proxy.config.ts --port 5173 --strictPort",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "SQLITE_DB_PATH"
+  ],
+  "config_files": [
+   {
+    "path": "ui/vite.proxy.config.ts",
+    "purpose": "Lets the Vite dev server forward /api and /swagger to the Go API without changing source code."
+   }
+  ],
+  "source": "https://github.com/tiehfood/thrifty",
+  "commit": "a9ebb2c67bbc448026ed1b31353a1b0e729c48ea",
+  "main_language": "go",
+  "license": "BSD-2-Clause",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b04137ec579311fb546ce2c953da4e9762b3ce66917aea6784a54c50c1fb0eba"
+   }
+  ],
+  "copyright": "Copyright (c) 2025, tiehfood",
+  "stars": 109,
+  "last_upstream_commit": "2026-04-03",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 7,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc, Go/golang.org/x/crypto GHSA-jppx-rxg9-jmrx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete income and expense web app with a Go API using SQLite and a SvelteKit UI, needing no external accounts.",
+  "category": "personal-finance",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "SQLITE_DB_PATH",
+    "value": "thrifty.sqlite"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "ui/vite.proxy.config.ts",
+    "content": "import { defineConfig, mergeConfig } from 'vite';\nimport base from './vite.config';\n\n// Forwards API requests to the Go server, as the reverse proxy does in docker compose.\nexport default mergeConfig(base, defineConfig({\n\tserver: {\n\t\tproxy: {\n\t\t\t'/api': 'http://localhost:8080',\n\t\t\t'/swagger': 'http://localhost:8080'\n\t\t}\n\t}\n}));\n",
+    "purpose": "Lets the Vite dev server forward /api and /swagger to the Go API without changing source code."
+   }
+  ],
+  "setup": [
+   "cd api && go mod download",
+   "cd ui && npm install"
+  ],
+  "build": "cd api && go build -o thrifty .",
+  "run": "(cd api && ./thrifty) & cd ui && npm run dev -- --config vite.proxy.config.ts --port 5173 --strictPort",
+  "test": null,
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/",
+  "title": "Thrifty",
+  "elements": 7
+ },
+ "page_text": "Thrifty\nEdit\n\nTotal\n\n© 2026 tiehfood | All Rights Reserved | \ndev",
+ "attempts": 2,
+ "usage": {
+  "input": 27424,
+  "output": 4086,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09571
+ }
+}

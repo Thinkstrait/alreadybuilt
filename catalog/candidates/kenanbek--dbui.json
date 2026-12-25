@@ -1,0 +1,86 @@
+{
+ "category": "database-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "kenanbek--dbui",
+  "backing_services": [],
+  "size": {
+   "files": 20,
+   "loc": 2155,
+   "tokens": 25066
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o dbui .",
+  "run": "./dbui -dsn internal/sqlite/testdata/chinook.db -type sqlite",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/KenanBek/dbui",
+  "commit": "74c3a80204a7d7eaf29d6682c459ee0596bc83ff",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 218,
+  "last_upstream_commit": "2026-07-29",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete terminal database client that runs offline against the bundled SQLite sample database.",
+  "category": "database-tool",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o dbui .",
+  "run": "./dbui -dsn internal/sqlite/testdata/chinook.db -type sqlite",
+  "test": "go test ./...",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "                                                   (B││(B                                      (B││(B                                                                              (B││(B                                      (B││(B                                                                              (B││(B                                      (B│└──────────────────────────────────────────────────────────────────────────────┘│(B                                      (B│┌───────────────────────────────Query [ Ctrl-Q ]───────────────────────────────┐│(B                                      (B││(B                                                                              (B│└──────────────────────────────────────┘└──────────────────────────────────────────────────────────────────────────────┘(B                           (BNavigate [ Tab / Shift-Tab ] · Focus [ Ctrl-F ] · Exit [ Ctrl-C ] (B                                                               (B Tables specific: Describe [ e ] · Preview [ p ](B                                    (B╔══════════(BSources [ Ctrl-A ](B══════════╗(B┌──────────────────────────────Preview [ Ctrl-E ]──────────────────────────────┐(B║(Bcustom(B║(B││(B║(Bsqlite(B║(B││(B║║(B││(B║║(B││(B║║(B││(B║║(B││(B║║(B││(B║║(B││(B║║(B││(B║║(B││(B╚══════════════════════════════════════╝(B││┌──────────Schemas [ Ctrl-S ]──────────┐│││(Bmain(B│││││││││││││││││││││││││││││││││││││││││││└──────────────────────────────────────┘││┌───────────Tables [ Ctrl-D ]──────────┐│││(Balbums(B││││sqlite_sequence││││artists││││customers││││employees││││genres││││invoices││││invoice_items││││media_types│└──────────────────────────────────────────────────────────────────────────────┘│playlists│┌───────────────────────────────Query [ Ctrl-Q ]───────────────────────────────┐│playlist_track│││└──────────────────────────────────────┘└──────────────────────────────────────────────────────────────────────────────┘(BNavigate[Tab/Shift-Tab]·Focus[Ctrl-F]·Exit[Ctrl-C]Tablesspecific:Describe[e]·Preview[p](B╔══════════(BSources [ Ctrl-A ](B══════════╗(B┌──────────────────────────────Preview [ Ctrl-E ]──────────────────────────────┐(B║(Bcustom(B║(B││(B║(Bsqlite(B║(B││(B║║(B││(B║║(B││(B║║(B││(B║║(B││(B║║(B││(B║║(B││(B║║(B││(B║║(B││(B╚══════════════════════════════════════╝(B││┌──────────Schemas [ Ctrl-S ]──────────┐│││(Bmain(B│││││││││││││││││││││││││││││││││││││││││││└──────────────────────────────────────┘││┌───────────Tables [ Ctrl-D ]──────────┐│││(Balbums(B││││sqlite_sequence││││artists││││customers││││employees││││genres││││invoices││││invoice_items││││media_types│└──────────────────────────────────────────────────────────────────────────────┘│playlists│┌───────────────────────────────Query [ Ctrl-Q ]───────────────────────────────┐│playlist_track│││└──────────────────────────────────────┘└──────────────────────────────────────────────────────────────────────────────┘(BNavigate[Tab/Shift-Tab]·Focus[Ctrl-F]·Exit[Ctrl-C]Tablesspecific:Describe[e]·Preview[p]"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 12581,
+  "output": 914,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0343
+ }
+}

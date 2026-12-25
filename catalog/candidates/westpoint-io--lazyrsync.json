@@ -1,0 +1,101 @@
+{
+ "category": "backup-sync",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "westpoint-io--lazyrsync",
+  "backing_services": [],
+  "size": {
+   "files": 33,
+   "loc": 9445,
+   "tokens": 118114
+  },
+  "requires": [
+   "rust 1.94.1",
+   "debian packages rsync"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --locked",
+  "run": "cargo run --locked",
+  "test": "cargo test --locked",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "RUSTUP_TOOLCHAIN",
+   "CARGO_HOME"
+  ],
+  "config_files": [],
+  "source": "https://github.com/westpoint-io/lazyrsync",
+  "commit": "50f98b9fbc9ce53f95a90b32007b1daf98af89a2",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d5f42f4a131789a11fd12133dda988199ef9f49bc10180761a72921937219d48"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Luis Ortiz",
+  "stars": 1024,
+  "last_upstream_commit": "2026-10-22",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A terminal UI for rsync that runs locally and needs only the system rsync.",
+  "category": "backup-sync",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "rust:1.94.1-bookworm",
+  "packages": [
+   "rsync"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "RUSTUP_TOOLCHAIN",
+    "value": "1.94.1"
+   },
+   {
+    "name": "CARGO_HOME",
+    "value": ".cargo-home"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --locked",
+  "run": "cargo run --locked",
+  "test": "cargo test --locked",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\n\n     Running `target/debug/lazyrsync`\n\n╭[1] Runs────────────────────────╮╭[0] Status───────────────────────────────────────────────────────────────────────── ╮│Norunsyet│││╰────────────────────────────────╯││╭[2] Tasks-Profiles────────────╮│││││││││││┌ ─ ─ ─ ─ ─ ┐││││╎           ╎││││╎     +     ╎││││╎           ╎││││└ ─ ─ ─ ─ ─ ┘││││││││Add your first task││┌ ─ ─ ─ ─ ─ ┐││││╎           ╎││││╎     +     ╎││││╎           ╎│╰─────────────────────────1 of 1 ╯│└ ─ ─ ─ ─ ─ ┘│╭[3] Flags───────────────────────╮│││—││Add your first task│││││││││││││││││││││││││││││││││││││││││││││╰────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────╯╭[4] Filters─────────────────────╮╭Command log─────────────────────────────────────────────────────────────────────────╮│—││Noactivityyet│││││││││││││││││││││╰────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────╯Quick: t │ Select: ␣ │ Run: r │ All: R │ Preview: p │ Edit: e │ SSH: s │ Add: a │ Del: d │ Filter: / │lazyrsync0.4.0"
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 38265,
+  "output": 3560,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11213
+ }
+}

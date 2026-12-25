@@ -104,7 +104,7 @@ def dockerfile(image, packages, php_extensions, node, desktop):
                   "ln -sf ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx"]
     if node or family == "node":
         lines.append("RUN corepack --version >/dev/null 2>&1 || npm install -g --force corepack; corepack enable")
-    lines.append(f"RUN useradd --uid {USER} --home-dir {HOME} --no-create-home --shell /bin/bash app")
+    lines.append(f"RUN useradd --uid {USER} --home-dir {HOME} --no-create-home --shell /bin/bash sandbox")  # .NET images already have a user "app"
     if family.startswith("ghcr.io/cirruslabs/"):  # these SDKs write into their own folder
         lines.append(f"RUN for dir in /sdks /opt/android-sdk-linux; do [ ! -d $dir ] || chown -R {USER} $dir; done")
     return "\n".join(lines) + "\n"

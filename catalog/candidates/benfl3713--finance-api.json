@@ -1,0 +1,114 @@
+{
+ "category": "personal-finance",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "benfl3713--finance-api",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 86,
+   "loc": 4932,
+   "tokens": 74974
+  },
+  "requires": [
+   "dotnet sdk 3.1"
+  ],
+  "setup": [
+   "dotnet restore src/FinanceAPI/FinanceAPI.sln"
+  ],
+  "build": "dotnet build src/FinanceAPI/FinanceAPI.sln --no-restore",
+  "run": "cd src/FinanceAPI/FinanceAPI && dotnet run --no-build --no-launch-profile",
+  "test": "dotnet test src/FinanceAPI/FinanceAPI.sln --no-restore",
+  "port": 5000,
+  "open": "/swagger/v1/swagger.json",
+  "env_required": [
+   "MongoDB_ConnectionString",
+   "ASPNETCORE_URLS",
+   "ASPNETCORE_ENVIRONMENT",
+   "DOTNET_CLI_TELEMETRY_OPTOUT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/benfl3713/finance-api",
+  "commit": "d99cd3fe6dad0d68d6853462c45b251c6a23edea",
+  "main_language": "c#",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 48,
+  "last_upstream_commit": "2025-10-03",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A personal finance REST API backed by MongoDB; bank sync needs a TrueLayer account, but the rest starts without it.",
+  "category": "personal-finance",
+  "app_type": "api",
+  "verify": "api",
+  "image": "mcr.microsoft.com/dotnet/sdk:3.1",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "MongoDB_ConnectionString",
+    "value": "mongodb://localhost:27017"
+   },
+   {
+    "name": "ASPNETCORE_URLS",
+    "value": "http://localhost:5000"
+   },
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   },
+   {
+    "name": "DOTNET_CLI_TELEMETRY_OPTOUT",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore src/FinanceAPI/FinanceAPI.sln"
+  ],
+  "build": "dotnet build src/FinanceAPI/FinanceAPI.sln --no-restore",
+  "run": "cd src/FinanceAPI/FinanceAPI && dotnet run --no-build --no-launch-profile",
+  "test": "dotnet test src/FinanceAPI/FinanceAPI.sln --no-restore",
+  "example": null,
+  "port": 5000,
+  "open": "/swagger/v1/swagger.json",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5000",
+  "status": 200,
+  "type": "application/json;charset=utf-8"
+ },
+ "page_text": "{\n  \"openapi\": \"3.0.1\",\n  \"info\": {\n    \"title\": \"Finance API\",\n    \"description\": \"💲💰 Personal Finance Manager API\"\n  },\n  \"paths\": {\n    \"/api/account\": {\n      \"get\": {\n        \"tags\": [\n          \"Account\"\n        ],\n        \"responses\": {\n          \"200\": {\n            \"description\": \"Success\",\n            \"content\": {\n              \"application/json\": {\n                \"schema\": {\n                  \"type\": \"array\",\n                  \"items\": {\n                    \"$ref\": \"#/components/schemas/Account\"\n                  }\n                }\n              }\n            }\n          }\n        }\n      },\n      \"post\": {\n        \"tags\": [\n          \"Account\"\n        ],\n        \"requestBody\": {\n          \"content\": {\n            \"application/json-patch+json\": {\n              \"schema\": {\n                \"type\": \"object\",\n                \"additionalProperties\": {\n                  \"$ref\": \"#/components/schemas/JToken\"\n                },\n                \"nullable\": true\n              }\n    ",
+ "attempts": 1,
+ "usage": {
+  "input": 11533,
+  "output": 1656,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03963
+ }
+}

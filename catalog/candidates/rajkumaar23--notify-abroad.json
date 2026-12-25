@@ -1,0 +1,97 @@
+{
+ "category": "developer-tool",
+ "app_type": "mobile",
+ "fields": {
+  "schema_version": 1,
+  "id": "rajkumaar23--notify-abroad",
+  "backing_services": [],
+  "size": {
+   "files": 15,
+   "loc": 708,
+   "tokens": 12266
+  },
+  "requires": [
+   "android sdk 35"
+  ],
+  "setup": [
+   "./gradlew assembleDebugUnitTest"
+  ],
+  "build": "./gradlew assembleDebug",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "app/keys.properties",
+    "purpose": "Test signing passwords; app/build.gradle fails without this file."
+   }
+  ],
+  "source": "https://github.com/rajkumaar23/notify-abroad",
+  "commit": "b1d94b1d206d49aad889dfb8e36e1bc98ed80868",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b1ad9badf191811bf5aaf0f3ff4b69c537ebd53f3112a87667b82c48b8fc1eeb"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 RAJKUMAR SUKUMAR",
+  "stars": 64,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "build",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Android app that forwards SMS and calls to Telegram; with no web version, it can only be compiled here.",
+  "category": "developer-tool",
+  "app_type": "mobile",
+  "verify": "build",
+  "image": "ghcr.io/cirruslabs/android-sdk:35",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "app/keys.properties",
+    "content": "storePassword=test\nkeyPassword=test\n",
+    "purpose": "Test signing passwords; app/build.gradle fails without this file."
+   }
+  ],
+  "setup": [
+   "./gradlew assembleDebugUnitTest"
+  ],
+  "build": "./gradlew assembleDebug",
+  "run": null,
+  "test": "./gradlew --offline testDebugUnitTest",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 17170,
+  "output": 2054,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05488
+ }
+}
