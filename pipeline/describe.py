@@ -42,6 +42,9 @@ TIMEOUT = 1800
 WORKERS = 5
 BUILD_SHARE = 0.15  # of the catalog (6.5)
 MIN_SUPPORTED = 0.95
+DOUBTFUL = {"blade", "css", "ejs", "hack", "handlebars", "html", "jinja", "mustache", "plpgsql", "sass", "smarty", "tsql", "twig"}
+LANGUAGES = {"c", "c#", "c++", "clojure", "crystal", "dart", "elixir", "elm", "erlang", "f#", "go", "haskell", "java", "javascript", "julia", "kotlin", "lua",
+             "nim", "objective-c", "ocaml", "perl", "php", "python", "r", "ruby", "rust", "scala", "shell", "swift", "typescript", "zig"}
 LISTS = ("features", "not_included", "structure", "customize", "known_issues")
 VERDICTS = ("supported", "partial", "unsupported", "cannot_tell")
 WAITING = "waiting"
@@ -136,10 +139,10 @@ def service_note(candidate):
     services = candidate["fields"]["backing_services"]
     if not services:
         return []
-    text = f"The commands expect {' and '.join(services)} at 127.0.0.1"
+    text = f"The commands were tested with {' and '.join(services)} at 127.0.0.1"
     if named := [name for name in services if SERVICES[name]["env"]]:
-        root = " (also for root)" if {"mysql", "mariadb"} & set(named) else ""
-        text += f", with app as user, password{root} and database{'' if len(named) == len(services) else ' of ' + ' and '.join(named)}"
+        users = "users app and root" if {"mysql", "mariadb"} & set(named) else "user app"
+        text += f", {'' if len(named) == len(services) else ' and '.join(named) + ' with '}{users}, password app"
     return [text + ". Use your own values."]
 
 
@@ -150,7 +153,8 @@ def limits_text(candidate):
     lines = ["Length limits in characters, counting the field names, the file paths and all fields of a group together:"]
     for rest, names in allowed_length(candidate).values():
         lines.append(f"- {', '.join(names)}: {int(rest * 0.95)}")
-    lines.append(f"stack must contain {usual_name(candidate['fields']['main_language'])}.")
+    if (language := usual_name(candidate["fields"]["main_language"])) not in DOUBTFUL:
+        lines.append(f"stack must contain {language}.")
     return "\n".join(lines)
 
 
@@ -162,6 +166,12 @@ def usual_name(technology):
     return validate.STACK_NAMES.get(technology, technology)
 
 
+def main_language(candidate, stack):
+    """GitHub sometimes takes templates for the language of a project, or PHP for Hack. Then the first language in the audited stack counts."""
+    known = usual_name(candidate["fields"]["main_language"])
+    return next((name for name in stack if name in LANGUAGES), known) if known in DOUBTFUL and known not in stack else known
+
+
 def finished(candidate, card, model, verifier):
     """The whole entry: the fields of the model and those of the pipeline."""
     fields = candidate["fields"]
@@ -170,7 +180,7 @@ def finished(candidate, card, model, verifier):
     written["known_issues"] = [*service_note(candidate), *written["known_issues"]]
     # The license file that is copied still has the whole line. The public catalog needs no address of a person.
     copyright_line = fields["copyright"] and NO_EMAIL.sub("", fields["copyright"])
-    return {**written, **fields, "main_language": usual_name(fields["main_language"]), "copyright": copyright_line, "generated_by": {"model": model, "prompt_version": PROMPT_VERSION, "verifier_model": verifier}}
+    return {**written, **fields, "main_language": main_language(candidate, written["stack"]), "copyright": copyright_line, "generated_by": {"model": model, "prompt_version": PROMPT_VERSION, "verifier_model": verifier}}
 
 
 def problems(entry, view, categories):

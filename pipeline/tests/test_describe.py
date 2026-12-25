@@ -84,7 +84,7 @@ class DescribeTest(unittest.TestCase):
         result = self.run_with(models)
         self.assertEqual((result["rounds"], result["removed"], len(models.questions)), (0, 0, 2))
         self.assertEqual(result["card"]["known_issues"][0],
-                         "The commands expect postgresql at 127.0.0.1, with app as user, password and database. Use your own values.")
+                         "The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.")
         self.assertEqual(result["card"]["generated_by"], {"model": "writer", "prompt_version": describe.PROMPT_VERSION, "verifier_model": "verifier"})
         for _, question in models.questions:
             self.assertNotIn("hidden order", question)
@@ -137,6 +137,11 @@ class DescribeTest(unittest.TestCase):
         self.candidate["fields"]["main_language"] = "vue"
         card = describe.finished(self.candidate, {**CARD, "stack": ["vue", "vuejs", "golang"]}, "writer", "verifier")
         self.assertEqual((card["main_language"], card["stack"]), ("vuejs", ["vuejs", "go"]))
+
+    def test_language_that_github_got_wrong(self):
+        self.candidate["fields"]["main_language"] = "hack"
+        self.assertNotIn("stack must contain", describe.limits_text(self.candidate))
+        self.assertEqual(describe.finished(self.candidate, {**CARD, "stack": ["bootstrap", "php"]}, "writer", "verifier")["main_language"], "php")
 
     def test_not_an_application(self):
         refusal = {"is_application": False, "reason": "It is only a screen design with fixed data.", "card": CARD}
