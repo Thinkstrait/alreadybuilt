@@ -15,7 +15,7 @@ features:
     evidence: [src/searchInjection.js, manifest.json]
   - text: Options page tests the connection before saving base URL and token
     evidence: [src/options.svelte, src/configuration.js]
-  - text: Light, dark or auto theme setting per search engine
+  - text: Light or automatic theme setting per search engine
     evidence: [src/options.svelte, scss/injectionBox.scss]
   - text: Setting for the maximum number of results and new-tab or same-tab links
     evidence: [src/configuration.js, src/searchInjection.js]
@@ -23,8 +23,8 @@ not_included: [Adding or editing bookmarks, Toolbar popup, Bing support, Interfa
 good_for: People running a linkding server who want saved bookmarks shown next to web search results.
 not_for: Anyone without a linkding server, or who wants to save bookmarks from the browser.
 data_model: [ld_ext_config]
-auth: [none]
-external_services: [linkding instance (self-hosted)]
+auth: [api-key]
+external_services: []
 backing_services: []
 ui_languages: [en]
 size: {files: 20, loc: 5830, tokens: 49813}
@@ -57,7 +57,7 @@ customize:
   - {what: Default settings, where: src/configuration.js}
   - {what: Options page fields and texts, where: src/options.svelte}
   - {what: Logo and icons, where: icons}
-known_issues: ['Build script calls sass, which is not in package.json and must be installed separately.', 'manifest.json has the typo google.coIn, so google.co.in pages are matched only by the generic /search pattern.', Bookmark URLs are put into the injected HTML without escaping.]
+known_issues: ['Build script calls sass, which is not in package.json and must be installed separately.', 'manifest.json has the typo google.coIn, so google.co.in pages are matched only by the generic /search pattern.', Bookmark URLs are put into the injected HTML without escaping., The dark theme setting has no effect when the browser is in light mode.]
 source: https://github.com/Fivefold/linkding-injector
 commit: bff7274707e09b39964e98c37b74e702330beade
 main_language: css

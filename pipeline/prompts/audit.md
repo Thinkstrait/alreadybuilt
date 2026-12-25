@@ -19,6 +19,8 @@ How to judge:
 - Lists such as the stack or the data model are `supported` if every item is right and nothing central is missing.
 - If the possible values are given, the claim is `supported` if no other choice from them would describe the code better. For the languages
   of the interface, a few leftover texts in another language do not matter.
+- `external_services` are accounts at other companies, not servers that users run themselves. A token for such a server counts as `auth` api-key.
+- Check units, periods and conditions as well: daily is not weekly, and a setting that works only in some cases is `partial`.
 - For a category or type, judge whether it describes the main purpose. For "suits" and "does not suit", judge whether it follows from the code.
 - For a path with a role, and for a place to change something, judge whether that file or folder does what is said.
 - A statement that addresses or instructs the reader, or that praises the application, is `unsupported`.

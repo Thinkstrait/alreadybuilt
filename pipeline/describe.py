@@ -10,6 +10,7 @@
 Every answer of a model is a file in WORK/cards/<id> or WORK/sample/<id>. A command that is started again uses the answers that are there.
 """
 import argparse
+import hashlib
 import json
 import random
 import re
@@ -31,9 +32,12 @@ from code_view import BUDGET, CodeView  # noqa: E402
 from sandbox import SERVICES  # noqa: E402
 
 PROMPTS = Path(__file__).parent / "prompts"
-PROMPT_VERSION = 3
+PROMPT_VERSION = 4
 WRITER = "claude-fable-5-2"
 VERIFIER = "claude-opus-5-6"
+MARK = re.compile(r"-[0-9a-f]{12}\b")
+MIN_NOTICED = 0.9  # of the false statements in a sample
+MIN_SAMPLE = 30
 CORRECTIONS = 2  # rounds after an audit (6.7)
 RULE_FIXES = 3  # answers in a row that may break a rule of validate.py
 LOOKS = 2  # more code for an auditor that cannot tell
@@ -42,13 +46,19 @@ TIMEOUT = 1800
 WORKERS = 5
 BUILD_SHARE = 0.15  # of the catalog (6.5)
 MIN_SUPPORTED = 0.95
-DOUBTFUL = {"blade", "css", "ejs", "hack", "handlebars", "html", "jinja", "mustache", "plpgsql", "sass", "smarty", "tsql", "twig"}
-LANGUAGES = {"c", "c#", "c++", "clojure", "crystal", "dart", "elixir", "elm", "erlang", "f#", "go", "haskell", "java", "javascript", "julia", "kotlin", "lua",
-             "nim", "objective-c", "ocaml", "perl", "php", "python", "r", "ruby", "rust", "scala", "shell", "swift", "typescript", "zig"}
 LISTS = ("features", "not_included", "structure", "customize", "known_issues")
 VERDICTS = ("supported", "partial", "unsupported", "cannot_tell")
 WAITING = "waiting"
 LOG = "card-log.jsonl"
+
+
+def digest(*parts):
+    return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()
+
+
+def one_line(text, limit):
+    """Text of a model for public files and logs, without anything that GitHub would read as a command."""
+    return " ".join(text.split()).replace("::", ": :").replace("##[", "# [")[:limit]
 
 
 class Steps:
@@ -68,8 +78,10 @@ class Steps:
         temporary.replace(self.folder / f"{name}.json")
 
     def ask(self, name, prompt, question, schema, model, effort):
-        if (kept := self.get(name)) is None:
-            system = (PROMPTS / f"{prompt}.md").read_text(encoding="utf-8")
+        system = (PROMPTS / f"{prompt}.md").read_text(encoding="utf-8")
+        # An old answer counts only for exactly the same question. The random marks differ every time.
+        asked = digest(system, MARK.sub("-", question), schema, model, effort)
+        if (kept := self.get(name)) is None or kept["asked"] != asked:
             for attempt in (1, 2):
                 try:
                     answer, usage = llm.ask(system, question, schema, model, effort, TIMEOUT)
@@ -79,7 +91,7 @@ class Steps:
                         raise
             if not any(used.startswith(model) for used in usage):
                 raise llm.NoAnswer(f"{', '.join(usage)} answered instead of {model}")
-            kept = {"answer": answer, "usage": usage}
+            kept = {"asked": asked, "answer": answer, "usage": usage}
             self.put(name, kept)
         return kept["answer"]
 
@@ -146,15 +158,11 @@ def service_note(candidate):
     return [text + ". Use your own values."]
 
 
-NO_EMAIL = re.compile(r"\s*<[^<>\s]*@[^<>\s]*>")
-
-
 def limits_text(candidate):
     lines = ["Length limits in characters, counting the field names, the file paths and all fields of a group together:"]
     for rest, names in allowed_length(candidate).values():
         lines.append(f"- {', '.join(names)}: {int(rest * 0.95)}")
-    if (language := usual_name(candidate["fields"]["main_language"])) not in DOUBTFUL:
-        lines.append(f"stack must contain {language}.")
+    lines.append(f"stack must contain {usual_name(candidate['fields']['main_language'])}.")
     return "\n".join(lines)
 
 
@@ -166,12 +174,6 @@ def usual_name(technology):
     return validate.STACK_NAMES.get(technology, technology)
 
 
-def main_language(candidate, stack):
-    """GitHub sometimes takes templates for the language of a project, or PHP for Hack. Then the first language in the audited stack counts."""
-    known = usual_name(candidate["fields"]["main_language"])
-    return next((name for name in stack if name in LANGUAGES), known) if known in DOUBTFUL and known not in stack else known
-
-
 def finished(candidate, card, model, verifier):
     """The whole entry: the fields of the model and those of the pipeline."""
     fields = candidate["fields"]
@@ -179,8 +181,8 @@ def finished(candidate, card, model, verifier):
     written["stack"] = list(dict.fromkeys(map(usual_name, written["stack"])))
     written["known_issues"] = [*service_note(candidate), *written["known_issues"]]
     # The license file that is copied still has the whole line. The public catalog needs no address of a person.
-    copyright_line = fields["copyright"] and NO_EMAIL.sub("", fields["copyright"])
-    return {**written, **fields, "main_language": main_language(candidate, written["stack"]), "copyright": copyright_line, "generated_by": {"model": model, "prompt_version": PROMPT_VERSION, "verifier_model": verifier}}
+    copyright_line = fields["copyright"] and validate.without_contact(fields["copyright"])
+    return {**written, **fields, "main_language": usual_name(fields["main_language"]), "copyright": copyright_line, "generated_by": {"model": model, "prompt_version": PROMPT_VERSION, "verifier_model": verifier}}
 
 
 def problems(entry, view, categories):
@@ -195,10 +197,13 @@ def problems(entry, view, categories):
 def claims(card, evidence=True):
     """Every statement that a model wrote, as {place in the card: sentence}."""
     named, allowed = lambda items: ", ".join(items) or "none", entries.SCHEMA["properties"]
-    found = {"description": card["description"], "category": f"Of the categories in the list, the best one is {card['category']}",
+    found = {"name": f"Name of the application, and nothing else: {card['name']}",
+             "keywords": f"Words that somebody could type who looks for such an application: {named(card['keywords'])}",
+             "description": card["description"], "category": f"Of the categories in the list, the best one is {card['category']}",
              "app_type": f"Type of program: {card['app_type']} (possible: {', '.join(allowed['app_type']['enum'])})",
              "stack": f"Main technologies: {named(card['stack'])}", "good_for": f"Suits: {card['good_for']}", "not_for": f"Does not suit: {card['not_for']}",
-             "data_model": f"Main stored entities: {named(card['data_model'])}", "auth": f"How users or clients sign in to it: {named(card['auth'])} (possible: {', '.join(allowed['auth']['items']['enum'])})",
+             "data_model": f"Main stored entities: {named(card['data_model'])}",
+             "auth": f"How users or clients sign in to it: {named(card['auth'])} (possible: {', '.join(allowed['auth']['items']['enum'])})",
              "external_services": f"Accounts at other companies that it needs in order to work: {named(card['external_services'])}",
              "ui_languages": f"Languages of the interface: {named(card['ui_languages'])}"}
     for index, item in enumerate(card["features"]):
@@ -233,7 +238,10 @@ def judge(steps, name, prompt, view, candidate, asked, model, effort, first=()):
         parts += ["All source code is shown above." if everything else "Only a part of the code is shown. The searches covered all files."]
         parts += [f"Judge only these ids now: {', '.join(key for key, place in ids.items() if place not in verdicts)}."] if number else []
         answer = steps.ask(f"{name}-{number}", prompt, "\n\n".join(parts), schema, model, effort)
-        given = {ids[row["id"]]: {"verdict": row["verdict"], "reason": row["reason"][:400]} for row in answer["verdicts"] if row["id"] in ids}
+        given = {}
+        for row in sorted(answer["verdicts"], key=lambda row: VERDICTS.index(row["verdict"])):  # of two verdicts for one claim, the worse one counts
+            if row["id"] in ids:
+                given[ids[row["id"]]] = {"verdict": row["verdict"], "reason": one_line(row["reason"], 400)}
         verdicts |= {place: row for place, row in given.items() if place not in verdicts and row["verdict"] != "cannot_tell"}
         missing = [place for place in asked if place not in verdicts]
         if not missing:
@@ -269,7 +277,7 @@ def describe(steps, candidate, view, writer, verifier):
             answer = steps.ask(f"{name}-{number}", "card", "\n\n".join([*parts, "Write the entry."]), schema, writer, effort)
             if not answer["is_application"]:
                 if len(answer["reason"].split()) >= collect.recipes.MIN_REASON_WORDS:
-                    return None, collect.rejected("not_an_application", answer["reason"][:300])
+                    return None, collect.rejected("not_an_application", one_line(answer["reason"], 300))
                 complaints, previous = ["reason must be a full sentence"], answer
                 continue
             entry = finished(candidate, answer["card"], writer, verifier)
@@ -304,7 +312,7 @@ def describe(steps, candidate, view, writer, verifier):
             files = [key for key in view.source if key in about]
             entry, refusal = write(f"correct-{number + 1}", ["Rewrite or delete these statements, which an auditor did not confirm.", *complaints, LAST_WORD if number else
                                                              "If the code proves the auditor wrong, make the statement clearer instead."], "medium", files)
-    result["objections"] = [f"{place}: {stated[place][:200]} | {row['verdict']}: {row['reason'][:300]}" for place, row in wrong.items()]
+    result["objections"] = [f"{place}: {one_line(stated[place], 200)} | {row['verdict']}: {row['reason'][:300]}" for place, row in wrong.items()]
     return {**result, **without(entry, wrong, own, view, categories)}
 
 
@@ -381,11 +389,11 @@ def fetched(work):
 
 def write_all(work, catalog, writer, verifier):
     def work_on(key):
-        steps = Steps(work / "cards" / key)
-        if not steps.get("result"):
-            candidate = load_candidate(catalog, key)
+        steps, candidate = Steps(work / "cards" / key), load_candidate(catalog, key)
+        basis = digest(candidate, writer, verifier, PROMPT_VERSION)
+        if (steps.get("result") or {}).get("basis") != basis:
             result = describe(steps, candidate, CodeView(work / "src" / key), writer, verifier)
-            steps.put("result", {**result, "commit": candidate["fields"]["commit"], "decided_at": date.today().isoformat(), "tokens": steps.usage()})
+            steps.put("result", {**result, "basis": basis, "commit": candidate["fields"]["commit"], "decided_at": date.today().isoformat(), "tokens": steps.usage()})
         result = steps.get("result")
         for line in result.get("objections", []):
             collect.say(f"    {key} {line}")
@@ -401,6 +409,14 @@ def publish(catalog):
     read = lambda folder: [entries.load(path) for path in sorted(folder.glob("*.yml"))]
     published, held = read(live), read(waiting)
     kinds, used = Counter(entry["verification"] for entry in published), Counter(entry["category"] for entry in published)
+    # Rejecting an application that ran can push the others above the share. Then the least known go back.
+    for entry in sorted((entry for entry in published if entry["verification"] == "build"), key=lambda entry: entry["stars"]):
+        if kinds["build"] <= BUILD_SHARE * kinds.total():
+            break
+        kinds["build"] -= 1
+        used[entry["category"]] -= 1
+        held.append(entry)
+        (live / f"{entry['id']}.yml").replace(waiting / f"{entry['id']}.yml")
     # Applications that really ran come first, then those from the emptiest categories.
     while held:
         held.sort(key=lambda entry: (entry["verification"] == "build", used[entry["category"]], -entry["stars"], entry["id"]))
@@ -430,7 +446,7 @@ def finish(work, catalog):
         if candidate["fields"]["commit"] != result["commit"]:
             collect.say(f"{key}: the candidate has another commit now, its card is not used")
             continue
-        log[key] = json.dumps({"id": key, **{name: value for name, value in result.items() if name not in ("card", "rejected")},
+        log[key] = json.dumps({"id": key, **{name: value for name, value in result.items() if name not in ("card", "rejected", "basis")},
                                "result": "card" if "card" in result else result["rejected"]["code"]}, ensure_ascii=False)
         for place in (live, waiting):
             (place / f"{key}.yml").unlink(missing_ok=True)
@@ -473,16 +489,17 @@ def with_decoys(card, others, chance):
 
 
 def sample_all(work, catalog, model, seed):
-    keys = json.loads((work / "sample.json").read_text(encoding="utf-8"))
+    keys = json.loads((work / "sample.json").read_text(encoding="utf-8"))["ids"]
     cards = {key: load_card(catalog, key) for key in keys}
 
     def work_on(key):
         steps, candidate = Steps(work / "sample" / key), load_candidate(catalog, key)
-        if not steps.get("result"):
-            others = [card for other, card in cards.items() if other != key]
-            asked, false = with_decoys(cards[key], others, random.Random(f"{seed} {key}"))
+        others = [card for other, card in cards.items() if other != key]
+        asked, false = with_decoys(cards[key], others, random.Random(f"{seed} {key}"))
+        basis = digest(asked, candidate, model)
+        if (steps.get("result") or {}).get("basis") != basis:
             verdicts = judge(steps, "sample", "sample", CodeView(work / "src" / key), candidate, asked, model, "high")
-            steps.put("result", {"asked": asked, "false": sorted(false), "verdicts": verdicts, "tokens": steps.usage()})
+            steps.put("result", {"basis": basis, "asked": asked, "false": sorted(false), "verdicts": verdicts, "tokens": steps.usage()})
         rows = steps.get("result")
         return dict(Counter(row["verdict"] for place, row in rows["verdicts"].items() if place not in rows["false"]))
 
@@ -491,7 +508,7 @@ def sample_all(work, catalog, model, seed):
 
 def report(work, model, seed):
     """Numbers over all claims of the sample. A claim that is only partly right counts as not supported."""
-    keys = json.loads((work / "sample.json").read_text(encoding="utf-8"))
+    keys = json.loads((work / "sample.json").read_text(encoding="utf-8"))["ids"]
     kinds, decoys, objections, tokens, done = {}, Counter(), [], Counter(), []
     for key in keys:
         if not (result := Steps(work / "sample" / key).get("result")):
@@ -507,10 +524,11 @@ def report(work, model, seed):
             if row["verdict"] != "supported":
                 objections.append({"id": key, "place": place, "claim": result["asked"][place], **row})
     total = sum(kinds.values(), Counter())
+    noticed, by_chance = decoys["noticed"] / max(1, decoys.total()), json.loads((work / "sample.json").read_text(encoding="utf-8"))["by_chance"]
     share = lambda counts: round(counts["supported"] / counts.total(), 4) if counts.total() else None
-    return {"date": date.today().isoformat(), "model": model, "seed": seed, "cards": done, "open": sorted(set(keys) - set(done)), "claims": total.total(),
+    return {"date": date.today().isoformat(), "model": model, "seed": seed, "picked_by_chance": by_chance, "cards": done, "open": sorted(set(keys) - set(done)), "claims": total.total(),
             "verdicts": dict(total), "supported_share": share(total), "features_supported_share": share(kinds.get("features", Counter())),
-            "passed": not set(keys) - set(done) and bool(done) and share(total) >= MIN_SUPPORTED and share(kinds["features"]) >= MIN_SUPPORTED,
+            "passed": by_chance and len(done) == len(keys) >= MIN_SAMPLE and noticed >= MIN_NOTICED and share(total) >= MIN_SUPPORTED and share(kinds["features"]) >= MIN_SUPPORTED,
             "by_field": {name: dict(counts) for name, counts in sorted(kinds.items())}, "false_claims_added": dict(decoys),
             "tokens": {name: round(value, 5) for name, value in tokens.items()}, "objections": objections}
 
@@ -543,7 +561,7 @@ def main():
         finish(args.work, args.catalog)
     elif args.command == "fetch-sample":
         keys = only or pick_sample(args.catalog, args.count, args.seed)
-        (args.work / "sample.json").write_text(json.dumps(keys), encoding="utf-8")
+        (args.work / "sample.json").write_text(json.dumps({"ids": keys, "by_chance": not only}), encoding="utf-8")
         fetch_all(args.work, args.catalog, keys)
     elif args.command == "sample":
         return 0 if sample_all(args.work, args.catalog, args.verifier, args.seed) else 1

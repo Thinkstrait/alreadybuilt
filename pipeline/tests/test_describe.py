@@ -104,6 +104,50 @@ class DescribeTest(unittest.TestCase):
         self.assertIn("card", self.run_with(again))
         self.assertEqual(again.questions, [])
 
+    def test_old_answers_need_the_same_question(self):
+        self.run_with(Models([CARD]))
+        (self.repo / "app.py").write_text((self.repo / "app.py").read_text() + "x = 1\n")
+        self.candidate["fields"]["size"] = measure(self.repo)
+        again = Models([CARD])
+        self.assertIn("card", self.run_with(again))
+        self.assertEqual(len(again.questions), 2)
+
+    def test_worse_of_two_verdicts_counts(self):
+        models = Models([CARD])
+
+        def ask(*args):
+            answer, usage = models.ask(*args)
+            if "verdicts" in answer:
+                bad = [{**row, "verdict": "unsupported"} for row in answer["verdicts"]]
+                answer = {**answer, "verdicts": [*bad, *answer["verdicts"]]}
+            return answer, usage
+
+        with mock.patch.object(llm, "ask", ask):
+            result = describe.describe(describe.Steps(self.work / "cards" / "z"), self.candidate, code_view.CodeView(self.repo), "writer", "verifier")
+        self.assertEqual(result["rejected"]["code"], "card_failed")
+
+    def test_hidden_code_is_not_called_complete(self):
+        self.assertTrue(code_view.CodeView(self.repo).complete)
+        (self.repo / "pay.py").write_bytes(b"def pay():\n    pass\0\n")
+        self.assertFalse(code_view.CodeView(self.repo).complete)
+        (self.repo / "pay.py").write_text("x = 1\n" * 11000)
+        self.assertFalse(code_view.CodeView(self.repo).complete)
+
+    def test_name_is_audited(self):
+        self.assertEqual(self.run_with(Models([CARD], wrong=["nothing else: Booking App"]))["rejected"]["code"], "card_failed")
+
+    def test_public_text(self):
+        self.assertEqual(describe.one_line("a\n::error::b", 50), "a : :error: :b")
+        for line in ("Copyright (c) 2026 Example <me@example.com>", "Copyright (c) 2026 Example (me@example.com)", "Copyright (c) 2026 Example me@example.com"):
+            self.assertEqual(describe.validate.without_contact(line), "Copyright (c) 2026 Example")
+
+    def test_plan_limit(self):
+        def read(text, status):
+            return llm.read(json.dumps({"is_error": True, "result": text, "api_error_status": status}))
+        self.assertRaises(llm.LimitReached, read, "You've hit your 5-hour limit", None)
+        self.assertRaises(llm.LimitReached, read, "Slow down", 429)
+        self.assertRaises(llm.NoAnswer, read, "input length exceeds context limit", 400)
+
     def test_wrong_claim_is_corrected(self):
         better = {**CARD, "features": CARD["features"][:3]}
         models = Models([CARD, better], wrong=["pay for a booking"])
@@ -137,11 +181,6 @@ class DescribeTest(unittest.TestCase):
         self.candidate["fields"]["main_language"] = "vue"
         card = describe.finished(self.candidate, {**CARD, "stack": ["vue", "vuejs", "golang"]}, "writer", "verifier")
         self.assertEqual((card["main_language"], card["stack"]), ("vuejs", ["vuejs", "go"]))
-
-    def test_language_that_github_got_wrong(self):
-        self.candidate["fields"]["main_language"] = "hack"
-        self.assertNotIn("stack must contain", describe.limits_text(self.candidate))
-        self.assertEqual(describe.finished(self.candidate, {**CARD, "stack": ["bootstrap", "php"]}, "writer", "verifier")["main_language"], "php")
 
     def test_not_an_application(self):
         refusal = {"is_application": False, "reason": "It is only a screen design with fixed data.", "card": CARD}
@@ -190,6 +229,10 @@ class DescribeTest(unittest.TestCase):
         self.assertEqual(json.loads((self.catalog / "rejected.jsonl").read_text())["stage"], "describe")
         self.assertFalse((self.catalog / "candidates" / "example--app-7.json").exists())
         self.assertEqual(len((self.catalog / describe.LOG).read_text().splitlines()), 8)
+        (self.catalog / "entries" / "example--app-0.yml").write_text((self.catalog / "waiting" / "example--app-0.yml").read_text())
+        (self.catalog / "waiting" / "example--app-0.yml").unlink()
+        describe.publish(self.catalog)  # the share is too high now, so it goes back
+        self.assertTrue((self.catalog / "waiting" / "example--app-0.yml").is_file())
 
     def test_sample(self):
         for key in ("example--booking", "example--game"):
@@ -200,7 +243,7 @@ class DescribeTest(unittest.TestCase):
             (self.catalog / "entries" / f"{key}.yml").write_text(entries.dump(entry))
         describe.shutil.copytree(self.repo, self.work / "src" / "example--game")
         keys = describe.pick_sample(self.catalog, 30, 1)
-        (self.work / "sample.json").write_text(json.dumps(keys))
+        (self.work / "sample.json").write_text(json.dumps({"ids": keys, "by_chance": True}))
         asked, false = describe.with_decoys({**CARD}, [{**card}], random.Random(1))
         self.assertEqual((len(false), len(asked)), (3, len(describe.claims(CARD)) + 2))
         self.assertNotIn("(files:", " ".join(asked.values()))
@@ -209,6 +252,14 @@ class DescribeTest(unittest.TestCase):
         result = describe.report(self.work, "verifier", 1)
         self.assertEqual((result["cards"], len(result["objections"]), result["false_claims_added"]), (keys, 2, {"missed": 6}))
         self.assertLess(result["supported_share"], 1)
+        with mock.patch.object(describe, "MIN_SAMPLE", 2), mock.patch.object(describe, "MIN_SUPPORTED", 0.5):
+            self.assertFalse(describe.report(self.work, "verifier", 1)["passed"])  # this auditor missed the false statements
+        asked = Models([CARD])
+        with redirect_stdout(StringIO()), mock.patch.object(llm, "ask", asked.ask):
+            describe.sample_all(self.work, self.catalog, "verifier", 1)
+            self.assertEqual(asked.questions, [])
+            describe.sample_all(self.work, self.catalog, "verifier", 2)  # other false statements, so the old verdicts do not count
+        self.assertEqual(len(asked.questions), 2)
 
 
 if __name__ == "__main__":

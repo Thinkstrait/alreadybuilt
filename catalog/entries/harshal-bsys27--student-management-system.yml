@@ -7,7 +7,7 @@ keywords: [students, attendance, grades, college, school]
 stack: [python, flask, html, sqlite]
 app_type: web
 features:
-  - text: Register and log in; first registered account becomes admin
+  - text: Register and log in with roles admin and user
     evidence: [backend/app.py]
   - text: Admins add, edit and delete students
     evidence: [backend/app.py]
@@ -59,7 +59,7 @@ customize:
   - {what: Marks to letter grade thresholds, where: backend/app.py}
   - {what: 'Page titles, navbar name and inline colours', where: templates}
   - {what: Rule that the first registered user is admin, where: backend/app.py}
-known_issues: ['No route creates grades: POST /api/grades and the /admin/grades page are missing, so grades cannot be added.', 'Student list, single student and table-count APIs answer without login.', Session secret key is hardcoded in backend/app.py., Add form and edit form offer different branch and year values., 'Icons and charts load from public CDNs, so they need internet.', A students.db database file is committed in backend/.]
+known_issues: ['No route creates grades: POST /api/grades and the /admin/grades page are missing, so grades cannot be added.', 'Student list, single student and table-count APIs answer without login.', Session secret key is hardcoded in backend/app.py., Add form and edit form offer different branch and year values., 'Icons and charts load from public CDNs, so they need internet.', 'Committed students.db has an admin, so new accounts are plain users.']
 source: https://github.com/Harshal-Bsys27/student-management-system
 commit: b584eacba25c259b13f7984b41f01afead1ae5c2
 main_language: html

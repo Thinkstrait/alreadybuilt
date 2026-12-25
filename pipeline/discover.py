@@ -22,6 +22,8 @@ RARER_LANGUAGES = ("C#", "C++", "Dart", "Elixir", "Go", "Java", "Kotlin", "PHP",
 COMMON_LANGUAGES = {"C", "JavaScript", "Python", "TypeScript", *RARER_LANGUAGES}
 # Repositories in these are configuration, notes or editor plugins, not applications.
 NOT_APP_LANGUAGES = {"Dockerfile", "Emacs Lisp", "HCL", "Jupyter Notebook", "Markdown", "MDX", "Nix", "TeX", "Vim Script"}
+# GitHub names these as the main language when templates or styles are longer than the program, and "Hack" for some plain PHP files.
+NOT_PROGRAM_LANGUAGES = {"Blade", "CSS", "EJS", "HTML", "Hack", "Handlebars", "Jinja", "Less", "Mustache", "Pug", "SCSS", "Smarty", "Twig"}
 APPLE_LANGUAGES = {"Swift", "Objective-C"}
 RUNS_ON_LINUX = {"vapor", "server-side-swift", "swift-server", "linux"}
 MOBILE_LANGUAGES = {"Dart", "Kotlin"}

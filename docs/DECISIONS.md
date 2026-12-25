@@ -288,3 +288,16 @@ artifacts of the run. Rejected: an agent with file tools as the writer, and one 
 **After the first three cards** a correction gets only the files that it is about, and nothing is written to the prompt cache, because every question is asked
 once. One card with two corrections had cost $11.80 at list price. Email addresses are removed from the copyright line of a card. The license file
 in the copied project keeps them.
+
+**After the sample audit** (results in [STATE.md](STATE.md)) an independent agent reviewed the program and found one serious and several smaller problems:
+
+- Claude Code adds a file to a question if the text contains its path after an `@`, even without tools. A repository could make it read files in the
+  container. The agent could not reach the token this way. The setting `CLAUDE_CODE_DISABLE_ATTACHMENTS` stops it, which was tested with version 2.1.358.
+  **Test it again when that version changes.**
+- A kept answer now counts only for exactly the same question, so a resumed run cannot use an old audit for a new statement.
+- `name` and `keywords` are audited too. The first 45 cards were written before that. Their names and keywords were only read through.
+- The auditor is no longer told that it sees all code if a file was cut or could not be read.
+- A sample passes only if it was picked by chance, has at least 30 cards, and its auditor noticed 90% of the false statements.
+
+The independent check of ten cards did not confirm nine statements. Eight were corrected. The category of `seanwong17--building-sunlight-simulator`
+stayed, because no other one fits better. The corrections were made by an agent and not by the card writer.

@@ -11,6 +11,7 @@ from source_size import CODE, GENERATED_NAME, SKIPPED_FOLDERS, SKIPPED_OUTSIDE_S
 BUDGET = 200_000  # characters of code in one question, about 74,000 tokens
 MAX_FILE = 60_000
 MAX_LISTED = 1_500
+MAX_LISTING = 60_000
 MAX_READ = 2_000_000
 MAX_SEARCHES = 30
 HITS = 10
@@ -22,7 +23,7 @@ class CodeView:
     def __init__(self, root):
         self.root = Path(root)
         self.texts, self.others, readme = {}, [], None  # texts: files a model may read, others: names only
-        source = []
+        source, hidden = [], False
         for folder, folders, names in os.walk(self.root, followlinks=False):
             inside = Path(folder).relative_to(self.root)
             in_source = {"src", "app"} & {part.lower() for part in inside.parts}
@@ -35,6 +36,7 @@ class CodeView:
                 data = path.read_bytes() if path.stat().st_size <= MAX_READ else b"\0"
                 if b"\0" in data or LOCK.search(name):
                     self.others.append(key)
+                    hidden |= path.suffix[1:].lower() in CODE
                     continue
                 raw = data.decode("utf-8", errors="replace")
                 text = self.texts[key] = clean(raw, MAX_READ)
@@ -44,13 +46,21 @@ class CodeView:
                                        or path.suffix[1:].lower() in CODE and is_source(path, raw)):
                     source.append(key)
         self.readme, self.source = readme, source
-        self.complete = sum(min(len(self.texts[key]), MAX_FILE) for key in source) <= BUDGET
+        # True only if a question can show every line of source code. Nobody may conclude from a cut file that something is missing.
+        lengths = [len(self.texts[key]) for key in source]
+        self.complete = not hidden and max(lengths, default=0) <= MAX_FILE and sum(lengths) <= BUDGET
 
     def listing(self):
         """All paths, with the size of those that can be read. If there are too many, source code comes first."""
         source = set(self.source)
         order = sorted([*self.texts, *self.others], key=lambda key: (key not in source, key not in self.texts, key.count("/"), key))
-        lines = sorted(f"{key} ({len(self.texts[key])})" if key in self.texts else key for key in order[:MAX_LISTED])
+        lines, total = [], 0
+        for key in order[:MAX_LISTED]:
+            total += len(key) + 10
+            if total > MAX_LISTING:
+                break
+            lines.append(f"{key} ({len(self.texts[key])})" if key in self.texts else key)
+        lines.sort()
         return f"Files ({len(lines)} of {len(order)}, with their length in characters):\n" + "\n".join(lines)
 
     def overview(self):
