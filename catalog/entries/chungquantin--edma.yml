@@ -1,0 +1,72 @@
+schema_version: 1
+id: chungquantin--edma
+name: EDMA
+description: Terminal viewer for developers that lists RocksDB, Redb and Sled key-value pairs and decodes bytes.
+category: database-tool
+keywords: [key-value viewer, embedded database, byte decoder, database browser, terminal]
+stack: [rust, tui-rs, rocksdb, redb, sled]
+app_type: cli
+features:
+  - text: Lists key-value pairs of a selected database in a table
+    evidence: [tui/src/components/database/editor.rs]
+  - text: Command box with COLUMN, TABLE, TREE, PREFIX and SUFFIX scans and Tab completion
+    evidence: [tui/src/components/database/command.rs]
+  - text: Decodes key and value bytes of the selected pair with a chosen layout template
+    evidence: [tui/src/components/database/preview.rs]
+  - text: Loads databases and byte layout templates from a JSON config file
+    evidence: [tui/src/config.rs]
+  - text: Reads RocksDB, Redb and Sled stores through one transaction interface
+    evidence: [db/src/storage/ds.rs]
+  - text: Layout tab shows name, variant and byte range of template fields
+    evidence: [tui/src/components/template/template_layout.rs]
+not_included: ['Editing, adding or deleting key-value pairs from the terminal interface', Creating or editing templates inside the interface, Searching by value; PREFIX and SUFFIX match keys only, Exporting data to a file]
+good_for: Developers inspecting local RocksDB, Redb or Sled files from a terminal.
+not_for: Editing data, SQL databases, remote servers or large stores.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 113, loc: 6716, tokens: 69291}
+requires: [rust 1, debian packages clang cmake libclang-dev]
+setup: [cargo fetch]
+build: cargo build -p edma
+run: cargo run -p edma -- --config-path edma-config.json
+test: cargo test -p edma_storage --no-default-features --features kv-redb,kv-sled,test-suite
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: edma-config.json, purpose: EDMA configuration listing a local sled database and a sample byte template.}
+structure:
+  - {path: tui/src/main.rs, role: Terminal setup and event loop}
+  - {path: tui/src/app.rs, role: 'Root component, tab rendering and focus handling'}
+  - {path: tui/src/config.rs, role: 'CLI options, config file loading and key bindings'}
+  - {path: tui/src/components/database, role: 'Database tab: explorer, command box, table and preview'}
+  - {path: tui/src/components/template, role: Layout tab that lists templates and their fields}
+  - {path: tui/src/utils/byte.rs, role: Layout variants and byte-to-text decoding}
+  - {path: db/src/storage/kvs, role: 'RocksDB, Redb and Sled adapters'}
+  - {path: db/src/model/tx.rs, role: Transaction trait shared by the adapters}
+  - {path: src-tauri/src/main.rs, role: Backend of the unfinished desktop version}
+  - {path: src, role: React frontend of the unfinished desktop version}
+customize:
+  - {what: Most key bindings; some are hardcoded in components, where: tui/src/config.rs}
+  - {what: 'Colors, border style and banners', where: tui/src/constants/mod.rs}
+  - {what: Command keywords and their parsing, where: tui/src/components/database/command.rs}
+  - {what: Byte variants and decoding rules, where: tui/src/utils/byte.rs}
+  - {what: Add another storage engine, where: db/src/storage/kvs}
+  - {what: Example databases and templates, where: tui/config-example.json}
+known_issues: ['Desktop app in src and src-tauri is unfinished: it only records database paths and never opens a database.', Opening a path without a database creates an empty one., 'RocksDB is opened with only the hardcoded column family test_suite:v1.', "4 npm packages have critical vulnerabilities."]
+source: https://github.com/chungquantin/edma
+commit: "7a8ddb37da55c756b0d3cc42f087a7298120dd71"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: be4b46dd31429abd6f0a51d53d320737743c8cd232ed58b4f4f77dfc352fd816}
+copyright: Copyright (c) 2022 Nomadic Engineer
+stars: 211
+last_upstream_commit: "2026-11-15"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 5, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

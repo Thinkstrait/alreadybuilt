@@ -1,0 +1,78 @@
+schema_version: 1
+id: apache--hertzbeat-collector-go
+name: HertzBeat Collector Go
+description: Agent that runs monitoring jobs from a HertzBeat manager and returns the metrics to it.
+category: uptime-monitoring
+keywords: [monitoring agent, metrics collector, observability, health checks, devops]
+stack: [go, grpc, cobra]
+app_type: cli
+features:
+  - text: Connects to a HertzBeat manager over netty or gRPC
+    evidence: [internal/transport/transport.go]
+  - text: Schedules cyclic and one-time jobs sent by the manager
+    evidence: [internal/transport/processors.go]
+  - text: HTTP collector with jsonPath parsing
+    evidence: [internal/protocol/basic/http/http_collector.go]
+  - text: SQL database, Redis and SSH collectors
+    evidence: [internal/protocol/basic/database/jdbc_collector.go, internal/protocol/basic/redis/redis_collector.go, internal/protocol/basic/ssh/ssh_collector.go]
+  - text: Milvus version check
+    evidence: [internal/protocol/extension/milvus/milvus_collector.go]
+  - text: Field expressions and unit conversion
+    evidence: [internal/job/collect/dispatch/metrics_collector.go]
+  - text: Sends results to the manager in Arrow format
+    evidence: [internal/job/collect/lazy_message_router.go]
+  - text: Prometheus /metrics endpoint
+    evidence: [internal/metrics/metrics.go]
+not_included: [Web dashboard, Alerting and notifications, Storage of collected metrics, 'SNMP, JMX, MongoDB and ping collectors']
+good_for: Lightweight collector agent for an existing HertzBeat server
+not_for: Standalone monitoring without a HertzBeat manager
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 69, loc: 11455, tokens: 148984}
+requires: [go 1.24]
+setup: [go mod download]
+build: go build -o bin/collector ./cmd
+run: bin/collector server --config etc/hertzbeat-collector.yaml
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/main.go, role: Entry point of the collector binary}
+  - {path: internal/cmd/server.go, role: 'Server command that starts the metrics, job and transport runners'}
+  - {path: etc/hertzbeat-collector.yaml, role: Sample configuration file}
+  - {path: internal/config/config.go, role: Loads and validates the YAML configuration}
+  - {path: internal/transport, role: Netty and gRPC clients for the manager and message processors}
+  - {path: internal/job/dispatcher, role: Timer wheel scheduling and job dispatch}
+  - {path: internal/job/collect, role: 'Metric collection, field calculation and result sending'}
+  - {path: internal/protocol, role: 'Protocol collectors: HTTP, JDBC, Redis, SSH, Milvus'}
+  - {path: internal/types/job, role: 'Job, metrics and protocol configuration types'}
+  - {path: api/cluster_msg.proto, role: Message format shared with the manager}
+  - {path: tools/docker/hcg/Dockerfile, role: Container image definition}
+customize:
+  - {what: 'Manager address, protocol, identity, mode, metrics port', where: etc/hertzbeat-collector.yaml}
+  - {what: Which protocol collectors are compiled in, where: internal/protocol/standard/imports.go}
+  - {what: Add a collector for a new protocol, where: internal/protocol}
+  - {what: Field calculation rules, where: internal/job/collect/dispatch/metrics_collector.go}
+  - {what: Supported units and conversion factors, where: internal/util/unit/converter.go}
+  - {what: Startup banner text, where: internal/banner/banner.txt}
+  - {what: Online message sent to the manager, where: internal/transport/transport.go}
+known_issues: [Needs a running HertzBeat manager., Shutdown logs a DPANIC from a malformed log call., HTTP collector skips TLS certificate checks; SSH ignores host keys., "4 critical vulnerabilities in golang.org/x/crypto."]
+source: https://github.com/apache/hertzbeat-collector-go
+commit: "886c326c85755fffeed1c79e1ce57a299b011019"
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+  - {path: NOTICE, sha256: "5b3451059ce7f7d0ce991ddf435442eed93436056575eda64d6f784f7c4b54b6"}
+copyright: Copyright 2025-2026 The Apache Software Foundation
+stars: 25
+last_upstream_commit: "2026-01-12"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 8, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}
