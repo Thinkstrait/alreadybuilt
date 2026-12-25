@@ -307,11 +307,7 @@ branch `catalog-v1`, which has only this one commit. The server asks for it at t
 The trust is the same as for the server itself: whoever can write to this repository can change both. `use_app` still checks the commit and
 license of every application.
 
-<<<<<<< HEAD
 Only the catalog updates itself. D29 says how new versions of the server reach users. Rejected: a hosted database (costs, and
-=======
-Only the catalog updates itself. How new versions of the server reach users is still open. Rejected: a hosted database (costs, and
->>>>>>> origin/main
 queries would leave the machine), files of a GitHub release (replacing one is not atomic), `fetch` in Node.js (ignores proxies in
 Node.js 22 by default), and signatures (the key would be in the same repository's secrets).
 

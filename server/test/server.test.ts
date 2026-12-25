@@ -85,14 +85,10 @@ test("a stopped server cancels the running copy, cleans up and ends", { skip: pr
 test("package, plugin and MCP Registry entry have the same version, and the plugin contains the built server", () => {
   const plugin = JSON.parse(readFileSync(join(REPO, "plugin", ".claude-plugin", "plugin.json"), "utf8"));
   assert.equal(plugin.version, pkg.version);
-<<<<<<< HEAD
   const registry = JSON.parse(readFileSync(join(REPO, "server", "server.json"), "utf8"));
   assert.deepEqual([registry.version, registry.packages[0].version], [pkg.version, pkg.version]);
   assert.deepEqual([registry.name, registry.packages[0].identifier], [pkg.mcpName, pkg.name]);
-  for (const name of ["alreadybuilt.mjs", "catalog.db", "LICENSE", "THIRD_PARTY_LICENSES.txt"]) {
-=======
   for (const name of ["alreadybuilt.mjs", "catalog.db", "LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.txt"]) {
->>>>>>> origin/main
     assert.ok(existsSync(join(REPO, "plugin", "server", name)), name);
   }
 });

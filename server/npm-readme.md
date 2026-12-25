@@ -64,3 +64,5 @@ would try for more than a minute, and your agent would stop waiting. The very fi
 Code: [Apache-2.0](https://github.com/Thinkstrait/alreadybuilt/blob/main/LICENSE). Catalog metadata:
 [CC-BY-4.0](https://github.com/Thinkstrait/alreadybuilt/blob/main/catalog/LICENSE). Applications in the catalog keep their own licenses and belong to
 their authors.
+
+Created by Mithat Sinan Ergen. Copyright 2026 ThinkStrait Yazılım Hizmetleri Limited Şirketi.
