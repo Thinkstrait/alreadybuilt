@@ -24,6 +24,11 @@ test("says so when nothing fits", () => {
   assert.match(searchText(catalog, { query: "hotel room booking" }), /^no_good_match: /);
 });
 
+test("the kind of program alone is no match", () => {
+  assert.deepEqual(queryTerms("command line password manager"), ["password", "manager"]);
+  assert.deepEqual(ids({ query: "browser extension" }), []);
+});
+
 test("scores are between the threshold and 1, best first", () => {
   const scores = catalog.search({ query: "browser bookmarks", limit: 10 }).map(({ score }) => score);
   assert.ok(scores.length > 0 && scores.every((score) => score >= THRESHOLD && score <= 1));

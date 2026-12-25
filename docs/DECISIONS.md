@@ -126,7 +126,7 @@ audited those applications).
   and starts it with `node`, so it works without npm. The built files are not in git. How users get them is still open,
   because a plugin installed straight from this repository would have no server.
 - The match score is the share of the query that an application covers, with rare words counting more. BM25 has no fixed scale, so
-  it cannot say that nothing fits. It only decides between equal scores. The threshold of 0.4 is a first guess, to be tuned with the [retrieval test](../retrieval/README.md).
+  it cannot say that nothing fits. It only decides between equal scores. D29 has the threshold.
 
 Rejected: `better-sqlite3` (native code to install), a search index in plain JavaScript (FTS5 is the simpler start), and `npx` in the
 plugin for now (needs npm).
@@ -357,3 +357,21 @@ An independent agent checked the document against the code with made-up data and
 
 Rejected: a higher limit for the overhead (it would be chosen after seeing a number), and new tasks that fit the catalog better (they would no
 longer be independent of it).
+
+## D29. The search is tuned on 85 development requests (2026-12-25)
+
+[retrieval/README.md](../retrieval/README.md) describes the test. Two things changed:
+
+- **Kinds of programs are ignored in a query**, such as "command line" or "browser extension". The filter `app_type` is for that. Before, a
+  request for a password manager in the terminal found four other terminal programs first.
+- **The threshold is 0.5 instead of 0.4.** At 0.45 more unrelated applications are shown, and at 0.52 suitable ones begin to disappear.
+
+Of the development requests written from categories, 9 of 11 now have a suitable first result instead of 8. Among the free ones, the search says
+no in 44 of 49 cases without a suitable application instead of 40. The weight of the fields made almost no difference between 0.4 and 0.8, so it stays at 0.6.
+
+**The search cannot know which functions are missing.** Most results that are still wrong have the right topic but fewer than half of the requested functions, such as a
+flashcard site without spaced repetition. A query of a few words does not contain these functions. The agent sees them in `get_app` and decides there.
+
+Rejected: a list of word forms such as tracker and tracking (no better result), a lower weight for words such as "manager" (one unrelated result less in one set, one more in
+the other), new keywords for the cards and semantic search. The first search misses two suitable applications, and one of them is found with the
+second query that the skill allows. Two cases are too few to justify writing 105 cards again. Semantic search needs a model on every user's machine, and finding more with the right topic would not help to say no.

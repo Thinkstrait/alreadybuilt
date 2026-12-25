@@ -47,7 +47,7 @@ The build writes `dist/` (the package) and `plugin/server/` (a copy for the plug
 
 | File | Purpose |
 | --- | --- |
-| `src/catalog.ts` | Reads `catalog.db` and ranks. `THRESHOLD`, field weights and stop words are first guesses, to be tuned |
+| `src/catalog.ts` | Reads `catalog.db` and ranks. `THRESHOLD`, field weights and stop words are tuned with the [retrieval test](../retrieval/README.md) |
 | `src/use-app.ts`, `git.ts`, `paths.ts` | Download, checks and copy. Treats the repository as hostile |
 | `src/updates.ts` | Looks for a newer catalog, checks it and switches to it |
 | `src/server.ts` | The three tools and their texts |
