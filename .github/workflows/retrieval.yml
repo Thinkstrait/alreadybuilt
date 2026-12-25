@@ -12,6 +12,7 @@ on:
     inputs:
       split: {description: "test only once for each version", type: choice, options: [dev, test], default: dev}
       save_to: {description: "Branch claude/... with the data, which also gets the results", required: true}
+      resume_run: {description: "Run id whose results could not be saved on the branch", default: ""}
 permissions:
   contents: read
 concurrency: retrieval-${{ github.event_name }}
@@ -20,6 +21,9 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && startsWith(inputs.save_to, 'claude/')
     runs-on: ubuntu-24.04
     timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read
     env:
       SPLIT: ${{ inputs.split }}
       DATA: ${{ github.workspace }}/state/retrieval/data
@@ -29,6 +33,15 @@ jobs:
       # Only the data comes from the other branch, never the code that runs next to the token.
       - uses: actions/checkout@v6
         with: {persist-credentials: false, ref: "${{ inputs.save_to }}", path: state, sparse-checkout: retrieval/data}
+      - name: Get the answers of an earlier run
+        if: inputs.resume_run != ''
+        uses: actions/download-artifact@v8
+        with: {name: answers, path: earlier, run-id: "${{ inputs.resume_run }}", github-token: "${{ github.token }}"}
+      - name: Continue with them
+        if: inputs.resume_run != ''
+        run: |
+          rm -f earlier/*/picks.json earlier/*/pool.json # cheap to make again, and older runs saved them in another form
+          cp -r earlier/. "$DATA/"
       - uses: actions/setup-node@v6
         with: {node-version: 24}
       - run: pip install -q -r pipeline/requirements.txt
