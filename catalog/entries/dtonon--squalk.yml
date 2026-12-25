@@ -1,0 +1,79 @@
+schema_version: 1
+id: dtonon--squalk
+name: Squalk
+description: Community forum with rooms and live chat that keeps its posts on a Nostr relay, for groups running one.
+category: forum
+keywords: [forum, community, message board, discussions, group chat, decentralized]
+stack: [svelte, sveltekit, typescript, tailwindcss]
+app_type: web
+features:
+  - text: Room thread lists sorted by latest activity or newest
+    evidence: [src/lib/forum/threads.ts]
+  - text: Posting new discussions (title, labels) and thread replies
+    evidence: [src/lib/draft.svelte.ts, src/lib/thread.svelte.ts]
+  - text: Live chat per room with quoted replies
+    evidence: [src/lib/chat.svelte.ts]
+  - text: Login by browser extension, remote signer or pasted secret key
+    evidence: [src/lib/auth.svelte.ts]
+  - text: Join flow for gated relays and groups with invite codes
+    evidence: [src/lib/join.svelte.ts]
+  - text: Post deletion by its author or a group admin
+    evidence: [src/lib/moderation.svelte.ts]
+  - text: Reply and mention notifications with unread count
+    evidence: [src/lib/notifications.svelte.ts]
+  - text: Optional server rendering from cached relay snapshots
+    evidence: [src/lib/ssr/relay.ts]
+not_included: [Editing a post after publishing, 'Reactions, likes or zaps', Private direct messages, Interface translations]
+good_for: Communities running a NIP-29 Nostr relay that want a forum front end
+not_for: Forums needing email accounts or their own database
+data_model: [GroupSummary, ThreadData, PostData, ChatMessageData]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 112, loc: 13032, tokens: 167412}
+requires: [node 22]
+setup: [cp .env.example .env, npm ci]
+build: npm run build
+run: npm run preview -- --host 0.0.0.0 --port 4173
+test: null
+port: 4173
+open: /
+env_required: [PUBLIC_MODE]
+config_files: []
+structure:
+  - {path: src/routes/+layout.svelte, role: 'App shell: navbar, sidebars, chat, modals, relay gate'}
+  - {path: 'src/routes/thread/[id]/+page.svelte', role: Thread page with replies and reply editor}
+  - {path: src/routes/api, role: Snapshot endpoints used by server rendering}
+  - {path: src/lib/forum, role: 'Relay queries for groups, threads, notifications, profiles'}
+  - {path: src/lib/relay.ts, role: 'Browser relay connection, auth, query and publish helpers'}
+  - {path: src/lib/ssr/relay.ts, role: Server-side anonymous relay queries with in-memory cache}
+  - {path: src/lib/auth.svelte.ts, role: Login methods and session restore}
+  - {path: src/lib/join.svelte.ts, role: Relay and group membership checks and join steps}
+  - {path: src/lib/components, role: 'UI components such as editor, modals, sidebars'}
+  - {path: src/lib/config.ts, role: Settings read from PUBLIC_ environment variables}
+  - {path: svelte.config.js, role: Picks static or Node build from PUBLIC_SSR}
+  - {path: justfile, role: Build and deploy recipes}
+customize:
+  - {what: 'Template of the PUBLIC_ settings, to copy to .env', where: ".env.example"}
+  - {what: Defaults for favicon and external client link, where: src/lib/config.ts}
+  - {what: Theme colors and base styles, where: src/routes/layout.css}
+  - {what: Footer text and page layout, where: src/routes/+layout.svelte}
+  - {what: Login options and sign-up wizard, where: src/lib/components/LoginModal.svelte}
+  - {what: Self-delete time window, where: src/lib/moderation.svelte.ts}
+  - {what: Thread list page size, where: src/lib/forum/threads.ts}
+  - {what: Service unit for the Node deployment, where: deploy/production-example.service}
+known_issues: [Needs a separate NIP-29 relay to hold the data; none is included., Profile lookup and sign-up wizard need public relays and nstart.me., Pasted secret key is stored unencrypted in the browser.]
+source: https://github.com/dtonon/squalk
+commit: "6c1dd1745976425ca500f4489ea98fa836bd32c3"
+main_language: svelte
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: aedcde70960e0a42ea7d4076cb7d0bd9f615547ed7aa0375196f7771b89884bd}
+copyright: Copyright (c) 2026 dtonon
+stars: 33
+last_upstream_commit: "2026-10-30"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

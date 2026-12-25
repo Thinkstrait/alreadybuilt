@@ -1,0 +1,73 @@
+schema_version: 1
+id: anikfal--postwrf
+name: PostWRF
+description: Interactive terminal tool that plots and extracts WRF weather model output and ERA5 data from a namelist file.
+category: weather
+keywords: [weather model, meteorology, contour maps, wind rose, climate data]
+stack: [ncl, bash, python]
+app_type: cli
+features:
+  - text: Contour maps of WRF variables as X11, PDF, PNG or animated GIF
+    evidence: [modules/contourlvl.sh]
+  - text: Vertical cross-sections by pivot point and angle or by two points
+    evidence: [modules/cross.sh]
+  - text: Extracts variable values with nearest-point, bilinear or IDW interpolation
+    evidence: [modules/extract.sh]
+  - text: Converts WRF variables to GeoTIFF with gdal
+    evidence: [modules/geotiff.sh]
+  - text: Time series, scatter and Taylor diagrams from value and observation files
+    evidence: [modules/statistical.sh]
+  - text: Skew-T and wind rose diagrams for a location
+    evidence: [modules/skewt.sh, modules/windrose.sh]
+  - text: ERA5 contour maps and data extraction
+    evidence: [modules_era/main_era.sh]
+not_included: [Running more than one task in a single run, Downloading WRF or ERA5 data, Cross-section plots for ERA5 data]
+good_for: Students and researchers who plot or post-process WRF model output and ERA5 NetCDF files on Linux.
+not_for: Web or graphical use, unattended batch pipelines, or weather data from other models.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 39, loc: 3374, tokens: 56972}
+requires: [debian packages bc file ncl-ncarg, debian packages netcdf-bin]
+setup: [chmod +x postwrf.sh modules/*.sh modules_era/*.sh, 'ncgen -o wrfout_d01_2020-04-01_00:00:00 sample_wrfout.cdl']
+build: null
+run: "./postwrf.sh"
+test: null
+port: null
+open: null
+env_required: [NCARG_ROOT]
+config_files:
+  - {path: sample_wrfout.cdl, purpose: 'Text description of a tiny synthetic WRF output file, converted to NetCDF with ncgen so that the tool has input data.'}
+structure:
+  - {path: postwrf.sh, role: Entry point; reads task switches and starts the WRF or ERA5 driver}
+  - {path: namelist.wrf, role: 'Settings file for tasks, variables, locations and plot options'}
+  - {path: modules/main.sh, role: Parses the namelist and runs the WRF tasks}
+  - {path: modules/contourlvl.ncl, role: NCL script that draws WRF contour maps}
+  - {path: modules/cross.ncl, role: NCL script that draws vertical cross-sections}
+  - {path: modules/extract.ncl, role: NCL script that extracts values at locations}
+  - {path: modules/statistical.sh, role: 'Runs time series, scatter and Taylor diagram scripts'}
+  - {path: modules_era/main_era.sh, role: Parses the namelist and runs the ERA5 tasks}
+  - {path: modules/readme, role: List of diagnostic variables printed by the -d option}
+  - {path: docs, role: Documentation sources in reStructuredText}
+customize:
+  - {what: 'Default task switches, variables and locations', where: namelist.wrf}
+  - {what: Colour palette choices and output formats for contour maps, where: modules/contourlvl.sh}
+  - {what: List of accepted diagnostic variable names, where: modules/main.sh}
+  - {what: Map styling and contour drawing, where: modules/contourlvl.ncl}
+  - {what: Menu text of the wind rose speed boundary options, where: modules/windrose.sh}
+known_issues: ['Needs NCL installed; GeoTIFF needs gdal, animated GIF needs ImageMagick, RGB images need Python numpy, pillow and netCDF4.']
+source: https://github.com/anikfal/postwrf
+commit: "43def7bc375543fa5ecc892aa3ddb4d9c94a8f36"
+main_language: ncl
+license: MIT
+license_files:
+  - {path: LICENCE.txt, sha256: "121ea1701dca8ca9faf6b1447bdd4d24b9eca0e2c8d67c7c1dca4a41f22f6443"}
+copyright: Copyright (c) 2023 Amirhossein Nikfal
+stars: 78
+last_upstream_commit: "2025-11-03"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

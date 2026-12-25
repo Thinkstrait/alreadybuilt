@@ -1,0 +1,71 @@
+schema_version: 1
+id: frewsxcv--cargo-all-features
+name: cargo-all-features
+description: Runs a cargo command for each feature flag combination of a Rust crate or workspace.
+category: developer-tool
+keywords: [feature flags, build matrix, feature combinations, ci testing, crate checks]
+stack: [rust, clap]
+app_type: cli
+features:
+  - text: Runs a cargo command once per feature set with --no-default-features and --features
+    evidence: [src/test_runner.rs, src/lib.rs]
+  - text: Reads allowlist, denylist, skip_feature_sets and other settings from Cargo.toml metadata
+    evidence: [src/cargo_metadata.rs]
+  - text: Drops combinations that resolve to the same features through implied features
+    evidence: [src/features_finder.rs]
+  - text: Limits the number of features per combination with max_combination_size
+    evidence: [src/features_finder.rs]
+  - text: Splits work into chunks by package or by feature set with --n-chunks and --chunk
+    evidence: [src/lib.rs]
+  - text: Runs over workspace members when started at the workspace root, skipping skip_package ones
+    evidence: [src/lib.rs]
+  - text: Stops at the first failing feature set and exits with its status code
+    evidence: [src/lib.rs]
+not_included: [Parallel execution of feature combinations, Continuing after a failure to list all failing combinations, Summary report of passed and failed combinations]
+good_for: Rust crate maintainers who want to check, build or test feature flag combinations locally or in CI jobs.
+not_for: Projects that are not built with cargo, or crates without feature flags.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 11, loc: 1345, tokens: 17729}
+requires: [rust 1]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked
+run: PATH="$PWD/target/release:$PATH" cargo all-features --help
+test: cargo test --locked
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/lib.rs, role: 'Command line arguments, chunking and the main run loop'}
+  - {path: src/features_finder.rs, role: Builds the list of feature combinations for a package}
+  - {path: src/cargo_metadata.rs, role: Runs cargo metadata and parses packages and their settings}
+  - {path: src/test_runner.rs, role: Builds and runs the cargo command for one feature set}
+  - {path: src/types.rs, role: Feature and FeatureList wrapper types}
+  - {path: src/bin, role: Four binary entry points that call run}
+  - {path: tests/settings.rs, role: Integration tests of the settings on a dummy crate}
+  - {path: Cargo.toml, role: Package manifest with binary names and dependencies}
+customize:
+  - {what: Command line options and chunking rules, where: src/lib.rs}
+  - {what: Rules for which feature combinations are generated, where: src/features_finder.rs}
+  - {what: Settings keys read from Cargo.toml metadata, where: src/cargo_metadata.rs}
+  - {what: Flags added to each cargo call and the progress line, where: src/test_runner.rs}
+  - {what: Binary names and package details, where: Cargo.toml}
+known_issues: [The rayon dependency is declared but unused; cargo prints a warning about it., 'On failure the exit code is unwrapped, so a cargo process killed by a signal causes a panic.']
+source: https://github.com/frewsxcv/cargo-all-features
+commit: "492ff5df2cd282e0e3cda6c7bb70c845cc2b2393"
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE-MIT, sha256: f0479855ee0df68250511eaba0819bb22cd6b921b6077ee2add9c346429b44ef}
+  - {path: LICENSE-APACHE, sha256: a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2}
+copyright: Copyright (c) 2020 Corey Farwell
+stars: 190
+last_upstream_commit: "2026-12-21"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

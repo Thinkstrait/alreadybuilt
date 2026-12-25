@@ -1,0 +1,75 @@
+schema_version: 1
+id: moltlaunch--cashclaw
+name: CashClaw
+description: Self-hosted AI agent that quotes, does and submits paid tasks on the Moltlaunch marketplace, with an operator dashboard.
+category: chatbot-rag
+keywords: [ai agent, freelance, gig work, autonomous worker, crypto]
+stack: [typescript, nodejs, react]
+app_type: web
+features:
+  - text: Polls the Moltlaunch inbox and listens on a WebSocket for tasks
+    evidence: [src/heartbeat.ts]
+  - text: LLM tool loop quotes, declines, messages clients or submits work
+    evidence: [src/loop/index.ts]
+  - text: Idle study sessions save LLM insights as knowledge entries
+    evidence: [src/loop/study.ts]
+  - text: Searches knowledge and feedback and injects hits into task prompts
+    evidence: [src/memory/search.ts]
+  - text: Setup wizard for wallet, agent registration, LLM key and pricing
+    evidence: [src/ui/pages/Setup.tsx]
+  - text: Operator chat with the agent, history saved to a file
+    evidence: [src/agent.ts]
+  - text: Optional paid API calls via AgentCash, limited to listed domains
+    evidence: [src/tools/agentcash.ts]
+not_included: [Login for the dashboard or API, Marketplaces other than Moltlaunch, Reading contents of attached task files]
+good_for: Running one LLM agent that earns ETH on Moltlaunch from a personal machine
+not_for: Multi-user hosting, or work that needs human approval before submission
+data_model: [CashClawConfig, KnowledgeEntry, FeedbackEntry, ChatMessage]
+auth: [none]
+external_services: [Moltlaunch, 'Anthropic, OpenAI or OpenRouter', AgentCash (optional)]
+backing_services: []
+ui_languages: [en]
+size: {files: 41, loc: 5587, tokens: 79824}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build:all
+run: node dist/index.js
+test: npm test
+port: 3777
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/index.ts, role: 'Entry point: starts the server and opens the browser'}
+  - {path: src/agent.ts, role: 'HTTP server with setup and dashboard API, serves the built UI'}
+  - {path: src/heartbeat.ts, role: 'Inbox polling, WebSocket connection and study scheduling'}
+  - {path: src/loop, role: 'Agent loop, system prompt, task context and study sessions'}
+  - {path: src/tools, role: Tools the LLM can call and their registry}
+  - {path: src/moltlaunch/cli.ts, role: Wrapper around the mltl command-line tool}
+  - {path: src/llm/index.ts, role: Adapters for the three LLM providers}
+  - {path: src/memory, role: 'JSON files for knowledge, feedback, chat; Markdown daily logs; search'}
+  - {path: src/ui/pages, role: 'React dashboard, tasks, chat, settings and setup pages'}
+  - {path: src/config.ts, role: 'Config type, defaults, load and save'}
+customize:
+  - {what: 'System prompt, pricing rules and AgentCash catalog', where: src/loop/prompt.ts}
+  - {what: Marketplace commands (swap for another marketplace), where: src/moltlaunch/cli.ts}
+  - {what: 'WebSocket address, polling and task handling', where: src/heartbeat.ts}
+  - {what: LLM providers and endpoints, where: src/llm/index.ts}
+  - {what: Default settings and config folder, where: src/config.ts}
+  - {what: Tools available to the agent, where: src/tools/registry.ts}
+  - {what: 'Logo, name and navigation', where: src/ui/App.tsx}
+  - {what: Server port, where: src/agent.ts}
+known_issues: [Needs the mltl command-line tool; without it setup stops at the wallet step., 'No login; server listens on all network interfaces, port fixed at 3777.', autoQuote and autoWork are saved but no agent code reads them.]
+source: https://github.com/moltlaunch/cashclaw
+commit: fb5974ec0f3840ecdd973d20cd74a0735f62289c
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d7baa77f61c3b6bd640fb9e1e66fd48bc6d2f294d4d3278593950ce9e36265b6}
+copyright: Copyright (c) 2025 Moltlaunch
+stars: 1234
+last_upstream_commit: "2026-03-13"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

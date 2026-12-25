@@ -1,0 +1,75 @@
+schema_version: 1
+id: harshal-bsys27--student-management-system
+name: Student Management System
+description: College staff keep student records and attendance; admins edit, other users only view.
+category: school-management
+keywords: [students, attendance, grades, college, school]
+stack: [python, flask, html, sqlite]
+app_type: web
+features:
+  - text: Register and log in; first registered account becomes admin
+    evidence: [backend/app.py]
+  - text: Admins add, edit and delete students
+    evidence: [backend/app.py]
+  - text: Student list filtered by name, roll or branch
+    evidence: [templates/students.html]
+  - text: Admins mark a student Present or Absent for a date
+    evidence: [backend/app.py]
+  - text: Admins upload a student profile picture
+    evidence: [backend/app.py]
+  - text: Admins change another user's role
+    evidence: [templates/admin_users.html]
+  - text: Audit log of admin actions, latest 100 shown
+    evidence: [backend/app.py]
+  - text: Dashboard charts of students per branch and year
+    evidence: [templates/admin_dashboard.html]
+not_included: [Password reset, CSV import or export, 'Courses, classes or timetables', Fees or payments]
+good_for: A small college department tracking students and attendance
+not_for: Schools needing courses, timetables, fees or working grade entry
+data_model: [students, users, audit_logs, attendance, grades]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 18, loc: 4912, tokens: 71536}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -r requirements.txt"]
+build: null
+run: cd backend && ../.venv/bin/flask run --port 5000
+test: null
+port: 5000
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: backend/app.py, role: 'Flask routes, JSON API and SQLite schema setup'}
+  - {path: backend/students.db, role: SQLite database file}
+  - {path: templates, role: HTML pages with inline scripts and styles}
+  - {path: templates/student_profile.html, role: Student profile with attendance and grades tabs}
+  - {path: templates/students.html, role: Student list with search and delete}
+  - {path: templates/admin_dashboard.html, role: Admin dashboard with counts and charts}
+  - {path: templates/admin_users.html, role: User role management page}
+  - {path: static/css/style.css, role: Shared base styles}
+  - {path: static/uploads/profiles, role: Uploaded profile pictures}
+  - {path: requirements.txt, role: Python dependencies}
+customize:
+  - {what: Branch and year options in the add form, where: templates/add_student.html}
+  - {what: Branch and year options in the edit form, where: templates/edit_student.html}
+  - {what: 'Secret key, database path and allowed upload types', where: backend/app.py}
+  - {what: Marks to letter grade thresholds, where: backend/app.py}
+  - {what: 'Page titles, navbar name and inline colours', where: templates}
+  - {what: Rule that the first registered user is admin, where: backend/app.py}
+known_issues: ['No route creates grades: POST /api/grades and the /admin/grades page are missing, so grades cannot be added.', 'Student list, single student and table-count APIs answer without login.', Session secret key is hardcoded in backend/app.py., Add form and edit form offer different branch and year values., 'Icons and charts load from public CDNs, so they need internet.', A students.db database file is committed in backend/.]
+source: https://github.com/Harshal-Bsys27/student-management-system
+commit: b584eacba25c259b13f7984b41f01afead1ae5c2
+main_language: html
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "58aa1ba2ade2e7d99c53ffa7a5f20cc3be79845ea9de4b1f56321274c74b9fab"}
+copyright: Copyright (c) 2026 Harshal Barhate
+stars: 21
+last_upstream_commit: "2026-01-06"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

@@ -1,0 +1,73 @@
+schema_version: 1
+id: ossrs--httpx-static
+name: httpx-static (go-oryx)
+description: Static file server over HTTP/HTTPS that can forward chosen paths to backend servers, for site operators.
+category: cli-utility
+keywords: [static server, reverse proxy, web server, https, file hosting]
+stack: [go]
+app_type: cli
+features:
+  - text: Serves files from a web root folder over HTTP
+    evidence: [httpx-static/main.go]
+  - text: Serves HTTPS with a key and certificate file from flags
+    evidence: [httpx-static/main.go]
+  - text: Selects a certificate per hostname for several HTTPS sites
+    evidence: [httpx-static/mcerts.go]
+  - text: Optional Let's Encrypt certificates with a cache file
+    evidence: [httpx-static/main.go]
+  - text: Forwards requests under a configured path to a backend URL
+    evidence: [httpx-static/main.go]
+  - text: Proxy options to trim or add a path prefix
+    evidence: [httpx-static/main.go]
+  - text: Pre-hook calls a backend first; a non-200 answer blocks the proxy
+    evidence: [httpx-static/main.go]
+  - text: Adds wildcard CORS headers when a request has an Origin header
+    evidence: [httpx-static/main.go]
+not_included: [Configuration file; settings are command-line flags only, Password protection for served files, Load balancing across several backends, Redirect from HTTP to HTTPS]
+good_for: Hosting a static site with a few API paths forwarded to a backend, with HTTPS in front.
+not_for: Setups that need load balancing, a configuration file or password protection for static files.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 8, loc: 727, tokens: 10470}
+requires: [go 1.22]
+setup: [cd httpx-static && go mod download]
+build: cd httpx-static && go build -mod=mod -o objs/httpx-static .
+run: "./httpx-static/objs/httpx-static -http 8080 -root ./httpx-static/html"
+test: cd httpx-static && go test -mod=mod ./...
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: httpx-static/main.go, role: 'Flags, static file handler, reverse proxy, pre-hook, HTTP and HTTPS servers'}
+  - {path: httpx-static/mcerts.go, role: Certificate manager that maps hostnames to key and cert files}
+  - {path: httpx-static/version.go, role: Version number and server signature}
+  - {path: httpx-static/main_test.go, role: Test for the proxy path matching rule}
+  - {path: httpx-static/html, role: Default web root with sample index pages}
+  - {path: httpx-static/Makefile, role: Formats and builds the binary into objs}
+  - {path: Dockerfile, role: 'Builds an image with a self-signed cert, ports 80 and 443'}
+  - {path: main.go, role: Root program that only prints a project description}
+  - {path: ".github/workflows/release.yml", role: Release workflow}
+customize:
+  - {what: Files served as the website, where: httpx-static/html}
+  - {what: 'Flag names, defaults and usage text', where: httpx-static/main.go}
+  - {what: CORS headers and proxy request headers, where: httpx-static/main.go}
+  - {what: Server signature and version number, where: httpx-static/version.go}
+  - {what: 'Container ports, certificate subject and start command', where: Dockerfile}
+known_issues: ['Makefile and Dockerfile build with -mod=vendor, but the repository has no vendor folder.', 'With an HTTPS port enabled, fewer -skey or -scert flags than -sdomain flags cause a panic at startup.']
+source: https://github.com/ossrs/httpx-static
+commit: "0e37969ae563991a44b0ee5eef098b494fec0da4"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fbff5258d42a319bf7a3e143e44d60e676a339243b89e7c8eba2df9978b11aaa}
+copyright: Copyright (c) 2016 winlin
+stars: 643
+last_upstream_commit: "2025-10-15"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

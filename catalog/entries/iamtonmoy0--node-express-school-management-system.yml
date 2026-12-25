@@ -1,0 +1,71 @@
+schema_version: 1
+id: iamtonmoy0--node-express-school-management-system
+name: School Management System
+description: API for schools to manage users and online exams.
+category: school-management
+keywords: [school, exams, quiz, students, grades]
+stack: [javascript, express, mongodb]
+app_type: api
+features:
+  - text: Admin creates teacher and student accounts
+    evidence: [services/staff/teachers.service.js, services/students/students.service.js]
+  - text: Admin creates, edits, deletes academic years
+    evidence: [services/academic/academicYear.service.js]
+  - text: Teachers create and update own exams
+    evidence: [services/academic/exams.service.js]
+  - text: Teachers add four-option questions to exams
+    evidence: [services/academic/questions.service.js]
+  - text: Submitted exam answers are graded passed or failed
+    evidence: [functions/resultCalculate.function.js]
+  - text: Admin publishes results before students see them
+    evidence: [services/academic/results.service.js]
+not_included: [Attendance tracking, Fee payments, User interface, Password reset]
+good_for: School backend with exam grading and admin-published results
+not_for: Anyone needing a ready user interface
+data_model: [Admin, Teacher, Student, AcademicYear, AcademicTerm, ClassLevel, Program, Subject, YearGroup, Exam, Question, ExamResult]
+auth: [email-password]
+external_services: []
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 61, loc: 3641, tokens: 40627}
+requires: [node 20]
+setup: [npm ci]
+build: null
+run: npm start
+test: null
+port: 5130
+open: POST /api/v1/admins/register
+env_required: [DB, JWT_SECRET_KEY, PORT]
+config_files: []
+structure:
+  - {path: server.js, role: Entry point that starts the HTTP server}
+  - {path: app/app.js, role: 'Express app, middleware and route loading'}
+  - {path: config/dbConnect.js, role: MongoDB connection}
+  - {path: routes/v1, role: Route definitions with login and role guards}
+  - {path: controllers, role: Request handlers}
+  - {path: services, role: Business logic and database queries}
+  - {path: models, role: Mongoose schemas}
+  - {path: middlewares, role: 'Token check and admin, teacher, student role checks'}
+  - {path: functions/resultCalculate.function.js, role: Exam grading rules}
+  - {path: utils/tokenGenerator.js, role: JWT signing}
+customize:
+  - {what: 'Template of port, database and JWT secret variables for .env', where: ".env.example"}
+  - {what: Grade remark thresholds and pass or fail rule, where: functions/resultCalculate.function.js}
+  - {what: Exam defaults such as pass mark and duration, where: models/Academic/exams.model.js}
+  - {what: Student fields and student ID format, where: models/Students/students.model.js}
+  - {what: Token lifetime, where: utils/tokenGenerator.js}
+  - {what: API paths and which role may call them, where: routes/v1}
+known_issues: [The commands expect mongodb at 127.0.0.1. Use your own values., 'No way to create the first admin: registering one needs an admin token.', 'Admin profile route fails: populates a missing classLevel field.', "1 package with a critical vulnerability."]
+source: https://github.com/iamtonmoy0/node-express-school-management-system
+commit: "466174ae7140168e66f9b0bc1b8cb76c210b347d"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "987261cd8b0b8ca5a9925f1a40e5c451c7a56e55fb73d7c85f6fa8863e945ba0"}
+copyright: Copyright (c) 2014-2017 Tonmoy Islam
+stars: 46
+last_upstream_commit: "2026-11-12"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}
