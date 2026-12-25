@@ -1,0 +1,75 @@
+schema_version: 1
+id: sharkdp--quizzity
+name: quizzity
+description: Browser quiz where players click a world map to guess city locations, scored by distance and speed.
+category: quiz
+keywords: [geography quiz, map game, city guessing, world map, education]
+stack: [javascript, leaflet, jquery, php, sqlite]
+app_type: web
+features:
+  - text: Asks for six random cities per game to be located by clicking the map
+    evidence: [js/quizzity.js]
+  - text: Scores clicks by distance in km with a multiplier for fast answers
+    evidence: [js/quizzity.js]
+  - text: Shows markers, geodesic lines and popups comparing guesses after a game
+    evidence: [js/quizzity.js]
+  - text: Keeps a personal highscore in browser localStorage
+    evidence: [js/quizzity.js]
+  - text: POST endpoint validates six guesses and stores them in SQLite
+    evidence: [php/log.php]
+  - text: Statistics page draws recorded guesses per city on a map
+    evidence: [statistics/statistics.js]
+  - text: PHP page reports game count, average score and highscore
+    evidence: [php/statistics.php]
+not_included: [User accounts or shared leaderboard, Multiplayer, Choice of city set or difficulty in the UI, Translations]
+good_for: Casual geography practice on a self-hosted static site with optional PHP score logging
+not_for: Classroom tools needing accounts, custom question sets or progress tracking
+data_model: [cities, games, guesses]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 18, loc: 1075, tokens: 13987}
+requires: [node 22]
+setup: [npm ci --ignore-scripts]
+build: npm run build
+run: python3 -m http.server 8000 --directory dist
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Game page markup, intro dialog and analytics snippet'}
+  - {path: js/quizzity.js, role: 'Game logic: city selection, scoring, markers, result dialog'}
+  - {path: css/quizzity.less, role: 'Styles, compiled to CSS by the build'}
+  - {path: geodata, role: City and country JSON plus the script that builds them from GeoNames}
+  - {path: tiles, role: Pre-rendered unlabeled map tiles for zoom levels 2 to 5}
+  - {path: php/log.php, role: Endpoint that stores a finished game in SQLite}
+  - {path: php/statistics.php, role: Table of aggregate score figures}
+  - {path: php/db/create.sql, role: 'SQLite schema for cities, games and guesses'}
+  - {path: statistics, role: Per-city guess map page and scripts that generate its data}
+  - {path: scripts/build.mjs, role: Build script that assembles the site into dist}
+  - {path: map, role: Historical TileMill setup for rendering the tiles}
+customize:
+  - {what: 'Cities per game, scoring rules, map centre, city file loaded', where: js/quizzity.js}
+  - {what: Number of guesses a logged game must contain, where: php/log.php}
+  - {what: Rules for which cities go into each data set, where: geodata/createJSON.py}
+  - {what: 'Title, intro text, footer links and analytics ID', where: index.html}
+  - {what: 'Colours, fonts and dialog sizes', where: css/quizzity.less}
+  - {what: Map tile style, where: map/quizzity/style.mss}
+  - {what: Database schema, where: php/db/create.sql}
+known_issues: [Google Analytics ID of the original author is hard-coded in index.html and statistics/index.html., Logging and php/statistics.php need a PHP server and QUIZZITY_DB set to an SQLite file with the php/db/create.sql schema and the cities inserted., 'Statistics page loads map tiles from tile.openstreetmap.de, so it needs the internet.']
+source: https://github.com/sharkdp/quizzity
+commit: "64399da6c9249769e87853009684f4e952916bce"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "490d9a7f1553bde9c127fa104dbd4add286f9896fee2f141a9e45164c70ae7b6"}
+copyright: Copyright (c) 2015-2020 David Peter
+stars: 150
+last_upstream_commit: "2026-10-11"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}
