@@ -307,7 +307,7 @@ branch `catalog-v1`, which has only this one commit. The server asks for it at t
 The trust is the same as for the server itself: whoever can write to this repository can change both. `use_app` still checks the commit and
 license of every application.
 
-Only the catalog updates itself. How new versions of the server reach users is still open. Rejected: a hosted database (costs, and
+Only the catalog updates itself. D29 says how new versions of the server reach users. Rejected: a hosted database (costs, and
 queries would leave the machine), files of a GitHub release (replacing one is not atomic), `fetch` in Node.js (ignores proxies in
 Node.js 22 by default), and signatures (the key would be in the same repository's secrets).
 
@@ -357,3 +357,29 @@ An independent agent checked the document against the code with made-up data and
 
 Rejected: a higher limit for the overhead (it would be chosen after seeing a number), and new tasks that fit the catalog better (they would no
 longer be independent of it).
+
+## D29. Users start the server with npx, and a release needs the owner's approval on npm (2026-12-25)
+
+**How new versions reach users** (open since D25): `npx -y --fetch-retries=0 --fetch-timeout=5000 alreadybuilt@latest`. npx asks npm for the
+newest version at every start, which takes about half a second. Measured with npm 10.9.9, 11.21.3 and 12.2.3:
+
+| Situation | With the two settings | Without them |
+| --- | --- | --- |
+| No connection, or npm cannot be found | Starts the last version after about 0.5 s | About 70 s (no connection) |
+| The network never answers | Starts the last version after about 5.5 s | Not measured |
+| Slow download, 20 kB/s | Works, 12 s for the first start | Not measured |
+| npm answers with an error, such as 503 | Does not start | Not measured |
+
+Claude Code waits 30 seconds for a server, so without the settings it would be missing whenever there is no connection.
+`e2e/npx-install.mjs` tests the command from the README on Linux, macOS and Windows, with Claude Code.
+
+**The plugin still contains the server.** Starting it with npx before the package exists would run whatever someone else publishes under that
+name. After the first release it can change, and then it can also be installed directly from this repository. The benchmark needs
+the built-in copy with its fixed catalog, so that must stay possible.
+
+**Releases** are made by `release.yml`, started by hand on `main`. It can only stage a version. The owner approves it on npmjs.com with
+two-factor authentication, so nobody can release with a stolen token or by writing to this repository alone. The first version uses a token
+that can only stage. After that npm trusts the workflow and its environment `npm` directly, and the token is deleted.
+`server/package.json` stays private, and only the copy made by `scripts/pack.mjs` can be published. That avoids an accidental `npm publish`.
+
+The MCP Registry gets a version after npm has it. It pins that version, so clients that install from there update when they choose to.
