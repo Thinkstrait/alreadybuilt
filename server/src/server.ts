@@ -45,7 +45,8 @@ async function useAppText(app: App, targetDir: string, signal: AbortSignal): Pro
   ].join("\n");
 }
 
-export function createServer(catalog: Catalog): McpServer {
+/** `current` gives the catalog to use now. It can change while the server runs. */
+export function createServer(current: () => Catalog): McpServer {
   const server = new McpServer({ name: pkg.name, version: pkg.version }, {
     instructions: "Catalog of complete open source applications. When the user asks for a new application, "
       + "search_apps can find one to start from.",
@@ -65,7 +66,7 @@ export function createServer(catalog: Catalog): McpServer {
       required: ["query"],
     }),
     annotations: { readOnlyHint: true, openWorldHint: false },
-  }, async (options) => text(searchText(catalog, options)));
+  }, async (options) => text(searchText(current(), options)));
 
   server.registerTool("get_app", {
     description: "Details of one application: features, what is not included, data model, size and known issues.",
@@ -74,7 +75,7 @@ export function createServer(catalog: Catalog): McpServer {
     }),
     annotations: { readOnlyHint: true, openWorldHint: false },
   }, async ({ id }) => {
-    const app = catalog.get(id);
+    const app = current().get(id);
     return app ? text(data(app.decide)) : unknown(id);
   });
 
@@ -88,7 +89,7 @@ export function createServer(catalog: Catalog): McpServer {
     }),
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
   }, async ({ id, target_dir }, ctx) => {
-    const app = catalog.get(id);
+    const app = current().get(id);
     if (!app) return unknown(id);
     try {
       return text(await useAppText(app, target_dir, ctx.mcpReq.signal));

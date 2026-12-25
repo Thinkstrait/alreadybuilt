@@ -6,7 +6,7 @@ dir=$1 url=${BENCH_REPO_URL:-https://github.com/thinkstrait/alreadybuilt-bench}
 mkdir -p "$dir"
 exec 3>&1 > "$dir/fetch.log" 2>&1
 trap 'echo "private repository: failed" >&3' ERR
-git clone -q --depth 1 --branch main "$url" "$dir/bench"
+git clone -q --depth 1 --branch "${BENCH_REF:-main}" "$url" "$dir/bench"
 if git ls-remote --exit-code --heads "$url" results; then
   # Raw logs are large, so only the small result files are downloaded.
   git clone -q --depth 1 --filter=blob:none --no-checkout --branch results "$url" "$dir/results"

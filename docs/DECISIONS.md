@@ -315,3 +315,46 @@ stayed, because no other one fits better. The corrections were made by an agent 
 
 **The selection is a bias.** The catalog has more small projects than GitHub as a whole, and none that needs Windows, special hardware or a private account to start. The report
 must say so. Rejected: a higher limit for source code (section 6.2 fixes it) and lowering the number of checks to accept more candidates.
+
+## D25. The catalog updates itself from a branch of this repository (2026-12-25)
+
+The owner wants users to always have the newest catalog without doing anything, and nothing may cost money. The YAML files stay the
+source. When they change on `main`, `publish-catalog.yml` builds `catalog.db`, checks it with the code of the server, and puts it on the
+branch `catalog-v1`, which has only this one commit. The server asks for it at the start and every hour.
+
+- **With git**, which `use_app` needs anyway. It works with the proxy settings people already have, checks the content by its hash, and
+  asking if something changed costs almost nothing.
+- **Independent of searches.** The time of a request says when a server runs, and nothing about what someone does with it.
+- **Never backwards.** The server only takes a catalog with a later date than its own, and only if format, integrity and
+  sources are right. Otherwise the last good one stays.
+- **A catalog without a date is fixed.** `build_db.py --fixed` makes one for the benchmark, and trial cards never have one. So the
+  runs do not depend on a setting inside the container.
+- The requests always go to github.com, even if someone lets git use a mirror or SSH for GitHub. Otherwise a check in the background could
+  ask for a key. Whoever reaches GitHub only through a mirror keeps the catalog that came with the server.
+- A new table format gets a new branch. Older servers keep `catalog-v1`, so it must be built as long as they are in use.
+
+The trust is the same as for the server itself: whoever can write to this repository can change both. `use_app` still checks the commit and
+license of every application.
+
+Only the catalog updates itself. **WP12 must decide how new versions of the server reach users.** Rejected: a hosted database (costs, and
+queries would leave the machine), files of a GitHub release (replacing one is not atomic), `fetch` in Node.js (ignores proxies in
+Node.js 22 by default), and signatures (the key would be in the same repository's secrets).
+
+An independent agent found 8 problems before the merge. The serious one was that the server did not start without a home folder. All were
+fixed or, for mirrors, written down here.
+
+## D26. CI runs once for each change, and on macOS only where the server can be affected (2026-12-25)
+
+GitHub often has no free macOS machine, and waiting for one held up pull requests that cannot affect the server. The server tests on macOS
+now run on every push to `main`, and in a pull request only if it changes something that they use: `server/`, `plugin/`, `schema/`,
+`catalog/categories.yml`, `LICENSE`, the scripts that build the catalog with their requirements, or `ci.yml`. A dependency that is missing in this
+list still shows up on `main`.
+
+Catalog entries are not in the list. The build reads them on every system with the same Python code, so Linux finds an entry that is wrong.
+
+CI also ran twice for each pull request, for the push and for the request. Now it runs on pull requests and on pushes to `main`. This gives the
+same coverage for everything that reaches `main`, because the run of a pull request tests it merged into `main`. The secret scan also runs on every push to any other branch
+(`secret-scan.yml`), because all branches are public. Linux and Windows still run every time.
+
+A longer time limit for the macOS job would not help. It counts only from the moment a machine is found. In seven cancelled jobs that were
+looked at, GitHub itself gave up looking for one after 15 to 20 minutes. Such a job has to be started again.

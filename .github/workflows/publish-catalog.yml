@@ -1,0 +1,52 @@
+name: Publish catalog
+# Puts the newest catalog.db on the branch catalog-v1, where the servers of all users get it (D25). The branch has only one commit.
+# The number is FORMAT in pipeline/build_db.py. A new format needs a new branch, because older servers cannot read it.
+# A push made with GITHUB_TOKEN does not start this workflow. A workflow that changes entries that way must start it itself.
+on:
+  push:
+    branches: [main]
+    paths: [catalog/entries/**, catalog/categories.yml, pipeline/build_db.py, pipeline/entries.py, pipeline/validate.py, schema/entry.schema.json,
+            .github/workflows/publish-catalog.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-catalog
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with: {ref: main, persist-credentials: false}
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - run: pip install -q -r pipeline/requirements.txt
+      - run: mkdir out && cp catalog/LICENSE out/ && python3 pipeline/build_db.py --out out/catalog.db
+      - run: node server/scripts/check-catalog.mjs out/catalog.db
+      - uses: actions/upload-artifact@v7
+        with: {name: catalog, path: out}
+  # A job of its own, so that nothing from a third party runs where the repository can be written.
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: {name: catalog, path: out}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_RUN_ATTEMPT" != 1 ]; then
+            echo "::error::This could publish an old catalog. Start the workflow from the beginning with Run workflow instead."
+            exit 1
+          fi
+          cd out
+          git init -q -b catalog-v1
+          git add LICENSE catalog.db
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Catalog from $GITHUB_SHA"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" catalog-v1

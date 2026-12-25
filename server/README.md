@@ -1,7 +1,7 @@
 # MCP server
 
 Searches the catalog and copies one application into a folder. Runs on the user's machine over stdio. Search needs no network,
-no query leaves the machine, and there is no telemetry. See section 7 of the [specification](../docs/SPEC.md), and D15 to D18 and D22 in the
+no query leaves the machine, and there is no telemetry. The catalog updates itself, see below. See section 7 of the [specification](../docs/SPEC.md), and D15 to D18, D22 and D25 in the
 [decisions](../docs/DECISIONS.md).
 
 Needs Node.js 22.16 or later, or 24 or later, and git for `use_app`.
@@ -17,13 +17,28 @@ or if the folder has files. It leaves out files that coding agents, editors or g
 and `.vscode`, and lists them in its answer. The copied code is still a stranger's code. The catalog's checks lower the
 risk and do not remove it.
 
+## Updates of the catalog
+
+The server comes with a catalog. When it starts, and then every hour, it asks GitHub with git for a newer one on the branch `catalog-v1`
+and switches to it without a restart. All servers on a machine share the download and ask about once an hour together. GitHub sees
+the request like any other download. It has nothing about searches, and does not depend on when you search. Without a connection,
+the last good catalog stays in use.
+
+| To | Do |
+| --- | --- |
+| Turn updates off | Set `ALREADYBUILT_UPDATE=off`. The server then uses the catalog it came with |
+| Use a certain file | Set `ALREADYBUILT_DB` to its path. It is never updated |
+| Build a server whose catalog never changes, as the benchmark needs | `python3 pipeline/build_db.py --fixed --out fixed.db`, then `npm run build -- fixed.db` in `server` |
+
+Downloads are in `~/.cache/alreadybuilt`, `~/Library/Caches/alreadybuilt` on macOS and `%LOCALAPPDATA%\alreadybuilt` on Windows.
+
 ## Working on it
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r pipeline/requirements.txt       # in the main folder
 .venv/bin/python pipeline/build_db.py --draft --out /tmp/trial.db schema/examples/*.yml
 cd server && npm ci
-npm run build -- /tmp/trial.db     # without a file: the real catalog, which is empty until WP6
+npm run build -- /tmp/trial.db     # without a file: the real catalog
 npm run typecheck && npm test
 claude --plugin-dir ../plugin      # try it
 ```
@@ -34,8 +49,7 @@ The build writes `dist/` (the package) and `plugin/server/` (a copy for the plug
 | --- | --- |
 | `src/catalog.ts` | Reads `catalog.db` and ranks. `THRESHOLD`, field weights and stop words are first guesses for WP7 to tune |
 | `src/use-app.ts`, `git.ts`, `paths.ts` | Download, checks and copy. Treats the repository as hostile |
+| `src/updates.ts` | Looks for a newer catalog, checks it and switches to it |
 | `src/server.ts` | The three tools and their texts |
 | `e2e/clean-install.sh`, `inspector.sh`, `second-client.mjs`, `check_plugin.py` | Run in CI without a login |
 | `e2e/measure_tokens.py`, `run_requests.py` | Need a Claude login: start "Measurement trial" by hand on `main` with `plugin` |
-
-`ALREADYBUILT_DB` makes the server read another database.
