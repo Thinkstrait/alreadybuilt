@@ -1,0 +1,105 @@
+{
+ "category": "snippet-pastebin",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mtlynch--logpaste",
+  "backing_services": [],
+  "size": {
+   "files": 28,
+   "loc": 1683,
+   "tokens": 16748
+  },
+  "requires": [
+   "go 1.27"
+  ],
+  "setup": [
+   "go mod download",
+   "mkdir -p data"
+  ],
+  "build": "go build -o bin/logpaste ./cmd/logpaste",
+  "run": "./bin/logpaste",
+  "test": "go test ./...",
+  "port": 3001,
+  "open": "/",
+  "env_required": [
+   "PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/mtlynch/logpaste",
+  "commit": "e83d37c59a55666c92ae67c1cb155ba473ed0d09",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "44eba9ce6cf3d3e95bb2e3c02d45d7f6bb3ee75bceb2bdbc8a9d4803a1a8b5f1"
+   }
+  ],
+  "copyright": "Copyright 2021 Michael Lynch",
+  "stars": 341,
+  "last_upstream_commit": "2026-11-05",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete log-paste web service that stores data in embedded SQLite, and S3 replication is optional.",
+  "category": "snippet-pastebin",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PORT",
+    "value": "3001"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "mkdir -p data"
+  ],
+  "build": "go build -o bin/logpaste ./cmd/logpaste",
+  "run": "./bin/logpaste",
+  "test": "go test ./...",
+  "example": null,
+  "port": 3001,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3001",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3001/",
+  "title": "LogPaste",
+  "elements": 2
+ },
+ "page_text": "LogPaste\n\nA minimalist, open-source debug log upload service\n\nUpload via web UI\nUpload\nUpload from the command line\n\nUpload text:\n\necho \"some text I want to upload\" | \\\n  curl -F '_=<-' http://localhost:3001\n\nUpload a file's contents:\n\ncurl -F \"_=@/path/to/file.txt\" http://localhost:3001\nUpload via JavaScript\n<script src=\"http://localhost:3001/js/logpaste.js\"></script>\n<script>\nconst text = \"some text I want to upload\";\n\nlogpaste.uploadText(text).then((id) => {\n  console.log(`uploaded to http://localhost:3001/${id}`);\n});\n</script>\nSource code\n\nLogPaste's source is available under the MIT License and easy to self-host.\n\nhttps://github.com/mtlynch/logpaste",
+ "attempts": 1,
+ "usage": {
+  "input": 8892,
+  "output": 891,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02669
+ }
+}
