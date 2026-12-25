@@ -1,7 +1,54 @@
 # Retrieval quality test
 
 Does `search_apps` find a suitable application, and does it say so when there is none?
-Results will be added to this page. The metrics below were defined before any request existed.
+The metrics below were defined before any request existed.
+
+## Results (2026-12-25)
+
+105 applications, search of commit `f11fa7e`. The test requests ran once, after the search was tuned on the development requests.
+
+| Test requests | Free (100) | By category (70) | Threshold |
+| --- | --- | --- | --- |
+| Have a suitable application | 6 | 24 | |
+| Recall@5 | 1 of 6 | **0.75** (0.58 to 0.92), missed | 0.85 |
+| Relevance of the first result | 1 of 6 | **0.75** (0.58 to 0.92), passed | 0.65 |
+| Accuracy of "no match" | **0.93** (0.86 to 0.98), passed | **0.57** (0.44 to 0.72), missed | 0.80 |
+| Average response | 41 tokens, passed | 110 tokens, passed | 700 |
+
+In brackets: 95% interval over the requests. The free set also misses the first two thresholds, but six requests are too few to say how far.
+
+**How often AlreadyBuilt has something to offer: rarely.** Of all 150 free requests, 7 have a suitable application (grade 2), none has one with grade 3, and 113
+have only a related one (grade 1), which the judge thinks is no better than starting from nothing. A second, milder judge found more, see below. For 30 nothing is related. Even for a
+typical request in a category and kind of program that the catalog covers, only 35 of 105 have a suitable application.
+
+**Why two thresholds were missed**
+
+- *Recall:* in all 11 misses the search showed nothing. It never showed only wrong applications when a suitable one existed. The second query that the skill
+  allows finds all 6 that were missed in the set by category, and none of the 5 in the free set. The share of "no match" then falls to 0.48 and 0.87.
+- *No match:* of the 27 answers that should have been `no_good_match`, 23 show a related application (grade 1): often the right topic with too few
+  functions, but also another purpose or kind of program. Only 4 show nothing but unrelated ones. A query of a few words does not say which functions are
+  needed, so the search cannot see this. The agent has to notice it in `get_app`. Whether it does is not measured here. This miss was expected: after
+  tuning, the share was 11 of 24 (0.46) on the development requests of this set.
+
+The search was not changed after the test. D30 in [docs/DECISIONS.md](../docs/DECISIONS.md) has the reasons.
+
+**How far the judges agree.** Two models gave the same grade to 96% of the 1,036 candidates that both saw, and never differed by more than one. But
+most candidates are clearly unsuitable. Of the ten that at least one judge called suitable in the test requests, both did so for only three, and in every such
+disagreement the second judge was the milder one. Among the 30 free requests that both judged (development and test), the first judge finds a suitable application for 1
+and the second for 5. The share of 7 in 150 is therefore the strict reading, and a milder judge would find several times as many.
+
+**Other limits.** All requests, queries and grades come from language models, not from users. The 15 kinds of people were chosen by hand, so the mix of requests is not real
+demand. About 32 of the 105 applications were graded for each request, and the others count as unsuitable.
+
+**What would help more requests**
+
+- *Other kinds of applications.* For 110 of the 150 free requests the agent searched for a web application, but only 41 of the 105 applications are one, and 33 are command line programs.
+  Many requests are about running a small organization: shifts, bookings, orders, stock, records with due dates.
+- *Larger ones, perhaps.* This is a weak hint, because size is not completeness. Compared with requests of their own category and kind, applications with less than 50,000
+  tokens of source code were suitable in 14% of cases (9 of 63), larger ones in 29% (28 of 96). Web applications and command line programs alone point the same way.
+- *More of the same alone* helps less. In this small sample, categories with several applications did not have a suitable one more often than categories with one.
+
+The test used about 7.5 million tokens from a subscription, $45 at list price.
 
 ## Steps
 
