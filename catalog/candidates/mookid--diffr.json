@@ -1,0 +1,89 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "mookid--diffr",
+  "backing_services": [],
+  "size": {
+   "files": 7,
+   "loc": 3029,
+   "tokens": 34710
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release",
+  "run": "cargo run --release -- --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/mookid/diffr",
+  "commit": "2152742e90520c5be32fbec3fbbfe670f3b7929b",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.txt",
+    "sha256": "cdf9f87e2149ac4618c899fa5d745428aa207e8db4e693bb15ac71069aebbb88"
+   }
+  ],
+  "copyright": "Copyright 2019 Nathan Moreau",
+  "stars": 623,
+  "last_upstream_commit": "2026-01-05",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "diffr is a complete command-line diff highlighter that reads stdin and needs no external services.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release",
+  "run": "cargo run --release -- --help",
+  "test": "cargo test",
+  "example": "diff -u assets/h.txt assets/help.txt | target/release/diffr --line-numbers",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "/github.com/mookid/diffr\"\n   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n11 | repository = \"https://github.com/mookid/diffr\"\n   |              ---------------------------------\n   |\n   = note: `cargo::redundant_homepage` is set to `warn` by default\nhelp: consider removing `package.homepage`\nwarning: `diffr` (manifest) generated 1 warning\n    Finished `release` profile [optimized + debuginfo] target(s) in 0.00s\n     Running `target/release/diffr --help`\ndiffr 0.1.5\nNathan Moreau <nathan.moreau@m4x.org>\n\ndiffr adds word-level diff on top of unified diffs.\nword-level diff information is displayed using text attributes.\n\nUSAGE:\n    diffr reads from standard input and writes to standard output.\n\n    Typical usage is for interactive use of diff:\n    diff -u <file1> <file2> | diffr\n    git show | diffr\n\nOPTIONS:\n        --colors <COLOR_SPEC>...\n            Configure color settings for console ouput.\n\n            There are four faces to customize:\n            +----------------+--------------+----------------+\n            |  line prefix   |      +       |       -        |\n            +----------------+--------------+----------------+\n            | common segment |    added     |    removed     |\n            | unique segment | refine-added | refine-removed |\n            +----------------+--------------+----------------+\n\n            The customization allows\n            - to change the foreground or background color;\n            - to set or unset the attributes 'bold', 'intense', 'underline';\n            - to clear all attributes.\n\n            Customization is done passing a color_spec argument.\n            This flag may be provided multiple times.\n\n            The syntax is the following:\n\n            color_spec = face-name + ':' + attributes\n            attributes = attribute\n                       | attribute + ':' + attributes\n            attribute  = ('foreground' | 'background') + ':' + color\n                       | (<empty> | 'no') + font-flag\n                       | 'none'\n            font-flag  = 'italic'\n                       | 'bold'\n                       | 'intense'\n                       | 'underline'\n            color      = 'none'\n                       | [0-255]\n                       | [0-255] + ',' + [0-255] + ',' + [0-255]\n                       | ('black', 'blue', 'green', 'red',\n                          'cyan', 'magenta', 'yellow', 'white')\n\n            For example, the color_spec\n\n                'refine-added:background:blue:bold'\n\n            sets the color of unique added segments with\n            a blue background, written with a bold font.\n\n        --line-numbers <compact|aligned>\n            Display line numbers. Style is optional.\n            When style = 'compact', take as little width as possible.\n            When style = 'aligned', align to tab stops (useful if tab is used for indentation). [default: compact]\n\n    -h, --help\n            Prints help information\n\n    -V, --version\n            Prints version information\n",
+  "example_output": "--- assets/h.txt\t2026-12-25 06:39:59.613008175 +0000\n+++ assets/help.txt\t2026-12-25 06:39:59.613008175 +0000\n@@ -12,7 +12,57 @@\n   12     git show | diffr\n   13 \n   14 OPTIONS:\n15   -        --colors <COLOR_SPEC>...    Configure color settings.\n16   -        --line-numbers              Display line numbers.\n17   -    -h, --help                      Prints help information\n18   -    -V, --version                   Prints version information\n   15+        --colors <COLOR_SPEC>...\n   16+            Configure color settings for console ouput.\n   17+\n   18+            There are four faces to customize:\n   19+            +----------------+--------------+----------------+\n   20+            |  line prefix   |      +       |       -        |\n   21+            +----------------+--------------+----------------+\n   22+            | common segment |    added     |    removed     |\n   23+            | unique segment | refine-added | refine-removed |\n   24+            +----------------+--------------+----------------+\n   25+\n   26+            The customization allows\n   27+            - to change the foreground or background color;\n   28+            - to set or unset the attributes 'bold', 'intense', 'underline';\n   29+            - to clear all attributes.\n   30+\n   31+            Customization is done passing a color_spec argument.\n   32+            This flag may be provided multiple times.\n   33+\n   34+            The syntax is the following:\n   35+\n   36+            color_spec = face-name + ':' + attributes\n   37+            attributes = attribute\n   38+                       | attribute + ':' + attributes\n   39+            attribute  = ('foreground' | 'background') + ':' + color\n   40+                       | (<empty> | 'no') + font-flag\n   41+                       | 'none'\n   42+            font-flag  = 'italic'\n   43+                       | 'bold'\n   44+                       | 'intense'\n   45+                       | 'underline'\n   46+            color      = 'none'\n   47+                       | [0-255]\n   48+                       | [0-255] + ',' + [0-255] + ',' + [0-255]\n   49+                       | ('black', 'blue', 'green', 'red',\n   50+                          'cyan', 'magenta', 'yellow', 'white')\n   51+\n   52+            For example, the color_spec\n   53+\n   54+                'refine-added:background:blue:bold'\n   55+\n   56+            sets the color of unique added segments with\n   57+            a blue background, written with a bold font.\n   58+\n   59+        --line-numbers <compact|aligned>\n   60+            Display line numbers. Style is optional.\n   61+            When style = 'compact', take as little width as possible.\n   62+            When style = 'aligned', align to tab stops (useful if tab is used for indentation). [default: compact]\n   63+\n   64+    -h, --help\n   65+            Prints help information\n   66+\n   67+    -V, --version\n   68+            Prints version information\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 6139,
+  "output": 940,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02168
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "rebelcore--jellyfin_exporter",
+  "backing_services": [],
+  "size": {
+   "files": 29,
+   "loc": 6009,
+   "tokens": 83136
+  },
+  "requires": [
+   "go 1.27"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o jellyfin_exporter .",
+  "run": "./jellyfin_exporter --jellyfin.address=http://localhost:8096",
+  "test": null,
+  "port": 9594,
+  "open": "/metrics",
+  "env_required": [
+   "JELLYFIN_TOKEN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/rebelcore/jellyfin_exporter",
+  "commit": "917cd4718e608bba54f4584c91347e6c0f9b2161",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "c1fba56edfa1ebe272996ed66ff0ef3dd39425e5b27d8f84d0c4fd7e8e44f64a"
+   }
+  ],
+  "copyright": "Copyright 2010 Rebel Media",
+  "stars": 65,
+  "last_upstream_commit": "2026-12-21",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Prometheus exporter server that starts with any token and serves metrics even when no Jellyfin server is reachable.",
+  "category": "uptime-monitoring",
+  "app_type": "api",
+  "verify": "api",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "JELLYFIN_TOKEN",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o jellyfin_exporter .",
+  "run": "./jellyfin_exporter --jellyfin.address=http://localhost:8096",
+  "test": "go test ./...",
+  "example": null,
+  "port": 9594,
+  "open": "/metrics",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:9594",
+  "status": 200,
+  "type": "text/plain; version=0.0.4; charset=utf-8; escaping=underscores"
+ },
+ "page_text": "# HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.\n# TYPE go_gc_duration_seconds summary\ngo_gc_duration_seconds{quantile=\"0\"} 0\ngo_gc_duration_seconds{quantile=\"0.25\"} 0\ngo_gc_duration_seconds{quantile=\"0.5\"} 0\ngo_gc_duration_seconds{quantile=\"0.75\"} 0\ngo_gc_duration_seconds{quantile=\"1\"} 0\ngo_gc_duration_seconds_sum 0\ngo_gc_duration_seconds_count 0\n# HELP go_gc_gogc_percent Heap size target percentage configured by the user, otherwise 100. This value is set by the GOGC environment variable, and the runtime/debug.SetGCPercent function. Sourced from /gc/gogc:percent.\n# TYPE go_gc_gogc_percent gauge\ngo_gc_gogc_percent 100\n# HELP go_gc_gomemlimit_bytes Go runtime memory limit configured by the user, otherwise math.MaxInt64. This value is set by the GOMEMLIMIT environment variable, and the runtime/debug.SetMemoryLimit function. Sourced from /gc/gomemlimit:bytes.\n# TYPE go_gc_gomemlimit_bytes gauge\ngo_gc_gomemlimit_bytes 9.",
+ "attempts": 1,
+ "usage": {
+  "input": 18135,
+  "output": 1013,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0464
+ }
+}
