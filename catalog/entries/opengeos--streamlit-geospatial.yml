@@ -1,0 +1,70 @@
+schema_version: 1
+id: opengeos--streamlit-geospatial
+name: streamlit-geospatial
+description: Map demos, a satellite timelapse maker and a US housing data map for GIS users.
+category: maps-delivery
+keywords: [maps, geospatial, satellite timelapse, housing market, land cover]
+stack: [python, streamlit, leafmap, geemap]
+app_type: web
+features:
+  - text: Creates Landsat, Sentinel-2, GOES and MODIS timelapse GIFs and MP4s through Earth Engine
+    evidence: [pages/1_📷_Timelapse.py]
+  - text: Choropleth map of realtor.com housing metrics by nation, state, metro or county
+    evidence: [pages/2_🏠_U.S._Housing.py]
+  - text: Shows an uploaded GeoJSON, KML or zip vector file on a map
+    evidence: [pages/9_🔲_Vector_Data_Visualization.py]
+  - text: Searches the Earth Engine data catalog and adds a dataset to a map
+    evidence: [pages/10_🌍_Earth_Engine_Datasets.py]
+  - text: Split-panel comparison of National Library of Scotland historical map layers and basemaps
+    evidence: [pages/11_🧱_Ordnance_Survey.py]
+  - text: Searches XYZ basemap tile services by keyword and adds them to a map
+    evidence: [pages/6_🗺️_Basemaps.py]
+not_included: [User accounts or login, Database or saved maps, Zip-code scale in the housing map selector]
+good_for: GIS users who want a base for map dashboards or satellite timelapse tools built on Earth Engine.
+not_for: Delivery routing or tracking, or use without internet and a Google Earth Engine account.
+data_model: []
+auth: [none]
+external_services: [Google Earth Engine]
+backing_services: []
+ui_languages: [en]
+size: {files: 17, loc: 2646, tokens: 43937}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install folium \"geemap[extra]\" geopandas keplergl leafmap localtileserver plotly pyarrow streamlit streamlit-folium streamlit-keplergl"]
+build: null
+run: ".venv/bin/streamlit run Home.py --server.port 8501 --server.headless true --browser.gatherUsageStats false"
+test: null
+port: 8501
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: Home.py, role: Landing page with sidebar text and sample timelapse images}
+  - {path: pages/1_📷_Timelapse.py, role: Satellite timelapse creator}
+  - {path: pages/2_🏠_U.S._Housing.py, role: Housing data choropleth dashboard}
+  - {path: pages/9_🔲_Vector_Data_Visualization.py, role: Vector file upload and display}
+  - {path: pages/10_🌍_Earth_Engine_Datasets.py, role: Earth Engine catalog search and NLCD viewer}
+  - {path: pages/7_📦_Web_Map_Service.py, role: WMS layer viewer with URL whitelist}
+  - {path: data, role: 'Boundary GeoJSON files, COG list, tile list, housing data dictionary'}
+  - {path: requirements.txt, role: Python dependencies}
+  - {path: packages.txt, role: System packages for deployment}
+customize:
+  - {what: 'Home page title, intro and sidebar contact text', where: Home.py}
+  - {what: Sidebar text repeated at the top of each page, where: pages}
+  - {what: Housing data source URLs, where: pages/2_🏠_U.S._Housing.py}
+  - {what: Sample regions and satellite collections, where: pages/1_📷_Timelapse.py}
+  - {what: Trusted WMS URL list, where: pages/7_📦_Web_Map_Service.py}
+  - {what: Historical tile layer list, where: data/scotland_xyz.tsv}
+known_issues: ['Timelapse, Earth Engine Datasets, Land Cover and Building Footprints pages need Google Earth Engine credentials (EARTHENGINE_TOKEN).', WMS page accepts only one whitelisted URL and raises a NameError for any other., 'Housing data and demo datasets are loaded from remote URLs, so internet is required.']
+source: https://github.com/opengeos/streamlit-geospatial
+commit: "874269051d13d8d6a47a6f93fe11aea7c75a7dd2"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b44bb993b745c60e8f25d7254f795f18f350176c47c74a20319b226ba320503a}
+copyright: Copyright (c) 2021 Qiusheng Wu
+stars: 1033
+last_upstream_commit: "2026-11-16"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

@@ -1,0 +1,79 @@
+schema_version: 1
+id: samber--invoice-as-a-service
+name: Invoice as a service
+description: API that renders a PDF invoice from one JSON request and can send it to S3, FTP, a webhook, Zapier or email.
+category: invoicing
+keywords: [invoice, billing, pdf invoice, invoice generator, receipt]
+stack: [php, laravel, dompdf]
+app_type: api
+features:
+  - text: Renders a PDF invoice from a JSON POST and computes subtotal, taxes and total
+    evidence: [app/Http/Controllers/InvoiceController.php]
+  - text: Sends the PDF to a presigned S3 URL, FTP server, webhook or Zapier hook
+    evidence: [app/Helpers/Storage.php]
+  - text: Emails the PDF as an attachment over SMTP
+    evidence: [app/Helpers/Email.php]
+  - text: Signs PDFs with a configured certificate, optional RFC 3161 timestamp
+    evidence: [app/Helpers/PdfSigner.php]
+  - text: Default delivery destinations set by environment variables
+    evidence: [app/Helpers/Delivery.php]
+  - text: Optional bearer token on the API
+    evidence: [app/Http/Middleware/RequireApiToken.php]
+  - text: Downloads and checks a company logo from a public URL
+    evidence: [app/Helpers/RemoteLogo.php]
+  - text: Limits each client to 120 requests per minute
+    evidence: [bootstrap/app.php]
+not_included: [Storing invoices or customers, Invoice numbering, Online payments or payment tracking, Discounts on items, Web interface for creating invoices, Background queue for deliveries, SFTP upload]
+good_for: Backend services that need PDF invoices from their own billing data, self-hosted
+not_for: People who need an invoicing tool with a user interface, records or payment tracking
+data_model: []
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, es]
+size: {files: 115, loc: 13464, tokens: 227189}
+requires: [php 8.5, composer, 'php extensions ftp, gd', debian packages unzip]
+setup: [composer install --no-interaction]
+build: null
+run: php artisan serve --host 0.0.0.0 --port 8000
+test: null
+port: 8000
+open: POST /api/invoice/generate
+env_required: []
+config_files: []
+structure:
+  - {path: routes/api.php, role: Single API route}
+  - {path: app/Http/Controllers/InvoiceController.php, role: 'Validation, totals and delivery dispatch'}
+  - {path: app/Helpers/PDF.php, role: Renders the invoice template with Dompdf}
+  - {path: app/Helpers/Storage.php, role: 'S3, FTP, webhook and Zapier uploads'}
+  - {path: app/Helpers/Delivery.php, role: Merges environment and request delivery settings}
+  - {path: app/Helpers/PdfSigner.php, role: PDF digital signature}
+  - {path: app/Helpers/PublicHost.php, role: Public address check for outgoing URLs}
+  - {path: app/Mail/InvoiceMail.php, role: Invoice email with the PDF attached}
+  - {path: resources/views/invoices/default.blade.php, role: Invoice template}
+  - {path: resources/lang, role: English and Spanish texts}
+  - {path: config, role: 'Delivery, mail, signing and invoice settings'}
+  - {path: tests, role: PHPUnit tests}
+customize:
+  - {what: Invoice layout and colours, where: resources/views/invoices/default.blade.php}
+  - {what: 'Invoice and email texts, translations', where: resources/lang}
+  - {what: 'Accepted fields, limits, languages and date format', where: app/Http/Controllers/InvoiceController.php}
+  - {what: Email body, where: resources/views/emails/default.blade.php}
+  - {what: Paid stamp image, where: public/img/paid.png}
+  - {what: Default delivery destinations, where: config/delivery.php}
+  - {what: Default number format, where: config/invoice.php}
+  - {what: Rate limit, where: bootstrap/app.php}
+known_issues: [API is open to everyone unless API_TOKEN is set, 'Callers can make the server connect to FTP and webhook hosts they choose, private addresses included']
+source: https://github.com/samber/invoice-as-a-service
+commit: "67d9b467567617b0fae5ee33a4c236c83fba07fd"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "284b92341b27e749a461db8de961d659fb737033360d79013753266e3655b35e"}
+copyright: Copyright (c) Samuel Berthe
+stars: 217
+last_upstream_commit: "2026-12-12"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}
