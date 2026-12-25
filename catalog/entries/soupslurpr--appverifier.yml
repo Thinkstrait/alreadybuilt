@@ -1,0 +1,69 @@
+schema_version: 1
+id: soupslurpr--appverifier
+name: AppVerifier
+description: Android app that checks apps and APK files by signing certificate hash.
+category: security-tool
+keywords: [verify app, apk checker, fake app, signature, authenticity, fingerprint]
+stack: [kotlin, jetpack-compose, android]
+app_type: mobile
+features:
+  - text: List and search installed non-system apps
+    evidence: [app/src/main/kotlin/dev/soupslurpr/appverifier/ui/AppListScreen.kt]
+  - text: Get SHA-256 signing hashes of apps and APK files
+    evidence: [app/src/main/kotlin/dev/soupslurpr/appverifier/ui/VerifyAppViewModel.kt]
+  - text: Check hashes against a built-in database
+    evidence: [app/src/main/kotlin/dev/soupslurpr/appverifier/InternalVerificationInfoDatabase.kt]
+  - text: Compare with pasted or shared verification text
+    evidence: [app/src/main/kotlin/dev/soupslurpr/appverifier/ui/VerifyAppViewModel.kt]
+  - text: Copy or share an app's verification info
+    evidence: [app/src/main/kotlin/dev/soupslurpr/appverifier/ui/VerifyAppScreen.kt]
+  - text: Accept APK files and text sent from other apps
+    evidence: [app/src/main/kotlin/dev/soupslurpr/appverifier/MainActivity.kt]
+not_included: [Malware scanning, Saving your own trusted hashes, Online database updates, Checks on app install or update, QR code scanning]
+good_for: Android users checking that an app or APK is signed by its expected developer
+not_for: Malware detection or checking preinstalled system apps
+data_model: [internalVerificationInfoDatabase, Hashes]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 22, loc: 5082, tokens: 70484}
+requires: [android sdk 35]
+setup: []
+build: bash gradlew assembleDebug
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/main/kotlin/dev/soupslurpr/appverifier/AppVerifier.kt, role: Navigation and screen wiring}
+  - {path: app/src/main/kotlin/dev/soupslurpr/appverifier/MainActivity.kt, role: Entry point and incoming file or text handling}
+  - {path: app/src/main/kotlin/dev/soupslurpr/appverifier/ui, role: Compose screens and verification view model}
+  - {path: app/src/main/kotlin/dev/soupslurpr/appverifier/data/VerifyAppUiState.kt, role: Status types and hash models}
+  - {path: app/src/main/kotlin/dev/soupslurpr/appverifier/preferences, role: Settings stored with DataStore}
+  - {path: app/src/main/AndroidManifest.xml, role: Package query permission and intent filters}
+customize:
+  - {what: Known app signing hashes and sources, where: app/src/main/kotlin/dev/soupslurpr/appverifier/InternalVerificationInfoDatabase.kt}
+  - {what: 'App name, settings texts, privacy policy', where: app/src/main/res/values/strings.xml}
+  - {what: Verification status messages, where: app/src/main/kotlin/dev/soupslurpr/appverifier/data/VerifyAppUiState.kt}
+  - {what: Original author's donation address and text, where: app/src/main/kotlin/dev/soupslurpr/appverifier/ui/DonationScreen.kt}
+  - {what: Source code link and settings items, where: app/src/main/kotlin/dev/soupslurpr/appverifier/ui/SettingsScreen.kt}
+  - {what: Application id and version, where: app/build.gradle.kts}
+  - {what: Fallback colors below Android 12, where: app/src/main/kotlin/dev/soupslurpr/appverifier/ui/theme/Color.kt}
+known_issues: ['Hash database is hard-coded, so changes need a new release', App list loads package data on the UI thread, Shared files are handled inside UI code and may be reprocessed on redraw]
+source: https://github.com/soupslurpr/AppVerifier
+commit: d39e32effd1ac2ef9d93d9669cd8b5e2a21cf6da
+main_language: kotlin
+license: ISC
+license_files:
+  - {path: LICENSE.txt, sha256: "98039a52e6b59b3c087bcd3a3af380bcd37610d045789fdb797009698a17fee6"}
+  - {path: LICENSE.material-symbols.txt, sha256: "49335b1e942807460e91639d5c682ec3d047062cdea627ca19745155e1267845"}
+copyright: Copyright (c) 2024-2025 soupslurpr
+stars: 1292
+last_upstream_commit: "2026-09-18"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

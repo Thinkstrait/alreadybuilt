@@ -1,0 +1,73 @@
+schema_version: 1
+id: olgasafonova--tilbudstrolden-mcp
+name: TilbudsTrolden
+description: MCP server that plans dinners and shopping lists around Nordic supermarket offers.
+category: recipes
+keywords: [meal plan, weekly menu, dinner, groceries, shopping list, pantry, deals]
+stack: [typescript, nodejs, mcp]
+app_type: other
+features:
+  - text: Offer search by keyword or store for DK, NO, SE, FI via the Tjek API
+    evidence: [src/tools/deals.ts, src/api.ts]
+  - text: Recipe scoring by offer coverage and cost
+    evidence: [src/tools/scoring.ts]
+  - text: Week planner with variety limits and food exclusions
+    evidence: [src/week-planner.ts]
+  - text: Shopping list by store with summed quantities
+    evidence: [src/tools/shopping-list.ts]
+  - text: Add and remove recipes; Danish starter set
+    evidence: [src/tools/recipes.ts, src/default-recipes.ts]
+  - text: Household, preferred store and pantry settings
+    evidence: [src/tools/household.ts]
+  - text: Meal and grocery spend log
+    evidence: [src/tools/tracking.ts]
+not_included: [Graphical or web interface, Cooking instructions in recipes, Online grocery ordering, Planner use of meal history]
+good_for: A base for an assistant-driven meal planner if you can supply a new offer data source.
+not_for: 'A hosted multi-user service: it keeps one household in a local JSON file.'
+data_model: [Household, Person, StorePreference, Recipe, Ingredient, MealLogEntry, SpendLogEntry]
+auth: [none]
+external_services: [Tjek (etilbudsavis.dk) offers API]
+backing_services: []
+ui_languages: [en]
+size: {files: 45, loc: 13668, tokens: 173875}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node dist/server.js
+test: npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/server.ts, role: 'Entry point, tool registration and assistant instructions'}
+  - {path: src/tools, role: MCP tool handlers and output schemas}
+  - {path: src/store.ts, role: Data types and JSON file storage}
+  - {path: src/api.ts, role: Client for the offers and dealers API}
+  - {path: src/http.ts, role: 'Request timeouts, retries and cache'}
+  - {path: src/scoring.ts, role: Matching ingredients to offers}
+  - {path: src/week-planner.ts, role: Weekly plan search and variety rules}
+  - {path: src/quantity.ts, role: Quantity and pack cost calculations}
+  - {path: src/locales.ts, role: Country settings and known stores}
+customize:
+  - {what: Offer data source, where: src/api.ts}
+  - {what: 'Countries, stores, currencies and synonyms', where: src/locales.ts}
+  - {what: Starter recipes, where: src/default-recipes.ts}
+  - {what: Meal plan rules, where: src/week-planner.ts}
+  - {what: Data storage and data file location, where: src/store.ts}
+  - {what: Server name and assistant instructions, where: src/server.ts}
+  - {what: Guided prompts, where: src/prompts.ts}
+known_issues: ['README says Tjek has blocked this tool''s offer requests, so tools that need offers return errors', Saved dietary restrictions are not applied to plans; exclusions go in each request, An invalid data file is read as empty and overwritten by the next write, Starter recipes load only for households set to Denmark]
+source: https://github.com/olgasafonova/tilbudstrolden-mcp
+commit: f5228413db59567a80dae300361c676cae45f6ee
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "205310498f6f751f884a4d4819cb98a8b8e847bba9ff9621c2db5fb82ee7aaa0"}
+copyright: Copyright (c) 2026 Olga Safonova
+stars: 55
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

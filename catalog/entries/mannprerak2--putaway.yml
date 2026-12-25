@@ -1,0 +1,72 @@
+schema_version: 1
+id: mannprerak2--putaway
+name: PutAway
+description: Chrome extension that saves open tabs as bookmark collections on a new tab page.
+category: bookmark-manager
+keywords: [tab manager, bookmarks, session saver, new tab page, save for later, quick links]
+stack: [svelte, javascript, vite]
+app_type: extension
+features:
+  - text: Tab collections stored as bookmark folders
+    evidence: [src/components/MainArea.svelte]
+  - text: Open-tabs sidebar with URL grouping and duplicate finding
+    evidence: [src/components/OpenTabsBar.svelte]
+  - text: Popup saves a session or a quick link
+    evidence: [src/Popup.svelte]
+  - text: Reopens collections in a window or tab group
+    evidence: [src/components/tiles/CollectionTile.svelte]
+  - text: Archives collections
+    evidence: [src/components/MainArea.svelte]
+  - text: Shares a collection as a text list of links
+    evidence: [src/components/MainArea.svelte]
+  - text: Light and dark theme, layout settings
+    evidence: [src/option_pages/GeneralOptions.svelte]
+not_included: [Own user accounts or sync server, File import or export, Tags or notes on links, Automatic session saving]
+good_for: Chrome users parking and reopening tabs without a server
+not_for: Shared team collections or mobile browsers
+data_model: [collection, item, globalSettings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 49, loc: 6753, tokens: 85590}
+requires: [node 22]
+setup: []
+build: null
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: public/manifest.json, role: Extension manifest and permissions}
+  - {path: src/NewTab.svelte, role: New tab page layout and reload listeners}
+  - {path: src/Popup.svelte, role: Toolbar popup}
+  - {path: src/Options.svelte, role: Settings page}
+  - {path: src/components, role: 'Collection area, tab sidebar, tiles and dialogs'}
+  - {path: src/services, role: 'Settings, theme and tab grouping helpers'}
+  - {path: public/build, role: Committed output that vite build generates from src}
+  - {path: vite.config.js, role: Build setup for the three pages}
+customize:
+  - {what: 'Extension name, permissions and new tab override', where: public/manifest.json}
+  - {what: Light theme colors, where: public/global-light.css}
+  - {what: Dark theme colors, where: public/global-dark.css}
+  - {what: Logo and toolbar icons, where: public/images}
+  - {what: Bookmark folder names for collections and archive, where: src/components/MainArea.svelte}
+  - {what: Default settings values, where: src/services/hooks.js}
+  - {what: Help dialog text, where: src/components/modals/HelpModal.svelte}
+known_issues: [Popup list and Save Session need the new tab page opened once first, 'Saved bookmark titles get the favicon URL appended after :::::']
+source: https://github.com/mannprerak2/putaway
+commit: "99fc7c4acb88c52844cfb27b1f693ccc41d7e423"
+main_language: svelte
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: c80f2c30379d92c5ccaaa90c05f307c6dd39773dc6c089a4b299807def67a14a}
+copyright: Copyright (c) 2020 Prerak Mann
+stars: 35
+last_upstream_commit: "2026-12-05"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

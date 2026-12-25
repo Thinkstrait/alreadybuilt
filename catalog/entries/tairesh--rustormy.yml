@@ -1,0 +1,79 @@
+schema_version: 1
+id: tairesh--rustormy
+name: rustormy
+description: Command-line tool that shows current weather for a city or coordinates to terminal users.
+category: weather
+keywords: [weather, temperature, terminal, command line, wind, humidity, uv index]
+stack: [rust, clap, reqwest]
+app_type: cli
+features:
+  - text: Shows current temperature, feels-like, wind, humidity, pressure and dew point
+    evidence: [src/display/formatter.rs]
+  - text: Seven weather providers, falling back to the next one on failure
+    evidence: [src/app.rs, src/weather/providers/mod.rs]
+  - text: Looks up a city, optionally with state or region, or takes coordinates
+    evidence: [src/weather/mod.rs, src/location.rs]
+  - text: Adds UV index from OpenUV when a key is set and the provider gives none
+    evidence: [src/weather/enrich.rs]
+  - text: Full, compact, one-line and JSON output
+    evidence: [src/display/formatter.rs]
+  - text: ASCII art weather icons with day and night variants and optional color
+    evidence: [src/display/icons.rs]
+  - text: Live mode that refreshes at a set interval
+    evidence: [src/live.rs]
+  - text: Metric or imperial units
+    evidence: [src/config/cli.rs]
+  - text: TOML config file and optional cache of city lookups
+    evidence: [src/config/file.rs, src/cache.rs]
+not_included: [Multi-day or hourly forecasts, Sunrise and sunset display, Severe weather alerts, Air quality or pollen data, Automatic location detection]
+good_for: Checking current weather from a terminal, or reading it in scripts as JSON.
+not_for: Forecast products, or users who want a graphical, web or mobile interface.
+data_model: [Config, Location]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, ru, es, ko, zh-TW]
+size: {files: 40, loc: 10490, tokens: 140912}
+requires: [rust 1]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked
+run: "./target/release/rustormy --help"
+test: cargo test --locked
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: Entry point}
+  - {path: src/app.rs, role: 'Startup, provider fallback and run flow'}
+  - {path: src/config, role: 'Command-line options, config file, API keys, endpoints'}
+  - {path: src/weather/providers, role: One client per weather provider}
+  - {path: src/weather, role: 'City lookup, HTTP, UV index and derived values'}
+  - {path: src/display, role: 'Output layout, icons, colors and translations'}
+  - {path: src/live.rs, role: Live refresh mode and key handling}
+  - {path: src/cache.rs, role: Geocoding cache}
+  - {path: src/models.rs, role: 'Weather, location and option types'}
+  - {path: tests/data, role: Sample API responses used by tests}
+customize:
+  - {what: Text and JSON output layout, where: src/display/formatter.rs}
+  - {what: ASCII art and emoji icons, where: src/display/icons.rs}
+  - {what: Default color theme, where: src/display/theme.rs}
+  - {what: Translated labels and weather descriptions, where: src/display/translations.rs}
+  - {what: Command-line options, where: src/config/cli.rs}
+  - {what: Config file options and defaults, where: src/config/file.rs}
+  - {what: Weather API URLs, where: src/config/endpoints.rs}
+  - {what: 'Package name, version and dependencies', where: Cargo.toml}
+known_issues: [Needs internet access to the weather APIs., Providers other than Open-Meteo and Yr need the user's own API key.]
+source: https://github.com/Tairesh/rustormy
+commit: d33835c1b5d4796458f8dbb072e87427cee07234
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5f4d8c9e6c2b252b8dbb1e94f87bbfaa7b12f18ff719ccb032abf6fb3f71ee3f"}
+copyright: Copyright (c) 2025 Ilia Agafonov
+stars: 94
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

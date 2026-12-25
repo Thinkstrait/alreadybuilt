@@ -1,0 +1,72 @@
+schema_version: 1
+id: paulthadev--qrcode-smart-attendance-system-with-geolocation
+name: TrackAS
+description: QR class attendance for lecturers, with a location check for students.
+category: school-management
+keywords: [attendance, roll call, qr check-in, lecturer, university]
+stack: [javascript, react, supabase, vite]
+app_type: web
+features:
+  - text: Lecturer sign-up and login
+    evidence: [src/page/RegisterLecturer.jsx]
+  - text: Class creation with a venue picked on a map
+    evidence: [src/page/ClassSchedule.jsx]
+  - text: QR code linking to the class attendance page
+    evidence: [src/page/ClassSchedule.jsx]
+  - text: Students check in by name and matric number, once per number
+    evidence: [src/page/Attendance.jsx]
+  - text: Check-in button shows only within 20 m of the venue
+    evidence: [src/page/Attendance.jsx]
+  - text: List of a lecturer's classes and their attendees
+    evidence: [src/page/PreviousClass.jsx]
+  - text: Attendance export to CSV or Excel
+    evidence: [src/component/AttendanceListModal.jsx]
+not_included: [Student accounts, Editing or deleting classes, Reopening a class QR code, Password reset, Attendance statistics, Database schema]
+good_for: Lecturers taking in-person attendance, using a Supabase project
+not_for: Exams or audits that need proof a student was present
+data_model: [lecturers, classes]
+auth: [email-password]
+external_services: [Supabase]
+backing_services: []
+ui_languages: [en]
+size: {files: 27, loc: 1504, tokens: 18819}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev -- --host 0.0.0.0 --port 5173
+test: null
+port: 5173
+open: /
+env_required: [VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_LOCALHOST_URL]
+config_files: []
+structure:
+  - {path: src/App.jsx, role: Routes}
+  - {path: src/page, role: Lecturer and student screens}
+  - {path: src/component, role: 'Map, QR and attendance modals, inputs, footer'}
+  - {path: src/hooks, role: Current lecturer details and logout}
+  - {path: src/utils/supabaseClient.js, role: Supabase connection}
+  - {path: src/utils/distanceCalculation.js, role: Distance between two coordinates}
+  - {path: public, role: Logo and page images}
+customize:
+  - {what: 'Supabase keys and app URL, in .env copied from this file', where: ".env.example"}
+  - {what: "20 m check-in radius and its message", where: src/page/Attendance.jsx}
+  - {what: Default map centre (coordinates in Nigeria), where: src/component/MapModal.jsx}
+  - {what: Class form fields and QR link, where: src/page/ClassSchedule.jsx}
+  - {what: Exported columns, where: src/component/AttendanceListModal.jsx}
+  - {what: Logo, where: public/trackAS.png}
+  - {what: Landing page text, where: src/page/LandingPage.jsx}
+  - {what: Footer text, where: src/component/Footer.jsx}
+known_issues: ['No schema: create lecturers and classes tables; attendees must default to []; location needs PostGIS', VITE_VERCEL_URL must be the app's public address for QR links, Location check is browser-only and reads venue coordinates from the link, Check-in rewrites the attendee list without login; simultaneous entries can be lost, Lecturer pages have no route guard, "1 critical package vulnerability", Needs internet for map tiles and address lookup]
+source: https://github.com/paulthadev/QRCode-Smart-Attendance-System-with-Geolocation
+commit: c69ef0ece6eb5cb08cca41873586db9c5e3c6b41
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ca8f55be8ca2abfbe061eb596ebf78ff4a67b724f9ee743f0b17187970fa437a}
+copyright: Copyright (c) 2024 Paul Fadayo, Victor Olabisi
+stars: 30
+last_upstream_commit: "2025-09-16"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

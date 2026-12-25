@@ -1,0 +1,76 @@
+schema_version: 1
+id: deviceingineering--ozon-mcp-server
+name: Ozon MCP Server
+description: MCP server for Ozon sellers to run several stores from an AI assistant.
+category: ecommerce
+keywords: [marketplace, seller, prices, promotions, ads, orders, reviews, ai assistant]
+stack: [python, mcp, fastapi, sqlite]
+app_type: api
+features:
+  - text: Tools for Ozon prices, promotions and pricing strategies
+    evidence: [ozon_mcp/server.py]
+  - text: Tools for ad campaigns, bids and ad statistics
+    evidence: [ozon_mcp/server.py]
+  - text: Tools for products, orders, returns, reviews, chats and finance
+    evidence: [ozon_mcp/server.py]
+  - text: Web page to add, test and delete stores; API keys encrypted on disk
+    evidence: [ozon_mcp/app.py, ozon_mcp/settings.py]
+  - text: Dashboard of tool calls, errors and timings
+    evidence: [ozon_mcp/stats.py, ozon_mcp/app.py]
+  - text: Ozon API checks and detection of tools that began failing
+    evidence: [ozon_mcp/diagnostics.py]
+  - text: Tool profiles that limit which tools a client sees
+    evidence: [ozon_mcp/toolsets.py]
+  - text: MCP access over stdio or SSE
+    evidence: [ozon_mcp/server.py, ozon_mcp/app.py]
+not_included: [Login for the web pages, Marketplaces other than Ozon, Built-in chat with an AI model, Web screens for managing products or orders]
+good_for: Ozon sellers with several stores who use an MCP-capable AI assistant
+not_for: Other marketplaces, or sellers wanting a point-and-click seller panel
+data_model: [shops, tool_calls, health_checks]
+auth: [api-key]
+external_services: [Ozon Seller API, 'Ozon Performance API, for ad tools only']
+backing_services: []
+ui_languages: [ru]
+size: {files: 25, loc: 4762, tokens: 91541}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[dev]\""]
+build: null
+run: ".venv/bin/ozon-mcp-web"
+test: ".venv/bin/python -m pytest tests/ -q"
+port: 8000
+open: /
+env_required: [PIP_USER, DATA_DIR, HEALTH_CHECK_INTERVAL_MIN, PORT]
+config_files: []
+structure:
+  - {path: ozon_mcp/server.py, role: 'MCP tool definitions, call handling, stdio entry point'}
+  - {path: ozon_mcp/client.py, role: Ozon Seller and Performance API clients}
+  - {path: ozon_mcp/app.py, role: 'FastAPI app: SSE endpoint, web pages, JSON API'}
+  - {path: ozon_mcp/settings.py, role: Store list and encrypted API keys}
+  - {path: ozon_mcp/stats.py, role: SQLite call statistics and health check history}
+  - {path: ozon_mcp/diagnostics.py, role: 'Host checks, API probes, key expiry'}
+  - {path: ozon_mcp/shaping.py, role: Trims large tool responses}
+  - {path: ozon_mcp/toolsets.py, role: Tool profiles}
+  - {path: ozon_mcp/templates, role: Web page templates}
+  - {path: tests, role: pytest tests}
+customize:
+  - {what: Add or change MCP tools, where: ozon_mcp/server.py}
+  - {what: Ozon API calls and retries, where: ozon_mcp/client.py}
+  - {what: 'Web page texts, language and branding', where: ozon_mcp/templates}
+  - {what: Fields kept in compact responses, where: ozon_mcp/shaping.py}
+  - {what: Tool profile rules, where: ozon_mcp/toolsets.py}
+  - {what: Diagnostic probes and error hints, where: ozon_mcp/diagnostics.py}
+  - {what: 'Token and check interval, set in .env copied from this', where: ".env.example"}
+known_issues: ['Web pages and /api routes have no login: anyone reaching the port can add or delete stores', 'With MCP_AUTH_TOKEN empty, /sse is open to anyone', Web pages load styles and scripts from public CDNs]
+source: https://github.com/DeviceIngineering/ozon-mcp-server
+commit: b95da59689cdacb544c659c5c0c1fcbecc50a995
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f6d254a752e3662b04be2d2e478aea2ed6df925a23f309513771d2944ddc715b}
+copyright: Copyright (c) 2026 DeviceIngineering
+stars: 20
+last_upstream_commit: "2026-09-05"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

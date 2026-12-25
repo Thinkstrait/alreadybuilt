@@ -1,0 +1,71 @@
+schema_version: 1
+id: akv3sic--maui-store-app
+name: AStore
+description: Mobile shop app for browsing products and filling a cart, using the demo Fake Store API.
+category: ecommerce
+keywords: [shop, store, shopping cart, online store, product catalog, retail]
+stack: [c#, maui, xaml]
+app_type: mobile
+features:
+  - text: Home page with product list and categories
+    evidence: [src/ViewModels/HomePageViewModel.cs]
+  - text: Category page with sort order toggle
+    evidence: [src/ViewModels/CategoryPageViewModel.cs]
+  - text: Product page with same-category suggestions and sharing
+    evidence: [src/ViewModels/ProductDetailsViewModel.cs]
+  - text: Cart with add, quantity changes and cart deletion
+    evidence: [src/Services/CartService.cs, src/ViewModels/CartViewModel.cs]
+  - text: Login, profile, logout and account deletion request
+    evidence: [src/Services/AuthService.cs, src/ViewModels/ProfilePageViewModel.cs]
+  - text: Last 8 viewed products saved on the device
+    evidence: [src/Services/RecentlyViewedProductsService.cs]
+not_included: [Checkout and payments, Order history, Product search, User registration, Password reset, Own backend or admin panel]
+good_for: A demo or starting point for a phone shop client using a REST API.
+not_for: Selling real goods without building a backend and checkout.
+data_model: [Product, Cart, User]
+auth: [email-password]
+external_services: [Fake Store API]
+backing_services: []
+ui_languages: [en]
+size: {files: 63, loc: 4582, tokens: 75011}
+requires: [dotnet sdk 9.0, debian packages openjdk-17-jdk-headless]
+setup: [cp -r /usr/share/dotnet $HOME/dotnet, $HOME/dotnet/dotnet workload install maui-android, $HOME/dotnet/dotnet msbuild android-sdk.proj, mv $HOME/android-sdk/build-tools/android-15 $HOME/android-sdk/build-tools/35.0.0, chmod +x $HOME/android-sdk/platform-tools/* $HOME/android-sdk/build-tools/35.0.0/*, '$HOME/dotnet/dotnet restore src/MauiStoreApp.csproj -p:TargetFrameworks=net9.0-android']
+build: $HOME/dotnet/dotnet build src/MauiStoreApp.csproj -f net9.0-android -p:TargetFrameworks=net9.0-android
+run: null
+test: null
+port: null
+open: null
+env_required: [DOTNET_SYSTEM_NET_SECURITY_NOREVOCATIONCHECKBYDEFAULT]
+config_files:
+  - {path: src/Directory.Build.props, purpose: Tells the build where the Android SDK and the JDK are.}
+  - {path: android-sdk.proj, purpose: Downloads the Android SDK parts needed for the build from Google's repository.}
+structure:
+  - {path: src/MauiProgram.cs, role: 'Registers services, view models and pages'}
+  - {path: src/AppShell.xaml, role: Bottom tab bar}
+  - {path: src/Views, role: XAML pages}
+  - {path: src/ViewModels, role: Page logic}
+  - {path: src/Services, role: 'API calls, login, cart, recent items'}
+  - {path: src/Models, role: API data classes}
+  - {path: src/Resources, role: 'Icons, images, fonts, styles'}
+customize:
+  - {what: API base address, where: src/Services/BaseService.cs}
+  - {what: App title and ID, where: src/MauiStoreApp.csproj}
+  - {what: Colors, where: src/Resources/Styles/Colors.xaml}
+  - {what: App icon, where: src/Resources/AppIcon}
+  - {what: Tabs, where: src/AppShell.xaml}
+  - {what: Category colors, where: src/Converters/CategoryToColorConverter.cs}
+  - {what: Thesis and API links, where: src/ViewModels/ProfilePageViewModel.cs}
+known_issues: [Needs internet; sign-in uses Fake Store API demo users, Added items and quantity changes are not sent to the server, Loading the server cart discards items added earlier, Login downloads all users and writes the token to debug output, Failed login shows no message, Home page can crash if the category request fails]
+source: https://github.com/akv3sic/MAUI-store-app
+commit: "07119c76c77650cef7d3724e13c52518081c0d4d"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c385c94d700e4dbb13f23d1ebde3e4fcb754f4832833e415aebd9143dbf23138}
+copyright: Copyright (c) 2023 A. Kvesić, J. Matković, and Faculty of Mechanical Engineering, Computing and Electrical Engineering, University of Mostar
+stars: 96
+last_upstream_commit: "2026-11-02"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

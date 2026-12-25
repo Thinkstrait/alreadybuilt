@@ -1,0 +1,69 @@
+schema_version: 1
+id: openbnb-org--mcp-server-airbnb
+name: Airbnb MCP Server
+description: MCP server that lets AI assistants search Airbnb listings and read listing details.
+category: hotel-rental
+keywords: [airbnb, vacation rental, holiday stay, ai assistant, trip planning]
+stack: [typescript, nodejs, mcp-sdk, cheerio]
+app_type: other
+features:
+  - text: Search tool filtering by location, dates, guests, price range and property type
+    evidence: [index.ts]
+  - text: Search results include listing links and a cursor for paging
+    evidence: [index.ts]
+  - text: 'Listing details: coordinates, house rules, highlights, description and amenities by category'
+    evidence: [index.ts, util.ts]
+  - text: Geocodes place names with Photon or Nominatim; this can be turned off
+    evidence: [index.ts]
+  - text: Checks Airbnb robots.txt, with a setting to ignore it
+    evidence: [index.ts]
+  - text: Manifest for a Claude Desktop bundle with on/off settings
+    evidence: [manifest.json]
+not_included: [Booking or payment, Availability calendar, Listing photos, Guest review texts, HTTP transport for remote clients, 'Airbnb account sign-in, wishlists or messages']
+good_for: MCP clients on your own machine that need to look up Airbnb stays
+not_for: Booking stays, chat apps that only take remote servers, or needing an official Airbnb API
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 8, loc: 1801, tokens: 25901}
+requires: [node 22]
+setup: [npm ci --ignore-scripts]
+build: npm run build
+run: node dist/index.js
+test: npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: index.ts, role: 'MCP server, tool definitions, geocoding, page fetching and parsing'}
+  - {path: util.ts, role: 'Data cleanup, amenity and highlight extraction'}
+  - {path: manifest.json, role: Claude Desktop bundle manifest and user settings}
+  - {path: server.json, role: MCP Registry entry}
+  - {path: sync-version.js, role: Copies the package version into manifest.json and server.json}
+  - {path: test, role: Offline unit tests for the helpers in util.ts}
+  - {path: test-extension.js, role: Live test that drives the built server over stdio}
+customize:
+  - {what: Tool descriptions and parameters, where: index.ts}
+  - {what: Fields returned by search and listing details, where: index.ts}
+  - {what: 'Site address, user agent and property type ids', where: index.ts}
+  - {what: Geocoders and search area padding, where: index.ts}
+  - {what: Amenity and highlight parsing, where: util.ts}
+  - {what: 'Bundle name, description and user settings', where: manifest.json}
+  - {what: Package name and version, where: package.json}
+known_issues: ['Parses Airbnb web pages, so a page layout change can break the tools; needs internet', A tool call can skip robots.txt by passing ignoreRobotsText, 'If robots.txt cannot be fetched, requests are allowed', Place names go to third-party geocoders unless DISABLE_GEOCODING=true or a placeId is given]
+source: https://github.com/openbnb-org/mcp-server-airbnb
+commit: "26744063e736c3ea49671de858661777df8b9272"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "52c0f5b1820ff6b4f9e321fe0158eb2202e0faea1ea1bb0d9a66dd9b64646d80"}
+copyright: Copyright (c) 2025 Altmatter
+stars: 583
+last_upstream_commit: "2026-12-08"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

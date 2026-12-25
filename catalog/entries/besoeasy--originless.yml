@@ -1,0 +1,70 @@
+schema_version: 1
+id: besoeasy--originless
+name: Originless
+description: Self-hosted file upload server that stores files on IPFS and serves them by content ID.
+category: file-sharing
+keywords: [file hosting, file sharing, upload, image host, attachments]
+stack: [go, ipfs, javascript, docker]
+app_type: web
+features:
+  - text: Web page uploads files or folders by drag and drop or picker, with progress
+    evidence: [internal/server/static/index.html]
+  - text: HTTP upload API returns a content ID, limited to 1 GB per upload
+    evidence: [internal/server/upload.go]
+  - text: Serves uploads by content ID, passing range and cache headers
+    evidence: [internal/server/gateway.go]
+  - text: Copy buttons and links for new uploads, including a public gateway
+    evidence: [internal/server/static/index.html]
+  - text: Shows node health, object count and storage use
+    evidence: [internal/server/static/index.html, internal/server/stats.go]
+  - text: Container runs an IPFS node with storage limit and garbage collection
+    evidence: [entry.sh, Dockerfile]
+not_included: [User accounts or API keys, Saved file list; upload history is lost on reload, Deleting or pinning files, Password-protected or expiring links]
+good_for: Private or home-network file hosting where the owner keeps originals
+not_for: Permanent storage, or exposure to the internet without added access control
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 15, loc: 2446, tokens: 32680}
+requires: [go 1.25]
+setup: [go mod download, GOBIN="$PWD/bin" go install github.com/ipfs/kubo/cmd/ipfs@v0.39.0, bin/ipfs init]
+build: go build -o bin/originless .
+run: bin/ipfs daemon & bin/originless
+test: go test ./...
+port: 3232
+open: /
+env_required: [IPFS_PATH]
+config_files: []
+structure:
+  - {path: main.go, role: 'Startup, port setting and HTTP server'}
+  - {path: internal/server/server.go, role: 'Routes, CORS and health check'}
+  - {path: internal/server/upload.go, role: 'Upload parsing, path checks and size limit'}
+  - {path: internal/server/gateway.go, role: Proxy from /ipfs/ to the Kubo gateway}
+  - {path: internal/ipfs/client.go, role: Client for the Kubo HTTP API}
+  - {path: internal/server/static/index.html, role: Dashboard page with its styles and script}
+  - {path: internal/config/config.go, role: Checks the STORAGE_MAX setting}
+  - {path: entry.sh, role: 'Configures and starts Kubo, then the server'}
+  - {path: Dockerfile, role: Container image with Kubo and the server}
+customize:
+  - {what: 'Name, texts, colors and public gateway address', where: internal/server/static/index.html}
+  - {what: Upload size limit (maxUploadBytes), where: internal/server/upload.go}
+  - {what: Pinning of uploads (pin=false), where: internal/ipfs/client.go}
+  - {what: Garbage collection and IPFS node settings, where: entry.sh}
+  - {what: Container defaults for port and storage limit, where: Dockerfile}
+  - {what: 'Routes, CORS or access control', where: internal/server/server.go}
+known_issues: ['Uploads are not pinned, so garbage collection can delete them', Anyone who reaches the port can upload; CORS allows any origin, Uploads need about 1 GB of free temp disk space, 'Dropped folders can lose files: each directory is read in one batch only', Needs a Kubo IPFS node on local ports 5001 and 8080, Public gateway links need this node to be reachable over IPFS]
+source: https://github.com/besoeasy/originless
+commit: "6dc8949037d8571329142ae06623e5d19c521c1c"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "80c636e9226397acd1d31ccb8a50deae55296932a1745f1391a9b5e158d41ad4"}
+copyright: Copyright (c) 2026 Aman Singh Katal
+stars: 90
+last_upstream_commit: "2026-10-29"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

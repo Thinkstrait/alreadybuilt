@@ -1,0 +1,74 @@
+schema_version: 1
+id: matan-h--transfer
+name: Transfer
+description: Android app that serves a phone folder over the local network for browser and curl transfers.
+category: file-sharing
+keywords: [file transfer, wifi, phone to pc, local network, send files, file server]
+stack: [kotlin, android, ktor, javascript]
+app_type: mobile
+features:
+  - text: Web page to list, upload, download and delete files in the shared folder
+    evidence: [app/src/main/assets/script.js]
+  - text: Upload, download and delete with curl
+    evidence: [app/src/main/java/com/matanh/transfer/server/KtorServer.kt]
+  - text: Zip download of shared files
+    evidence: [app/src/main/java/com/matanh/transfer/server/KtorServer.kt]
+  - text: Allow or deny prompt for new device IPs, on by default
+    evidence: [app/src/main/java/com/matanh/transfer/server/FileServerService.kt]
+  - text: Optional server password
+    evidence: [app/src/main/java/com/matanh/transfer/server/KtorServer.kt]
+  - text: In-app file list to open, share, delete, add files or paste text
+    evidence: [app/src/main/java/com/matanh/transfer/MainActivity.kt]
+  - text: Receives files shared from other Android apps
+    evidence: [app/src/main/java/com/matanh/transfer/util/ShareHandler.kt]
+  - text: QR code of the server address
+    evidence: [app/src/main/java/com/matanh/transfer/MainActivity.kt]
+not_included: [HTTPS, Subfolder browsing, File renaming, Port setting]
+good_for: Moving files between an Android phone and computers on one Wi-Fi
+not_for: Remote access, untrusted networks or separate user accounts
+data_model: [TransferPrefs]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 30, loc: 4668, tokens: 73364}
+requires: [android sdk 35]
+setup: []
+build: "./gradlew assembleDebug compileDebugUnitTestSources"
+run: null
+test: "./gradlew testDebugUnitTest --offline"
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/main/java/com/matanh/transfer/server, role: 'HTTP routes, foreground service, network detection'}
+  - {path: app/src/main/java/com/matanh/transfer/MainActivity.kt, role: Main screen}
+  - {path: app/src/main/java/com/matanh/transfer/ui, role: 'Setup, settings and about screens, view model'}
+  - {path: app/src/main/java/com/matanh/transfer/util, role: 'File helpers, share intake, QR code, logging'}
+  - {path: app/src/main/assets, role: Browser interface}
+  - {path: app/src/main/res, role: 'Android layouts, texts, colors, icons'}
+  - {path: app/src/androidTest/java/com/matanh/transfer/AppFlowTest.kt, role: On-device end-to-end test}
+customize:
+  - {what: App name and app texts, where: app/src/main/res/values/strings.xml}
+  - {what: Light theme colors, where: app/src/main/res/values/colors.xml}
+  - {what: Web page styling, where: app/src/main/assets/style.css}
+  - {what: Web page layout, where: app/src/main/assets/index.html}
+  - {what: Server port and IP approval duration, where: app/src/main/java/com/matanh/transfer/util/Constants.kt}
+  - {what: HTTP routes and upload rules, where: app/src/main/java/com/matanh/transfer/server/KtorServer.kt}
+  - {what: 'Application id, version and signing', where: app/build.gradle.kts}
+  - {what: Settings screen options, where: app/src/main/res/xml/preferences.xml}
+known_issues: ['Plain HTTP only, so the password travels unencrypted', CORS accepts any origin with credentials, PUT deletes a same-named file before the new upload finishes, Release signing needs your own keystore]
+source: https://github.com/matan-h/Transfer
+commit: de929837283ba97fe326d7ba21d2ad3689b74306
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "71640a1f27cf825be20a5a66f2084b92bea82c3d69c487b49b1c412bd183d399"}
+copyright: Copyright (c) 2025 matan-h
+stars: 758
+last_upstream_commit: "2026-01-30"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

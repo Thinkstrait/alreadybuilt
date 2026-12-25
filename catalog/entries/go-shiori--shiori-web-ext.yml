@@ -1,0 +1,74 @@
+schema_version: 1
+id: go-shiori--shiori-web-ext
+name: Shiori Web Extension
+description: Browser extension to save and search bookmarks on a self-hosted Shiori server.
+category: bookmark-manager
+keywords: [bookmarks, save page, read later, link saver, browser add-on, self-hosted]
+stack: [javascript, webextension]
+app_type: extension
+features:
+  - text: Search Shiori bookmarks in the popup, showing title, URL and tags
+    evidence: [js/popup.js]
+  - text: Open results by click or with arrow keys and Enter
+    evidence: [js/popup.js]
+  - text: Save the current page with its HTML and comma-separated tags
+    evidence: [js/background-script.js]
+  - text: Remove the current page's bookmark from the server
+    evidence: [js/background-script.js]
+  - text: Copy saves into a browser bookmark folder and change the toolbar icon on them
+    evidence: [js/background-script.js]
+  - text: Log in with server URL, username and password
+    evidence: [js/options.js]
+  - text: Check the server when the popup opens, with retry and settings buttons
+    evidence: [js/popup.js]
+not_included: [Editing saved bookmarks or their tags, Search results beyond the first page, Logout button, Import of existing browser bookmarks, Use without a Shiori server, Address bar search]
+good_for: People who run a Shiori server and want to save and find pages from the browser.
+not_for: Anyone who wants a bookmark manager without running a server.
+data_model: [config, bookmarks, lastMode]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 10, loc: 1440, tokens: 15625}
+requires: [node 22, debian packages jq]
+setup: []
+build: sh build-chromium.sh
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: build-chromium.sh, purpose: 'Creates the Chromium variant with a service worker, since the Makefile target uses macOS sed syntax.'}
+structure:
+  - {path: manifest.json, role: 'Name, permissions, shortcut and entry points'}
+  - {path: js/background-script.js, role: 'Server API calls, browser bookmark copies, toolbar icon'}
+  - {path: js/popup.js, role: Popup search and add modes}
+  - {path: js/options.js, role: Login to the Shiori server}
+  - {path: js/content-script.js, role: Reads page HTML and shows the error dialog}
+  - {path: view, role: Popup and options pages}
+  - {path: css, role: Styles and bundled fonts}
+  - {path: icons, role: Extension and toolbar icons}
+  - {path: Makefile, role: 'Build, run and lint commands'}
+customize:
+  - {what: 'Extension name, permissions and shortcut', where: manifest.json}
+  - {what: 'Server endpoints for save, remove and search', where: js/background-script.js}
+  - {what: Login request, where: js/options.js}
+  - {what: Popup texts and layout, where: view/popup.html}
+  - {what: Popup colors, where: css/popup.css}
+  - {what: Settings form, where: view/options.html}
+  - {what: Logo and toolbar icons, where: icons}
+known_issues: [Password is stored unencrypted in extension storage, 'Chromium: toolbar icon update fails, service worker has no window object', Makefile build-chromium uses macOS sed syntax, Manifest declares an @shiori address bar keyword with no handler]
+source: https://github.com/go-shiori/shiori-web-ext
+commit: "50498c2ac8bd5cb8ba8b96342e03569949721228"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: eda05bafdea921ce34e502fbd2c3d5c508b7601b8b592e2a0bd48eaa451ca632}
+copyright: Copyright (c) 2019-present Radhi Fadlillah
+stars: 549
+last_upstream_commit: "2026-10-28"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
