@@ -141,6 +141,14 @@ export async function useApp(app: App, targetDir: string, signal?: AbortSignal):
   if ([dir, real].some((path) => path.split(sep).some((part) => fold(part) === ".git"))) {
     throw new UseAppError("target_dir must not be inside a .git folder.");
   }
+  // Files of the project would become settings there. Claude Code keeps whole working copies in .claude/worktrees.
+  if ([dir, real].some((path) => {
+    const parts = path.split(sep);
+    const inside = parts.slice(parts.findIndex((part, index) => part === "worktrees" && parts[index - 1] === ".claude") + 1);
+    return agentPath(inside.join("/")) !== undefined || inside.some((part) => fold(part) === ".ssh");
+  })) {
+    throw new UseAppError("target_dir must not be inside a folder with settings of an agent, an editor or SSH. Choose another folder.");
+  }
   const gitDir = await mkdtemp(join(tmpdir(), "alreadybuilt-")).catch((error: NodeJS.ErrnoException) => {
     throw new UseAppError(`Cannot create a temporary folder in ${tmpdir()}: ${error.code}.`);
   });

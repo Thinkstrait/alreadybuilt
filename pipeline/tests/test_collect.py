@@ -21,6 +21,7 @@ import entries  # noqa: E402
 import license_check  # noqa: E402
 import llm  # noqa: E402
 import recipe as recipes  # noqa: E402
+import remove  # noqa: E402
 import run_app  # noqa: E402
 import security_check  # noqa: E402
 import source_size  # noqa: E402
@@ -433,6 +434,21 @@ class StateTest(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertIn("cdn.example.com", " ".join(result["notes"]))
         self.assertEqual(collect.known_ids() & {"a--one", "b--two", "c--three"}, {"a--one", "b--two"})
+
+        # The owner asks for removal. Results of a collection that was still running do not bring the project back.
+        (self.work / "entries").mkdir()
+        (self.work / "entries" / "a--one.yml").write_text("card")
+        (self.work / "card-log.jsonl").write_text('{"id": "a--one"}\n{"id": "x--y"}\n')
+        self.assertEqual(len(remove.remove("https://github.com/A/One/", self.work)), 2)
+        self.assertEqual(remove.remove("never/seen", self.work), [])
+        collect.stage_finish(self.state)
+        self.assertEqual([path.name for folder in ("entries", "candidates") for path in (self.work / folder).iterdir()], [])
+        self.assertEqual((self.work / "card-log.jsonl").read_text(), '{"id": "x--y"}\n')
+        codes = {line["id"]: line["code"] for line in map(json.loads, (self.work / "rejected.jsonl").read_text().splitlines())}
+        self.assertEqual(codes, {"a--one": "removed", "b--two": "too_small", "never--seen": "removed"})
+        self.assertLessEqual({"a--one", "never--seen"}, collect.known_ids())
+        with self.assertRaises(ValueError):
+            remove.remove("https://example.com/a/b", self.work)
 
 
 if __name__ == "__main__":
