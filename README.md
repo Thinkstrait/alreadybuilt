@@ -26,6 +26,18 @@ claude mcp add --scope user alreadybuilt -- npx -y --prefix=~/ --fetch-retries=0
 ```
 
 <details>
+<summary>As a Claude Code plugin</summary>
+
+The plugin has the same server and also tells Claude when to look, so you do not have to mention AlreadyBuilt. Use it instead of the command above, not together with it.
+
+```bash
+claude plugin marketplace add Thinkstrait/alreadybuilt
+claude plugin install alreadybuilt@alreadybuilt
+```
+
+</details>
+
+<details>
 <summary>Other agents</summary>
 
 Most of them accept this in their MCP settings:

@@ -11,6 +11,7 @@ import { join, resolve } from "node:path";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 
+const repo = resolve(import.meta.dirname, "../..");
 const release = resolve(import.meta.dirname, "../release");
 const readme = readFileSync(join(import.meta.dirname, "../npm-readme.md"), "utf8").replaceAll("\r\n", "\n"); // as git writes it on Windows
 const install = readme.match(/^claude mcp add .*$/m)[0];
@@ -92,6 +93,14 @@ try {
     const list = claude("claude mcp list");
     assert.match(list, /^alreadybuilt: .*Connected/m, list);
     console.log("ok   the command in the README connects Claude Code to it");
+
+    claude("claude mcp remove --scope user alreadybuilt");
+    claude(`claude plugin validate "${repo}"`);
+    claude(`claude plugin marketplace add "${repo}"`);
+    claude("claude plugin install alreadybuilt@alreadybuilt");
+    const plugins = claude("claude mcp list");
+    assert.match(plugins, /^plugin:alreadybuilt:alreadybuilt: npx .*Connected/m, plugins);
+    console.log("ok   the plugin installs from the repository and connects");
   }
 
   const second = join(work, "newer");
@@ -110,7 +119,7 @@ try {
   await start("without a connection it still starts", newer, 15_000);
   if (hasClaude) {
     const list = claude("claude mcp list");
-    assert.match(list, /^alreadybuilt: .*Connected/m, list);
+    assert.match(list, /^plugin:alreadybuilt:alreadybuilt: .*Connected/m, list);
     console.log("ok   Claude Code connects without a connection to npm");
   }
   assert.ok(!existsSync(join(work, "ran")), "the project ran its own code");

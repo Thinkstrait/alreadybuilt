@@ -379,9 +379,9 @@ Now `--prefix=~/` makes npx ignore those files, `use_app` leaves out `node_modul
 of the 105 applications has such files. What remains is a program called `node` in a stranger's project that the user opens and trusts. That affects every server
 started with npx, and the README says so. `use_app` also refuses to copy into settings folders of agents. Smaller findings were fixed as well.
 
-**The plugin still contains the server.** Starting it with npx before the package exists would run whatever someone else publishes under that
-name. After the first release it can change, and then it can also be installed directly from this repository. The benchmark needs
-the built-in copy with its fixed catalog, so that must stay possible.
+**There are two copies of the plugin.** People install `plugins/alreadybuilt` directly from this repository (`.claude-plugin/marketplace.json`). It starts the server
+with npx. `plugin/` contains the server itself, because the benchmark needs a fixed catalog that no download can change. The build makes the first
+from the second, and CI fails if it was not updated. Rejected: a link between the folders, because git on Windows often writes links as text files.
 
 **Releases** are made by `release.yml`, started by hand on `main`. It can only stage a version. The owner approves it on npmjs.com with
 two-factor authentication, so nobody can release with a stolen token or by writing to this repository alone. The first version used a token

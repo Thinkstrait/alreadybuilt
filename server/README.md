@@ -43,7 +43,8 @@ npm run typecheck && npm test
 claude --plugin-dir ../plugin      # try it
 ```
 
-The build writes `dist/` (the package) and `plugin/server/` (a copy for the plugin). Neither is in git.
+The build writes `dist/` (the package) and `plugin/server/` (a copy for the plugin). Neither is in git. It also updates `plugins/alreadybuilt`, the plugin that people
+install. That one is in git, and CI fails if it is not up to date.
 
 | File | Purpose |
 | --- | --- |
@@ -58,7 +59,7 @@ The build writes `dist/` (the package) and `plugin/server/` (a copy for the plug
 
 ## Release
 
-1. Set the new version in `package.json`, `package-lock.json`, `server.json` (twice) and `plugin/.claude-plugin/plugin.json`, and merge it.
+1. Set the new version in `package.json`, `package-lock.json`, `server.json` (twice) and `plugin/.claude-plugin/plugin.json`, run the build, and merge it.
 2. Start [Release to npm](../.github/workflows/release.yml) on `main` with the step `stage`. The step `test` does the same without sending anything.
 3. The owner approves the version on npmjs.com under "Staged Packages".
 4. Start the workflow again with the step `registry`, which lists the version in the MCP Registry.
