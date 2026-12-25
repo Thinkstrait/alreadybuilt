@@ -10,11 +10,13 @@ an agent that searches GitHub. They then move here. See D3 in the [decisions](..
 | `harness/Dockerfile` | Clean environment with a pinned Claude Code version |
 | `harness/measure.py` | `run` (needs `CLAUDE_CODE_OAUTH_TOKEN`), `init` (what Claude Code loads, no login), `parse` |
 | `harness/make_plan.py` | Makes the list of runs of a plan, in random order with interleaved arms |
+| `harness/choose_tasks.py` | Draws the tasks of a test by their labels, with a fixed seed |
 | `harness/batch.py` | The steps of one run: prepare, agent, grade, judge, store. Prints nothing about tasks |
 | `harness/fetch_private.sh` | Gets the private repository in a workflow without printing anything |
 | `harness/Dockerfile.run`, `check_image.sh` | The machine for agents and their results, with all languages and databases |
 | `harness/check_plugin_loading.py` | Checks how `--strict-mcp-config` treats a plugin. Runs in CI |
 | `harness/trial-prompt.md`, `check_trial.py` | One small real run, started by hand in the "Measurement trial" workflow |
+| `analysis/analyze.py` | Calculates the result from the stored runs, by the rules of the [preregistration](PREREGISTRATION.md) |
 | `harness/probe-plugin/`, `probe-mcp.json` | Test fixture. It is not the product's plugin |
 
 ## Running a plan

@@ -1,0 +1,154 @@
+# Preregistration
+
+What the benchmark measures, how the result is calculated and what counts as success. Written on 2026-12-25, before the pilot and
+before any test task was run. At that point one development task had been run once with and once without the plugin, to try the system.
+
+Values marked `[PENDING]` depend on the pilot or on the frozen catalog. They are filled in before the main test starts. After that,
+nothing here changes. A change before then is listed at the end with its reason.
+
+## Question
+
+Does a coding agent that can use AlreadyBuilt deliver applications of the same quality with fewer tokens? By how much, for which
+requests, and when does it do harm?
+
+| | Hypothesis |
+| --- | --- |
+| **H1** | If the catalog has an application that fits closely or partly, AlreadyBuilt lowers the tokens |
+| **H2** | The quality does not drop |
+| **H3** | If nothing fits, AlreadyBuilt costs at most 5% more tokens |
+| **H4** | The gain shrinks as the distance between request and application grows, and at some point becomes a loss |
+
+A result against these hypotheses is published in the same way as one in favor.
+
+## What is compared
+
+| Arm | Setup |
+| --- | --- |
+| **A** | Claude Code alone |
+| **B** | The same with the AlreadyBuilt plugin |
+| **C** | The best fitting application is already in the folder, so no search is needed |
+| **D** | A, plus one sentence that asks to start from a suitable open source project on GitHub |
+
+B against A is the main comparison. D shows if the catalog is better than an agent that searches by itself.
+
+- **Tasks:** 75, written, tested and reviewed by agents that could not see the catalog. 15 are for development and the pilot. The main test uses only the other 60.
+  They stay frozen and private until the main test is done.
+- **Model:** `claude-opus-5-6` with high effort in Claude Code 2.1.358. A second model is `claude-sonnet-5-6`.
+- **Limits of a run:** 60 minutes, and a safety limit of 4 times the median list price of the pilot runs: `[PENDING]`. The pilot uses $10.
+- **Plugin and catalog of the main test:** commit `[PENDING]`. **Image:** `[PENDING]`.
+
+## Labels
+
+The labels say how well the catalog fits a task. They are given after the catalog is frozen and before any run with it.
+
+| Label | The best application covers |
+| --- | --- |
+| `close` | at least 70% of the requirements |
+| `partial` | 40% to less than 70% |
+| `trap` | less than 40%, although it looks similar |
+| `none` | less than 40%, and nothing looks similar |
+
+Two agents label each task independently, each with a different model. They get the request, its list of requirements and the catalog.
+They see neither the hidden checks nor the results of any run. They look at all entries, not at the results of our search, and check
+the best candidates in the code at the pinned commit. A requirement counts as covered if the application does it already. If the labels differ, a third agent
+decides. The report says how often they agreed. For the pilot, one agent labels the 15 development tasks.
+
+## Choice of tasks
+
+`harness/choose_tasks.py` draws 40 of the 60 test tasks with seed 20261225: 14 `close`, 12 `partial`, 7 `trap` and 7 `none`. If a label has too few
+tasks, all of them are used and the missing places go to `close`, `partial`, `none` and `trap`, in this order.
+
+The report also gives the labels of all 60 tasks. **This share of requests that fit is a result of its own**, because a gain on requests that
+rarely occur helps few people. If fewer than 6 tasks are `close` or `partial`, H1 cannot be tested, and the report says so in its first paragraph.
+
+If the catalog grows before the freeze, its direction must not come from the benchmark tasks or from the results of single tasks.
+
+## Runs
+
+| Part | Tasks | Arms | Repetitions | Runs |
+| --- | --- | --- | --- | --- |
+| All arms | up to 20 `close` and `partial` | A, B, C, D | 3 | up to 240 |
+| Main comparison only | the rest of the 40 | A, B | 3 | at least 120 |
+| Second model | 15 of the 40 | A, B | 2 | 60 |
+
+The final numbers are `[PENDING]`. If the pilot shows that this needs more than 4 weekly limits of the subscription, it is cut in this order: second
+model, repetitions of C and D, repetitions of A and B (at least 2), number of tasks (at least 36, with the same proportions and at least 6 `none`). With fewer tasks H2 and
+H3 could not hold any more. If even that does not fit, only the pilot is reported, as a preliminary finding.
+
+- Every run starts in a new container. The order is random, and the arms of one task and repetition stay together.
+- A run that ends with an error, or that reaches the time or safety limit, **counts as failed, and its tokens count**. If Claude Code had to be killed and
+  reported no totals, the tokens are added up from its log, and its output is estimated from the length of the text. The report gives the number of such runs.
+- A run whose agent dies while working, or whose application breaks the grader twice, also counts as failed.
+- Only failures of the infrastructure are repeated, such as an outage or a reached subscription limit. They are recorded and reported for each arm.
+- Until all runs are finished, only their number and failures of the infrastructure are looked at, not the results.
+- The main test runs once. It counts as complete with at least 98% of the planned runs.
+
+## Measures
+
+- **Total tokens (primary):** input, output, cache reads and cache writes, including subagents.
+- **List price (equally important):** what the tokens would cost at list prices. Nobody paid this. It matters because cache reads are the
+  largest part of the total but cheap.
+- **Success:** at least 80% of the hidden checks pass, and all critical ones.
+- **Secondary:** output tokens, duration, turns, tokens per successful application, and the scores of two judges that do not know the arm.
+
+If tokens and list price point in different directions, both are in the headline.
+
+## Analysis
+
+`analysis/analyze.py` calculates everything. It was committed together with this file.
+
+- Repetitions are averaged within a task first. The effect is the geometric mean of the ratio B/A over the tasks.
+- The interval is a 95% bootstrap over tasks with 10,000 samples. **A difference counts only if this interval excludes 1 and the exact Wilcoxon signed-rank
+  test gives p < 0.05**, with at least 6 tasks. In 4,000 simulated tests without any effect, the bootstrap alone found one in 15% of
+  the tests with 6 tasks and in 9% with 14 tasks. Both together stayed below 5%.
+- **H1** is tested on the `close` and `partial` tasks together. It needs a difference in both tokens and list price.
+- **H2:** the quality did not drop if the lower end of the interval for the difference in success rate is above -10 points, over all tasks of A and B.
+  It dropped if the whole interval is below 0 and the signed-rank test gives p < 0.05. Otherwise this is open. If nearly all runs succeed, the
+  bootstrap interval shrinks to a point. So its lower end is never above `-(1 - 0.025^(1/n))` for n tasks, which needs at least 36 tasks to pass.
+- **H3** is measured directly, because comparing whole runs would need about 40 repetitions to see 5%. The logs show which steps only
+  called AlreadyBuilt, what these steps added to the conversation, and how often that was sent again. This is divided by the tokens of the same
+  task without the plugin. A step that also did other work counts only in an upper bound. Only `none` tasks count. H3 holds if the upper bound
+  is below 5% and fails if the lower bound is above 5%, each by the same two tests as above.
+  **This covers only what AlreadyBuilt itself costs.** Work that it causes, such as reading an application that turns out not to fit, shows only in
+  whole runs. So the ratio of whole runs on `trap` and `none` tasks is also part of the conclusion.
+- **H4** is descriptive: the ratio for each label with its interval.
+- **Everyday effect:** the ratio over all tasks, with each label weighted by its share of the 60 tasks.
+- Failed runs are never left out. A second calculation with only successful runs is marked as such.
+- Runs in which the agent copied an application, searched but built from scratch, or did not search are also shown separately. This is descriptive only,
+  because the agent chose the group itself.
+- Other than H1, nothing is corrected for multiple comparisons. Those results are marked as secondary.
+
+## Conclusion
+
+The first row that applies counts. "Lower" and "higher" always mean by both tests above. H1 tasks are `close` and `partial`.
+
+| Result | Condition | What the report says |
+| --- | --- | --- |
+| **Incomplete** | Fewer than 98% of the planned runs are finished | No conclusion |
+| **Negative** | The quality dropped, or on H1 tasks tokens or list price are higher and neither is lower | The reasons |
+| **Strong** | On H1 tasks tokens and list price are lower, each by at least 25%, and also lower than in D. H2 and H3 hold. On `trap` and `none` tasks neither is higher, nor more than 10% up on average | AlreadyBuilt is recommended |
+| **Limited** | On H1 tasks, or on `close` tasks alone, tokens and list price are lower, but the row above does not apply | When to use it and when not |
+| **Mixed** | On H1 tasks only one of the two is lower | Both, side by side |
+| **Negative** | On `trap` and `none` tasks tokens or list price are higher, and there is no gain elsewhere | The reasons |
+| **Inconclusive** | Everything else | "No difference could be shown" |
+
+An agent that did not work on the product calculates all numbers again from the raw data.
+
+## Pilot
+
+6 development tasks, A and B, 2 repetitions: 24 runs. The tasks are drawn with the same script and seed: 2 `close`, 2 `partial`, 1 `trap` and 1 `none`. The pilot checks the
+measurement, estimates the use of the subscription limit and shows the spread between repetitions. It is **not evidence** for or against the hypotheses,
+and its results are never added to those of the main test. Afterwards the product may be improved in at most 3 rounds, using only development tasks.
+
+## Known limits
+
+- Models wrote the tasks, checks and catalog entries, and act as judges. They may share blind spots.
+- 12 applications that agents built from the bare request all passed their checks. If nearly every run succeeds, the benchmark can show a
+  loss of quality but hardly a gain.
+- Popular projects may be in the model's training data, which can also help the arms without the catalog.
+- The results are valid for this model, this version of Claude Code and applications built in one go.
+- The hidden checks test functions. The judges look at code and design, but less reliably.
+
+## Changes
+
+None.
