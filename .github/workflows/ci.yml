@@ -1,6 +1,9 @@
 name: CI
+# Only once for each change: a pull request is tested as it would be after the merge. A branch without one
+# is not tested, only scanned for secrets by secret-scan.yml.
 on:
   push:
+    branches: [main]
   pull_request:
 permissions:
   contents: read
@@ -20,6 +23,7 @@ jobs:
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install -q -r pipeline/requirements.txt
           /tmp/venv/bin/python -m unittest discover -s pipeline/tests -v
+          /tmp/venv/bin/python -m unittest discover -s retrieval/tests -v
           /tmp/venv/bin/python pipeline/validate.py
           /tmp/venv/bin/python pipeline/build_db.py --out /tmp/catalog.db
       - name: Isolation of untrusted applications
@@ -34,11 +38,35 @@ jobs:
       - name: Check how plugins load (no login needed)
         run: python3 bench/harness/check_plugin_loading.py
 
+  # GitHub often has no free macOS machine for a long time. So that system is tested on every push to main, and in pull requests
+  # that change something the job below uses. Catalog entries do not count: Linux builds the same catalog from them (D26).
+  systems:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      os: ${{ steps.choose.outputs.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: choose
+        run: |
+          macos='"macos-15", '
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            # The checked out commit merges the pull request into its base, which is the first parent.
+            changed=$(git diff --name-only --no-renames HEAD^1 HEAD -- server plugin schema catalog/categories.yml LICENSE \
+              pipeline/build_db.py pipeline/entries.py pipeline/validate.py pipeline/source_size.py pipeline/requirements.txt .github/workflows/ci.yml)
+            [ -n "$changed" ] || macos=
+          fi
+          echo "os=[\"ubuntu-24.04\", $macos\"windows-2025\"]" | tee -a "$GITHUB_OUTPUT"
+
   server:
+    needs: systems
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-2025]
+        os: ${{ fromJSON(needs.systems.outputs.os) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     defaults:
