@@ -450,8 +450,21 @@ a second method, `light`, spends less:
 | Who chooses files of a larger repository | The model that asks | Sonnet 5.6 |
 | Statements that the first audit does not confirm | Corrected and audited again | Up to three are deleted at once, as long as the card stays valid. More are corrected |
 
-It is used for new cards only if a trial on applications that already have a card reaches the same limit of 95% supported statements and does not make the search worse.
-Until then `full` stays the default. Result of the trial: `[PENDING]`.
+**Trial.** 20 applications that already had a card, picked by chance from those of the two sample audits, got a second one with `light`. These cards were not published.
+
+| | `full` | `light` |
+| --- | --- | --- |
+| Tokens for each card | 271,000 | 213,000 |
+| List price for each card | $1.94 | $0.80 |
+| Statements confirmed by the first audit | 843 of 878 (96%) | 862 of 905 (95%) |
+| Statements confirmed by a sample audit of the finished cards | 99.8% and 99.7% in the two earlier samples of 30 | 864 of 868 (99.5%), and all 131 features |
+| Statements deleted | 0 | 18 |
+
+The sample audit noticed all 60 false statements that were mixed in. As before, its share is probably too kind, because it is the model that audited the cards.
+Of the 85 development requests of the retrieval test, 2 got a slightly different answer, and the measured score of the requests by category stayed the same. So `light` is the default now.
+
+Most of the remaining tokens went to audits that were repeated with all code. So afterwards `light` was changed again: a repeated audit gets a third of the code, the auditor gets no
+README and looks for more code only once. What it still cannot confirm is corrected or deleted as before. This version was not compared separately. The next sample audit covers it.
 
 Other changes for a larger catalog:
 

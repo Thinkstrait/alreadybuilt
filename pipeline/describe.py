@@ -575,7 +575,7 @@ def main():
     parser.add_argument("--limit", type=int, default=40)
     parser.add_argument("--count", type=int, default=30)
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--method", choices=METHODS, default="full")
+    parser.add_argument("--method", choices=METHODS, default="light")
     parser.add_argument("--writer", default="", help="another writer than the one of the method")
     parser.add_argument("--verifier", default=VERIFIER)
     parser.add_argument("--out", type=Path)

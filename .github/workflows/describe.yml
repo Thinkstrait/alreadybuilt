@@ -18,7 +18,7 @@ on:
       seed: {description: "sample: number that decides which cards are picked", default: "1"}
       only: {description: "Only these ids, separated by commas", default: ""}
       from_branch: {description: "Branch with the catalog to work on, empty for main", default: ""}
-      method: {description: "write: light costs much less, see D32", type: choice, options: [full, light], default: full}
+      method: {description: "write: light costs much less, see D32", type: choice, options: [light, full], default: light}
       writer: {description: "Another writer than the one of the method", default: ""}
       verifier: {description: Model that audits, default: claude-opus-5-6}
       resume_run: {description: "Run id to continue, for example after the plan limit was reached", default: ""}
