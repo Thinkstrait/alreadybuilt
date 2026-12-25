@@ -14,7 +14,7 @@ Last updated: 2026-12-25, after WP4. A new session should be able to continue fr
 | 5 | Done. Tests pass and the token targets are met (see below). See [server/README.md](../server/README.md), D15 to D18 and D22 |
 | 8 | Tasks, hidden checks and harness are ready. See "Notes from WP8" |
 | 4 | Done. See "Cards (WP4)", [pipeline/README.md](../pipeline/README.md) and D23 |
-| 6 | Running. 50 applications were collected and 45 have a card |
+| 6 | Running. 50 applications were collected and 47 have a card |
 | 7, 9-13 | Not started |
 
 ## Open
@@ -108,13 +108,12 @@ were rejected by their metadata alone.
 
 | Result | Applications |
 | --- | --- |
-| Card published | 45 |
+| Card published | 47 |
 | Not a complete application | 1 |
 | Card not confirmed after two corrections | 2 |
-| Rejected because GitHub named the wrong language, to be repeated | 2 |
 
 The first audit confirmed 96% of the statements (1,900 of 1,978). 14 cards needed no correction, 29 needed one and 2 needed two. These numbers include the two cards
-that failed, but not the two that are to be repeated.
+that failed, but not the two cards that were written last with version 4 of the prompts.
 
 **The acceptance criterion of at least 95% is met**, by two separate checks of finished cards:
 
@@ -125,8 +124,10 @@ that failed, but not the two that are to be repeated.
 
 - The sample audit noticed all 90 false statements that were mixed in. Its share is still too kind: it is the same model as the auditor, and it
   missed what the agents found, such as "weekly" instead of "daily". **Use the lower numbers in the report.** All of these checks are by language models.
-- Afterwards the statements that were not confirmed were corrected, and the prompts were changed (version 4). No card was written with
-  that version when this was recorded.
+- Afterwards the statements that were not confirmed were corrected, and the prompts were changed (version 4). Two cards were
+  written with that version ([run 51734848692](https://github.com/thinkstrait/alreadybuilt/actions/runs/51734848692)): `craftcms--server-check` and
+  `sopaco--litho-book`, which had been rejected because GitHub named the wrong language. The first audit confirmed 77 of their 80 statements, and
+  all were confirmed after one and two corrections. They are not part of the sample audit.
 - A card costs about 240,000 tokens, or $1.75 at list price, including those that were rejected.
 
 ## Verified in WP0
@@ -168,8 +169,8 @@ calls that count the tokens of the texts are not included. The recipes of the fi
 trial used 491,438 for the 20 accepted applications. Earlier trials and rejected candidates are not included. Tokens used by the
 project's own sessions are not visible from inside them, so they are not recorded.
 
-The cards of WP4 used 11,664,124 tokens ($84.11 at list price) and the sample audit 2,394,444 ($11.53). The first test with three cards, a repeat of five
-rejected ones and the independent check by agents are not included.
+The cards of WP4 used 11,664,124 tokens ($84.11 at list price) and the sample audit 2,394,444 ($11.53). The two cards of version 4 used 312,635 ($2.25)
+on top of that. The first test with three cards, a repeat of five rejected ones and the independent check by agents are not included.
 
 ## Notes from WP4 for the next packages
 
