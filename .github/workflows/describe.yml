@@ -99,8 +99,9 @@ jobs:
           then python3 pipeline/describe.py finish --catalog "$RUNNER_TEMP/target/catalog"
           else mkdir -p "$RUNNER_TEMP/target/catalog/audits" && cp work/audits/*.json "$RUNNER_TEMP/target/catalog/audits/"
           fi
+          git -C "$RUNNER_TEMP/target" add catalog
+          python3 pipeline/scan_staged.py "$RUNNER_TEMP/target"
           cd "$RUNNER_TEMP/target"
-          git add catalog
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Record description run $GITHUB_RUN_ID" || exit 0
           git push -q origin "HEAD:$BRANCH"
