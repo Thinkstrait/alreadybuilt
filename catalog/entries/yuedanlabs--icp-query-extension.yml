@@ -1,0 +1,73 @@
+schema_version: 1
+id: yuedanlabs--icp-query-extension
+name: ICP Query Extension
+description: Browser extension showing ICP filing, WHOIS and DNS data for the site in the current tab.
+category: browser-extension
+keywords: [icp filing, whois, dns lookup, domain info, beian]
+stack: [svelte, plasmo, typescript]
+app_type: extension
+features:
+  - text: Popup queries a configured API for the active tab's hostname
+    evidence: [src/popup/Table.svelte]
+  - text: Shows ICP filing type, organizer, license number and date
+    evidence: [src/popup/Table.svelte]
+  - text: Shows WHOIS registrar, dates, domain status and name servers
+    evidence: [src/popup/Table.svelte]
+  - text: Shows DNS A, AAAA, CNAME and NS records with location and ISP
+    evidence: [src/popup/Table.svelte]
+  - text: Options page saves the API URL and section toggles to synced storage
+    evidence: [src/options/Options.svelte]
+  - text: Toolbar icon is grey on hosts without a listed domain suffix
+    evidence: [src/background.js, src/icp-suffix.ts]
+not_included: [The lookup API server, Public security (GongAn) record lookup, Lookup of a manually typed domain, Query history or result caching, English interface]
+good_for: People checking Chinese website filings and domain details while browsing, using their own lookup API.
+not_for: Users without a compatible lookup API, or who need bulk domain checks.
+data_model: [options, show_notice]
+auth: [none]
+external_services: [Lookup API at a user-supplied URL]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 16, loc: 1974, tokens: 20348}
+requires: [node 20]
+setup: [cp example.env .env, npx -y pnpm@10 install]
+build: npx -y pnpm@10 build
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/popup/index.svelte, role: Popup shell with header and footer links}
+  - {path: src/popup/Table.svelte, role: 'API request, response normalization and result display'}
+  - {path: src/options/index.svelte, role: Options page with hash navigation between settings and about}
+  - {path: src/options/Options.svelte, role: Settings form for API URL and display toggles}
+  - {path: src/options/about.svelte, role: About page with project links}
+  - {path: src/background.js, role: 'Service worker: default options on install, toolbar icon state'}
+  - {path: src/icp-suffix.ts, role: List of domain suffixes used for the icon state}
+  - {path: src/default-data.ts, role: Default options and demo response data}
+  - {path: src/types.ts, role: Data and Options type definitions}
+  - {path: src/style.css, role: Theme variables and shared component classes}
+  - {path: package.json, role: 'Scripts, extension name, version and manifest permissions'}
+customize:
+  - {what: Default display options, where: src/default-data.ts}
+  - {what: Domain suffixes that activate the icon, where: src/icp-suffix.ts}
+  - {what: Popup error messages and result rows, where: src/popup/Table.svelte}
+  - {what: Popup header and footer texts and links, where: src/popup/index.svelte}
+  - {what: Colors and theme, where: src/style.css}
+  - {what: 'Extension name, version and permissions', where: package.json}
+  - {what: About page feedback email and project links, where: src/options/about.svelte}
+known_issues: [One dependency has a critical vulnerability., No lookup API server is included; the API URL set on the options page must return the JSON shape in the README., Needs internet access to the lookup API to show results.]
+source: https://github.com/yuedanlabs/icp-query-extension
+commit: "7062f6dd50358a75e2a671127ce55be86a3cdc45"
+main_language: svelte
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5131661df2ed1619c39cb0e89fcbc7fe04e9b44132d0e6f31f15dbebd8cb1d0b"}
+copyright: Copyright (c) 2021 yuedanlabs
+stars: 254
+last_upstream_commit: "2026-06-17"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}

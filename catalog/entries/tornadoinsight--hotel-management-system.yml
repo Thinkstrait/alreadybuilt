@@ -1,0 +1,74 @@
+schema_version: 1
+id: tornadoinsight--hotel-management-system
+name: Hotel Management System
+description: Hotel site where guests request room bookings and staff confirm or cancel them.
+category: hotel-rental
+keywords: [hotel booking, room reservation, hospitality, lodging, guest house]
+stack: [php, mysql, jquery, bootstrap]
+app_type: web
+features:
+  - text: Customer registration with email and password
+    evidence: [app/process_registration.php]
+  - text: Two-step room reservation form with a cost summary
+    evidence: [index.php, js/multiStepsRsvn.js]
+  - text: Customers view their own bookings and status
+    evidence: [index.php]
+  - text: Customers update name, phone and password
+    evidence: [app/process_update_profile.php]
+  - text: Admin confirms or cancels selected reservations
+    evidence: [app/admin/manage_reservation.php]
+  - text: Admin page lists reservations and customers with counts
+    evidence: [admin.php]
+not_included: [Online payments, Room availability check, Email notifications, Password reset, Admin editing of room types or prices]
+good_for: Learning project or demo of a hotel booking request flow
+not_for: Production use at a real hotel; login and input checks are weak
+data_model: [Customer, Booking, Reservation]
+auth: [email-password]
+external_services: []
+backing_services: [mariadb]
+ui_languages: [en]
+size: {files: 46, loc: 3944, tokens: 58018}
+requires: [php 8.1, composer, 'php extensions mysqli, pdo_mysql', node 22, debian packages default-mysql-client]
+setup: [composer install --no-interaction --no-dev --ignore-platform-req=php, npm install, mysql -h 127.0.0.1 -uroot -papp --skip-ssl -e "CREATE DATABASE IF NOT EXISTS hotel", mysql -h 127.0.0.1 -uroot -papp --skip-ssl hotel < hotel.sql]
+build: null
+run: php -S 0.0.0.0:8000
+test: null
+port: 8000
+open: /sign-in.php
+env_required: [COMPOSER_NO_SECURITY_BLOCKING]
+config_files: []
+structure:
+  - {path: index.php, role: 'Home page with room cards, booking form and profile modal'}
+  - {path: admin.php, role: Admin dashboard for reservations and customers}
+  - {path: sign-in.php, role: Login page}
+  - {path: register.php, role: Registration page}
+  - {path: app/process_reservation.php, role: Validates and stores a reservation request}
+  - {path: app/admin/manage_reservation.php, role: Confirm or cancel endpoint for admins}
+  - {path: app/handlers, role: Business logic classes on top of the DAOs}
+  - {path: app/dao, role: SQL queries for customers and bookings}
+  - {path: app/DB.php, role: PDO connection with hardcoded MySQL settings}
+  - {path: js/multiStepsRsvn.js, role: Reservation steps and price calculation}
+  - {path: js/form-submission.js, role: 'AJAX calls for login, registration, logout and profile'}
+  - {path: hotel.sql, role: Database dump with tables and sample rows}
+customize:
+  - {what: 'Database host, user, password and name', where: app/DB.php}
+  - {what: 'Room names, descriptions, listed prices and page texts', where: index.php}
+  - {what: Per-night rates used in the cost summary, where: js/multiStepsRsvn.js}
+  - {what: Room type and booking status enum constants, where: app/models}
+  - {what: Room photos and favicon, where: image}
+  - {what: Tables and sample accounts, where: hotel.sql}
+  - {what: Page styles, where: css/main.css}
+known_issues: ['The commands expect mariadb at 127.0.0.1, with app as user, password (also for root) and database. Use your own values.', Login accepts any password for a registered email., 'hotel.sql lacks the pricing table, so booking prices are not saved.', 'A keyword filter rejects input containing words like and, or, in, not.', Single room is listed at $130 but the cost summary uses $150., 'Needs internet: Bootstrap, jQuery and DataTables load from CDNs.', Facebook login files are unfinished and unused.]
+source: https://github.com/TornadoInsight/Hotel-Management-System
+commit: "1a9493827bffba6eac7c8f219076094970cc7b1b"
+main_language: php
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 81
+last_upstream_commit: "2025-10-28"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 3, verifier_model: claude-opus-5-6}
