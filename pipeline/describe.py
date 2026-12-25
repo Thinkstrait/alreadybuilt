@@ -178,6 +178,8 @@ def limits_text(candidate):
     for rest, names in allowed_length(candidate).values():
         lines.append(f"- {', '.join(names)}: {int(rest * 0.95)}")
     lines.append(f"stack must contain {usual_name(candidate['fields']['main_language'])}.")
+    if None in (candidate["fields"]["port"], candidate["fields"]["open"]):
+        lines.append("app_type must not be web or api, because the application was not checked through a port. Pick what describes it best among the others.")
     return "\n".join(lines)
 
 
