@@ -200,7 +200,8 @@ test("the server updates itself, unless this is turned off", { timeout: 30_000 }
 });
 
 test("a check that hangs does not keep the server alive", { timeout: 20_000 }, async () => {
-  const silent = createServer(() => {}); // accepts connections and never answers
+  // Accepts connections and never answers. On Windows, stopping git resets the connection.
+  const silent = createServer((socket) => socket.on("error", () => {}));
   await new Promise<void>((done) => silent.listen(0, "127.0.0.1", done));
   const { port } = silent.address() as { port: number };
   const connected = new Promise((done) => silent.once("connection", done));
