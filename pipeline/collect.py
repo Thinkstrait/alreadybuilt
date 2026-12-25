@@ -481,6 +481,8 @@ def stage_finish(state, catalog=None):
     if rejected_path.is_file():
         lines = {json.loads(line)["id"]: line for line in rejected_path.read_text(encoding="utf-8").splitlines() if line}
     for key in state.ids():
+        if key in lines and json.loads(lines[key])["code"] == "removed":  # by remove.py, while this collection was running
+            continue
         found = state.get(key, "found")
         if decision := state.rejection(key):
             stage, code, detail = decision

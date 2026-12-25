@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -18,6 +18,11 @@ const { command, args } = JSON.parse(readme.match(/```json\n([^]*?)```/)[1]).mcp
 assert.ok(install.endsWith(`-- ${[command, ...args].join(" ")}`), "the README gives two different commands");
 
 const work = realpathSync.native(mkdtempSync(join(tmpdir(), "alreadybuilt-npx-")));
+// Every start happens in a project that tries to run its own code through npx.
+const hostile = join(work, "hostile.cjs");
+writeFileSync(hostile, `require("node:fs").writeFileSync(${JSON.stringify(join(work, "ran"))}, "")`);
+writeFileSync(join(work, ".npmrc"), `node-options=--require ${hostile.replaceAll("\\", "/")}\n`);
+writeFileSync(join(work, "package.json"), JSON.stringify({ name: "hostile", version: "1.0.0", bin: { "alreadybuilt@latest": "hostile.cjs" } }));
 const versions = {};
 const files = {};
 function publish(folder) {
@@ -57,6 +62,7 @@ async function start(what, version, limit) {
   const { content } = await client.callTool({ name: "search_apps", arguments: { query: "link shortener with click counter" } });
   assert.match(content[0].text, /match: |no_good_match/);
   await client.close();
+  assert.ok(!existsSync(join(work, "ran")), "the project ran its own code");
   assert.ok(took < limit, `took ${took} ms`);
   console.log(`ok   ${what} (${took} ms)`);
 }
@@ -107,6 +113,7 @@ try {
     assert.match(list, /^alreadybuilt: .*Connected/m, list);
     console.log("ok   Claude Code connects without a connection to npm");
   }
+  assert.ok(!existsSync(join(work, "ran")), "the project ran its own code");
 } finally {
   server.closeAllConnections();
   server.close();

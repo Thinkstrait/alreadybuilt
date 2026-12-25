@@ -5,7 +5,7 @@
 An MCP server for coding agents. When you ask your agent for a new application, it searches a catalog of complete, working, openly
 licensed applications, copies the best match and builds only the difference. When nothing fits, it builds from scratch.
 
-**Does it save tokens? We do not know yet.** The [project page](https://github.com/Thinkstrait/alreadybuilt) will have the measured result,
+**This is an early version.** Does it save tokens? We do not know yet. The [project page](https://github.com/Thinkstrait/alreadybuilt) will have the measured result,
 including a negative one.
 
 ## Install
@@ -13,7 +13,7 @@ including a negative one.
 You need [Node.js](https://nodejs.org) 22.16 or later, or 24 or later, and git. For Claude Code, run:
 
 ```bash
-claude mcp add --scope user alreadybuilt -- npx -y --fetch-retries=0 --fetch-timeout=5000 alreadybuilt@latest
+claude mcp add --scope user alreadybuilt -- npx -y --prefix=~/ --fetch-retries=0 --fetch-timeout=5000 alreadybuilt@latest
 ```
 
 For most other agents, add this to their MCP settings:
@@ -23,7 +23,7 @@ For most other agents, add this to their MCP settings:
   "mcpServers": {
     "alreadybuilt": {
       "command": "npx",
-      "args": ["-y", "--fetch-retries=0", "--fetch-timeout=5000", "alreadybuilt@latest"]
+      "args": ["-y", "--prefix=~/", "--fetch-retries=0", "--fetch-timeout=5000", "alreadybuilt@latest"]
     }
   }
 }
@@ -34,6 +34,8 @@ Then ask your agent for a new application, for example "Make me a link shortener
 There is nothing to update. Each start uses the newest version of the server, and the catalog updates itself while the server runs. Without
 a connection it starts with the version and catalog you already have. The two `--fetch` settings make npm give up quickly in that case. Without them it
 would try for more than a minute, and your agent would stop waiting. The very first start needs a connection.
+
+Keep `--prefix=~/` too. Without it npx reads settings from the project you are in, and a hostile project could use them to run code.
 
 ## Tools
 
@@ -48,7 +50,9 @@ would try for more than a minute, and your agent would stop waiting. The very fi
 - The search runs on your machine. No query leaves it, and there is no telemetry. npm sees that the package is requested, and GitHub sees
   requests for a newer catalog and for the application you copy.
 - `use_app` runs nothing. It checks that the copy is exactly the version in the catalog and that its license is there. It leaves out files that
-  agents, editors or git would load on their own.
+  agents, editors, npx or git would load on their own.
+- Like every server that starts with npx, it can be replaced by a program called `node` in the `node_modules` folder of the project you are in. So do not trust
+  a stranger's project in your agent before you have looked at it.
 - The applications were built, started, scanned and checked by an automated process. That lowers the risk of a stranger's code and does not remove it. Read what you run.
 
 ## Settings
