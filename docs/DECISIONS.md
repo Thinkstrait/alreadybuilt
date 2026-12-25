@@ -395,11 +395,11 @@ The MCP Registry gets a version after npm has it. It pins that version, so clien
 [retrieval/README.md](../retrieval/README.md) describes the test. Two things changed:
 
 - **Kinds of programs are ignored in a query**, such as "command line" or "browser extension". The filter `app_type` is for that. Before, a
-  request for a password manager in the terminal found four other terminal programs first.
+  request for a password manager in the terminal found three other terminal programs first.
 - **The threshold is 0.5 instead of 0.4.** At 0.45 more unrelated applications are shown, and at 0.52 suitable ones begin to disappear.
 
 Of the development requests written from categories, 9 of 11 now have a suitable first result instead of 8. Among the free ones, the search says
-no in 44 of 49 cases without a suitable application instead of 40. The weight of the fields made almost no difference between 0.4 and 0.8, so it stays at 0.6.
+no in 44 of 49 cases without a suitable application instead of 40, and among those by category in 11 of 24 instead of 8. The weight of the fields made almost no difference between 0.4 and 0.8, so it stays at 0.6.
 
 **The search cannot know which functions are missing.** Most results that are still wrong have the right topic but fewer than half of the requested functions, such as a
 flashcard site without spaced repetition. A query of a few words does not contain these functions. The agent sees them in `get_app` and decides there.
@@ -407,3 +407,7 @@ flashcard site without spaced repetition. A query of a few words does not contai
 Rejected: a list of word forms such as tracker and tracking (no better result), a lower weight for words such as "manager" (one unrelated result less in one set, one more in
 the other), new keywords for the cards and semantic search. The first search misses two suitable applications, and one of them is found with the
 second query that the skill allows. Two cases are too few to justify writing 105 cards again. Semantic search needs a model on every user's machine, and finding more with the right topic would not help to say no.
+
+**The test missed two of its thresholds, and the search stays as it is.** [The results](../retrieval/README.md) show why: the second query finds the 6 missed
+applications of the set by category, though none of the 5 in the free set, and most wrong answers are at least related. Tuning cannot fix the second problem, and a catalog with more suitable applications matters more than the search.
+Only the sums of the test requests were looked at, so the same requests can test a later version.
