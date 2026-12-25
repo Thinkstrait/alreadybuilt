@@ -23,6 +23,7 @@ jobs:
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install -q -r pipeline/requirements.txt
           /tmp/venv/bin/python -m unittest discover -s pipeline/tests -v
+          /tmp/venv/bin/python -m unittest discover -s retrieval/tests -v
           /tmp/venv/bin/python pipeline/validate.py
           /tmp/venv/bin/python pipeline/build_db.py --out /tmp/catalog.db
       - name: Isolation of untrusted applications
