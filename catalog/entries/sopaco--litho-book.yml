@@ -1,0 +1,71 @@
+schema_version: 1
+id: sopaco--litho-book
+name: Litho Book
+description: Serves a local folder of Markdown files as a browsable website with full-text search and AI chat.
+category: wiki
+keywords: [markdown reader, docs viewer, documentation, knowledge base, wiki]
+stack: [rust, axum, tokio]
+app_type: web
+features:
+  - text: Scans a folder for .md files and builds a sorted directory tree
+    evidence: [src/filesystem.rs]
+  - text: Renders Markdown to HTML with tables, footnotes and task lists
+    evidence: [src/filesystem.rs]
+  - text: Full-text search with relevance ranking and highlighted matching lines
+    evidence: [src/filesystem.rs, src/server.rs]
+  - text: AI chat endpoint streaming model answers as server-sent events
+    evidence: [src/server.rs]
+  - text: Command line flags for docs folder, port, host, language and auto-open browser
+    evidence: [src/cli.rs, src/main.rs]
+  - text: JSON endpoints for tree, file content, statistics and health check
+    evidence: [src/server.rs]
+not_included: [User accounts or login, Editing or creating documents, Rescanning the folder after startup, Setting for AI provider or model]
+good_for: Reading a folder of Markdown documentation in a browser on a local machine
+not_for: Public hosting, editing documents, or files other than Markdown
+data_model: []
+auth: [none]
+external_services: [Zhipu BigModel API]
+backing_services: []
+ui_languages: [zh]
+size: {files: 6, loc: 1132, tokens: 15202}
+requires: [rust 1]
+setup: [cargo fetch]
+build: cargo build --release
+run: cargo run --release -- --docs-dir ./docs --port 3000
+test: cargo test --release
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'Entry point: logging, folder scan, server start, browser open'}
+  - {path: src/cli.rs, role: Command line arguments and their validation}
+  - {path: src/filesystem.rs, role: 'Document tree, Markdown rendering and search index'}
+  - {path: src/server.rs, role: 'Routes, AI chat proxy, template and label loading'}
+  - {path: src/error.rs, role: Error type and mapping to HTTP status codes}
+  - {path: templates/index.html.tpl, role: Single-page front end embedded at compile time}
+  - {path: i18n, role: Label translation files for en and zh}
+  - {path: assets, role: Images served under /assets}
+  - {path: docs, role: 'Markdown documentation of the project, usable as sample content'}
+  - {path: Cargo.toml, role: Package metadata and dependencies}
+customize:
+  - {what: 'AI provider URL, model name and system prompt', where: src/server.rs}
+  - {what: 'Page layout, styles and front-end scripts', where: templates/index.html.tpl}
+  - {what: Interface label translations, where: i18n}
+  - {what: Markdown options and search scoring, where: src/filesystem.rs}
+  - {what: 'Default port, host and language', where: src/cli.rs}
+  - {what: Icons and banner images, where: assets}
+known_issues: ['AI chat needs LITHO_BOOK_LLM_KEY, a Zhipu BigModel key; URL and model are hard-coded.', Chat prompt asks for Chinese answers; suggested follow-ups are Chinese., 'The page loads a script from cdn.jsdelivr.net; the tree and documents show without it, but parts that rely on that script need internet.', No login and permissive CORS; anyone reaching the server can use the chat key., Labels other than English load from the build-time source path.]
+source: https://github.com/sopaco/litho-book
+commit: ef516b6be614539028df105b229ac0c208356655
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2c63177c87e9888d1e8e429f9cea35e700584e942fea40ba28ce147f0b59aa8e"}
+copyright: Copyright (c) 2025 Sopaco
+stars: 58
+last_upstream_commit: "2026-05-02"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-fable-5-2, prompt_version: 4, verifier_model: claude-opus-5-6}

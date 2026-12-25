@@ -1,29 +1,25 @@
 schema_version: 1
 id: craftcms--server-check
 name: Craft Server Check
-description: Script that checks whether a server's PHP setup meets the requirements to run Craft CMS.
+description: Checks whether a server's PHP setup meets the requirements of Craft CMS, as a terminal or browser report.
 category: cli-utility
-keywords: [server check, requirements checker, hosting, php extensions, preflight]
+keywords: [server check, requirements, hosting, php extensions, cms install]
 stack: [php, bash]
 app_type: cli
 features:
-  - text: Checks that PHP is version 8.2 or later
+  - text: Checks PHP version, extensions, functions and ini settings needed by Craft CMS
     evidence: [server/requirements/requirements.php]
-  - text: Checks that PHP extensions such as GD, Intl and Zip are loaded
-    evidence: [server/requirements/requirements.php]
-  - text: Tests whether ini_set works and memory_limit is at least 256M
-    evidence: [server/requirements/RequirementsChecker.php]
-  - text: Prints a plain-text report when run from the command line
+  - text: Prints a plain-text report with error and warning totals in the terminal
     evidence: [server/views/console/index.php]
-  - text: Shows an HTML report table when opened in a browser
+  - text: Shows an HTML results table when opened in a browser
     evidence: [server/views/web/index.php]
-  - text: Exits 1 on errors, or on warnings if CRAFT_STRICT_SERVER_CHECK is set
+  - text: Exit code 1 on errors, or on warnings if CRAFT_STRICT_SERVER_CHECK is set
     evidence: [server/checkit.php]
-  - text: Shell script downloads the latest release archive and runs the check
+  - text: Shell script downloads the latest release and runs the check
     evidence: [check.sh]
-not_included: [JSON or other machine-readable report, Checks of folder write permissions, Checks of web server rewrite rules]
-good_for: Verifying that a host, container image or CI build can run Craft CMS
-not_for: Server monitoring, or checking requirements of other software
+not_included: [Database checks in checkit.php; it sets no dsn or driver, JSON or other machine-readable output, Options to skip checks or pick a Craft version, Report translations]
+good_for: Verifying that a host, Docker image or CI job can run Craft CMS before install.
+not_for: Ongoing server monitoring, or checking other PHP software without rewriting the list.
 data_model: []
 auth: [none]
 external_services: []
@@ -40,22 +36,21 @@ open: null
 env_required: []
 config_files: []
 structure:
-  - {path: server/checkit.php, role: Entry point; runs the check and sets the exit code}
-  - {path: server/requirements/RequirementsChecker.php, role: 'Checker class: evaluates requirements and renders the report'}
+  - {path: server/checkit.php, role: Entry point; runs the checks and sets the exit code}
+  - {path: server/requirements/RequirementsChecker.php, role: Checker class with helper checks and report rendering}
   - {path: server/requirements/requirements.php, role: List of requirements with conditions and memos}
-  - {path: server/views/console/index.php, role: Plain-text report view}
-  - {path: server/views/web/index.php, role: HTML report view}
+  - {path: server/views/console/index.php, role: Plain-text report for the command line}
+  - {path: server/views/web/index.php, role: HTML report page}
   - {path: server/views/web/css.php, role: Inline stylesheet for the HTML report}
-  - {path: check.sh, role: Download-and-run shell script}
-  - {path: ".github/workflows/generate-release.yml", role: Builds the release archive from server/ on tag push}
+  - {path: check.sh, role: 'Downloads the release to a temp folder, runs the check, then deletes it'}
+  - {path: ".github/workflows/generate-release.yml", role: Builds the release archive from the server folder}
 customize:
   - {what: 'Requirement list, mandatory flags and memo texts', where: server/requirements/requirements.php}
   - {what: 'Minimum MySQL, MariaDB and PostgreSQL versions', where: server/requirements/RequirementsChecker.php}
-  - {what: Wording and layout of the HTML report, where: server/views/web/index.php}
-  - {what: Wording of the console report, where: server/views/console/index.php}
-  - {what: Download URL of the release archive, where: check.sh}
-  - {what: Strict mode and exit code rules, where: server/checkit.php}
-known_issues: [Database checks never run from checkit.php because dsn and dbDriver are never set., Web report has no access control; anyone who can load checkit.php sees the PHP setup., check.sh needs internet access to download the release archive from GitHub., 'README says Craft 4, but the code requires PHP 8.2+.']
+  - {what: Terminal report wording, where: server/views/console/index.php}
+  - {what: 'HTML report title, texts and footer', where: server/views/web/index.php}
+  - {what: Download address of the release archive, where: check.sh}
+known_issues: ['README says Craft 4, but the code requires PHP 8.2 and newer database versions.', Web report has no sign-in; anyone who can reach checkit.php sees the results., check.sh needs internet access to download the release archive from GitHub.]
 source: https://github.com/craftcms/server-check
 commit: "7a4f1720c4fe1f0731254a82e63060a217f51cdc"
 main_language: php
