@@ -307,7 +307,11 @@ class JudgeTest(unittest.TestCase):
             self.assertTrue(run_app.judge_web({**self.PAGE, **change}), change)
 
     def test_requires(self):
-        self.assertEqual(run_app.versions(RECIPE), ["python 3.12", "node 22", "debian packages libpq-dev"])
+        self.assertEqual(run_app.versions(RECIPE), ["python 3.12", "node 22", "apt libpq-dev"])
+        many = ["libayatana-appindicator3-dev", "libgtk-3-dev", "librsvg2-dev", "libwebkit2gtk-4.1-dev"]
+        found = run_app.versions({**RECIPE, "node": None, "packages": many})[1:]
+        self.assertEqual(" ".join(found).replace("apt ", "").split(), many)
+        self.assertTrue(all(len(text) <= 40 for text in found))
         self.assertEqual(run_app.versions({**RECIPE, "image": "maven:3-eclipse-temurin-21", "node": None, "packages": []}), ["maven 3", "java 21"])
 
 
