@@ -22,7 +22,7 @@ Free and open source. Works with Claude Code and other agents that support MCP.
 You need [Node.js](https://nodejs.org) 22.16 or later, or 24 or later, and git. For Claude Code:
 
 ```bash
-claude mcp add --scope user alreadybuilt -- npx -y --fetch-retries=0 --fetch-timeout=5000 alreadybuilt@latest
+claude mcp add --scope user alreadybuilt -- npx -y --prefix=~/ --fetch-retries=0 --fetch-timeout=5000 alreadybuilt@latest
 ```
 
 <details>
@@ -35,7 +35,7 @@ Most of them accept this in their MCP settings:
   "mcpServers": {
     "alreadybuilt": {
       "command": "npx",
-      "args": ["-y", "--fetch-retries=0", "--fetch-timeout=5000", "alreadybuilt@latest"]
+      "args": ["-y", "--prefix=~/", "--fetch-retries=0", "--fetch-timeout=5000", "alreadybuilt@latest"]
     }
   }
 }
