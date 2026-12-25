@@ -1,5 +1,5 @@
 # One attempt of the collection pipeline: a model writes the commands, then the applications run with them.
-# Only collect.yml calls this. Its rules about the token and about public logs apply here too.
+# Only collect.yml and suggestion-add.yml call this. The rules of collect.yml about the token and about public logs apply here too.
 name: Collection round
 on:
   workflow_call:
@@ -13,7 +13,8 @@ permissions:
   contents: read
 jobs:
   recipe:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    # issues and schedule: suggestion-add.yml, which has checked the approval of a maintainer before.
+    if: contains(fromJSON('["workflow_dispatch", "issues", "schedule"]'), github.event_name) && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     outputs:
