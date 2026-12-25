@@ -119,6 +119,19 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("Traceback", (self.tmp / "run/log.txt").read_text())
 
 
+class Product(unittest.TestCase):
+    def test_the_servers_of_the_plugin_are_passed_on(self):
+        servers = {"x": {"command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/s.mjs"]}}
+        for inline in (True, False):
+            with tempfile.TemporaryDirectory() as tmp:
+                plugin = Path(tmp)
+                (plugin / ".claude-plugin").mkdir()
+                batch.write(plugin / ".claude-plugin/plugin.json", {"name": "p", **({"mcpServers": servers} if inline else {})})
+                batch.write(plugin / ".mcp.json", {"mcpServers": servers})
+                config = batch.read(batch.mcp_config(plugin, plugin / "out.json"))
+                self.assertEqual(config["mcpServers"]["x"]["args"], ["/opt/plugin/s.mjs"])
+
+
 class Copy(unittest.TestCase):
     def test_judges_do_not_see_where_the_code_came_from(self):
         with tempfile.TemporaryDirectory() as tmp:
