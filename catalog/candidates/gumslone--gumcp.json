@@ -1,0 +1,105 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "gumslone--gumcp",
+  "backing_services": [],
+  "size": {
+   "files": 104,
+   "loc": 34667,
+   "tokens": 485140
+  },
+  "requires": [
+   "php 8.3",
+   "composer",
+   "php extensions ssh2, zip"
+  ],
+  "setup": [
+   "cp include/config.example.php include/config.php",
+   "mkdir -p buttons command_logs"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8080",
+  "test": "bash scripts/selftest.sh",
+  "port": 8080,
+  "open": "/login.php",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/gumslone/GumCP",
+  "commit": "a057678a7e11fc8eecaaefee423ff1715987d614",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "aaa7119f56959c430a5d3265662120f0ba0dd8ce29a2f7a0f045a05957615323"
+   }
+  ],
+  "copyright": "Copyright (c) 2016-2026 gumslone",
+  "stars": 173,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "static/css/font-awesome.css is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete PHP web control panel whose login and pages start without a Raspberry Pi; only GPIO and SSH features need the device.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.3-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "ssh2",
+   "zip"
+  ],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cp include/config.example.php include/config.php",
+   "mkdir -p buttons command_logs"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8080",
+  "test": "bash scripts/selftest.sh",
+  "example": null,
+  "port": 8080,
+  "open": "/login.php",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login.php",
+  "title": "Sign In — GumCP",
+  "elements": 9
+ },
+ "page_text": "GumCP\n Sign In\n Username\n Password\n Sign In\nDefault credentials: pi / raspberry — change in include/config.php\n\n Need help? Visit the GitHub page\n\nGumCP © 2026 |  GitHub | ",
+ "attempts": 1,
+ "usage": {
+  "input": 12440,
+  "output": 974,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03462
+ }
+}

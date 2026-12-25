@@ -1,0 +1,181 @@
+{
+ "category": "personal-finance",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "icastanon--fintrack-platform",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 442,
+   "loc": 38281,
+   "tokens": 601111
+  },
+  "requires": [
+   "maven 3",
+   "java 21"
+  ],
+  "setup": [],
+  "build": "mvn -B -pl services/api-service -am -DskipTests package",
+  "run": "java -jar services/api-service/target/api-service-0.0.1-SNAPSHOT.jar",
+  "test": null,
+  "port": 8080,
+  "open": "/swagger-ui/index.html",
+  "env_required": [
+   "SPRING_PROFILES_ACTIVE",
+   "SPRING_DATASOURCE_URL",
+   "SPRING_DATASOURCE_USERNAME",
+   "SPRING_DATASOURCE_PASSWORD",
+   "REDIS_HOST",
+   "REDIS_PORT",
+   "JWT_SECRET",
+   "CORS_ALLOWED_ORIGINS",
+   "FINTRACK_ENVIRONMENT",
+   "FINTRACK_S3_IMPORT_BUCKET",
+   "SPRING_CLOUD_AWS_SQS_ENDPOINT",
+   "SPRING_CLOUD_AWS_S3_ENDPOINT",
+   "SPRING_CLOUD_AWS_REGION_STATIC",
+   "AWS_REGION",
+   "AWS_ACCESS_KEY_ID",
+   "AWS_SECRET_ACCESS_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/icastanon/fintrack-platform",
+  "commit": "c161452d8251a3ce1775d8fd4b893ce267afd250",
+  "main_language": "java",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 82,
+  "last_upstream_commit": "2026-08-27",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete personal finance platform whose API service should start with PostgreSQL and Redis; the S3 and SQS features need LocalStack or AWS, which is not available here.",
+  "category": "personal-finance",
+  "app_type": "api",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-21",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "SPRING_PROFILES_ACTIVE",
+    "value": "local,deployment"
+   },
+   {
+    "name": "SPRING_DATASOURCE_URL",
+    "value": "jdbc:postgresql://localhost:5432/app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "REDIS_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "REDIS_PORT",
+    "value": "6379"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-only-secret-key-with-at-least-32-characters"
+   },
+   {
+    "name": "CORS_ALLOWED_ORIGINS",
+    "value": "http://localhost:5173"
+   },
+   {
+    "name": "FINTRACK_ENVIRONMENT",
+    "value": "local"
+   },
+   {
+    "name": "FINTRACK_S3_IMPORT_BUCKET",
+    "value": "fintrack-imports"
+   },
+   {
+    "name": "SPRING_CLOUD_AWS_SQS_ENDPOINT",
+    "value": "http://localhost:4566"
+   },
+   {
+    "name": "SPRING_CLOUD_AWS_S3_ENDPOINT",
+    "value": "http://localhost:4566"
+   },
+   {
+    "name": "SPRING_CLOUD_AWS_REGION_STATIC",
+    "value": "us-east-1"
+   },
+   {
+    "name": "AWS_REGION",
+    "value": "us-east-1"
+   },
+   {
+    "name": "AWS_ACCESS_KEY_ID",
+    "value": "test"
+   },
+   {
+    "name": "AWS_SECRET_ACCESS_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [],
+  "build": "mvn -B -pl services/api-service -am -DskipTests package",
+  "run": "java -jar services/api-service/target/api-service-0.0.1-SNAPSHOT.jar",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/swagger-ui/index.html",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/swagger-ui/index.html",
+  "title": "Swagger UI",
+  "elements": 342
+ },
+ "page_text": "Explore\nFinTrack API\n v1 \nOAS 3.1\n/v3/api-docs\n\nFinancial management platform API\n\nServers\nhttp://localhost:8080 - Generated server url\nAuthorize\nUsers\n\nAuthenticated profile and administrative user operations\n\nGET\n/api/v1/users/{id}\nPUT\n/api/v1/users/{id}\nDELETE\n/api/v1/users/{id}\nGET\n/api/v1/users/me\nPUT\n/api/v1/users/me\nGET\n/api/v1/users\nFinancial Accounts\n\nCreate and manage the authenticated user's accounts\n\nGET\n/api/v1/accounts/{accountId}\nPUT\n/api/v1/accounts/{accountId}\nGET\n/api/v1/accounts\nPOST\n/api/v1/accounts\nPATCH\n/api/v1/accounts/{accountId}/close\nTransaction Imports\n\nSubmit and monitor asynchronous CSV transaction imports\n\nPOST\n/api/v1/imports\nSubmit transaction import\nGET\n/api/v1/imports/{importId}\nGet transaction import\nGET\n/api/v1/imports/{importId}/rejected-output\nDownload rejected import rows\nBudgets\n\nCreate and manage monthly category budgets\n\nGET\n/api/v1/budgets/{budgetId}\nGet budget\nPUT\n/api/v1/budgets/{budgetId}\nUpdate budget\nDELETE\n/api/v1/budgets/{budgetId}\nDele",
+ "attempts": 1,
+ "usage": {
+  "input": 28649,
+  "output": 2137,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07867
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "category": "url-shortener",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "surishortlink--suri",
+  "backing_services": [],
+  "size": {
+   "files": 7,
+   "loc": 712,
+   "tokens": 8591
+  },
+  "requires": [
+   "node 26"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "node bin/suri.js",
+  "test": "npm test",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "src/links.json",
+    "purpose": "Sample short links that Suri turns into a static site."
+   }
+  ],
+  "source": "https://github.com/surishortlink/suri",
+  "commit": "7ef12f42190eab4797c4b2ca49b88e242da32337",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ea8f15afa2a53e1af7b837c18e7155bac28b5da1c08101f07c7b421ddcef54f6"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Justin Stayton",
+  "stars": 397,
+  "last_upstream_commit": "2026-10-21",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Suri is a complete command-line static site generator for short links that needs only Node.js and no external services.",
+  "category": "url-shortener",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "node:26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "src/links.json",
+    "content": "{\n  \"/\": \"https://example.com/\",\n  \"gh\": \"https://github.com/surishortlink/suri\"\n}\n",
+    "purpose": "Sample short links that Suri turns into a static site."
+   }
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "node bin/suri.js",
+  "test": "npm test",
+  "example": "node bin/suri.js && cat build/gh/index.html",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Config file: /work/app/suri.config.json\nNo config file found, using default config\nLinks file: /work/app/src/links.json\nCreating link: /\nCreating link: gh\nCopying public directory: /work/app/public\nCopying public directory: /work/app/public\nDone!\n",
+  "example_output": "Config file: /work/app/suri.config.json\nNo config file found, using default config\nLinks file: /work/app/src/links.json\nCreating link: /\nCreating link: gh\nCopying public directory: /work/app/public\nCopying public directory: /work/app/public\nDone!\n\n    <!doctype html>\n    <meta http-equiv=\"refresh\" content=\"0; url=https://github.com/surishortlink/suri\" />\n  "
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 9783,
+  "output": 1264,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03221
+ }
+}

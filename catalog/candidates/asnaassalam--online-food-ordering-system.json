@@ -1,0 +1,127 @@
+{
+ "category": "restaurant",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "asnaassalam--online-food-ordering-system",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 82,
+   "loc": 12245,
+   "tokens": 155850
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions mysqli, pdo_mysql",
+   "apt default-mysql-client socat"
+  ],
+  "setup": [
+   "mysql --skip-ssl -h 127.0.0.1 -uroot -papp -e 'CREATE DATABASE IF NOT EXISTS restaurant'",
+   "mysql --skip-ssl -h 127.0.0.1 -uroot -papp restaurant < restaurant.sql",
+   "mysql --skip-ssl -h 127.0.0.1 -uroot -papp -e \"SET PASSWORD FOR 'root'@'%' = PASSWORD('')\""
+  ],
+  "build": null,
+  "run": "socat UNIX-LISTEN:/tmp/mysql.sock,fork TCP:127.0.0.1:3306 & php -d mysqli.default_socket=/tmp/mysql.sock -d pdo_mysql.default_socket=/tmp/mysql.sock -S 0.0.0.0:8000",
+  "test": null,
+  "port": 8000,
+  "open": "/index.php",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/asnaassalam/online-food-ordering-system",
+  "commit": "bda7b78ccb28ca904377d2a5d7d589b5024afb2d",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c6f3621470b2eb7bc0e65b24ccf6ff9c1b355327155e0f21c7684249e3697a97"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Asna Assalam",
+  "stars": 22,
+  "last_upstream_commit": "2025-06-05",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net, cdnjs.cloudflare.com, fonts.googleapis.com, unpkg.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete PHP and MySQL restaurant ordering web app with customer and admin interfaces, and it needs only a local database.",
+  "category": "restaurant",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [
+   "default-mysql-client",
+   "socat"
+  ],
+  "php_extensions": [
+   "mysqli",
+   "pdo_mysql"
+  ],
+  "node": null,
+  "services": [
+   "mariadb"
+  ],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "mysql --skip-ssl -h 127.0.0.1 -uroot -papp -e 'CREATE DATABASE IF NOT EXISTS restaurant'",
+   "mysql --skip-ssl -h 127.0.0.1 -uroot -papp restaurant < restaurant.sql",
+   "mysql --skip-ssl -h 127.0.0.1 -uroot -papp -e \"SET PASSWORD FOR 'root'@'%' = PASSWORD('')\""
+  ],
+  "build": null,
+  "run": "socat UNIX-LISTEN:/tmp/mysql.sock,fork TCP:127.0.0.1:3306 & php -d mysqli.default_socket=/tmp/mysql.sock -d pdo_mysql.default_socket=/tmp/mysql.sock -S 0.0.0.0:8000",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/index.php",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [
+   "bootstrap is not defined",
+   "AOS is not defined",
+   "$ is not defined",
+   "$ is not defined"
+  ],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net",
+   "cdnjs.cloudflare.com",
+   "fonts.googleapis.com",
+   "unpkg.com",
+   "code.jquery.com",
+   "stackpath.bootstrapcdn.com"
+  ],
+  "blocked_scripts": 12,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/index.php",
+  "title": "Home",
+  "elements": 75
+ },
+ "page_text": "Grill 'N' Chill\nFlavour Fiesta\nHome\nMenu\nAppetizers\nPizza\nBurger\nBeverages\nReservation\nAbout Us\nReview\nLOGIN\nWelcome to Grill 'N' Chill,\n\"Where Hot Flavors Meet Cool Comfort.\"\n\nDive into a culinary celebration where every dish bursts with flavor. At Grill 'N' Chill, we believe in making every meal an unforgettable experience. Whether you're here for a casual meal or a special occasion, our vibrant dishes will leave a lasting impression.\n\nStart Order\nExplore Menu\nOUR MENU\nAppetizer\n\nStart your meal with our delicious appetizers that set the tone for a delightful dining experience.\n\nExplore Variety\nAppetizer\nExplore Variety\nPizza\n\nIndulge in our wide variety of pizzas, each crafted with the finest ingredients and baked to perfection.\n\nExplore Variety\nPizza\nExplore Variety\nBurger\n\nSavor our juicy burgers, loaded with fresh toppings and bursting with flavor in every bite.\n\nExplore Variety\nBurger\nExplore Variety\nBeverage\n\nQuench your thirst with our selection of refreshing beverages, perfec",
+ "attempts": 1,
+ "usage": {
+  "input": 8007,
+  "output": 2011,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03612
+ }
+}

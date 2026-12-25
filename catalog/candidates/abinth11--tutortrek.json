@@ -1,0 +1,130 @@
+{
+ "category": "learning-lms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "abinth11--tutortrek",
+  "backing_services": [
+   "mongodb",
+   "redis"
+  ],
+  "size": {
+   "files": 319,
+   "loc": 25481,
+   "tokens": 342219
+  },
+  "requires": [
+   "node 20"
+  ],
+  "setup": [
+   "cp server/.env.example server/.env",
+   "cp client/.env.example client/.env",
+   "yarn --cwd server install --frozen-lockfile",
+   "yarn --cwd client install --frozen-lockfile",
+   "npm --prefix server run seed"
+  ],
+  "build": null,
+  "run": "npm --prefix server run dev & npm --prefix client start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "BROWSER",
+   "CI"
+  ],
+  "config_files": [],
+  "source": "https://github.com/abinth11/TutorTrek",
+  "commit": "6637de8bbbf2839bb763a39f720559c23b69be91",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6b527aefc3d3f1f87133e651157d0c1e1fb0367b25293e3eecd2728f67a17c0a"
+   }
+  ],
+  "copyright": "Copyright (c) 2023-2026 Abin T H",
+  "stars": 122,
+  "last_upstream_commit": "2026-11-28",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 13,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com, js.stripe.com, accounts.google.com, images.unsplash.com",
+  "Packages with a critical vulnerability: npm/@babel/traverse GHSA-67hx-6x53-jw92, npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/fast-xml-parser GHSA-m7jm-9gc2-mpf2, npm/form-data GHSA-fjxv-7rqg-78g4"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete e-learning web app that runs locally with MongoDB and Redis; AWS, Stripe, Google and email accounts are only needed for some features.",
+  "category": "learning-lms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:20-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "BROWSER",
+    "value": "none"
+   },
+   {
+    "name": "CI",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp server/.env.example server/.env",
+   "cp client/.env.example client/.env",
+   "yarn --cwd server install --frozen-lockfile",
+   "yarn --cwd client install --frozen-lockfile",
+   "npm --prefix server run seed"
+  ],
+  "build": null,
+  "run": "npm --prefix server run dev & npm --prefix client start",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com",
+   "js.stripe.com",
+   "accounts.google.com",
+   "images.unsplash.com"
+  ],
+  "blocked_scripts": 2,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "TutorTrek — Learn with Clarity",
+  "elements": 72
+ },
+ "page_text": "TutorTrek\nCourses\nTutors\nCommunity\nAbout\nContact\nTeach\nSign in\nGet Started\nTechnical courses designed to finish, not skim.\n\nSearch by topic or explore the catalog—every TutorTrek course brings together chaptered video lessons, written notes, quizzes, and peer discussions in one focused workspace.\n\nSearch courses by title, topic, or keyword\nSearch\nBrowse courses\n\nFeatured in catalog\n\nFull-Stack TypeScript with React, Node.js & Clean Architecture\n\nElena Rostova\nView ›\nTopics\nWeb Development\nData Science & AI\nMobile Development\nCloud & DevOps\nUI/UX Design\nCybersecurity\nSystem Design\nDatabases & SQL\nAlgorithms & Interviews\nProduct & Engineering\nTrending courses\nView all ›\nFull-Stack TypeScript with React, Node.js & Clean Architecture\nElena Rostova\n15 enrolled\nPractical Machine Learning & Generative AI with Python\nMarcus Vance\n13 enrolled\nUI/UX Design Systems & Interactive Prototyping in Figma\nPriya Nair\n12 enrolled\nDesigning High-Scale Distributed Systems\nKenji Takahashi\n10 enrolled\nDocker",
+ "attempts": 1,
+ "usage": {
+  "input": 22641,
+  "output": 1511,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06039
+ }
+}

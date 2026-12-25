@@ -1,0 +1,110 @@
+{
+ "category": "todo-list",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "milwad-dev--towork-backend",
+  "backing_services": [],
+  "size": {
+   "files": 125,
+   "loc": 4809,
+   "tokens": 69668
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions bcmath, intl, pcntl, zip",
+   "apt unzip"
+  ],
+  "setup": [
+   "composer install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "touch database/database.sqlite",
+   "php artisan migrate --force",
+   "php artisan db:seed --class=DemoSeeder --force"
+  ],
+  "build": null,
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": null,
+  "port": 8000,
+  "open": "POST /api/v1/auth/login",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/milwad-dev/towork-backend",
+  "commit": "c4c5a32bbf1c93c308d1d296087e129efba6a10d",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1ec0306bb1db35bd694af767e27a1d6125633dfc7f50d57c3494dddfdf93d680"
+   }
+  ],
+  "copyright": "Copyright 2010-2018, Webkul Software",
+  "stars": 33,
+  "last_upstream_commit": "2026-11-11",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete todo app REST API that runs from source with SQLite and needs no external accounts.",
+  "category": "todo-list",
+  "app_type": "api",
+  "verify": "api",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [
+   "unzip"
+  ],
+  "php_extensions": [
+   "intl",
+   "zip",
+   "pcntl",
+   "bcmath"
+  ],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "composer install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "touch database/database.sqlite",
+   "php artisan migrate --force",
+   "php artisan db:seed --class=DemoSeeder --force"
+  ],
+  "build": null,
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "composer test",
+  "example": null,
+  "port": 8000,
+  "open": "POST /api/v1/auth/login",
+  "request_body": "{\"login\":\"demo@towork.test\",\"password\":\"password123\"}",
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"data\":{\"user\":{\"id\":1,\"name\":\"Demo User\",\"email\":\"demo@towork.test\",\"phone\":null,\"email_verified_at\":\"2026-12-25T16:41:16.000000Z\",\"created_at\":\"2026-12-25T16:41:16.000000Z\"},\"token\":\"1|N2lSjX0B5Qkc5ziZE16ZasHE766Vp66NJoIZ96RScce84d37\"}}",
+ "attempts": 1,
+ "usage": {
+  "input": 15177,
+  "output": 1339,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04374
+ }
+}

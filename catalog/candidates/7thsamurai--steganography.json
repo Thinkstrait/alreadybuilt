@@ -1,0 +1,90 @@
+{
+ "category": "security-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "7thsamurai--steganography",
+  "backing_services": [],
+  "size": {
+   "files": 42,
+   "loc": 22987,
+   "tokens": 352292
+  },
+  "requires": [
+   "gcc 12",
+   "apt cmake"
+  ],
+  "setup": [
+   "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release"
+  ],
+  "build": "cmake --build build -j 4",
+  "run": "./build/steganography --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/7thSamurai/steganography",
+  "commit": "7b80990571971e70cdc2046dc6908f37e5a7c57e",
+  "main_language": "c++",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b1e56c0bb223a179343beeb0d8f1a0aa30a68183e29c22c32f30ed69a77d5817"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 Zach Collins",
+  "stars": 1089,
+  "last_upstream_commit": "2026-10-29",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command line steganography tool that builds with CMake from bundled sources and needs no external service.",
+  "category": "security-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "gcc:12-bookworm",
+  "packages": [
+   "cmake"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release"
+  ],
+  "build": "cmake --build build -j 4",
+  "run": "./build/steganography --help",
+  "test": null,
+  "example": "./build/steganography encode -i data/orig.png -e data/jekyll_and_hyde.zip -o build/output.png -p 1234 && ls -l build/output.png",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: steganography [-h] {decode,encode}\n\nOptional arguments:\n  -h, --help   \tshows help message and exits \n  -v, --version\tprints version information and exits \n\nSubcommands:\n  decode        Decodes and extracts an embed-file from an image\n  encode        Encodes an embed-file into an image\n",
+  "example_output": "* Image size: 640x426 pixels\n* Encoding level: Low (Default)\n* Max embed size: 132.38 KiB\n* Embed size: 61.77 KiB\n* Encrypted embed size: 61.78 KiB\n* Generated CRC32 checksum\n* Generated encryption key with PBKDF2-HMAC-SHA-256 (20000 rounds)\n* Encrypted embed with AES-256-CBC\n* Embedded jekyll_and_hyde.zip into image\n* Successfully wrote to build/output.png\n-rw-r--r-- 1 sandbox sandbox 471995 Dec 25 16:21 build/output.png\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 7382,
+  "output": 1020,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02496
+ }
+}

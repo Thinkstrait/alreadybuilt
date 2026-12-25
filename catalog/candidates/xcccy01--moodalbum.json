@@ -1,0 +1,122 @@
+{
+ "category": "health-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "xcccy01--moodalbum",
+  "backing_services": [],
+  "size": {
+   "files": 27,
+   "loc": 5075,
+   "tokens": 63118
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci",
+   "cp .env.example .env",
+   "mkdir -p server/data"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": null,
+  "port": 8787,
+  "open": "/",
+  "env_required": [
+   "ADMIN_PASSCODE",
+   "SESSION_SECRET",
+   "PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Xcccy01/MoodAlbum",
+  "commit": "92eb1babe6e7630e507002beff9b3f90ef0a6239",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "bcf400fd5791516cf2667a69ccfbb2fb88420ecf2cc21c3a8977fb5b2e8a2ee7"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Xcccy",
+  "stars": 63,
+  "last_upstream_commit": "2026-03-24",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete mood, check-in and expense tracking web app with an Express and SQLite backend that needs no external account.",
+  "category": "health-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ADMIN_PASSCODE",
+    "value": "test"
+   },
+   {
+    "name": "SESSION_SECRET",
+    "value": "test-session-secret"
+   },
+   {
+    "name": "PORT",
+    "value": "8787"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "cp .env.example .env",
+   "mkdir -p server/data"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": null,
+  "example": null,
+  "port": 8787,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8787",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8787/",
+  "title": "MoodAlbum",
+  "elements": 7
+ },
+ "page_text": "MoodAlbum\n登录后开始记录今天\n\n每个账号的数据彼此独立。登录一次后，15 天内都不需要重复输入账号和密码。\n\n登录\n注册\n用户名\n密码\n 数据会按账号隔离保存\n 连续 15 天免重复登录\n进入应用",
+ "attempts": 1,
+ "usage": {
+  "input": 12374,
+  "output": 1012,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03487
+ }
+}

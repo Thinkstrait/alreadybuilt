@@ -1,0 +1,102 @@
+{
+ "category": "helpdesk",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "drewburchfield--help-scout-mcp-server",
+  "backing_services": [],
+  "size": {
+   "files": 68,
+   "loc": 30282,
+   "tokens": 481957
+  },
+  "requires": [
+   "node 20"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "HELPSCOUT_APP_ID",
+   "HELPSCOUT_APP_SECRET"
+  ],
+  "config_files": [],
+  "source": "https://github.com/drewburchfield/help-scout-mcp-server",
+  "commit": "56c3434ef0798243022bf84cd872dcc9a5c47dbe",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b8fe2631ed4b002ef84beaa5a03e47af9a1c256e83dfcd98cde8ece8a95ab7d3"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Drew Burchfield",
+  "stars": 45,
+  "last_upstream_commit": "2026-07-30",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/proxy-addr GHSA-jqcg-44mw-7w3h",
+  "Runs scripts during installation: package.json: prepare: node scripts/prepare.cjs"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server for AI clients, and it can start with test credentials, though a real Help Scout account is needed to fetch data.",
+  "category": "helpdesk",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "node:20-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "HELPSCOUT_APP_ID",
+    "value": "test"
+   },
+   {
+    "name": "HELPSCOUT_APP_SECRET",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test -- --runInBand",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "\n\n> help-scout-mcp-server@2.1.0 start\n\n> node dist/cli.js\n\n\n\n{\"timestamp\":\"2026-12-25T16:24:13.324Z\",\"level\":\"info\",\"message\":\"HTTP connection pool initialized\",\"maxSockets\":50,\"maxFreeSockets\":10,\"keepAlive\":true,\"timeout\":30000}\n\n{\"timestamp\":\"2026-12-25T16:24:13.371Z\",\"level\":\"warn\",\"message\":\"Request failed, retrying\",\"attempt\":1,\"totalAttempts\":4,\"delay\":1036.5936898265911,\"error\":\"getaddrinfo EAI_AGAIN api.helpscout.net\"}\n\n{\"timestamp\":\"2026-12-25T16:24:14.412Z\",\"level\":\"warn\",\"message\":\"Request failed, retrying\",\"attempt\":2,\"totalAttempts\":4,\"delay\":2082.4178008366976,\"error\":\"getaddrinfo EAI_AGAIN api.helpscout.net\"}\n\n{\"timestamp\":\"2026-12-25T16:24:16.499Z\",\"level\":\"warn\",\"message\":\"Request failed, retrying\",\"attempt\":3,\"totalAttempts\":4,\"delay\":4235.176259712891,\"error\":\"getaddrinfo EAI_AGAIN api.helpscout.net\"}\n\n{\"timestamp\":\"2026-12-25T16:24:20.743Z\",\"level\":\"error\",\"message\":\"API request failed\",\"requestId\":\"unknown\",\"url\":\"https://api.helpscout.net/v2/oauth2/token\",\"method\":\"POST\"}\n\n{\"timestamp\":\"2026-12-25T16:24:20.743Z\",\"level\":\"error\",\"message\":\"OAuth2 authentication failed\",\"error\":\"[object Object]\"}\n\n{\"timestamp\":\"2026-12-25T16:24:20.743Z\",\"level\":\"error\",\"message\":\"Failed to authenticate with Help Scout API. Check your OAuth2 credentials.\",\"requestId\":\"unknown\",\"duration\":0}\n\n{\"timestamp\":\"2026-12-25T16:24:20.743Z\",\"level\":\"warn\",\"message\":\"Inbox auto-discovery failed, using fallback instructions\",\"error\":\"Failed to authenticate with Help Scout API. Check your OAuth2 credentials.\"}\n\n{\"timestamp\":\"2026-12-25T16:24:20.747Z\",\"level\":\"info\",\"message\":\"MCP server created with auto-discovered inboxes\",\"inboxCount\":0}\n\n{\"timestamp\":\"2026-12-25T16:24:20.748Z\",\"level\":\"info\",\"message\":\"Configuration validated\"}\n\n{\"timestamp\":\"2026-12-25T16:24:20.750Z\",\"level\":\"warn\",\"message\":\"Request failed, retrying\",\"attempt\":1,\"totalAttempts\":4,\"delay\":1022.5030872225127,\"error\":\"getaddrinfo EAI_AGAIN api.helpscout.net\"}\n\n{\"timestamp\":\"2026-12-25T16:24:21.776Z\",\"level\":\"warn\",\"message\":\"Request failed, retrying\",\"attempt\":2,\"totalAttempts\":4,\"delay\":2118.991451649187,\"error\":\"getaddrinfo EAI_AGAIN api.helpscout.net\"}\n\n{\"timestamp\":\"2026-12-25T16:24:23.900Z\",\"level\":\"warn\",\"message\":\"Request failed, retrying\",\"attempt\":3,\"totalAttempts\":4,\"delay\":4035.6316907514733,\"error\":\"getaddrinfo EAI_AGAIN api.helpscout.net\"}\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 20703,
+  "output": 1340,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05481
+ }
+}

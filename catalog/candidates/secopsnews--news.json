@@ -1,0 +1,121 @@
+{
+ "category": "rss-reader",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "secopsnews--news",
+  "backing_services": [],
+  "size": {
+   "files": 18,
+   "loc": 1511,
+   "tokens": 21579
+  },
+  "requires": [
+   "ruby 3.3",
+   "apt python3 python3-pytest",
+   "apt python3-requests python3-tz",
+   "apt python3-yaml"
+  ],
+  "setup": [
+   "bundle install"
+  ],
+  "build": "bundle exec jekyll build",
+  "run": "bundle exec jekyll serve --host 0.0.0.0 --port 4000",
+  "test": "python3 -m pytest tests",
+  "port": 4000,
+  "open": "/",
+  "env_required": [
+   "BUNDLE_PATH",
+   "LANG"
+  ],
+  "config_files": [],
+  "source": "https://github.com/SecOpsNews/news",
+  "commit": "e1c9a1f980680a762707e3104013acf9d6e26044",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "e61d4bc401baed962f5ff173960a36f847b3d6b9443d91ce3f9701203c3b351b"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 SecOpsNews",
+  "stars": 76,
+  "last_upstream_commit": "2026-12-25",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from analytics.ahrefs.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Jekyll news website aggregating security feeds, and it builds and serves locally from the committed data without any account.",
+  "category": "rss-reader",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:3.3-bookworm",
+  "packages": [
+   "python3",
+   "python3-pytest",
+   "python3-requests",
+   "python3-yaml",
+   "python3-tz"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "BUNDLE_PATH",
+    "value": "vendor/bundle"
+   },
+   {
+    "name": "LANG",
+    "value": "C.UTF-8"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle install"
+  ],
+  "build": "bundle exec jekyll build",
+  "run": "bundle exec jekyll serve --host 0.0.0.0 --port 4000",
+  "test": "python3 -m pytest tests",
+  "example": null,
+  "port": 4000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "analytics.ahrefs.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4000/",
+  "title": "SecOpsNews: security news, advisories and outages dashboard",
+  "elements": 234
+ },
+ "page_text": "Skip to main content\nSecOpsNews · Ops view\nUpdated 2h ago\n★ 76 on GitHub\nRSS\nSponsor\n\nSecurity news, advisories, critical CVEs, breaches and cloud outages for engineering leaders and security professionals, gathered from security news sites, government advisories, Cloudflare Radar's CVE feed, breach trackers and cloud status pages.\n\nITEMS, LAST 24H\n43\nCRITICAL\n12\nADVISORIES & BREACHES\n13\nSTATUS NOTICES\n7\nCloudflare · 7 notices\nGoogle Cloud · quiet\nAWS · quiet\nAzure · quiet\nGitHub · quiet\nSlack · quiet\n1Password · quiet\nSPONSORED BY\nCybaa: Domain, web and email security monitoring\nSpot security problems, investigate DMARC and TLS-RPT reports and keep DNS backups. Plans from £9.99/month, with a 30-day trial.\nHEADLINES\n58\nGoogle Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian\nThe Hacker News · 10h ago\nLeaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL\nThe Hacker News · 10h ago\nSingapore healthcare data breach impacts ",
+ "attempts": 1,
+ "usage": {
+  "input": 14530,
+  "output": 1190,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04096
+ }
+}

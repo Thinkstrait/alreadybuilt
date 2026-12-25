@@ -1,0 +1,109 @@
+{
+ "category": "appointment-queue",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "hashenudara--edoc-doctor-appointment-system",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 46,
+   "loc": 9908,
+   "tokens": 199693
+  },
+  "requires": [
+   "php 8.2",
+   "composer",
+   "php extensions mysqli",
+   "apt mariadb-client"
+  ],
+  "setup": [
+   "mariadb -h 127.0.0.1 -uroot -papp -e \"CREATE DATABASE IF NOT EXISTS edoc\"",
+   "mariadb -h 127.0.0.1 -uroot -papp edoc < SQL_Database_edoc.sql"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/HashenUdara/edoc-doctor-appointment-system",
+  "commit": "cc258425b915d1af9e298777ccd26d160493e68d",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "be485ceb996847367ade52a8be9b1626cbb9bb94e68d2e2029207fb627190a71"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 Hashen Udara",
+  "stars": 589,
+  "last_upstream_commit": "2026-08-04",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete PHP and MySQL appointment booking system with admin, doctor and patient roles that needs no external accounts, though connection.php was not visible, so database login may depend on its hardcoded credentials.",
+  "category": "appointment-queue",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.2-cli-bookworm",
+  "packages": [
+   "mariadb-client"
+  ],
+  "php_extensions": [
+   "mysqli"
+  ],
+  "node": null,
+  "services": [
+   "mariadb"
+  ],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "mariadb -h 127.0.0.1 -uroot -papp -e \"CREATE DATABASE IF NOT EXISTS edoc\"",
+   "mariadb -h 127.0.0.1 -uroot -papp edoc < SQL_Database_edoc.sql"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "eDoc",
+  "elements": 4
+ },
+ "page_text": "eDoc. | THE ECHANNELING PROJECT\t\n\nLOGIN\n\n\t\n\nREGISTER\n\n\n\n\nAvoid Hassles & Delays.\n\n\n\n\nHow is health today, Sounds like not good!\nDon't worry. Find your doctor online Book as you wish with eDoc.\nWe offer you a free doctor channeling service, Make your appointment now.\n\n\n\n\n\n\nA Web Solution by Hashen.",
+ "attempts": 1,
+ "usage": {
+  "input": 7992,
+  "output": 1889,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03487
+ }
+}

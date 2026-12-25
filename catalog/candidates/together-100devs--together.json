@@ -1,0 +1,120 @@
+{
+ "category": "calendar",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "together-100devs--together",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 104,
+   "loc": 6058,
+   "tokens": 81196
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "cp server/.env.example server/.env"
+  ],
+  "build": "npm run client:build",
+  "run": "npm run server:start",
+  "test": "npx jest server/test/unit",
+  "port": 2121,
+  "open": "/",
+  "env_required": [
+   "CYPRESS_INSTALL_BINARY",
+   "MONGOMS_DISABLE_POSTINSTALL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Together-100Devs/Together",
+  "commit": "c1a55219add22dadfd1f7d57eaa573cdbef40da7",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ce0274031bffbbb50c90ea44781351105f6146f37035ec3668881b6376055874"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Together",
+  "stars": 197,
+  "last_upstream_commit": "2025-10-15",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 4,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: npm/mongodb GHSA-qmhq-mh7j-xr7c, npm/mongoose GHSA-pcrw-h46h-c93h, npm/mongoose GHSA-vg7j-7cwx-8wgw, npm/proxy-addr GHSA-jqcg-44mw-7w3h",
+  "Runs scripts during installation: package.json: prepare: husky install"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete group event calendar web app that runs with MongoDB, and only real Discord login needs an external account.",
+  "category": "calendar",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "CYPRESS_INSTALL_BINARY",
+    "value": "0"
+   },
+   {
+    "name": "MONGOMS_DISABLE_POSTINSTALL",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "cp server/.env.example server/.env"
+  ],
+  "build": "npm run client:build",
+  "run": "npm run server:start",
+  "test": "npx jest server/test/unit",
+  "example": null,
+  "port": 2121,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:2121",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:2121/",
+  "title": "Together",
+  "elements": 17
+ },
+ "page_text": "Home\nLog Out\nCalendar\nWelcome, testuser!\n\nTogether is a new app designed for 100Devs. Together is a group calendar for public events, so you can see what's going on in your community. We're making it easier to find out about the events that are happening in Discord and let you know how much fun they'll be!\n\nLogout\nJoin 100Devs\n\n100Devs is a diverse and inclusive community of participants in a software engineering training program run by Leon Noel. It is 100% free and requires absolutely no previous technical experience.\n\nContributing to Together\n\nJoin our community on Discord, and read through our Contributing Guidelines (link to the wiki) to begin contributing to the app.\n\nCommunity Taught\n\nKeep track of your 100Devs course progress using Community Taught created by 100Devs alumna, Laura Abro.\n\nAdditional Resources\n\nWho we are\n\nTogether is a community-driven open source project backed by members of 100Devs. Together is not only designed to be a valuable tool to the 100Devs community b",
+ "attempts": 1,
+ "usage": {
+  "input": 16324,
+  "output": 1543,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04808
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "xic17--akena-watch",
+  "backing_services": [],
+  "size": {
+   "files": 75,
+   "loc": 12213,
+   "tokens": 168238
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/akena-watch .",
+  "run": "./bin/akena-watch",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/setup",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/xic17/akena-watch",
+  "commit": "2b667e062dfa66d67781fd25096489cd08c4609c",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "940b6b2941857176e66d2bb8baac0fc9aa8a1f6c1c3c11232d1bc9f6ef6a183b"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Tupac de Paz",
+  "stars": 222,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete uptime monitor in a single Go binary with a web interface and embedded SQLite, needing no external account.",
+  "category": "uptime-monitoring",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/akena-watch .",
+  "run": "./bin/akena-watch",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/setup",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/setup",
+  "title": "Instalación · Akena Watch",
+  "elements": 8
+ },
+ "page_text": "Akena Watch\n\nSIEMPRE EN GUARDIA\n\nPrimer arranque: crea la cuenta administradora. Solo habrá un paso.\n\nUsuario \nCorreo (opcional) \nID de Telegram (opcional) \nContraseña \nConfirmar contraseña \nCrear administrador\nSiempre en Guardia — en memoria de Akena · dev · Desarrollado por Tupac de Paz",
+ "attempts": 1,
+ "usage": {
+  "input": 15748,
+  "output": 744,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03894
+ }
+}

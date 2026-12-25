@@ -1,0 +1,90 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "okf-memory--okf-agent-memory",
+  "backing_services": [],
+  "size": {
+   "files": 123,
+   "loc": 30690,
+   "tokens": 412871
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "make build",
+  "run": "./bin/okf --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/okf-memory/okf-agent-memory",
+  "commit": "2713efb9646edb31a10e3564730e363cab009fbd",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8de41d98bcdfca0d6a0399820f4d79e0738ff53a5fb04d605d1ecad7871cbafb"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 sknr and the OKF Memory Contributors",
+  "stars": 907,
+  "last_upstream_commit": "2026-12-10",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "pkg/okf/v03_extensions_parsing_test.go is under CC-BY-4.0",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Go command-line tool and MCP server for project memory that works locally without accounts or external services.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "make build",
+  "run": "./bin/okf --help",
+  "test": "make test",
+  "example": "./bin/okf search \"architecture layers\" knowledge",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "OKF Agent Memory CLI (vdev)\n\nUsage:\n  okf <command> [arguments] [flags]\n\nCommands:\n  validate               Validate an OKF bundle for conformance and graph health\n  search                 Search concepts using in-memory BM25 scoring or frontmatter filter\n  show                   Display full concept details, frontmatter, and links\n  changes                Query concept changes within a time range (--since / --until)\n  create                 Create a new concept with automated bookkeeping\n  update                 Update an existing concept\n  relate                 Connect two concepts with a relative link and context\n  init                   Initialize a new OKF v0.3 bundle (index.md, log.md)\n  bootstrap              Scaffold complete memory stack (skill, AGENTS.md, knowledge, Makefile)\n  agents                 Manage AGENTS.md, lint AAG rules, and maintain SSoT tool symlinks\n  mcp                    Run as a Model Context Protocol (MCP) server over stdio\n  hub                    Zero-knowledge sync and vault management (push, pull, sync, serve)\n  pull                   Pull and install an external knowledge bundle into .okf/vendor/\n  restore                Restore vendor bundles from okf.lock\n  vendor                 Inspect and manage installed vendor bundles\n  version                Print version information\n  help                   Show this help message\n\nFlags:\n  --scope <layer>        Memory layer to search: all, project, bundle, vendor, user, system (default: all)\n  --for-path <path>      Filter concepts governing a file path via code_refs (search)\n  --filter <expr>        Filter concepts by frontmatter key-value predicates (search)\n  --stale-within <dur>   Filter or gate concepts becoming stale within relative duration\n  --json                 Emit machine-readable JSON output\n  --strict               Gate connectivity warnings and trust gaps as errors in validate\n  --drift                Check descriptions and code_refs for drift in validate\n  --stale                Gate expired review dates (stale_after) as errors in validate\n  --scorecard            Compute bundle quality scorecard across 3 pillars in validate\n  --min-score <N>        Gate minimum quality score threshold (0-100) in validate\n\n",
+  "example_output": "g concept(s):\n\n 1. [context]    [3.24] architecture/layers (Architecture)\n    Structural separation of concerns across the OKF specification, agent convention, skills, deterministic tooling, and knowledge corpus.\n    Matches: title, tags, id, body | Trust: unverified | Touched: 2026-10-01T08:25:09Z (frontmatter)\n\n 2. [context]    [2.44] architecture/registry-and-vendor-layering (Decision)\n    Decentralized package registry client, zero-dependency okf.lock manifest, multi-scope priority layering, and hermetic @ cross-scope URI routing.\n    Matches: id, body | Trust: unverified | Touched: 2026-10-29T12:28:54Z (frontmatter)\n\n 3. [constraint] [2.14] convention/dual-memory-architecture (Convention)\n    Two-layer memory model separating normative working memory (Push/AAG) from semantic domain memory (Pull/OKF).\n    Matches: title, tags, id, body | Trust: unverified | Touched: 2026-10-04T20:09:36Z (frontmatter)\n\n 4. [context]    [1.13] architecture/tooling-decision (Decision)\n    Architectural decision to implement the deterministic OKF tooling layer as a standalone Go binary with dual CLI and MCP support.\n    Matches: title, tags, id, body | Trust: unverified | Touched: 2026-09-08T07:42:50Z (frontmatter)\n\n 5. [context]    [1.10] architecture/okf-v03-conformance (Decision)\n    Architectural design for OKF v0.3 conformance, v0.2 fallbacks, trust tiers, unified file-relative path resolution, and computed Git freshness signals.\n    Matches: title, id, body | Trust: unverified | Touched: 2026-11-29T09:05:45Z (frontmatter)\n\n 6. [context]    [1.06] architecture/security-boundaries (Decision)\n    Defensive security architecture enforcing canonical bundle boundaries, symlink containment, path traversal prevention for local mutations and for untrusted remote hub, sync and registry input, and frontmatter injection defense.\n    Matches: description, id, body | Trust: unverified | Touched: 2026-11-29T09:06:07Z (frontmatter)\n\n 7. [context]    [1.04] project/overview (Project)\n    A domain-neutral persistent project-memory system for AI agents based on the Open Knowledge Format (OKF) v0.2.\n    Matches: tags, body | Trust: unverified | Touched: 2026-09-01T09:43:00Z (frontmatter)\n\n 8. [constraint] [0.98] convention/lifecycle (Process)\n    Operational lifecycle stages and the Read-Before-Write loop for discovering, persisting, and updating project knowledge.\n    Matches: body | Trust: unverified | Touched: 2026-08-27T11:24:00Z (frontmatter)\n\n 9. [constraint] [0.98] convention/principles (Convention)\n    Foundational design principles and minimal behavioral guarantees for agents maintaining persistent project memory.\n    Matches: body | Trust: unverified | Touched: 2026-09-08T07:51:26Z (frontmatter)\n\n10. [context]    [0.98] roadmap/milestones (Roadmap)\n    Phased implementation roadmap from specification validation to Go library, CLI tooling, cross-agent testing, and quality scorecards.\n    Matches: body | Trust: unverified | Touched: 2026-11-21T10:57:45Z (frontmatter)\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 23738,
+  "output": 837,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05585
+ }
+}

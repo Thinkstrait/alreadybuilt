@@ -1,0 +1,98 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "tae0y--real-estate-mcp",
+  "backing_services": [],
+  "size": {
+   "files": 25,
+   "loc": 3134,
+   "tokens": 48878
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --frozen"
+  ],
+  "build": null,
+  "run": ".venv/bin/real-estate-mcp --help",
+  "test": ".venv/bin/pytest",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "DATA_GO_KR_API_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/tae0y/real-estate-mcp",
+  "commit": "1119eb1069d1b1bae15f7b38c6c0268fe07995c0",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d084a6cf1aa32713981fbcf03adb09881cb617739e8a94efff6502068c25cb8b"
+   }
+  ],
+  "copyright": "Copyright 2026 tae0y",
+  "stars": 381,
+  "last_upstream_commit": "2026-07-18",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 10,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/anyio GHSA-82r6-8w77-94w6, PyPI/certifi GHSA-6q48-6c7w-9gw2, PyPI/cryptography GHSA-p423-j2cm-9vmq, PyPI/pillow GHSA-332p-7hrc-92wf"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server that starts without a real data.go.kr key; only live data queries need one.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DATA_GO_KR_API_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --frozen"
+  ],
+  "build": null,
+  "run": ".venv/bin/real-estate-mcp --help",
+  "test": ".venv/bin/pytest",
+  "example": ".venv/bin/python -c \"import asyncio; from real_estate.mcp_server.server import mcp; print(asyncio.run(mcp.call_tool('get_region_code', {'query': '마포구'})))\"",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: real-estate-mcp [-h] [--transport {stdio,http}] [--host HOST]\n                       [--port PORT]\n\nReal Estate MCP Server\n\noptions:\n  -h, --help            show this help message and exit\n  --transport {stdio,http}\n                        Transport mode (default: stdio)\n  --host HOST           HTTP host (default: 127.0.0.1)\n  --port PORT           HTTP port (default: 8000)\n",
+  "example_output": "n    {\\n      \"code\": \"1144010600\",\\n      \"name\": \"서울특별시 마포구 토정동\"\\n    },\\n    {\\n      \"code\": \"1144010700\",\\n      \"name\": \"서울특별시 마포구 마포동\"\\n    },\\n    {\\n      \"code\": \"1144010800\",\\n      \"name\": \"서울특별시 마포구 대흥동\"\\n    },\\n    {\\n      \"code\": \"1144010900\",\\n      \"name\": \"서울특별시 마포구 염리동\"\\n    },\\n    {\\n      \"code\": \"1144011000\",\\n      \"name\": \"서울특별시 마포구 노고산동\"\\n    },\\n    {\\n      \"code\": \"1144011100\",\\n      \"name\": \"서울특별시 마포구 신수동\"\\n    },\\n    {\\n      \"code\": \"1144011200\",\\n      \"name\": \"서울특별시 마포구 현석동\"\\n    },\\n    {\\n      \"code\": \"1144011300\",\\n      \"name\": \"서울특별시 마포구 구수동\"\\n    },\\n    {\\n      \"code\": \"1144011400\",\\n      \"name\": \"서울특별시 마포구 창전동\"\\n    },\\n    {\\n      \"code\": \"1144011500\",\\n      \"name\": \"서울특별시 마포구 상수동\"\\n    },\\n    {\\n      \"code\": \"1144011600\",\\n      \"name\": \"서울특별시 마포구 하중동\"\\n    },\\n    {\\n      \"code\": \"1144011700\",\\n      \"name\": \"서울특별시 마포구 신정동\"\\n    },\\n    {\\n      \"code\": \"1144011800\",\\n      \"name\": \"서울특별시 마포구 당인동\"\\n    },\\n    {\\n      \"code\": \"1144012000\",\\n      \"name\": \"서울특별시 마포구 서교동\"\\n    },\\n    {\\n      \"code\": \"1144012100\",\\n      \"name\": \"서울특별시 마포구 동교동\"\\n    },\\n    {\\n      \"code\": \"1144012200\",\\n      \"name\": \"서울특별시 마포구 합정동\"\\n    },\\n    {\\n      \"code\": \"1144012300\",\\n      \"name\": \"서울특별시 마포구 망원동\"\\n    },\\n    {\\n      \"code\": \"1144012400\",\\n      \"name\": \"서울특별시 마포구 연남동\"\\n    },\\n    {\\n      \"code\": \"1144012500\",\\n      \"name\": \"서울특별시 마포구 성산동\"\\n    },\\n    {\\n      \"code\": \"1144012600\",\\n      \"name\": \"서울특별시 마포구 중동\"\\n    },\\n    {\\n      \"code\": \"1144012700\",\\n      \"name\": \"서울특별시 마포구 상암동\"\\n    }\\n  ]\\n}', annotations=None, meta=None)], {'region_code': '11440', 'full_name': '서울특별시 마포구', 'matches': [{'code': '1144000000', 'name': '서울특별시 마포구'}, {'code': '1144010100', 'name': '서울특별시 마포구 아현동'}, {'code': '1144010200', 'name': '서울특별시 마포구 공덕동'}, {'code': '1144010300', 'name': '서울특별시 마포구 신공덕동'}, {'code': '1144010400', 'name': '서울특별시 마포구 도화동'}, {'code': '1144010500', 'name': '서울특별시 마포구 용강동'}, {'code': '1144010600', 'name': '서울특별시 마포구 토정동'}, {'code': '1144010700', 'name': '서울특별시 마포구 마포동'}, {'code': '1144010800', 'name': '서울특별시 마포구 대흥동'}, {'code': '1144010900', 'name': '서울특별시 마포구 염리동'}, {'code': '1144011000', 'name': '서울특별시 마포구 노고산동'}, {'code': '1144011100', 'name': '서울특별시 마포구 신수동'}, {'code': '1144011200', 'name': '서울특별시 마포구 현석동'}, {'code': '1144011300', 'name': '서울특별시 마포구 구수동'}, {'code': '1144011400', 'name': '서울특별시 마포구 창전동'}, {'code': '1144011500', 'name': '서울특별시 마포구 상수동'}, {'code': '1144011600', 'name': '서울특별시 마포구 하중동'}, {'code': '1144011700', 'name': '서울특별시 마포구 신정동'}, {'code': '1144011800', 'name': '서울특별시 마포구 당인동'}, {'code': '1144012000', 'name': '서울특별시 마포구 서교동'}, {'code': '1144012100', 'name': '서울특별시 마포구 동교동'}, {'code': '1144012200', 'name': '서울특별시 마포구 합정동'}, {'code': '1144012300', 'name': '서울특별시 마포구 망원동'}, {'code': '1144012400', 'name': '서울특별시 마포구 연남동'}, {'code': '1144012500', 'name': '서울특별시 마포구 성산동'}, {'code': '1144012600', 'name': '서울특별시 마포구 중동'}, {'code': '1144012700', 'name': '서울특별시 마포구 상암동'}]})\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 21417,
+  "output": 3172,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07455
+ }
+}

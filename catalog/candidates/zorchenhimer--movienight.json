@@ -1,0 +1,98 @@
+{
+ "category": "video-streaming",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "zorchenhimer--movienight",
+  "backing_services": [],
+  "size": {
+   "files": 42,
+   "loc": 7512,
+   "tokens": 88052
+  },
+  "requires": [
+   "go 1.24"
+  ],
+  "setup": [
+   "cp settings_example.json settings.json",
+   "go mod download"
+  ],
+  "build": "go build -o MovieNight",
+  "run": "./MovieNight",
+  "test": "go test ./...",
+  "port": 8089,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/zorchenhimer/MovieNight",
+  "commit": "a9b1fbd3be3989959c3128fb0232490fd5af7fe2",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "license.md",
+    "sha256": "ec824b5776ab7e6a089f654acef913a0ccd3bfc902e8a0a03c9c78778f115567"
+   }
+  ],
+  "copyright": "Copyright 2020 Zorchenhimer",
+  "stars": 727,
+  "last_upstream_commit": "2026-04-21",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete streaming server with a web chat that starts on its own, with no external accounts or services.",
+  "category": "video-streaming",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cp settings_example.json settings.json",
+   "go mod download"
+  ],
+  "build": "go build -o MovieNight",
+  "run": "./MovieNight",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8089,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8089",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8089/",
+  "title": "Movie Night",
+  "elements": 7
+ },
+ "page_text": "Please enter your name\nto join the chat\n \nChat Only\nVideo Only\nBoth Separately",
+ "attempts": 1,
+ "usage": {
+  "input": 12706,
+  "output": 924,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03465
+ }
+}

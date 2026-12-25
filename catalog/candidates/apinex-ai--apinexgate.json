@@ -1,0 +1,103 @@
+{
+ "category": "developer-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "apinex-ai--apinexgate",
+  "backing_services": [],
+  "size": {
+   "files": 205,
+   "loc": 61950,
+   "tokens": 789023
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev:full",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Apinex-AI/APInexGate",
+  "commit": "9821e7696432c507066d8d00d2da0ceaf862b70a",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a81b86648d3a08662e1c6fd551de5768a4e013ca6f56ed7868376edd21f86fef"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 APInex (https://apinex.bond)",
+  "stars": 59,
+  "last_upstream_commit": "2026-11-29",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted AI API storefront with an admin panel that starts with SQLite; only upstream generation and Google login need external accounts.",
+  "category": "developer-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev:full",
+  "test": "npm test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/",
+  "title": "APInexGate — One API for every model",
+  "elements": 28
+ },
+ "page_text": "APInexGate\nModels\nDocumentation\nStatus\nLog in\nRegister\nEvery AI Model.\nOne Unified Balance.\n\nAccess Claude, DeepSeek, GPT, and more models 10X cheaper than official rates. Connect through a single universal API key.\n\nCompute from\n$0.00\n/ 1M tokens\nGet free API key\nExplore models\nlocalhost:8787 · 99.99%\nTARGET MODEL\nClaude Opus 5.5\n$0.50 / $0.50\nVOLUME\n10M TOKENS\n5M\n10M\n25M\n50M\n100M\nDIRECT VENDOR\nOFFICIAL LIST PRICE\nINPUT\n$40.00\nOUTPUT\n$200\nAPINEXGATE GATEWAY\n24× CHEAPER\n$5.00\n-96%\nUPSTREAM:\nGPT\nClaude\nGemini\nKimi\nDeepSeek\nGLM\nGrok\nTencent\nMuse\nJev Group",
+ "attempts": 1,
+ "usage": {
+  "input": 15078,
+  "output": 887,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03903
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "sxnnyside-project--animoria",
+  "backing_services": [],
+  "size": {
+   "files": 306,
+   "loc": 41934,
+   "tokens": 623568
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch --manifest-path packages/animoria-core-rust/Cargo.toml"
+  ],
+  "build": "cargo build --release --manifest-path packages/animoria-core-rust/Cargo.toml",
+  "run": "cargo run --release --manifest-path packages/animoria-core-rust/Cargo.toml -- --help",
+  "test": "cargo test --manifest-path packages/animoria-core-rust/Cargo.toml",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/sxnnyside-project/animoria",
+  "commit": "2631b011246ac98a88188721214ea7770f04b1f3",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a90d5d9af132a9474d15de0d0785734d8cf66b8c1ae7c3e8598b4d1122b30e86"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Sxnnyside Project",
+  "stars": 20,
+  "last_upstream_commit": "2026-12-08",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: prepare: git config core.hooksPath .githooks"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Animoria is a complete asset governance tool whose Rust command line program builds and runs offline without accounts or special hardware.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --manifest-path packages/animoria-core-rust/Cargo.toml"
+  ],
+  "build": "cargo build --release --manifest-path packages/animoria-core-rust/Cargo.toml",
+  "run": "cargo run --release --manifest-path packages/animoria-core-rust/Cargo.toml -- --help",
+  "test": "cargo test --manifest-path packages/animoria-core-rust/Cargo.toml",
+  "example": "cargo run --release --manifest-path packages/animoria-core-rust/Cargo.toml -- scan fixtures",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "    Finished `release` profile [optimized] target(s) in 0.04s\n     Running `packages/animoria-core-rust/target/release/animoria --help`\nAnimoria discovers, audits, deduplicates, and traces visual assets across your codebase with sub-millisecond native speed.\n\nUsage: animoria [OPTIONS] <COMMAND>\n\nCommands:\n  scan     Discover and display visual asset inventory in the workspace\n  check    Audit visual assets against governance rules (exits with non-zero on violations)\n  report   Generate an in-depth visual asset health score and audit report\n  clean    Preview or stage duplicate assets into .animoria/trash (previews by default)\n  restore  List or restore a trash session recorded by `clean --apply`\n  init     Initialize .animoriarc.json policy and .animoriaignore in workspace\n  explain  Explain governance rules, rationales, and recommended remediation configurations\n  daemon   Start Protocol v1 NDJSON server over standard I/O (for IDE hosts)\n  help     Print this message or the help of the given subcommand(s)\n\nOptions:\n      --no-color\n          Disable ANSI colors in output, regardless of terminal detection\n\n  -q, --quiet\n          Suppress non-essential output (only the final result is printed)\n\n  -v, --verbose...\n          Increase output detail (repeat for more, e.g. -vv)\n\n  -h, --help\n          Print help (see a summary with '-h')\n\n  -V, --version\n          Print version\n\nEXAMPLES:\n    animoria check .                    Audit the current directory, human-readable\n    animoria check . --json | jq .      Audit and pipe machine-readable output to jq\n    animoria check . --strict           Also fail (exit 2) on warnings, for CI gates\n    animoria clean .                    Preview what a cleanup would move (no changes made)\n    animoria clean . --apply            Actually stage duplicates into .animoria/trash\n    animoria restore . --list           List trash sessions recorded by --apply\n    animoria restore . --session <id>   Undo one recorded session\n",
+  "example_output": " ...ce-formats/assets/by-code-import.json             64×64       2.00s        30       228 B  Valid     \n  [Lottie]               reference-formats/assets/by-css-url.json             64×64       2.00s        30       220 B  Valid     \n  [Lottie]               ...ormats/assets/by-fragment-suffix.json             64×64       2.00s        30       236 B  Valid     \n  [Lottie]               ...ce-formats/assets/by-html-srcset.json             64×64       2.00s        30       228 B  Valid     \n  [Lottie]               reference-formats/assets/by-html.json                64×64       2.00s        30       214 B  Valid     \n  [Lottie]               ...rence-formats/assets/by-md-image.json             64×64       2.00s        30       222 B  Valid     \n  [Lottie]               reference-formats/assets/by-md-link.json             64×64       2.00s        30       220 B  Valid     \n  [Lottie]               ...nce-formats/assets/by-mdx-import.json             64×64       2.00s        30       226 B  Valid     \n  [Lottie]               ...e-formats/assets/by-query-suffix.json             64×64       2.00s        30       230 B  Valid     \n  [Lottie]               ...ce-formats/assets/by-scss-import.json             64×64       2.00s        30       228 B  Valid     \n  [Lottie]               ...ce-formats/assets/by-svelte-attr.json             64×64       2.00s        30       228 B  Valid     \n  [Lottie]               ...ence-formats/assets/by-vue-style.json             64×64       2.00s        30       224 B  Valid     \n  [Lottie]               ...e-formats/assets/by-vue-template.json             64×64       2.00s        30       230 B  Valid     \n  [Lottie]               ...e-formats/assets/by-web-absolute.json             64×64       2.00s        30       230 B  Valid     \n  [Lottie]               ...rence-formats/assets/fp-data-uri.json             64×64       2.00s        30       222 B  Valid     \n  [Lottie]               ...e-formats/assets/fp-external-url.json             64×64       2.00s        30       230 B  Valid     \n  [Lottie]               ...ce-formats/assets/fp-json-string.json             64×64       2.00s        30       228 B  Valid     \n  [Lottie]               ...mats/assets/fp-outside-workspace.json             64×64       2.00s        30       240 B  Valid     \n  [Lottie]               reference-formats/assets/fp-prose.json               64×64       2.00s        30       216 B  Valid     \n  [Lottie]               ...mats/assets/fp-protocol-relative.json             64×64       2.00s        30       240 B  Valid     \n  [Lottie]               ...-formats/assets/fp-variable-name.json             64×64       2.00s        30       232 B  Valid     \n  [Lottie]               ...ormats/assets/fp-wrong-extension.json             64×64       2.00s        30       236 B  Valid     \n  [Lottie]               unreferenced-assets/assets/hero-v2.json            128×128       2.00s        30       622 B  Valid     \n\n  Scanned in /work/app/fixtures\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 30532,
+  "output": 1280,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07386
+ }
+}

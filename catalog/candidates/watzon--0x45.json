@@ -1,0 +1,99 @@
+{
+ "category": "snippet-pastebin",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "watzon--0x45",
+  "backing_services": [],
+  "size": {
+   "files": 78,
+   "loc": 9310,
+   "tokens": 114160
+  },
+  "requires": [
+   "go 1.23"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o 0x45 .",
+  "run": "env 0X_DATABASE_DRIVER=sqlite 0X_DATABASE_NAME=paste69.db 0X_SERVER_BASE_URL=http://localhost:3000 0X_SERVER_RATE_LIMIT_PER_IP_BURST=50 ./0x45",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/watzon/0x45",
+  "commit": "70a9c3980980b3a8c7934e91ebd4454f0e793ea0",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c25001a0e9e92ce1176d7b274a798965fce957c97981b205a6431cce28405a39"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Watzon",
+  "stars": 86,
+  "last_upstream_commit": "2025-03-04",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 11,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: Go/github.com/gofiber/fiber/v2 GHSA-68rr-p4fp-j59v, Go/github.com/gofiber/utils GHSA-m98w-cqp3-qcqr, Go/github.com/jackc/pgx/v5 GHSA-9jj7-4m8r-rfcm, Go/github.com/jackc/pgx/v5 GHSA-xgrm-4fwx-7qm8"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Go pastebin and URL shortener web server that can run with embedded SQLite and local file storage.",
+  "category": "snippet-pastebin",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.23-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o 0x45 .",
+  "run": "env 0X_DATABASE_DRIVER=sqlite 0X_DATABASE_NAME=paste69.db 0X_SERVER_BASE_URL=http://localhost:3000 0X_SERVER_RATE_LIMIT_PER_IP_BURST=50 ./0x45",
+  "test": "go test ./...",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Paste69",
+  "elements": 6
+ },
+ "page_text": "Paste69\n\nPaste69 is a fast and open source pastebin, file bin, and link shortener written in Go.\n\n📝 Create New Paste\n⭐ Star on GitHub\n📓 Documentation\n📊 Statistics\nUsage\nCURL\ncurl -F 'file=@file.txt' localhost:3000/p\nCURL\ncurl -F \"url=https://example.com\" localhost:3000/u?api_key=YOUR_API_KEY\nFile Retention\n\nRetention is the number of days a file will be available for download.\n\nLimits:\nNo API Key: 7-128 days\nWith API Key: 30-730 days\nMaximum Size: 5.0 MiB\n\n        \n    730─    ••                                                          \n              •                                                         \n               •                                                        \n                •                                                       \n                 •·•                                                    \n                    •                                                   \n                     •                                                  \n                   ",
+ "attempts": 1,
+ "usage": {
+  "input": 32680,
+  "output": 1997,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08533
+ }
+}

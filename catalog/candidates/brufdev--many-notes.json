@@ -1,0 +1,132 @@
+{
+ "category": "notes",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "brufdev--many-notes",
+  "backing_services": [],
+  "size": {
+   "files": 620,
+   "loc": 29833,
+   "tokens": 421480
+  },
+  "requires": [
+   "php 8.5",
+   "composer",
+   "php extensions intl, pcntl, zip",
+   "node 26"
+  ],
+  "setup": [
+   "composer install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "mkdir -p database/sqlite",
+   "php artisan migrate --force",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "APP_URL",
+   "SCOUT_DRIVER",
+   "BROADCAST_CONNECTION"
+  ],
+  "config_files": [],
+  "source": "https://github.com/brufdev/many-notes",
+  "commit": "64f1b3b6d120bf3432cea930abb8579249bc8907",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "35c6a8d4e46df181ab290db119958d195f1d231f6dfa85a98f8d78992bac5f81"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 brufdev",
+  "stars": 1106,
+  "last_upstream_commit": "2026-12-19",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Markdown note-taking web app that starts with SQLite; only search and real-time updates rely on Typesense and Reverb, which are swapped out or left off here.",
+  "category": "notes",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.5-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "zip",
+   "intl",
+   "pcntl"
+  ],
+  "node": "26",
+  "services": [],
+  "env": [
+   {
+    "name": "APP_URL",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "SCOUT_DRIVER",
+    "value": "collection"
+   },
+   {
+    "name": "BROADCAST_CONNECTION",
+    "value": "log"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "composer install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "mkdir -p database/sqlite",
+   "php artisan migrate --force",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "composer test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login",
+  "title": "Log in - Many Notes",
+  "elements": 6
+ },
+ "page_text": "Email *\nPassword *\nRemember me\nSign in\n\nDon't have an account? Sign up",
+ "attempts": 1,
+ "usage": {
+  "input": 25224,
+  "output": 1949,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06994
+ }
+}

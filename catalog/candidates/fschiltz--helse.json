@@ -1,0 +1,122 @@
+{
+ "category": "health-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "fschiltz--helse",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 526,
+   "loc": 59965,
+   "tokens": 787296
+  },
+  "requires": [
+   "dotnet sdk 11.0"
+  ],
+  "setup": [
+   "dotnet restore Backend/Api/Api.csproj"
+  ],
+  "build": "dotnet build Backend/Api/Api.csproj --no-restore",
+  "run": "dotnet run --project Backend/Api/Api.csproj --launch-profile http --no-build",
+  "test": null,
+  "port": 5059,
+  "open": "/swagger/index.html",
+  "env_required": [
+   "Database__Postgres",
+   "Jwt__Issuer",
+   "Jwt__Audience",
+   "Jwt__Key"
+  ],
+  "config_files": [],
+  "source": "https://github.com/FSchiltz/Helse",
+  "commit": "0a3d003d2b061e6916f65fa5d27a9baa6e82b53a",
+  "main_language": "dart",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "49989ab562bb74f5b104f98ac17f966b97a335e9a3d52d812fe3aad16940a8cd"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Francois Schiltz",
+  "stars": 31,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a self-hosted health logging app whose .NET API starts with a local database; the Flutter web client is not built here, so the API's Swagger UI is checked.",
+  "category": "health-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:11.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "Database__Postgres",
+    "value": "Server=localhost;Port=5432;Database=app;User Id=app;Password=app"
+   },
+   {
+    "name": "Jwt__Issuer",
+    "value": "test.com"
+   },
+   {
+    "name": "Jwt__Audience",
+    "value": "test.com"
+   },
+   {
+    "name": "Jwt__Key",
+    "value": "test-secret-key-for-local-checks-only-0123456789"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore Backend/Api/Api.csproj"
+  ],
+  "build": "dotnet build Backend/Api/Api.csproj --no-restore",
+  "run": "dotnet run --project Backend/Api/Api.csproj --launch-profile http --no-build",
+  "test": null,
+  "example": null,
+  "port": 5059,
+  "open": "/swagger/index.html",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5059",
+  "status": 200,
+  "type": "text/html;charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5059/swagger/index.html",
+  "title": "Swagger UI",
+  "elements": 606
+ },
+ "page_text": "Skip to operations\nSelect a definition\napi\nApi | helseapi\n 1.0.0 \nOAS 3.2\n/openapi/helseapi.json\nServers\nhttp://localhost:5059\nAdminLogic\nPOST\n/api/admin/settings/oauth\nGET\n/api/admin/settings/oauth\nPOST\n/api/admin/settings/proxy\nGET\n/api/admin/settings/proxy\nPOST\n/api/admin/settings/smtp\nGET\n/api/admin/settings/smtp\nGET\n/api/admin/settings/gotify\nPOST\n/api/admin/settings/gotify\nGET\n/api/admin/stats/users\nGET\n/api/admin/stats/events\nGET\n/api/admin/stats/metrics\nAuthLogic\nPOST\n/api/auth\nGET\n/api/refresh\nGET\n/api/status\nGET\n/api/logout\nGET\n/api/sessions\nCommonLogic\nGET\n/api/units\nEventsLogic\nPUT\n/api/events/{eventId}/history/{historyId}/revert\nGET\n/api/events/{eventId}/history\nGET\n/api/events/summary\nGET\n/api/events\nPOST\n/api/events\nPUT\n/api/events\nDELETE\n/api/events/{id}\nPUT\n/api/events/update\nPOST\n/api/events/delete\nPOST\n/api/events/search\nPOST\n/api/events/count\nPOST\n/api/events/type\nPUT\n/api/events/type\nGET\n/api/events/type\nDELETE\n/api/events/type/{id}\nFilesLogics\nGET\n/api/files/{id}\n",
+ "attempts": 1,
+ "usage": {
+  "input": 31408,
+  "output": 1943,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08225
+ }
+}

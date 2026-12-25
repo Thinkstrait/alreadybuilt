@@ -1,0 +1,112 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "digitalfactorysn--mcp-dolibarr",
+  "backing_services": [],
+  "size": {
+   "files": 65,
+   "loc": 12155,
+   "tokens": 207935
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm run start:http",
+  "test": "npm test",
+  "port": 3000,
+  "open": "/health",
+  "env_required": [
+   "DOLIBARR_URL",
+   "DOLIBARR_API_KEY",
+   "MCP_API_TOKEN",
+   "PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/digitalfactorysn/mcp-dolibarr",
+  "commit": "a47af61f2da4a7f4fedd02e457d9e313a1f85518",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "deb11d8e0613d3a4cff62b37e6b0fee4dc5d9c1e4def9c6a21af11765954eb1e"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Digital Factory Senegal",
+  "stars": 22,
+  "last_upstream_commit": "2026-11-26",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server for Dolibarr with an HTTP mode that starts without a real Dolibarr instance, which only the tool calls need.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DOLIBARR_URL",
+    "value": "http://localhost:8080/api/index.php"
+   },
+   {
+    "name": "DOLIBARR_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "MCP_API_TOKEN",
+    "value": "test-token-0123456789abcdef0123456789abcdef"
+   },
+   {
+    "name": "PORT",
+    "value": "3000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm run start:http",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\"status\":\"ok\"}",
+ "attempts": 1,
+ "usage": {
+  "input": 13408,
+  "output": 963,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03645
+ }
+}
