@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -186,16 +186,20 @@ function installed(settings: Record<string, string> = {}) {
 
 test("the server updates itself, unless this is turned off", { timeout: 30_000 }, async () => {
   publish(database(200, "newer"));
-  const updated = () => readdirSync(dir, { recursive: true }).some((name) => String(name).endsWith("checked"));
+  const cache = process.platform === "darwin" ? join(dir, "Library", "Caches") : dir;
+  const updated = () => existsSync(join(cache, "alreadybuilt", "catalog-v1", "checked"));
   for (const [update, expected] of [["off", "shipped"], ["", "newer"]] as const) {
     const client = new Client({ name: "test", version: "1" });
     await client.connect(new StdioClientTransport({ ...installed({ ALREADYBUILT_UPDATE: update }), stderr: "ignore" }));
-    if (update === "off") await new Promise((done) => setTimeout(done, 1000));
-    else while (!updated()) await new Promise((done) => setTimeout(done, 20));
-    const { content } = await client.callTool({ name: "search_apps", arguments: { query: "short links" } });
-    assert.match(JSON.stringify(content), new RegExp(`name: ${expected}`));
-    assert.equal(updated(), expected === "newer");
-    await client.close();
+    try {
+      if (update === "off") await new Promise((done) => setTimeout(done, 1000));
+      else while (!updated()) await new Promise((done) => setTimeout(done, 20));
+      const { content } = await client.callTool({ name: "search_apps", arguments: { query: "short links" } });
+      assert.match(JSON.stringify(content), new RegExp(`name: ${expected}`));
+      assert.equal(updated(), expected === "newer");
+    } finally {
+      await client.close(); // or the test run never ends
+    }
   }
 });
 
@@ -208,10 +212,14 @@ test("a check that hangs does not keep the server alive", { timeout: 20_000 }, a
   const { command, args, env } = installed({ GIT_ALLOW_PROTOCOL: "https", GIT_CONFIG_KEY_1: `url.https://127.0.0.1:${port}/x.insteadOf` });
   const child = spawn(command, args, { env, stdio: ["pipe", "ignore", "ignore"] });
   const exited = new Promise((done) => child.once("exit", done));
-  await connected;
-  const start = Date.now();
-  child.stdin.end();
-  assert.equal(await exited, 0);
-  assert.ok(Date.now() - start < 5000);
-  silent.close();
+  try {
+    await connected;
+    const start = Date.now();
+    child.stdin.end();
+    assert.equal(await exited, 0);
+    assert.ok(Date.now() - start < 5000);
+  } finally {
+    child.kill("SIGKILL");
+    silent.close();
+  }
 });
