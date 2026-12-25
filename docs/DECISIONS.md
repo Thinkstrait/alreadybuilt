@@ -284,3 +284,7 @@ for now: `alwaysLoad` in the plugin.
 
 **No screenshots.** Section 6.6 wants one "if available". The card uses the text of the first page instead, because the pictures are deleted with the
 artifacts of the run. Rejected: an agent with file tools as the writer, and one question for each statement, which would send the same code about 40 times.
+
+**After the first three cards** a correction gets only the files that it is about, and nothing is written to the prompt cache, because every question is asked
+once. One card with two corrections had cost $11.80 at list price. Email addresses are removed from the copyright line of a card. The license file
+in the copied project keeps them.
