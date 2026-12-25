@@ -1,7 +1,8 @@
 // Read-only access to catalog.db, which pipeline/build_db.py writes.
 import type { DatabaseSync } from "node:sqlite";
 
-const FORMAT = "1";
+/** The tables that this server can read. Each format has its own branch with updates, see updates.ts. */
+export const FORMAT = "1";
 
 export interface App {
   rowid: number;
@@ -32,6 +33,8 @@ export interface SearchOptions {
   limit?: number | undefined;
 }
 
+const SOURCE = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/;
+const COMMIT = /^[0-9a-f]{40}$/;
 // First guesses, to be tuned on the development queries of the retrieval test (section 8 of the specification).
 export const THRESHOLD = 0.4;
 const FIELD_GROUPS = [
@@ -55,21 +58,41 @@ export class Catalog {
   readonly #apps = new Map<number, App>();
   readonly #stackNames = new Map<string, string>();
 
+  /** When it was made, in seconds. A catalog without a date is fixed: tests and the benchmark need one that never changes. */
+  readonly date: number | undefined;
+
   constructor(path: string) {
     // Loaded here and not with an import, so that index.ts can first tell users of an old Node.js what is wrong.
     this.#db = new (process.getBuiltinModule("node:sqlite").DatabaseSync)(path, { readOnly: true });
-    const format = this.#db.prepare("SELECT value FROM meta WHERE key = 'format'").get()?.value;
-    if (format !== FORMAT) {
+    try {
+      this.date = this.#read(path);
+    } catch (error) {
       this.#db.close();
-      throw new Error(`${path} has format ${format}, this server reads ${FORMAT}`);
+      throw error;
     }
+  }
+
+  #read(path: string): number | undefined {
+    const meta = new Map(this.#db.prepare("SELECT key, value FROM meta").all().map(({ key, value }) => [key, value]));
+    const format = meta.get("format");
+    if (format !== FORMAT) throw new Error(`${path} has format ${format}, this server reads ${FORMAT}`);
+    const damage = this.#db.prepare("PRAGMA quick_check(1)").get()?.quick_check;
+    if (damage !== "ok") throw new Error(`${path} is damaged: ${damage}`);
     for (const row of this.#db.prepare("SELECT * FROM apps").all()) {
       const app = { ...row, stack: JSON.parse(String(row.stack)), license_files: JSON.parse(String(row.license_files)) };
+      if (!SOURCE.test(String(row.source)) || !COMMIT.test(String(row.commit_hash)) || app.license_files.length === 0) {
+        throw new Error(`${path} has an entry that is not valid: ${row.id}`);
+      }
       this.#apps.set(Number(row.rowid), app as unknown as App);
     }
+    const indexed = this.#db.prepare("SELECT count(*) AS count FROM apps_fts").get()?.count;
+    if (indexed !== this.size) throw new Error(`${path} has ${this.size} applications, but search knows ${indexed}`);
     for (const row of this.#db.prepare("SELECT alias, name FROM stack_names").all()) {
       this.#stackNames.set(String(row.alias), String(row.name));
     }
+    const date = meta.get("date");
+    if (date !== undefined && !/^\d{1,12}$/.test(String(date))) throw new Error(`${path} has a date that is not valid`);
+    return date === undefined ? undefined : Number(date);
   }
 
   close(): void {
@@ -78,6 +101,10 @@ export class Catalog {
 
   get size(): number {
     return this.#apps.size;
+  }
+
+  all(): App[] {
+    return [...this.#apps.values()];
   }
 
   get(id: string): App | undefined {
