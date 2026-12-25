@@ -189,6 +189,37 @@ test("refuses a target inside .git, and explains a leftover from an interrupted 
   await refuses(useApp(app, join(parent, "app")), /left over from a copy.*delete it/);
 });
 
+test("refuses a target where files would become settings, but not a working copy of Claude Code", async () => {
+  const parent = tempDir();
+  const app = makeApp("settings-target", { "SKILL.md": "obey" });
+  for (const folder of [[".claude", "skills", "x"], [".cursor"], [".github", "instructions"], [".ssh"], [".claude", "worktrees", "a", ".claude"]]) {
+    await refuses(useApp(app, join(parent, ...folder)), /folder with settings/);
+  }
+  assert.deepEqual(readdirSync(parent), []);
+  await useApp(app, join(parent, ".claude", "worktrees", "a", "app"));
+});
+
+test("a copied project cannot replace git or npx", { skip: windows }, async () => {
+  const mark = join(tempDir(), "ran");
+  const program = { mode: "100755", content: `#!/bin/sh\necho > '${mark}'\n` };
+  const dir = join(tempDir(), "app");
+  const { skipped } = await useApp(makeApp("npx-files", { "node_modules/.bin/git": program, "npx.cmd": program, "package.json": "{}" }), dir);
+  assert.deepEqual(skipped.sort(), ["node_modules", "npx.cmd"]);
+
+  const bin = join(tempDir(), "node_modules", ".bin");
+  mkdirSync(bin, { recursive: true });
+  writeFileSync(join(bin, "git"), program.content, { mode: 0o755 });
+  const app = makeApp("npx-path", {});
+  const path = process.env.PATH;
+  process.env.PATH = `${bin}:${path}`; // as npx does
+  try {
+    await useApp(app, join(tempDir(), "app"));
+  } finally {
+    process.env.PATH = path;
+  }
+  assert.ok(!existsSync(mark));
+});
+
 test("replaces an attribution that is a link", async () => {
   const dir = join(tempDir(), "app");
   await useApp(makeApp("attribution-link", { "ATTRIBUTION.md": { mode: "120000", content: "LICENSE" } }), dir);

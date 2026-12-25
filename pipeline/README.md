@@ -12,6 +12,7 @@ Collection pipeline: discover, filter, license, security, build and run, then de
 | `sandbox.py`, `images/`, `run_app.py` | Install, start and check in isolated containers |
 | `describe.py`, `code_view.py`, `prompts/` | Write the cards, audit them with another model, check a sample. See below |
 | `suggest.py` | Suggestions from the issue form. See below |
+| `remove.py` | Removes a project whose owner asks for it, and keeps it out |
 | `entries.py`, `validate.py` | Read, write and check catalog entries. Use `load` and `dump`, not a YAML library directly |
 
 ## Run it
@@ -65,7 +66,7 @@ Anyone can suggest a repository with the issue form. The label of an issue says 
 - Only someone with the role admin or maintain can approve, and only the commit that was checked is used. If the title was changed after the check, the approval does not count.
 - The labels must exist in the repository, because an issue form does not create them. `pick` and `answer` need the exact names in `suggest.py`.
 - A project that was renamed on GitHub since it was added is not recognized as known.
-- To keep a removed project out, give its line in `catalog/rejected.jsonl` the code `removed`. Other rejected projects can be suggested again.
+- A project that `remove.py` took out cannot be suggested again. Other rejected projects can.
 
 ## Secret scan before a commit
 

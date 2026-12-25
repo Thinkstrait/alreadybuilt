@@ -1,7 +1,7 @@
 // Which paths of a downloaded project may be written. The repository is untrusted.
 import { posix } from "node:path";
 
-// Files that coding agents and editors load or run on their own, at any depth.
+// Files that coding agents, editors and npx load or run on their own, at any depth.
 const AGENT_NAMES = new Set([
   "claude.md", "claude.local.md", "agents.md", "agents.override.md", "agent.md", "gemini.md", "qwen.md", "warp.md", "crush.md",
   ".mcp.json", "mcp.json", "opencode.json", "opencode.jsonc", "crush.json", ".crush.json", ".aider.conf.yml",
@@ -9,6 +9,8 @@ const AGENT_NAMES = new Set([
   ".agent", ".agents", ".aiassistant", ".amazonq", ".augment", ".claude", ".claude-plugin", ".codex", ".continue", ".crush", ".cursor",
   ".factory", ".gemini", ".idx", ".junie", ".kilocode", ".kiro", ".openhands", ".opencode", ".qwen", ".roo", ".trae", ".vscode",
   ".windsurf", ".zed",
+  // The server is started with npx, which starts programs from node_modules/.bin of the folder it runs in. Windows even looks for them in the folder itself.
+  "node_modules", "npx.cmd", "npx.exe", "npx.bat", "npx.com", "node.cmd", "node.exe", "node.bat", "node.com",
 ]);
 // Longer ones cannot be written on most systems, and would take long to check.
 const MAX_PATH = 1024;

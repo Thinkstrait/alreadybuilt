@@ -45,13 +45,14 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm run pack
+      # Before anything else is installed. The job "stage" still waits for the tests below.
+      - uses: actions/upload-artifact@v7
+        with: {name: package, path: server/release/*.tgz, if-no-files-found: error}
       - name: Install with npx and connect Claude Code (no login needed)
         run: |
           npm install --global --silent --no-audit --no-fund @anthropic-ai/claude-code@2.1.358
           node e2e/npx-install.mjs
       - run: sh e2e/clean-install.sh
-      - uses: actions/upload-artifact@v7
-        with: {name: package, path: server/release/*.tgz, if-no-files-found: error}
 
   # A job of its own, so that nothing from a third party except npm runs where the package can be staged.
   stage:

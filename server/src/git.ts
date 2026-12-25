@@ -1,5 +1,6 @@
 // The few git commands that copying a project needs. No checkout is made, so no hook, filter or attribute can run.
 import { spawn } from "node:child_process";
+import { delimiter, isAbsolute } from "node:path";
 import { UseAppError } from "./errors.ts";
 
 export interface TreeFile {
@@ -31,8 +32,12 @@ export function limited(milliseconds: number, cancel?: AbortSignal): AbortSignal
 function start(gitDir: string, args: string[], signal: AbortSignal) {
   signal.throwIfAborted();
   const env: NodeJS.ProcessEnv = { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_ASKPASS: "", GIT_DEFAULT_HASH: "sha1", GIT_NO_LAZY_FETCH: "1", LC_ALL: "C" };
-  for (const name of ["GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE"]) {
+  for (const name of ["GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE", "GIT_COMMON_DIR"]) {
     delete env[name]; // set when a client was itself started by git
+  }
+  // npx puts node_modules/.bin of the user's project first. A program there that is called git must not run.
+  for (const name of Object.keys(env).filter((key) => key.toUpperCase() === "PATH")) {
+    env[name] = env[name]!.split(delimiter).filter((folder) => isAbsolute(folder) && !/node_modules[\\/]+\.bin[\\/]*$/i.test(folder)).join(delimiter);
   }
   const child = spawn("git", [`--git-dir=${gitDir}`, ...SETTINGS, ...args], {
     env, stdio: ["pipe", "pipe", "pipe"], windowsHide: true,
