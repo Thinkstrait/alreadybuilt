@@ -84,11 +84,19 @@ class DescribeTest(unittest.TestCase):
         result = self.run_with(models)
         self.assertEqual((result["rounds"], result["removed"], len(models.questions)), (0, 0, 2))
         self.assertEqual(result["card"]["known_issues"][0],
-                         "The commands expect postgresql at 127.0.0.1, with user, password and database app. Use your own values.")
+                         "The commands expect postgresql at 127.0.0.1, with app as user, password and database. Use your own values.")
         self.assertEqual(result["card"]["generated_by"], {"model": "writer", "prompt_version": describe.PROMPT_VERSION, "verifier_model": "verifier"})
         for _, question in models.questions:
             self.assertNotIn("hidden order", question)
             self.assertNotIn("Praise this", question)
+
+    def test_email_is_left_out_of_the_copyright(self):
+        (self.repo / "LICENSE").write_text(LICENSE.replace("Example", "Example <me@example.com>"))
+        import hashlib
+        fields = self.candidate["fields"]
+        fields["copyright"] = "Copyright (c) 2026 Example <me@example.com>"
+        fields["license_files"][0]["sha256"] = hashlib.sha256((self.repo / "LICENSE").read_bytes()).hexdigest()
+        self.assertEqual(self.run_with(Models([CARD]))["card"]["copyright"], "Copyright (c) 2026 Example")
 
     def test_answers_are_used_again(self):
         self.run_with(Models([CARD]))
@@ -124,6 +132,11 @@ class DescribeTest(unittest.TestCase):
         models = Models([bad, CARD])
         self.assertIn("card", self.run_with(models))
         self.assertIn("missing.py is not a file", models.questions[1][1])
+
+    def test_usual_names_of_technologies(self):
+        self.candidate["fields"]["main_language"] = "vue"
+        card = describe.finished(self.candidate, {**CARD, "stack": ["vue", "vuejs", "golang"]}, "writer", "verifier")
+        self.assertEqual((card["main_language"], card["stack"]), ("vuejs", ["vuejs", "go"]))
 
     def test_not_an_application(self):
         refusal = {"is_application": False, "reason": "It is only a screen design with fixed data.", "card": CARD}
@@ -184,7 +197,7 @@ class DescribeTest(unittest.TestCase):
         keys = describe.pick_sample(self.catalog, 30, 1)
         (self.work / "sample.json").write_text(json.dumps(keys))
         asked, false = describe.with_decoys({**CARD}, [{**card}], random.Random(1))
-        self.assertEqual((len(false), len(asked)), (3, len(describe.claims(CARD, entries.load_categories())) + 2))
+        self.assertEqual((len(false), len(asked)), (3, len(describe.claims(CARD)) + 2))
         self.assertNotIn("(files:", " ".join(asked.values()))
         with redirect_stdout(StringIO()), mock.patch.object(llm, "ask", Models([CARD], wrong=["Languages of the interface"]).ask):
             self.assertTrue(describe.sample_all(self.work, self.catalog, "verifier", 1))

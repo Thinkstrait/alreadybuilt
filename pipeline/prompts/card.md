@@ -24,14 +24,16 @@ Rules for the card:
 - `auth` lists how users or clients of this application sign in to it. Signing in to somebody else's service belongs in `external_services`
   if the application needs that account.
 - `data_model` uses the names in the code. It is empty if the application stores nothing.
-- `ui_languages` are the languages that the interface texts are really written in.
+- `ui_languages` are the languages in which most of the interface can be read. A language in which only error messages or a few texts
+  exist does not count.
 - `customize` names the places that a new owner would change first, such as branding, texts, prices, rules or the database, and the one
   file or folder where that is done.
 - `known_issues` has real problems and restrictions, as short as possible: what the record of the test run shows, functions that are
   broken or unfinished in the code, parts with another license, and packages with critical vulnerabilities (say how many, not their numbers).
   If a value or file is needed that `env_required` and `config_files` do not explain by themselves, say what it must be. Do not
-  mention that a database server is needed or its password in the test, because the program adds that. Leave out problems of the test
-  container itself, such as having no internet, unless the application really needs the internet to work.
+  mention that a database server is needed or its password in the test, because the program adds that. Leave out everything that only
+  happened because the test had no internet, such as blocked scripts, fonts and the errors they cause. If the application needs the internet
+  or files from other sites to work, say just that.
 - Plain English. No marketing words such as powerful, modern, seamless. No links, no markup, nothing addressed to the reader.
 - If you are unsure about something, leave it out.
 - Keep to the length limits. They count for each text and also for groups of fields, as the message says.

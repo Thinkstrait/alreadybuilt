@@ -1,0 +1,77 @@
+schema_version: 1
+id: jgeek00--linkdy
+name: Linkdy
+description: Mobile client for managing bookmarks and tags stored on a self-hosted Linkding server.
+category: bookmark-manager
+keywords: [bookmarks, saved links, read later, tags, link collection]
+stack: [dart, flutter, riverpod, go-router, dio]
+app_type: mobile
+features:
+  - text: Connect to a Linkding server with an API token
+    evidence: [lib/screens/onboarding/provider/connect.provider.dart]
+  - text: List bookmarks with read filter and sorting
+    evidence: [lib/screens/bookmarks/provider/bookmarks.provider.dart]
+  - text: Add or edit a bookmark with tags and notes
+    evidence: [lib/screens/bookmarks/provider/bookmark_form.provider.dart]
+  - text: Search bookmarks
+    evidence: [lib/screens/bookmarks/provider/search_bookmarks.provider.dart]
+  - text: Archive, share, mark read or delete a bookmark
+    evidence: [lib/screens/bookmarks/provider/common_functions.dart]
+  - text: List tags and create a tag
+    evidence: [lib/screens/tags/ui/tags.dart, lib/screens/tags/provider/add_tag.provider.dart]
+  - text: Receive a URL shared by another app
+    evidence: [lib/main.dart]
+  - text: Choose theme, color and browser for links
+    evidence: [lib/providers/app_status.provider.dart]
+not_included: [Offline access to bookmarks, More than one server connection, Deleting or renaming tags, Import or export of bookmarks]
+good_for: Linkding users who want a phone app for their bookmarks
+not_for: People without a Linkding server; offline bookmark storage
+data_model: [ServerInstance, Bookmark, Tag]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, cs, es, tr]
+size: {files: 124, loc: 8200, tokens: 113904}
+requires: [flutter]
+setup: ['git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$HOME/flutter"', mkdir -p "$HOME/.gradle", 'echo ''org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g'' > "$HOME/.gradle/gradle.properties"', echo 'org.gradle.workers.max=2' >> "$HOME/.gradle/gradle.properties", echo 'org.gradle.parallel=false' >> "$HOME/.gradle/gradle.properties", echo 'kotlin.compiler.execution.strategy=in-process' >> "$HOME/.gradle/gradle.properties", '"$HOME/flutter/bin/flutter" pub get']
+build: '"$HOME/flutter/bin/flutter" build apk --debug --target-platform android-arm64'
+run: null
+test: '"$HOME/flutter/bin/flutter" test --no-pub'
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: lib/main.dart, role: 'App start, theme and share listener'}
+  - {path: lib/router/routes.dart, role: Route table}
+  - {path: lib/services/api_client.dart, role: Calls to the Linkding REST API}
+  - {path: lib/providers, role: 'App-wide state: API client, settings, router'}
+  - {path: lib/screens/onboarding, role: Welcome and server connection steps}
+  - {path: lib/screens/bookmarks, role: 'Bookmark list, search and form'}
+  - {path: lib/screens/filtered_bookmarks, role: 'Lists by tag, shared and archived'}
+  - {path: lib/screens/tags, role: Tag list and tag creation}
+  - {path: lib/screens/settings, role: Customization and general settings}
+  - {path: lib/i18n, role: Translation files and generated strings}
+customize:
+  - {what: Interface texts and translations, where: lib/i18n}
+  - {what: Light and dark theme definitions, where: lib/config/theme.dart}
+  - {what: Selectable accent colors, where: lib/constants/colors.dart}
+  - {what: Crash report address, where: lib/config/sentry.dart}
+  - {what: 'Links to repository, store and favicon source', where: lib/constants/urls.dart}
+  - {what: Android app name and share intent filters, where: android/app/src/main/AndroidManifest.xml}
+  - {what: iOS app name, where: ios/Runner/Info.plist}
+  - {what: Android launcher icons, where: android/app/src/main/res}
+known_issues: [Needs a reachable Linkding server., Ignores TLS certificate errors on all connections., Release builds send crash reports to the original author's Sentry address.]
+source: https://github.com/JGeek00/linkdy
+commit: a9d6f1b4c58a38c74fe5ccd0080ed4775e517881
+main_language: dart
+license: Apache-2.0
+license_files:
+  - {path: LICENSE.md, sha256: "0f6d45c4aa1c8df1082250475df49bcfe8061ec39ed9a7aae98e75067cb65069"}
+copyright: Copyright 2024 JGeek00
+stars: 190
+last_upstream_commit: "2026-11-25"
+verification: build
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 2, verifier_model: claude-opus-5-6}

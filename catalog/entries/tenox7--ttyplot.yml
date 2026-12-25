@@ -1,0 +1,76 @@
+schema_version: 1
+id: tenox7--ttyplot
+name: ttyplot
+description: Plots numbers read from standard input as a live graph in a text terminal.
+category: cli-utility
+keywords: [terminal graph, live chart, monitoring, pipe plotting, sysadmin]
+stack: [c, ncurses]
+app_type: cli
+features:
+  - text: Reads whitespace-separated numbers from stdin and plots them live
+    evidence: [ttyplot.c]
+  - text: Two-series mode (-2) draws a second plot in another color
+    evidence: [ttyplot.c]
+  - text: Rate mode (-r) divides counter differences by the sample interval
+    evidence: [ttyplot.c]
+  - text: Braille, block-element and ASCII bar drawing modes
+    evidence: [ttyplot.c]
+  - text: Shows last, min, max and average values under the plot
+    evidence: [ttyplot.c]
+  - text: Color options and four preset schemes via -C
+    evidence: [ttyplot.c]
+  - text: Keys q, r and Ctrl-L when input comes from a pipe
+    evidence: [ttyplot.c]
+  - text: stresstest generates sine, random or metric-like test data
+    evidence: [stresstest.c]
+not_included: [Saving the plot to an image or file, More than two data series, Reading data from a file or network source other than stdin, Time labels on the horizontal axis, History older than the plot width]
+good_for: Watching one or two metrics such as ping time, CPU load or network throughput live from a shell pipeline.
+not_for: Graphical charts, stored history, dashboards with many series, or input that is not numeric text.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 7, loc: 1977, tokens: 28993}
+requires: [gcc 14, debian packages libncurses-dev, debian packages pkg-config]
+setup: []
+build: make
+run: printf '%s\n' 1 4 2 8 5 7 3 9 6 | ./ttyplot -t "demo"
+test: null
+port: null
+open: null
+env_required: [LANG]
+config_files: []
+structure:
+  - {path: ttyplot.c, role: 'Whole program: option parsing, input handling, drawing'}
+  - {path: stresstest.c, role: Test data generator to pipe into ttyplot}
+  - {path: Makefile, role: 'Build, install and version number'}
+  - {path: ttyplot.1, role: Manual page}
+  - {path: ttyplot.fish, role: Fish shell completions}
+  - {path: crossbuild.sh, role: Cross builds release binaries with zig cc; signs macOS ones}
+  - {path: recordings/record.sh, role: Records terminal frames of a ttyplot run for the UI test}
+  - {path: recordings/flip_book.py, role: Runs a command in a pty and prints screen frames}
+  - {path: recordings/template.txt, role: Expected output of the UI test}
+  - {path: snap/snapcraft.yaml, role: Snap package definition}
+  - {path: ".github/workflows", role: 'CI builds, format checks and release binaries'}
+customize:
+  - {what: 'Default title, footer text, default colors and schemes', where: ttyplot.c}
+  - {what: Version number and install paths, where: Makefile}
+  - {what: Manual page text, where: ttyplot.1}
+  - {what: Release build targets, where: crossbuild.sh}
+  - {what: Shell completion descriptions, where: ttyplot.fish}
+  - {what: Expected UI test frames after appearance changes, where: recordings/template.txt}
+known_issues: [recordings/flip_book.py is under LGPL v3; the rest is Apache 2.0., Exits without a message when the terminal is 1027 or more columns wide., Braille and block modes need a UTF-8 locale; otherwise ASCII bars are used., 'Keys q, r and Ctrl-L do not work when stdin is a terminal.']
+source: https://github.com/tenox7/ttyplot
+commit: "3b208a830e38c066205b7470919eebd375d1c720"
+main_language: c
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 1394
+last_upstream_commit: "2026-12-08"
+verification: run
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 2, verifier_model: claude-opus-5-6}

@@ -208,7 +208,7 @@ def repo_errors(entry, repo):
         if match := COPYRIGHT_HOLDER.search(legal_text):
             yield f"copyright: a license file names a holder, {match.group().strip()}"
     elif not COPYRIGHT_LINE.match(entry["copyright"]) or " ".join(entry["copyright"].split()) not in {
-            " ".join(line.split()) for line in legal_text.splitlines()}:
+            " ".join(text.split()) for line in legal_text.splitlines() for text in (line, re.sub(r"<[^<>\s]*@[^<>\s]*>", "", line))}:
         yield "copyright: is not a copyright line of a license file"
     if entry["size"] != (measured := measure(root)):
         yield f"size: the repository measures {measured}"

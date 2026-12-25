@@ -1,0 +1,77 @@
+schema_version: 1
+id: mgks--android-smartwebview
+name: Android Smart WebView
+description: Android shell app that loads a website in a WebView and adds native features through plugins.
+category: developer-tool
+keywords: [website to app, hybrid app, web wrapper, mobile shell, site in app]
+stack: [java, android, firebase]
+app_type: mobile
+features:
+  - text: Loads a configured URL in a WebView with a bundled offline page
+    evidence: [app/src/main/java/mgks/os/swv/MainActivity.java]
+  - text: File uploads from web forms, with camera capture
+    evidence: [app/src/main/java/mgks/os/swv/FileProcessing.java]
+  - text: Shows Firebase push messages as notifications
+    evidence: [app/src/main/java/mgks/os/swv/Firebase.java]
+  - text: 'Native handling of tel:, share:, print: and rate: links'
+    evidence: [app/src/main/java/mgks/os/swv/Functions.java]
+  - text: Plugins enabled by name in a properties file
+    evidence: [app/src/main/java/mgks/os/swv/SWVContext.java]
+  - text: QR and barcode scanning callable from page script
+    evidence: [app/src/main/java/mgks/os/swv/plugins/QRScannerPlugin.java]
+  - text: Biometric or device-credential lock screen
+    evidence: [app/src/main/java/mgks/os/swv/plugins/BiometricPlugin.java]
+not_included: [iOS version, In-app purchases, User accounts or login screens]
+good_for: Turning an existing mobile website into an Android app with native extras
+not_for: Apps needing native screens, their own backend, or an iOS build
+data_model: [swv_rating_plugin_prefs, swv_geocache]
+auth: [none]
+external_services: [Firebase (optional), Google AdMob (optional), Google Analytics (optional)]
+backing_services: []
+ui_languages: [en]
+size: {files: 36, loc: 6303, tokens: 102198}
+requires: [android sdk 35]
+setup: []
+build: "./gradlew assembleDebug --no-daemon"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/main/assets/swv.properties, role: Build and runtime configuration}
+  - {path: app/src/main/java/mgks/os/swv/MainActivity.java, role: 'WebView setup, lifecycle and feature wiring'}
+  - {path: app/src/main/java/mgks/os/swv/SWVContext.java, role: 'Loads config, holds shared state, loads plugins'}
+  - {path: app/src/main/java/mgks/os/swv/Functions.java, role: 'URL actions, cookies, printing and notification helpers'}
+  - {path: app/src/main/java/mgks/os/swv/PluginManager.java, role: Plugin registry and event dispatch}
+  - {path: app/src/main/java/mgks/os/swv/plugins, role: Sources of the included plugins}
+  - {path: app/src/main/java/mgks/os/swv/Playground.java, role: Debug plugin test panel injected into pages}
+  - {path: app/src/main/java/mgks/os/swv/Firebase.java, role: Push message service}
+  - {path: app/src/main/assets/web, role: Bundled offline and error pages}
+  - {path: app/src/main/AndroidManifest.xml, role: 'Permissions, activities and intent filters'}
+  - {path: app/build.gradle, role: Build settings and dependencies}
+  - {path: docmd, role: Documentation site sources}
+customize:
+  - {what: 'Site URL, feature flags, enabled plugins', where: app/src/main/assets/swv.properties}
+  - {what: App name and some interface texts, where: app/src/main/res/values/strings.xml}
+  - {what: Drawer menu link targets, where: app/src/main/java/mgks/os/swv/SWVContext.java}
+  - {what: Deep-link host and permissions, where: app/src/main/AndroidManifest.xml}
+  - {what: AdMob ad unit IDs, where: app/src/main/java/mgks/os/swv/plugins/AdMobPlugin.java}
+  - {what: AdMob app ID, where: app/src/main/res/values/ads.xml}
+  - {what: Light theme colors, where: app/src/main/res/values/colors.xml}
+  - {what: Offline page content, where: app/src/main/assets/web/offline.html}
+known_issues: [Push notifications need a Firebase google-services.json in app/., Images shared from other apps are not handled., 'Defaults enable debug mode, the plugin test panel and AdMob test IDs.']
+source: https://github.com/mgks/Android-SmartWebView
+commit: "1048b9ab6ac4da3a22de02f768772b9ab4fb0536"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fd7de0939f2b3c16c06ee5db89265bb46c58884f348dcf5faaf4b54f4429fbe1}
+copyright: Copyright (c) 2017 Ghazi Khan (hello@mgks.dev)
+stars: 676
+last_upstream_commit: "2026-12-09"
+verification: build
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-fable-5-2, prompt_version: 2, verifier_model: claude-opus-5-6}
