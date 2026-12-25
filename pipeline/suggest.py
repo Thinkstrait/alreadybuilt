@@ -58,6 +58,7 @@ REASONS = {
     "cannot_run_here": "It cannot run in our test environment.",
     "does_not_run": "It did not start in our test environment.",
     "card_failed": "We could not write a description that passed our own checks.",
+    "gone": "The repository was deleted or renamed after the check.",
     "removed": "It was removed from the catalog before and is not added again.",
 }
 
@@ -88,10 +89,10 @@ def here(path, *args):
     return api(f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}", *args)
 
 
-def pages(path, **query):
+def pages(path, most=MAX_PAGES, **query):
     """All items of a list. A list that never ends is an error, so that nobody can hide something behind many comments."""
     found = []
-    for page in range(1, MAX_PAGES + 1):
+    for page in range(1, most + 1):
         items = here(f"{path}?{urllib.parse.urlencode({**query, 'per_page': 100, 'page': page})}") or []
         found += items
         if len(items) < 100:
@@ -105,6 +106,11 @@ def since(hours=24):
 
 def by_bot(item):
     return ((item.get("user") or item.get("actor")) or {}).get("login") == BOT
+
+
+def checks(number):
+    """(time, result) of every check of an issue, oldest first. Only comments of the workflow count."""
+    return [(item["created_at"], json.loads(match.group(1))) for item in pages(f"issues/{number}/comments") if by_bot(item) and (match := CHECKED.match(item["body"] or ""))]
 
 
 def comment(number, text):
@@ -191,7 +197,9 @@ def look(event):
     if in_catalog(key):
         return {**answer, "status": "known", "id": key}, None, None
     for other in here(f"issues?labels={SUGGESTION}&state=open&per_page=100") or []:
-        if other["number"] != issue["number"] and other["title"].lower() == found["repo"].lower():
+        # Anybody can give their issue this title, so the check in it decides.
+        if other["number"] != issue["number"] and other["title"].lower() == found["repo"].lower() and any(
+                (checked["repo"] or "").lower() == found["repo"].lower() for _, checked in checks(other["number"])):
             return {**answer, "status": "twice", "other": other["number"]}, None, None
     if problem:
         return {**answer, "status": "refused", "problem": problem}, None, None
@@ -261,11 +269,10 @@ def approval(issue):
     role = here(f"collaborators/{urllib.parse.quote(labelled[-1]['actor']['login'])}/permission") if labelled[-1]["actor"] else None
     if (role or {}).get("role_name") not in MAY_APPROVE:
         return None, "only a maintainer can approve"
-    checks = [(item["created_at"], json.loads(match.group(1))) for item in pages(f"issues/{number}/comments")
-              if by_bot(item) and (match := CHECKED.match(item["body"] or ""))]
-    if not checks or checks[-1][1]["status"] != "passed":
+    done = checks(number)
+    if not done or done[-1][1]["status"] != "passed":
         return None, "the last check did not pass"
-    at, checked = checks[-1]
+    at, checked = done[-1]
     # Whoever opened the issue can change its text. Then the maintainer may have seen another project than the one that was checked.
     if at > labelled[-1]["created_at"]:
         return None, "it was checked again after the approval"
@@ -281,7 +288,7 @@ def pick(event_number=None):
     if not waiting:
         return []
     yesterday = since()
-    used = sum(by_bot(item) and (item["body"] or "").startswith(START) and item["created_at"] >= yesterday for item in pages("issues/comments", since=yesterday))
+    used = sum(by_bot(item) and (item["body"] or "").startswith(START) and item["created_at"] >= yesterday for item in pages("issues/comments", 100, since=yesterday))
     picked = []
     for issue in waiting:
         number = issue["number"]
@@ -309,7 +316,8 @@ def prepare(picked, state):
     for item in picked:
         data = api(f"repos/{item['repo']}")
         if not data or data["full_name"].lower() != item["repo"].lower():
-            continue  # deleted or renamed since the check
+            state.put(repo_key(item), "gone", {})
+            continue
         key, found, problem, _ = vet(data)
         if in_catalog(key) or has_candidate(key, item["commit"]):
             continue
@@ -327,7 +335,6 @@ def has_candidate(key, commit, catalog=None):
 
 def outcome(picked, state, work, catalog):
     """What happened to every picked application, according to the catalog that is about to be pushed."""
-    import entries
     results = []
     for item in picked:
         key, result = repo_key(item), {"status": "open"}
@@ -335,11 +342,12 @@ def outcome(picked, state, work, catalog):
         written = json.loads(cards.read_text(encoding="utf-8")) if cards.is_file() else {}
         decision = state.rejection(key)
         for folder, status in (("entries", "added"), ("waiting", "waiting")):
-            path = Path(catalog) / folder / f"{key}.yml"
-            if path.is_file() and entries.load(path)["commit"] == item["commit"]:
+            if (Path(catalog) / folder / f"{key}.yml").is_file():  # also if it came from another suggestion
                 result = {"status": status}
         if result["status"] == "open" and decision and decision[1] != "check_failed":
             result = {"status": "refused", "problem": {"code": decision[1], "detail": decision[2]}}
+        elif result["status"] == "open" and state.get(key, "gone") is not None:
+            result = {"status": "refused", "problem": {"code": "gone"}}
         elif result["status"] == "open" and "rejected" in written:
             result = {"status": "refused", "problem": written["rejected"]}
         results.append({"issue": item["issue"], **result})
@@ -347,6 +355,8 @@ def outcome(picked, state, work, catalog):
 
 
 def report(picked, results):
+    """Returns False if an issue could not be updated."""
+    complete = True
     by_issue, run = {item["issue"]: item for item in results}, f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
     for item in picked:
         number, repo, result = item["issue"], item["repo"], by_issue.get(item["issue"], {"status": "open"})
@@ -360,10 +370,15 @@ def report(picked, results):
             text, label, closed = f"We tried {repo}, but cannot add it:\n\n{reason(result['problem'])}\n\nIf this changes, please suggest it again. Thank you!", REFUSED, "not_planned"
         else:
             text, label, closed = f"This was not finished, for example because of a limit or an error on our side ([run]({run})). **For maintainers:** add `{APPROVED}` again to try once more.", PASSED, None
-        comment(number, text)
-        set_state(number, label)
-        if closed:
-            here(f"issues/{number}", "PATCH", {"state": "closed", "state_reason": closed})
+        try:
+            comment(number, text)
+            set_state(number, label)
+            if closed:
+                here(f"issues/{number}", "PATCH", {"state": "closed", "state_reason": closed})
+        except Failed as error:
+            print(f"::error::Issue {number} was not updated: {error}")
+            complete = False
+    return complete
 
 
 def main():
@@ -384,7 +399,7 @@ def main():
     elif args.command == "pick":
         print("picked=" + json.dumps(pick((event.get("issue") or {}).get("number"))))
     elif args.command == "report":
-        report(picked, read(results_path, []))
+        return 0 if report(picked, read(results_path, [])) else 1
     else:
         import collect
         state = collect.State(args.work)

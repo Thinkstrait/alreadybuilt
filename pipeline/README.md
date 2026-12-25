@@ -63,6 +63,8 @@ Anyone can suggest a repository with the issue form. The label of an issue says 
 - `suggestion-add.yml` runs after the approval: recipe, start, card, audit, commit to `main`, publication. If it does not finish, the issue goes back to
   `ready to approve`, and a new approval tries again. If the plan limit stopped it after the application had started, that is run again too.
 - Only someone with the role admin or maintain can approve, and only the commit that was checked is used. If the title was changed after the check, the approval does not count.
+- The labels must exist in the repository, because an issue form does not create them. `pick` and `answer` need the exact names in `suggest.py`.
+- A project that was renamed on GitHub since it was added is not recognized as known.
 - To keep a removed project out, give its line in `catalog/rejected.jsonl` the code `removed`. Other rejected projects can be suggested again.
 
 ## Secret scan before a commit

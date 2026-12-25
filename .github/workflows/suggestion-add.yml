@@ -5,7 +5,8 @@
 # - it also keeps the daily limit (APPS_PER_DAY). The schedule only continues with approved suggestions that were above the limit;
 # - only the steps that ask Claude get the token. They handle repositories as text and never run their code (D7);
 # - the code runs only in the run jobs of collect-round.yml, in containers, without secrets and with a token that can only read;
-# - the jobs that can write get only data.
+# - the jobs that can write get only data;
+# - every job uses the newest main, because a run can wait for hours behind another one.
 name: Add approved suggestions
 on:
   issues:
@@ -32,7 +33,7 @@ jobs:
       picked: ${{ steps.pick.outputs.picked }}
     steps:
       - uses: actions/checkout@v6
-        with: {persist-credentials: false}
+        with: {persist-credentials: false, ref: main}
       - id: pick
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -46,7 +47,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v6
-        with: {persist-credentials: false}
+        with: {persist-credentials: false, ref: main}
       - run: pip install -q -r pipeline/requirements.txt
       - run: docker build -q -t alreadybuilt-scancode pipeline/images/scancode
       - env:
@@ -89,7 +90,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v6
-        with: {persist-credentials: false}
+        with: {persist-credentials: false, ref: main}
       - uses: actions/download-artifact@v8
         with: {pattern: state-*, merge-multiple: true, path: work/state}
       - run: pip install -q -r pipeline/requirements.txt
@@ -123,7 +124,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v6
-        with: {persist-credentials: false}
+        with: {persist-credentials: false, ref: main}
       - uses: actions/download-artifact@v8
         with: {pattern: state-*, merge-multiple: true, path: work/state}
       - uses: actions/download-artifact@v8
@@ -174,7 +175,7 @@ jobs:
       issues: write
     steps:
       - uses: actions/checkout@v6
-        with: {persist-credentials: false}
+        with: {persist-credentials: false, ref: main}
       - uses: actions/download-artifact@v8
         with: {pattern: outcome, merge-multiple: true, path: work}
       - env:

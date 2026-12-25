@@ -2,8 +2,9 @@
 
 Usage: python3 pipeline/scan_staged.py REPOSITORY
 
-A card or candidate with a finding is taken out of the commit and stays only in the artifact of the run. A finding in any
-other file stops the commit. The log names the file, the rule and the line, never the value.
+A card or candidate with a finding is taken out of the commit and stays only in the artifact of the run. In the two lists of all
+applications, the free text of the new lines is removed. A finding in any other file stops the commit. The log names the file, the rule and the
+line, never the value.
 """
 
 import json
@@ -14,6 +15,7 @@ from pathlib import Path
 
 GITLEAKS = "zricethezav/gitleaks:v8.30.1"
 KNOWN = Path(__file__).resolve().parents[1] / ".gitleaksignore"
+LISTS = ("catalog/rejected.jsonl", "catalog/card-log.jsonl")
 ONE_APPLICATION = re.compile(r"catalog/(candidates|entries|waiting)/[^/]+")
 
 
@@ -30,6 +32,20 @@ def scan(repo):
     if not isinstance(findings, list):  # no report must never look like a clean result
         raise ValueError("the scanner gave no report")
     return findings
+
+
+def shorten(repo, paths):
+    """Remove the free text from the new lines of the lists. It can quote what an application printed, and one of them must not stop the others."""
+    for path in paths:
+        known = set(git(repo, "show", f"HEAD:{path}").splitlines()) if git(repo, "ls-tree", "HEAD", "--", path) else set()
+        lines = (Path(repo) / path).read_text(encoding="utf-8").splitlines()
+        for number, line in enumerate(lines):
+            if line and line not in known:
+                data = json.loads(line)
+                data.update({name: empty for name, empty in (("detail", "not shown, the secret scan found something"), ("objections", [])) if name in data})
+                lines[number] = json.dumps(data, ensure_ascii=False)
+        (Path(repo) / path).write_text("".join(line + "\n" for line in lines), encoding="utf-8")
+        git(repo, "add", "--", path)
 
 
 def hold_back(repo, findings):
@@ -51,6 +67,9 @@ def hold_back(repo, findings):
 def main():
     repo = sys.argv[1]
     findings = scan(repo)
+    if lists := {finding["File"] for finding in findings} & set(LISTS):
+        shorten(repo, lists)
+        findings = scan(repo)
     for finding in findings:
         print(f"::warning::Possible secret, not committed: {finding['File']}:{finding['RuleID']}:{finding['StartLine']}. "
               "If it is harmless, add this to .gitleaksignore on main and continue this run with resume_run")

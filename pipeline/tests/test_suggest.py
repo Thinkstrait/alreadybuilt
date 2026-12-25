@@ -4,7 +4,7 @@ import os
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 from pathlib import Path
 from unittest import mock
@@ -123,7 +123,9 @@ class SuggestTest(unittest.TestCase):
         self.github.repos["repos/Example/Booking-App"] = {**DATA, "full_name": known}
         self.assertEqual(suggest.look(self.event())[0]["status"], "known")
         self.github.repos["repos/Example/Booking-App"] = DATA
-        self.github.suggest(2)
+        self.github.suggest(2)  # only the title, which anybody can choose
+        self.assertEqual(suggest.look(self.event())[0]["status"], "failed")
+        self.github.passed(2)
         self.assertEqual(suggest.look(self.event())[0]["status"], "twice")
         for number in range(3, 9):
             self.github.suggest(number, "x")
@@ -218,14 +220,17 @@ class SuggestTest(unittest.TestCase):
             (work / "cards" / "example--bad-card").mkdir(parents=True)
             (work / "cards" / "example--bad-card" / "result.json").write_text(json.dumps(collect.rejected("card_failed", "x")))
             results = suggest.outcome(picked, state, work, catalog)
-        self.assertEqual([item["status"] for item in results], ["added", "waiting", "refused", "refused", "open", "open"])
+        self.assertEqual([item["status"] for item in results], ["added", "waiting", "refused", "refused", "open", "refused"])
         for item in picked:
             self.github.suggest(item["issue"], item["repo"])
         suggest.report(picked, results)
-        self.assertEqual([self.github.issues[number]["state"] for number in range(1, 7)], ["closed"] * 4 + ["open"] * 2)
+        self.assertEqual([self.github.issues[number]["state"] for number in range(1, 7)], ["closed"] * 4 + ["open", "closed"])
         self.assertIn("ready to approve", self.github.issues[5]["labels"])
         suggest.report(picked[:1], [])  # the run broke before there were results
         self.assertIn("not finished", self.github.comments[1][-1]["body"])
+        with mock.patch.object(suggest, "comment", side_effect=[suggest.Failed("x"), None]) as said, redirect_stdout(StringIO()):
+            self.assertFalse(suggest.report(picked[:2], results))
+        self.assertEqual(said.call_count, 2)
 
 
 if __name__ == "__main__":
