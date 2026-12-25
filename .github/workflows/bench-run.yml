@@ -28,7 +28,8 @@ on:
 permissions:
   contents: read
   packages: read
-concurrency: bench-run-${{ github.event_name }}
+# Two starts of the same plan would do the same runs twice. Different plans can run side by side.
+concurrency: bench-run-${{ github.event_name }}-${{ inputs.plan }}
 env:
   BENCH_IMAGE: ghcr.io/thinkstrait/alreadybuilt-bench-env:latest
   BENCH_REF: ${{ inputs.ref }}
