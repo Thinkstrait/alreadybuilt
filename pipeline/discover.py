@@ -28,6 +28,14 @@ MOBILE_LANGUAGES = {"Dart", "Kotlin"}
 BUILD_ONLY_TOPICS = {"android", "android-app", "ios", "ios-app", "flutter", "flutter-app", "flutter-apps", "react-native", "expo", "jetpack-compose",
                      "discord-bot", "discord-js", "telegram-bot", "slack-bot", "whatsapp-bot"}
 BUILD_ONLY_TEXT = re.compile(r"\b(android|flutter|react[ -]native|(discord|telegram|slack|whatsapp) bot)\b", re.I)
+# From the first 200 candidates: what most of the refused ones and few of the accepted ones had in common.
+ADD_ON_TEXT = re.compile(r"\b(plug-?ins?|add-?ons?|skills?|gem|engine|theme|collection|algorithms?|scripts?|userscript|neovim|nvim|obsidian|redmine|"
+                         r"(for|in|to) (your |the )?(\w+ )?(rails|django|laravel|filament|elixir|phoenix|godot|unity|unreal|spring|delphi|wordpress|claude( code)?|agents?)"
+                         r"( apps?| applications?| projects?)?)\b", re.I)
+APP_TEXT = re.compile(r"\b(web ?)?(apps?|application|self-?hosted|system|manager|tracker|dashboard|platform|clone|game|website|web ?site|site|extension|cli|tui|"
+                      r"command[- ]line|software|editor|viewer|player|server|tool|client|full-?stack|portal|panel|shop|store|blog|forum|chat)\b", re.I)
+APP_TOPICS = {"self-hosted", "selfhosted", "webapp", "web-app", "web-application", "desktop-app", "cli", "tui", "game", "fullstack", "full-stack", "mern",
+              "mern-stack", "chrome-extension", "firefox-extension", "browser-extension", "electron"}
 GENERAL_TOPICS = ("self-hosted", "webapp", "desktop-app", "productivity")
 
 NOT_APP_NAME = re.compile(r"(^|[-_.])(awesome|tutorials?|course|homework|examples?|boilerplate|starter|templates?|sdk|"
@@ -192,8 +200,15 @@ def probably_build_only(candidate):
             or bool(BUILD_ONLY_TEXT.search(candidate["description"])) or "discord-telegram-bot" in candidate["categories"])
 
 
+def doubts(candidate):
+    """How many signs speak against a complete application of the right size. It only decides what is picked first."""
+    text = candidate["description"]
+    return (2 * (candidate["language"] not in COMMON_LANGUAGES) + 2 * bool(ADD_ON_TEXT.search(f"{candidate['repo'].split('/')[1]} {text}"))
+            + (not APP_TEXT.search(text) and not APP_TOPICS & set(candidate["topics"])) + probably_too_large(candidate))
+
+
 def select(pool, count, taken_languages=(), taken_categories=(), build_only=None):
-    """Pick candidates one category at a time, and in each the language that was picked least so far.
+    """Pick candidates one category at a time, and in each the most promising ones, then the language that was picked least so far.
 
     pool: id -> candidate. The two taken lists describe what the catalog already has, so that later rounds balance it.
     build_only: how many may be picked that can probably only be built. None means any number.
@@ -214,8 +229,7 @@ def select(pool, count, taken_languages=(), taken_categories=(), build_only=None
             del groups[category]
             continue
         key = min(open_keys, key=lambda name: (
-            probably_too_large(pool[name]),
-            languages[language_id(pool[name]["language"])] + 3 * (pool[name]["language"] not in COMMON_LANGUAGES), -pool[name]["stars"], name))
+            doubts(pool[name]), languages[language_id(pool[name]["language"])], -pool[name]["stars"], name))
         picked.append(key)
         languages[language_id(pool[key]["language"])] += 1
         categories[category] += 1
