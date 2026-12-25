@@ -1,6 +1,6 @@
 """Retrieval quality test for search_apps. README.md in this folder has the definitions and the order of the steps.
 
-    python3 retrieval/evaluate.py write                 write the requests, without any knowledge of the catalog
+    python3 retrieval/evaluate.py write                 write the requests, without seeing any application
     python3 retrieval/evaluate.py query  --split dev    turn requests into search_apps calls, as an agent with the skill would
     python3 retrieval/evaluate.py pick   --split dev    let a model name candidates from a list of the whole catalog
     python3 retrieval/evaluate.py pool   --split dev    join the candidates of all search methods
@@ -161,6 +161,41 @@ def write(data):
         print(f"{start + 10} requests written", flush=True)
 
 
+def category_plan(database):
+    """One slot for each application: its category and kind of program, nothing else about it. A third is for development."""
+    db = sqlite3.connect(f"file:{database}?mode=ro", uri=True)
+    rows = db.execute("SELECT category, app_type FROM apps JOIN apps_fts ON apps.rowid = apps_fts.rowid ORDER BY id").fetchall()
+    db.close()
+    chance = random.Random(8)
+    chance.shuffle(rows)
+    dev = set(chance.sample(range(len(rows)), len(rows) // 3))
+    return [{"id": f"c{number + 1:03}", "category": category, "app_type": app_type, "split": "dev" if number in dev else "test"}
+            for number, (category, app_type) in enumerate(rows)]
+
+
+def write_by_category(data, database):
+    stores = {split: Store(data, split) for split in ("dev", "test")}
+    slots, system = category_plan(database), (PROMPTS / "category-requests.md").read_text()
+    for start in range(0, len(slots), 10):
+        batch = slots[start:start + 10]
+        done = {key: value for store in stores.values() for key, value in store.read("requests").items() if value["kind"] == "category"}
+        if all(slot["id"] in done for slot in batch):
+            continue
+        lines = [f"{number}. {slot['category']} (kind of program: {slot['app_type']})" for number, slot in enumerate(batch, 1)]
+        question = "\n".join(["Slots:", *lines, "", "Earlier purposes:", *(f"- {value['purpose']}" for value in done.values())])
+
+        def check(answer):
+            if len(answer["items"]) != len(batch):
+                raise ValueError("not one item for each slot")
+            return answer["items"]
+
+        items = ask(stores["dev"], "write", check, system, question, list_schema(object_schema(purpose=TEXT, request=TEXT)), WRITER, "medium")
+        for slot, item in zip(batch, items):
+            stores[slot["split"]].put("requests", slot["id"], {"kind": "category", "category": slot["category"], "app_type": slot["app_type"],
+                                                               "language": "English", "technology": False} | item)
+        print(f"{start + len(batch)} requests by category written", flush=True)
+
+
 # Search calls and candidates
 
 def write_queries(store, tools):
@@ -236,7 +271,7 @@ def judge(store, database):
     system = (PROMPTS / "judge.md").read_text()
     schema = list_schema(object_schema(id=TEXT, reason=TEXT, grade={"type": "integer", "enum": [0, 1, 2, 3]}))
     ordered = sorted(requests)
-    again = set(random.Random(8).sample(ordered, len(ordered) // 5))
+    again = {key for keys in in_sets(requests).values() for key in random.Random(8).sample(sorted(keys), len(keys) // 5)}
 
     def work(job):
         name, model, key = job
@@ -320,29 +355,47 @@ def only_grades(judged):
     return {key: {app: item["grade"] for app, item in apps.items()} for key, apps in judged.items()}
 
 
+def in_sets(requests):
+    """The two sets answer different questions, so their numbers are never pooled."""
+    return {"free": [key for key, item in requests.items() if item["kind"] != "category"],
+            "by category": [key for key, item in requests.items() if item["kind"] == "category"]}
+
+
 def score(store, found, out, details):
     found, grades, requests = json.loads(Path(found).read_text()), only_grades(store.read("grades")), store.read("requests")
-    report, rows = metrics({key: {"shown": [item["id"] for item in result["first"]], "characters": result["characters"]} for key, result in found.items()}, grades)
+    second, result, wrong = only_grades(store.read("second")), {}, {}
+    first = {key: {"shown": [item["id"] for item in row["first"]], "characters": row["characters"]} for key, row in found.items()}
     # The skill allows one more search with other words after no_good_match.
-    retried, _ = metrics({key: {"shown": [item["id"] for item in result["first"] or result["retry"]],
-                                "characters": result["characters"] + (0 if result["first"] else result["retry_characters"])} for key, result in found.items()}, grades)
-    groups = {name: metrics({key: {"shown": rows[key]["shown"], "characters": found[key]["characters"]} for key in rows if test(requests[key])}, grades)[0]
-              for name, test in {"Turkish": lambda item: item["language"] == "Turkish", "technology required": lambda item: item["technology"]}.items()}
-    short = lambda part: {name: {"value": row["value"], "requests": row["requests"]} for name, row in part.items()}  # noqa: E731
-    result = {"requests": len(rows), "with_a_suitable_application": sum(row["exists"] for row in rows.values()), "metrics": report,
-              "with_one_retry": short(retried), "groups": {name: short(part) for name, part in groups.items()},
-              "judges": agreement(grades, only_grades(store.read("second")))}
+    retried = {key: row if row["shown"] else {"shown": [item["id"] for item in found[key]["retry"]],
+                                              "characters": row["characters"] + found[key]["retry_characters"]} for key, row in first.items()}
+
+    def part(results, keys):
+        report, _ = metrics({key: results[key] for key in keys}, grades)
+        return {name: {"value": row["value"], "requests": row["requests"]} for name, row in report.items()}
+
+    for name, keys in in_sets(requests).items():
+        if not keys:
+            continue
+        report, rows = metrics({key: first[key] for key in keys}, grades)
+        best = [max(grades[key].values(), default=0) for key in keys]
+        result[name] = {"requests": len(keys), "best_grade": {str(grade): best.count(grade) for grade in range(4)}, "metrics": report,
+                        "with_one_retry": part(retried, keys),
+                        "judges": agreement(grades, {key: second[key] for key in keys if key in second})}
+        if name == "free":
+            result[name]["groups"] = {group: part(first, [key for key in keys if test(requests[key])]) for group, test in {
+                "ordinary": lambda item: item["kind"] == "ordinary", "unusual": lambda item: item["kind"] == "unusual",
+                "Turkish": lambda item: item["language"] == "Turkish", "technology required": lambda item: item["technology"]}.items()}
+        wrong |= {key: row for key, row in rows.items() if not (any(row["good"][:1]) if row["exists"] else not row["shown"])}
     text = json.dumps(result, indent=1)
     print(text)
     if out:
         Path(out).write_text(text + "\n")
     if details:
         queries = store.read("queries")
-        for key, row in rows.items():
-            if not (any(row["good"][:1]) if row["exists"] else not row["shown"]):
-                best = sorted(((grade, app) for app, grade in grades[key].items() if grade >= SUITABLE), reverse=True)[:4]
-                shown = [(app, round(item["score"], 2), grades[key][app]) for app, item in zip(row["shown"], found[key]["first"])]
-                print(f"\n{key} {requests[key]['purpose']}\n  call: {json.dumps({**queries[key]}, ensure_ascii=False)}\n  suitable: {best}\n  shown: {shown}")
+        for key, row in wrong.items():
+            best = sorted(((grade, app) for app, grade in grades[key].items() if grade >= SUITABLE), reverse=True)[:4]
+            shown = [(app, round(item["score"], 2), grades[key][app]) for app, item in zip(row["shown"], found[key]["first"])]
+            print(f"\n{key} {requests[key]['purpose']}\n  call: {json.dumps(queries[key], ensure_ascii=False)}\n  suitable: {best}\n  shown: {shown}")
 
 
 def main():
@@ -361,7 +414,9 @@ def main():
     store = Store(args.data, args.split)
     try:
         match args.step:
-            case "write": write(args.data)
+            case "write":
+                write(args.data)
+                write_by_category(args.data, args.db)
             case "query": write_queries(store, args.tools)
             case "pick": pick(store, args.db)
             case "pool": pool(store, args.db, args.found)
