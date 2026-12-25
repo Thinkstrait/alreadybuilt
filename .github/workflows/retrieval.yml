@@ -1,0 +1,89 @@
+# Retrieval quality test (section 8 of docs/SPEC.md, retrieval/README.md). Start it by hand on main.
+#
+# Only the steps that ask Claude get the token, never one that installs something. All texts here are public.
+# The branch in save_to holds the state: a run that stopped at the plan limit continues when it is started again.
+#
+# The push trigger only makes GitHub list this workflow while the default branch is not main. Every job is skipped then.
+name: Retrieval test
+on:
+  push:
+    paths: [.github/workflows/retrieval.yml]
+  workflow_dispatch:
+    inputs:
+      split: {description: "test only once for each version", type: choice, options: [dev, test], default: dev}
+      save_to: {description: "Branch claude/... with the data, which also gets the results", required: true}
+permissions:
+  contents: read
+concurrency: retrieval-${{ github.event_name }}
+jobs:
+  ask:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && startsWith(inputs.save_to, 'claude/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      SPLIT: ${{ inputs.split }}
+      DATA: ${{ github.workspace }}/state/retrieval/data
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      # Only the data comes from the other branch, never the code that runs next to the token.
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false, ref: "${{ inputs.save_to }}", path: state, sparse-checkout: retrieval/data}
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - run: pip install -q -r pipeline/requirements.txt
+      - run: docker build -q -t alreadybuilt-bench:cc-2.1.358 bench/harness
+      - name: Prepare the catalog and the tool definitions
+        run: |
+          python3 pipeline/build_db.py --out catalog.db
+          (cd server && npm ci --ignore-scripts --no-audit --no-fund)
+          node server/e2e/retrieval.mjs tools catalog.db tools.json
+      - name: Requests, search calls and candidates
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          python3 retrieval/evaluate.py write --data "$DATA"
+          python3 retrieval/evaluate.py query --data "$DATA" --split "$SPLIT"
+          python3 retrieval/evaluate.py pick --data "$DATA" --split "$SPLIT"
+      - name: Search
+        run: |
+          node server/e2e/retrieval.mjs search catalog.db "$DATA/$SPLIT/queries.json" found.json
+          python3 retrieval/evaluate.py pool --data "$DATA" --split "$SPLIT"
+      - name: Judge the candidates
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python3 retrieval/evaluate.py judge --data "$DATA" --split "$SPLIT"
+      - name: Calculate the metrics
+        run: |
+          mkdir -p "$DATA/results"
+          python3 retrieval/evaluate.py score --data "$DATA" --split "$SPLIT" --out "$DATA/results/$SPLIT-${GITHUB_SHA:0:7}.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: {name: answers, path: state/retrieval/data, overwrite: true, if-no-files-found: ignore}
+  save:
+    needs: ask
+    if: ${{ !cancelled() && needs.ask.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v8
+        with: {name: answers, path: answers}
+      - name: Save the results on the branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ inputs.save_to }}
+        run: |
+          target="$RUNNER_TEMP/target"
+          git clone -q --depth 1 --branch "$BRANCH" "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "$target"
+          mkdir -p "$target/retrieval/data"
+          cp -r answers/. "$target/retrieval/data/"
+          git -C "$target" add retrieval/data
+          python3 pipeline/scan_staged.py "$target"
+          cd "$target"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Record retrieval run $GITHUB_RUN_ID" || exit 0
+          git push -q origin "HEAD:$BRANCH"
