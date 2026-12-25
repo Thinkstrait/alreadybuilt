@@ -1,0 +1,112 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "anikfal--postwrf",
+  "backing_services": [],
+  "size": {
+   "files": 39,
+   "loc": 3374,
+   "tokens": 56972
+  },
+  "requires": [
+   "debian packages bc file ncl-ncarg",
+   "debian packages netcdf-bin"
+  ],
+  "setup": [
+   "chmod +x postwrf.sh modules/*.sh modules_era/*.sh",
+   "ncgen -o wrfout_d01_2020-04-01_00:00:00 sample_wrfout.cdl"
+  ],
+  "build": null,
+  "run": "./postwrf.sh",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "NCARG_ROOT"
+  ],
+  "config_files": [
+   {
+    "path": "sample_wrfout.cdl",
+    "purpose": "Text description of a tiny synthetic WRF output file, converted to NetCDF with ncgen so that the tool has input data."
+   }
+  ],
+  "source": "https://github.com/anikfal/postwrf",
+  "commit": "43def7bc375543fa5ecc892aa3ddb4d9c94a8f36",
+  "main_language": "ncl",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENCE.txt",
+    "sha256": "121ea1701dca8ca9faf6b1447bdd4d24b9eca0e2c8d67c7c1dca4a41f22f6443"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Amirhossein Nikfal",
+  "stars": 78,
+  "last_upstream_commit": "2025-11-03",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is an interactive NCL and Bash tool for post-processing WRF data; it needs an input file, so a tiny synthetic WRF file is generated locally.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "debian:bookworm",
+  "packages": [
+   "ncl-ncarg",
+   "netcdf-bin",
+   "file",
+   "bc"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "NCARG_ROOT",
+    "value": "/usr/share/ncarg"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "sample_wrfout.cdl",
+    "purpose": "Text description of a tiny synthetic WRF output file, converted to NetCDF with ncgen so that the tool has input data.",
+    "content": "netcdf sample_wrfout {\ndimensions:\n  Time = UNLIMITED ;\n  DateStrLen = 19 ;\n  west_east = 3 ;\n  south_north = 3 ;\nvariables:\n  char Times(Time, DateStrLen) ;\n  float XTIME(Time) ;\n    XTIME:units = \"minutes since 2020-04-01 00:00:00\" ;\n    XTIME:description = \"minutes since simulation start\" ;\n  float XLAT(Time, south_north, west_east) ;\n    XLAT:units = \"degree_north\" ;\n    XLAT:description = \"LATITUDE\" ;\n  float XLONG(Time, south_north, west_east) ;\n    XLONG:units = \"degree_east\" ;\n    XLONG:description = \"LONGITUDE\" ;\n  float T2(Time, south_north, west_east) ;\n    T2:units = \"K\" ;\n    T2:description = \"TEMP at 2 M\" ;\n    T2:coordinates = \"XLONG XLAT XTIME\" ;\n\n  :TITLE = \"OUTPUT FROM WRF V4.0 MODEL\" ;\n  :START_DATE = \"2020-04-01_00:00:00\" ;\n  :SIMULATION_START_DATE = \"2020-04-01_00:00:00\" ;\n  :DX = 10000.f ;\n  :DY = 10000.f ;\n  :MAP_PROJ = 1 ;\n  :TRUELAT1 = 30.f ;\n  :TRUELAT2 = 60.f ;\n  :STAND_LON = 51.f ;\n  :CEN_LAT = 35.f ;\n  :CEN_LON = 51.f ;\n  :MOAD_CEN_LAT = 35.f ;\n  :POLE_LAT = 90.f ;\n  :POLE_LON = 0.f ;\ndata:\n  Times = \"2020-04-01_00:00:00\" ;\n  XTIME = 0 ;\n  XLAT = 34.9, 34.9, 34.9, 35.0, 35.0, 35.0, 35.1, 35.1, 35.1 ;\n  XLONG = 50.9, 51.0, 51.1, 50.9, 51.0, 51.1, 50.9, 51.0, 51.1 ;\n  T2 = 285, 286, 287, 286, 288, 289, 287, 289, 290 ;\n}\n"
+   }
+  ],
+  "setup": [
+   "chmod +x postwrf.sh modules/*.sh modules_era/*.sh",
+   "ncgen -o wrfout_d01_2020-04-01_00:00:00 sample_wrfout.cdl"
+  ],
+  "build": null,
+  "run": "./postwrf.sh",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "\n\n========================  PostWRF  ============================\n\n              Run './postwrf.sh -h' to get help                \n\n     Reference any problems on GitHub <github.com/anikfal>     \n\n===============================================================\n\n\n\n---------------------------------------------------------\n\n       CONTOUR PLOT                CONTOUR PLOT\n\n---------------------------------------------------------\n\n\n\n\n\nwrfout_d01_2020-04-01_00:00:00 has been selected in the current directory.\n\n\n\nPlotting  contour maps ...\n\n\n\n \n\n\nSpecify Time_Step(s) Between The Images (Default=1): "
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 4,
+  "output": 3738,
+  "cache_read": 8036,
+  "cache_write": 6456,
+  "list_price_usd": 0.06402
+ }
+}

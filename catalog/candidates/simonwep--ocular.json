@@ -1,0 +1,112 @@
+{
+ "category": "personal-finance",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "simonwep--ocular",
+  "backing_services": [],
+  "size": {
+   "files": 245,
+   "loc": 16897,
+   "tokens": 212494
+  },
+  "requires": [
+   "go 1.27",
+   "node 26"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "cp genesis/.env.example genesis/.env",
+   "npx --yes pnpm@12.29.0 install --frozen-lockfile --registry=\"$(npm config get registry)\"",
+   "go -C genesis mod download"
+  ],
+  "build": "go -C genesis build ./...",
+  "run": "go -C genesis run . start & npx vite --host",
+  "test": "npx vitest run && go -C genesis test ./...",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "HUSKY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/simonwep/ocular",
+  "commit": "0276fd118a88b265cdccf0761626a720a4a2c7fe",
+  "main_language": "vue",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "240e0e6bc100501787a3d5cfa58161093833f6f37f3c62881923de56339e0907"
+   }
+  ],
+  "copyright": "Copyright (c) 2022-present Simon Reinisch",
+  "stars": 587,
+  "last_upstream_commit": "2026-12-20",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Ocular is a complete self-hosted budget planner (Vue frontend and Go backend with an embedded database) that needs no external services.",
+  "category": "personal-finance",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "26",
+  "services": [],
+  "env": [
+   {
+    "name": "HUSKY",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "cp genesis/.env.example genesis/.env",
+   "npx --yes pnpm@12.29.0 install --frozen-lockfile --registry=\"$(npm config get registry)\"",
+   "go -C genesis mod download"
+  ],
+  "build": "go -C genesis build ./...",
+  "run": "go -C genesis run . start & npx vite --host",
+  "test": "npx vitest run && go -C genesis test ./...",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/dashboard",
+  "title": "Charts",
+  "elements": 82
+ },
+ "page_text": "Annual budget for\n2026\nIncome\n€0\nExpenses\n€0\n0%\nEnding Balance\n€0\n0%\nThis Year is coming to an end...\nStart by filling out the income / expenses tabs! :)\nWelcome back!\n\nLogin might not work if the page is accessed via HTTP. Make sure to set GENESIS_JWT_COOKIE_ALLOW_HTTP to true in your .env file or, better yet, use HTTPS to access the application.\n\nUsername\nPassword\nSign in",
+ "attempts": 3,
+ "usage": {
+  "input": 6,
+  "output": 7326,
+  "cache_read": 12054,
+  "cache_write": 60141,
+  "list_price_usd": 0.31504
+ }
+}

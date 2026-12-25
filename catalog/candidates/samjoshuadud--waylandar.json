@@ -1,0 +1,92 @@
+{
+ "category": "calendar",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "samjoshuadud--waylandar",
+  "backing_services": [],
+  "size": {
+   "files": 26,
+   "loc": 3552,
+   "tokens": 54087
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --project backend --frozen",
+   "python -m uv pip install --python backend/.venv/bin/python pytest"
+  ],
+  "build": null,
+  "run": "backend/.venv/bin/python backend/sync.py",
+  "test": "PYTHONPATH=backend backend/.venv/bin/python -m pytest tests",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/samjoshuadud/waylandar",
+  "commit": "970c871b05664734f07a09ccc2c0a05445df1305",
+  "main_language": "qml",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8565d4f467814493b64840719f1206828b9fc82326aa7fe3457f5750808728aa"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 samjoshuadud",
+  "stars": 92,
+  "last_upstream_commit": "2026-11-16",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/certifi GHSA-6q48-6c7w-9gw2"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete calendar application whose Python setup wizard and sync backend start without any account, though the Quickshell widgets need a Wayland compositor and are not checked here.",
+  "category": "calendar",
+  "app_type": "desktop",
+  "verify": "terminal",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --project backend --frozen",
+   "python -m uv pip install --python backend/.venv/bin/python pytest"
+  ],
+  "build": null,
+  "run": "backend/.venv/bin/python backend/sync.py",
+  "test": "PYTHONPATH=backend backend/.venv/bin/python -m pytest tests",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "\n\n--- Waylandar Calendar Setup ---\n\nConfigured Accounts & Sources:\n\n  No accounts configured yet!\n\n\n\nSelect an option to manage:\n\n  [1] Google Accounts\n\n  [2] Nextcloud Accounts\n\n  [3] Apple iCloud Accounts\n\n  [4] ICS Subscriptions\n\n  [5] Local Directories (.ics files)\n\n  [6] Change Sync Interval (Current: 60m)\n\n  [7] Change Widget Display Mode (Current: all)\n\n  [8] Change Time Format (Current: 12h)\n\n  [9] Exit\n\n\n\nSelect choice: "
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 2,
+  "output": 1449,
+  "cache_read": 4018,
+  "cache_write": 7605,
+  "list_price_usd": 0.04532
+ }
+}

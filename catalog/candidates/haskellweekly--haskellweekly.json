@@ -1,0 +1,100 @@
+{
+ "category": "blog-cms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "haskellweekly--haskellweekly",
+  "backing_services": [],
+  "size": {
+   "files": 63,
+   "loc": 3951,
+   "tokens": 69552
+  },
+  "requires": [
+   "ghc 9.10"
+  ],
+  "setup": [
+   "cabal update",
+   "cabal configure --enable-tests",
+   "cabal build --only-dependencies"
+  ],
+  "build": "cabal build",
+  "run": "cabal run haskellweekly",
+  "test": "cabal test",
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/haskellweekly/haskellweekly",
+  "commit": "f367344f8c5fa46997b2d896d1f211079fa43f3a",
+  "main_language": "haskell",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.txt",
+    "sha256": "1d0c5a8e67cff0782ef423ea9bf52f1eb2b01a08b01d80a8f93bc214128a47fe"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Taylor Fausak",
+  "stars": 155,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A self-contained Haskell web service for the newsletter and podcast site, needing external services only for some features such as email signup.",
+  "category": "blog-cms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "haskell:9.10-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cabal update",
+   "cabal configure --enable-tests",
+   "cabal build --only-dependencies"
+  ],
+  "build": "cabal build",
+  "run": "cabal run haskellweekly",
+  "test": "cabal test",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Haskell Weekly",
+  "elements": 25
+ },
+ "page_text": "Haskell Weekly\nSearch\nNewsletter\n\nThe Haskell Weekly Newsletter covers the Haskell programming language. Each issue features several hand-picked links to interesting content about Haskell from around the web.\n\nIssue 556 of the newsletter was published on 2026-12-24. Browse the archives for older issues.\n\nYou can follow our feed. Read more issues in the archives.\n\nPodcast\n\nThe Haskell Weekly Podcast covers the Haskell programming language. Listen to professional software developers discuss using functional programming to solve real-world business problems. Each episode uses a conversational two-host format and runs for about 15 minutes.\n\nEpisode 57 of the podcast was published on 2021-12-06. Browse the archives for older episodes.\n\nYou can also follow our feed. Listen to more episodes in the archives.\n\nSurvey\n\nThe State of Haskell Survey is a yearly survey of the Haskell community. The survey is typically open for two weeks at the beginning of November. You can view the results of previ",
+ "attempts": 1,
+ "usage": {
+  "input": 2,
+  "output": 1202,
+  "cache_read": 4018,
+  "cache_write": 11489,
+  "list_price_usd": 0.05838
+ }
+}

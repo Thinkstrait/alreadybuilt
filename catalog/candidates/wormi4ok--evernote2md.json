@@ -1,0 +1,87 @@
+{
+ "category": "file-converter",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "wormi4ok--evernote2md",
+  "backing_services": [],
+  "size": {
+   "files": 22,
+   "loc": 2382,
+   "tokens": 26636
+  },
+  "requires": [
+   "go 1.27"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/evernote2md .",
+  "run": "./bin/evernote2md --help",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/wormi4ok/evernote2md",
+  "commit": "15eb9a6558be6a7add72499527aff57ea983d4ac",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENCE",
+    "sha256": "a32aff4094dbc9bc1eb15452b5312032f28490e3a0ed1310f199583b80ebfbc0"
+   }
+  ],
+  "copyright": "Copyright (c) 2018 Stanislav Petrashov",
+  "stars": 1114,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a self-contained command-line tool that converts Evernote export files to Markdown, with no external services needed.",
+  "category": "file-converter",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/evernote2md .",
+  "run": "./bin/evernote2md --help",
+  "test": "go test ./...",
+  "example": "./bin/evernote2md encoding/enex/testdata/export.enex out && ls -lR out",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "\nevernote2md -  Convert Evernote notes exported in *.enex format to markdown files\nhttp://github.com/wormi4ok/evernote2md\n\n  Usage:\n    evernote2md [input] [output]\n\n  Positional Variables:\n    input    Evernote export file, directory or a glob pattern (Required)\n    output   Output directory (default: ./notes)\n\n  Flags:\n        --version                Displays the program version string.\n    -h  --help                   Displays help with available flag, subcommand, and positional value parameters.\n    -t  --tagTemplate            Define how Evernote tags are formatted (default: `{{tag}}`)\n    -o  --outputDir              Override the directory where markdown files will be created\n        --folders                Put every note in a separate folder\n        --noHighlights           Disable converting Evernote highlights to inline HTML tags\n        --escape-special-chars   Escape special characters to ensure correct rendering of the converted files\n        --resetTimestamps        Create files ignoring timestamps in the note attributes\n        --addFrontMatter         Prepend FrontMatter to markdown files\n    -v  --debug                  Show debug output\n",
+  "example_output": "out:\ntotal 8\n-rw-r--r-- 1 app app   85 Jan  1  2009 Sample_note.md\ndrwxr-xr-x 2 app app 4096 Dec 25 00:34 image\n\nout/image:\ntotal 4\n-rw-r--r-- 1 app app 913 Dec 25 00:34 1.jpg\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 2,
+  "output": 868,
+  "cache_read": 4018,
+  "cache_write": 4380,
+  "list_price_usd": 0.02661
+ }
+}

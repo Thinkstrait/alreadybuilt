@@ -78,6 +78,12 @@ class DiscoverTest(unittest.TestCase):
         self.assertEqual(len(discover.select(pool, 20)), 4)
         self.assertEqual(discover.select(pool, 1, build_only=0), ["small"])
 
+    def test_selection_prefers_what_looks_like_an_application(self):
+        good = {**CANDIDATE, "description": "A self-hosted helpdesk system", "language": "Python", "stars": 30}
+        for change in ({"description": "Fast matching of names"}, {"description": "Dashboard plugin for Redmine"}, {"language": "Verilog"},
+                       {"description": "A survey system for your Laravel app"}):
+            self.assertEqual(discover.select({"a": {**good, "stars": 900, **change}, "b": good}, 1), ["b"], change)
+
     def test_search_waits_as_github_asks(self):
         answers = [urllib.error.HTTPError("", 429, "", {"Retry-After": "7"}, io.BytesIO()),
                    io.BytesIO(b'{"incomplete_results": true, "items": []}'), io.BytesIO(b'{"incomplete_results": false, "items": [1]}')]

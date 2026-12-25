@@ -1,0 +1,95 @@
+{
+ "category": "browser-extension",
+ "app_type": "extension",
+ "fields": {
+  "schema_version": 1,
+  "id": "yuedanlabs--icp-query-extension",
+  "backing_services": [],
+  "size": {
+   "files": 16,
+   "loc": 1974,
+   "tokens": 20348
+  },
+  "requires": [
+   "node 20"
+  ],
+  "setup": [
+   "cp example.env .env",
+   "npx -y pnpm@10 install"
+  ],
+  "build": "npx -y pnpm@10 build",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/yuedanlabs/icp-query-extension",
+  "commit": "7062f6dd50358a75e2a671127ce55be86a3cdc45",
+  "main_language": "svelte",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5131661df2ed1619c39cb0e89fcbc7fe04e9b44132d0e6f31f15dbebd8cb1d0b"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 yuedanlabs",
+  "stars": 254,
+  "last_upstream_commit": "2026-06-17",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete browser extension that builds and loads without an account; only the lookups need the remote query API.",
+  "category": "browser-extension",
+  "app_type": "extension",
+  "verify": "extension",
+  "image": "node:20-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cp example.env .env",
+   "npx -y pnpm@10 install"
+  ],
+  "build": "npx -y pnpm@10 build",
+  "run": null,
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": "build/chrome-mv3-prod"
+ },
+ "check": {
+  "manifest_version": 3,
+  "errors": [],
+  "loaded": true,
+  "page": "popup.html",
+  "title": "ICP Query Extension",
+  "elements": 9
+ },
+ "page_text": "ICP Query\n\n网站备案与域名信息\n设置\n\n默认显示当前网站 ICP 信息，可在设置中关闭。\n\n知道了\n当前域名\n未检测到域名\n查询未完成\n\n当前页面不支持查询，仅支持 HTTP/HTTPS 页面\n\n检查设置\n结果需要修正？\n发送反馈\n配置显示项\n选项\nGitHub\n反馈",
+ "attempts": 3,
+ "usage": {
+  "input": 6,
+  "output": 3951,
+  "cache_read": 12054,
+  "cache_write": 15634,
+  "list_price_usd": 0.10326
+ }
+}
