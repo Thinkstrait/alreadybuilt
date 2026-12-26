@@ -1,0 +1,127 @@
+{
+ "category": "forms-surveys",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "bohdanpetryshyn--formzero",
+  "backing_services": [],
+  "size": {
+   "files": 68,
+   "loc": 6027,
+   "tokens": 82331
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npm run migrate"
+  ],
+  "build": "npm run build",
+  "run": "npx vite preview --port 5173",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "WRANGLER_SEND_METRICS",
+   "CLOUDFLARE_CF_FETCH_ENABLED"
+  ],
+  "config_files": [
+   {
+    "path": ".dev.vars",
+    "purpose": "Local secret for the authentication system, read by Wrangler when running locally."
+   }
+  ],
+  "source": "https://github.com/BohdanPetryshyn/formzero",
+  "commit": "a4ddde255457d1e6ddf55b5f24b51809d18501f3",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "112a1bee9aadc3b4d5bc5bc42ee2284678735284f4657914987bf9f39e7bffd8"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 Bohdan Petryshyn",
+  "stars": 97,
+  "last_upstream_commit": "2026-04-26",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: npm/better-auth GHSA-965c-763c-88jm, npm/better-auth GHSA-pw9m-5jxm-xr6h, npm/cross-spawn GHSA-ghv9-86vm-4v8m",
+  "Runs scripts during installation: package.json: postinstall: npm run cf-typegen"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "FormZero is a complete self-hosted form backend with a dashboard, and it runs locally with Wrangler's emulated D1 database without a Cloudflare account.",
+  "category": "forms-surveys",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "WRANGLER_SEND_METRICS",
+    "value": "false"
+   },
+   {
+    "name": "CLOUDFLARE_CF_FETCH_ENABLED",
+    "value": "false"
+   }
+  ],
+  "config_files": [
+   {
+    "path": ".dev.vars",
+    "content": "BETTER_AUTH_SECRET=test-secret-for-local-development-only\n",
+    "purpose": "Local secret for the authentication system, read by Wrangler when running locally."
+   }
+  ],
+  "setup": [
+   "npm ci",
+   "npm run migrate"
+  ],
+  "build": "npm run build",
+  "run": "npx vite preview --port 5173",
+  "test": null,
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/signup",
+  "title": "Sign Up | FormZero",
+  "elements": 5
+ },
+ "page_text": "Welcome to FormZero\n\nCreate your account to get started\n\nName\nEmail\nPassword\nConfirm Password\nImportant: Please remember your password. Password recovery is not available yet.\nCreate Account",
+ "attempts": 2,
+ "usage": {
+  "input": 18821,
+  "output": 2180,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05944
+ }
+}

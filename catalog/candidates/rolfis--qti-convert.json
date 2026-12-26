@@ -1,0 +1,87 @@
+{
+ "category": "file-converter",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "rolfis--qti-convert",
+  "backing_services": [],
+  "size": {
+   "files": 17,
+   "loc": 635,
+   "tokens": 11312
+  },
+  "requires": [
+   "python 3.14"
+  ],
+  "setup": [
+   "pip install logzero lxml python-docx htmldocx"
+  ],
+  "build": null,
+  "run": "python src/main.py --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/rolfis/qti-convert",
+  "commit": "9d4f95a70f67a4ff491063670e2a97031b68282b",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 22,
+  "last_upstream_commit": "2026-06-08",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line converter for Canvas QTI exports that runs locally with only Python packages, and sample input is included.",
+  "category": "file-converter",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.14-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install logzero lxml python-docx htmldocx"
+  ],
+  "build": null,
+  "run": "python src/main.py --help",
+  "test": null,
+  "example": "python src/main.py cases/imsmanifest.xml",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: main.py [-v] [-f FORMAT] [-o OUTPUT] [--version] [-h] input\n\nConvert QTI files into other formats.\n\npositional arguments:\n  input       QTI input file (imsmanifest.xml).\n\noptions:\n  -v          Verbosity (-v, -vv, etc).\n  -f FORMAT   Output format, defaults to JSON.\n  -o OUTPUT   Output file.\n  --version   Display version and exit.\n  -h, --help  Show this help message and exit.\n",
+  "example_output": "stion of type \\\"Numerical Answer\\\".</p></div>\",\n          \"answer\": [\n            {\n              \"id\": \"1\",\n              \"value\": \"10.0\",\n              \"minvalue\": \"10.0\",\n              \"maxvalue\": \"10.0\",\n              \"correct\": true,\n              \"display\": false\n            },\n            {\n              \"id\": \"2\",\n              \"minvalue\": \"10.0\",\n              \"maxvalue\": \"20.0\",\n              \"correct\": true,\n              \"display\": false\n            },\n            {\n              \"id\": \"3\",\n              \"value\": \"0.1\",\n              \"minvalue\": \"0.09999999995\",\n              \"maxvalue\": \"0.10000000005\",\n              \"correct\": true,\n              \"display\": false\n            }\n          ]\n        },\n        {\n          \"id\": \"gaf7bc1562151f78e11ddf0b516fc0789\",\n          \"title\": \"Question\",\n          \"question_type\": \"calculated_question\",\n          \"points_possible\": \"1.0\",\n          \"text\": \"<div><p>This is a question of type \\\"Formula Question\\\". What is 5 plus [x]?</p></div>\",\n          \"answer\": [\n            {\n              \"id\": \"1580\",\n              \"value\": \"9.0\",\n              \"text\": \"x = 4\",\n              \"display\": true,\n              \"correct\": true,\n              \"tolerance\": 0,\n              \"variable\": [\n                {\n                  \"name\": \"x\",\n                  \"value\": \"4\"\n                }\n              ]\n            },\n            {\n              \"id\": \"4369\",\n              \"value\": \"6.0\",\n              \"text\": \"x = 1\",\n              \"display\": true,\n              \"correct\": true,\n              \"tolerance\": 0,\n              \"variable\": [\n                {\n                  \"name\": \"x\",\n                  \"value\": \"1\"\n                }\n              ]\n            },\n            {\n              \"id\": \"5047\",\n              \"value\": \"13.0\",\n              \"text\": \"x = 8\",\n              \"display\": true,\n              \"correct\": true,\n              \"tolerance\": 0,\n              \"variable\": [\n                {\n                  \"name\": \"x\",\n                  \"value\": \"8\"\n                }\n              ]\n            }\n          ]\n        },\n        {\n          \"id\": \"gc2b07d418034b7e87c3497bad5943bf3\",\n          \"title\": \"Question\",\n          \"question_type\": \"essay_question\",\n          \"points_possible\": \"1.0\",\n          \"text\": \"<div><p><span>This is a question of type \\\"Essay Question\\\".\\u00a0</span></p></div>\"\n        },\n        {\n          \"id\": \"g7ff14af862fc7f96906b998bb1834b0d\",\n          \"title\": \"Question\",\n          \"question_type\": \"file_upload_question\",\n          \"points_possible\": \"1.0\",\n          \"text\": \"<div><p><span>This is a question of type \\\"File Upload Question\\\".\\u00a0</span></p></div>\"\n        },\n        {\n          \"id\": \"g0d938ae79f0f232492ff14d3cdfd1c9b\",\n          \"title\": \"Question\",\n          \"question_type\": \"text_only_question\",\n          \"points_possible\": \"0\",\n          \"text\": \"<div><p>This is a question of type \\\"Text (no question)\\\".</p></div>\"\n        }\n      ]\n    }\n  ]\n}\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 11096,
+  "output": 1493,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03712
+ }
+}

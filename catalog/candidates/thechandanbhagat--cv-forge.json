@@ -1,0 +1,103 @@
+{
+ "category": "developer-tool",
+ "app_type": "other",
+ "fields": {
+  "schema_version": 1,
+  "id": "thechandanbhagat--cv-forge",
+  "backing_services": [],
+  "size": {
+   "files": 16,
+   "loc": 2805,
+   "tokens": 38396
+  },
+  "requires": [
+   "node 22",
+   "apt chromium"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PUPPETEER_SKIP_DOWNLOAD",
+   "PUPPETEER_EXECUTABLE_PATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/thechandanbhagat/cv-forge",
+  "commit": "87a5be395bfbe4fbbf9ef6fb56bf7795a53f6435",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "2f3cb207c3e429a8ba1a227e7cf31fd82da2274017a48ec7d5e070907f6a5118"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 CV Forge Contributors",
+  "stars": 30,
+  "last_upstream_commit": "2026-12-03",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 4,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/basic-ftp GHSA-5rq4-664w-9x2c, npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/md-to-pdf GHSA-547r-qmjm-8hvw, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server that an MCP client uses over stdio to generate CVs and cover letters, and it needs no account or external service.",
+  "category": "developer-tool",
+  "app_type": "other",
+  "verify": "terminal",
+  "image": "node:22-bookworm",
+  "packages": [
+   "chromium"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PUPPETEER_SKIP_DOWNLOAD",
+    "value": "true"
+   },
+   {
+    "name": "PUPPETEER_EXECUTABLE_PATH",
+    "value": "/usr/bin/chromium"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "\n\n> cv-forge@1.0.3 start\n\n> node build/index.js\n\n\n\nCV Maker MCP Server running on stdio\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 9906,
+  "output": 1264,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03245
+ }
+}

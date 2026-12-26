@@ -1,0 +1,92 @@
+{
+ "category": "password-manager",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "quexten--goldwarden",
+  "backing_services": [],
+  "size": {
+   "files": 129,
+   "loc": 10334,
+   "tokens": 121697
+  },
+  "requires": [
+   "go 1.22",
+   "apt libfido2-dev"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o goldwarden .",
+  "run": "./goldwarden --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/quexten/goldwarden",
+  "commit": "7727d3ac291d6f38473d8861a187c56efb449acb",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d8c223f4f8c1cb41fcf150bf6d8ce153d1e1e087cf53ab1bb206aea7aef9ab09"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Bernd Schoolmann",
+  "stars": 989,
+  "last_upstream_commit": "2025-08-25",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 8,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc, Go/golang.org/x/crypto GHSA-jppx-rxg9-jmrx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A Bitwarden-compatible command line client and daemon that builds and shows its commands without an account; only vault features need one.",
+  "category": "password-manager",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.22-bookworm",
+  "packages": [
+   "libfido2-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o goldwarden .",
+  "run": "./goldwarden --help",
+  "test": null,
+  "example": "./goldwarden version",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Goldwarden is a daemon that runs in the background and provides\n\tOS level integration for Bitwarden, such as SSH agent integration, \n\tbiometric unlock, and more.\n\nUsage:\n  goldwarden [command]\n\nAvailable Commands:\n  completion           Generate the autocompletion script for the specified shell\n  config               Manage the configuration\n  daemonize            Starts the agent as a daemon\n  help                 Help about any command\n  logins               Commands for managing logins.\n  run                  Runs a command with environment variables from your vault\n  send                 Commands for managing sends\n  setup                Sets up Goldwarden integrations\n  ssh                  Commands for managing SSH keys\n  vault                Manage the vault\n  version              Shows the version of the cli\n\nFlags:\n  -h, --help     help for goldwarden\n  -t, --toggle   Help message for toggle\n\nUse \"goldwarden [command] --help\" for more information about a command.\n",
+  "example_output": "dev\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 15347,
+  "output": 899,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03968
+ }
+}

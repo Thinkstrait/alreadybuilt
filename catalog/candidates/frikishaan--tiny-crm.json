@@ -1,0 +1,117 @@
+{
+ "category": "crm",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "frikishaan--tiny-crm",
+  "backing_services": [],
+  "size": {
+   "files": 134,
+   "loc": 6528,
+   "tokens": 88569
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions bcmath, intl, zip",
+   "node 22"
+  ],
+  "setup": [
+   "composer install --no-scripts",
+   "php artisan package:discover",
+   "npm ci",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "php artisan db:seed --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "vendor/bin/pest",
+  "port": 8000,
+  "open": "/app/login",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/frikishaan/tiny-crm",
+  "commit": "4d78908065cead042427322e53449c56f4bbc0b3",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "0ef59a5d09f937f5fef71b3ab1f2cc8c46b434df47b71f5b901ccd081de01aa1"
+   }
+  ],
+  "copyright": null,
+  "stars": 179,
+  "last_upstream_commit": "2026-04-16",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Packagist/laravel/framework GHSA-f9x3-7vq9-cph6"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel and Filament CRM web application that runs locally with SQLite and needs no external accounts.",
+  "category": "crm",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "intl",
+   "zip",
+   "bcmath"
+  ],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "composer install --no-scripts",
+   "php artisan package:discover",
+   "npm ci",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "php artisan db:seed --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "vendor/bin/pest",
+  "example": null,
+  "port": 8000,
+  "open": "/app/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/app/login",
+  "title": "Login - TinyCRM",
+  "elements": 18
+ },
+ "page_text": "TinyCRM\nSign in\nEmail address*\nPassword*\nRemember me\nSign in\nRequest\nTimeline\nViews\n4\nRoute\nLivewire\n2\nSession\n8.4.29\n54.67ms\n13MB\nGET app/login",
+ "attempts": 2,
+ "usage": {
+  "input": 24948,
+  "output": 2340,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0733
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "category": "browser-extension",
+ "app_type": "extension",
+ "fields": {
+  "schema_version": 1,
+  "id": "mian196--fmhy-bookmarks-extension",
+  "backing_services": [],
+  "size": {
+   "files": 12,
+   "loc": 3485,
+   "tokens": 44644
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [],
+  "build": "python tools/build.py && python -m zipfile -e dist/*.chromium.zip dist/unpacked",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/mian196/fmhy-bookmarks-extension",
+  "commit": "cf6e51bb568653847885ac7b3831e06a8ebaabbf",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "184e1e01c90b47c110c8fa92311c17893812d4d9b5dc8078848b48498fa40b72"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Muhammad Muzammal",
+  "stars": 148,
+  "last_upstream_commit": "2026-11-23",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete browser extension that loads without any account; only syncing bookmarks needs internet access to GitHub.",
+  "category": "browser-extension",
+  "app_type": "extension",
+  "verify": "extension",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [],
+  "build": "python tools/build.py && python -m zipfile -e dist/*.chromium.zip dist/unpacked",
+  "run": null,
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": "dist/unpacked"
+ },
+ "check": {
+  "manifest_version": 3,
+  "errors": [],
+  "loaded": true,
+  "page": "popup/popup.html",
+  "title": "FMHY Auto-Sync",
+  "elements": 9
+ },
+ "page_text": "FMHY Auto-Sync\nv1.5.4\nSync Failed\nStarred Only\n--\nBookmarks Synced\nJust now\nLast Sync\nFailed to fetch\nRetry Sync\nFMHY.net\n•\nForce Refresh",
+ "attempts": 1,
+ "usage": {
+  "input": 12056,
+  "output": 929,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0334
+ }
+}

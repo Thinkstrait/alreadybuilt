@@ -1,0 +1,89 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "mondeja--hledger-fmt",
+  "backing_services": [],
+  "size": {
+   "files": 31,
+   "loc": 11729,
+   "tokens": 155714
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release",
+  "run": "cargo run --release -- --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/mondeja/hledger-fmt",
+  "commit": "95823022f3e4622cb41ee1c7f7554d07270e5170",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "511bec2353dc76dcdf586bfbc511ec6727d43280650339ef523f0bc3622f9026"
+   }
+  ],
+  "copyright": "Copyright (c) 2024-2027 Álvaro Mondéjar Rubio",
+  "stars": 43,
+  "last_upstream_commit": "2026-12-20",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line formatter for hledger journal files that works offline with no external services.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release",
+  "run": "cargo run --release -- --help",
+  "test": "cargo test",
+  "example": "cargo run --release -- --no-diff --exit-zero-on-changes fuzz/corpus/basic.journal",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "    Finished `release` profile [optimized] target(s) in 0.02s\n     Running `target/release/hledger-fmt --help`\nAn opinionated hledger's journal files formatter.\n\nUsage: hledger-fmt [OPTIONS] [FILES]...\n\nArguments:\n  [FILES]...\n          Paths of files to format. To read from STDIN pass '-'.\n          \n          If not defined, hledger-fmt will search for hledger files in the current directory and its subdirectories (those that have the extensions '.journal', '.hledger' or '.j'). If the paths passed are directories, hledger-fmt will search for hledger files in those directories and their subdirectories.\n\nOptions:\n      --fix\n          Fix the files in place. WARNING: this is a potentially destructive operation, make sure to make a backup of your files or print the diff first. If not passed, hledger-fmt will print the diff between the original and the formatted file.\n\n      --stdin-filename <PATH>\n          Path of the journal read from STDIN, which is read without passing '-'. The paths of its 'include' directives are relative to its directory, instead of to the current directory, and errors and diffs show it.\n\n      --entry-spacing <SPACES>\n          Minimum number of spaces between entry columns, 2 at least, as hledger needs 2 between account names and amounts. Takes precedence over the environment variable HLEDGER_FMT_ENTRY_SPACING.\n\n      --end-of-line <EOL>\n          Line endings of the formatted journals: like their first line ('auto'), 'lf' or 'crlf'. Takes precedence over the environment variable HLEDGER_FMT_END_OF_LINE.\n          \n          [alias: --eol]\n          [possible values: auto, lf, crlf]\n\n      --no-diff\n          Don't print diff between original and formatted files, but formatted content instead.\n\n      --exit-zero-on-changes\n          Don't add the code 2 to the exit code when formatting changes some journals.\n\n  -h, --help\n          Print help.\n\n  -V, --version\n          Print version.\n\nExit codes:\n  0   The journals are formatted already, or formatting changes them and\n      '--exit-zero-on-changes' is passed.\n  1   Some journals have syntax errors, so they can't be formatted.\n  2   Formatting changes some journals. With '--fix', they are written\n      formatted, but the code is still 2, unless '--exit-zero-on-changes' is\n      passed.\n  4   '--fix' can't write some formatted journals.\n  64  The arguments are wrong, like an unknown option or '-' with files, or the\n      values of the environment variables.\n  66  The paths passed don't exist or can't be read, or no journals are found.\n\nThe codes 1, 2 and 4 are added when several of these issues happen, like 3\nwhen some journals have syntax errors and formatting changes others, or 6\nwhen '--fix' can't write some journals that formatting changes. The codes 64\nand 66 stop hledger-fmt before formatting, so they are not added to others.\n\nTo disable colors in the output, set the environment variable NO_COLOR.\n",
+  "example_output": "    Finished `release` profile [optimized] target(s) in 0.02s\n     Running `target/release/hledger-fmt --no-diff --exit-zero-on-changes fuzz/corpus/basic.journal`\n2015-10-16 bought food\n  expenses:food  $10\n  assets:cash\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 14344,
+  "output": 885,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03754
+ }
+}

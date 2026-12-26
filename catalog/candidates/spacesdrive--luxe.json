@@ -1,0 +1,181 @@
+{
+ "category": "ecommerce",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "spacesdrive--luxe",
+  "backing_services": [
+   "mongodb",
+   "redis"
+  ],
+  "size": {
+   "files": 139,
+   "loc": 11588,
+   "tokens": 162120
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm install",
+   "npm install --prefix frontend"
+  ],
+  "build": null,
+  "run": "npm run dev & npm run dev --prefix frontend -- --port 5173",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "MONGO_DB_URI",
+   "REDIS_URL",
+   "ACCESS_TOKEN_SECRET",
+   "REFRESH_TOKEN_SECRET",
+   "STRIPE_SECRET_KEY",
+   "GROQ_API_KEY",
+   "NVIDIA_API_KEY",
+   "PINECONE_API_KEY",
+   "CLOUDINARY_CLOUD_NAME",
+   "CLOUDINARY_API_KEY",
+   "CLOUDINARY_API_SECRET",
+   "FRONTEND_URL",
+   "BACKEND_URL",
+   "NODE_ENV"
+  ],
+  "config_files": [],
+  "source": "https://github.com/spacesdrive/luxe",
+  "commit": "7ca6433703f12cb348219cbf6a8075dab39eb5a9",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "629c8ea48dc6cc727488592f72450f5b87f4b524d528c10802cbebc43850dfc0"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Ujjwal Kumar Rai",
+  "stars": 44,
+  "last_upstream_commit": "2026-10-14",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 4,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from images.unsplash.com",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/mongodb GHSA-qmhq-mh7j-xr7c, npm/mongoose GHSA-pcrw-h46h-c93h, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A full-stack online store with its own features that starts with local MongoDB and Redis; Stripe, Cloudinary and AI keys are only needed for some features.",
+  "category": "ecommerce",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "MONGO_DB_URI",
+    "value": "mongodb://localhost:27017/luxe"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://localhost:6379"
+   },
+   {
+    "name": "ACCESS_TOKEN_SECRET",
+    "value": "test-access-token-secret-0123456789abcdef"
+   },
+   {
+    "name": "REFRESH_TOKEN_SECRET",
+    "value": "test-refresh-token-secret-0123456789abcdef"
+   },
+   {
+    "name": "STRIPE_SECRET_KEY",
+    "value": "test"
+   },
+   {
+    "name": "GROQ_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "NVIDIA_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "PINECONE_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "CLOUDINARY_CLOUD_NAME",
+    "value": "test"
+   },
+   {
+    "name": "CLOUDINARY_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "CLOUDINARY_API_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "FRONTEND_URL",
+    "value": "http://localhost:5173"
+   },
+   {
+    "name": "BACKEND_URL",
+    "value": "http://localhost:5000"
+   },
+   {
+    "name": "NODE_ENV",
+    "value": "development"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm install",
+   "npm install --prefix frontend"
+  ],
+  "build": null,
+  "run": "npm run dev & npm run dev --prefix frontend -- --port 5173",
+  "test": null,
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "images.unsplash.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/",
+  "title": "Luxe Store",
+  "elements": 64
+ },
+ "page_text": "Luxe\nHome\nShop\nSign in\nSign up\nElevate Your Everyday Luxury\n\nDiscover handpicked premium products across electronics, fashion, jewelry, and more. Delivered to your door.\n\nShop Now\nCreate Account\n\nFree Shipping\n\nOn orders over $200\n\nSecure Payment\n\n256-bit SSL encryption\n\nEasy Returns\n\n30-day return policy\n\nAuthenticity\n\n100% genuine products\n\nFeatured Products\n\nHandpicked selections for you\n\nView all\nShop by Category\n\nBrowse our diverse collection of premium products.\n\nView all categories\nElectronics\n\nGadgets & tech\n\nClothing\n\nStyle & fashion\n\nAccessories\n\nBags & more\n\nJewelry\n\nFine jewelry\n\nHome\n\nDécor & living\n\nFragrance\n\nScents & parfums\n\nWhat Our Customers Say\n\nReal reviews from real buyers\n\n\"Absolutely stunning quality. The jewelry I ordered exceeded my expectations. Every detail is perfect.\"\n\nSM\n\nSarah M.\n\n@sarah_luxe\n\n\"The fragrance collection is divine. Fast shipping and beautifully packaged. Will be ordering again.\"\n\nJK\n\nJames K.\n\n@jk_style\n\n\"Best online luxury store I've foun",
+ "attempts": 1,
+ "usage": {
+  "input": 15334,
+  "output": 1033,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.041
+ }
+}

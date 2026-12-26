@@ -1,0 +1,121 @@
+{
+ "category": "quiz",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "tanvirsojal--quizden",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 52,
+   "loc": 3221,
+   "tokens": 35033
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "cp .env.sample .env",
+   "npm install --include=dev",
+   "npm install --prefix client --include=dev"
+  ],
+  "build": "npm run build --prefix client",
+  "run": "node app.js",
+  "test": null,
+  "port": 5050,
+  "open": "/",
+  "env_required": [
+   "NODE_ENV",
+   "CI"
+  ],
+  "config_files": [],
+  "source": "https://github.com/TanvirSojal/QuizDen",
+  "commit": "1d6a3cc4febd7a4f60fa4e2a1fa12bb4c721ad00",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "487517bb5877bbf1b0fd29e096293cc46f698ed58627a7d501aad70f56337c0d"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 Tanvir Ahmed Sojal",
+  "stars": 28,
+  "last_upstream_commit": "2025-07-14",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 11,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/form-data GHSA-fjxv-7rqg-78g4, npm/jsonpath GHSA-87r5-mp6g-5w5j, npm/mongodb GHSA-qmhq-mh7j-xr7c"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete quiz building and taking web app (Express and React) that needs only MongoDB, which is available as a service.",
+  "category": "quiz",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "NODE_ENV",
+    "value": "production"
+   },
+   {
+    "name": "CI",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.sample .env",
+   "npm install --include=dev",
+   "npm install --prefix client --include=dev"
+  ],
+  "build": "npm run build --prefix client",
+  "run": "node app.js",
+  "test": null,
+  "example": null,
+  "port": 5050,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5050",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5050/",
+  "title": "QuizDen | The Ultimate Quiz Builder",
+  "elements": 8
+ },
+ "page_text": "QuizDen\nLogin\nRegister\nThe Ultimate Quiz Builder\nCreate breathtaking quizzes, share with people,\nanalyze statistics in a convenient way.\n💻 Watch Demo",
+ "attempts": 2,
+ "usage": {
+  "input": 15700,
+  "output": 1729,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04869
+ }
+}

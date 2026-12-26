@@ -3,7 +3,30 @@
 Does `search_apps` find a suitable application, and does it say so when there is none?
 The metrics below were defined before any request existed.
 
-## Results (2026-12-25)
+## Results while the catalog grows
+
+The same search, repeated on a larger catalog. The free requests are the same 100. The set by category grows with the categories that the catalog covers,
+so its two columns are not the same requests.
+
+| Test requests | 105 applications (2026-12-25) | 279 applications (2026-12-26) | Threshold |
+| --- | --- | --- | --- |
+| **Free** requests with a suitable application | 6 of 100 | **16 of 100** | |
+| Recall@5 | 1 of 6 | **0.50** (0.25 to 0.75), missed | 0.85 |
+| Relevance of the first result | 1 of 6 | **0.44** (0.19 to 0.69), missed | 0.65 |
+| Accuracy of "no match" | 0.93, passed | **0.87** (0.80 to 0.94), passed | 0.80 |
+| Average response | 41 tokens | 84 tokens, passed | 700 |
+| **By category** requests with a suitable application | 24 of 70 | **86 of 184** | |
+| Recall@5 | 0.75, missed | **0.65** (0.56 to 0.74), missed | 0.85 |
+| Relevance of the first result | 0.75, passed | **0.57** (0.47 to 0.67), missed | 0.65 |
+| Accuracy of "no match" | 0.57, missed | **0.63** (0.53 to 0.72), missed | 0.80 |
+| Average response | 110 tokens | 176 tokens, passed | 700 |
+
+- A larger catalog has something to offer more often, but still for only about one free request in six.
+- The search did not keep up. It was tuned for 105 applications, and the first result by category no longer reaches its threshold. With the one retry that the skill
+  allows, recall by category is 0.81 and "no match" falls to 0.43.
+- Data: `data/results/test-d68431a.json`. The sections below describe the first run.
+
+## First run (2026-12-25)
 
 105 applications, search of commit `f11fa7e`. The test requests ran once, after the search was tuned on the development requests.
 

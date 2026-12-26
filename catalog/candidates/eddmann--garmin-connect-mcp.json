@@ -1,0 +1,91 @@
+{
+ "category": "fitness",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "eddmann--garmin-connect-mcp",
+  "backing_services": [],
+  "size": {
+   "files": 34,
+   "loc": 5306,
+   "tokens": 81770
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --frozen"
+  ],
+  "build": null,
+  "run": ".venv/bin/garmin-connect-mcp --help",
+  "test": ".venv/bin/python -m pytest",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/eddmann/garmin-connect-mcp",
+  "commit": "abb526eb138272025f93c06a1f865ebd0cb6a930",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4bc37c59e4bb7de27bbfdbfbab5dc532456970d4a59e9147c3ee3dbadbf5eb57"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Edd Mann",
+  "stars": 73,
+  "last_upstream_commit": "2026-05-20",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 6,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/anyio GHSA-82r6-8w77-94w6, PyPI/authlib GHSA-6v38-4h7w-rj9h, PyPI/authlib GHSA-7vr2-2fgp-9w7p, PyPI/authlib GHSA-8m4g-j4wp-wgcg"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server that an MCP client can use, and only fetching Garmin data needs a Garmin account.",
+  "category": "fitness",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --frozen"
+  ],
+  "build": null,
+  "run": ".venv/bin/garmin-connect-mcp --help",
+  "test": ".venv/bin/python -m pytest",
+  "example": ".venv/bin/fastmcp list --command .venv/bin/garmin-connect-mcp",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: garmin-connect-mcp [auth]\n",
+  "example_output": "s: bool = True, include_prs: bool = True, \ninclude_race_predictions: bool = True) -> dict\n    Get goals, personal records, and race predictions.\n\nReturns your activity goals, personal best performances,\nand predicted race times based on recent training.\n\n  query_challenges(status: str = 'active', challenge_type: str = 'all') -> dict\n    Query challenges and badges.\n\nFilters by status (active/available/earned) and type (badge/adhoc/virtual).\n\n  analyze_training_period(period: str = '30d', activity_type: str = '', unit: \nstr = 'metric') -> dict\n    Analyze training over a specified period with comprehensive insights.\n\nProvides:\n- Total volume (activities, distance, time, elevation)\n- Activity type breakdown\n- Weekly trends\n- Performance insights\n\nExample periods: \"30d\", \"this-month\", \"2024-01-01:2024-01-31\"\n\n  get_performance_metrics(date: str | None = ..., start_date: str | None = ..., \nend_date: str | None = ..., include_vo2_max: bool = True, include_hill_score: \nbool = True, include_endurance_score: bool = True, include_hrv: bool = True, \ninclude_fitness_age: bool = True) -> dict\n    Get comprehensive performance metrics.\n\nIncludes VO2 max, hill score, endurance score, heart rate variability,\nand fitness age data.\n\nSupports both single-date and date-range queries.\n\n  get_training_effect(activity_id: int | None = ..., start_date: str | None = \n..., end_date: str | None = ..., metric: str = 'distance') -> dict\n    Get training effect and progress summary.\n\nSupports:\n1. Training effect for specific activity (provide activity_id)\n2. Progress summary over date range (provide start_date, end_date, metric)\n\n  query_weight_data(date: str | None = ..., start_date: str | None = ..., \nend_date: str | None = ...) -> dict\n    Query weight data.\n\nGet weight measurements for a specific date or date range.\n\n  manage_weight_data(action: str, weight: float | None = ..., date: str | None =\n..., weigh_in_ids: str | None = ...) -> dict\n    Add or delete weight entries.\n\nActions:\n- add: Add a new weight entry (provide weight, optionally date)\n- delete: Delete weight entries (provide weigh_in_ids)\n\n  manage_workouts(action: str, workout_id: int | None = ..., workout_data: str |\nNone = ...) -> dict\n    Manage structured workouts.\n\nActions:\n- list: Get all workouts\n- get: Get specific workout by ID\n- download: Download workout file\n- upload: Upload a new workout\n\n  log_health_data(data_type: str, data: str, date: str | None = ...) -> dict\n    Log health data entries.\n\nData types:\n- body_composition: Requires data with weight, body_fat, etc.\n- blood_pressure: Requires data with systolic, diastolic\n- hydration: Requires data with volume_ml\n\nAll data should be provided as a JSON string.\n\n  query_womens_health(data_type: str, date: str | None = ..., start_date: str | \nNone = ..., end_date: str | None = ...) -> dict\n    Query women's health data.\n\nData types:\n- pregnancy: Get pregnancy tracking summary\n- menstrual: Get menstrual cycle data (for specific date or date range)\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 29250,
+  "output": 2429,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08279
+ }
+}

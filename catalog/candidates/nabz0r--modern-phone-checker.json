@@ -1,0 +1,90 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "nabz0r--modern-phone-checker",
+  "backing_services": [],
+  "size": {
+   "files": 23,
+   "loc": 4649,
+   "tokens": 76494
+  },
+  "requires": [
+   "python 3.11"
+  ],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python -m phone_checker --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/nabz0r/modern-phone-checker",
+  "commit": "09e34b7d18169365c30ce8e3ff22010f25bdf25e",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a72a222e5b50bcaefb4023d2273eb0d0a79515b6f307180d7f1584bd67d8e40b"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 nabz0r",
+  "stars": 26,
+  "last_upstream_commit": "2025-07-31",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: PyPI/aiohttp GHSA-63hf-3vf5-4wqf, PyPI/black PYSEC-2026-2120"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a command-line phone number checker that starts without any account; only the live platform checks need internet.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python -m phone_checker --help",
+  "test": "python -m pytest tests",
+  "example": "python -m phone_checker config-show",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: python -m phone_checker [OPTIONS] COMMAND [ARGS]...\n\n  Modern Phone Checker - Vérifiez des numéros sur les réseaux sociaux.\n\nOptions:\n  -c, --config TEXT  Fichier de configuration personnalisé\n  -v, --verbose      Mode verbeux\n  -q, --quiet        Mode silencieux\n  --help             Show this message and exit.\n\nCommands:\n  batch        Vérifie plusieurs numéros depuis un fichier.\n  check        Vérifie un numéro de téléphone sur différentes plateformes.\n  clear-cache  Vide le cache complètement.\n  config-show  Affiche la configuration actuelle.\n  stats        Affiche les statistiques du cache et de l'application.\n",
+  "example_output": " │\n│     \"directory\": \".cache\",                                                   │\n│     \"expire_after\": 3600,                                                    │\n│     \"max_size_mb\": 100                                                       │\n│   },                                                                         │\n│   \"logging\": {                                                               │\n│     \"level\": \"INFO\",                                                         │\n│     \"console_output\": true,                                                  │\n│     \"file_path\": null                                                        │\n│   },                                                                         │\n│   \"platforms\": {                                                             │\n│     \"whatsapp\": {                                                            │\n│       \"enabled\": true,                                                       │\n│       \"rate_limit_calls\": 10,                                                │\n│       \"rate_limit_period\": 60,                                               │\n│       \"timeout\": 10.0                                                        │\n│     },                                                                       │\n│     \"telegram\": {                                                            │\n│       \"enabled\": true,                                                       │\n│       \"rate_limit_calls\": 5,                                                 │\n│       \"rate_limit_period\": 60,                                               │\n│       \"timeout\": 15.0                                                        │\n│     },                                                                       │\n│     \"instagram\": {                                                           │\n│       \"enabled\": true,                                                       │\n│       \"rate_limit_calls\": 5,                                                 │\n│       \"rate_limit_period\": 60,                                               │\n│       \"timeout\": 10.0                                                        │\n│     },                                                                       │\n│     \"snapchat\": {                                                            │\n│       \"enabled\": true,                                                       │\n│       \"rate_limit_calls\": 3,                                                 │\n│       \"rate_limit_period\": 60,                                               │\n│       \"timeout\": 15.0                                                        │\n│     }                                                                        │\n│   }                                                                          │\n│ }                                                                            │\n╰──────────────────────────────────────────────────────────────────────────────╯\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 36275,
+  "output": 1976,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09231
+ }
+}

@@ -1,0 +1,80 @@
+schema_version: 1
+id: tanay1337--tokyo-notes
+name: Tokyo Notes
+description: Desktop Markdown notes app for one person, with tasks, note links and encryption.
+category: notes
+keywords: [notes, journal, diary, todo, knowledge base, second brain, study]
+stack: [python, gtk4, libadwaita]
+app_type: desktop
+features:
+  - text: Markdown notes in folders, with templates
+    evidence: [core/storage.py, core/template_manager.py]
+  - text: Note links, backlinks and a graph view
+    evidence: [ui/graph_view.py]
+  - text: Widgets for tasks, weather, RSS, habits, world time and crypto
+    evidence: [ui/widgets/__init__.py]
+  - text: Password-encrypted private notes
+    evidence: [core/encryption.py]
+  - text: Git version history with restore
+    evidence: [core/versioning.py]
+  - text: Flashcard review from code blocks in notes
+    evidence: [ui/flashcard_review.py]
+  - text: Gallery of images, PDFs and diagrams with type and reference filters
+    evidence: [ui/media_gallery.py]
+  - text: Client that streams chat replies from a llama.cpp server
+    evidence: [core/ai.py]
+  - text: Telegram bot that saves messages into a note
+    evidence: [core/telegram_bot.py]
+  - text: Optional offline speech dictation
+    evidence: [core/speech_worker.py]
+not_included: [Sync between devices, Mobile or web version, Real-time collaboration]
+good_for: Personal notes and tasks kept as local files on a Linux or macOS desktop.
+not_for: Teams, or phone or browser use.
+data_model: [note, template, diagram]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, de]
+size: {files: 153, loc: 34454, tokens: 534885}
+requires: [python 3.12, apt gir1.2-adw-1 gir1.2-gtk-4.0, apt gir1.2-poppler-0.18 git, apt libcairo2-dev, apt libgirepository-2.0-dev, apt libportaudio2 librsvg2-common, apt pkg-config xauth xvfb]
+setup: [pip install -r requirements.txt pytest]
+build: null
+run: python main.py
+test: xvfb-run -a python -m pytest tests/
+port: null
+open: null
+env_required: [GSK_RENDERER]
+config_files: []
+structure:
+  - {path: main.py, role: Application class that connects views and actions}
+  - {path: core, role: 'Storage, encryption, versioning, AI, speech and Telegram logic'}
+  - {path: ui, role: 'GTK views such as editor, sidebar, settings and graph'}
+  - {path: ui/widgets, role: Dashboard widgets}
+  - {path: themes, role: Colour theme CSS files}
+  - {path: translations, role: English and German interface texts}
+  - {path: style.css, role: Base application styling}
+  - {path: packaging/macos, role: 'macOS build spec, hooks and icon script'}
+  - {path: tests, role: Pytest unit and integration tests}
+customize:
+  - {what: Colour themes, where: themes}
+  - {what: Layout and base styling, where: style.css}
+  - {what: Interface texts and translations, where: translations}
+  - {what: Default settings, where: core/config.py}
+  - {what: Built-in note templates, where: core/templates}
+  - {what: Dashboard widgets, where: ui/widgets}
+  - {what: Keyboard shortcuts, where: core/shortcuts.py}
+  - {what: AI model provider, where: core/ai.py}
+known_issues: [The AI assistant needs a llama.cpp server that you run, Dictation needs a speech model download]
+source: https://github.com/tanay1337/tokyo-notes
+commit: "17b8f7c6394375a25b2b3a3d09d96207bf473217"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685"}
+copyright: Copyright (c) 2026
+stars: 55
+last_upstream_commit: "2026-09-02"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

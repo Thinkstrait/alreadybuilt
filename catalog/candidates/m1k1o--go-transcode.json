@@ -1,0 +1,104 @@
+{
+ "category": "video-streaming",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "m1k1o--go-transcode",
+  "backing_services": [],
+  "size": {
+   "files": 50,
+   "loc": 3520,
+   "tokens": 37966
+  },
+  "requires": [
+   "go 1.21",
+   "apt ffmpeg"
+  ],
+  "setup": [
+   "go mod download",
+   "mkdir -p media transcode"
+  ],
+  "build": "go build -o go-transcode",
+  "run": "./go-transcode serve",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/ping",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "config.yaml",
+    "purpose": "Server configuration; the server does not start without at least one VOD video profile."
+   }
+  ],
+  "source": "https://github.com/m1k1o/go-transcode",
+  "commit": "f8137e68c7b8da88c51aec9563eec9585c10c723",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a9b3e3f94968fe0c62428bef5b7a7cbe73b43f4130b7eea565a20d9065ff2486"
+   }
+  ],
+  "copyright": "Copyright 2021 m1k1o",
+  "stars": 293,
+  "last_upstream_commit": "2025-06-17",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete on-demand HTTP transcoding server that needs only Go, ffmpeg and a config file with at least one VOD video profile.",
+  "category": "video-streaming",
+  "app_type": "api",
+  "verify": "api",
+  "image": "golang:1.21-bookworm",
+  "packages": [
+   "ffmpeg"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "config.yaml",
+    "content": "bind: 0.0.0.0:8080\n\nvod:\n  media-dir: ./media\n  transcode-dir: ./transcode\n  video-profiles:\n    360p:\n      width: 640\n      height: 360\n      bitrate: 800\n    720p:\n      width: 1280\n      height: 720\n      bitrate: 2800\n  audio-profile:\n    bitrate: 192\n",
+    "purpose": "Server configuration; the server does not start without at least one VOD video profile."
+   }
+  ],
+  "setup": [
+   "go mod download",
+   "mkdir -p media transcode"
+  ],
+  "build": "go build -o go-transcode",
+  "run": "./go-transcode serve",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/ping",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/plain; charset=utf-8"
+ },
+ "page_text": "pong",
+ "attempts": 2,
+ "usage": {
+  "input": 24190,
+  "output": 2085,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06923
+ }
+}

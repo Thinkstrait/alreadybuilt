@@ -1,0 +1,109 @@
+{
+ "category": "discord-telegram-bot",
+ "app_type": "bot",
+ "fields": {
+  "schema_version": 1,
+  "id": "unixporn--robbb",
+  "backing_services": [],
+  "size": {
+   "files": 75,
+   "loc": 8357,
+   "tokens": 117847
+  },
+  "requires": [
+   "rust 1.94.0",
+   "apt clang cmake libssl-dev pkg-config",
+   "apt protobuf-compiler"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --locked",
+  "run": null,
+  "test": "cargo test --locked",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "RUSTUP_TOOLCHAIN",
+   "DATABASE_URL",
+   "SQLX_OFFLINE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/unixporn/robbb",
+  "commit": "40873e22832930a328a50047bdb1e01d68f6cdf7",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5115b3401f089f5868083fe423b3835fd1a347293b3b3cc5d7882f5bb39e1053"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 ElKowar",
+  "stars": 144,
+  "last_upstream_commit": "2026-06-13",
+  "verification": "build",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Discord moderation bot, but it needs a real Discord token and server to start, so only compiling it can be checked.",
+  "category": "discord-telegram-bot",
+  "app_type": "bot",
+  "verify": "build",
+  "image": "rust:1.94.0-bookworm",
+  "packages": [
+   "cmake",
+   "clang",
+   "pkg-config",
+   "libssl-dev",
+   "protobuf-compiler"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "RUSTUP_TOOLCHAIN",
+    "value": "1.94.0"
+   },
+   {
+    "name": "DATABASE_URL",
+    "value": "sqlite:base.db"
+   },
+   {
+    "name": "SQLX_OFFLINE",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --locked",
+  "run": null,
+  "test": "cargo test --locked",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 30242,
+  "output": 2907,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08956
+ }
+}

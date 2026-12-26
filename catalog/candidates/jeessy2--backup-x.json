@@ -1,0 +1,96 @@
+{
+ "category": "backup-sync",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "jeessy2--backup-x",
+  "backing_services": [],
+  "size": {
+   "files": 27,
+   "loc": 1890,
+   "tokens": 22435
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o backup-x .",
+  "run": "./backup-x -l :9977",
+  "test": "go test ./...",
+  "port": 9977,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/jeessy2/backup-x",
+  "commit": "5cf544f99ad45ca23e9b2db2322833ee0351d6b1",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3ef2066cf37996a75cdeef1d8aec11984f6e2dde1d9efcdb6fe05d63e07337e8"
+   }
+  ],
+  "copyright": "Copyright (c) 2020 jeessy",
+  "stars": 480,
+  "last_upstream_commit": "2025-10-23",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete backup tool with a web interface that starts on its own; object storage and webhooks are optional.",
+  "category": "backup-sync",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o backup-x .",
+  "run": "./backup-x -l :9977",
+  "test": "go test ./...",
+  "example": null,
+  "port": 9977,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:9977",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:9977/",
+  "title": "Backup-X",
+  "elements": 44
+ },
+ "page_text": "Backup-X\nGithub | Backup-X DEV\nSave Save & 立即备份选中 Save & 立即备份全部\n备份设置\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n\n\n项目名称\n请输入项目名称，一般取数据库名称，并确保名称不重复\n备份脚本\n日期变量 #{DATE} ,密码变量 #{PWD} ,对象存储变量: #{Endpoint} #{AccessKey} #{SecretKey} #{BucketName}\n例: mysqldump -h192.168.1.11 -uroot -p#{PWD} db-name > #{DATE}.sql 备份脚本参考\n密码变量\n是否启用\n启用\n停用\n备份类型\n备份数据库\n同步文件\n本地保存(天)\n对象存储保存(天)\n备份起始时间\n0:00\n1:00\n2:00\n3:00\n4:00\n5:00\n6:00\n7:00\n8:00\n9:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n18:00\n19:00\n20:00\n21:00\n22:00\n23:00\n备份周期(分钟)\n服务配置\n登录用户名\n必须输入\n登录密码\n必须输入\nWebhook通知\nURL\n点击参考官方Webhook说明\n支持的变量#{projectName}, #{fileName}, #{fileSize}, #{result},\nRequestBody\nRequestBody为空GET请求，不为空POST请求。支持的变量同上\n模拟测试Webhook\n对象存储配置\nEndpoint\nAccessKey\nSecretKey\nBucketName\nRegion\n可选，如果为空将自动从 Endpoint 推断区域，默认使用 cn-north-1\nSave Save & 立即备份选中 Save & 立即备份全部\n备份日志\n登录日志\n全部日志\n\n备份执行次数：0次\n历史页面访问次数：0\n历史登录失败：0个\n\n2026/12/26 01:35:38 删除过期的备份文件将在 0.4 小时后运行\n2026/12/26 01:35:38 没有找到配置文件！请在网页中输入\n\n清空日志",
+ "attempts": 1,
+ "usage": {
+  "input": 9739,
+  "output": 910,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02858
+ }
+}

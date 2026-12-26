@@ -1,0 +1,101 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "jolars--tomat",
+  "backing_services": [],
+  "size": {
+   "files": 34,
+   "loc": 8555,
+   "tokens": 119804
+  },
+  "requires": [
+   "rust 1.95.0",
+   "apt libasound2-dev pkg-config"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "./target/release/tomat --help",
+  "test": "cargo test --locked",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "RUSTUP_TOOLCHAIN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/jolars/tomat",
+  "commit": "34dbb3e0059473648a75da68eb137189ca6802ec",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9b5fb2b2350c64e6dbf6a4be9188530865ae677c3316d399404e1fd92858eb6c"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Johan Larsson",
+  "stars": 73,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "docs/mermaid-init.js is under MPL-2.0",
+  "Packages with a critical vulnerability: npm/pnpm GHSA-jg5c-8mvg-5wph"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line Pomodoro timer with a local daemon, and it needs no account or special hardware because sound and notifications are optional extras.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1.95.0-bookworm",
+  "packages": [
+   "libasound2-dev",
+   "pkg-config"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "RUSTUP_TOOLCHAIN",
+    "value": "1.95.0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "./target/release/tomat --help",
+  "test": "cargo test --locked",
+  "example": "./target/release/tomat daemon start && sleep 1 && ./target/release/tomat start && ./target/release/tomat status && ./target/release/tomat daemon stop",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Tomat is a cross-platform Pomodoro timer with a daemon-based architecture, designed for command-line use and seamless integration with status bars. It uses a Unix socket for client-server communication, ensuring your timer state persists across client restarts and system suspend/resume.\n\nUsage: tomat [OPTIONS] <COMMAND>\n\nCommands:\n  daemon  Manage the background daemon\n  start   Start a new Pomodoro session\n  reset   Reset the current phase to its full duration\n  stop    Stop the current session\n  status  Get current timer status\n  watch   Continuously output status updates\n  skip    Skip to the next phase\n  pause   Pause the current timer\n  resume  Resume a paused timer\n  toggle  Toggle timer pause/resume\n  help    Print this message or the help of the given subcommand(s)\n\nOptions:\n  -q, --quiet\n          Suppress routine output while preserving command results and errors\n\n  -h, --help\n          Print help (see a summary with '-h')\n\n  -V, --version\n          Print version\n\nEXAMPLES:\n\n    # Start daemon and begin a session\n    tomat daemon start\n    tomat start\n\n    # Custom session durations\n    tomat start --work 45 --break 15\n\n    # Check status (outputs JSON for waybar)\n    tomat status\n\n    # Toggle pause/resume\n    tomat toggle\n\nFor more information, visit: https://github.com/jolars/tomat\n",
+  "example_output": "Started daemon in background (PID: 36)\nDaemon started successfully\nPomodoro started: 25.0min work, 5.0min break, 15.0min long break every 4 sessions\n{\"text\":\"🍅 25:00 ▶\",\"tooltip\":\"Work (1/4) - 25.0min\",\"class\":\"work\",\"percentage\":0.0}\nSent shutdown command to daemon\nDaemon stopped gracefully\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 44475,
+  "output": 3265,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1216
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "shopify--smart_todo",
+  "backing_services": [],
+  "size": {
+   "files": 30,
+   "loc": 3018,
+   "tokens": 42692
+  },
+  "requires": [
+   "ruby 3.3"
+  ],
+  "setup": [
+   "bundle install"
+  ],
+  "build": null,
+  "run": "bundle exec exe/smart_todo --help",
+  "test": "bundle exec rake test",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "examples/todo_sample.rb",
+    "purpose": "Sample source file with an overdue TODO for the example command."
+   }
+  ],
+  "source": "https://github.com/Shopify/smart_todo",
+  "commit": "914b6186b8abc9574320a6784ab0b078c5b7a461",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.txt",
+    "sha256": "35a4f8a808c98a86cc2abc5e455ebab42c93a0ee4faa92b4fcc03cfe1bbfb381"
+   }
+  ],
+  "copyright": "Copyright (c) 2019-present Shopify",
+  "stars": 172,
+  "last_upstream_commit": "2026-01-19",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It ships the `smart_todo` command-line program, which scans code for due TODO comments and can print them without a Slack account.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "ruby:3.3-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "examples/todo_sample.rb",
+    "content": "# frozen_string_literal: true\n\n# TODO(on: date('2019-07-01'), to: 'john@example.com')\n#   The API provider is modifying its endpoint, we need to modify our code.\ndef api_call\nend\n",
+    "purpose": "Sample source file with an overdue TODO for the example command."
+   }
+  ],
+  "setup": [
+   "bundle install"
+  ],
+  "build": null,
+  "run": "bundle exec exe/smart_todo --help",
+  "test": "bundle exec rake test",
+  "example": "bundle exec exe/smart_todo --dispatcher output examples/todo_sample.rb",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\nUsage: smart_todo [options] file_or_path1 file_or_path2 ...\n        --slack_token TOKEN\n        --fallback_channel CHANNEL\n        --dispatcher DISPATCHER\n        --repo [REPO]                Repository name to include in notifications\n",
+  "example_output": "fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n.Hello :wave:,\n\nYou have an assigned TODO in the `examples/todo_sample.rb` file.\nWe are past the *2019-07-01* due date and your TODO is now ready to be addressed.\n\nHere is the associated comment on your TODO:\n\n```\nThe API provider is modifying its endpoint, we need to modify our code.\n```\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 6654,
+  "output": 1513,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02844
+ }
+}

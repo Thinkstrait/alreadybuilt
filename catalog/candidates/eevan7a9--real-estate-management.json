@@ -1,0 +1,125 @@
+{
+ "category": "real-estate",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "eevan7a9--real-estate-management",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 438,
+   "loc": 29248,
+   "tokens": 303019
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "cp backend-fastify/.env.example backend-fastify/.env",
+   "cp frontend/.env.example frontend/.env",
+   "npm --prefix backend-fastify ci",
+   "npm --prefix frontend install",
+   "npm --prefix backend-fastify run db:seeder"
+  ],
+  "build": null,
+  "run": "npm --prefix backend-fastify start & npm --prefix frontend start -- --port 4200",
+  "test": null,
+  "port": 4200,
+  "open": "/properties",
+  "env_required": [
+   "FRONTEND_ORIGINS",
+   "NG_CLI_ANALYTICS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/eevan7a9/real-estate-management",
+  "commit": "0abd3f520bfc288c91c509efb9094112a11fb7ae",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 308,
+  "last_upstream_commit": "2026-09-19",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 10,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from accounts.google.com",
+  "Packages with a critical vulnerability: npm/@capacitor/android GHSA-rvm3-566m-v7fv, npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/fast-jwt GHSA-gmvf-9v4p-v8jc, npm/fast-jwt GHSA-mvf2-f6gm-w987"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete property management app (Angular/Ionic frontend and Fastify backend) that needs only MongoDB; Google sign-in and online map tiles are optional.",
+  "category": "real-estate",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "FRONTEND_ORIGINS",
+    "value": "http://localhost:4200"
+   },
+   {
+    "name": "NG_CLI_ANALYTICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp backend-fastify/.env.example backend-fastify/.env",
+   "cp frontend/.env.example frontend/.env",
+   "npm --prefix backend-fastify ci",
+   "npm --prefix frontend install",
+   "npm --prefix backend-fastify run db:seeder"
+  ],
+  "build": null,
+  "run": "npm --prefix backend-fastify start & npm --prefix frontend start -- --port 4200",
+  "test": null,
+  "example": null,
+  "port": 4200,
+  "open": "/properties",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:4200",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "accounts.google.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:4200/properties",
+  "title": "Real-Estate-Management",
+  "elements": 3
+ },
+ "page_text": "Real Estate Management\nMap\nProperties\nEnquiries\nMortgage Calc\nSettings\nHelp & Support\nManagement\nRegister\nSign In\nProperties Page\nHttp failure response for http://localhost:8000/properties?limit=8&sort=latest: 0 Unknown ErrorRETRY\nList of Properties\nNEW PROPERTY",
+ "attempts": 2,
+ "usage": {
+  "input": 39501,
+  "output": 2679,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10579
+ }
+}

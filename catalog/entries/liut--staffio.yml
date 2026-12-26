@@ -1,0 +1,73 @@
+schema_version: 1
+id: liut--staffio
+name: Staffio
+description: Employee account and single sign-on server for companies, with staff in LDAP and OAuth2 and CAS logins.
+category: admin-panel
+keywords: [sso, single sign-on, staff directory, employee accounts, login server, company intranet, hr]
+stack: [go, gin, postgresql, ldap]
+app_type: web
+features:
+  - text: LDAP password sign-in, change and email reset
+    evidence: [pkg/web/handle_basic.go]
+  - text: OAuth2 server with OpenID Connect ID tokens
+    evidence: [pkg/web/handle_oauth.go]
+  - text: CAS 1.0 and 2.0 sign-on
+    evidence: [pkg/web/handle_cas.go]
+  - text: Staff, group and OAuth client management
+    evidence: [pkg/web/handle_admin.go]
+  - text: Home page articles and links
+    evidence: [pkg/web/handle_content.go]
+  - text: Weekly report and team JSON API
+    evidence: [pkg/web/handle_weekly.go, pkg/web/handle_team.go]
+  - text: WeChat Work and Feishu sign-in
+    evidence: [pkg/web/handle_third_wechat.go, pkg/web/handle_third_lark.go]
+not_included: [Two-factor authentication, PKCE, CSRF protection, Sign-in rate limiting]
+good_for: Companies running LDAP and PostgreSQL that want one staff login for internal apps
+not_for: Public customer accounts, or production use before security fixes
+data_model: [Staff, Group, Team, Client, Article, Link, Report]
+auth: [email-password, oauth]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 146, loc: 10534, tokens: 122303}
+requires: [go 1.25, debian packages postgresql-client]
+setup: [go mod download, 'cat database/staffio_*.sql | psql "postgres://app:app@localhost/app"']
+build: go build -o staffio .
+run: "./staffio web"
+test: go test ./pkg/models/...
+port: 3000
+open: /login
+env_required: [STAFFIO_HTTP_LISTEN, STAFFIO_BACKEND_DSN, STAFFIO_LDAP_HOSTS, STAFFIO_LDAP_BASE, STAFFIO_LDAP_BIND_DN, STAFFIO_LDAP_PASS, STAFFIO_PASSWORD_SECRET]
+config_files: []
+structure:
+  - {path: pkg/cmd, role: 'Commands: web server, add staff, groups, OAuth clients'}
+  - {path: pkg/web, role: 'HTTP routes, handlers, sessions and tokens'}
+  - {path: pkg/backends, role: 'LDAP and PostgreSQL storage, password reset'}
+  - {path: pkg/models, role: 'Types for staff, OAuth, CAS, OIDC, teams and reports'}
+  - {path: pkg/xrefs/templates, role: HTML page templates}
+  - {path: pkg/settings/config.go, role: Settings read from environment variables}
+  - {path: database, role: 'SQL schema, migrations and LDAP image with schema'}
+  - {path: fe, role: Front-end script and style sources}
+  - {path: htdocs, role: Static files served by the app}
+customize:
+  - {what: 'Page layout, navigation and branding', where: pkg/xrefs/templates/_base.html}
+  - {what: 'Routes and admin, HR and developer group names', where: pkg/web/router.go}
+  - {what: OAuth token lifetimes and grant types, where: pkg/web/server.go}
+  - {what: Settings and their defaults, where: pkg/settings/config.go}
+  - {what: Password reset email and SMTP sending, where: pkg/backends/service_password.go}
+  - {what: Translated messages, where: pkg/web/i18n/locales}
+  - {what: Style sources, where: fe/css/common.styl}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Any signed-in user can add, edit or delete staff via /staff/:uid', /.well-known/jwks publishes the token signing secret, Unset STAFFIO_TOKENGEN_KEY (base64url) means an empty signing key, Feishu sign-in matches accounts by name only, SMTP TLS certificate is not checked, Icon fonts are Git LFS pointers]
+source: https://github.com/liut/staffio
+commit: "015f222593df2ee69fb3604aeb9e31f4453c9c21"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "29da08678a71f367ca0ff279d9966ba3a8e41f5063a08a9ea69e8cb9e1f61cb6"}
+copyright: Copyright (c) 2015-2019 Liut
+stars: 56
+last_upstream_commit: "2026-11-03"
+verification: run
+verified_at: "2026-12-24"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-24"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

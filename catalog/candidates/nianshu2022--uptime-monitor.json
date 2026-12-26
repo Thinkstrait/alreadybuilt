@@ -1,0 +1,127 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "nianshu2022--uptime-monitor",
+  "backing_services": [],
+  "size": {
+   "files": 53,
+   "loc": 5154,
+   "tokens": 103001
+  },
+  "requires": [
+   "node 22",
+   "apt sqlite3"
+  ],
+  "setup": [
+   "npm ci --prefix worker",
+   "npm ci --prefix frontend",
+   "cp frontend/.env.example frontend/.env",
+   "cd worker && npx wrangler d1 execute uptime-db --local --command \"SELECT 1\"",
+   "cat worker/schema.sql",
+   "cd worker && for db in .wrangler/state/v3/d1/*/*.sqlite; do sqlite3 \"$db\" < schema.sql || true; sqlite3 \"$db\" .tables; done"
+  ],
+  "build": null,
+  "run": "npm --prefix worker run dev & npm --prefix frontend run dev",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "WRANGLER_SEND_METRICS"
+  ],
+  "config_files": [
+   {
+    "path": "worker/wrangler.toml",
+    "purpose": "Local Worker configuration with the D1 binding and a test admin password."
+   }
+  ],
+  "source": "https://github.com/nianshu2022/Uptime-Monitor",
+  "commit": "b71b830f4d5fe523a67d1d6fc12af05a78d52434",
+  "main_language": "vue",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5013423e52a7bd779d87de06c857b19ee5ac4190847cbe4e92d13bb8de6a96f1"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 NianShu",
+  "stars": 27,
+  "last_upstream_commit": "2026-08-23",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete uptime monitoring app with a status page and admin panel, and Wrangler can run its Worker and D1 database locally without a Cloudflare account.",
+  "category": "uptime-monitoring",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [
+   "sqlite3"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "WRANGLER_SEND_METRICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "worker/wrangler.toml",
+    "content": "name = \"uptime-worker\"\nmain = \"src/index.ts\"\ncompatibility_date = \"2024-02-08\"\n\n[triggers]\ncrons = [\"* * * * *\"]\n\n[[d1_databases]]\nbinding = \"DB\"\ndatabase_name = \"uptime-db\"\ndatabase_id = \"00000000-0000-0000-0000-000000000000\"\n\n[vars]\nADMIN_API_KEY = \"test\"\nSESSION_TTL_HOURS = \"12\"\n",
+    "purpose": "Local Worker configuration with the D1 binding and a test admin password."
+   }
+  ],
+  "setup": [
+   "npm ci --prefix worker",
+   "npm ci --prefix frontend",
+   "cp frontend/.env.example frontend/.env",
+   "cd worker && npx wrangler d1 execute uptime-db --local --command \"SELECT 1\"",
+   "cat worker/schema.sql",
+   "cd worker && for db in .wrangler/state/v3/d1/*/*.sqlite; do sqlite3 \"$db\" < schema.sql || true; sqlite3 \"$db\" .tables; done"
+  ],
+  "build": null,
+  "run": "npm --prefix worker run dev & npm --prefix frontend run dev",
+  "test": null,
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/",
+  "title": "Uptime Monitor — Status",
+  "elements": 11
+ },
+ "page_text": "Uptime Monitor\n\n实时监控服务运行状态\n\nLIVE\n中文\n\nNO MONITORS CONFIGURED\n\n© 2026 Your Name. All Rights Reserved.\n\nRefresh\nCloudflare Edge\nAdmin",
+ "attempts": 2,
+ "usage": {
+  "input": 28018,
+  "output": 4542,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10145
+ }
+}

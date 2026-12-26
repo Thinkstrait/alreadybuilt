@@ -1,0 +1,103 @@
+{
+ "category": "file-sharing",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "divyviradiya2--ethertransfer",
+  "backing_services": [],
+  "size": {
+   "files": 64,
+   "loc": 13201,
+   "tokens": 223998
+  },
+  "requires": [
+   "dotnet sdk 10.0",
+   "apt fonts-dejavu-core libfontconfig1",
+   "apt libice6 libsm6 libx11-6 libxcursor1",
+   "apt libxext6 libxi6 libxrandr2"
+  ],
+  "setup": [
+   "dotnet restore"
+  ],
+  "build": "dotnet build --no-restore",
+  "run": "dotnet run --project EtherTransfer.UI --no-build",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/divyviradiya2/ethertransfer",
+  "commit": "d25f9c988694a1ee44656ec6380931230561de3e",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "83a447dd1ec7e2802afa0d1f0dfcfd4e944a50a17de6ba909e45a19bf3d15e49"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 EtherTransfer Contributors",
+  "stars": 103,
+  "last_upstream_commit": "2026-08-24",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Avalonia desktop app for file transfer that runs on Linux; transferring needs a second peer, but the window opens without one.",
+  "category": "file-sharing",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [
+   "libx11-6",
+   "libice6",
+   "libsm6",
+   "libfontconfig1",
+   "libxext6",
+   "libxrandr2",
+   "libxi6",
+   "libxcursor1",
+   "fonts-dejavu-core"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "dotnet restore"
+  ],
+  "build": "dotnet build --no-restore",
+  "run": "dotnet run --project EtherTransfer.UI --no-build",
+  "test": "dotnet test --no-build",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"EtherTransfer\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 15635,
+  "output": 1115,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04242
+ }
+}

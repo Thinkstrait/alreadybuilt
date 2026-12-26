@@ -1,0 +1,73 @@
+schema_version: 1
+id: vishalrmahajan--nivala-food-ordering-website
+name: Nivala
+description: Food ordering site with an admin dashboard for a single seller of Indian regional dishes.
+category: restaurant
+keywords: [food ordering, meal delivery, tiffin, home food, restaurant]
+stack: [javascript, react, express, mongodb]
+app_type: web
+features:
+  - text: Customer email sign-up and login
+    evidence: [Backend/controllers/userController.js]
+  - text: Menu by Indian state and a saved cart
+    evidence: [Frontend/src/pages/Home/Home.jsx, Backend/controllers/CartController.js]
+  - text: Percent or fixed promo codes
+    evidence: [Frontend/src/pages/Cart/Cart.jsx]
+  - text: Checkout with address and mock payment
+    evidence: [Frontend/src/pages/PlaceOrder/PlaceOrder.jsx]
+  - text: Admin adds, lists, deletes dishes
+    evidence: [Backend/controllers/foodController.js]
+  - text: Admin sets order status
+    evidence: [Admin/src/pages/Orders/Orders.jsx]
+  - text: Admin manages promo codes
+    evidence: [Backend/controllers/promoController.js]
+not_included: [Real online payments, Dish search, Dish editing, Password reset]
+good_for: A single kitchen taking meal orders online
+not_for: Multi-vendor marketplaces
+data_model: [user, food, order, Promo]
+auth: [email-password]
+external_services: []
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 80, loc: 4332, tokens: 43946}
+requires: [node 22]
+setup: [npm ci --prefix Backend, npm ci --prefix Frontend, npm ci --prefix Admin, mkdir -p Backend/uploads]
+build: null
+run: (cd Backend && node server.js) & cd Admin && npm run dev -- --port 5174
+test: null
+port: 5174
+open: /
+env_required: [DB_URI, JWT_SECRET]
+config_files:
+  - {path: Frontend/.env, purpose: 'Tells the customer frontend where the backend API is, as the README describes.'}
+  - {path: Admin/.env, purpose: 'Tells the admin dashboard where the backend API is, as the README describes.'}
+structure:
+  - {path: Backend/server.js, role: API entry point}
+  - {path: Backend/controllers, role: 'Request logic for users, dishes, cart, orders, promos'}
+  - {path: Backend/models, role: Database schemas}
+  - {path: Backend/routes, role: API routes}
+  - {path: Frontend/src/pages, role: Customer pages}
+  - {path: Frontend/src/components, role: Customer interface parts}
+  - {path: Frontend/src/context/StoreContext.jsx, role: 'Cart, menu and session state'}
+  - {path: Admin/src/pages, role: Admin dashboard screens}
+customize:
+  - {what: Allowed site origin and API port, where: Backend/server.js}
+  - {what: Storefront menu categories and images, where: Frontend/src/assets/assets.js}
+  - {what: Category options for new dishes, where: Admin/src/pages/Add/Add.jsx}
+  - {what: 'Footer contacts, cities and disclaimer', where: Frontend/src/components/Footer/Footer.jsx}
+  - {what: Mock payment step, where: Frontend/src/components/PaymentGateway/PaymentGateway.jsx}
+  - {what: Offer banners, where: Frontend/src/components/Coupon/Coupon.jsx}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., CORS allows only the author's domain, 'Admin APIs, including the order list, need no login', Order amount is trusted from the browser, Expired or inactive promo codes still apply, 'To make an admin, set role to admin in the database', My Orders page requests in a loop, "3 packages have critical vulnerabilities"]
+source: https://github.com/VishalRMahajan/Nivala-Food-Ordering-Website
+commit: "81bb37c1f26776de508ada3b9f35f2a5d26881a1"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: aaf7db4cc08b85356c1b250e2dcfebcadd61e9e8c653843a8dabc0ef5e59492d}
+copyright: Copyright (c) 2024 Vishal Mahajan
+stars: 24
+last_upstream_commit: "2025-04-07"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

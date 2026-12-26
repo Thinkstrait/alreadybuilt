@@ -1,0 +1,120 @@
+{
+ "category": "kanban",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "huntly-digital--plandillo",
+  "backing_services": [],
+  "size": {
+   "files": 252,
+   "loc": 42402,
+   "tokens": 702908
+  },
+  "requires": [
+   "go 1.27",
+   "node 22"
+  ],
+  "setup": [
+   "go mod download",
+   "npm --prefix web install --no-package-lock",
+   "mkdir -p data/backups"
+  ],
+  "build": "npm --prefix web run build && go build -o bin/plandillo ./cmd/plandillo",
+  "run": "./bin/plandillo",
+  "test": null,
+  "port": 7777,
+  "open": "/",
+  "env_required": [
+   "PLANDILLO_DB",
+   "PLANDILLO_BACKUP_DIR",
+   "PLANDILLO_UPDATE_CHECK"
+  ],
+  "config_files": [],
+  "source": "https://github.com/huntly-digital/plandillo",
+  "commit": "05c591b4bf624e184445bdfb7f5917de47fc2a85",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1a6d69408ee0b39b514b0e15e3f50e0003aaca2d45c52f434b355387034adce5"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Jykitro",
+  "stars": 28,
+  "last_upstream_commit": "2026-12-26",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted task board with a web UI and MCP server that runs locally on SQLite without any account.",
+  "category": "kanban",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "PLANDILLO_DB",
+    "value": "./data/plandillo.db"
+   },
+   {
+    "name": "PLANDILLO_BACKUP_DIR",
+    "value": "./data/backups"
+   },
+   {
+    "name": "PLANDILLO_UPDATE_CHECK",
+    "value": "off"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "npm --prefix web install --no-package-lock",
+   "mkdir -p data/backups"
+  ],
+  "build": "npm --prefix web run build && go build -o bin/plandillo ./cmd/plandillo",
+  "run": "./bin/plandillo",
+  "test": "go test ./...",
+  "example": null,
+  "port": 7777,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:7777",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:7777/personal",
+  "title": "Today · Plandillo",
+  "elements": 12
+ },
+ "page_text": "English\nYou\nWorkspace\nProject\nAssistant\nWhat should we call you?\n\nYour name appears next to tasks, notes and history, so you can tell your actions from the assistant’s.\n\nYour name\nContinue\nPersonal\nWorkspace\nGeneral\nToday\nNeeds attention\nIntegrations\nProjects\nFirst project\nYour name\nlocal\n\nThis is how the workspace will look in the sidebar.",
+ "attempts": 1,
+ "usage": {
+  "input": 27803,
+  "output": 1565,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07126
+ }
+}

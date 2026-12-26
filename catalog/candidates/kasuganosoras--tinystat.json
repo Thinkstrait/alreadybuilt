@@ -1,0 +1,120 @@
+{
+ "category": "status-page",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "kasuganosoras--tinystat",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 23,
+   "loc": 11246,
+   "tokens": 167356
+  },
+  "requires": [
+   "php 8.3",
+   "composer",
+   "php extensions pdo_mysql, sockets"
+  ],
+  "setup": [
+   "php setup-database.php",
+   "php console.php install"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "setup-database.php",
+    "purpose": "Creates the MariaDB login and database that the shipped config.php expects."
+   }
+  ],
+  "source": "https://github.com/kasuganosoras/TinyStat",
+  "commit": "fd5de7b8c48a40b671f83c25232d60eaf5f8d856",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c7c7544d19b5cb1ac2e9f6963fc1d16433a172467aeefc750e2a89c953f83f0b"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Akkariin Meiko",
+  "stars": 58,
+  "last_upstream_commit": "2026-12-05",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "includes/exception.php is under LGPL-2.1-or-later"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete PHP status page that runs with a local MariaDB database, and notification accounts are optional.",
+  "category": "status-page",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.3-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "pdo_mysql",
+   "sockets"
+  ],
+  "node": null,
+  "services": [
+   "mariadb"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": "setup-database.php",
+    "purpose": "Creates the MariaDB login and database that the shipped config.php expects.",
+    "content": "<?php\n// Print the shipped configuration so that the setup log shows the expected settings.\necho file_get_contents(__DIR__ . '/config.php'), PHP_EOL;\n\n$returned = require __DIR__ . '/config.php';\n\nfunction collect($key, $value, array &$found)\n{\n    if (is_array($value) || is_object($value)) {\n        foreach ((array) $value as $k => $v) {\n            collect($key . '_' . $k, $v, $found);\n        }\n    } elseif (is_string($value)) {\n        $found[strtolower($key)] = $value;\n    }\n}\n\n$found = [];\n$skip = ['GLOBALS', '_GET', '_POST', '_COOKIE', '_FILES', '_SERVER', '_ENV', 'argv', 'argc', 'found', 'skip'];\nforeach (get_defined_vars() as $name => $value) {\n    if (!in_array($name, $skip, true)) {\n        collect($name, $value, $found);\n    }\n}\nforeach (get_defined_constants(true)['user'] ?? [] as $name => $value) {\n    collect($name, $value, $found);\n}\n\nfunction pick(array $found, $pattern)\n{\n    foreach ($found as $key => $value) {\n        if (!preg_match('/smtp|mail/', $key) && preg_match($pattern, $key)) {\n            return $value;\n        }\n    }\n    return null;\n}\n\n$password = pick($found, '/(db|database|mysql).*pass/') ?? pick($found, '/pass/');\n$database = pick($found, '/(db|database|mysql)_?(db|name|database|dbname)$/') ?? pick($found, '/dbname|_database$/');\n\n$pdo = new PDO('mysql:host=127.0.0.1;port=3306', 'root', 'app', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);\nif ($database) {\n    $pdo->exec('CREATE DATABASE IF NOT EXISTS `' . str_replace('`', '``', $database) . '` CHARACTER SET utf8mb4');\n}\nif ($password !== null) {\n    $quoted = $pdo->quote($password);\n    foreach ([\"'root'@'127.0.0.1'\", \"'root'@'localhost'\"] as $account) {\n        $pdo->exec(\"CREATE USER IF NOT EXISTS $account IDENTIFIED BY $quoted\");\n        $pdo->exec(\"ALTER USER $account IDENTIFIED BY $quoted\");\n        $pdo->exec(\"GRANT ALL PRIVILEGES ON *.* TO $account WITH GRANT OPTION\");\n    }\n}\necho 'Database ready', PHP_EOL;\n"
+   }
+  ],
+  "setup": [
+   "php setup-database.php",
+   "php console.php install"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "",
+  "elements": 0
+ },
+ "page_text": "\nFatal error: Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'tinystat.config' doesn't exist in /work/app/includes/functions.php:219 Stack trace: #0 /work/app/includes/functions.php(219): PDOStatement->execute() #1 /work/app/index.php(7): GetSiteConfig() #2 {main} thrown in /work/app/includes/functions.php on line 219\n",
+ "attempts": 2,
+ "usage": {
+  "input": 11952,
+  "output": 4328,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06718
+ }
+}

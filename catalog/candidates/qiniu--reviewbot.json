@@ -1,0 +1,86 @@
+{
+ "category": "code-review",
+ "app_type": "bot",
+ "fields": {
+  "schema_version": 1,
+  "id": "qiniu--reviewbot",
+  "backing_services": [],
+  "size": {
+   "files": 63,
+   "loc": 11211,
+   "tokens": 135294
+  },
+  "requires": [
+   "go 1.23"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o reviewbot .",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/qiniu/reviewbot",
+  "commit": "7cfd8da8f29eb8c78649f62e9f839180a9f49efa",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "2a6413929b4b0a9d8fd643e401e3b27809649ad7ea11946d32f80c11542dacd4"
+   }
+  ],
+  "copyright": "Copyright 2023 Qiniu Cloud (qiniu.com)",
+  "stars": 107,
+  "last_upstream_commit": "2025-06-30",
+  "verification": "build",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 5,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/proxy-addr GHSA-jqcg-44mw-7w3h, npm/shell-quote GHSA-w7jw-789q-3m8p, npm/websocket-driver GHSA-v36f-rjg3-3v46"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Reviewbot is a complete self-hosted webhook service for code review; it needs GitHub or GitLab credentials to start and review, so it is checked by building and testing.",
+  "category": "code-review",
+  "app_type": "bot",
+  "verify": "build",
+  "image": "golang:1.23-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o reviewbot .",
+  "run": null,
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 19841,
+  "output": 600,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04568
+ }
+}

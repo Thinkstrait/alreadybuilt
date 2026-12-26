@@ -1,0 +1,136 @@
+{
+ "category": "learning-lms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "agorafoundation--agora",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 208,
+   "loc": 28383,
+   "tokens": 458260
+  },
+  "requires": [
+   "node 20",
+   "apt postgresql-client"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "npm install",
+   "chmod 600 .pgpass",
+   "psql -h localhost -U app -d app -f server/db/createDatabase.sql"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "port": 4200,
+  "open": "/",
+  "env_required": [
+   "PGPASSFILE"
+  ],
+  "config_files": [
+   {
+    "path": ".pgpass",
+    "purpose": "Database passwords for psql while the schema script switches from the admin user to the agora user."
+   }
+  ],
+  "source": "https://github.com/agorafoundation/agora",
+  "commit": "90f7f9c217cf1d5dc9d27f5695cd65b61a4c4759",
+  "main_language": "javascript",
+  "license": "BSD-3-Clause",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "44183984e995fd4170d9fe742d99c55a19578a27dd5bcca45551959a2ffc7258"
+   }
+  ],
+  "copyright": "Copyright (c) 2021-2024, Brian Gormanly",
+  "stars": 97,
+  "last_upstream_commit": "2025-07-22",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from use.fontawesome.com, fonts.googleapis.com, cdn.jsdelivr.net, cdn.quilljs.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Express and PostgreSQL research and learning web application, and the AI, Stripe, email and Google integrations are optional.",
+  "category": "learning-lms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:20-bookworm",
+  "packages": [
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "PGPASSFILE",
+    "value": ".pgpass"
+   }
+  ],
+  "config_files": [
+   {
+    "path": ".pgpass",
+    "content": "localhost:5432:*:app:app\nlocalhost:5432:*:agora:agora\n",
+    "purpose": "Database passwords for psql while the schema script switches from the admin user to the agora user."
+   }
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "npm install",
+   "chmod 600 .pgpass",
+   "psql -h localhost -U app -d app -f server/db/createDatabase.sql"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "example": null,
+  "port": 4200,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4200",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "use.fontawesome.com",
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net",
+   "cdn.quilljs.com",
+   "www.googletagmanager.com",
+   "cdnjs.cloudflare.com"
+  ],
+  "blocked_scripts": 8,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4200/",
+  "title": "Agora - Research, Learn and Collaborate",
+  "elements": 15
+ },
+ "page_text": " Menu\nSIGN IN\nDASHBOARD\nABOUT\nAgora\n\n\n\nAgora is an open, free, AI Augmented cloud based platform you can use to take notes, research and learn. A free digital space that resets our expectations regarding cloud data ownership and privacy\n\n\nGet Started\n\n\nAgora for your notes\n\n\nNotetaking, researching and learning,\nFor everyone.\nPrivacy guaranteed.\n\n\nAgora creates a secure, private, online environment focused on protecting privacy and ownership of data within the system with infrastructure and data that will be managed and protected by the Agora Foundation.\nCreate your account Today!\nAgora\n\nAn open, collaborative and forever free environment where we can conduct our learning, research our ideas, and remember all the lessons we learn, forever. An environment that is not owned by an academic institution or corporation but by everyone. Guided only by virtue and principles.\n\nSocial Media\nCopyright © Agora 2023",
+ "attempts": 1,
+ "usage": {
+  "input": 17157,
+  "output": 1649,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0508
+ }
+}

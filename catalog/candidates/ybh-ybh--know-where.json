@@ -1,0 +1,129 @@
+{
+ "category": "discord-telegram-bot",
+ "app_type": "bot",
+ "fields": {
+  "schema_version": 1,
+  "id": "ybh-ybh--know-where",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 54,
+   "loc": 25501,
+   "tokens": 426815
+  },
+  "requires": [
+   "python 3.12",
+   "apt ffmpeg"
+  ],
+  "setup": [
+   "python -m pip install --user uv",
+   "python -m uv sync --frozen --all-groups --extra local-asr",
+   ".venv/bin/knowwhere migrate-and-health"
+  ],
+  "build": ".venv/bin/mypy src/knowwhere",
+  "run": null,
+  "test": ".venv/bin/pytest",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "KW_DATABASE_URL",
+   "KW_FEISHU_APP_ID",
+   "KW_FEISHU_APP_SECRET",
+   "KW_LLM_API_KEY",
+   "KW_LLM_BASE_URL",
+   "KW_LLM_MODEL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ybh-ybh/know-where",
+  "commit": "e8de34895c2bb6bdf90e87c621f341eb6210d008",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 90,
+  "last_upstream_commit": "2026-11-02",
+  "verification": "build",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/certifi GHSA-6q48-6c7w-9gw2"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted Feishu bot that archives links, but its gateway needs real Feishu credentials, so it is only installed, migrated and type checked.",
+  "category": "discord-telegram-bot",
+  "app_type": "bot",
+  "verify": "build",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "ffmpeg"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "KW_DATABASE_URL",
+    "value": "postgresql+psycopg://app:app@localhost:5432/app"
+   },
+   {
+    "name": "KW_FEISHU_APP_ID",
+    "value": "test"
+   },
+   {
+    "name": "KW_FEISHU_APP_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "KW_LLM_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "KW_LLM_BASE_URL",
+    "value": "http://localhost:9999/v1"
+   },
+   {
+    "name": "KW_LLM_MODEL",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m pip install --user uv",
+   "python -m uv sync --frozen --all-groups --extra local-asr",
+   ".venv/bin/knowwhere migrate-and-health"
+  ],
+  "build": ".venv/bin/mypy src/knowwhere",
+  "run": ".venv/bin/knowwhere gateway",
+  "test": ".venv/bin/pytest",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 37052,
+  "output": 2940,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10351
+ }
+}
