@@ -17,6 +17,8 @@ If you want your project removed from the catalog, see [REMOVAL.md](REMOVAL.md).
 
 Bug reports are welcome as issues.
 
+New here? The [handover](docs/HANDOVER.md) says where the project stands and what to do next.
+
 Contributions of code are accepted under [Apache-2.0](LICENSE).
 
 Run the checks before a pull request:
