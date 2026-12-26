@@ -48,6 +48,12 @@ else {
 rmSync(plugin, { recursive: true, force: true });
 cpSync(dist, plugin, { recursive: true });
 
+// The variant with a cheaper model for reading (D33) has its own skills. Server, catalog and manifest are the same files.
+const reader = join(repo, "plugin-reader");
+rmSync(join(reader, "server"), { recursive: true, force: true });
+cpSync(dist, join(reader, "server"), { recursive: true });
+cpSync(join(repo, "plugin", ".claude-plugin"), join(reader, ".claude-plugin"), { recursive: true });
+
 // The plugin that people install from this repository is the same one, but gets its server from npm. It is in git, so commit it after a change.
 const published = join(repo, "plugins", "alreadybuilt");
 const { packages: [npm] } = JSON.parse(readFileSync(join(root, "server.json"), "utf8"));
@@ -57,4 +63,4 @@ rmSync(published, { recursive: true, force: true });
 cpSync(join(repo, "plugin", "skills"), join(published, "skills"), { recursive: true });
 mkdirSync(join(published, ".claude-plugin"));
 writeFileSync(join(published, ".claude-plugin", "plugin.json"), `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`Built ${dist} and ${plugin}`);
+console.log(`Built ${dist}, ${plugin} and ${reader}`);

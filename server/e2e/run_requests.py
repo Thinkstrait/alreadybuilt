@@ -5,7 +5,7 @@
     run_requests.py check OUT            builds and starts what was made, in containers without any login
 
 NAME is a request from requests.json. With +upfront, as in timer+upfront, Claude Code loads the tools at the start instead of
-through tool search.
+through tool search. With +reader it uses plugin-reader/, in which a cheaper model reads the copied project.
 
 Two steps, because the applications are code from strangers: Claude may only read and write files, and the code runs only
 in the second step, where there is no secret. The prompts are not benchmark tasks.
@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REQUESTS = {request["name"]: request for request in json.loads((Path(__file__).parent / "requests.json").read_text())}
 FILE_TOOLS = "Read,Edit,Write,Glob,Grep,Skill,ToolSearch"
-KEPT = ("searched", "selected_app", "total_tokens", "input", "output", "cache_read", "cache_write", "cost_usd", "turns",
+KEPT = ("searched", "selected_app", "total_tokens", "input", "output", "cache_read", "cache_write", "tokens_by_model", "cost_usd", "turns",
         "tool_calls", "duration_s")
 EXTRA = os.environ.get("E2E_DOCKER_ARGS", "").split()  # for a proxy
 
@@ -38,7 +38,8 @@ def upfront_plugin(folder):
 
 
 def ask(out, name):
-    request, plugin = REQUESTS[name.removesuffix("+upfront")], ROOT / "plugin"
+    request = REQUESTS[name.split("+")[0]]
+    plugin = ROOT / ("plugin-reader" if name.endswith("+reader") else "plugin")
     if name.endswith("+upfront"):
         plugin = upfront_plugin(out / f"{name}-plugin")
     prompt = out / f"{name}.md"
@@ -125,7 +126,7 @@ def check_none(app):
 
 def check_one(folder):
     name, work = folder.name, folder / "work"
-    request = REQUESTS[name.removesuffix("+upfront")]
+    request = REQUESTS[name.split("+")[0]]
     row = json.loads((folder / "row.json").read_text())
     copies = [path.parent for path in work.rglob("ATTRIBUTION.md") if "node_modules" not in path.parts]
     marker = {"extension": "manifest.json", "none": "index.html"}.get(request["name"], "ATTRIBUTION.md")

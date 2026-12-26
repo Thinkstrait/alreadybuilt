@@ -97,6 +97,9 @@ jobs:
           npm install --global --silent --no-audit --no-fund @anthropic-ai/claude-code@2.1.358
           npm run pack
           node e2e/npx-install.mjs
+      - name: The lighter reader runs on the cheaper model (no login needed)
+        if: runner.os == 'Linux'
+        run: node e2e/check_reader.mjs
 
   # The plugin and package as a user gets them, with the trial cards as the catalog.
   server-e2e:
