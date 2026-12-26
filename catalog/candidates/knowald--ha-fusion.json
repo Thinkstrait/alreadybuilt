@@ -1,0 +1,121 @@
+{
+ "category": "home-automation",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "knowald--ha-fusion",
+  "backing_services": [],
+  "size": {
+   "files": 238,
+   "loc": 34934,
+   "tokens": 363458
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx --yes pnpm@11 install --frozen-lockfile"
+  ],
+  "build": "npm run build",
+  "run": "node server.js",
+  "test": "npm test",
+  "port": 5050,
+  "open": "/",
+  "env_required": [
+   "HASS_URL",
+   "PORT"
+  ],
+  "config_files": [
+   {
+    "path": "data/configuration.yaml",
+    "purpose": "Placeholder access token so the dashboard does not redirect to the Home Assistant login."
+   }
+  ],
+  "source": "https://github.com/knowald/ha-fusion",
+  "commit": "77aafeda39c003f7e4f0fb3706fe90707bde63d0",
+  "main_language": "svelte",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b56e278f118a2288afd698c48ba472c9fd0da67129e1f5d4dda9241ca4b01bfd"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Mattias Persson",
+  "stars": 95,
+  "last_upstream_commit": "2026-11-11",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/maplibre-gl GHSA-jrc7-96c5-q579, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Home Assistant dashboard web app that starts without Home Assistant, which is only needed for live data.",
+  "category": "home-automation",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "HASS_URL",
+    "value": "http://localhost:8123"
+   },
+   {
+    "name": "PORT",
+    "value": "5050"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "data/configuration.yaml",
+    "content": "token: test\n",
+    "purpose": "Placeholder access token so the dashboard does not redirect to the Home Assistant login."
+   }
+  ],
+  "setup": [
+   "npx --yes pnpm@11 install --frozen-lockfile"
+  ],
+  "build": "npm run build",
+  "run": "node server.js",
+  "test": "npm test",
+  "example": null,
+  "port": 5050,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5050",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5050/",
+  "title": "FUSION",
+  "elements": 2
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 57271,
+  "output": 4174,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15628
+ }
+}

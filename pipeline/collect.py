@@ -490,6 +490,8 @@ def stage_finish(state, catalog=None):
         if key in lines and json.loads(lines[key])["code"] == "removed":  # by remove.py, while this collection was running
             continue
         found = state.get(key, "found")
+        if key in lines and json.loads(lines[key]).get("stage") == "describe" and json.loads(lines[key])["commit"] == (state.get(key, "static") or {}).get("commit"):
+            continue  # its card was refused after an earlier part of this collection
         if decision := state.rejection(key):
             stage, code, detail = decision
             (candidates / f"{key}.json").unlink(missing_ok=True)  # from an earlier round

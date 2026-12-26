@@ -38,8 +38,7 @@ VERIFIER = "claude-opus-5-6"
 MARK = re.compile(r"-[0-9a-f]{12}\b")
 MIN_NOTICED = 0.9  # of the false statements in a sample
 MIN_SAMPLE = 30
-CORRECTIONS = 2  # rounds after an audit (6.7)
-RULE_FIXES = 3  # answers in a row that may break a rule of validate.py
+RULE_FIXES = 5  # answers in a row that may break a rule of validate.py
 LAST_WORD = "This is the last correction. Now follow the auditor, also where you disagree."
 TIMEOUT = 1800
 WORKERS = 8
@@ -58,12 +57,13 @@ class Method:
     view: dict = field(default_factory=dict)  # limits of CodeView
     chooser: str | None = None  # picks the files of a large repository, None for the model that asks
     delete_first: int = 0  # up to this many unconfirmed statements are deleted at once instead of being corrected
+    corrections: int = 2  # rounds after an audit
     looks: int = 2  # how often an auditor that cannot tell gets more code
     short_audits: bool = False  # the auditor sees no README, which is no proof anyway, and a repeated audit only a third of the code
 
 
 METHODS = {"full": Method("claude-fable-5-2"),
-           "light": Method("claude-sonnet-5-6", {"budget": 100_000, "listing": 20_000}, "claude-sonnet-5-6", 3, 1, True)}
+           "light": Method("claude-sonnet-5-6", {"budget": 100_000, "listing": 20_000}, "claude-sonnet-5-6", 3, 3, 1, True)}
 FULL = METHODS["full"]
 
 
@@ -306,7 +306,7 @@ def describe(steps, candidate, view, writer, verifier, method=FULL):
 
     entry, refusal = write("write", [], "high")
     result = {"claims": 0, "first_round": {}, "rounds": 0}
-    for number in range(CORRECTIONS + 1):
+    for number in range(method.corrections + 1):
         if refusal:
             return {**result, **refusal}
         # The note about servers is written by this program from facts, so it needs no audit.
@@ -326,11 +326,11 @@ def describe(steps, candidate, view, writer, verifier, method=FULL):
             return {**result, "removed": 0, "card": entry}
         if len(wrong) <= method.delete_first and "card" in (shorter := without(entry, wrong, own, view, categories)):
             return {**result, "objections": objections(stated, wrong), **shorter}
-        if number < CORRECTIONS:
+        if number < method.corrections:
             complaints = [f"{place}: \"{stated[place]}\" is {row['verdict']}. {row['reason']}" for place, row in wrong.items()]
             about = " ".join(complaints)
             files = [key for key in view.source if key in about]
-            entry, refusal = write(f"correct-{number + 1}", ["Rewrite or delete these statements, which an auditor did not confirm.", *complaints, LAST_WORD if number else
+            entry, refusal = write(f"correct-{number + 1}", ["Rewrite or delete these statements, which an auditor did not confirm.", *complaints, LAST_WORD if number + 1 == method.corrections else
                                                              "If the code proves the auditor wrong, make the statement clearer instead."], "medium", files)
     return {**result, "objections": objections(stated, wrong), **without(entry, wrong, own, view, categories)}
 
@@ -349,7 +349,7 @@ def without(entry, wrong, own, view, categories):
         entry[name] = [item for index, item in enumerate(entry[name]) if index not in bad]
     left = problems(entry, view, categories) if not fixed else [f"{place} is not confirmed" for place in fixed]
     if left:
-        return collect.rejected("card_failed", f"not confirmed after {CORRECTIONS} corrections: {'; '.join(left)[:200]}")
+        return collect.rejected("card_failed", f"not confirmed after the corrections: {'; '.join(left)[:200]}")
     return {"removed": len(wrong), "card": entry}
 
 
