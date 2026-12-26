@@ -1,0 +1,101 @@
+{
+ "category": "backup-sync",
+ "app_type": "other",
+ "fields": {
+  "schema_version": 1,
+  "id": "jaedle--mirror-to-gitea",
+  "backing_services": [],
+  "size": {
+   "files": 10,
+   "loc": 1222,
+   "tokens": 16137
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": null,
+  "test": "npm test",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "GITHUB_USERNAME",
+   "GITEA_URL",
+   "GITEA_TOKEN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/jaedle/mirror-to-gitea",
+  "commit": "68a71c8eddc951877861e79797efef162a59e238",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cdd476ffed35ea5fd728ca46a94690e5e20771e55baab3abd99208c832aac833"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Dennis Wielepsky",
+  "stars": 229,
+  "last_upstream_commit": "2026-07-16",
+  "verification": "build",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete mirroring service, but each run needs GitHub and a Gitea server and it offers no help or offline mode, so only the build and tests are checked.",
+  "category": "backup-sync",
+  "app_type": "other",
+  "verify": "build",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "GITHUB_USERNAME",
+    "value": "test"
+   },
+   {
+    "name": "GITEA_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "GITEA_TOKEN",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "node src/index.mjs",
+  "test": "npm test",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 22756,
+  "output": 2304,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06855
+ }
+}

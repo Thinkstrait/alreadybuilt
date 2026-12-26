@@ -1,0 +1,96 @@
+{
+ "category": "backup-sync",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "cbrgm--gopodder",
+  "backing_services": [],
+  "size": {
+   "files": 45,
+   "loc": 13085,
+   "tokens": 177674
+  },
+  "requires": [
+   "go 1.27"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/gopodder ./cmd/gopodder",
+  "run": "bin/gopodder serve",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/cbrgm/gopodder",
+  "commit": "40b5b006af3394270597038851391a1ac85a0f08",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "233d2813ce8a34aa4037037946b5d09d9b73d2e9eb899a6e0d6cf1c14bc3464d"
+   }
+  ],
+  "copyright": "Copyright 2024 Chris Bargmann",
+  "stars": 75,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted podcast sync server with a web UI that runs on embedded SQLite without any external account.",
+  "category": "backup-sync",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/gopodder ./cmd/gopodder",
+  "run": "bin/gopodder serve",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/setup",
+  "title": "goPodder",
+  "elements": 4
+ },
+ "page_text": "🎧 goPodder\nWelcome to goPodder\n\nYour sync server is ready. Create an admin account to manage this instance.\n\nUsername \nPassword \nConfirm \n Get Started\n\nNext: go to Sync Logins, create one, then enter that username and password in your podcast app.",
+ "attempts": 1,
+ "usage": {
+  "input": 24079,
+  "output": 890,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05706
+ }
+}

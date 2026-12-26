@@ -1,0 +1,129 @@
+{
+ "category": "database-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "mukul975--mysql-mcp-server",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 2,
+   "loc": 7346,
+   "tokens": 103559
+  },
+  "requires": [
+   "python 3.13"
+  ],
+  "setup": [
+   "pip install -r requirements.txt \"mcp[cli]<2\""
+  ],
+  "build": null,
+  "run": "python mysql_server.py --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "MYSQL_HOST",
+   "MYSQL_PORT",
+   "MYSQL_USER",
+   "MYSQL_PASSWORD",
+   "MYSQL_DATABASE"
+  ],
+  "config_files": [
+   {
+    "path": "mcp_client_example.py",
+    "purpose": "Small MCP client that starts the server over stdio, lists its tools and lists the database tables."
+   }
+  ],
+  "source": "https://github.com/mukul975/mysql-mcp-server",
+  "commit": "dd8f4da3c39bb458e41c5818c606b3ba977b788a",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "758c53851aec82006d2dc98e2dbd1606a1f995ad511e2c458451942b14535d52"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 mukul975",
+  "stars": 22,
+  "last_upstream_commit": "2026-03-15",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server that MCP clients can use, and it needs only a MySQL server, which is available.",
+  "category": "database-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.13-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mysql"
+  ],
+  "env": [
+   {
+    "name": "MYSQL_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "MYSQL_PORT",
+    "value": "3306"
+   },
+   {
+    "name": "MYSQL_USER",
+    "value": "app"
+   },
+   {
+    "name": "MYSQL_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "MYSQL_DATABASE",
+    "value": "app"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "mcp_client_example.py",
+    "purpose": "Small MCP client that starts the server over stdio, lists its tools and lists the database tables.",
+    "content": "import asyncio\nimport os\nimport sys\n\nfrom mcp import ClientSession, StdioServerParameters\nfrom mcp.client.stdio import stdio_client\n\n\nasync def main():\n    server = StdioServerParameters(command=sys.executable, args=[\"mysql_server.py\"], env=dict(os.environ))\n    async with stdio_client(server) as (read, write):\n        async with ClientSession(read, write) as session:\n            await session.initialize()\n            names = [tool.name for tool in (await session.list_tools()).tools]\n            print(f\"{len(names)} tools:\", \", \".join(names))\n            if \"list_mysql_tables\" in names:\n                result = await session.call_tool(\"list_mysql_tables\", {})\n                for item in result.content:\n                    print(item.text)\n                if result.isError:\n                    sys.exit(1)\n\n\nasyncio.run(main())\n"
+   }
+  ],
+  "setup": [
+   "pip install -r requirements.txt \"mcp[cli]<2\""
+  ],
+  "build": null,
+  "run": "python mysql_server.py --help",
+  "test": null,
+  "example": "python mcp_client_example.py",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "\nMySQL MCP Server\n\nEnvironment Variables:\n  MYSQL_HOST        MySQL host (default: localhost)\n  MYSQL_PORT        MySQL port (default: 3306)  \n  MYSQL_USER        MySQL username (default: root)\n  MYSQL_PASSWORD    MySQL password (default: empty)\n  MYSQL_DATABASE    MySQL database name (default: empty)\n\nUsage:\n  python mysql_server.py                    # Run with stdio transport\n  python mysql_server.py --transport sse    # Run with SSE transport\n\n",
+  "example_output": "ow_create_database, describe_table, show_triggers, show_events, show_function_status, show_procedure_status, show_binary_logs, show_master_status, show_slave_status, show_character_sets, show_collations, show_table_types, show_open_tables, show_session_variables, show_global_variables, explain_table, show_table_indexes, show_grants_for_user, list_events, create_event, drop_event, alter_event, list_partitions, add_partition, drop_partition, create_role, drop_role, grant_role_to_user, revoke_role_from_user, show_roles, create_user_with_ssl, create_stored_procedure, drop_stored_procedure, list_stored_procedures, create_function, drop_stored_function, analyze_index_usage, identify_redundant_indexes, rebuild_table_indexes, mysql_show_user_tables, mysql_show_table_engines, mysql_show_table_partitions, mysql_show_table_constraints, mysql_show_foreign_keys, mysql_show_check_constraints, mysql_show_table_triggers, mysql_show_procedure_params, mysql_show_function_params, mysql_show_events, mysql_show_processlist, mysql_show_status_variables, mysql_show_variables, mysql_show_tables_information, mysql_show_engines_status, mysql_show_memory_status, mysql_show_replication_status, mysql_show_error_log, mysql_show_variables_status, mysql_show_schemas, mysql_show_slow_log, mysql_query_cache_analysis, mysql_innodb_buffer_pool_analysis, mysql_innodb_lock_waits, mysql_table_compression_analysis, mysql_connection_thread_analysis, mysql_query_digest_analysis, mysql_partition_performance_analysis, mysql_foreign_key_dependency_analysis, mysql_table_space_analysis, mysql_innodb_metrics_deep_analysis, mysql_performance_schema_setup_analysis, mysql_memory_usage_by_thread, mysql_index_usage_effectiveness, mysql_temp_table_analysis, mysql_ssl_connection_analysis, mysql_charset_collation_analysis, mysql_replication_lag_analysis, mysql_query_optimizer_analysis, mysql_comprehensive_health_check, mysql_buffer_pool_hit_ratio, mysql_temp_table_usage, mysql_query_cache_performance, mysql_deadlock_analysis, mysql_io_statistics_analysis, mysql_memory_usage_breakdown, mysql_plugin_and_components_status, mysql_ssl_encryption_status, mysql_binary_log_analysis, mysql_optimizer_statistics_analysis, mysql_backup_recovery_status, mysql_connection_audit_analysis, mysql_resource_consumption_analysis, mysql_innodb_lock_analysis, mysql_adaptive_hash_index_analysis, mysql_event_scheduler_analysis, mysql_partition_management_analysis, mysql_comprehensive_performance_summary, mysql_adaptive_index_fragmentation_analysis, mysql_query_pattern_clustering, mysql_deadlock_scenario_reconstruction, mysql_user_activity_patterns, mysql_lock_wait_analysis\n                    INFO     Processing request of type            server.py:733\n                             CallToolRequest                                    \n{\n  \"success\": false,\n  \"error\": \"'Context' object has no attribute 'lifespan'\",\n  \"error_type\": \"AttributeError\"\n}\n                    INFO     Disconnected from MySQL database mysql_server.py:81\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 35978,
+  "output": 3238,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10434
+ }
+}

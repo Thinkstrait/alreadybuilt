@@ -1,0 +1,73 @@
+schema_version: 1
+id: didi--xiaoju-survey
+name: XIAOJUSURVEY
+description: Survey builder for teams to publish questionnaires, collect answers and view results.
+category: forms-surveys
+keywords: [survey, questionnaire, form builder, poll, voting, feedback]
+stack: [typescript, vuejs, nestjs, mongodb]
+app_type: web
+features:
+  - text: Editor for text, choice, rating, NPS, vote and cascade questions
+    evidence: [web/src/management/config/questionMenuConfig.js]
+  - text: Show and jump logic
+    evidence: [web/src/common/logicEngine/RulesMatch.ts]
+  - text: Password, allow list, time and quota limits
+    evidence: [server/src/modules/surveyResponse/controllers/surveyResponse.controller.ts]
+  - text: Response table and question statistics
+    evidence: [server/src/modules/survey/controllers/dataStatistic.controller.ts]
+  - text: Response export
+    evidence: [server/src/modules/survey/services/downloadTask.service.ts]
+  - text: Collaborator permissions per survey
+    evidence: [server/src/modules/survey/controllers/collaborator.controller.ts]
+  - text: AI question drafting via an LLM
+    evidence: [server/src/modules/survey/services/ai-generate.service.ts]
+not_included: [File upload questions, Cross-tab reports, Exam scoring, Password reset, Social or SSO login]
+good_for: Self-hosted surveys and polls in Chinese
+not_for: Scored exams or non-Chinese users
+data_model: [SurveyMeta, SurveyConf, SurveyResponse, User, Workspace]
+auth: [email-password, api-key]
+external_services: []
+backing_services: [mongodb]
+ui_languages: [zh-CN]
+size: {files: 579, loc: 53253, tokens: 552531}
+requires: [node 22]
+setup: [cd server && npx -y pnpm@10 install, cd web && npm install]
+build: cd server && npm run build && cd ../web && npm run build-only
+run: (cd server && npm run start:prod) & cd web && npx vite preview --port 8080
+test: cd server && npm test
+port: 8080
+open: /management
+env_required: [XIAOJU_SURVEY_MONGO_URL, MONGOMS_DISABLE_POSTINSTALL]
+config_files:
+  - {path: server/pnpm-workspace.yaml, purpose: 'Gets SheetJS 0.20 for node-xlsx from the npm registry, since cdn.sheetjs.com is unreachable.'}
+structure:
+  - {path: web/src/management, role: Admin and survey editor app}
+  - {path: web/src/render, role: Respondent survey app}
+  - {path: web/src/materials, role: Question and setting components}
+  - {path: web/src/common, role: Logic engine and shared code}
+  - {path: server/src/modules, role: API feature modules}
+  - {path: server/src/models, role: MongoDB entities}
+  - {path: server/src/app.module.ts, role: Database and module setup}
+  - {path: docker-compose.yaml, role: App and MongoDB containers}
+customize:
+  - {what: Default content of a new survey, where: server/src/modules/survey/template/surveyTemplate/templateBase.json}
+  - {what: Question types in the editor menu, where: web/src/management/config/questionMenuConfig.js}
+  - {what: Database URL and server settings, where: server/.env.production}
+  - {what: File storage provider and keys, where: server/src/modules/file/config/index.ts}
+  - {what: AI system prompt, where: server/src/modules/survey/services/ai-generate.service.ts}
+  - {what: Open API app ID and secret, where: server/src/modules/appManager/appConfg.ts}
+  - {what: Theme presets, where: web/src/management/config/skinPresets.js}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., 'getPreviewSchema returns survey settings, including the access password, without login', appManager/getToken issues app tokens without login, AI drafting needs an LLM API key]
+source: https://github.com/didi/xiaoju-survey
+commit: bf3fc28d0dc75e8a198fabba2b1c792f32522336
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: d4315f85d2eae719b7a8c51e974bbf3667321d5a01d5dc1690c87157b5fd2fcf}
+copyright: Copyright (C) 2023 Beijing Didi Infinity Technology and Development Co.,Ltd. All rights reserved.
+stars: 3807
+last_upstream_commit: "2026-10-16"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

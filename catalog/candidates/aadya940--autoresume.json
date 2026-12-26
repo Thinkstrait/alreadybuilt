@@ -1,0 +1,124 @@
+{
+ "category": "hr-recruiting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "aadya940--autoresume",
+  "backing_services": [],
+  "size": {
+   "files": 50,
+   "loc": 6842,
+   "tokens": 103726
+  },
+  "requires": [
+   "python 3.11",
+   "node 20",
+   "apt ghostscript pandoc poppler-utils",
+   "apt texlive-fonts-recommended",
+   "apt texlive-latex-base",
+   "apt texlive-latex-extra texlive-luatex",
+   "apt texlive-xetex"
+  ],
+  "setup": [
+   "pip install -r app/backend/requirements.txt",
+   "npm --prefix app/frontend install --legacy-peer-deps"
+  ],
+  "build": null,
+  "run": "(cd app/backend/src && python -m uvicorn main:app --port 8000) & npm --prefix app/frontend run dev -- --config vite.local.config.js --port 5173",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "app/frontend/vite.local.config.js",
+    "purpose": "Points the /api proxy at the local backend instead of the Docker Compose host name."
+   }
+  ],
+  "source": "https://github.com/aadya940/autoresume",
+  "commit": "c06c3ced0fd29bf37aab7438b94dc2582f6ff1b5",
+  "main_language": "javascript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8ee88f8a49311cc6b9cc1c65b9a18996b7447b36e2236acc77325bf54ebc0480"
+   }
+  ],
+  "copyright": null,
+  "stars": 246,
+  "last_upstream_commit": "2026-11-29",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete resume builder web app (React and FastAPI) that starts without a Gemini key, which only the AI features need.",
+  "category": "hr-recruiting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [
+   "texlive-latex-base",
+   "texlive-fonts-recommended",
+   "texlive-latex-extra",
+   "texlive-xetex",
+   "texlive-luatex",
+   "ghostscript",
+   "poppler-utils",
+   "pandoc"
+  ],
+  "php_extensions": [],
+  "node": "20",
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "app/frontend/vite.local.config.js",
+    "content": "import { defineConfig, mergeConfig } from 'vite'\nimport base from './vite.config.js'\n\nexport default mergeConfig(base, defineConfig({\n  server: {\n    proxy: {\n      '/api': { target: 'http://localhost:8000' },\n    },\n  },\n}))\n",
+    "purpose": "Points the /api proxy at the local backend instead of the Docker Compose host name."
+   }
+  ],
+  "setup": [
+   "pip install -r app/backend/requirements.txt",
+   "npm --prefix app/frontend install --legacy-peer-deps"
+  ],
+  "build": null,
+  "run": "(cd app/backend/src && python -m uvicorn main:app --port 8000) & npm --prefix app/frontend run dev -- --config vite.local.config.js --port 5173",
+  "test": null,
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/",
+  "title": "Vite + React",
+  "elements": 5
+ },
+ "page_text": "autoResume\n\nChoose Your Template\n\nSelect a design to get started with your resume.\n\nBasic Preview\n\nBasic\n\nA clean, simple template suitable for any profession.\n\nUse Template\n\nModern Preview\n\nModern\n\nA stylish template with blue accents and modern fonts.\n\nUse Template\n\nClassic Preview\n\nClassic\n\nA traditional, professional layout using serif fonts.\n\nUse Template\n\nMinimalist Preview\n\nMinimalist\n\nA clean, high-contrast design with distinct sections.\n\nUse Template\n\n📤\n\nCustom Template\n\nUpload your own .tex file\n\nUpload .tex",
+ "attempts": 2,
+ "usage": {
+  "input": 16292,
+  "output": 3148,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06407
+ }
+}

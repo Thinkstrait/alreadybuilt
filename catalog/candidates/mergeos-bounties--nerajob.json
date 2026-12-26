@@ -1,0 +1,99 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "mergeos-bounties--nerajob",
+  "backing_services": [],
+  "size": {
+   "files": 73,
+   "loc": 8636,
+   "tokens": 132772
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[dev]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/nerajob --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/mergeos-bounties/NeraJob",
+  "commit": "a35c242e715fb91d5d8b7e078cf643d02d8ed8ac",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4fbabca2ad698e91053f60cce049a11517002914f19596e657366c9a680c73cb"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 MergeOS / ThanhTrucSolutions",
+  "stars": 20,
+  "last_upstream_commit": "2026-07-21",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: PyPI/certifi GHSA-6q48-6c7w-9gw2"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete tool for scanning jobs, building CVs and preparing applications, and its CLI works offline with the built-in sample source.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[dev]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/nerajob --help",
+  "test": ".venv/bin/pytest -q",
+  "example": ".venv/bin/nerajob scan --source sample -q python -n 10",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "                                                                                \n Usage: nerajob [OPTIONS] COMMAND [ARGS]...                                     \n                                                                                \n NeraJob — scan jobs, build CV, prepare applications.                           \n                                                                                \n╭─ Options ────────────────────────────────────────────────────────────────────╮\n│ --install-completion        <bool>  Install completion for the current       │\n│                                     shell.                                   │\n│ --show-completion           <bool>  Show completion for the current shell,   │\n│                                     to copy it or customize the              │\n│                                     installation.                            │\n│ --help                      <bool>  Show this message and exit.              │\n╰──────────────────────────────────────────────────────────────────────────────╯\n╭─ Commands ───────────────────────────────────────────────────────────────────╮\n│ version                                                                      │\n│ skills   List skill alias groups or extract skills from a text file.         │\n│ gui      Launch the modern Qt desktop app (requires: pip install -e '.').    │\n│ scan     Scan job sources and save matches under data/jobs.json.             │\n│ cv       Build Markdown + text CV from your profile.                         │\n│ apply    Prepare cover note, checklist, and CV package for a job.            │\n│ profile  Manage your profile / CV source data.                               │\n│ jobs     Inspect saved jobs.                                                 │\n│ app      Track application statuses.                                         │\n╰──────────────────────────────────────────────────────────────────────────────╯\n\n",
+  "example_output": "Scanning sample …\n  → 7 hits from sample\nremote-only 5 jobs\nskill-filters (python) 5 → 5 jobs\n--min-score ignored (no profile)\n                      Jobs saved (5 new/updated, 5 total)                       \n┏━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓\n┃ ID              ┃ Source ┃ Title           ┃ Company        ┃ Location       ┃\n┡━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩\n│ sample-b7e79ed… │ sample │ Security        │ Shield Ops     │ Remote         │\n│                 │        │ Analyst         │                │                │\n│ sample-9141046… │ sample │ Senior Python   │ Northwind Labs │ Remote         │\n│                 │        │ Backend         │                │                │\n│                 │        │ Engineer        │                │                │\n│ sample-29167d8… │ sample │ Full-Stack      │ Acme Global    │ Berlin /       │\n│                 │        │ Engineer        │                │ Remote         │\n│ sample-72d1262… │ sample │ ML Engineer     │ DataNest       │ Remote         │\n│ sample-85065fe… │ sample │ Developer       │ OpenDocs       │ Remote         │\n│                 │        │ Advocate        │                │                │\n└─────────────────┴────────┴─────────────────┴────────────────┴────────────────┘\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 25673,
+  "output": 1707,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06842
+ }
+}

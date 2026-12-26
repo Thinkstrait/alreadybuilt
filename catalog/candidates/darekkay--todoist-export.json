@@ -1,0 +1,100 @@
+{
+ "category": "backup-sync",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "darekkay--todoist-export",
+  "backing_services": [],
+  "size": {
+   "files": 9,
+   "loc": 531,
+   "tokens": 5633
+  },
+  "requires": [
+   "node 18"
+  ],
+  "setup": [
+   "npm ci",
+   "cp src/config.js.example src/config.js"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "port": 3000,
+  "open": "/todoist-export/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/darekkay/todoist-export",
+  "commit": "7b1b54c2c146c66b95d850ef8daba0103193b9b7",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "474c91d564ccb9ba21d08265a64d7dc878360766d3a67e53996afab76859de2b"
+   }
+  ],
+  "copyright": "Copyright (c) 2014-2021 Darek Kay <hello@darekkay.com>",
+  "stars": 188,
+  "last_upstream_commit": "2026-02-17",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/doc-path GHSA-gm8g-xhh8-rmwr, npm/proxy-addr GHSA-jqcg-44mw-7w3h, npm/underscore GHSA-cf4h-3jhx-xvhq"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete web app for backing up Todoist data; the start page loads without a Todoist account, which only the export itself needs.",
+  "category": "backup-sync",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:18-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "cp src/config.js.example src/config.js"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/todoist-export/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/todoist-export/",
+  "title": "Export for Todoist",
+  "elements": 10
+ },
+ "page_text": "Export for Todoist\n\nThis is an open source tool to backup Todoist data as JSON or CSV.\n\nDisclaimer: Export for Todoist is not created by, affiliated with, or supported by Doist. I do not take any responsibility and I'm not liable for any damage caused through use of this service.\n\nExport as:\nCSV (only tasks)\nJSON (all data)\nArchived:\nExport all (requires Todoist Premium and may take several minutes)\nAuthorize & Backup\nChangelog\n2022-12-06: Updated to API v9.\n2021-02-15: Option to export all archived tasks and projects.\n2020-02-02: The CSV format contains translated label, project and user names (instead of ID numbers).\n2019-06-18: Updated to API v8. The output file schema has changed a little bit.\n2016-09-01: Updated to API v7.\n2014-12-11: Released this project.\nHandmade with ♥ by Darek Kay\nFork me on GitHub",
+ "attempts": 1,
+ "usage": {
+  "input": 5986,
+  "output": 754,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.01951
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "category": "video-streaming",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "bitoceango--civideo",
+  "backing_services": [],
+  "size": {
+   "files": 53,
+   "loc": 6962,
+   "tokens": 128045
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "cd worker && npm ci",
+   "cd worker && cp wrangler.example.jsonc wrangler.jsonc",
+   "cd worker && npx wrangler d1 execute child-video-db --local --file=./schema.sql"
+  ],
+  "build": null,
+  "run": "cd worker && npx wrangler dev --ip 0.0.0.0 --port 8787",
+  "test": null,
+  "port": 8787,
+  "open": "/api/health",
+  "env_required": [
+   "WRANGLER_SEND_METRICS"
+  ],
+  "config_files": [
+   {
+    "path": "worker/.dev.vars",
+    "purpose": "Local development secrets for wrangler dev: device activation key and parent PIN."
+   }
+  ],
+  "source": "https://github.com/bitoceango/civideo",
+  "commit": "5f8c9f8f17b82d9330f756f887632cc84dd0327c",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "09a8babde1fb13360d237f406001228b52f72ab0e8b366ec325e6a0bdb7577fa"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 child-podcast contributors",
+  "stars": 30,
+  "last_upstream_commit": "2026-06-22",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted kids' video and audiobook system, and its Worker backend runs locally with wrangler's emulated R2 and D1 without a Cloudflare account.",
+  "category": "video-streaming",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "WRANGLER_SEND_METRICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "worker/.dev.vars",
+    "content": "ACTIVATION_KEY=test-activation-key\nPARENT_PIN=1234\n",
+    "purpose": "Local development secrets for wrangler dev: device activation key and parent PIN."
+   }
+  ],
+  "setup": [
+   "cd worker && npm ci",
+   "cd worker && cp wrangler.example.jsonc wrangler.jsonc",
+   "cd worker && npx wrangler d1 execute child-video-db --local --file=./schema.sql"
+  ],
+  "build": null,
+  "run": "cd worker && npx wrangler dev --ip 0.0.0.0 --port 8787",
+  "test": null,
+  "example": null,
+  "port": 8787,
+  "open": "/api/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8787",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\"ok\":true}",
+ "attempts": 1,
+ "usage": {
+  "input": 21111,
+  "output": 1601,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05823
+ }
+}

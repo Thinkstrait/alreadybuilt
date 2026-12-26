@@ -1,0 +1,112 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "danialkhilji--homeos",
+  "backing_services": [],
+  "size": {
+   "files": 176,
+   "loc": 9349,
+   "tokens": 135601
+  },
+  "requires": [
+   "python 3.12",
+   "node 24"
+  ],
+  "setup": [
+   "pip install -e \"./backend[dev]\"",
+   "mkdir -p backend/data",
+   "cd backend && python -m alembic upgrade head",
+   "cd frontend && npm ci"
+  ],
+  "build": null,
+  "run": "cd backend && python -m uvicorn app.main:app --port 8000 & cd frontend && npm run dev -- --host 0.0.0.0",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/danialkhilji/HomeOS",
+  "commit": "4f8187c06fe8b143507157eeb2c0de13033dc7a6",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1f107470b1c96e333b02ca6d388f629facce766cb81f38b1df2d3f6da4a322b1"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Muhammad Danial Khilji",
+  "stars": 60,
+  "last_upstream_commit": "2026-12-16",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete family dashboard (FastAPI backend and React frontend) that runs with SQLite and needs no accounts; only weather and prayer times need internet.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "sqlite+aiosqlite:///./data/homeos.db"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -e \"./backend[dev]\"",
+   "mkdir -p backend/data",
+   "cd backend && python -m alembic upgrade head",
+   "cd frontend && npm ci"
+  ],
+  "build": null,
+  "run": "cd backend && python -m uvicorn app.main:app --port 8000 & cd frontend && npm run dev -- --host 0.0.0.0",
+  "test": "cd backend && python -m pytest tests/",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/",
+  "title": "HomeOS",
+  "elements": 10
+ },
+ "page_text": "HomeOS\nSaturday 26 December\n08:34\n☁️\n\n0°C\n\nUnavailable\n\nFeels 0°\n↑ 0°\n↓ 0°\nDecember 2026\nMo\nTu\nWe\nTh\nFr\nSa\nSu\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nToday's Tasks\n\nNo tasks yet.\n\nShopping List\n\nNo items yet.\n\nNotes\n\nNo notes yet.\n\nDashboard\nTasks\nShopping\nNotes\nSettings",
+ "attempts": 2,
+ "usage": {
+  "input": 31915,
+  "output": 2537,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0892
+ }
+}

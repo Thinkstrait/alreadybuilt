@@ -1,0 +1,108 @@
+{
+ "category": "file-converter",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "gambolputty--wikitable2csv",
+  "backing_services": [],
+  "size": {
+   "files": 33,
+   "loc": 988,
+   "tokens": 11500
+  },
+  "requires": [
+   "node 18"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "BROWSER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/gambolputty/wikitable2csv",
+  "commit": "6cf805f534009731223c581328b685c8a3483f65",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b7c5abedda61f094fa3c1a15b2f32211572cbbcca6148613e2afcbd4ebbbac3b"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 Gregor Weichbrodt",
+  "stars": 196,
+  "last_upstream_commit": "2024-12-29",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 9,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from plausible.ggor.de",
+  "Packages with a critical vulnerability: npm/@babel/traverse GHSA-67hx-6x53-jw92, npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/form-data GHSA-fjxv-7rqg-78g4, npm/loader-utils GHSA-76p3-8jx3-jpfq"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete React web tool that starts without any account; only fetching Wiki pages needs internet.",
+  "category": "file-converter",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:18-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "BROWSER",
+    "value": "none"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "plausible.ggor.de"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Wiki Table to CSV online converter",
+  "elements": 8
+ },
+ "page_text": "Convert Wiki Tables to CSV\nWiki Page URL:\nSend\nOptions:\nTrim Cells\nInclude Line Breaks\nTable selector (required)\nCSS class names to exclude\nHow it works\nEnter the URL of the Wiki page containing the table(s) and hit \"Send\".\nCopy the result to your clipboard or download the table(s) as CSV file(s).\n\nWorks with Wikipedia.org and other Wiki websites.\n\nMade by Gregor Weichbrodt. View on GitHub.",
+ "attempts": 1,
+ "usage": {
+  "input": 5847,
+  "output": 814,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.01983
+ }
+}

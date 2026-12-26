@@ -1,0 +1,99 @@
+{
+ "category": "project-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "zerowand01--markplane",
+  "backing_services": [],
+  "size": {
+   "files": 156,
+   "loc": 36304,
+   "tokens": 479057
+  },
+  "requires": [
+   "rust 1",
+   "node 24"
+  ],
+  "setup": [
+   "npm ci --prefix crates/markplane-web/ui",
+   "cargo fetch --locked"
+  ],
+  "build": "npm run build --prefix crates/markplane-web/ui && cargo build --locked --release -p markplane-cli --features embed-ui",
+  "run": "./target/release/markplane serve",
+  "test": "cargo test --locked --workspace",
+  "port": 4200,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/zerowand01/markplane",
+  "commit": "e408c3499ee6a65569d1306be417f21dc9624747",
+  "main_language": "rust",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "64375e572190005a47ee817115788f42b2963d1a66f0c10bdf7ffbe581dd1c1c"
+   }
+  ],
+  "copyright": "Copyright 2026 zeroWand LLC",
+  "stars": 200,
+  "last_upstream_commit": "2026-11-01",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Markplane is a complete project management tool with a CLI and local web UI that stores data in files and needs no external services.",
+  "category": "project-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci --prefix crates/markplane-web/ui",
+   "cargo fetch --locked"
+  ],
+  "build": "npm run build --prefix crates/markplane-web/ui && cargo build --locked --release -p markplane-cli --features embed-ui",
+  "run": "./target/release/markplane serve",
+  "test": "cargo test --locked --workspace",
+  "example": null,
+  "port": 4200,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4200",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4200/dashboard/",
+  "title": "Markplane",
+  "elements": 46
+ },
+ "page_text": "Markplane\nSearch\n⌘K\nDashboard\nRoadmap\nBacklog\nPlans\nNotes\nGraph\nArchive\nDocs\nSettings\nActive Work\n\nNo tasks in progress\n\nRecent Completions\nTASK-tretc\nArchive strips relationship links from archived and linked items\n55d ago\nTASK-kfmin\nWeb graph omits dependency edges to archived blockers\n55d ago\nTASK-zk8ci\nDetect duplicate IDs across items/ and archive/ and refuse to overwrite on archive\n55d ago\nTASK-pgups\nData version gate: refuse to run when config.yaml version is newer than the binary\n65d ago\nTASK-hv5a8\nWeb UI: show an upgrade banner on data version mismatch\n65d ago\nEpic Progress\nEPIC-4bjs9\nWeb UI Polish & Features\n10/11 tasks · 91%\nEPIC-a5vs9\nContext and AI Integration\n4/4 tasks · 100%\nUp Next\nTASK-4ed4i\nMigration framework for markplane version upgrades\nTASK-5u2bp\nImprove MCP guidance so agents fill in template placeholders\nTASK-jejpq\nWrap sync I/O in spawn_blocking for async handlers\nTASK-hcbud\nCleanup and documentation fixes\nTASK-yfrbj\nPerformance optimizations\nAI Context\nfresh\n",
+ "attempts": 1,
+ "usage": {
+  "input": 23788,
+  "output": 994,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05752
+ }
+}

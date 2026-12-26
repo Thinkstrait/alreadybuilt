@@ -1,0 +1,111 @@
+{
+ "category": "project-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "olaproeis--ironpad",
+  "backing_services": [],
+  "size": {
+   "files": 152,
+   "loc": 32560,
+   "tokens": 390365
+  },
+  "requires": [
+   "rust 1",
+   "node 22",
+   "apt cmake libdbus-1-dev pkg-config"
+  ],
+  "setup": [
+   "cd frontend && npm ci",
+   "cd backend && cargo fetch"
+  ],
+  "build": "cd backend && cargo build",
+  "run": "(cd backend && cargo run) & cd frontend && npm run dev -- --host 127.0.0.1",
+  "test": "cd frontend && npm test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "IRONPAD_PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/OlaProeis/ironPad",
+  "commit": "73f2768640a24f815e47014679450e4514f3b759",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9d0db52a2b80d0f48cc33526bc762ee58471628321bd08b31540c3795ea1a2f1"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Ola Prøis",
+  "stars": 68,
+  "last_upstream_commit": "2026-11-20",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete local-first notes and project manager (Rust backend, Vue frontend) that runs without any account; only the optional GitHub features need one.",
+  "category": "project-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "rust:1-bookworm",
+  "packages": [
+   "libdbus-1-dev",
+   "pkg-config",
+   "cmake"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "IRONPAD_PORT",
+    "value": "37891"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd frontend && npm ci",
+   "cd backend && cargo fetch"
+  ],
+  "build": "cd backend && cargo build",
+  "run": "(cd backend && cargo run) & cd frontend && npm run dev -- --host 127.0.0.1",
+  "test": "cd frontend && npm test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/",
+  "title": "Ironpad",
+  "elements": 10
+ },
+ "page_text": "Ironpad\nSelect Project\n▼\nSearch\nTasks\nLibrary\n☀️\nNo Project Selected\n\nSelect a project from the dropdown above to get started.\n\nBrowse Projects\n●\nmaster\n⋯\nDashboard\n0 projects\n+ New Project\nWelcome to Ironpad\n\nCreate your first project to get started.\n\nCreate Project\n+",
+ "attempts": 1,
+ "usage": {
+  "input": 17032,
+  "output": 1572,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04978
+ }
+}

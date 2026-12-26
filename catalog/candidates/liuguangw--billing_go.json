@@ -1,0 +1,101 @@
+{
+ "category": "accounting",
+ "app_type": "other",
+ "fields": {
+  "schema_version": 1,
+  "id": "liuguangw--billing_go",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 62,
+   "loc": 2671,
+   "tokens": 27639
+  },
+  "requires": [
+   "go 1.23"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/billing",
+  "run": "cd bin && ./billing",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "bin/config.yaml",
+    "purpose": "Configuration pointing at the local database; the server is started from this folder so that it reads this file."
+   }
+  ],
+  "source": "https://github.com/liuguangw/billing_go",
+  "commit": "902b722c5bce92df88d341d0f72b9212e56a4484",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5d7fb1c3dedf81bf64bdd1532192caf3670afe980f26369850bd5bc7b5a9d2bd"
+   }
+  ],
+  "copyright": "Copyright (c) 2018 流光",
+  "stars": 98,
+  "last_upstream_commit": "2025-05-12",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete billing authentication server for a game, and it needs only a MySQL-compatible database, which the container can provide.",
+  "category": "accounting",
+  "app_type": "other",
+  "verify": "terminal",
+  "image": "golang:1.23-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mariadb"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": "bin/config.yaml",
+    "content": "ip: 127.0.0.1\nport: 12680\ndb_host: localhost\ndb_port: 3306\ndb_user: app\ndb_password: 'app'\ndb_name: app\nauto_reg: true\n",
+    "purpose": "Configuration pointing at the local database; the server is started from this folder so that it reads this file."
+   }
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/billing",
+  "run": "cd bin && ./billing",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "[2026-12-26 08:47:48 +0000] INFO (###) billing service starting ...\n\n[2026-12-26 08:47:48 +0000] INFO log file: /work/app/bin/billing.log\n\n[2026-12-26 08:47:48 +0000] INFO MySQL version: 11.8.10-MariaDB-ubu2404\n\n[2026-12-26 08:47:48 +0000] INFO billing server run at 127.0.0.1:12680\n\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 20446,
+  "output": 2855,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06944
+ }
+}

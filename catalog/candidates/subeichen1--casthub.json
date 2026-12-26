@@ -1,0 +1,106 @@
+{
+ "category": "media-library",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "subeichen1--casthub",
+  "backing_services": [],
+  "size": {
+   "files": 74,
+   "loc": 31286,
+   "tokens": 459325
+  },
+  "requires": [
+   "node 22",
+   "apt ffmpeg"
+  ],
+  "setup": [
+   "npm ci --prefix server"
+  ],
+  "build": "npm run build --prefix server",
+  "run": "npm start --prefix server",
+  "test": "npm run test:unit --prefix server",
+  "port": 9420,
+  "open": "/",
+  "env_required": [
+   "ELECTRON_SKIP_BINARY_DOWNLOAD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/subeichen1/casthub",
+  "commit": "8b981025b934a982a1cc554443f5561f754eb31a",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0f1c6e7f599a4fd5688ec717b0556fa3b0504dd026191de92c95a574d9ed6984"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 subeichen1",
+  "stars": 69,
+  "last_upstream_commit": "2026-12-07",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete LAN casting app whose Node.js server and web console start without a TV; only actual casting needs a TV or DLNA device.",
+  "category": "media-library",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [
+   "ffmpeg"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ELECTRON_SKIP_BINARY_DOWNLOAD",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci --prefix server"
+  ],
+  "build": "npm run build --prefix server",
+  "run": "npm start --prefix server",
+  "test": "npm run test:unit --prefix server",
+  "example": null,
+  "port": 9420,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:9420",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:9420/",
+  "title": "CastHub 控制台",
+  "elements": 17
+ },
+ "page_text": "连接 CastHub 控制台\n\n请输入 PC 端配置目录中 console-token.txt 里的访问令牌。桌面版会自动填入。\n\n连接\nCastHub\n局域网投屏控制台\n投屏播放\n电视助手\n设置\n正在连接中枢…\n设备\n刷新设备\n添加\n尚未添加设备\n电视端 App 打开后会显示「ws://电视IP:9417」和 6-8 位配对码，填入上方即可。配对信息会保存在电脑上，电视或电脑重启后自动重连。若电视端已打开却一直显示离线，可点右上角「刷新设备」或卡片上的「重连」。支持 DLNA 的电视会自动出现在列表中（DLNA 设备无需配对码，也不支持手动增删）。\n播放历史\n清空\n暂无播放历史\n媒体库\n完整名称\n正在加载…\n播放控制\n未在播放\nidle\n00:00\n00:00\n播放\n停止\n拖进度条松开后发送 seek；遥控器确认键也可播放/暂停，左右键 ±10 秒。\n播放队列（0）\n队列为空\n开始播放\n清空\n仅 DLNA 设备支持排队；自动连播由服务器执行，关闭或刷新页面不影响。",
+ "attempts": 1,
+ "usage": {
+  "input": 23496,
+  "output": 1220,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05919
+ }
+}

@@ -1,0 +1,76 @@
+schema_version: 1
+id: eschava--psmqtt
+name: psmqtt
+description: Publishes a computer's CPU, memory, disk and network metrics to an MQTT broker on a schedule.
+category: cli-utility
+keywords: [system monitor, server health, smart home, sensors, disk health, homelab, cpu usage]
+stack: [python, psutil, paho-mqtt]
+app_type: cli
+features:
+  - text: Publishes CPU, memory, disk, network and sensor readings to MQTT
+    evidence: [src/psmqtt/task.py, src/psmqtt/handlers_psutil.py]
+  - text: Runs tasks on schedules such as every 10 seconds
+    evidence: [src/psmqtt/schedule.py]
+  - text: Reports disk SMART data and process metrics
+    evidence: [src/psmqtt/handlers_pysmart.py, src/psmqtt/handlers_psutil_processes.py]
+  - text: Computes disk and network I/O rates
+    evidence: [src/psmqtt/handlers_derived.py]
+  - text: Formats values with Jinja2 templates
+    evidence: [src/psmqtt/formatter.py]
+  - text: Sends Home Assistant discovery messages for configured tasks
+    evidence: [src/psmqtt/psmqtt_app.py, src/psmqtt/task.py]
+  - text: Publishes its online status and task counters
+    evidence: [src/psmqtt/mqtt_client.py, src/psmqtt/psmqtt_app.py]
+not_included: [Web dashboard, Metric history storage, Alerts or notifications, On-demand MQTT requests (only a stub), Custom TLS certificates]
+good_for: Sending one computer's health to Home Assistant or other tools via your own MQTT broker
+not_for: Anyone wanting charts or alerts without other software
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 31, loc: 4034, tokens: 73312}
+requires: [python 3.14, apt mosquitto smartmontools]
+setup: [python -m venv .venv, ".venv/bin/pip install '.[test]'"]
+build: null
+run: /usr/sbin/mosquitto -d && .venv/bin/psmqtt
+test: null
+port: null
+open: null
+env_required: [PIP_USER, SETUPTOOLS_SCM_PRETEND_VERSION, PSMQTTCONFIG, PSMQTTCONFIGSCHEMA]
+config_files:
+  - {path: psmqtt.local.yaml, purpose: Local broker and metrics that need neither root permissions nor hardware sensors.}
+structure:
+  - {path: src/psmqtt/psmqtt_app.py, role: 'Startup, scheduler loop and discovery publishing'}
+  - {path: src/psmqtt/config.py, role: 'Loads, validates and fills defaults for the YAML config'}
+  - {path: src/psmqtt/task.py, role: 'Task registry, execution and discovery payloads'}
+  - {path: src/psmqtt/handlers_base.py, role: Base classes for metric handlers}
+  - {path: src/psmqtt/handlers_psutil.py, role: 'Disk, network, sensor and load handlers'}
+  - {path: src/psmqtt/mqtt_client.py, role: 'Broker connection, publishing and subscriptions'}
+  - {path: src/psmqtt/schedule.py, role: Parses schedule expressions}
+  - {path: src/psmqtt/schema/psmqtt.schema.yaml, role: Schema of the config file}
+  - {path: psmqtt.yaml, role: Sample configuration}
+  - {path: integration_tests, role: Tests against a broker and container}
+  - {path: Dockerfile, role: Container image}
+customize:
+  - {what: 'Broker, schedules, tasks and topics', where: psmqtt.yaml}
+  - {what: Register a new metric task, where: src/psmqtt/task.py}
+  - {what: Add value formatting filters, where: src/psmqtt/formatter.py}
+  - {what: Default settings, where: src/psmqtt/config.py}
+  - {what: Home Assistant device details, where: src/psmqtt/psmqtt_app.py}
+  - {what: 'Connection, TLS and status messages', where: src/psmqtt/mqtt_client.py}
+  - {what: Linux service settings, where: psmqtt.service}
+known_issues: [Failed tasks are also counted as successful, TLS is turned on only for port 8883, Sample psmqtt.yaml names devices such as /dev/sda; edit for your host, SMART tasks need smartmontools and usually root, Building without git history needs SETUPTOOLS_SCM_PRETEND_VERSION, An empty request_topic stops Home Assistant restart notices working]
+source: https://github.com/eschava/psmqtt
+commit: fe0ac4587a1134f841e832a57aed3a562bd01073
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8d986b867c491f4f03bcaac49ffd42e018a29dcbb39f14a1bea4feb5ee7be5f1"}
+copyright: Copyright (c) 2016 Eugene Schava
+stars: 185
+last_upstream_commit: "2026-09-21"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,125 @@
+{
+ "category": "fitness",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "futureweb--garmin-intervals-bridge",
+  "backing_services": [],
+  "size": {
+   "files": 85,
+   "loc": 27882,
+   "tokens": 630997
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e '.[dev]'"
+  ],
+  "build": null,
+  "run": ".venv/bin/garmin-intervals-bridge run",
+  "test": ".venv/bin/pytest -q",
+  "port": 8765,
+  "open": "/",
+  "env_required": [
+   "PIP_USER",
+   "INTERVALS_API_KEY",
+   "BRIDGE_UI_PORT",
+   "BRIDGE_UI_PASSWORD",
+   "BRIDGE_TIMEZONE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/futureweb/garmin-intervals-bridge",
+  "commit": "dcef8f18fe17758a8b00ff4d20a4676ea946f050",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "df1b510835013a12063dfca4ba31ce50cc22a7355e151eee119e20f9f5b0a27f"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Andreas Schnederle-Wagner",
+  "stars": 47,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted sync service with a web page that starts with a test key; only the actual syncing needs Garmin and Intervals.icu accounts.",
+  "category": "fitness",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   },
+   {
+    "name": "INTERVALS_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "BRIDGE_UI_PORT",
+    "value": "8765"
+   },
+   {
+    "name": "BRIDGE_UI_PASSWORD",
+    "value": "test-password"
+   },
+   {
+    "name": "BRIDGE_TIMEZONE",
+    "value": "Europe/London"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e '.[dev]'"
+  ],
+  "build": null,
+  "run": ".venv/bin/garmin-intervals-bridge run",
+  "test": ".venv/bin/pytest -q",
+  "example": null,
+  "port": 8765,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8765",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8765/login",
+  "title": "Sign in - Garmin Intervals Bridge",
+  "elements": 2
+ },
+ "page_text": "Garmin → Intervals Bridge\nSign in\nPassword (BRIDGE_UI_PASSWORD)\nSign in",
+ "attempts": 2,
+ "usage": {
+  "input": 38403,
+  "output": 2678,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10359
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "category": "backup-sync",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "giacomoferretti--whatsapp-backup-downloader-decryptor",
+  "backing_services": [],
+  "size": {
+   "files": 10,
+   "loc": 1136,
+   "tokens": 16953
+  },
+  "requires": [
+   "python 3.13"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . pytest pytest-cov"
+  ],
+  "build": null,
+  "run": ".venv/bin/wabdd --help",
+  "test": ".venv/bin/python -m pytest tests",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/giacomoferretti/whatsapp-backup-downloader-decryptor",
+  "commit": "9bb21b12ca04f1052b4ebe43438d5ce1991193b2",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": null,
+  "stars": 309,
+  "last_upstream_commit": "2025-12-17",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/certifi GHSA-6q48-6c7w-9gw2"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command line tool that starts without a Google account; only token retrieval and downloading need one.",
+  "category": "backup-sync",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.13-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . pytest pytest-cov"
+  ],
+  "build": null,
+  "run": ".venv/bin/wabdd --help",
+  "test": ".venv/bin/python -m pytest tests",
+  "example": ".venv/bin/wabdd decrypt --help",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: wabdd [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  decrypt\n  download\n  token\n",
+  "example_output": "Usage: wabdd decrypt [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --key TEXT       Key to use for decryption\n  --key-file TEXT  Key file to use for decryption\n  --help           Show this message and exit.\n\nCommands:\n  dump\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 16494,
+  "output": 1938,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05237
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "category": "weather",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "goncalopolido--clim8",
+  "backing_services": [],
+  "size": {
+   "files": 9,
+   "loc": 1666,
+   "tokens": 19024
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "OPENWEATHER_API_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/goncalopolido/clim8",
+  "commit": "7029a08259144b0a9afafb8fa71348af63d4d8ec",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0fd31a80db00cabfbab6ff9d0631ff6ecbe6fc13ca99c30e3b144f297f2dee77"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Gonçalo Alves Polido",
+  "stars": 26,
+  "last_upstream_commit": "2026-07-10",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /api/weather 500, /api/forecast 500",
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Express weather web app that starts and serves its page without an OpenWeather account; only weather data needs a real key.",
+  "category": "weather",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "OPENWEATHER_API_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/weather 500",
+   "/api/forecast 500"
+  ],
+  "url": "http://localhost:3000/",
+  "title": "clim8",
+  "elements": 12
+ },
+ "page_text": "clim8\n°C, m/s\n°F, mph\nCould not get your location.\n--\n--\n--\n--\n--°\nFeels like --°\n--\nWind Speed\n--\nHumidity\n--\nPressure\n--\nVisibility\n--\nSunrise\n--:--\nSunset\n--:--\nToday's Forecast\n5-Day Forecast",
+ "attempts": 1,
+ "usage": {
+  "input": 9903,
+  "output": 598,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02579
+ }
+}

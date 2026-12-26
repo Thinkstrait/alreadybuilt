@@ -1,0 +1,89 @@
+{
+ "category": "time-tracking",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "mrcook--time_warrior",
+  "backing_services": [],
+  "size": {
+   "files": 21,
+   "loc": 2272,
+   "tokens": 25880
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/tw ./tw",
+  "run": "bin/tw --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/mrcook/time_warrior",
+  "commit": "e0d48042a406819c39fe2081b4307554a9ba5d20",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f15a4c7e83820b1b53841975f4b0d3b593fccd2efeaa6958e577590ed8025054"
+   }
+  ],
+  "copyright": "Copyright (c) 2017-2019 Michael R. Cook",
+  "stars": 27,
+  "last_upstream_commit": "2026-01-24",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command line time tracker that stores its data in local files and needs no external services.",
+  "category": "time-tracking",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/tw ./tw",
+  "run": "bin/tw --help",
+  "test": "go test ./...",
+  "example": "bin/tw start MyProject.SetupTask && bin/tw adjust 15m && bin/tw done \"Basic project setup\" && bin/tw report",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "data folder was created at /work/home/time_warrior\npending file was created!\nTimeWarrior is a command line time tracking tool for developers and freelance\nworkers who need to track time worked on their client and personal projects.\n\nUsage:\n  tw [flags]\n  tw [command]\n\nAvailable Commands:\n  adjust      Adjust the time worked on a timeslip\n  completion  Generate the autocompletion script for the specified shell\n  delete      Delete an in progress timeslip\n  done        Mark current timeslip as completed\n  help        Help about any command\n  pause       Pause a started timeslip\n  report      Generate a report card for projects\n  resume      Resume a paused timeslip\n  start       Start a new timeslip\n\nFlags:\n  -h, --help      help for tw\n  -v, --version   version for tw\n\nUse \"tw [command] --help\" for more information about a command.\n",
+  "example_output": "MyProject.SetupTask | Started: 2026-12-26 07:58 | Worked: 0 seconds | Status: started\nMyProject.SetupTask | Started: 2026-12-26 07:43 | Worked: 15 minutes | Status: started\nMyProject.SetupTask | Started: 2026-12-26 07:43 | Worked: 15 minutes | Status: completed\nProject Name: MyProject\n\nTask List\n       15m : SetupTask\n===========\n   0h  15m\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 7561,
+  "output": 875,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02387
+ }
+}

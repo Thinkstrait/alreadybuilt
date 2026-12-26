@@ -1,0 +1,135 @@
+{
+ "category": "social-network",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "freeops-tools--postpilot",
+  "backing_services": [],
+  "size": {
+   "files": 21,
+   "loc": 1872,
+   "tokens": 20970
+  },
+  "requires": [
+   "node 20"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "SESSION_SECRET",
+   "LINKEDIN_CLIENT_ID",
+   "LINKEDIN_CLIENT_SECRET",
+   "TWITTER_CONSUMER_KEY",
+   "TWITTER_CONSUMER_SECRET",
+   "FACEBOOK_APP_ID",
+   "FACEBOOK_APP_SECRET"
+  ],
+  "config_files": [],
+  "source": "https://github.com/FreeOps-Tools/postpilot",
+  "commit": "b51619e40db0197fcacb858f27bd43f48270efbc",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "27885a2c044d9e970a991b7f7edc745966e552da1027eb116539ff79bdc287d2"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 FreeOps",
+  "stars": 20,
+  "last_upstream_commit": "2025-11-30",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/proxy-addr GHSA-jqcg-44mw-7w3h, npm/xmldom GHSA-crh6-fp67-6883"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete web app for cross-posting that starts and shows its UI without social accounts; only actual posting needs OAuth credentials.",
+  "category": "social-network",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:20-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SESSION_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "LINKEDIN_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "LINKEDIN_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "TWITTER_CONSUMER_KEY",
+    "value": "test"
+   },
+   {
+    "name": "TWITTER_CONSUMER_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "FACEBOOK_APP_ID",
+    "value": "test"
+   },
+   {
+    "name": "FACEBOOK_APP_SECRET",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": null,
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/",
+  "title": "PostPilot",
+  "elements": 7
+ },
+ "page_text": "🚀 PostPilot\n\nPost to all your social media platforms at once\n\nCreate Your Post\nPost Content\n0 characters\nMedia\n📷 Add Images\n🎥 Add Videos\nSelect Platforms\n💼\nLinkedIn\nNot connected\nConnect LinkedIn\n🐦\nTwitter/X\nNot connected\nConnect Twitter/X\n📘\nFacebook\nNot connected\nConnect Facebook\n📷\nInstagram\nNot connected\nConnect Instagram\n🎵\nTikTok\nNot connected\nConnect TikTok",
+ "attempts": 1,
+ "usage": {
+  "input": 9702,
+  "output": 1115,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03055
+ }
+}

@@ -1,0 +1,69 @@
+schema_version: 1
+id: connectycube--android-messenger-app
+name: ConnectyCube Messenger
+description: Android messenger with private and group chats, audio and video calls on ConnectyCube.
+category: chat
+keywords: [messenger, chat, group chat, video call, voice call, messaging]
+stack: [kotlin, android]
+app_type: mobile
+features:
+  - text: Private and group chat list, creation and deletion
+    evidence: [app/src/main/java/com/connectycube/messenger/ChatDialogActivity.kt]
+  - text: Text and image messages
+    evidence: [app/src/main/java/com/connectycube/messenger/ChatMessageActivity.kt]
+  - text: Delivered, read and typing indicators
+    evidence: [app/src/main/java/com/connectycube/messenger/ChatMessageActivity.kt]
+  - text: Editing group name, members and admins
+    evidence: [app/src/main/java/com/connectycube/messenger/ChatDialogDetailsActivity.kt]
+  - text: One-to-one and group audio and video calls
+    evidence: [app/src/main/java/com/connectycube/messenger/CallActivity.kt]
+  - text: Profile name and avatar editing
+    evidence: [app/src/main/java/com/connectycube/messenger/SettingsActivity.kt]
+  - text: Push notifications with Firebase setup
+    evidence: [app/src/main/java/com/connectycube/messenger/fcm/PushListenerService.kt]
+not_included: [Sign-up screen, Message editing or deletion, Message search, Video or file attachments, End-to-end encryption]
+good_for: An Android messenger on ConnectyCube
+not_for: iOS or web
+data_model: [User, Chat, Message, Attachment]
+auth: [email-password]
+external_services: [ConnectyCube]
+backing_services: []
+ui_languages: [en]
+size: {files: 134, loc: 10049, tokens: 157873}
+requires: [android sdk 35, apt openjdk-17-jdk-headless]
+setup: ['git clone --depth 1 --filter=blob:none --sparse --branch v8.14.0 https://github.com/gradle/gradle.git "$HOME/gradle-src"', git -C "$HOME/gradle-src" sparse-checkout set gradle/wrapper, cp "$HOME/gradle-src/gradle/wrapper/gradle-wrapper.jar" gradle/wrapper/]
+build: sh gradlew --no-daemon :app:assembleDebug
+run: null
+test: null
+port: null
+open: null
+env_required: [JAVA_HOME, GRADLE_OPTS]
+config_files: []
+structure:
+  - {path: app/src/main/java/com/connectycube/messenger, role: Activities and call fragments}
+  - {path: app/src/main/java/com/connectycube/messenger/api, role: ConnectyCube calls and push}
+  - {path: app/src/main/java/com/connectycube/messenger/data, role: Room database and repositories}
+  - {path: app/src/main/java/com/connectycube/messenger/helpers, role: 'Notifications, call sessions, ringtones'}
+  - {path: app/src/main/res, role: 'Layouts, texts, colors, icons'}
+customize:
+  - {what: ConnectyCube App ID and key, where: app/src/main/java/com/connectycube/messenger/utilities/SettingsProvider.kt}
+  - {what: Users that can sign in, where: app/src/main/assets/users_configuration.json}
+  - {what: App name and texts, where: app/src/main/res/values/strings.xml}
+  - {what: Colors, where: app/src/main/res/values/colors.xml}
+  - {what: Sign-in screen logic, where: app/src/main/java/com/connectycube/messenger/LoginActivity.kt}
+  - {what: Application id and version, where: app/build.gradle}
+  - {what: Server requests, where: app/src/main/java/com/connectycube/messenger/api/ConnectycubeService.kt}
+known_issues: [Push needs google-services.json and the commented-out plugin enabled., Passwords ship in app assets; the signed-in one is saved unencrypted., gradle-wrapper.jar is missing.]
+source: https://github.com/ConnectyCube/android-messenger-app
+commit: "55507b6b7fbf0aeb510d29007aecdcf962234e4d"
+main_language: kotlin
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "6895f01aeea985c2fdb9910802673eabecdf7a4a736972a7c2274f7765472114"}
+copyright: Copyright 2019 ConnectyCube
+stars: 56
+last_upstream_commit: "2025-08-01"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

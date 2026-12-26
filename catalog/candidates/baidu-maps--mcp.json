@@ -1,0 +1,110 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "baidu-maps--mcp",
+  "backing_services": [],
+  "size": {
+   "files": 4,
+   "loc": 1881,
+   "tokens": 22422
+  },
+  "requires": [
+   "python 3.11"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install --no-user \"mcp[cli]>=1.9,<2\" ./src/baidu-map/python"
+  ],
+  "build": null,
+  "run": ".venv/bin/python list_tools.py --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "BAIDU_MAPS_API_KEY"
+  ],
+  "config_files": [
+   {
+    "path": "list_tools.py",
+    "purpose": "Small MCP client that starts the server over stdio and prints its tools."
+   }
+  ],
+  "source": "https://github.com/baidu-maps/mcp",
+  "commit": "aca9b28924112106e261786abc2dadfc1b39dda4",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a2f0be30f84763c381e971099aba9d4a1f965c070dd10980fde03aa6ad6ca29f"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 baidu-maps",
+  "stars": 453,
+  "last_upstream_commit": "2025-08-13",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/anyio GHSA-82r6-8w77-94w6, PyPI/certifi GHSA-6q48-6c7w-9gw2, npm/form-data GHSA-fjxv-7rqg-78g4",
+  "Runs scripts during installation: src/baidu-map/node/package.json: prepare: npm run build"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server that a client can start and use, and a Baidu API key is only needed for the actual map calls.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "BAIDU_MAPS_API_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "list_tools.py",
+    "content": "import argparse\nimport asyncio\nimport os\nimport sys\n\nfrom mcp import ClientSession, StdioServerParameters\nfrom mcp.client.stdio import stdio_client\n\n\nasync def main():\n    server = StdioServerParameters(\n        command=sys.executable,\n        args=[\"-m\", \"mcp_server_baidu_maps\"],\n        env=dict(os.environ),\n    )\n    async with stdio_client(server) as (read, write):\n        async with ClientSession(read, write) as session:\n            await session.initialize()\n            for tool in (await session.list_tools()).tools:\n                print(tool.name)\n\n\nargparse.ArgumentParser(\n    description=\"Start the Baidu Maps MCP server over stdio and print the names of its tools.\"\n).parse_args()\nasyncio.run(main())\n",
+    "purpose": "Small MCP client that starts the server over stdio and prints its tools."
+   }
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install --no-user \"mcp[cli]>=1.9,<2\" ./src/baidu-map/python"
+  ],
+  "build": null,
+  "run": ".venv/bin/python list_tools.py --help",
+  "test": null,
+  "example": ".venv/bin/python list_tools.py",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: list_tools.py [-h]\n\nStart the Baidu Maps MCP server over stdio and print the names of its tools.\n\noptions:\n  -h, --help  show this help message and exit\n",
+  "example_output": "[12/26/26 08:28:26] INFO     Processing request of type            server.py:733\n                             ListToolsRequest                                   \nmap_geocode\nmap_reverse_geocode\nmap_search_places\nmap_place_details\nmap_directions_matrix\nmap_directions\nmap_weather\nmap_ip_location\nmap_road_traffic\nmap_poi_extract\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 27236,
+  "output": 5120,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10567
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "category": "video-streaming",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "freestuffcrazy--player",
+  "backing_services": [],
+  "size": {
+   "files": 193,
+   "loc": 28424,
+   "tokens": 626587
+  },
+  "requires": [
+   "node 24",
+   "apt ffmpeg"
+  ],
+  "setup": [
+   "npm ci",
+   "cp .env.example .env",
+   "cp config.example.json config.json"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "SESSION_SECRET"
+  ],
+  "config_files": [],
+  "source": "https://github.com/FreeStuffCrazy/player",
+  "commit": "05513b7119ab95d7e1a716a4609f1ad43e763fe7",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0de108b2d12e0f67264d810745a0ccc25b52232a6b755fd68d6bf9bbe5286562"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 FreeStuffCrazy Player contributors",
+  "stars": 39,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "README.md is under CC-BY-3.0",
+  "public/licenses.html is under MPL-2.0",
+  "The page loads files from freestuffcrazy.com",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a self-hosted web media player that starts and shows its sign-in page without a media server; only playback needs a Plex, Jellyfin or Emby server.",
+  "category": "video-streaming",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [
+   "ffmpeg"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SESSION_SECRET",
+    "value": "test-session-secret-test-session-secret-test-session-secret-0000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "cp .env.example .env",
+   "cp config.example.json config.json"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/plain; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "freestuffcrazy.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/login?return=%2F",
+  "title": "FreeStuffCrazy Player — sign in",
+  "elements": 3
+ },
+ "page_text": "FreeStuffCRAZY Player\n\nSign in with the Plex account that has access to this server.\n\nSign in with Plex\nA FreeStuffCrazy project",
+ "attempts": 1,
+ "usage": {
+  "input": 14283,
+  "output": 952,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03809
+ }
+}

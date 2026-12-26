@@ -1,0 +1,109 @@
+{
+ "category": "todo-list",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "rtzll--django-todolist",
+  "backing_services": [],
+  "size": {
+   "files": 35,
+   "loc": 1745,
+   "tokens": 22798
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --frozen",
+   "python -m uv run python manage.py migrate"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/python manage.py test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/rtzll/django-todolist",
+  "commit": "57ed6523618b6cd4016e429ddb152d03c0e770b4",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a087899b36a52b71f9c6a158dfa1e4fca1479f124c41076448632a104e59ba75"
+   }
+  ],
+  "copyright": "Copyright (c) 2015 Christian Rotzoll",
+  "stars": 94,
+  "last_upstream_commit": "2026-08-30",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com, ajax.googleapis.com, cdnjs.cloudflare.com",
+  "Packages with a critical vulnerability: PyPI/django GHSA-c7wh-8726-4mmj"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Django todo list web app with accounts and an API that runs on SQLite with no external services.",
+  "category": "todo-list",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --frozen",
+   "python -m uv run python manage.py migrate"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/python manage.py test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [
+   "$ is not defined"
+  ],
+  "blocked_hosts": [
+   "fonts.googleapis.com",
+   "ajax.googleapis.com",
+   "cdnjs.cloudflare.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Djodolist",
+  "elements": 4
+ },
+ "page_text": "DJODOLIST\nLOGIN\nDead simple Todolists.",
+ "attempts": 1,
+ "usage": {
+  "input": 6331,
+  "output": 636,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.01902
+ }
+}

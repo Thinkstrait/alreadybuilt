@@ -1,0 +1,122 @@
+{
+ "category": "music-player",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "ricercar-player--ricercar",
+  "backing_services": [],
+  "size": {
+   "files": 137,
+   "loc": 57957,
+   "tokens": 794182
+  },
+  "requires": [
+   "rust 1",
+   "apt clang dbus fonts-dejavu-core",
+   "apt libasound2-dev libclang-dev libegl1",
+   "apt libfontconfig1-dev libgl1",
+   "apt libgl1-mesa-dri libwayland-dev",
+   "apt libx11-xcb1 libxcursor1 libxi6",
+   "apt libxkbcommon-dev libxkbcommon-x11-0",
+   "apt libxrandr2 pkg-config"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "cargo run --release --locked -p ricercar-ui",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "SLINT_BACKEND"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ricercar-player/ricercar",
+  "commit": "a5ca908dbb5d344b99e0d1883b9cabd1c3cf7e83",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ffc846915e6e5a5b47dc1b57e74699740e4252c959ce8dfa4a3d0cb8e2a9a43c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 ricercar authors",
+  "stars": 70,
+  "last_upstream_commit": "2026-12-21",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Linux desktop music player, and its window opens without a sound device or any account.",
+  "category": "music-player",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "rust:1-bookworm",
+  "packages": [
+   "libasound2-dev",
+   "libfontconfig1-dev",
+   "libxkbcommon-dev",
+   "libwayland-dev",
+   "pkg-config",
+   "clang",
+   "libclang-dev",
+   "libxkbcommon-x11-0",
+   "libx11-xcb1",
+   "libxcursor1",
+   "libxrandr2",
+   "libxi6",
+   "libgl1",
+   "libegl1",
+   "libgl1-mesa-dri",
+   "fonts-dejavu-core",
+   "dbus"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SLINT_BACKEND",
+    "value": "winit-software"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "cargo run --release --locked -p ricercar-ui",
+  "test": "dbus-run-session -- cargo test --workspace --locked",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"ricercar\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 24457,
+  "output": 1299,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0619
+ }
+}

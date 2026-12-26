@@ -1,0 +1,87 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "jamiemason--self-help",
+  "backing_services": [],
+  "size": {
+   "files": 16,
+   "loc": 1521,
+   "tokens": 20279
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npx --yes pnpm@10 install --frozen-lockfile"
+  ],
+  "build": "npm run build",
+  "run": "node dist/bin.js --help",
+  "test": "npm test",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/JamieMason/self-help",
+  "commit": "f60350db2edc347324f948a3257182f5e8c44a9b",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "14f609dde45904441f4830749ea0195db6fad84393dc2c9d53b7e69e1e38b8ac"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Jamie Mason",
+  "stars": 38,
+  "last_upstream_commit": "2025-12-07",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command line tool for navigating and exporting decision-tree help documents, and it needs only Node.js.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@10 install --frozen-lockfile"
+  ],
+  "build": "npm run build",
+  "run": "node dist/bin.js --help",
+  "test": "npm test",
+  "example": "node dist/bin.js markdown --source ./dist/fixtures/rxjs-operator-decision-tree.js",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "\n  Usage\n    $ self-help <command> [options]\n\n  Available Commands\n    interactive    navigate a self-help document from the command line\n    markdown       generate markdown from a self-help document\n\n  For more info, run any command with the `--help` flag\n    $ self-help interactive --help\n    $ self-help markdown --help\n\n  Options\n    -v, --version    Displays current version\n    -h, --help       Displays this message\n\n",
+  "example_output": "><summary>I want to subscribe to each in order</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/concat\n\n</ul></ul></details></li></ul></ul></details></li><li><details><summary>I have no Observables yet, and</summary><ul><ul><li><details><summary>I want to create a new Observable</summary><ul><ul><li><details><summary>using custom logic</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/Observable\n\n</ul></ul></details></li><li><details><summary>using a state machine similar to a for loop</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/generate\n\n</ul></ul></details></li><li><details><summary>that throws an error</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/throwError\n\n</ul></ul></details></li><li><details><summary>that just completes, without emitting values</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/EMPTY\n\n</ul></ul></details></li><li><details><summary>that never emits anything</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/NEVER\n\n</ul></ul></details></li><li><details><summary>from an existing source of events</summary><ul><ul><li><details><summary>coming from the DOM or Node.js or similar</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/fromEvent\n\n</ul></ul></details></li><li><details><summary>that uses an API to add and remove event handlers</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/fromEventPattern\n\n</ul></ul></details></li></ul></ul></details></li><li><details><summary>from a Promise or an event source</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/from\n\n</ul></ul></details></li><li><details><summary>that iterates</summary><ul><ul><li><details><summary>over the values in an array</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/from\n\n</ul></ul></details></li><li><details><summary>over values in a numeric range</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/range\n\n</ul></ul></details></li><li><details><summary>over prefined values given as arguments</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/of\n\n</ul></ul></details></li></ul></ul></details></li><li><details><summary>that emits values on a timer</summary><ul><ul><li><details><summary>regularly</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/interval\n\n</ul></ul></details></li><li><details><summary>with an optional initial delay</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/timer\n\n</ul></ul></details></li></ul></ul></details></li><li><details><summary>which is built on demand when subscribed</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/defer\n\n</ul></ul></details></li></ul></ul></details></li><li><details><summary>I want to convert a callback to an Observable</summary><ul><ul><li><details><summary>supporting a conventional callback API</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/bindCallback\n\n</ul></ul></details></li><li><details><summary>supporting Node.js callback style API</summary><ul><ul>\n\nhttps://rxjs.dev/api/operators/bindNodeCallback\n\n</ul></ul></details></li></ul></ul></details></li></ul></ul></details></li></ul></ul></details></li>\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 7697,
+  "output": 760,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02299
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "hynek--doc2dash",
+  "backing_services": [],
+  "size": {
+   "files": 31,
+   "loc": 3200,
+   "tokens": 44079
+  },
+  "requires": [
+   "python 3.14"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . pytest"
+  ],
+  "build": null,
+  "run": ".venv/bin/doc2dash --help",
+  "test": ".venv/bin/python -m pytest",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "SETUPTOOLS_SCM_PRETEND_VERSION",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/hynek/doc2dash",
+  "commit": "a2fb0aff30c873a017f73b2c203ec0e7d87d32e0",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b696e7d03ee991c9ed44c4062d91c2d835aa6ec031ebc4a3a253eeb39ae2e1d7"
+   }
+  ],
+  "copyright": "Copyright (c) 2012 Hynek Schlawack and the doc2dash contributors",
+  "stars": 602,
+  "last_upstream_commit": "2026-12-15",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "doc2dash is a complete command-line tool that converts built documentation into docsets, and it runs locally without accounts or special hardware.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.14-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SETUPTOOLS_SCM_PRETEND_VERSION",
+    "value": "1.0"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . pytest"
+  ],
+  "build": null,
+  "run": ".venv/bin/doc2dash --help",
+  "test": ".venv/bin/python -m pytest",
+  "example": ".venv/bin/doc2dash --force --name example tests/parsers/intersphinx/example-sphinx-docs/built_docs/html && ls -l example.docset/Contents/Resources",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: doc2dash [OPTIONS] SOURCE\n\n  Convert docs from SOURCE to Dash's docset format.\n\nOptions:\n  -n, --name NAME                 Name docset explicitly. If not passed, the\n                                  parser tries to guess. If it fails, the\n                                  directory name of SOURCE is used.\n  -d, --destination PATH          Destination directory for docset, ignored if\n                                  -A is specified.  [default: .]\n  -f, --force                     Force overwriting if destination already\n                                  exists.\n  -i, --icon FILE                 Add PNG icon to docset.\n  --icon-2x FILE                  Add a 2x-sized PNG icon for hires displays\n                                  to docset.\n  -I, --index-page FILENAME       Set the file that is shown when the docset\n                                  is clicked within Dash relative to the root\n                                  of SOURCE.\n  -a, --add-to-dash               Automatically add resulting docset to Dash\n                                  (works only on macOS).\n  -A, --add-to-global             Create docset in doc2dash's default global\n                                  directory [/work/home/Library/Application\n                                  Support/doc2dash/DocSets] and add it to Dash\n                                  (works only on macOS).\n  -q, --quiet                     Limit output to errors and warnings.\n  -v, --verbose                   Be verbose.\n  -j, --enable-js                 Enable bundled and external Javascript.\n  -u, --online-redirect-url TEXT  The base URL of the online documentation.\n  --playground-url TEXT           The URL to a docset playground.\n  --parser IMPORTABLE             The import path of a parser class (e.g. doc2\n                                  dash.parsers.intersphinx.InterSphinxParser).\n                                  Default behavior is to auto-detect\n                                  documentation type.\n  --full-text-search FULLTEXTSEARCH\n                                  Whether full-text search should be 'on' or\n                                  'off by default. Or whether it's 'forbidden'\n                                  to switch it on by the user at all.\n  --version                       Show the version and exit.\n  --help                          Show this message and exit.\n",
+  "example_output": "Converting intersphinx docs from '/work/app/tests/parsers/intersphinx/example-sphinx-docs/built_docs/html' to 'example.docset'.\nParsing documentation...\nAdded 18 index entries.\nPatching for TOCs... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00\ntotal 12\ndrwxr-xr-x 2 sandbox sandbox 4096 Dec 26 08:36 Documents\n-rw-r--r-- 1 sandbox sandbox 8192 Dec 26 08:36 docSet.dsidx\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 28783,
+  "output": 2121,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07877
+ }
+}

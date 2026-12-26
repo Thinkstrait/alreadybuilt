@@ -1,0 +1,113 @@
+{
+ "category": "security-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "edoardottt--pphack",
+  "backing_services": [],
+  "size": {
+   "files": 17,
+   "loc": 1111,
+   "tokens": 13484
+  },
+  "requires": [
+   "go 1.26",
+   "apt chromium python3"
+  ],
+  "setup": [
+   "go mod download",
+   "chmod +x tools/headless_shell"
+  ],
+  "build": "go build -o pphack ./cmd/pphack",
+  "run": "./pphack -h",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "testpage/index.html",
+    "purpose": "A local vulnerable page for the scanner to check without internet."
+   },
+   {
+    "path": "tools/headless_shell",
+    "purpose": "Runs Chromium without its sandbox, which containers lack."
+   }
+  ],
+  "source": "https://github.com/edoardottt/pphack",
+  "commit": "1d61e5875454d2038c0d06243856037fb613cb56",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "690e5aba9294ae92cb2b60f8811fd2b310e68eba22bc04da3399ac3092d4ae6b"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Edoardo Ottavianelli",
+  "stars": 248,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line prototype pollution scanner that only needs Chromium and can scan a local page offline.",
+  "category": "security-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.26-bookworm",
+  "packages": [
+   "chromium",
+   "python3"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "testpage/index.html",
+    "content": "<!DOCTYPE html>\n<html>\n<head><title>Prototype pollution test page</title></head>\n<body>\n<p>Intentionally vulnerable local test page.</p>\n<script>\nfor (const part of [location.search.slice(1), location.hash.slice(1)]) {\n  for (const [key, value] of new URLSearchParams(part)) {\n    const path = key.replace(/\\]/g, '').split(/[\\[.]/);\n    let target = {};\n    for (let i = 0; i < path.length - 1; i++) {\n      if (typeof target[path[i]] === 'undefined') target[path[i]] = {};\n      target = target[path[i]];\n    }\n    target[path[path.length - 1]] = value;\n  }\n}\n</script>\n</body>\n</html>\n",
+    "purpose": "A local vulnerable page for the scanner to check without internet."
+   },
+   {
+    "path": "tools/headless_shell",
+    "content": "#!/bin/sh\nexec /usr/bin/chromium --no-sandbox --disable-dev-shm-usage \"$@\"\n",
+    "purpose": "Runs Chromium without its sandbox, which containers lack."
+   }
+  ],
+  "setup": [
+   "go mod download",
+   "chmod +x tools/headless_shell"
+  ],
+  "build": "go build -o pphack ./cmd/pphack",
+  "run": "./pphack -h",
+  "test": "go test ./...",
+  "example": "python3 -m http.server 8000 -d testpage >/dev/null 2>&1 & sleep 2; PATH=\"$PWD/tools:$PATH\" ./pphack -u http://localhost:8000/ -v",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "                 __               __  \n    ____  ____  / /_  ____ ______/ /__\n   / __ \\/ __ \\/ __ \\/ __ `/ ___/ //_/\n  / /_/ / /_/ / / / / /_/ / /__/ ,<   \n / .___/ .___/_/ /_/\\__,_/\\___/_/|_|  \n/_/   /_/                             v0.1.6\n\n\t\t@edoardottt, https://edoardottt.com/\n\t\t             https://github.com/edoardottt/\n\nAdvanced Client-Side Prototype Pollution Scanner.\n\nUsage:\n  ./pphack [flags]\n\nFlags:\nINPUT:\n   -u, -url string   Input URL\n   -l, -list string  File containing input URLs\n\nCONFIGURATION:\n   -c, -concurrency int       Concurrency level (default 50)\n   -t, -timeout int           Connection timeout in seconds (default 20)\n   -px, -proxy string         Set a proxy server (URL)\n   -rl, -rate-limit int       Set a rate limit (per second)\n   -ua, -user-agent string    Set a custom User Agent (random by default)\n   -H, -headers string[]      Set custom headers\n   -Hf, -headers-file string  File containing custom headers\n\nSCAN:\n   -p, -payload string            Custom payload\n   -js, -javascript string        Run custom Javascript on target\n   -jsf, -javascript-file string  File containing custom Javascript to run on target\n   -e, -exploit                   Automatic Exploitation\n\nOUTPUT:\n   -o, -output string  File to write output results\n   -v, -verbose        Verbose output\n   -s, -silent         Silent output. Print only results\n   -j, -json           JSON output\n\n",
+  "example_output": "                 __               __  \n    ____  ____  / /_  ____ ______/ /__\n   / __ \\/ __ \\/ __ \\/ __ `/ ___/ //_/\n  / /_/ / /_/ / / / / /_/ / /__/ ,<   \n / .___/ .___/_/ /_/\\__,_/\\___/_/|_|  \n/_/   /_/                             v0.1.6\n\n\t\t@edoardottt, https://edoardottt.com/\n\t\t             https://github.com/edoardottt/\n\n[INF] Targeting http://localhost:8000/\n[VULN] http://localhost:8000/?constructor.prototype.iodcir=iodcir&__proto__[iodcir]=iodcir&constructor[prototype][iodcir]=iodcir&__proto__.iodcir=iodcir&__proto__.iodcir=1|2|3&__proto__[iodcir]={\"json\":\"value\"}#__proto__[iodcir]=iodcir\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 37017,
+  "output": 6352,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13755
+ }
+}

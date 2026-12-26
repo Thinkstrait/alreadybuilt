@@ -1,0 +1,89 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "tomohiro-owada--affine-cli",
+  "backing_services": [],
+  "size": {
+   "files": 39,
+   "loc": 15255,
+   "tokens": 172017
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o affine .",
+  "run": "./affine --help",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/tomohiro-owada/affine-cli",
+  "commit": "a65839c020dfabf6132ef3f5754fbdb0b53813aa",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "33dcc9f14cb10f5f5bca723478c03ec950cbeb5e8e5637ca49e3c3dbca09314c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Tomohiro Owada",
+  "stars": 21,
+  "last_upstream_commit": "2026-03-10",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 7,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc, Go/golang.org/x/crypto GHSA-jppx-rxg9-jmrx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete command-line client for AFFiNE that starts and shows help and its command schema without a server; only data operations need an AFFiNE instance.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o affine .",
+  "run": "./affine --help",
+  "test": "go test ./...",
+  "example": "./affine schema",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "CLI for AFFiNE workspace management\n\nUsage:\n  affine [command]\n\nAvailable Commands:\n  auth         Authentication management\n  blob         Manage blob storage\n  comment      Manage comments\n  completion   Generate the autocompletion script for the specified shell\n  db           Manage database blocks\n  doc          Manage documents\n  help         Help about any command\n  history      Manage document history\n  notification Manage notifications\n  schema       Describe available commands and their parameters\n  table        Manage table blocks\n  tag          Manage tags\n  token        Manage access tokens\n  user         User management\n  version      Print version information\n  workspace    Manage workspaces\n\nFlags:\n      --dry-run            Preview destructive operations without executing\n      --fields strings     Filter output fields (e.g., --fields id,title)\n  -h, --help               help for affine\n      --json               Read structured JSON input from stdin\n  -w, --workspace string   Workspace ID (overrides AFFINE_WORKSPACE_ID)\n\nUse \"affine [command] --help\" for more information about a command.\n",
+  "example_output": "        \"type\": \"string\",\n              \"usage\": \"Email address\"\n            },\n            {\n              \"default\": \"\",\n              \"name\": \"password\",\n              \"required\": false,\n              \"type\": \"string\",\n              \"usage\": \"Password\"\n            }\n          ],\n          \"name\": \"affine user sign-in\",\n          \"short\": \"Sign in with email and password\"\n        },\n        {\n          \"flags\": [\n            {\n              \"default\": \"\",\n              \"name\": \"avatar-url\",\n              \"required\": false,\n              \"type\": \"string\",\n              \"usage\": \"Avatar URL\"\n            },\n            {\n              \"default\": \"\",\n              \"name\": \"name\",\n              \"required\": false,\n              \"type\": \"string\",\n              \"usage\": \"Display name\"\n            }\n          ],\n          \"name\": \"affine user update-profile\",\n          \"short\": \"Update user profile\"\n        },\n        {\n          \"flags\": [\n            {\n              \"default\": \"false\",\n              \"name\": \"receive-comment-notification\",\n              \"required\": false,\n              \"type\": \"bool\",\n              \"usage\": \"Receive comment notifications\"\n            },\n            {\n              \"default\": \"false\",\n              \"name\": \"receive-mention-notification\",\n              \"required\": false,\n              \"type\": \"bool\",\n              \"usage\": \"Receive mention notifications\"\n            }\n          ],\n          \"name\": \"affine user update-settings\",\n          \"short\": \"Update notification preferences\"\n        }\n      ]\n    },\n    {\n      \"name\": \"affine version\",\n      \"short\": \"Print version information\"\n    },\n    {\n      \"name\": \"affine workspace\",\n      \"short\": \"Manage workspaces\",\n      \"subcommands\": [\n        {\n          \"flags\": [\n            {\n              \"default\": \"Untitled\",\n              \"name\": \"name\",\n              \"required\": false,\n              \"type\": \"string\",\n              \"usage\": \"Workspace name\"\n            }\n          ],\n          \"name\": \"affine workspace create\",\n          \"short\": \"Create a new workspace\"\n        },\n        {\n          \"name\": \"affine workspace delete\",\n          \"short\": \"Delete a workspace\"\n        },\n        {\n          \"name\": \"affine workspace get\",\n          \"short\": \"Get workspace details\"\n        },\n        {\n          \"name\": \"affine workspace list\",\n          \"short\": \"List all workspaces\"\n        },\n        {\n          \"flags\": [\n            {\n              \"default\": \"false\",\n              \"name\": \"enable-ai\",\n              \"required\": false,\n              \"type\": \"bool\",\n              \"usage\": \"Enable AI features\"\n            },\n            {\n              \"default\": \"false\",\n              \"name\": \"public\",\n              \"required\": false,\n              \"type\": \"bool\",\n              \"usage\": \"Make workspace public\"\n            }\n          ],\n          \"name\": \"affine workspace update\",\n          \"short\": \"Update workspace settings\"\n        }\n      ]\n    }\n  ],\n  \"version\": \"1.0\"\n}\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 8769,
+  "output": 715,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02469
+ }
+}

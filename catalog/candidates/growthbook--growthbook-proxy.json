@@ -1,0 +1,104 @@
+{
+ "category": "feature-flags",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "growthbook--growthbook-proxy",
+  "backing_services": [],
+  "size": {
+   "files": 112,
+   "loc": 14186,
+   "tokens": 186437
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx --yes pnpm@10.33.0 install --frozen-lockfile"
+  ],
+  "build": "npx --yes pnpm@10.33.0 build",
+  "run": "npm start --prefix packages/apps/proxy",
+  "test": "npm test --prefix packages/apps/proxy",
+  "port": 3300,
+  "open": "/healthcheck",
+  "env_required": [
+   "GROWTHBOOK_API_HOST",
+   "SECRET_API_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/growthbook/growthbook-proxy",
+  "commit": "4e7bcdb9c783d97ffe3f4bd4773914845c84eea3",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "841f744ce99d4cfa3cd410eeb5b665d5ffbb2e64efed766c7b765bb1256ef598"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 GrowthBook, Inc.",
+  "stars": 39,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  ".github/scripts/check-licenses.mjs is under CC-BY-4.0",
+  "Packages with a critical vulnerability: npm/mongodb GHSA-qmhq-mh7j-xr7c",
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "GrowthBook Proxy is a complete standalone server that answers its health check with the default in-memory cache, without a real GrowthBook instance.",
+  "category": "feature-flags",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "GROWTHBOOK_API_HOST",
+    "value": "http://localhost:3100"
+   },
+   {
+    "name": "SECRET_API_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@10.33.0 install --frozen-lockfile"
+  ],
+  "build": "npx --yes pnpm@10.33.0 build",
+  "run": "npm start --prefix packages/apps/proxy",
+  "test": "npm test --prefix packages/apps/proxy",
+  "example": null,
+  "port": 3300,
+  "open": "/healthcheck",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3300",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\"ok\":true,\"draining\":false,\"proxyVersion\":\"1.8.1\",\"build\":{\"sha\":\"\",\"date\":\"\"}}",
+ "attempts": 2,
+ "usage": {
+  "input": 52264,
+  "output": 3704,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14157
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "greenscheduler--cats",
+  "backing_services": [],
+  "size": {
+   "files": 38,
+   "loc": 5802,
+   "tokens": 93585
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e '.[test]'"
+  ],
+  "build": null,
+  "run": ".venv/bin/cats --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/GreenScheduler/cats",
+  "commit": "f101732603395e44fc4d7f4c812dda98fa56a35f",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "99d84b1bdacdd2b6dfbc49fde9f8ea3ae62f2d567e587be74090a9c55a2bb287"
+   }
+  ],
+  "copyright": "Copyright (c) 2023-2026 GreenScheduler",
+  "stars": 82,
+  "last_upstream_commit": "2026-11-26",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "CATS is a complete command-line scheduler that starts without any account; only live forecasts need internet access.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e '.[test]'"
+  ],
+  "build": null,
+  "run": ".venv/bin/cats --help",
+  "test": ".venv/bin/python -m pytest",
+  "example": ".venv/bin/cats --list-providers",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "the estimated emissions or price figures, which are\n                        reported separately.\n  --plot                Create a plot of the forecast and optimised plan for\n                        the job. This needs matplotlib to be installed, e.g.\n                        install with \"pip install 'climate-aware-task-\n                        scheduler[plots]'\"\n  --save-plot SAVE_PLOT\n                        Saves plot to filename\n  --window WINDOW       Maximum time window to search for optimal start time,\n                        in minutes. Must be between 1 and 2820 (47 hours).\n                        Default: 2820 minutes (47 hours).\n  --start-window START_WINDOW\n                        Earliest time the job is allowed to start, in ISO\n                        format (e.g., '2024-01-15T09:00'). If only time is\n                        provided (e.g., '09:00'), today's date is assumed.\n                        Timezone info is optional and defaults to system\n                        timezone.\n  --end-window END_WINDOW\n                        Latest time the job is allowed to start, in ISO format\n                        (e.g., '2024-01-15T17:00'). If only time is provided\n                        (e.g., '17:00'), today's date is assumed. Timezone\n                        info is optional and defaults to system timezone.\n  -v, --verbose, --verbosity\n                        Increase output verbosity (-v for INFO, -vv for DEBUG)\n  --log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}\n                        Set logging level directly (e.g. DEBUG, INFO).\n                        Overrides -v / --verbose.\n  --forecast-only       Print JSON encoded forecast data to STDOUT and stop\n                        processing\n\n    Examples\n\n    CATS can be used to report information on the best time to run a calculation\n    and the amount of CO2. Information about a 90 minute calculation in central\n    Oxford can be found by running:\n\n        cats -d 90 --loc OX1\n\n    The `at` scheduler is available from the command line on most Linux and\n    MacOS computers, and can be the easest way to use cats to minimise the\n    carbon intensity of calculations on smaller computers. For example, the\n    above calculation can be scheduled by running:\n\n        cats -d 90 --loc OX1 -s at -c 'mycommand'\n\n    To report carbon footprint, pass the `--config` option to select a\n    configuration file and the `--profile` option to select a profile.\n    The configuration file is documented in the Quickstart section of the online\n    documentation. An example config file is given below:\n\n.. code-block:: toml\n\n        [profiles.my_cpu_only_profile.cpu]\n        model = \"Xeon Gold 6142\"\n        power = 9.4 # in W, per core\n        nunits = 2\n        \n        [profiles.my_gpu_profile.gpu]\n        model = \"NVIDIA A100-SXM-80GB GPUs\"\n        power = 300\n        nunits = 2\n        \n        [profiles.my_gpu_profile.cpu]\n        model = \"AMD EPYC 7763\"\n        power = 4.4\n        nunits = 1\n        \n    \n",
+  "example_output": "carbonintensity.org.uk\n    Provider for the National Energy System Operator's carbonintensity.org.uk API\n    max duration: 2820 min, resolution: 30 min\n    metrics: carbon (default), renewables\nenergy-charts.info\n    Provider for the Fraunhofer ISE Energy-Charts API\n    max duration: 2295 min, resolution: 15 min\n    metrics: price (default), renewables\noctopus.energy\n    Provider for the Octopus Energy Agile tariff API\n    max duration: 2340 min, resolution: 30 min\n    metrics: price (default)\nwattnet.eu\n    Experimental provider for the wattnet.eu project API\n    max duration: 4305 min, resolution: 15 min\n    metrics: carbon (default), environmental_score, water, water_stress\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 30006,
+  "output": 1741,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07742
+ }
+}

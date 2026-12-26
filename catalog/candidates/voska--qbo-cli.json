@@ -1,0 +1,87 @@
+{
+ "category": "accounting",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "voska--qbo-cli",
+  "backing_services": [],
+  "size": {
+   "files": 60,
+   "loc": 5414,
+   "tokens": 74291
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/qbo ./cmd/qbo",
+  "run": "./bin/qbo --help",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/voska/qbo-cli",
+  "commit": "c3ef22b9c6ebefd4407ad4242d1cf6c8b4c838e7",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "41f27f44d81bebdea286edacd999cf11f499f42afa54ccc5b12c64dab6c58c92"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 qbo-cli contributors",
+  "stars": 40,
+  "last_upstream_commit": "2026-12-14",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete QuickBooks Online command line tool; API calls need an Intuit account, but help, schema and dry runs work without one.",
+  "category": "accounting",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/qbo ./cmd/qbo",
+  "run": "./bin/qbo --help",
+  "test": "go test ./...",
+  "example": "./bin/qbo schema",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: qbo <command> [flags]\n\nQuickBooks Online CLI for humans and AI agents.\n\nFlags:\n  -h, --help                 Show context-sensitive help.\n  -j, --json                 Output JSON to stdout.\n  -p, --plain                Output TSV, no color.\n      --select=SELECT,...    Project output to fields (dot paths).\n      --results-only         Strip pagination metadata.\n      --company-id=STRING    Target company realm ID ($QBO_COMPANY_ID).\n      --sandbox              Use sandbox environment.\n  -n, --dry-run              Show what would happen.\n      --no-input             Never prompt; fail if confirmation needed.\n      --force                Skip confirmations.\n  -v, --verbose              Verbose output to stderr.\n      --minor-version=75     QBO API minor version.\n\nCommands:\n  auth login [flags]\n    Authenticate with QuickBooks Online.\n\n  auth logout\n    Remove stored credentials.\n\n  auth status\n    Show current auth status.\n\n  auth refresh\n    Force token refresh.\n\n  auth set-client [flags]\n    Store OAuth client credentials in the keyring.\n\n  query <query> [flags]\n    Run a raw query against the QBO API.\n\n  get <entity> <id> [flags]\n    Read a single entity by ID.\n\n  create <entity> [flags]\n    Create an entity from JSON.\n\n  update <entity> <id> [flags]\n    Update an entity.\n\n  delete <entity> <id> [flags]\n    Delete an entity by ID.\n\n  send <entity> <id> [flags]\n    Email an invoice to a third party. --to replaces its BillEmail.Address.\n    Sends are never retried.\n\n  void <entity> <id> [flags]\n    Void a transaction by ID, preserving its audit trail.\n\n  list <entity> [flags]\n    List entities (sugar for query).\n\n  batch --file=STRING [flags]\n    Run batch operations.\n\n  cdc --entities=STRING --since=STRING [flags]\n    Change data capture polling.\n\n  report <type> [flags]\n    Run a QBO report.\n\n  company info\n    Show company info from QBO API.\n\n  company list\n    List configured companies.\n\n  company switch <realm-id>\n    Set default company.\n\n  attach [<args> ...] [flags]\n    Upload a file attachment to an entity.\n\n  download <id> [flags]\n    Download an attachment file.\n\n  pdf <entity> <id> [flags]\n    Save a transaction as the PDF QuickBooks renders.\n\n  schema [<command>] [flags]\n    Dump CLI schema as JSON for agent introspection.\n\n  exit-codes [flags]\n    Print exit code table.\n\nRun \"qbo <command> --help\" for more information on a command.\n",
+  "example_output": "atable:true deletable:true key:invoice name:Invoice queryable:true read_only:false updatable:true voidable:true] map[creatable:true deletable:false key:item name:Item queryable:true read_only:false updatable:true voidable:false] map[creatable:true deletable:true key:journalentry name:JournalEntry queryable:true read_only:false updatable:true voidable:false] map[creatable:true deletable:true key:payment name:Payment queryable:true read_only:false updatable:true voidable:true] map[creatable:true deletable:false key:paymentmethod name:PaymentMethod queryable:true read_only:false updatable:true voidable:false] map[creatable:false deletable:false key:preferences name:Preferences queryable:true read_only:false updatable:true voidable:false] map[creatable:true deletable:true key:purchase name:Purchase queryable:true read_only:false updatable:true voidable:false] map[creatable:true deletable:true key:purchaseorder name:PurchaseOrder queryable:true read_only:false updatable:true voidable:false] map[creatable:true deletable:true key:recurringtransaction name:RecurringTransaction queryable:true read_only:false updatable:true voidable:false] map[creatable:true deletable:true key:refundreceipt name:RefundReceipt queryable:true read_only:false updatable:true voidable:false] map[creatable:true deletable:true key:salesreceipt name:SalesReceipt queryable:true read_only:false updatable:true voidable:true] map[creatable:false deletable:false key:taxcode name:TaxCode queryable:true read_only:true updatable:false voidable:false] map[creatable:false deletable:false key:taxrate name:TaxRate queryable:true read_only:true updatable:false voidable:false] map[creatable:true deletable:false key:term name:Term queryable:true read_only:false updatable:true voidable:false] map[creatable:true deletable:true key:timeactivity name:TimeActivity queryable:true read_only:false updatable:true voidable:false] map[creatable:true deletable:true key:transfer name:Transfer queryable:true read_only:false updatable:true voidable:false] map[creatable:true deletable:false key:vendor name:Vendor queryable:true read_only:false updatable:true voidable:false] map[creatable:true deletable:true key:vendorcredit name:VendorCredit queryable:true read_only:false updatable:true voidable:false]]  [map[aliases:[--machine] help:Output JSON to stdout name:--json short:-j] map[aliases:[--tsv] help:Output TSV, no color name:--plain short:-p] map[aliases:[--fields] help:Project output to fields name:--select] map[help:Strip pagination metadata name:--results-only] map[env:QBO_COMPANY_ID help:Target company realm ID name:--company-id] map[help:Use sandbox environment name:--sandbox] map[aliases:[--noop --preview] help:Show what would happen name:--dry-run short:-n] map[help:Never prompt name:--no-input] map[aliases:[--yes --assume-yes] help:Skip confirmations name:--force] map[help:Verbose output to stderr name:--verbose short:-v] map[default:75 help:QBO API minor version name:--minor-version]]  qbo   dev    \n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 11305,
+  "output": 849,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0311
+ }
+}

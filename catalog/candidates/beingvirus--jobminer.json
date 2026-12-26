@@ -1,0 +1,87 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "beingvirus--jobminer",
+  "backing_services": [],
+  "size": {
+   "files": 19,
+   "loc": 3182,
+   "tokens": 52358
+  },
+  "requires": [
+   "python 3.11"
+  ],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python jobminer_cli.py --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/beingvirus/JobMiner",
+  "commit": "ea1b70a15adedc674c77a86689f8db249e998e26",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "fb54df6ef8b2865d9b43a9018d009a9a9480c03fe797c8b51b80afc166f9535c"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 beingvirus",
+  "stars": 20,
+  "last_upstream_commit": "2025-11-10",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a command-line job scraping tool whose help and local commands work without accounts, though real scraping needs internet access.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python jobminer_cli.py --help",
+  "test": null,
+  "example": "python jobminer_cli.py list-scrapers",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: jobminer_cli.py [OPTIONS] COMMAND [ARGS]...\n\n  JobMiner - A Python-based web scraping toolkit for job listings.\n\nOptions:\n  --version  Show the version and exit.\n  --help     Show this message and exit.\n\nCommands:\n  analyze        Analyze scraped job data.\n  init           Initialize a new scraper template.\n  list-scrapers  List all available scrapers.\n  scrape         Scrape jobs using a specific scraper.\n",
+  "example_output": "Available scrapers:\n  • techmahindra (/work/app/scrapers/techmahindra/techmahindra_scraper.py)\n  • infosys (/work/app/scrapers/infosys/infosys.py)\n  • amazon (/work/app/scrapers/amazon/amazon_scraper.py)\n  • remoteok-company (/work/app/scrapers/remoteok-company/remoteok_company.py)\n  • tatasteel (/work/app/scrapers/tatasteel/tatasteel.py)\n  • microsoft (/work/app/scrapers/microsoft/microsoft.py)\n  • freshworks (/work/app/scrapers/freshworks/freshworks_scraper.py)\n  • wipro (/work/app/scrapers/wipro/wipro.py)\n  • demo-company (/work/app/scrapers/demo-company/demo_company.py)\n  • hcl_technologies (/work/app/scrapers/hcl_technologies/hcl_technologies.py)\n  • reliance (/work/app/scrapers/reliance/reliance.py)\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 21367,
+  "output": 1745,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06018
+ }
+}

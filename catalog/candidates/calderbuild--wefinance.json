@@ -1,0 +1,108 @@
+{
+ "category": "personal-finance",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "calderbuild--wefinance",
+  "backing_services": [],
+  "size": {
+   "files": 63,
+   "loc": 17186,
+   "tokens": 251135
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install -r requirements.txt pytest"
+  ],
+  "build": null,
+  "run": "python -m streamlit run app.py --server.port 8501 --server.headless true",
+  "test": null,
+  "port": 8501,
+  "open": "/",
+  "env_required": [
+   "OPENAI_API_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/calderbuild/WeFinance",
+  "commit": "cc0600535f3bbb323b42c8955a11bfe5c61afd7a",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "fe3c87aa4c3e89785dad0a6b537b9c36578a966af9b3fcf26327b5ad38c711c4"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 calderbuild",
+  "stars": 133,
+  "last_upstream_commit": "2026-12-14",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Streamlit personal finance app that starts without a real API key; only the OCR and LLM features need one.",
+  "category": "personal-finance",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "OPENAI_API_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt pytest"
+  ],
+  "build": null,
+  "run": "python -m streamlit run app.py --server.port 8501 --server.headless true",
+  "test": "python -m pytest tests/ -q",
+  "example": null,
+  "port": 8501,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8501",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8501/",
+  "title": "WeFinance Copilot",
+  "elements": 30
+ },
+ "page_text": "Skip to main content\nkeyboard_double_arrow_left\n\napp\n\nadvisor chat\n\nbill upload\n\nbusiness profile\n\ninvestment recs\n\nspending insights\n\n💰 WeFinance\n\nAI-Powered Financial Copilot\n\n🌐 Language\n\n📍 Progress 0/4\n\n👉 Upload bills\n\n1️⃣ Upload\n\n2️⃣ Analysis\n\n📈 Business View\n\n3️⃣ AI Chat\n\n4️⃣ Invest\n\n💰 Budget\n\n📥\n\n🗑️\n\nDeploy\n📤 Bill Upload & OCR\n\nDrop bill images, PDFs, or CSV files here for automatic OCR and structuring.\n\nPNG, JPG, JPEG, PDF, CSV up to 200MB each; upload up to 10 files at once.\n\nupload\n\nUpload\n\n200MB per file • PNG, JPG, PDF, CSV, XLSX, XLS\n\nNo files selected yet. Upload bills to view OCR and parsing results here.",
+ "attempts": 2,
+ "usage": {
+  "input": 31646,
+  "output": 1633,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07962
+ }
+}

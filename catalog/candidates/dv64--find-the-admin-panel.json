@@ -1,0 +1,87 @@
+{
+ "category": "security-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "dv64--find-the-admin-panel",
+  "backing_services": [],
+  "size": {
+   "files": 16,
+   "loc": 4690,
+   "tokens": 86502
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python finder.py --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/DV64/Find-The-Admin-Panel",
+  "commit": "0b8baedc2ec110bd2e833c9af2ac6edd7324c127",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6531bb61ce9318831e39b00aeb3031c480b88c200ffe56fcbb6b1dd484dfa556"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 DarkVirus",
+  "stars": 31,
+  "last_upstream_commit": "2026-02-27",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete command-line web scanner for admin panels that runs with Python alone and needs no account or special hardware.",
+  "category": "security-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python finder.py --help",
+  "test": null,
+  "example": "python -m http.server 8000 >/dev/null 2>&1 & sleep 2; python finder.py -u http://localhost:8000 --detection-mode simple --no-rate-limit; status=$?; kill %1; exit $status",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Created log directory: logs\n2026-12-26 08:41:11 - INFO - Logging system initialized\n2026-12-26 08:41:11 - INFO - System Information:\n2026-12-26 08:41:11 - INFO -   platform: Linux-7.0.0-1020-azure-x86_64-with-glibc2.36\nLogger initialized with log directory: logs\n2026-12-26 08:41:11 - INFO -   python_version: 3.12.16 (main, Dec 19 2026, 05:18:44) [GCC 12.2.0]\n2026-12-26 08:41:11 - INFO -   hostname: f2573d1b8865\n2026-12-26 08:41:11 - INFO -   cpu_cores: 4\n2026-12-26 08:41:11 - INFO -   total_memory: 15.61 GB\n2026-12-26 08:41:11 - INFO -   available_memory: 14.46 GB\n2026-12-26 08:41:11 - INFO - Configuration loaded from config/config.json\n2026-12-26 08:41:11 - INFO - Applied aggressive mode configuration with 100 concurrent tasks\nusage: finder.py [-h] [-u URL] [-w WORDLIST] [-e EXPORT] [-i] [--version]\n                 [--detection-mode {simple,stealth,aggressive}]\n                 [--concurrency CONCURRENCY] [--timeout TIMEOUT] [--http3]\n                 [--fuzzing] [--fuzzing-depth {1,2,3}]\n                 [--rate-limit RATE_LIMIT] [--no-rate-limit] [--proxy PROXY]\n                 [--proxy-file PROXY_FILE] [--update-wordlist]\n                 [--source SOURCE] [-v]\n\nFind The Admin Panel v7.0 - A powerful tool for identifying admin panels\n\noptions:\n  -h, --help            show this help message and exit\n  -u URL, --url URL     Target URL to scan\n  -w WORDLIST, --wordlist WORDLIST\n                        Path to wordlist file\n  -e EXPORT, --export EXPORT\n                        Export format (json, html, csv, txt)\n  -i, --interactive     Run in interactive mode\n  --version             Show version and exit\n  --detection-mode {simple,stealth,aggressive}\n                        Set the detection mode\n  --concurrency CONCURRENCY\n                        Set maximum concurrent requests\n  --timeout TIMEOUT     Connection timeout in seconds\n  --http3               Enable HTTP/3 protocol support\n  --fuzzing             Enable path fuzzing\n  --fuzzing-depth {1,2,3}\n                        Path fuzzing depth (1-3)\n  --rate-limit RATE_LIMIT\n                        Set rate limit (requests per second)\n  --no-rate-limit       Disable rate limiting\n  --proxy PROXY         Proxy server URL (http://host:port or\n                        socks5://host:port)\n  --proxy-file PROXY_FILE\n                        File containing proxy list (one per line)\n  --update-wordlist     Update wordlists with latest paths\n  --source SOURCE       Source URL for wordlist updates\n  -v                    Verbose output (-v, -vv, -vvv)\n",
+  "example_output": " - INFO -   hostname: f2573d1b8865\n2026-12-26 08:41:14 - INFO -   cpu_cores: 4\n2026-12-26 08:41:14 - INFO -   total_memory: 15.61 GB\n2026-12-26 08:41:14 - INFO -   available_memory: 14.44 GB\nLogger initialized with log directory: logs\n2026-12-26 08:41:14 - INFO - Configuration loaded from config/config.json\n2026-12-26 08:41:14 - INFO - Applied aggressive mode configuration with 100 concurrent tasks\n2026-12-26 08:41:14 - INFO - Applied simple mode configuration with 50 concurrent tasks\n2026-12-26 08:41:14 - INFO - Detection mode changed to: simple\n2026-12-26 08:41:14 - INFO - Detection mode set to: simple\n2026-12-26 08:41:14 - INFO - Rate limiting disabled\n2026-12-26 08:41:14 - INFO - Created HTTP session for scanning with enhanced connection settings\n2026-12-26 08:41:14 - INFO - Simple mode: Limited paths from 20000 to 1000\n\n============================================================\nFind The Admin Panel v7.1\n============================================================\nTarget: http://localhost:8000\nWordlist: /work/app/paths/general_paths.json (1000 paths)\nMode: simple - Quick scan with minimal requests\n============================================================\n\n2026-12-26 08:41:14 - INFO - Starting scan in simple mode with confidence threshold 0.5\nDetecting catch-all routing...\nStarting scan of http://localhost:8000 with 1000 paths\nUsing 50 concurrent workers and batch size of 50\nMode: simple - Quick scan with minimal requests\nScanning http://localhost:8000   ━━━━━━━━━━━━━━━━━━━━━━━━ 1000/1000 100% 0:00:00\nFound: 4 Verified: 4 Rejected: 0                          0/1         0% -:--:--\n2026-12-26 08:41:16 - INFO - Scan completed for http://localhost:8000: found 4/1000 in 2.12s\n2026-12-26 08:41:16 - INFO - Scan completed for http://localhost:8000: found 4/1000 in 2.12s\n\n============================================================\nScan completed in 2.12 seconds\nChecked 1000 paths\nFound 4 potential admin panels\n============================================================\n\nPotential admin panels found:\n\n  ✓ http://localhost:8000/#admin/\n    Confidence: 0.61 | Status: 200\n    Title: Directory listing for /\n    Tech: SimpleHTTP/0.6 Python/3.12.16\n\n  ✓ http://localhost:8000/.gitignore\n    Confidence: 0.52 | Status: 200\n    Title: Unknown\n    Tech: SimpleHTTP/0.6 Python/3.12.16, Django, Flask\n\n  ✓ http://localhost:8000/CHANGELOG.md\n    Confidence: 0.60 | Status: 200\n    Title: Unknown\n    Tech: SimpleHTTP/0.6 Python/3.12.16, HTTP/2, Cloudflare, PHP, HTTP/3\n\n  ✓ http://localhost:8000/README.md\n    Confidence: 0.80 | Status: 200\n    Title: Unknown\n    Tech: PHP, HTTP/3, ASP.NET, SimpleHTTP/0.6 Python/3.12.16\n\nExporting results...\n2026-12-26 08:41:16 - INFO - Ensuring results directory exists: results\n2026-12-26 08:41:16 - INFO - Exported 4 results to TXT: results/localhost:8000_20261226_084116_20261226_084116.txt\nResults exported to results/\n2026-12-26 08:41:16 - INFO - Exported 4 results to formats: txt\n2026-12-26 08:41:16 - INFO - Closed HTTP session\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 20088,
+  "output": 1642,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05659
+ }
+}

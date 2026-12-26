@@ -1,0 +1,76 @@
+schema_version: 1
+id: yetanotherpomodoroapp--yapa-2
+name: YAPA 2
+description: Desktop Pomodoro timer that logs completed pomodoros locally and shows them on a calendar.
+category: time-tracking
+keywords: [pomodoro, focus timer, productivity, study, break reminder, work sessions]
+stack: [c#, avalonia, wpf, sqlite]
+app_type: desktop
+features:
+  - text: Work and break timer with long breaks, auto-start and named profiles
+    evidence: [YAPA.Shared/Common/PomodoroEngine.cs]
+  - text: History calendar and chart with a profile filter
+    evidence: [YAPA.Avalonia/Plugins/Dashboard/GithubDashboard.axaml.cs]
+  - text: Asks to resume an unfinished pomodoro after a restart
+    evidence: [YAPA.Avalonia/App.axaml.cs]
+  - text: Plays chosen music during work or break
+    evidence: [YAPA.Avalonia/Plugins/SoundSettings/MusicPlayer/MusicPlayer.cs]
+  - text: Two timer themes, one showing motivational quotes
+    evidence: [YAPA.Avalonia/Themes/Motivational/MotivationalTheme.axaml.cs]
+  - text: Minimizes to the system tray
+    evidence: [YAPA.Avalonia/Plugins/MinimizeToTray/SystemTray.cs]
+  - text: Command line arguments start, stop or pause the running app
+    evidence: [YAPA.Avalonia/Infrastructure/AbstractWindow.cs]
+  - text: Spoken timer changes for screen readers
+    evidence: [YAPA.Shared/Common/TimerSpeech.cs]
+not_included: [Task or to-do list, Global keyboard shortcuts, Cloud sync or user accounts, Export of history, Website or app blocking]
+good_for: A personal focus timer on Windows, macOS or Linux with local history.
+not_for: Teams, billing hours to clients, or web and mobile use.
+data_model: [PomodoroEntity, PomodoroProfile]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 236, loc: 22831, tokens: 386439}
+requires: [dotnet sdk 9.0, apt fonts-dejavu-core libegl1, apt libfontconfig1 libgl1 libice6 libsm6, apt libx11-6 libx11-xcb1 libxcursor1, apt libxext6 libxi6 libxrandr2]
+setup: ['dotnet restore YAPA.Avalonia --source https://api.nuget.org/v3/index.json', 'dotnet restore YAPA.Avalonia.Tests --source https://api.nuget.org/v3/index.json']
+build: dotnet build YAPA.Avalonia --no-restore
+run: dotnet run --project YAPA.Avalonia --no-build -- /settings
+test: dotnet test YAPA.Avalonia.Tests --no-restore
+port: null
+open: null
+env_required: [AVALONIA_TELEMETRY_OPTOUT, YAPA_HOME]
+config_files: []
+structure:
+  - {path: YAPA.Shared/Common, role: 'Timer engine, settings, commands and history logic'}
+  - {path: YAPA.Shared/Contracts, role: Interfaces and the history entity}
+  - {path: YAPA.Avalonia, role: Cross-platform desktop app}
+  - {path: YAPA.Avalonia/Infrastructure, role: 'Base window, service registration, plugin and theme loading'}
+  - {path: YAPA.Avalonia/Plugins, role: 'Dashboard, sound, tray and timer settings'}
+  - {path: YAPA.Avalonia/Themes, role: Timer window themes}
+  - {path: YAPA.Avalonia/Specifics, role: 'SQLite storage, sound playback, updater and platform code'}
+  - {path: YAPA, role: Windows-only WPF version of the app}
+  - {path: YAPA.Avalonia.Tests, role: Headless tests of the windows}
+  - {path: YAPA.Shared.Tests, role: Tests of the engine and shared logic}
+customize:
+  - {what: Default durations and rounds, where: YAPA.Shared/Common/PomodoroEngine.cs}
+  - {what: Default timer window layout, where: YAPA.Avalonia/Themes/Yapa/YapaTheme.axaml}
+  - {what: Motivational quotes, where: YAPA.Avalonia/Themes/Motivational/Quotes.cs}
+  - {what: History storage, where: YAPA.Avalonia/Specifics/ItemRepository.cs}
+  - {what: Update source of the cross-platform app, where: YAPA.Avalonia/Specifics/Updater.cs}
+  - {what: About page, where: YAPA.Avalonia/Settings/AboutPage.axaml}
+  - {what: Service registrations, where: YAPA.Avalonia/Infrastructure/DependencyContainer.cs}
+known_issues: [WPF updater falls back to plain HTTP, Bundled Segoe UI Light font is Microsoft's]
+source: https://github.com/YetAnotherPomodoroApp/YAPA-2
+commit: "3a5314133c31b4b3bb2cddc92593d4f6e24412ac"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE.TXT, sha256: "78adcb078d0b905c03f71cd6765f13264384fab299f3f2598e6e1e1272fa00b8"}
+copyright: null
+stars: 575
+last_upstream_commit: "2026-12-13"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,126 @@
+{
+ "category": "helpdesk",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "les-bogoss--laradesk",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 173,
+   "loc": 55992,
+   "tokens": 747516
+  },
+  "requires": [
+   "php 8.3",
+   "composer",
+   "php extensions gd, pdo_mysql, zip"
+  ],
+  "setup": [
+   "composer install",
+   "php artisan key:generate",
+   "php artisan migrate:fresh --seed"
+  ],
+  "build": null,
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": null,
+  "port": 8000,
+  "open": "/login",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "purpose": "Local environment settings for the database, asset address, sessions and mail"
+   }
+  ],
+  "source": "https://github.com/les-bogoss/LaraDESK",
+  "commit": "b6a692eaaa320c69c5d85884511ca33782138839",
+  "main_language": "php",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "560d0d0380ee88571e0faef31233a89feb53edb8eab047672468447c4dbf71ae"
+   }
+  ],
+  "copyright": "Copyright 2022 HAMON",
+  "stars": 26,
+  "last_upstream_commit": "2025-03-21",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: Packagist/laravel/framework GHSA-f9x3-7vq9-cph6"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "LaraDESK is a complete Laravel helpdesk web application that needs only PHP and a MySQL database.",
+  "category": "helpdesk",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.3-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "pdo_mysql",
+   "gd",
+   "zip"
+  ],
+  "node": null,
+  "services": [
+   "mysql"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "content": "APP_NAME=LaraDESK\nAPP_ENV=local\nAPP_KEY=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n# Serve CSS and JavaScript over plain HTTP on the local server\nASSET_URL=http://localhost:8000\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=app\nDB_USERNAME=app\nDB_PASSWORD=app\n\nCACHE_DRIVER=file\nSESSION_DRIVER=file\nQUEUE_CONNECTION=sync\nMAIL_MAILER=log\n",
+    "purpose": "Local environment settings for the database, asset address, sessions and mail"
+   }
+  ],
+  "setup": [
+   "composer install",
+   "php artisan key:generate",
+   "php artisan migrate:fresh --seed"
+  ],
+  "build": null,
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login",
+  "title": "LaraDESK",
+  "elements": 6
+ },
+ "page_text": "LOGIN\nEmail\nPassword\nlogin\n\nAlready have an account ? Register\nForgot your password ?",
+ "attempts": 2,
+ "usage": {
+  "input": 25087,
+  "output": 3500,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08517
+ }
+}

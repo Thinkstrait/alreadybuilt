@@ -1,0 +1,123 @@
+{
+ "category": "real-estate",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "brokalys--map-app",
+  "backing_services": [],
+  "size": {
+   "files": 79,
+   "loc": 3418,
+   "tokens": 36321
+  },
+  "requires": [
+   "node 20"
+  ],
+  "setup": [
+   "yarn install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "yarn start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "REACT_APP_BUGSNAG_KEY",
+   "BROWSER",
+   "PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/brokalys/map-app",
+  "commit": "376e3b47ac321eb1f27b54f7fec9ac8a48909283",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9931d3eb75d605b5326fd71fac0fee6108c778ccac31fa4b28f19e617a2ce97e"
+   }
+  ],
+  "copyright": "Copyright (c) 2020-2022 Brokalys",
+  "stars": 41,
+  "last_upstream_commit": "2025-12-09",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 9,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from www.googletagmanager.com, fonts.googleapis.com, brokalys.com, maps.googleapis.com",
+  "Packages with a critical vulnerability: npm/@babel/traverse GHSA-67hx-6x53-jw92, npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/form-data GHSA-fjxv-7rqg-78g4, npm/immutable GHSA-wf6x-7x77-mvgw",
+  "Runs scripts during installation: package.json: prepare: husky install"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete React real estate price map that starts with a placeholder Bugsnag key, although the map and price data need Google Maps and the Brokalys API.",
+  "category": "real-estate",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:20-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "REACT_APP_BUGSNAG_KEY",
+    "value": "test"
+   },
+   {
+    "name": "BROWSER",
+    "value": "none"
+   },
+   {
+    "name": "PORT",
+    "value": "3000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "yarn install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "yarn start",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "www.googletagmanager.com",
+   "fonts.googleapis.com",
+   "brokalys.com",
+   "maps.googleapis.com",
+   "static-api.brokalys.com"
+  ],
+  "blocked_scripts": 2,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Brokalys || Real estate price map",
+  "elements": 11
+ },
+ "page_text": "Brokalys\nOTHER PRODUCTS\nChrome Extension\nPinger Notifications\nSUPPORT\nSupport The Project\nSend Feedback\nInterested in a specific building?\n\nZoom in on the map and click on a building. This will show data about your selected building.\n\nReal sales data source: VZD; licensed under CC 4.0\n\nTerms & Conditions\n●\nPrivacy Policy\nAverage Prices in Vecpilsēta\nRīga\nVecpilsēta\nClassifieds\nApartment\nSell\nPrice/sqm\nFailed loading chart data. Please try again later.\nLast datapoint\n?\nAVERAGE PRICE (€/M2) \n?\nRENTAL YIELD \nFailed loading the map. Please try again later.",
+ "attempts": 2,
+ "usage": {
+  "input": 17970,
+  "output": 2241,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05835
+ }
+}

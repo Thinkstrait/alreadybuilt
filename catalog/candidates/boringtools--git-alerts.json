@@ -1,0 +1,87 @@
+{
+ "category": "security-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "boringtools--git-alerts",
+  "backing_services": [],
+  "size": {
+   "files": 26,
+   "loc": 848,
+   "tokens": 9310
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o git-alerts .",
+  "run": "./git-alerts --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/boringtools/git-alerts",
+  "commit": "e71a2c22aa53284d5ce32daa93d1f5a8ae4a5ec5",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 231,
+  "last_upstream_commit": "2026-08-25",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line tool that shows help without any account; only scanning GitHub needs network access and optionally a token.",
+  "category": "security-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o git-alerts .",
+  "run": "./git-alerts --help",
+  "test": null,
+  "example": "./git-alerts scan --help",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "\n _____    _   _                _                 _         \n/ ____|  (_) | |       /\\     | |               | |        \n| |  __   _  | |_     /  \\    | |   ___   _ __  | |_   ___ \n| | |_ | | | | __|   / /\\ \\   | |  / _ \\ | '__| | __| / __|\n| |__| | | | | |_   / ____ \\  | | |  __/ | |    | |_  \\__ \\\n \\_____| |_|  \\__| /_/    \\_\\ |_|  \\___| |_|     \\__| |___/\t\t\t\t\t\t\t\t\t\t\t\t\t\t \n\nA Public Git repository & misconfiguration detection tool\n\nUsage:\n  git-alerts [command]\n\nAvailable Commands:\n  completion  Generate the autocompletion script for the specified shell\n  detect      Scan with secrets detection\n  help        Help about any command\n  monitor     Monitor public repositories\n  scan        Scan public repositories\n\nFlags:\n  -h, --help                     help for git-alerts\n  -o, --org string               GitHub organization name\n  -r, --report-path string       Report file path (default \"/tmp/\")\n  -u, --users-file-path string   Users file path (CSV)\n\nUse \"git-alerts [command] --help\" for more information about a command.\n",
+  "example_output": "\n _____    _   _                _                 _         \n/ ____|  (_) | |       /\\     | |               | |        \n| |  __   _  | |_     /  \\    | |   ___   _ __  | |_   ___ \n| | |_ | | | | __|   / /\\ \\   | |  / _ \\ | '__| | __| / __|\n| |__| | | | | |_   / ____ \\  | | |  __/ | |    | |_  \\__ \\\n \\_____| |_|  \\__| /_/    \\_\\ |_|  \\___| |_|     \\__| |___/\t\t\t\t\t\t\t\t\t\t\t\t\t\t \n\nScan public repositories\n\nUsage:\n  git-alerts scan [flags]\n\nFlags:\n  -h, --help   help for scan\n\nGlobal Flags:\n  -o, --org string               GitHub organization name\n  -r, --report-path string       Report file path (default \"/tmp/\")\n  -u, --users-file-path string   Users file path (CSV)\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 7734,
+  "output": 601,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02148
+ }
+}

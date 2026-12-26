@@ -1,0 +1,139 @@
+{
+ "category": "file-converter",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "hasan580--universial-file-converter",
+  "backing_services": [],
+  "size": {
+   "files": 92,
+   "loc": 14033,
+   "tokens": 267671
+  },
+  "requires": [
+   "node 22",
+   "apt fonts-dejavu-core libasound2",
+   "apt libatk-bridge2.0-0 libatk1.0-0",
+   "apt libcairo2 libcups2 libdbus-1-3",
+   "apt libdrm2 libgbm1 libgtk-3-0",
+   "apt libnotify4 libnspr4 libnss3",
+   "apt libpango-1.0-0 libxcomposite1",
+   "apt libxdamage1 libxfixes3 libxkbcommon0"
+  ],
+  "setup": [
+   "npm ci",
+   "npx install-electron"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": "xvfb-run -a npm test",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "ELECTRON_DISABLE_SANDBOX",
+   "NODE_USE_ENV_PROXY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Hasan580/universial-file-converter",
+  "commit": "c1a349102a05a576fff2b810738a4697607acd23",
+  "main_language": "javascript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "6e19f9663511f7452de6a4441c2acbd53b113af5652f1a262dd4a7c166351b95"
+   }
+  ],
+  "copyright": "Copyright 2026 Hassan F. (https://github.com/Hasan580)",
+  "stars": 22,
+  "last_upstream_commit": "2026-10-27",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "src/renderer/assets/fonts/LICENSE-CormorantGaramond.txt is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Electron desktop file converter that works locally without accounts; only downloads and AI features need the network or a key.",
+  "category": "file-converter",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "node:22-bookworm",
+  "packages": [
+   "libgtk-3-0",
+   "libnss3",
+   "libnspr4",
+   "libasound2",
+   "libgbm1",
+   "libdrm2",
+   "libxss1",
+   "libxtst6",
+   "libxkbcommon0",
+   "libatk-bridge2.0-0",
+   "libatk1.0-0",
+   "libcups2",
+   "libxcomposite1",
+   "libxdamage1",
+   "libxrandr2",
+   "libxfixes3",
+   "libpango-1.0-0",
+   "libcairo2",
+   "libdbus-1-3",
+   "libnotify4",
+   "fonts-dejavu-core",
+   "xvfb",
+   "xauth"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ELECTRON_DISABLE_SANDBOX",
+    "value": "1"
+   },
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npx install-electron"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": "xvfb-run -a npm test",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"Uni Companion\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 30948,
+  "output": 2595,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08785
+ }
+}

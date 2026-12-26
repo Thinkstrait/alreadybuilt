@@ -1,0 +1,68 @@
+schema_version: 1
+id: ty13r--substack-mcp-plus
+name: Substack MCP Plus
+description: MCP server that lets an AI assistant draft, edit and publish Substack posts.
+category: newsletter
+keywords: [substack, newsletter, blog, publishing, writer, drafts, ai assistant]
+stack: [python, mcp, python-substack, playwright, nodejs]
+app_type: other
+features:
+  - text: MCP tools to create, update and duplicate draft posts
+    evidence: [src/server.py, src/handlers/post_handler.py]
+  - text: Publishes or deletes drafts, with a confirm step
+    evidence: [src/server.py]
+  - text: Uploads local image files to Substack
+    evidence: [src/handlers/image_handler.py]
+  - text: Browser sign-in script that saves an encrypted session token
+    evidence: [setup_auth.py, src/simple_auth_manager.py]
+not_included: [Post scheduling, Post analytics such as views and opens, Graphical or web interface, Publishing to platforms other than Substack]
+good_for: Writers managing their own Substack posts from an MCP client such as Claude Desktop.
+not_for: Other blog platforms, or users who need an official, stable API.
+data_model: [auth_data]
+auth: [none]
+external_services: [Substack]
+backing_services: []
+ui_languages: [en]
+size: {files: 106, loc: 14104, tokens: 221335}
+requires: [python 3.12]
+setup: ['pip install -e ".[dev]" "mcp>=1.10,<2"']
+build: null
+run: python mcp_client.py --help
+test: python -m pytest tests/unit
+port: null
+open: null
+env_required: [SUBSTACK_PUBLICATION_URL, SUBSTACK_SESSION_TOKEN]
+config_files:
+  - {path: mcp_client.py, purpose: 'Small MCP client that starts the server and lists its tools, since the server only speaks MCP over stdio.'}
+structure:
+  - {path: src/server.py, role: MCP tool definitions and tool call handling}
+  - {path: src/handlers/post_handler.py, role: 'Draft, publish, read and preview logic'}
+  - {path: src/handlers/auth_handler.py, role: Signs in to Substack and caches the client}
+  - {path: src/handlers/image_handler.py, role: Image upload}
+  - {path: src/converters, role: Markdown and HTML to Substack blocks}
+  - {path: src/utils/api_wrapper.py, role: Error handling around python-substack}
+  - {path: src/simple_auth_manager.py, role: Encrypted token file in the home folder}
+  - {path: setup_auth.py, role: Browser sign-in setup script}
+  - {path: src/index.js, role: Node launcher that starts the Python server}
+  - {path: tests/unit, role: Unit tests}
+customize:
+  - {what: 'Tool names, descriptions and confirmation messages', where: src/server.py}
+  - {what: 'Post creation, paywall and preview rules', where: src/handlers/post_handler.py}
+  - {what: Markdown formatting conversion, where: src/converters/markdown_converter.py}
+  - {what: Sign-in methods and client cache time, where: src/handlers/auth_handler.py}
+  - {what: Browser login flow, where: setup_auth.py}
+  - {what: npm package name and command names, where: package.json}
+known_issues: ['Uses Substack''s unofficial private API, which can change', The confirm flag is set by the calling model; user approval is not verified, 'Draft listing returns an empty list, not an error, when the API call fails', 'Project docs say bold, italic and links may show as raw Markdown', Written for the mcp 1.x server API; the test pinned mcp below 2]
+source: https://github.com/ty13r/substack-mcp-plus
+commit: "41a9ad578850a2966a9f13fa5cce28b07abc1a2f"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e6948e069db42365e3183caa8034cce165762fd0342f43d53cb36ee40e8f09fa}
+copyright: Copyright (c) 2024 ty13r and contributors
+stars: 27
+last_upstream_commit: "2026-04-30"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

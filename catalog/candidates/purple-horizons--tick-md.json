@@ -1,0 +1,87 @@
+{
+ "category": "project-management",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "purple-horizons--tick-md",
+  "backing_services": [],
+  "size": {
+   "files": 133,
+   "loc": 35637,
+   "tokens": 470554
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "cd cli && npm run build",
+  "run": "node cli/dist/cli.js --help",
+  "test": "cd cli && npm test",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Purple-Horizons/tick-md",
+  "commit": "031e81550d82a93de17ce977f5b61358bc5d09ef",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0612e5f8ab986d0e22d95244dfdee84ab91f749e62f1bc53a437499ae4f14469"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Purple Horizons",
+  "stars": 32,
+  "last_upstream_commit": "2026-10-17",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete task coordination tool (the tick CLI, with an MCP server and dashboard) that runs locally on Markdown files without any account.",
+  "category": "project-management",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "cd cli && npm run build",
+  "run": "node cli/dist/cli.js --help",
+  "test": "cd cli && npm test",
+  "example": "node cli/dist/cli.js status && node cli/dist/cli.js digest",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: tick [options] [command]\n\nMulti-agent task coordination via Markdown\n\nOptions:\n  -V, --version                          output the version number\n  -h, --help                             display help for command\n\nCommands:\n  init [options]                         Initialize a new Tick project\n  status                                 Show project status and task summary\n  add [options] <title>                  Create a new task\n  claim [options] [task-id] [agent]      Claim a task for an agent (shows available tasks if task-id omitted)\n  release [options] <task-id> <agent>    Release a claimed task\n  done [options] [task-id] [agent]       Mark a task as complete (defaults to current task if omitted)\n  reopen [options] <task-id> <agent>     Reopen a completed task\n  delete [options] <task-id>             Delete a task from TICK.md\n  edit [options] <task-id> <agent>       Edit task fields directly\n  block [options] <task-id> <agent>      Mark a task blocked and record who/what it is waiting on\n  unblock [options] <task-id> <agent>    Clear a block (back to in_progress if claimed, else todo)\n  comment [options] <task-id> <agent>    Add a comment to a task\n  digest [options]                       Markdown/JSON board digest grouped by status, with waiting-on and stale tasks\n  sync [options]                         Commit TICK.md changes to git\n  validate [options]                     Validate TICK.md for errors and warnings\n  repair [options]                       Auto-fix common TICK.md issues\n  conflicts [options]                    Check for conflicts and concurrent agent activity\n  compact [options]                      Compact task history to reduce file size\n  history-stats                          Show history statistics and compaction recommendations\n  agent                                  Manage agents\n  list [options]                         List tasks with filtering\n  graph [options]                        Visualize task dependencies\n  watch [options]                        Watch TICK.md for changes in real-time\n  import [options] [file]                Import tasks from a YAML file or stdin\n  undo [options]                         Undo the last tick commit or restore from backup\n  batch                                  Batch mode for grouping multiple changes into one commit\n  broadcast [options] <agent> <message>  Send a message to the squad log\n  broadcasts [options]                   List recent broadcasts from the squad log\n  notify                                 Send notifications to configured webhooks\n  archive [options]                      Archive completed tasks to ARCHIVE.md\n  archived [options]                     List archived tasks from ARCHIVE.md\n  backup                                 Manage TICK.md backups\n  completion <shell>                     Generate shell completion script (bash, zsh, fish)\n  help [command]                         display help for command\n",
+  "example_output": "\n📋 Tick.md - Multi-Agent Coordination Protocol\n   Schema: 1.0 · Updated: 2/18/2026, 3:45:11 AM\n\n👥 Agents\n   ● @gianni (human) → TASK-003\n   ◌ @ralph (human)\n   ○ @claude-code (bot)\n   ● @content-bot (bot) → TASK-012\n   ○ @qa-bot (bot)\n   ○ test-bot (bot)\n\n📝 Tasks\n   Backlog (2)\n     ■ TASK-048 Implement GitHub Issues sync #integration #github #future\n     ■ TASK-050 Interactive TUI mode #future #tui\n   Done (29)\n     ■ TASK-032 Build orchestrator role & skill #orchestrator #skill #multi-agent\n     ■ TASK-020 Build tick validate command #cli #validation\n     ■ TASK-021 Build tick agent register command #cli #agents\n     ■ TASK-022 Build tick agent list command #cli #agents\n     ■ TASK-024 Build tick reopen command #cli #undo\n     ... and 24 more\n\n📊 Summary\n   Total: 31 · Done: 29 · In Progress: 0 · Blocked: 0\n   Completion: ███████████████████░ 94%\n\n# Tick.md - Multi-Agent Coordination Protocol — board digest\n\n_Generated Sat, Dec 26, 2026, 7:54 AM UTC_\n\nTodo 0 · Working 0 · Blocked 0 · Ready for review 0 · Done (last 24h) 0\n\n## ⏸ Blocked (0)\n\n_none_\n\n## 👀 Ready for review (0)\n\n_none_\n\n## 🔨 Working (0)\n\n_none_\n\n## 📋 Todo (0)\n\n_none_\n\n## ✅ Done (last 24h) (0)\n\n_none_\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 20258,
+  "output": 1365,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05417
+ }
+}

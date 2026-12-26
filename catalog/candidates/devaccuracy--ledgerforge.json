@@ -1,0 +1,115 @@
+{
+ "category": "accounting",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "devaccuracy--ledgerforge",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 142,
+   "loc": 32916,
+   "tokens": 509496
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/ledgerforge ./cmd/ledgerforge",
+  "run": "./bin/ledgerforge serve",
+  "test": null,
+  "port": 8420,
+  "open": "/healthz",
+  "env_required": [
+   "LF_DATABASE_URL",
+   "LF_SIGNING_KEY",
+   "LF_TEST_DATABASE_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/devaccuracy/ledgerforge",
+  "commit": "8dbcf6e25dd23342383b506ad5a8df6611eabf53",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "74fb1cf7015d3fcc250a6fa6038d1479d3b6a233fb03ad6275f3050134af0b8c"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "08a0b85c9af871cf3939781b029d40a18d695bd21eb5da2897a2140036fb13ff"
+   }
+  ],
+  "copyright": "Copyright 2026 LedgerForge Contributors",
+  "stars": 41,
+  "last_upstream_commit": "2026-12-25",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete ledger server with an HTTP API, MCP endpoint and CLI, and it needs only PostgreSQL.",
+  "category": "accounting",
+  "app_type": "api",
+  "verify": "api",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "LF_DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app?sslmode=disable"
+   },
+   {
+    "name": "LF_SIGNING_KEY",
+    "value": "dGVzdHRlc3R0ZXN0dGVzdHRlc3R0ZXN0dGVzdHRlc3Q="
+   },
+   {
+    "name": "LF_TEST_DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app?sslmode=disable"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/ledgerforge ./cmd/ledgerforge",
+  "run": "./bin/ledgerforge serve",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8420,
+  "open": "/healthz",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8420",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"status\":\"ok\"}\n",
+ "attempts": 1,
+ "usage": {
+  "input": 14446,
+  "output": 1639,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04528
+ }
+}

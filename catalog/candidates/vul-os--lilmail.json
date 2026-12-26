@@ -1,0 +1,114 @@
+{
+ "category": "email-client",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "vul-os--lilmail",
+  "backing_services": [],
+  "size": {
+   "files": 175,
+   "loc": 42898,
+   "tokens": 650098
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o lilmail .",
+  "run": "./lilmail",
+  "test": "go test ./...",
+  "port": 3000,
+  "open": "/login",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "config.toml",
+    "purpose": "Minimal configuration with test secrets and the in-memory demo mailbox enabled."
+   }
+  ],
+  "source": "https://github.com/vul-os/lilmail",
+  "commit": "b26b2ae6f5f7bb929f03f0c73d7e697c0c02e790",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE-MIT",
+    "sha256": "5f8ec012813255bef88051a49c65dac763f10e8726a39882c521c358e1fcddd2"
+   },
+   {
+    "path": "LICENSE-APACHE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 VulOS (https://github.com/vul-os)",
+  "stars": 62,
+  "last_upstream_commit": "2026-08-10",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "site/assets/vendor/mermaid.min.js is under MPL-2.0",
+  "site/assets/fonts/LICENSES.md is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted mail, calendar and contacts client that starts from one Go binary and has an in-memory demo mode needing no mail server.",
+  "category": "email-client",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "config.toml",
+    "content": "[server]\nport = 3000\n\n[imap]\nserver = \"localhost\"\nport = 993\ntls = true\n\n[smtp]\nport = 587\nuse_starttls = true\n\n[jwt]\nsecret = \"test-jwt-secret-for-local-use-only\"\n\n[encryption]\nkey = \"test-encryption-key-32-chars-000\"\n\n[demo]\nenabled = true\n",
+    "purpose": "Minimal configuration with test secrets and the in-memory demo mailbox enabled."
+   }
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o lilmail .",
+  "run": "./lilmail",
+  "test": "go test ./...",
+  "example": null,
+  "port": 3000,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/login",
+  "title": "lilmail",
+  "elements": 6
+ },
+ "page_text": "lilmail\nEmail address\nPassword\nRemember me for 30 days\nSign in\n\nRequires IMAP server credentials\n\nOpen-source licences",
+ "attempts": 1,
+ "usage": {
+  "input": 20906,
+  "output": 1135,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05316
+ }
+}

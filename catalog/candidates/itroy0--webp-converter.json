@@ -1,0 +1,96 @@
+{
+ "category": "file-converter",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "itroy0--webp-converter",
+  "backing_services": [],
+  "size": {
+   "files": 11,
+   "loc": 4845,
+   "tokens": 86837
+  },
+  "requires": [
+   "python 3.12",
+   "apt fonts-dejavu xauth xvfb"
+  ],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python webp_converter_gui.py",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/iTroy0/WebP-Converter",
+  "commit": "49ec00559c2e7715b1534b29f007349acb03c600",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0ce3f11e6283e6b34d46a52f6e93cc0aa6d3a0ce4e55cd1dbc92d830603f03f8"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 iTroy0",
+  "stars": 71,
+  "last_upstream_commit": "2026-11-19",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 6,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: PyPI/pillow GHSA-332p-7hrc-92wf, PyPI/pillow GHSA-3f63-hfp8-52jq, PyPI/pillow GHSA-5x8w-8jj5-q52h, PyPI/pillow GHSA-8g5g-8vmr-9782"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Tkinter desktop converter that runs locally on Linux, with FFmpeg supplied by a pip package and no accounts or special hardware.",
+  "category": "file-converter",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "xvfb",
+   "xauth",
+   "fonts-dejavu"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python webp_converter_gui.py",
+  "test": "xvfb-run -a python -m unittest",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"WebP → Video  ·  v2.4.0\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 15842,
+  "output": 1808,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04976
+ }
+}

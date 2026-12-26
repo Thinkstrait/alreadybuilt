@@ -1,0 +1,111 @@
+{
+ "category": "helpdesk",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "taoshihan1991--goflylivechat",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 123,
+   "loc": 11900,
+   "tokens": 140685
+  },
+  "requires": [
+   "go 1.23",
+   "apt default-mysql-client"
+  ],
+  "setup": [
+   "mysql -h 127.0.0.1 -u root -papp -e \"CREATE DATABASE IF NOT EXISTS goflychat CHARSET utf8mb4\"",
+   "mysql -h 127.0.0.1 -u root -papp -e \"GRANT ALL ON goflychat.* TO 'goflychat'@'%' IDENTIFIED BY 'goflychat'\"",
+   "go mod download",
+   "go run main.go install"
+  ],
+  "build": "go build -o gochat",
+  "run": "./gochat server",
+  "test": null,
+  "port": 8081,
+  "open": "/login",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/taoshihan1991/goflylivechat",
+  "commit": "67e960ff0c6cb7d3b42020001f2fd6d082cd9551",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 2607,
+  "last_upstream_commit": "2025-09-04",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 8,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc, Go/golang.org/x/crypto GHSA-jppx-rxg9-jmrx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete live chat support server with a web interface that needs only Go and a MySQL-compatible database.",
+  "category": "helpdesk",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.23-bookworm",
+  "packages": [
+   "default-mysql-client"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mariadb"
+  ],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "mysql -h 127.0.0.1 -u root -papp -e \"CREATE DATABASE IF NOT EXISTS goflychat CHARSET utf8mb4\"",
+   "mysql -h 127.0.0.1 -u root -papp -e \"GRANT ALL ON goflychat.* TO 'goflychat'@'%' IDENTIFIED BY 'goflychat'\"",
+   "go mod download",
+   "go run main.go install"
+  ],
+  "build": "go build -o gochat",
+  "run": "./gochat server",
+  "test": null,
+  "example": null,
+  "port": 8081,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8081",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8081/login",
+  "title": "GoflyLiveChat - Open Source Live Chat",
+  "elements": 4
+ },
+ "page_text": "GOFLY LIVE CHAT\nLog In\nCreate New Account\n\nGOFLY LIVE CHAT - Open Source Live Chat Platform",
+ "attempts": 1,
+ "usage": {
+  "input": 21805,
+  "output": 3060,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07421
+ }
+}

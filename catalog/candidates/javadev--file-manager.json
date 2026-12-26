@@ -1,0 +1,107 @@
+{
+ "category": "asset-management",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "javadev--file-manager",
+  "backing_services": [],
+  "size": {
+   "files": 2,
+   "loc": 1523,
+   "tokens": 24510
+  },
+  "requires": [
+   "maven 3",
+   "java 21",
+   "apt fontconfig fonts-dejavu-core gvfs",
+   "apt libfreetype6 libglib2.0-bin",
+   "apt libgtk-3-bin libxext6 libxi6",
+   "apt libxrender1 libxtst6"
+  ],
+  "setup": [
+   "mvn -B dependency:go-offline"
+  ],
+  "build": "mvn -B package -Dmaven.test.failure.ignore=true",
+  "run": "java -jar target/filemanager.jar",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/javadev/file-manager",
+  "commit": "c0b777b36c7c9f27b95b506435fba378a57ecc73",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "36e064fffa4ebabf2ab95be9cfb75c30e2340525208b1862285cbb449de9a16e"
+   }
+  ],
+  "copyright": "Copyright (c) 2015-2026 Valentyn Kolesnikov <0009-0003-9608-3364@orcid.org>",
+  "stars": 104,
+  "last_upstream_commit": "2026-12-26",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Java Swing desktop file manager that needs only a display and GTK libraries, with no accounts or special hardware.",
+  "category": "asset-management",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "maven:3-eclipse-temurin-21",
+  "packages": [
+   "libgtk-3-bin",
+   "libglib2.0-bin",
+   "gvfs",
+   "libxext6",
+   "libxrender1",
+   "libxtst6",
+   "libxi6",
+   "libfreetype6",
+   "fontconfig",
+   "fonts-dejavu-core"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "mvn -B dependency:go-offline"
+  ],
+  "build": "mvn -B package -Dmaven.test.failure.ignore=true",
+  "run": "java -jar target/filemanager.jar",
+  "test": "mvn -B -o test",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"FileMan :",
+   "\"Content window\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 42394,
+  "output": 3340,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11818
+ }
+}

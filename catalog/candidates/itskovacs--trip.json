@@ -1,0 +1,101 @@
+{
+ "category": "travel-planning",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "itskovacs--trip",
+  "backing_services": [],
+  "size": {
+   "files": 198,
+   "loc": 29174,
+   "tokens": 468306
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "pip install -r backend/trip/requirements.txt",
+   "cd src && npm install"
+  ],
+  "build": "cd src && npm run build && mkdir -p ../backend/frontend && cp -r dist/trip/browser/. ../backend/frontend/",
+  "run": "cd backend && python -m fastapi run trip/main.py --host 0.0.0.0 --port 8000",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/itskovacs/trip",
+  "commit": "856b1edfe81a735fce4b544c2e16a6518cebf164",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "license.txt",
+    "sha256": "3eae852e2dc6be228a0eb4050a7607fffa2a40929e7ae954e5f5ef41e2ffb063"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Kovacs",
+  "stars": 1981,
+  "last_upstream_commit": "2026-10-02",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 16,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/pillow GHSA-332p-7hrc-92wf, PyPI/pillow GHSA-5x8w-8jj5-q52h, PyPI/pillow GHSA-8g5g-8vmr-9782, PyPI/pillow GHSA-v9pv-5gc8-w2m6"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A self-hostable map tracker and trip planner (FastAPI and Angular) that uses embedded storage and needs no external accounts to start.",
+  "category": "travel-planning",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r backend/trip/requirements.txt",
+   "cd src && npm install"
+  ],
+  "build": "cd src && npm run build && mkdir -p ../backend/frontend && cp -r dist/trip/browser/. ../backend/frontend/",
+  "run": "cd backend && python -m fastapi run trip/main.py --host 0.0.0.0 --port 8000",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/auth?redirectURL=%2Fhome",
+  "title": "TRIP - Authentication",
+  "elements": 6
+ },
+ "page_text": "Sign in\n\nEnter your credentials to continue\n\nUsername\nPassword\nSign in\n\nFirst time? Create an account\n\nitskovacs/trip\nMade with ❤️ in BZH\nMAP TRACKER · TRIPS PLANNER\nWelcome to TRIP",
+ "attempts": 2,
+ "usage": {
+  "input": 34454,
+  "output": 2300,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09191
+ }
+}

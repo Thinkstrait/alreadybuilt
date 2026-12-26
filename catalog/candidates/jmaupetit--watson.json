@@ -1,0 +1,98 @@
+{
+ "category": "time-tracking",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "jmaupetit--watson",
+  "backing_services": [],
+  "size": {
+   "files": 23,
+   "loc": 6430,
+   "tokens": 81183
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install --upgrade pip",
+   ".venv/bin/pip install -e . --group dev"
+  ],
+  "build": null,
+  "run": ".venv/bin/watson --help",
+  "test": ".venv/bin/python -m pytest",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/jmaupetit/Watson",
+  "commit": "ab71f36439fb13df0c8168e7f68dfead9057893e",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3ce6084caab0a3ea104f58c5d792b3a2f752afed4d5b69514275dab40bb5b3b6"
+   }
+  ],
+  "copyright": "Copyright (c) 2015 Tailordev",
+  "stars": 2558,
+  "last_upstream_commit": "2026-12-14",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Watson is a complete command-line time tracker that works locally without any account or external service.",
+  "category": "time-tracking",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install --upgrade pip",
+   ".venv/bin/pip install -e . --group dev"
+  ],
+  "build": null,
+  "run": ".venv/bin/watson --help",
+  "test": ".venv/bin/python -m pytest",
+  "example": ".venv/bin/watson add --from \"2024-01-01 09:00\" --to \"2024-01-01 10:30\" demo +test && .venv/bin/watson log --all --no-pager",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: watson [OPTIONS] COMMAND [ARGS]...\n\n  Watson is a tool aimed at helping you monitoring your time.\n\n  You just have to tell Watson when you start working on your project with the\n  `start` command, and you can stop the timer when you're done with the `stop`\n  command.\n\nOptions:\n  --version             Show the version and exit.\n  --color / --no-color  (Don't) color output.\n  --help                Show this message and exit.\n\nCommands:\n  add        Add time to a project with tag(s) that was not tracked live.\n  aggregate  Display a report of the time spent on each project...\n  cancel     Cancel the last call to the start command.\n  config     Get and set configuration options.\n  edit       Edit a frame.\n  frames     Display the list of all frame IDs.\n  help       Display help information.\n  log        Display each recorded session during the given timespan.\n  merge      Perform a merge of the existing frames with a conflicting...\n  projects   Display the list of all the existing projects.\n  remove     Remove a frame.\n  rename     Rename a project or tag.\n  report     Display a report of the time spent on each project.\n  restart    Restart monitoring time for a previously stopped project.\n  start      Start monitoring time for the given project.\n  status     Display when the current project was started and the time...\n  stop       Stop monitoring time for the current project.\n  sync       Get the frames from the server and push the new ones.\n  tags       Display the list of all the tags.\n",
+  "example_output": "Adding project demo [test], started 2 years ago and stopped 2 years ago. (id: f996bf5)\nMonday 01 January 2024 (1h 30m 00s)\n\tf996bf5  09:00 to 10:30   1h 30m 00s  demo  [test]\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 23469,
+  "output": 2240,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06934
+ }
+}
