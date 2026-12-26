@@ -1,0 +1,66 @@
+schema_version: 1
+id: baidu-maps--mcp
+name: Baidu Map MCP Server
+description: MCP server giving AI agents Baidu Maps place search, routes and weather.
+category: maps-delivery
+keywords: [maps, directions, geocoding, places, traffic, weather, ai assistant, travel, logistics, china]
+stack: [python, typescript, nodejs, mcp]
+app_type: cli
+features:
+  - text: Convert addresses to coordinates and back
+    evidence: [src/baidu-map/node/index.ts]
+  - text: Search places and get place details
+    evidence: [src/baidu-map/node/index.ts]
+  - text: Plan routes and get distance and time matrices
+    evidence: [src/baidu-map/node/index.ts]
+  - text: Get weather, road traffic and IP-based location
+    evidence: [src/baidu-map/node/index.ts]
+  - text: Extract places from free text
+    evidence: [src/baidu-map/node/index.ts]
+  - text: Python server has an overseas option for geocoding, place search, routes and weather
+    evidence: [src/baidu-map/python/src/mcp_server_baidu_maps/map.py]
+not_included: [Map display or graphical interface, HTTP or SSE transport (stdio only), Caching of API responses, Map providers other than Baidu]
+good_for: Giving an MCP client or AI agent location lookups backed by Baidu Maps
+not_for: People wanting a map app with a screen, or a map source other than Baidu
+data_model: []
+auth: [none]
+external_services: [Baidu Maps Open Platform]
+backing_services: []
+ui_languages: [zh]
+size: {files: 4, loc: 1881, tokens: 22422}
+requires: [python 3.11]
+setup: [python -m venv .venv, ".venv/bin/pip install --no-user \"mcp[cli]>=1.9,<2\" ./src/baidu-map/python"]
+build: null
+run: ".venv/bin/python list_tools.py --help"
+test: null
+port: null
+open: null
+env_required: [BAIDU_MAPS_API_KEY]
+config_files:
+  - {path: list_tools.py, purpose: Small MCP client that starts the server over stdio and prints its tools.}
+structure:
+  - {path: src/baidu-map/python/src/mcp_server_baidu_maps/map.py, role: 'Python server: tool schemas and Baidu API calls'}
+  - {path: src/baidu-map/python/src/mcp_server_baidu_maps/__init__.py, role: Python entry point}
+  - {path: src/baidu-map/node/index.ts, role: 'Node server: tool schemas and API calls'}
+  - {path: src/baidu-map/python/pyproject.toml, role: Python package and dependencies}
+  - {path: src/baidu-map/node/package.json, role: 'Node package, dependencies and build script'}
+customize:
+  - {what: 'Python tool names, descriptions and inputs', where: src/baidu-map/python/src/mcp_server_baidu_maps/map.py}
+  - {what: 'Python server name, instructions and API base URL', where: src/baidu-map/python/src/mcp_server_baidu_maps/map.py}
+  - {what: 'Node tools, server name and API calls', where: src/baidu-map/node/index.ts}
+  - {what: Python package name and version, where: src/baidu-map/python/pyproject.toml}
+  - {what: Node package name and version, where: src/baidu-map/node/package.json}
+known_issues: ['Key variable differs: BAIDU_MAPS_API_KEY (Python), BAIDU_MAP_API_KEY (Node)', Python HTTP status errors can expose the API key in the request URL, POI extraction needs extra permission from Baidu, Some tool names and inputs differ between Python and Node, "3 packages have critical vulnerabilities"]
+source: https://github.com/baidu-maps/mcp
+commit: aca9b28924112106e261786abc2dadfc1b39dda4
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a2f0be30f84763c381e971099aba9d4a1f965c070dd10980fde03aa6ad6ca29f}
+copyright: Copyright (c) 2025 baidu-maps
+stars: 453
+last_upstream_commit: "2025-08-13"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

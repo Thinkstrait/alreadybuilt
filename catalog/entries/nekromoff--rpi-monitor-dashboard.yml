@@ -1,0 +1,68 @@
+schema_version: 1
+id: nekromoff--rpi-monitor-dashboard
+name: RPi Monitor Dashboard
+description: Dashboard showing reports from Raspberry Pi and Linux devices and sending them commands
+category: uptime-monitoring
+keywords: [raspberry pi, device monitoring, remote commands, temperature, screenshots]
+stack: [php, python]
+app_type: web
+features:
+  - text: Device script sends output of configured commands to the server
+    evidence: [report.py]
+  - text: Dashboard shows each device's latest values
+    evidence: [index.php]
+  - text: Red background for devices that miss the reporting interval
+    evidence: [index.php]
+  - text: Optional screenshot upload and display
+    evidence: [report.py, index.php]
+  - text: Edit device commands from the dashboard, per device or all
+    evidence: [index.php]
+  - text: Queue or cancel one-time shell commands
+    evidence: [index.php]
+  - text: Optional self-update of the device script
+    evidence: [report.py]
+  - text: Optional single-user dashboard login
+    evidence: [index.php]
+not_included: [Alerts by email or message, History or charts of past readings, Authentication of reporting devices, Removing a device in the dashboard]
+good_for: Watching a few Raspberry Pi or Linux devices from one page
+not_for: Public servers without added security, or keeping metric history
+data_model: [log, config, onetime, screenshot]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 3, loc: 452, tokens: 8532}
+requires: [php 8.4, composer]
+setup: [mkdir -p logs]
+build: null
+run: php -S 0.0.0.0:8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.php, role: 'Server: receives reports, serves updates, renders dashboard'}
+  - {path: config.php, role: 'Server settings: timezone, interval, login'}
+  - {path: report.py, role: 'Device script, meant to run from cron'}
+  - {path: config.toml.example, role: 'Example device config: server URL and commands'}
+customize:
+  - {what: 'Timezone, reporting interval and dashboard login', where: config.php}
+  - {what: 'Server URL and commands, in a copy named config.toml', where: config.toml.example}
+  - {what: 'Dashboard title, layout and colours', where: index.php}
+  - {what: Source URL for device script updates (REPORT_PY_URL), where: index.php}
+  - {what: How devices collect data and apply updates, where: report.py}
+known_issues: ['Login does not protect POST or cancel requests: anyone can queue shell commands that devices run', 'Reported values are shown unescaped, allowing script injection', A config update is skipped on a run that also fetches one-time commands, '''Apply to all'' counts requests, not devices, so some may get it twice or never', Server fetches report.py from GitHub daily; auto_update overwrites local edits]
+source: https://github.com/nekromoff/rpi-monitor-dashboard
+commit: c2d4801278e7d1ed881bb0952d8752dd39ae1ae9
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7a75290ae8361a880eac7246bec5767b5513dd35b3d7fac68da1431464452075"}
+copyright: Copyright (c) 2024 Daniel Duris
+stars: 45
+last_upstream_commit: "2025-05-28"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

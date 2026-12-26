@@ -1,0 +1,77 @@
+schema_version: 1
+id: kully--pixel-paint
+name: Pixel Paint
+description: Browser editor for drawing 32x32 pixel art and saving it as a PNG.
+category: image-editor
+keywords: [pixel art, drawing, paint, sprite editor, icon maker, "8-bit", retro, game art]
+stack: [javascript, html, css]
+app_type: web
+features:
+  - text: Pencil and eraser on a 32x32 grid
+    evidence: [js/tools.js, js/eventHandlers.js]
+  - text: Bucket fill of connected cells of one color
+    evidence: [js/algo.js]
+  - text: Select an area, move it or Alt-drag a copy
+    evidence: [js/eventHandlers.js]
+  - text: Copy, cut and paste a selection
+    evidence: [js/eventHandlers.js]
+  - text: NES and Game Boy palettes with two swappable colors
+    evidence: [js/palette.js, js/script.js]
+  - text: Color picker tool
+    evidence: [js/eventHandlers.js]
+  - text: Undo and redo
+    evidence: [js/historyStates.js]
+  - text: Grid overlay toggle
+    evidence: [js/script.js]
+  - text: Download the drawing as a 32x32 PNG
+    evidence: [js/eventHandlers.js]
+not_included: [Keeping the drawing after a page reload, Opening image files, Canvas size setting, Layers, Animation frames, Custom colors, Touch input]
+good_for: A simple base for a sprite or icon drawing tool that runs as static files.
+not_for: Large or layered artwork, animation, or drawing on phones.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 9, loc: 1909, tokens: 22440}
+requires: [python 3.12]
+setup: []
+build: null
+run: python -m http.server 8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Page with toolbar, palette switch and shortcut list'}
+  - {path: main.css, role: 'Layout, colors and toolbar icons'}
+  - {path: js/script.js, role: 'Constants, state, startup, grid, undo and selection helpers'}
+  - {path: js/eventHandlers.js, role: 'Mouse and keyboard input, selection, clipboard, PNG export'}
+  - {path: js/tools.js, role: 'Tool list, hotkeys, cursors and tool actions'}
+  - {path: js/algo.js, role: Flood fill and line drawing}
+  - {path: js/historyStates.js, role: Undo and redo history}
+  - {path: js/palette.js, role: Palette color lists}
+  - {path: js/utils.js, role: 'Color conversion, cell creation and UI helpers'}
+  - {path: img, role: Toolbar icons and cursors}
+customize:
+  - {what: Palette colors, where: js/palette.js}
+  - {what: 'Page title, texts and author''s email link', where: index.html}
+  - {what: Theme colors and layout, where: main.css}
+  - {what: Tool hotkeys and cursors, where: js/tools.js}
+  - {what: Undo limit and grid line style, where: js/script.js}
+  - {what: PNG export and file name, where: js/eventHandlers.js}
+known_issues: ['Pencil hotkey is N in the code, but the shortcut list says P', Undo after moving a selection does not restore the moved pixels]
+source: https://github.com/Kully/pixel-paint
+commit: "6dca77a1882ac55ef45bbfb299051d93c35b7113"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "7bbef0e80b52702d0b32d2aacae3493cfc5c948f0e75248a8b9a6824de4f9d95"}
+copyright: Copyright (c) 2020 Adam Kulidjian
+stars: 605
+last_upstream_commit: "2026-05-12"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

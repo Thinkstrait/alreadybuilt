@@ -1,0 +1,72 @@
+schema_version: 1
+id: hiberius--whatsapp-receptionist
+name: WhatsApp Receptionist
+description: WhatsApp assistant that answers customers and books appointments for service businesses.
+category: chatbot-rag
+keywords: [receptionist, booking, appointments, salon, clinic]
+stack: [typescript, nextjs, supabase, postgresql]
+app_type: web
+features:
+  - text: Books, moves and cancels appointments by chat
+    evidence: [src/server/ai/booking-bridge.ts]
+  - text: Hands chats to a person and emails staff
+    evidence: [src/server/conversations/escalation.ts]
+  - text: Staff inbox with manual replies
+    evidence: [src/server/conversations/operator-messages.ts]
+  - text: Transcribes voice notes
+    evidence: [src/server/whatsapp/voice-pipeline.ts]
+  - text: Appointment reminders by template
+    evidence: [src/server/appointments/notifications.ts]
+  - text: Multiple businesses with Stripe plans
+    evidence: [src/server/billing/stripe-billing.ts]
+not_included: [Adding bookings in the dashboard, Per-staff calendars, Inviting team members, 'Instagram, Telegram or web chat', Online payments by customers]
+good_for: Clinics, salons or studios booking over WhatsApp
+not_for: Phone lines, or customers not using English or Italian
+data_model: [tenants, services, appointments, conversations, messages, knowledge_base]
+auth: [other]
+external_services: [Supabase, "360dialog", Anthropic (optional)]
+backing_services: []
+ui_languages: [en]
+size: {files: 409, loc: 55299, tokens: 740069}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: npm run start
+test: null
+port: 3000
+open: /
+env_required: [NEXT_PUBLIC_APP_URL, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: src/app/(dashboard), role: 'Today, inbox, calendar, knowledge, billing and settings pages'}
+  - {path: src/app/api, role: 'API routes, webhooks and scheduled job endpoints'}
+  - {path: src/server/ai, role: 'Intent reading, booking conversation and reply writing'}
+  - {path: src/server/whatsapp, role: 'Incoming messages, send queue, voice notes and templates'}
+  - {path: src/server/appointments, role: Booking rules and notifications}
+  - {path: src/components, role: 'React components for site, dashboard and settings'}
+  - {path: src/lib, role: 'Environment, sessions, rate limits and formatting'}
+  - {path: supabase/migrations, role: Database schema and functions}
+  - {path: scripts/scheduler.mjs, role: Runs the vercel.json jobs outside Vercel}
+  - {path: docker-compose.yml, role: App and scheduler containers for self-hosting}
+customize:
+  - {what: Brand constants, where: src/lib/brand.ts}
+  - {what: Colors, where: src/styles/tokens.css}
+  - {what: Public landing page, where: src/app/page.tsx}
+  - {what: Sentences the code sends to customers, where: src/server/messages}
+  - {what: Instructions for the model that writes replies, where: src/server/ai/domain-reply.ts}
+  - {what: Warning signs that call a person, where: src/server/ai/sensitive-signals.ts}
+  - {what: Business types offered at sign-up, where: src/lib/business-types.ts}
+known_issues: [Replies are off until AI_AUTOREPLY_ENABLED=true and enabled per business, Run supabase/migrations on the database, Retries and reminders need scripts/scheduler.mjs or Vercel Cron, Fatture in Cloud invoicing is never called]
+source: https://github.com/Hiberius/whatsapp-receptionist
+commit: "20f147e636b4d3f604a19569715c3a60cae15a61"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "56817608d2a85dccaa9b2f53cbbaa10277343e3dcb93d0dcd3d8b597f165f0a4"}
+copyright: Copyright (c) 2026 Christian Calabrò
+stars: 41
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

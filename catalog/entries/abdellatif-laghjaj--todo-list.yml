@@ -1,0 +1,70 @@
+schema_version: 1
+id: abdellatif-laghjaj--todo-list
+name: TO-DOIT
+description: Browser to-do list with due dates and subtasks for one person, saved on the device.
+category: todo-list
+keywords: [todo, task list, checklist, to-do, planner, subtasks]
+stack: [javascript, html, css, daisyui, tailwindcss]
+app_type: web
+features:
+  - text: Add tasks with optional due date, edit text, delete after confirming
+    evidence: [js/main.js]
+  - text: One level of subtasks with expand and collapse
+    evidence: [js/main.js]
+  - text: Mark tasks complete or pending
+    evidence: [js/main.js]
+  - text: Search by text or date and filter by status
+    evidence: [js/main.js]
+  - text: Drag to reorder tasks; order is saved
+    evidence: [js/main.js]
+  - text: Task counts and progress bar
+    evidence: [js/main.js]
+  - text: "11 color themes, choice is remembered"
+    evidence: [index.html, js/main.js]
+  - text: Keyboard shortcuts and help window
+    evidence: [js/main.js]
+not_included: [User accounts, Sync between devices or server storage, Due date reminders, Priority controls, Sorting by date or name, 'Tags, categories or multiple lists']
+good_for: A personal task list, or a small base with no build step
+not_for: Teams, shared lists or data that must outlive browser storage
+data_model: [todos, todoOrder]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 3, loc: 1904, tokens: 20767}
+requires: [python 3.12]
+setup: []
+build: null
+run: python3 -m http.server 8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Page markup, theme menu, help window and CDN links'}
+  - {path: js/main.js, role: 'Task logic, browser storage, rendering, events and themes'}
+  - {path: css/style.css, role: Layout and style overrides}
+  - {path: sw.js, role: Service worker file the app code does not register}
+customize:
+  - {what: 'App title, heading and author credit', where: index.html}
+  - {what: Remove the remote ad script tag, where: index.html}
+  - {what: Theme choices, where: index.html}
+  - {what: 'Colors, fonts and layout', where: css/style.css}
+  - {what: 'Storage, to replace localStorage with a backend', where: js/main.js}
+  - {what: 'Task fields, completion and subtask rules', where: js/main.js}
+  - {what: Task row layout and action buttons, where: js/main.js}
+known_issues: [Editing a task does not save a changed due date, The Sort menu only filters by status, Task text is not safely escaped; markup can run, 'Search rewrites task cells, dropping expand buttons; ( can cause an error', Matching subtasks are hidden if the parent does not match, Needs internet for CDN styles and icons]
+source: https://github.com/abdellatif-laghjaj/todo-list
+commit: "6975737a4d0ff6398f11b730e1b334ae13572744"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ecf3701463d34fb9754dca96f248356f783527cff057365d7cadbd49e99d45de}
+copyright: Copyright (c) 2024 ABDELLATIF LAGHJAJ
+stars: 96
+last_upstream_commit: "2025-08-22"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

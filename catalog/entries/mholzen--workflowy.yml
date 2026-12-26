@@ -1,0 +1,79 @@
+schema_version: 1
+id: mholzen--workflowy
+name: Workflowy CLI and MCP Server
+description: CLI and MCP server for Workflowy users and AI assistants to read, search and edit their outline.
+category: notes
+keywords: [workflowy, outliner, notes, ai assistant, find and replace, search, to-do]
+stack: [go, mcp]
+app_type: cli
+features:
+  - text: Show nodes as a tree or flat list in list, JSON or Markdown format
+    evidence: [cmd/workflowy/fetch.go]
+  - text: Create, edit, move, delete and complete nodes
+    evidence: [cmd/workflowy/commands.go]
+  - text: Text or regex search with grouping and sorting
+    evidence: [pkg/search/search.go]
+  - text: Regex replace in names, with dry run and confirm
+    evidence: [cmd/workflowy/commands.go]
+  - text: Split or clean node text, or run a shell command with the text inserted at {}
+    evidence: [pkg/transform/transform.go]
+  - text: Reports on size, age and mirrors, optionally uploaded
+    evidence: [cmd/workflowy/reports.go]
+  - text: MCP server over stdio, read-only tools by default
+    evidence: [pkg/mcp/server.go]
+  - text: Reads local Workflowy backup files offline
+    evidence: [pkg/workflowy/workflowy.go]
+  - text: Can limit writes to one subtree
+    evidence: [cmd/workflowy/write_guard.go]
+not_included: [Graphical interface, HTTP transport for the MCP server, Find-and-replace in notes, Offline editing, Undo of changes]
+good_for: Workflowy users who script or use AI assistants; CLI reads from backup files work without an API key
+not_for: People who do not use Workflowy
+data_model: [ExportCache]
+auth: [api-key]
+external_services: [Workflowy]
+backing_services: []
+ui_languages: [en]
+size: {files: 64, loc: 11599, tokens: 132223}
+requires: [go 1.24]
+setup: [go mod download]
+build: go build ./cmd/...
+run: go run ./cmd/... --help
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: sample.workflowy.backup, purpose: Small sample Workflowy backup so that search can run offline without an account.}
+structure:
+  - {path: cmd/workflowy, role: 'CLI entry point, commands, flags and access guards'}
+  - {path: pkg/workflowy, role: 'Workflowy API calls, node types and tree functions'}
+  - {path: pkg/mcp, role: MCP server and tools}
+  - {path: pkg/search, role: 'Search, grouping and sorting'}
+  - {path: pkg/transform, role: Node text transforms}
+  - {path: pkg/reports, role: Report building and upload}
+  - {path: pkg/formatter, role: Output and Markdown formatting}
+  - {path: pkg/client, role: HTTP client}
+  - {path: pkg/cache, role: Export cache}
+customize:
+  - {what: API base URL and requests, where: pkg/workflowy/workflowy.go}
+  - {what: CLI commands, where: cmd/workflowy/commands.go}
+  - {what: CLI flags and default API key path, where: cmd/workflowy/flags.go}
+  - {what: MCP tool definitions, where: pkg/mcp/tools.go}
+  - {what: MCP tool groups, where: pkg/mcp/server.go}
+  - {what: Built-in transforms, where: pkg/transform/transform.go}
+  - {what: Cache lifetime and location, where: pkg/cache/export.go}
+  - {what: Release and package settings, where: ".goreleaser.yaml"}
+known_issues: ['CLI create, update, delete, move and replace ignore --read-root-id', MCP server needs an API key even with --method=backup, Shell transforms need sh, Outline cache file is written with mode 0644]
+source: https://github.com/mholzen/workflowy
+commit: "86e8cd5abd695383a197c5b78744561c2b6aa2e2"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "48afd4f2a4ee99f6bcd9b7f65f179f69a475db7aee58bbf51b857875c35ea05a"}
+copyright: Copyright (c) 2025 Marc von Holzen
+stars: 74
+last_upstream_commit: "2026-04-02"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,72 @@
+schema_version: 1
+id: itroy0--webp-converter
+name: WebP to Video Converter
+description: Desktop app that converts animated WebP files to MP4, MKV, WebM or GIF.
+category: file-converter
+keywords: [webp, gif, mp4, video, converter, animation, sticker]
+stack: [python, customtkinter, ffmpeg, pillow, javascript]
+app_type: desktop
+features:
+  - text: Converts animated WebP to MP4, MKV, WebM or GIF
+    evidence: [webp_converter_gui.py]
+  - text: Keeps per-frame timing or uses a fixed FPS
+    evidence: [webp_converter_gui.py]
+  - text: Size presets, custom size, CRF or lossless video
+    evidence: [webp_converter_gui.py]
+  - text: Combines several files into one output
+    evidence: [webp_converter_gui.py]
+  - text: File queue with drag and drop and animated preview
+    evidence: [webp_converter_gui.py]
+  - text: Cancels a running conversion
+    evidence: [webp_converter_gui.py]
+  - text: Dark and light themes, saved settings
+    evidence: [webp_converter_gui.py]
+  - text: Browser version makes MP4, WebM or GIF on the device
+    evidence: [docs/convert.js, docs/index.html]
+not_included: [Audio tracks, Trimming clips, Command-line interface, Input formats other than WebP]
+good_for: People turning animated WebP files into video or GIF on their own computer
+not_for: General video editing or converting other media formats
+data_model: [settings.json]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 11, loc: 4845, tokens: 86837}
+requires: [python 3.12, apt fonts-dejavu xauth xvfb]
+setup: [pip install -r requirements.txt]
+build: null
+run: python webp_converter_gui.py
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: webp_converter_gui.py, role: 'Desktop app: window, queue, preview and encoding'}
+  - {path: docs/index.html, role: 'Browser version: page, styles and interface script'}
+  - {path: docs/convert.js, role: 'Browser conversion to MP4, WebM or GIF'}
+  - {path: tests, role: 'Tests for the window, keyboard use and encoding'}
+  - {path: start.sh, role: Linux and macOS menu to run or build the app}
+  - {path: start.bat, role: Windows menu to run or build the app}
+  - {path: requirements.txt, role: Python dependencies}
+customize:
+  - {what: 'Desktop window title, texts and colors', where: webp_converter_gui.py}
+  - {what: Encoder settings and resolution presets, where: webp_converter_gui.py}
+  - {what: Application icon, where: app_icon.ico}
+  - {what: 'Browser page texts, colors and author links', where: docs/index.html}
+  - {what: Browser quality levels and size presets, where: docs/convert.js}
+  - {what: Windows EXE name and build options, where: start.bat}
+known_issues: [Pillow is flagged with 4 critical security advisories, Tests did not pass in the check run; they need a desktop session, Browser version loads libraries from a CDN, 'Bundled FFmpeg includes x264, which is GPL', Web fonts are under the Open Font License]
+source: https://github.com/iTroy0/WebP-Converter
+commit: "49ec00559c2e7715b1534b29f007349acb03c600"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0ce3f11e6283e6b34d46a52f6e93cc0aa6d3a0ce4e55cd1dbc92d830603f03f8"}
+copyright: Copyright (c) 2025 iTroy0
+stars: 71
+last_upstream_commit: "2026-11-19"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 6, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

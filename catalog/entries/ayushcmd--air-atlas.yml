@@ -1,0 +1,72 @@
+schema_version: 1
+id: ayushcmd--air-atlas
+name: AIR ATLAS
+description: Shows weather and air quality for a chosen place, with a 2D map and 3D globe.
+category: weather
+keywords: [weather, forecast, air quality, pollution, climate, weather map]
+stack: [typescript, react, cloudflare-workers, express, maplibre-gl, threejs]
+app_type: web
+features:
+  - text: Place search with city shortcuts
+    evidence: [frontend/src/components/SearchBar.tsx]
+  - text: Current weather, 5-day forecast and air quality
+    evidence: [frontend/src/components/DataPanel.tsx]
+  - text: Toggleable weather map layers
+    evidence: [frontend/src/store/layerStore.ts]
+  - text: "3D globe; city points are demo data, likely misplaced"
+    evidence: [frontend/src/components/Globe/DataPoints.tsx]
+  - text: "30s refresh with heat, cold, wind, air alerts"
+    evidence: [frontend/src/hooks/useSocket.ts]
+  - text: History charts from 1 hour to 30 days
+    evidence: [frontend/src/components/Analytics/HistoryChart.tsx]
+  - text: CSV export of history
+    evidence: [worker/src/services/history.ts]
+not_included: [User accounts, Saved locations, Email or push alerts, Fahrenheit units, Automated tests]
+good_for: Starting a weather or air quality map dashboard
+not_for: Official hazard warnings
+data_model: [HistoryPoint, AqiHistoryPoint]
+auth: [none]
+external_services: ['OpenWeatherMap (map layers, Express)', MapTiler (place search in Express)]
+backing_services: [redis]
+ui_languages: [en]
+size: {files: 70, loc: 5221, tokens: 68789}
+requires: [node 22]
+setup: [npm --prefix backend ci, npm --prefix frontend ci, cp backend/.env.example backend/.env]
+build: null
+run: npm --prefix backend run dev & npm --prefix frontend run dev -- --host 0.0.0.0
+test: null
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: worker/src/index.ts, role: Cloudflare Worker API routes}
+  - {path: worker/src/services, role: Data provider calls and fallbacks}
+  - {path: backend/src, role: 'Express API with Redis, InfluxDB and Socket.IO'}
+  - {path: frontend/src/components, role: 'Panels, map, globe and charts'}
+  - {path: frontend/src/store, role: Client state and layer definitions}
+  - {path: wrangler.jsonc, role: Worker deploy settings}
+  - {path: docker-compose.yml, role: 'Redis, InfluxDB, Grafana and app containers'}
+customize:
+  - {what: App name in the sidebar header, where: frontend/src/components/Layout.tsx}
+  - {what: Browser tab title, where: frontend/index.html}
+  - {what: API address for production builds, where: frontend/.env.production}
+  - {what: Fallback production API address, where: frontend/src/config/api.ts}
+  - {what: Map layers and legend colors, where: frontend/src/store/layerStore.ts}
+  - {what: Alert thresholds in the web app, where: frontend/src/hooks/useSocket.ts}
+  - {what: Popular cities list, where: frontend/src/data/worldCities.ts}
+  - {what: Base map and starting position, where: frontend/src/components/Map/MapContainer.tsx}
+known_issues: [The commands were tested with redis at 127.0.0.1. Use your own values., 'Worker history and CSV stop at 00:00 UTC today', Production builds use the author's hosted Worker, Weather map layers are blank without OpenWeatherMap key, 'Worker ignores CORS_ORIGIN, allows any origin', Worker usage counters are always zero, 'Compose file has fixed InfluxDB, Grafana passwords', "3 packages have critical vulnerabilities"]
+source: https://github.com/ayushcmd/air-atlas
+commit: "6a468e37045a4780aa0709e45b290658c8f75eca"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ff8f8833302f23f560f71c578c7b801dbc1ddf89869e2454a3ecabdaef5ed2aa}
+copyright: Copyright (c) 2026 ayushcmd - https://github.com/ayushcmd/air-atlas
+stars: 85
+last_upstream_commit: "2026-11-05"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

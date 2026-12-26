@@ -1,0 +1,76 @@
+schema_version: 1
+id: mrshu--github-statuses
+name: Missing GitHub Status Page
+description: Static page showing GitHub uptime and incident history rebuilt from its status feed.
+category: status-page
+keywords: [status page, uptime, outages, incidents, downtime history, reliability]
+stack: [javascript, python, html, css]
+app_type: web
+features:
+  - text: "90-day platform uptime bar with per-day incident tooltips"
+    evidence: [site/app.js]
+  - text: "90-day uptime for 10 GitHub services from tagged incidents"
+    evidence: [site/app.js]
+  - text: All-time rolling uptime chart
+    evidence: [site/uptime-history-chart.js]
+  - text: Monthly calendar of incident days
+    evidence: [site/app.js]
+  - text: Incident timeline with sorting, date range and paging
+    evidence: [site/app.js]
+  - text: Uptime summary card as PNG to copy or download
+    evidence: [site/app.js]
+  - text: Parses the git history of an Atom feed into JSONL and CSV
+    evidence: [scripts/extract_incidents.py]
+  - text: Scrapes incident pages for impact and affected services
+    evidence: [scripts/extract_incidents.py]
+not_included: [Active uptime checks of services, Email or push alert subscriptions, Admin screen for posting incidents]
+good_for: A public history page of GitHub outages, or a base for a similar page built from a status feed.
+not_for: Monitoring your own servers or publishing incidents by hand.
+data_model: [incidents, updates, segments, downtime_windows]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 17, loc: 7594, tokens: 103770}
+requires: [python 3.12]
+setup: []
+build: null
+run: python -m http.server 8000
+test: python -m unittest discover -s tests
+port: 8000
+open: /site/
+env_required: []
+config_files: []
+structure:
+  - {path: site/index.html, role: Page markup}
+  - {path: site/app.js, role: 'Data loading, uptime math, timeline and share card'}
+  - {path: site/uptime-history-chart.js, role: All-time uptime chart}
+  - {path: site/styles.css, role: Styles and light and dark themes}
+  - {path: scripts/extract_incidents.py, role: 'Feed parser, page scraper and component inference'}
+  - {path: parsed, role: Generated data files read by the site}
+  - {path: github-status-history.atom, role: Latest fetched status feed}
+  - {path: ".cache/impact.json", role: Cached impact and components per incident}
+  - {path: ".github/workflows", role: 'Jobs that fetch, parse and publish'}
+  - {path: tests, role: Tests for the extractor and view URL}
+customize:
+  - {what: Status feed URL and fetch schedule, where: ".github/workflows/flat.yaml"}
+  - {what: 'Page title, header and featured mentions', where: site/index.html}
+  - {what: Service list shown on the page, where: site/app.js}
+  - {what: Share card title and author credit, where: site/app.js}
+  - {what: Colors and layout, where: site/styles.css}
+  - {what: Feed parsing and service matching rules, where: scripts/extract_incidents.py}
+  - {what: Logo, where: site/logo.svg}
+known_issues: [The extractor rebuilds history from git commits of the feed; without them older incidents are lost, Tooltips insert incident titles from the feed into HTML without escaping, "2 Python packages have critical vulnerabilities"]
+source: https://github.com/mrshu/github-statuses
+commit: bf83305a968ec7d46b0686b8cbd2c3adc2bf7613
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d328b0f2a6c3df7bee8fa2a8ede39763f94a811b880a0b366baf02b48c821743}
+copyright: Copyright (c) 2022 Marek Šuppa
+stars: 583
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

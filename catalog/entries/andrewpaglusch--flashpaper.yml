@@ -1,0 +1,72 @@
+schema_version: 1
+id: andrewpaglusch--flashpaper
+name: FlashPaper
+description: Shares passwords or text through encrypted links that work only once.
+category: security-tool
+keywords: [password sharing, one-time link, self-destruct note, burn after reading, secure message, credentials]
+stack: [php, sqlite, bootstrap]
+app_type: web
+features:
+  - text: Turns submitted text into a link that shows it once, then deletes it
+    evidence: [index.php, includes/functions.php]
+  - text: Asks for confirmation before revealing the secret
+    evidence: [html/confirm.php]
+  - text: Encrypts with AES-256 using a key in the link and a server key
+    evidence: [includes/functions.php]
+  - text: Returns the link as JSON for scripted submissions
+    evidence: [index.php]
+  - text: Purges unread secrets after a random time within a set range
+    evidence: [includes/functions.php]
+  - text: Prefills the form from text file templates
+    evidence: [html/submit_secret.php]
+  - text: Light and dark theme switch
+    evidence: [js/color-toggle.js]
+not_included: [User accounts, File attachments, Sender-chosen expiry time, Extra passphrase on a secret, In-browser encryption, Emailing the link]
+good_for: Small teams self-hosting a simple way to send a password once
+not_for: Sharing files, or cases where the server must never see the plain text
+data_model: [secrets]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 14, loc: 752, tokens: 10504}
+requires: [php 8.5, composer]
+setup: [cp settings.example.php settings.php]
+build: null
+run: php -S 0.0.0.0:8080
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.php, role: 'Request routing, link building and JSON response'}
+  - {path: includes/functions.php, role: 'Encryption, SQLite storage, retrieval and cleanup'}
+  - {path: includes/sanitycheck.php, role: 'Startup checks for data folder, SQLite and settings file'}
+  - {path: html, role: Page templates; header.php also holds the CSS}
+  - {path: settings.example.php, role: Settings to copy to settings.php}
+  - {path: docker, role: 'Dockerfile, nginx, PHP-FPM and environment-based settings'}
+  - {path: templates, role: Text templates offered on the form}
+  - {path: data, role: Holds the SQLite database and server key at runtime}
+customize:
+  - {what: 'Title, texts, length limit, expiry (copy to settings.php)', where: settings.example.php}
+  - {what: Environment settings for the Docker container, where: docker-compose.yml}
+  - {what: Logo image, where: img/logo.svg}
+  - {what: Colors and layout, where: html/header.php}
+  - {what: Footer text and source link, where: html/footer.php}
+  - {what: Secret text templates, where: templates}
+  - {what: Encryption and database storage, where: includes/functions.php}
+known_issues: ['The PHP function store_secret gets the secret as plain text and encrypts it on the server, not in the browser', 'Expired secrets are purged only when the main page loads, and can still be opened before that', 'By default, unread secrets are kept for 365 to 730 days', 'docker-compose.yml runs a published image, so code changes need a build from docker/Dockerfile']
+source: https://github.com/AndrewPaglusch/FlashPaper
+commit: "7f10b1c72012939a9c3c4209aab96919018eb61f"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "619b0a9bde804c5a6928acd72bf4fe7dd02fb38deaa46e3e49df87d975f14289"}
+copyright: Copyright (c) 2017-2022 Andrew Paglusch
+stars: 532
+last_upstream_commit: "2026-12-18"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

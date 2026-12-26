@@ -1,0 +1,69 @@
+schema_version: 1
+id: jitsi--jitsi-meet-electron
+name: Jitsi Meet Electron
+description: Desktop client for joining video meetings on Jitsi Meet servers.
+category: video-conferencing
+keywords: [video call, meeting, conference, online meeting, screen sharing, video chat]
+stack: [typescript, electron, react, redux]
+app_type: desktop
+features:
+  - text: Join by room name or URL, or use a generated random room name
+    evidence: [app/features/welcome/components/Welcome.tsx]
+  - text: Screen sharing and remote control, with a consent prompt for control
+    evidence: [main.ts, app/features/conference/components/Conference.tsx]
+  - text: Recent rooms list with rejoin and remove
+    evidence: [app/features/recent-list/components/RecentList.tsx]
+  - text: Settings for server URL, always-on-top window and auto gain control
+    evidence: [app/features/settings/components/SettingsDrawer.tsx]
+  - text: Opens jitsi-meet:// links
+    evidence: [main.ts]
+  - text: Checks for application updates
+    evidence: [main.ts]
+not_included: [Its own video server or media backend, User accounts or sign-in, Meeting scheduling or calendar, Contact list, System tray icon]
+good_for: A branded desktop client for a public or self-hosted Jitsi Meet server.
+not_for: Video calls without a Jitsi server, or redesigning the in-meeting screen in this code.
+data_model: [IConference, ISettingsState]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, de, es, fr, gl, hi, hr, hu, it, nl, pt-BR, ru, sq, zh-CN, zh-TW]
+size: {files: 98, loc: 4410, tokens: 52103}
+requires: [node 24, apt libasound2 libatk-bridge2.0-0, apt libcups2 libdrm2 libgbm1 libgtk-3-0, apt libnss3 libpng-dev libsecret-1-0, apt libx11-dev libx11-xcb1, apt libxcomposite1 libxdamage1, apt libxkbcommon0 libxrandr2, apt libxshmfence1 libxss1 libxtst-dev]
+setup: [npm ci, npx install-electron]
+build: null
+run: npm start
+test: null
+port: null
+open: null
+env_required: [ELECTRON_DISABLE_SANDBOX, NODE_USE_ENV_PROXY]
+config_files: []
+structure:
+  - {path: main.ts, role: 'Main process: windows, links, updates, dialogs'}
+  - {path: app/preload/preload.ts, role: Bridge between windows and main process}
+  - {path: app/features/welcome, role: Start screen}
+  - {path: app/features/conference, role: Meeting view and bundled Jitsi iframe API}
+  - {path: app/features/recent-list, role: Recent rooms}
+  - {path: app/features/settings, role: Settings drawer and stored preferences}
+  - {path: app/features/redux, role: Store saved in local storage}
+  - {path: app/i18n, role: Translations}
+  - {path: esbuild.js, role: Build script}
+customize:
+  - {what: 'App name, default server, help and legal links', where: app/features/config/index.ts}
+  - {what: Meeting options such as the prejoin screen, where: app/features/conference/components/Conference.tsx}
+  - {what: English interface texts, where: app/i18n/lang/en.json}
+  - {what: Logo, where: app/images/logo.svg}
+  - {what: Window sizes and behavior, where: main.ts}
+known_issues: [Calls need a reachable Jitsi Meet server; the default is meet.jit.si, The Server Timeout setting is saved but never used, 'Web permission requests are granted without asking, except opening external apps']
+source: https://github.com/jitsi/jitsi-meet-electron
+commit: "9976b8dd2bcb49aa0e77aad082a91d6943751920"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: bfe1e9b746a3bbf96986b8fde493dab0a95e2295fd8504cf0fbf506b517b2eba}
+copyright: null
+stars: 1641
+last_upstream_commit: "2026-12-19"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

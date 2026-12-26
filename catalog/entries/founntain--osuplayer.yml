@@ -1,0 +1,76 @@
+schema_version: 1
+id: founntain--osuplayer
+name: osu!player
+description: Desktop music player for people who want to hear their osu! songs without starting the game.
+category: music-player
+keywords: [music player, osu songs, playlist, equalizer, rhythm game, jukebox, beatmaps]
+stack: [c#, dotnet, avalonia, bass, realm]
+app_type: desktop
+features:
+  - text: Imports songs from osu!.db or lazer client.realm
+    evidence: [OsuPlayer.IO/Importer/SongImporter.cs]
+  - text: Playback with shuffle, repeat and a skip blacklist
+    evidence: [OsuPlayer/Modules/Audio/Player.cs]
+  - text: Playlists of imported songs
+    evidence: [OsuPlayer.IO/Storage/Playlists/PlaylistManager.cs]
+  - text: "10-band equalizer and playback speed"
+    evidence: [OsuPlayer/Modules/Audio/Engine/BassEngine.cs]
+  - text: Exports songs to a folder
+    evidence: [OsuPlayer/Windows/ExportSongsProcessWindow.axaml.cs]
+  - text: Miniplayer window
+    evidence: [OsuPlayer/Windows/Miniplayer.axaml.cs]
+  - text: Discord Rich Presence
+    evidence: [OsuPlayer.Services/DiscordService.cs]
+  - text: Last.fm scrobbling
+    evidence: [OsuPlayer.Network/LastFm/LastFmApi.cs]
+not_included: [Importing ordinary music folders, Online song streaming, User-configurable keyboard shortcuts, Interface translations, Working listening party]
+good_for: osu! players with a local stable or lazer song library
+not_for: People without osu! or who need a mobile player
+data_model: [ConfigContainer, Playlist, EqPreset]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 288, loc: 17354, tokens: 299847}
+requires: [dotnet sdk 8.0, apt fonts-dejavu-core libasound2, apt libfontconfig1 libgl1 libice6 libsm6, apt libx11-6]
+setup: [dotnet restore]
+build: dotnet build OsuPlayer --no-restore
+run: dotnet run --project OsuPlayer --no-build
+test: dotnet test OsuPlayer.Tests --no-restore --filter "FullyQualifiedName!~NetworkTests"
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: OsuPlayer/Program.cs, role: Startup and service registration}
+  - {path: OsuPlayer/Views, role: Screens and their view models}
+  - {path: OsuPlayer/Windows, role: 'Main window, miniplayer and dialogs'}
+  - {path: OsuPlayer/Modules/Audio, role: Player logic and BASS audio engine}
+  - {path: OsuPlayer.IO, role: 'osu! database readers, importer and local storage'}
+  - {path: OsuPlayer.Services, role: 'Shuffle, sorting, history and Discord services'}
+  - {path: OsuPlayer.Network, role: 'GitHub, last.fm and online API clients'}
+  - {path: OsuPlayer.Data, role: Data models and settings classes}
+  - {path: OsuPlayer.Tests, role: Tests}
+customize:
+  - {what: Default settings, where: OsuPlayer.Data/OsuPlayer/StorageModels/ConfigContainer.cs}
+  - {what: Repository used for update checks, where: OsuPlayer.Network/GitHub.cs}
+  - {what: Discord application ID and button link, where: OsuPlayer.Services/DiscordService.cs}
+  - {what: Navigation menu and main layout, where: OsuPlayer/Windows/FluentAppWindow.axaml}
+  - {what: Colors and control styles, where: OsuPlayer/Styles}
+  - {what: 'Logo, icon and default background', where: OsuPlayer/Resources}
+  - {what: Shuffle algorithms, where: OsuPlayer.Services/ShuffleImpl}
+  - {what: Song library import source, where: OsuPlayer.IO/Importer/SongImporter.cs}
+known_issues: [BASS audio libraries are proprietary; commercial use needs a license, Online API client registration is commented out in Program.cs, Inverted check skips last.fm setup at startup when an API key is saved, Saved background mode is overwritten in the main window]
+source: https://github.com/Founntain/osuplayer
+commit: a9786bc0ac71b195bf009f35a6adf4e76d1604e4
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "552ba50c3f8b7774be241ec5e3fdf708906f3112286d88d40c0759e63c1d2b88"}
+copyright: Copyright (c) 2023 Founntain
+stars: 109
+last_upstream_commit: "2026-12-08"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

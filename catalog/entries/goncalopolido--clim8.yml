@@ -1,0 +1,70 @@
+schema_version: 1
+id: goncalopolido--clim8
+name: clim8
+description: Web app that shows current weather and a 5-day forecast for a searched or detected location.
+category: weather
+keywords: [weather, forecast, temperature, rain, wind, humidity, city weather, meteorology, climate]
+stack: [javascript, nodejs, express]
+app_type: web
+features:
+  - text: Current temperature, feels-like, humidity, wind, pressure, visibility, sunrise and sunset
+    evidence: [public/src/js/script.js]
+  - text: Forecast for today and coming days in 3-hour steps, with a single-day filter
+    evidence: [public/src/js/script.js]
+  - text: City search with up to five suggestions
+    evidence: [controllers/geocodeController.js, public/src/js/script.js]
+  - text: Browser geolocation, with a random major city as fallback
+    evidence: [public/src/js/script.js]
+  - text: Metric or imperial units, remembered in the browser
+    evidence: [public/src/js/script.js]
+  - text: Light and dark theme, from the system setting or chosen by button
+    evidence: [public/src/js/script.js]
+  - text: Server routes that call OpenWeather so the API key stays out of the browser
+    evidence: [routes/api.js]
+not_included: [Saved or favorite locations, Weather alerts, Radar or weather maps, Air quality or UV index, Response caching or rate limiting]
+good_for: A simple self-hosted weather page, or a base for a small weather dashboard.
+not_for: Severe weather alerting, historical weather data or forecasts beyond 5 days.
+data_model: []
+auth: [none]
+external_services: [OpenWeather]
+backing_services: []
+ui_languages: [en]
+size: {files: 9, loc: 1666, tokens: 19024}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm start
+test: null
+port: 3000
+open: /
+env_required: [OPENWEATHER_API_KEY]
+config_files: []
+structure:
+  - {path: server.js, role: 'Express entry point, static files and 404 handling'}
+  - {path: routes/api.js, role: 'Weather, forecast and geocode routes'}
+  - {path: controllers, role: Calls to the OpenWeather API}
+  - {path: public/index.html, role: Main page layout}
+  - {path: public/src/js/script.js, role: Front-end logic and rendering}
+  - {path: public/src/css/style.css, role: Styles and light and dark theme colors}
+  - {path: public/src/svg, role: Weather and interface icons}
+customize:
+  - {what: 'App name, page title, labels and GitHub link', where: public/index.html}
+  - {what: Colors and layout, where: public/src/css/style.css}
+  - {what: Fallback cities and weather icon mapping, where: public/src/js/script.js}
+  - {what: Weather provider requests, where: controllers}
+  - {what: Add or change API routes, where: routes/api.js}
+  - {what: 'OpenWeather key and port, set in a copy of this file', where: ".env.example"}
+known_issues: [Imperial wind speed is multiplied by 2.237 although the API already returns mph, API routes are open to any origin and pass query text unencoded to OpenWeather, The location-failure notice is hidden once the fallback city's weather is requested, "1 package has a critical vulnerability"]
+source: https://github.com/goncalopolido/clim8
+commit: "7029a08259144b0a9afafb8fa71348af63d4d8ec"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0fd31a80db00cabfbab6ff9d0631ff6ecbe6fc13ca99c30e3b144f297f2dee77"}
+copyright: Copyright (c) 2025 Gonçalo Alves Polido
+stars: 26
+last_upstream_commit: "2026-07-10"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

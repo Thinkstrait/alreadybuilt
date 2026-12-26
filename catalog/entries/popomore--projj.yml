@@ -1,0 +1,75 @@
+schema_version: 1
+id: popomore--projj
+name: Projj
+description: Command line tool for developers that clones and finds git repos in host/owner/repo folders.
+category: cli-utility
+keywords: [git, repo manager, organize repos, clone, projects, folders, quick jump, batch]
+stack: [rust, bash]
+app_type: cli
+features:
+  - text: Clones from owner/repo, SSH or HTTPS to base/host/owner/repo, or moves a local repo
+    evidence: [src/cmd/add.rs, src/git.rs]
+  - text: Finds repos by keyword, with fzf or a built-in picker
+    evidence: [src/cmd/find.rs, src/select.rs]
+  - text: Lists repos grouped by host, or as plain paths
+    evidence: [src/cmd/list.rs]
+  - text: Removes a repo after the user types owner/repo
+    evidence: [src/cmd/remove.rs]
+  - text: Runs a command or task here or in all repos, with regex filter
+    evidence: [src/cmd/run.rs]
+  - text: Hooks around add and remove, matched by regex
+    evidence: [src/hook.rs]
+  - text: Built-in status, ignored-folder cleanup and git user tasks
+    evidence: [tasks/status, tasks/clean]
+  - text: Completions and a p jump function for zsh, bash, fish
+    evidence: [src/main.rs]
+not_included: [Graphical interface, Built-in pull or update command, Parallel runs across repos, Bulk import of existing repos]
+good_for: Developers keeping many git clones in one folder tree; needs git installed
+not_for: Users of nested GitLab groups or those wanting a graphical git client
+data_model: [Config, HookEntry]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 17, loc: 2962, tokens: 38658}
+requires: [rust 1]
+setup: [cargo fetch]
+build: cargo build --release
+run: cargo run --release -- --help
+test: cargo test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: Command definitions and shell setup output}
+  - {path: src/cmd, role: One file per command}
+  - {path: src/config.rs, role: 'config.toml format, loading and paths'}
+  - {path: src/git.rs, role: 'Repo URL parsing, clone and local move'}
+  - {path: src/repo_source.rs, role: Scans base folders and searches repos}
+  - {path: src/select.rs, role: fzf or built-in picker and list output}
+  - {path: src/hook.rs, role: Runs hooks with repo context}
+  - {path: src/task.rs, role: 'Task lookup, execution and built-in registry'}
+  - {path: tasks, role: Built-in bash task scripts}
+  - {path: tests, role: CLI and interactive tests}
+customize:
+  - {what: Help text and shell setup functions, where: src/main.rs}
+  - {what: Setup prompts and default hook, where: src/cmd/init.rs}
+  - {what: Behavior of built-in task scripts, where: tasks}
+  - {what: Which tasks are installed by init, where: src/task.rs}
+  - {what: Accepted URL formats and clone options, where: src/git.rs}
+  - {what: Config fields and config folder location, where: src/config.rs}
+known_issues: [The default zoxide hook makes add report failure after cloning if zoxide is not installed, git-config-user fails if GIT_USER_EMAIL is unset, Nested groups are cloned too deep to be listed or found, 'Built-in tasks are bash scripts, but Windows runs tasks with cmd']
+source: https://github.com/popomore/projj
+commit: "1083f8a45206df20d5f437b45275aa7fd7074f2b"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: eeab8fc70367e448704b4e77091675549166934c116f668c9c69f48dcf277a79}
+copyright: Copyright (c) 2017-present popomore
+stars: 284
+last_upstream_commit: "2026-04-09"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

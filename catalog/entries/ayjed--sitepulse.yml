@@ -1,0 +1,74 @@
+schema_version: 1
+id: ayjed--sitepulse
+name: SitePulse
+description: Single-owner website uptime and certificate expiry monitor with email alerts.
+category: uptime-monitoring
+keywords: [uptime, downtime alerts, website monitor, ssl expiry, outage, incidents]
+stack: [php, laravel, livewire, tailwindcss, sqlite, mysql]
+app_type: web
+features:
+  - text: Add, edit, delete and pause monitors with interval, timeout, status range
+    evidence: [app/Http/Controllers/MonitorController.php]
+  - text: Cron command runs due HTTP/HTTPS checks concurrently
+    evidence: [app/Support/Monitoring/MonitorCheckRunner.php]
+  - text: Outage confirmed after 2 failures, recovery after 2 successes
+    evidence: [app/Support/Monitoring/MonitorStateTransition.php]
+  - text: Email alerts for outages, recoveries and expiring TLS certificates
+    evidence: [app/Support/Notifications/NotificationDispatcher.php]
+  - text: "24h, 7d and 30d uptime, latency chart, check and incident history"
+    evidence: [app/Support/Dashboard/MonitorHistory.php]
+  - text: Blocks checks against private network addresses
+    evidence: [app/Support/SafeHttp/IpAddressPolicy.php]
+not_included: [Public status pages, 'Webhook, Slack or SMS alerts', 'Ping, TCP or DNS checks', Keyword or response content checks, Teams or multiple users, Password reset, REST API]
+good_for: One person watching their own public websites from one server
+not_for: Teams, or monitoring hosts on a private network
+data_model: [User, Monitor, CheckResult, Incident, IncidentNotification]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 175, loc: 25037, tokens: 448826}
+requires: [php 8.4, composer, 'php extensions bcmath, pcntl, zip', node 22]
+setup: [composer run setup, mkdir -p -m 700 storage/framework/session-locks, 'echo ''Test-Password-123!'' | php artisan sitepulse:create-owner --name="Site Owner" --email="owner@example.com" --password-stdin']
+build: null
+run: php artisan serve --host=127.0.0.1 --port=8000
+test: null
+port: 8000
+open: /login
+env_required: []
+config_files: []
+structure:
+  - {path: routes/web.php, role: 'Login, dashboard and monitor routes'}
+  - {path: routes/console.php, role: 'Schedule for checks, alerts and pruning'}
+  - {path: app/Http/Controllers, role: 'Login, session timing and monitor actions'}
+  - {path: app/Livewire, role: Dashboard overview and monitor detail}
+  - {path: app/Models, role: 'Monitor, check, incident and user models'}
+  - {path: app/Support/SafeHttp, role: Outbound HTTP client with address checks}
+  - {path: app/Support/Monitoring, role: 'Check runner, state changes, saving, pruning'}
+  - {path: app/Support/Notifications, role: Alert email dispatch}
+  - {path: resources/views, role: Blade pages and email templates}
+  - {path: config/sitepulse.php, role: Engine limits and feature flags}
+  - {path: database/migrations, role: Database tables}
+customize:
+  - {what: Logo and brand mark, where: resources/views/components/sitepulse-logo.blade.php}
+  - {what: Colors and styling, where: resources/css/app.css}
+  - {what: Public landing page text, where: resources/views/welcome.blade.php}
+  - {what: Alert email body, where: resources/views/emails}
+  - {what: Alert email subject lines, where: app/Mail/SitePulseAlertMail.php}
+  - {what: 'Default interval, timeout and status range', where: app/Models/Monitor.php}
+  - {what: Failure and recovery thresholds, where: app/Support/Monitoring/MonitorStateTransition.php}
+  - {what: 'Flags, retention, database, SMTP (set in .env copy)', where: ".env.example"}
+known_issues: ['Scheduled checks, alerts and pruning are off by default in .env', Alerts need SMTP with TLS configured, 'Owner is created by php artisan sitepulse:create-owner']
+source: https://github.com/ayjed/SitePulse
+commit: "0dbda1b75d8eff6154273f1b73635d5b8884af61"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "95c7762f239670e860e0caca46b77dfacf306b7e4a11ecbfa0da7114aa7ee474"}
+copyright: Copyright (c) 2026 Ayomiposi Akinwumi
+stars: 41
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

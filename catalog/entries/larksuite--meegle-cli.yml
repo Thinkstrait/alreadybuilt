@@ -1,0 +1,77 @@
+schema_version: 1
+id: larksuite--meegle-cli
+name: Meegle CLI
+description: Command-line client for Meegle (Lark Project) that lets people and AI agents manage work items.
+category: project-management
+keywords: [project management, tasks, work items, terminal, lark project, feishu, ai agent]
+stack: [go, cobra]
+app_type: cli
+features:
+  - text: Commands built from the server's MCP tool list, then cached
+    evidence: [internal/products/meegle/registry.go]
+  - text: Browser or device-code OAuth login
+    evidence: [internal/products/meegle/auth/device_flow.go]
+  - text: Profiles for separate hosts and accounts
+    evidence: [internal/products/meegle/commands/config.go]
+  - text: Batch reads of work items by ID
+    evidence: [internal/products/meegle/batch.go]
+  - text: Attachment upload and download
+    evidence: [internal/products/meegle/attachment_register.go]
+  - text: Offline parsing of Meegle and Feishu URLs
+    evidence: [internal/products/meegle/commands/url_decode.go]
+  - text: JSON, table or NDJSON output with field selection
+    evidence: [pkg/framework/output/processor.go]
+  - text: Compile-time credential, transport and policy plugins
+    evidence: [extension/platform/types.go]
+not_included: [Web or graphical interface, Own work item server or database]
+good_for: Scripts and AI agents working with a Meegle account
+not_for: People without Meegle or wanting a standalone tracker
+data_model: [TokenData, MeegleConfig, ToolDefinition, CLIConfig]
+auth: [oauth, api-key]
+external_services: [Meegle (Lark Project)]
+backing_services: []
+ui_languages: [en]
+size: {files: 292, loc: 57352, tokens: 768834}
+requires: [go 1.23]
+setup: [go mod download]
+build: go build -o dist/meegle ./cmd/meegle
+run: "./dist/meegle --help"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/execute.go, role: 'Process entry, static commands and exit codes'}
+  - {path: internal/products/meegle/app.go, role: 'CLI assembly, root help and global flags'}
+  - {path: internal/products/meegle/commands, role: 'Built-in commands such as auth, config and url'}
+  - {path: internal/products/meegle/auth, role: OAuth flows and token storage}
+  - {path: internal/products/meegle/mcp_runtime.go, role: Execution of server tool calls}
+  - {path: internal/products/meegle/dynamic/mapper.go, role: Maps server tools to commands}
+  - {path: pkg/framework, role: 'Generic command routing, pipeline and output'}
+  - {path: extension, role: Public plugin interfaces}
+  - {path: npm/meegle, role: 'npm launcher, install wizard and update notice'}
+  - {path: skills/meegle, role: Instructions for AI agents}
+customize:
+  - {what: 'Root help text, profile and refresh flags', where: internal/products/meegle/app.go}
+  - {what: Built-in global flags such as format and dry-run, where: pkg/framework/registry/builtin_flags.go}
+  - {what: Local ai-handoff and preference commands, where: internal/products/meegle/local_registry.go}
+  - {what: 'Auth, config, inspect, url and similar commands', where: internal/products/meegle/commands}
+  - {what: URL parsing rules, where: internal/products/meegle/commands/url_rules.go}
+  - {what: Command risk levels, where: internal/products/meegle/risk.go}
+  - {what: npm package name and version, where: npm/meegle/package.json}
+  - {what: AI agent instructions, where: skills/meegle/SKILL.md}
+known_issues: [Work item commands need a Meegle account and login, golang.org/x/crypto has 4 critical advisories]
+source: https://github.com/larksuite/meegle-cli
+commit: "49eae540ccb02ca2836aedcda2c2157a4281f8dd"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee}
+copyright: Copyright (c) 2026 Lark Technologies Pte. Ltd.
+stars: 276
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

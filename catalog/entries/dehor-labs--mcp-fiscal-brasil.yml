@@ -1,0 +1,75 @@
+schema_version: 1
+id: dehor-labs--mcp-fiscal-brasil
+name: MCP Fiscal Brasil
+description: 'Brazilian tax data tools for developers and AI assistants: MCP server, REST API and CLI.'
+category: developer-tool
+keywords: [tax, invoice, accounting, nota fiscal, cnpj, supplier check, brazil]
+stack: [python, fastapi, fastmcp]
+app_type: api
+features:
+  - text: Looks up company registration data by CNPJ
+    evidence: [src/mcp_fiscal_brasil/cnpj/client.py]
+  - text: Parses NF-e and NFC-e invoice XML
+    evidence: [src/mcp_fiscal_brasil/nfe/xml_parser.py]
+  - text: Builds DANFE PDFs from NF-e XML
+    evidence: [src/mcp_fiscal_brasil/nfe/danfe.py]
+  - text: Downloads and acknowledges NF-e at SEFAZ with an A1 certificate
+    evidence: [src/mcp_fiscal_brasil/nfe/distribuicao.py]
+  - text: Analyzes SPED tax files
+    evidence: [src/mcp_fiscal_brasil/sped/tools.py]
+  - text: Scores supplier risk by CNPJ
+    evidence: [src/mcp_fiscal_brasil/agentic/supplier.py]
+  - text: Compares tax regimes and simulates the tax reform
+    evidence: [src/mcp_fiscal_brasil/agentic/regimes.py, src/mcp_fiscal_brasil/agentic/reforma.py]
+  - text: Offline fiscal tables, including ICMS rates
+    evidence: [src/mcp_fiscal_brasil/tabelas/loader.py]
+not_included: [NF-e issuing and cancellation, NFS-e issuing, REST API login, Automatic tax clearance certificates]
+good_for: Adding Brazilian company and invoice tools to an ERP or AI agent
+not_for: Issuing invoices or keeping company books
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [pt-BR]
+size: {files: 174, loc: 25091, tokens: 414021}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[dev]\""]
+build: null
+run: ".venv/bin/mcp-fiscal-api"
+test: ".venv/bin/python -m pytest"
+port: 8000
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: src/mcp_fiscal_brasil/server.py, role: MCP tool registration and server entry point}
+  - {path: src/mcp_fiscal_brasil/api.py, role: REST routes and demo page}
+  - {path: src/mcp_fiscal_brasil/cli.py, role: Command line interface}
+  - {path: src/mcp_fiscal_brasil/agentic, role: 'Compliance, risk and tax comparison logic'}
+  - {path: src/mcp_fiscal_brasil/nfe, role: 'NF-e parsing, DANFE, signature and SEFAZ calls'}
+  - {path: src/mcp_fiscal_brasil/tabelas, role: Offline fiscal reference tables}
+  - {path: src/mcp_fiscal_brasil/_core, role: 'Settings, HTTP client, errors and logging'}
+  - {path: tests, role: Pytest suite}
+  - {path: npm-wrapper, role: Node.js wrapper}
+customize:
+  - {what: Demo page branding and texts, where: src/mcp_fiscal_brasil/api.py}
+  - {what: 'MCP server name, instructions and tools', where: src/mcp_fiscal_brasil/server.py}
+  - {what: 'Data source URLs, timeouts and file directory', where: src/mcp_fiscal_brasil/_core/config.py}
+  - {what: Supplier risk scoring rules, where: src/mcp_fiscal_brasil/agentic/supplier.py}
+  - {what: Company compliance scoring rules, where: src/mcp_fiscal_brasil/agentic/compliance.py}
+  - {what: Tax regime estimate rules, where: src/mcp_fiscal_brasil/agentic/regimes.py}
+  - {what: ICMS rates and table lookups, where: src/mcp_fiscal_brasil/tabelas/loader.py}
+known_issues: [REST API and MCP HTTP mode have no authentication, Demo page drops letters from alphanumeric CNPJs, Demo page loads htmx from unpkg.com, Company lookups need internet access]
+source: https://github.com/DeHor-Labs/mcp-fiscal-brasil
+commit: "76dee95adcbbf8c2f836dc06306817715c4502f5"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5d26779c58355aef4a3338ed9cbdf0077f76bf5bb7d00dd2f5e85aa73037e6fc"}
+copyright: Copyright (c) 2026 Nikolas DeHor
+stars: 475
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

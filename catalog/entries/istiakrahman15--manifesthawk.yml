@@ -1,0 +1,71 @@
+schema_version: 1
+id: istiakrahman15--manifesthawk
+name: ManifestHawk
+description: Chrome extension that lists video and audio stream URLs loaded by web pages, for developers.
+category: browser-extension
+keywords: [video link finder, stream sniffer, m3u8, download video, playlist]
+stack: [javascript, hls.js, dash.js]
+app_type: extension
+features:
+  - text: Detects HLS, DASH, MP4 and audio URLs in each tab's network requests
+    evidence: [background.js]
+  - text: Merges URLs differing only in query string and counts segments under manifests
+    evidence: [background.js]
+  - text: Side panel updates live, with type filters and search
+    evidence: [sidepanel.js]
+  - text: Previews HLS, DASH, MP4 and audio in a player page
+    evidence: [player.js]
+  - text: Copies a URL or an ffmpeg command, or downloads the file
+    evidence: [sidepanel.js]
+  - text: Exports the filtered list to JSON or CSV
+    evidence: [sidepanel.js]
+  - text: Dark, light or system theme
+    evidence: [sidepanel.js]
+not_included: [Downloading or merging whole streams; for HLS and DASH only the manifest is saved, DRM handling, List of quality variants read from manifests, Viewing request headers or cookies, Firefox support]
+good_for: Developers finding and checking the stream URL behind a web video player
+not_for: People who want one-click saving of streamed videos
+data_model: [streams, orphanSegments, mh_settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 7, loc: 2042, tokens: 29743}
+requires: [node 22]
+setup: []
+build: null
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: manifest.json, role: Extension configuration and permissions}
+  - {path: background.js, role: 'Captures, classifies, merges and stores streams per tab'}
+  - {path: content.js, role: 'Scans page video, audio and source elements'}
+  - {path: sidepanel.js, role: 'List, filters, search, settings, export, update check'}
+  - {path: sidepanel.html, role: Side panel markup}
+  - {path: sidepanel.css, role: Side panel styles and theme colors}
+  - {path: player.js, role: Preview player that loads hls.js or dash.js when needed}
+  - {path: libs, role: Bundled playback libraries}
+  - {path: icons, role: Extension icons}
+customize:
+  - {what: 'Extension name, description, author and permissions', where: manifest.json}
+  - {what: 'Repository, support and update check links', where: sidepanel.js}
+  - {what: Detected URL patterns and content types, where: background.js}
+  - {what: 'Panel title, tagline, author credit and texts', where: sidepanel.html}
+  - {what: Theme colors and fonts, where: sidepanel.css}
+known_issues: [RTMP addresses are in practice not caught; no code reads them from page scripts or JSON, Request count doubles when a URL matches by both extension and content type, Segments sent with an audio content type also appear as separate Audio entries, '''Clear all results'' clears only the current tab', The page element scan skips MP4 sources]
+source: https://github.com/istiakrahman15/ManifestHawk
+commit: "29cb75340529b5d7667a9e8c2a07b80ca7a562e7"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "06c6597d8187e4aa35d31d357c923b9c4366119b1f72099400c1e620be0f5785"}
+copyright: Copyright (c) 2026 Istiak Rahman
+stars: 20
+last_upstream_commit: "2026-11-16"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

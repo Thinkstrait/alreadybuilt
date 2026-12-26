@@ -1,0 +1,73 @@
+schema_version: 1
+id: growthbook--growthbook-proxy
+name: GrowthBook Proxy
+description: Server that caches, streams and evaluates GrowthBook feature flags for apps.
+category: feature-flags
+keywords: [feature flags, feature toggles, a/b testing, rollouts, experiments]
+stack: [typescript, nodejs, express, redis, mongodb]
+app_type: api
+features:
+  - text: Caches feature payloads in memory, Redis or MongoDB
+    evidence: [packages/apps/proxy/src/services/cache/index.ts]
+  - text: Streams flag updates over server-sent events
+    evidence: [packages/apps/proxy/src/services/eventStreamManager/index.ts]
+  - text: Evaluates flags server-side from user attributes
+    evidence: [packages/lib/eval/src/index.ts]
+  - text: Accepts signed webhook pushes of new features
+    evidence: [packages/apps/proxy/src/controllers/featuresController.ts]
+  - text: Sticky bucketing stored in Redis
+    evidence: [packages/apps/proxy/src/services/stickyBucket/index.ts]
+  - text: Loads large saved ID lists into Redis
+    evidence: [packages/lib/remote-saved-groups-redis-loader/src/loader.ts]
+  - text: Edge library for visual and redirect experiments
+    evidence: [packages/lib/edge-utils/src/app.ts]
+  - text: Admin API to list, add and delete SDK connections
+    evidence: [packages/apps/proxy/src/controllers/adminController.ts]
+not_included: [Web dashboard for editing flags, Experiment result statistics, User accounts and roles]
+good_for: GrowthBook users wanting their own flag cache, streaming and remote evaluation
+not_for: 'A standalone flag system: flags come from a GrowthBook server'
+data_model: [Connection, CacheEntry, StickyAssignmentsDocument]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 112, loc: 14186, tokens: 186437}
+requires: [node 22]
+setup: [npx --yes pnpm@10.33.0 install --frozen-lockfile]
+build: npx --yes pnpm@10.33.0 build
+run: npm start --prefix packages/apps/proxy
+test: npm test --prefix packages/apps/proxy
+port: 3300
+open: /healthcheck
+env_required: [GROWTHBOOK_API_HOST, SECRET_API_KEY]
+config_files: []
+structure:
+  - {path: packages/apps/proxy/src/index.ts, role: Server entry point and shutdown}
+  - {path: packages/apps/proxy/src/app.ts, role: Default settings and route setup}
+  - {path: packages/apps/proxy/src/controllers, role: 'Feature, eval, stream, admin and health routes'}
+  - {path: packages/apps/proxy/src/services, role: 'Cache, connections, streaming and saved groups'}
+  - {path: packages/lib/eval/src/index.ts, role: Remote evaluation engine}
+  - {path: packages/lib/edge-utils/src, role: Shared edge app logic}
+  - {path: packages/lib/remote-saved-groups-redis-loader/src, role: Loader of saved groups into Redis}
+  - {path: Dockerfile, role: Container image}
+customize:
+  - {what: Environment variables and server settings, where: packages/apps/proxy/src/init.ts}
+  - {what: Feature and evaluation routes, where: packages/apps/proxy/src/controllers/featuresController.ts}
+  - {what: Cache backends, where: packages/apps/proxy/src/services/cache}
+  - {what: SDK connection sync with GrowthBook, where: packages/apps/proxy/src/services/registrar/index.ts}
+  - {what: Admin API access check, where: packages/apps/proxy/src/middleware/adminMiddleware.ts}
+  - {what: Edge app settings, where: packages/lib/edge-utils/src/config.ts}
+known_issues: ["1 package with a critical vulnerability: mongodb"]
+source: https://github.com/growthbook/growthbook-proxy
+commit: "4e7bcdb9c783d97ffe3f4bd4773914845c84eea3"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "841f744ce99d4cfa3cd410eeb5b665d5ffbb2e64efed766c7b765bb1256ef598"}
+copyright: Copyright (c) 2021 GrowthBook, Inc.
+stars: 39
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

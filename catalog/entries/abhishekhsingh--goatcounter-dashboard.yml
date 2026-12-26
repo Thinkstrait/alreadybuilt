@@ -1,0 +1,82 @@
+schema_version: 1
+id: abhishekhsingh--goatcounter-dashboard
+name: GoatCounter Dashboard
+description: Shows website visitor statistics from a GoatCounter site in a browser dashboard.
+category: analytics-dashboard
+keywords: [web analytics, visitor stats, site traffic, page views, goatcounter]
+stack: [javascript, preact, htm]
+app_type: web
+features:
+  - text: Visitor chart vs previous period, with spikes
+    evidence: [js/components/hero.js]
+  - text: Top pages and referrers; filter to one page
+    evidence: [js/components/cards.js]
+  - text: Referrer-to-page flow diagram
+    evidence: [js/components/sankey.js]
+  - text: Countries on globe or map, with regions
+    evidence: [js/components/cards.js]
+  - text: Browser, system and device breakdowns
+    evidence: [js/components/breakdown.js]
+  - text: Weekday and hour traffic patterns
+    evidence: [js/components/skyline.js]
+  - text: Year calendar, streaks and monthly goal
+    evidence: [js/components/year.js]
+  - text: Recap image download as PNG
+    evidence: [js/components/recap.js]
+  - text: Switch between sites with one key
+    evidence: [js/api.js]
+  - text: Demo mode with sample data
+    evidence: [js/demo.js]
+  - text: Two designs, each in dark and light
+    evidence: [js/components/app.js]
+not_included: [Page view tracking or collection, Data export to CSV, Email reports or alerts, Other analytics sources, Shareable dashboard links, Translated interface]
+good_for: Owners of a GoatCounter site, hosted or self-run, who want a static dashboard
+not_for: Sites without GoatCounter, or teams needing user accounts
+data_model: [gc-dashboard-config-v1, gc-dashboard-goal-v1, kv]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 29, loc: 3138, tokens: 95659}
+requires: [python 3.12]
+setup: []
+build: null
+run: python3 -m http.server 8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Entry page, theme setup and import map'}
+  - {path: js/components/app.js, role: 'Session, dashboard state and layout'}
+  - {path: js/components, role: 'Cards, charts, connect screen and palette'}
+  - {path: js/api.js, role: 'GoatCounter client, request queue and rate limit'}
+  - {path: js/cache.js, role: IndexedDB cache for API answers}
+  - {path: js/model.js, role: 'Chart series, spikes and highlight sentences'}
+  - {path: js/util.js, role: 'Formatting, time zones and date ranges'}
+  - {path: js/demo.js, role: Seeded sample sites for demo mode}
+  - {path: css, role: Shared layout and the two design stylesheets}
+customize:
+  - {what: 'Page title, description and social links', where: index.html}
+  - {what: Header name and card order, where: js/components/app.js}
+  - {what: Connect screen texts, where: js/components/connect.js}
+  - {what: Footer author and source links, where: js/components/common.js}
+  - {what: Nova colours and fonts, where: css/nova.css}
+  - {what: Classic colours and fonts, where: css/classic.css}
+  - {what: Spike rules and highlight sentences, where: js/model.js}
+  - {what: Data source and API requests client, where: js/api.js}
+known_issues: [API key is stored unencrypted in browser localStorage, 'Token needs Read statistics, plus Read sites to switch sites', 'Must be served over HTTP, not opened as a file']
+source: https://github.com/abhishekhsingh/goatcounter-dashboard
+commit: "023d2c2dd677f726b0ebb3c169f696383fce0a40"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fd0594ca75cd2ae875c6839f89378f3883a89f585f499291e52bc08cf7fd3a2e}
+copyright: Copyright (c) 2026 Abhishekh Singh
+stars: 20
+last_upstream_commit: "2026-11-19"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

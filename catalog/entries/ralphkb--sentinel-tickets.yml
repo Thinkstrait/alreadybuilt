@@ -1,0 +1,77 @@
+schema_version: 1
+id: ralphkb--sentinel-tickets
+name: Sentinel Tickets
+description: Discord bot that runs support tickets as private channels for server staff.
+category: helpdesk
+keywords: [support tickets, helpdesk, customer support, ticket bot, community]
+stack: [javascript, nodejs, discord.js, sqlite]
+app_type: bot
+features:
+  - text: Ticket panels with category buttons or a select menu
+    evidence: [commands/Tickets/panel.js]
+  - text: Optional question form before a ticket opens
+    evidence: [events/interactionCreate.js]
+  - text: Close, reopen and delete tickets
+    evidence: [utils/ticketClose.js, utils/ticketReopen.js]
+  - text: Staff claim tickets or transfer ownership
+    evidence: [utils/ticketClaim.js, commands/Tickets/transfer.js]
+  - text: HTML or text transcripts
+    evidence: [utils/mainUtils.js]
+  - text: Optional auto-close and auto-delete of old tickets
+    evidence: [index.js]
+  - text: Star rating and feedback sent from DMs
+    evidence: [utils/ticketFeedback.js]
+  - text: Blacklist users or roles from opening tickets
+    evidence: [commands/Utility/blacklist.js]
+  - text: Optional working hours with warning or blocking
+    evidence: [utils/ticketCreate.js, events/interactionCreate.js]
+  - text: Staff notes on users
+    evidence: [commands/Utility/note.js]
+not_included: [Web dashboard, Use on several Discord servers at once, Thread-based tickets, AI-generated replies]
+good_for: A Discord community or shop that wants self-hosted support tickets
+not_for: Support over email or web chat, or one bot serving many servers
+data_model: [ticketsDB, blacklistDB, mainDB]
+auth: [none]
+external_services: [Discord]
+backing_services: []
+ui_languages: [en, fr]
+size: {files: 69, loc: 11516, tokens: 151912}
+requires: [node 22]
+setup: [npm ci, cp config.yml.example config.yml, cp locale.yml.example locale.yml]
+build: npx eslint .
+run: null
+test: null
+port: null
+open: null
+env_required: [BOT_TOKEN, GUILD_ID, CLIENT_ID]
+config_files: []
+structure:
+  - {path: index.js, role: 'Startup, timers, command and event loading'}
+  - {path: init.js, role: 'Discord client, config loading and SQLite stores'}
+  - {path: commands, role: Slash and context menu commands}
+  - {path: events/interactionCreate.js, role: 'Handling of buttons, menus and forms'}
+  - {path: utils, role: Ticket lifecycle logic and helpers}
+  - {path: config.yml.example, role: Settings template}
+  - {path: locale.yml.example, role: Message text template}
+  - {path: lang, role: French config and texts}
+customize:
+  - {what: 'Categories, roles, questions and panels (copy to config.yml)', where: config.yml.example}
+  - {what: Message and embed texts (copy to locale.yml), where: locale.yml.example}
+  - {what: 'Bot token, server ID and client ID (copy to .env)', where: ".env.example"}
+  - {what: Ticket creation and channel naming, where: utils/ticketCreate.js}
+  - {what: Add or change commands, where: commands}
+  - {what: Run local code in Docker, where: docker-compose.yml}
+known_issues: [Needs the Message Content and Server Members intents enabled in Discord., Slash command descriptions and some replies are fixed in English.]
+source: https://github.com/ralphkb/sentinel-tickets
+commit: "70c2c7065c337b6e42806d94f86b35cf3285525a"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4d514f154abdc49db14ef1fab2bbcf87ec00dc255ea7c3d7605fdbb2940e179f"}
+copyright: Copyright (c) 2023 ralphkb
+stars: 45
+last_upstream_commit: "2026-11-08"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

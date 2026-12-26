@@ -1,0 +1,63 @@
+schema_version: 1
+id: javadev--file-manager
+name: FileMan
+description: Desktop file manager for browsing, copying, renaming and deleting files on a local computer.
+category: cli-utility
+keywords: [file manager, file explorer, file browser, folders, directory, documents, organize files]
+stack: [java, swing, maven]
+app_type: desktop
+features:
+  - text: Folder tree and sortable file list with size, date and permission flags
+    evidence: [src/main/java/com/github/filemanager/FileManager.java]
+  - text: Filters the listed folder by file name as you type
+    evidence: [src/main/java/com/github/filemanager/FileManager.java]
+  - text: Opens, edits and prints files with the system's default applications
+    evidence: [src/main/java/com/github/filemanager/FileManager.java]
+  - text: Creates, renames and deletes files and folders, asking before delete
+    evidence: [src/main/java/com/github/filemanager/FileManager.java]
+  - text: Copies files and folders to a chosen folder or by copy and paste
+    evidence: [src/main/java/com/github/filemanager/FileManager.java]
+  - text: Changes read, write and execute permissions with checkboxes
+    evidence: [src/main/java/com/github/filemanager/FileManager.java]
+not_included: [Moving or cutting files, Selecting multiple files, Trash or recycle bin, Drag and drop, Search in subfolders, Cloud or FTP storage]
+good_for: A starting point for a small local file browser on a desktop computer
+not_for: Web or mobile use, or managing files on remote servers
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 2, loc: 1523, tokens: 24510}
+requires: [maven 3, java 21, apt fontconfig fonts-dejavu-core gvfs, apt libfreetype6 libglib2.0-bin, apt libgtk-3-bin libxext6 libxi6, apt libxrender1 libxtst6]
+setup: ['mvn -B dependency:go-offline']
+build: mvn -B package -Dmaven.test.failure.ignore=true
+run: java -jar target/filemanager.jar
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main/java/com/github/filemanager/FileManager.java, role: 'Whole app: window, file actions, table model, tree renderer'}
+  - {path: src/test/java/com/github/filemanager/FileManagerTest.java, role: JUnit tests}
+  - {path: pom.xml, role: 'Maven build, dependencies and runnable jar'}
+customize:
+  - {what: App name (APP_TITLE) and About text, where: src/main/java/com/github/filemanager/FileManager.java}
+  - {what: 'Menus, toolbar buttons and labels', where: src/main/java/com/github/filemanager/FileManager.java}
+  - {what: File list columns (FileTableModel), where: src/main/java/com/github/filemanager/FileManager.java}
+  - {what: Keyboard shortcuts, where: src/main/java/com/github/filemanager/FileManager.java}
+  - {what: 'Version, dependencies and jar name', where: pom.xml}
+known_issues: [Renaming a folder can remove it from the tree., New shows an error after creating the item if the target folder is not visible in the tree., Permission changes report success even if the system refuses them., The window icon files named in the code are not in the repository.]
+source: https://github.com/javadev/file-manager
+commit: c0b777b36c7c9f27b95b506435fba378a57ecc73
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "36e064fffa4ebabf2ab95be9cfb75c30e2340525208b1862285cbb449de9a16e"}
+copyright: Copyright (c) 2015-2026 Valentyn Kolesnikov
+stars: 104
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

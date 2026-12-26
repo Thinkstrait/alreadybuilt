@@ -1,0 +1,76 @@
+schema_version: 1
+id: shelfrip--shelfrip
+name: Shelfrip
+description: Rips discs, names movies, episodes and extras, and files them into a home media server library.
+category: media-library
+keywords: [dvd, blu-ray, "4k", disc ripping, movies, tv shows, music cd, media server]
+stack: [python, javascript, sqlite]
+app_type: desktop
+features:
+  - text: Rips discs through MakeMKV, with optional auto-rip
+    evidence: [rip_all.py, ripper.py]
+  - text: Formats names and ID tags for Plex, Jellyfin, Emby or Kodi
+    evidence: [naming.py]
+  - text: Names extras using disc databases
+    evidence: [extras.py, community.py]
+  - text: Names new rip folders at startup for review
+    evidence: [app.py, review.py]
+  - text: Records filed discs in a local database and recognizes them again
+    evidence: [catalog.py]
+  - text: Rips music CDs to FLAC with MusicBrainz data
+    evidence: [music.py]
+  - text: Optional AniDB anime search and episode lists
+    evidence: [anidb.py]
+  - text: Holds back discs already in the library
+    evidence: [disc_lookup.py, ripper.py]
+not_included: [User accounts or login, Streaming to TVs or phones, Translated interface, Video disc ripping without MakeMKV, Packaged macOS app]
+good_for: Disc collectors filling a Plex, Jellyfin, Emby or Kodi library
+not_for: Hosted multi-user sites; Linux and macOS support is experimental
+data_model: [discs, titles, config, plan, provider preferences]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 148, loc: 30479, tokens: 659986}
+requires: [python 3.12, node 22]
+setup: []
+build: null
+run: python3 app.py
+test: python3 tests/run_all.py
+port: 8765
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: app.py, role: Assembles and starts the desktop app and local HTTP server}
+  - {path: web.py, role: Builds the request handler and opens the local server}
+  - {path: review.py, role: Review API and filing jobs}
+  - {path: review.html, role: The single-page interface}
+  - {path: ripper.py, role: Drive monitoring and rip admission}
+  - {path: rip_all.py, role: 'Drive discovery, rip orchestration and CLI'}
+  - {path: identify.py, role: Identification code and default settings}
+  - {path: settings.py, role: Reads and saves the configuration}
+  - {path: community.py, role: Client for the shared disc database}
+  - {path: server/worker.js, role: Cloudflare Worker for the shared database}
+  - {path: tests, role: Python and JavaScript tests}
+customize:
+  - {what: App name constant, where: paths.py}
+  - {what: 'Interface texts, colors and layout', where: review.html}
+  - {what: File naming for each media server, where: naming.py}
+  - {what: Default TV and anime provider priority, where: identify.py}
+  - {what: Shared disc database voting and API, where: server/worker.js}
+  - {what: Windows installer details, where: installer.iss}
+known_issues: [DVD and Blu-ray ripping needs MakeMKV installed separately, Shared TMDB key and disc database use the author's server, Name lookups need internet access]
+source: https://github.com/Shelfrip/ShelfRip
+commit: "780c9d24b6ebf761e242f1a2cedc9824e23553a8"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: c377913c22ae3b3a29a916998979a85bfd01c787fd949afe627e1a4ac0c26d5e}
+copyright: Copyright (c) 2026 the Shelfrip authors
+stars: 42
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

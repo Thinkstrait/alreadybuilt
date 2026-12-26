@@ -1,0 +1,75 @@
+schema_version: 1
+id: backmeupplz--randymbot
+name: Randy
+description: Telegram bot that runs raffles and giveaways in groups and channels.
+category: giveaway-contest
+keywords: [giveaway, raffle, contest, lottery, random winner, prize draw, sweepstakes, telegram, subscribers]
+stack: [typescript, nodejs, telegraf, mongodb]
+app_type: bot
+features:
+  - text: Admins post a raffle with a join button using /randy
+    evidence: [src/helpers/raffle.ts]
+  - text: Admin reply draws random winners from participants still in chat
+    evidence: [src/helpers/raffle.ts]
+  - text: Number of winners is set per chat
+    evidence: [src/commands/number.ts]
+  - text: Can require a channel subscription to join
+    evidence: [src/commands/subscribe.ts]
+  - text: Custom raffle and winner messages
+    evidence: [src/commands/raffleMessage.ts, src/commands/winnerMessage.ts]
+  - text: Chat settings can be changed from a private chat
+    evidence: [src/commands/configRaffle.ts]
+  - text: Option to announce winners in a new message
+    evidence: [src/commands/nodelete.ts]
+  - text: Promo button for other bots, off without PROMO_TOKEN
+    evidence: [src/helpers/promo.ts]
+not_included: [Timed or scheduled draws, Web admin panel, Payments or paid entries, Participant list export]
+good_for: Telegram group or channel owners handing out own prizes
+not_for: Timed, auditable or paid draws, or use outside Telegram
+data_model: [Raffle, Chat, promos]
+auth: [none]
+external_services: [Telegram Bot API]
+backing_services: [mongodb]
+ui_languages: [en, ru, pt, tr, uk, ar, es]
+size: {files: 32, loc: 3159, tokens: 49667}
+requires: [node 22]
+setup: [npx --yes yarn@1 install --frozen-lockfile]
+build: npm run build-ts
+run: null
+test: node --test test/*.test.js
+port: null
+open: null
+env_required: [TOKEN, USERNAME, MONGO]
+config_files: []
+structure:
+  - {path: src/app.ts, role: 'Entry point, command setup, draw by forwarded message'}
+  - {path: src/commands, role: Bot command handlers}
+  - {path: src/helpers/raffle.ts, role: 'Raffle start, join button, winner draw and announcement'}
+  - {path: src/helpers/locale.ts, role: Interface texts and translations}
+  - {path: src/helpers/getChatIdForConfig.ts, role: Picks which chat a settings command changes}
+  - {path: src/helpers/promo.ts, role: Cross-promo campaigns and event reporting}
+  - {path: src/models, role: 'Chat and Raffle models, database connection'}
+  - {path: test, role: Tests for the cross-promo code}
+  - {path: Dockerfile, role: Production image}
+customize:
+  - {what: Bot texts and translations, where: src/helpers/locale.ts}
+  - {what: 'Token, username, database URL (copy of .env.sample)', where: ".env.sample"}
+  - {what: Winner selection rules and announcement layout, where: src/helpers/raffle.ts}
+  - {what: Language choice buttons, where: src/commands/language.ts}
+  - {what: Winner count buttons, where: src/commands/number.ts}
+  - {what: Privacy policy link, where: src/commands/promos.ts}
+  - {what: Cross-promo hookup to keep or remove, where: src/helpers/promoBot.ts}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., 'User set in ADMIN, not in .env.sample, passes admin checks', One package has a critical vulnerability]
+source: https://github.com/backmeupplz/randymbot
+commit: fd2deaa7edd93864edb235eef18eda926945720d
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "143ad59eec2ade72b831c8a0716a895b955332a351843888d14cb239355f6248"}
+copyright: Copyright (c) 2018 Nikita Kolmogorov
+stars: 100
+last_upstream_commit: "2026-12-24"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

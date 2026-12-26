@@ -1,0 +1,72 @@
+schema_version: 1
+id: justintime50--github-archive
+name: GitHub Archive
+description: Command-line tool that clones, pulls or forks GitHub repos and gists of users and orgs.
+category: backup-sync
+keywords: [backup, archive, mirror, download repos, code backup, gists, starred, organization]
+stack: [python, pygithub]
+app_type: cli
+features:
+  - text: Clones missing repos of users, orgs and users' starred lists in parallel threads
+    evidence: [github_archive/repos.py]
+  - text: Clones gists of listed users
+    evidence: [github_archive/gists.py]
+  - text: Pulls with rebase into repos and gists already cloned
+    evidence: [github_archive/repos.py]
+  - text: Forks listed repos and gists to the token owner's account
+    evidence: [github_archive/repos.py]
+  - text: View mode lists repos and gists without running git
+    evidence: [github_archive/archive.py]
+  - text: Filters cloned or pulled repos by include list, exclude list or language
+    evidence: [github_archive/repos.py]
+  - text: Custom API base URL and SSH or HTTPS repo cloning
+    evidence: [github_archive/repos.py]
+not_included: [Built-in scheduling of recurring runs, 'Backup of issues, pull requests or releases', GitLab or Bitbucket support]
+good_for: Keeping local copies of GitHub repos and gists from a terminal or your own scheduled job
+not_for: Full backups of GitHub project data, or other code hosts
+data_model: [repos, gists]
+auth: [api-key]
+external_services: [GitHub]
+backing_services: []
+ui_languages: [en]
+size: {files: 13, loc: 1390, tokens: 20961}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e '.[dev]'"]
+build: null
+run: ".venv/bin/github-archive --help"
+test: ".venv/bin/pytest"
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: github_archive/cli.py, role: Command-line arguments and entry point}
+  - {path: github_archive/archive.py, role: 'Main run flow, argument checks, fetching repo and gist lists'}
+  - {path: github_archive/repos.py, role: 'Filtering, cloning, pulling, forking and listing repos'}
+  - {path: github_archive/gists.py, role: 'Cloning, pulling, forking and listing gists'}
+  - {path: github_archive/constants.py, role: Default values and log level choices}
+  - {path: github_archive/logger.py, role: Console and file logging}
+  - {path: test/unit, role: Unit tests with mocked GitHub and git calls}
+  - {path: pyproject.toml, role: 'Package metadata, dependencies and command name'}
+customize:
+  - {what: 'Default folder, thread count, timeout and API URL', where: github_archive/constants.py}
+  - {what: Command-line options and help texts, where: github_archive/cli.py}
+  - {what: Repo filter rules and git clone or pull commands, where: github_archive/repos.py}
+  - {what: Gist git commands and folder layout, where: github_archive/gists.py}
+  - {what: Which sources are fetched and the order of operations, where: github_archive/archive.py}
+  - {what: Log outputs and log file location, where: github_archive/logger.py}
+  - {what: 'Package name, command name and dependencies', where: pyproject.toml}
+known_issues: ['Include and exclude names are lowercased but repo names are not, so capitalized repos never match', 'Cleanup of failed clones misses gists and, on case-sensitive disks, capitalized owners']
+source: https://github.com/Justintime50/github-archive
+commit: "3fc7d5291d6bdbbdac956924538962aa3233574c"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "79eb73bdd68068fc1d59b43796b215340b1412298c3d9208dbe5bde295628282"}
+copyright: Copyright (c) 2019 Justin Hammond
+stars: 216
+last_upstream_commit: "2026-12-15"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,75 @@
+schema_version: 1
+id: dv64--find-the-admin-panel
+name: Find The Admin Panel
+description: Command-line scanner that checks a website for admin and login pages using a path wordlist.
+category: security-tool
+keywords: [admin finder, login page, website scan, pentest, security audit, hidden pages]
+stack: [python, aiohttp, rich]
+app_type: cli
+features:
+  - text: Requests wordlist paths on a target URL and scores likely admin pages
+    evidence: [scripts/scanner.py]
+  - text: Simple, stealth and aggressive scan modes
+    evidence: [finder.py]
+  - text: Filters error pages and catch-all responses
+    evidence: [scripts/scanner.py]
+  - text: Optional path variations with fuzzing depth 1-3
+    evidence: [scripts/path_fuzzer.py]
+  - text: Guesses site technologies from content and headers
+    evidence: [scripts/scanner.py]
+  - text: Exports results as TXT, JSON, CSV or HTML
+    evidence: [scripts/exporter.py]
+  - text: Interactive terminal menu
+    evidence: [scripts/menu.py]
+  - text: Updates the wordlist from a source URL
+    evidence: [scripts/wordlist_updater.py]
+not_included: [Vulnerability exploitation, Password guessing, Web interface, 'Email, Slack or Discord alerts', Headless browser or screenshots, Resuming a stopped scan]
+good_for: Authorized testers locating admin or login pages on a site
+not_for: Full vulnerability scanning, or sites you have no permission to test
+data_model: [results, scan_info]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 16, loc: 4690, tokens: 86502}
+requires: [python 3.12]
+setup: [pip install -r requirements.txt]
+build: null
+run: python finder.py --help
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: finder.py, role: Command-line entry point and scan flow}
+  - {path: scripts/scanner.py, role: 'HTTP requests, filtering and confidence scoring'}
+  - {path: scripts/menu.py, role: Interactive menu}
+  - {path: scripts/exporter.py, role: Result export}
+  - {path: scripts/config.py, role: Config defaults and loading}
+  - {path: config/config.json, role: Settings and scan mode presets}
+  - {path: paths/general_paths.json, role: Default wordlist}
+  - {path: scripts/path_fuzzer.py, role: Path variations}
+  - {path: scripts/ui.py, role: Terminal display}
+customize:
+  - {what: Paths to check, where: paths/general_paths.json}
+  - {what: 'Mode thresholds, delays and timeouts', where: config/config.json}
+  - {what: User agents and extra headers, where: config/config.json}
+  - {what: Scoring rules and error page detection, where: scripts/scanner.py}
+  - {what: Path limits applied per mode, where: finder.py}
+  - {what: Report export layout, where: scripts/exporter.py}
+  - {what: Menu texts, where: scripts/menu.py}
+known_issues: ["--proxy, --proxy-file and --rate-limit are not applied to scan requests", "--http3 does nothing; the scanner does not call scripts/detection.py", 'Connections are capped at 8 per host, whatever the concurrency setting', TLS certificates are not verified, A test on a file server reported README.md and .gitignore as admin panels, 'Run from the repository root, or config/config.json is not loaded']
+source: https://github.com/DV64/Find-The-Admin-Panel
+commit: "0b8baedc2ec110bd2e833c9af2ac6edd7324c127"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6531bb61ce9318831e39b00aeb3031c480b88c200ffe56fcbb6b1dd484dfa556"}
+copyright: Copyright (c) 2025 DarkVirus
+stars: 31
+last_upstream_commit: "2026-02-27"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

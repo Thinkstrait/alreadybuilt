@@ -1,0 +1,76 @@
+schema_version: 1
+id: "0xjuanma--helm"
+name: Helm
+description: Terminal focus timer with Pomodoro and custom multi-step workflows for keyboard users.
+category: time-tracking
+keywords: [pomodoro, focus timer, countdown, productivity, study timer, work breaks, intervals]
+stack: [go, bubbletea, lipgloss, cobra]
+app_type: cli
+features:
+  - text: 'Looping Pomodoro: 25 min work, 5 min breaks, 15 min long break'
+    evidence: [internal/workflow/presets.go]
+  - text: Editor for 4 workflows with named, timed steps, loop and auto-advance
+    evidence: [internal/tui/customize.go]
+  - text: Preset design interview practice workflow
+    evidence: [internal/config/config.go]
+  - text: Start, pause, reset and skip steps by keyboard
+    evidence: [internal/tui/update.go]
+  - text: Large countdown digits with progress bar and step count
+    evidence: [internal/tui/view.go]
+  - text: Terminal bell or macOS sound alert, selectable for the 4 editable workflows
+    evidence: [internal/sound/sound.go, internal/config/config.go]
+  - text: One-off timer from the command line with --quick
+    evidence: [cmd/root.go]
+  - text: Remaining time shown in the terminal window title
+    evidence: [internal/tui/update.go]
+not_included: [Session history or statistics, Task list, Desktop notifications, Editing the Pomodoro durations in the app]
+good_for: A single user who wants a keyboard-driven focus timer in a terminal.
+not_for: Tracking worked hours, or a timer that keeps running after it is closed.
+data_model: [Config, WorkflowConfig, StepConfig, SoundConfig]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 30, loc: 2376, tokens: 23989}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o helm .
+run: "./helm"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/root.go, role: Command line flags and program start}
+  - {path: cmd/update.go, role: Self-update through Homebrew or the install script}
+  - {path: internal/tui, role: 'Screens, key handling and styles'}
+  - {path: internal/config, role: 'Settings types, defaults and JSON storage'}
+  - {path: internal/timer, role: Countdown and step session logic}
+  - {path: internal/workflow, role: Workflow types and built-in presets}
+  - {path: internal/sound/sound.go, role: Alert sounds}
+  - {path: scripts/install.sh, role: Installer that downloads a release binary}
+  - {path: ".github/workflows", role: Build and release automation}
+customize:
+  - {what: Pomodoro steps and durations, where: internal/workflow/presets.go}
+  - {what: 'Default interview steps, step limits and delay', where: internal/config/config.go}
+  - {what: Colors and progress bar, where: internal/tui/styles.go}
+  - {what: Text logo shown in the app, where: internal/tui/constants.go}
+  - {what: Menu and timer screen texts, where: internal/tui/view.go}
+  - {what: Settings file name and app folder, where: internal/config/storage.go}
+  - {what: Release URL for the version check, where: internal/version/version.go}
+  - {what: Install script URL and brew tap for --update, where: cmd/update.go}
+known_issues: [Leaving a timer with Esc and starting one within a second can double the countdown speed., "--update and the install script fetch releases from the original 0xjuanma repository.", 'Time is counted in one-second ticks, not from the system clock.']
+source: https://github.com/0xjuanma/helm
+commit: "749c0e2fdf13b4b2dc9f498d7cebd408a8321d62"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4dc0a5daa325b37f64f50f726db4dd94342dcfec49bd0fe80266a0ef59953bfa"}
+copyright: Copyright (c) 2025 Juanma Roca
+stars: 156
+last_upstream_commit: "2026-09-07"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

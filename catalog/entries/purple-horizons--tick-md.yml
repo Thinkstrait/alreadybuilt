@@ -1,0 +1,78 @@
+schema_version: 1
+id: purple-horizons--tick-md
+name: TICK.md
+description: Command-line task tracker where people and AI agents share work in a Markdown file.
+category: project-management
+keywords: [task tracker, to-do, kanban, ai agents, bots, team tasks, project board]
+stack: [typescript, javascript, nodejs, nextjs, react]
+app_type: cli
+features:
+  - text: Add, claim, finish, edit and delete tasks in the terminal
+    evidence: [cli/src/cli.ts]
+  - text: Finishing a task unblocks dependents
+    evidence: [cli/src/commands/done.ts]
+  - text: Status digest with blocked and stale tasks
+    evidence: [cli/src/commands/digest.ts]
+  - text: Dependency graph in ASCII or Mermaid
+    evidence: [cli/src/commands/graph.ts]
+  - text: Write lock for concurrent CLI commands
+    evidence: [cli/src/utils/write-lock.ts]
+  - text: MCP server for AI agents
+    evidence: [mcp/src/index.ts]
+  - text: Web kanban board with live updates
+    evidence: [src/components/dashboard/KanbanBoard.tsx]
+  - text: Git commit, pull and push of the board
+    evidence: [cli/src/commands/sync.ts]
+  - text: Webhook messages to Slack or Discord
+    evidence: [cli/src/commands/notify.ts]
+not_included: [Creating tasks in the web dashboard, User accounts and login, 'Dedicated block, unblock and digest tools in MCP', Due date reminders]
+good_for: Developers coordinating AI agents and people inside a Git project
+not_for: Teams wanting a hosted multi-user tracker
+data_model: [Task, Agent, ProjectMeta, HistoryEntry]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 133, loc: 35637, tokens: 470554}
+requires: [node 22]
+setup: [npm ci]
+build: cd cli && npm run build
+run: node cli/dist/cli.js --help
+test: cd cli && npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cli/src/cli.ts, role: CLI entry point and command definitions}
+  - {path: cli/src/commands, role: Command implementations}
+  - {path: packages/tick-core/src, role: 'Types, parser, serializer, validator and file writes'}
+  - {path: mcp/src/index.ts, role: MCP server and its tools}
+  - {path: src/app/dashboard, role: Web dashboard pages}
+  - {path: src/components/dashboard, role: 'Board, agent, activity and graph components'}
+  - {path: src/lib, role: 'Dashboard stores, file writer and demo data'}
+  - {path: src/app/api, role: Dashboard and license API routes}
+  - {path: TICK.md, role: This project's own task board}
+customize:
+  - {what: 'Task fields, statuses and priorities (types)', where: packages/tick-core/src/types.ts}
+  - {what: How TICK.md is read, where: packages/tick-core/src/parser/parse.ts}
+  - {what: CLI commands and options, where: cli/src/cli.ts}
+  - {what: Tools offered to AI agents, where: mcp/src/index.ts}
+  - {what: Dashboard styles, where: src/app/dashboard/dashboard.css}
+  - {what: Landing page texts, where: src/components/TickLanding.tsx}
+  - {what: Site metadata and analytics, where: src/app/layout.tsx}
+  - {what: Who may change tasks over the web API, where: src/app/api/_lib/runtime-guard.ts}
+known_issues: [MCP tick_edit clears tags and dependencies when they are not passed, The web API change guard requires no token unless TICK_DASHBOARD_TOKEN is set, License check accepts any well-formed key, Write lock is not used by the MCP server or dashboard, Dashboard status changes do not unblock dependent tasks]
+source: https://github.com/Purple-Horizons/tick-md
+commit: "031e81550d82a93de17ce977f5b61358bc5d09ef"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0612e5f8ab986d0e22d95244dfdee84ab91f749e62f1bc53a437499ae4f14469"}
+copyright: Copyright (c) 2026 Purple Horizons
+stars: 32
+last_upstream_commit: "2026-10-17"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

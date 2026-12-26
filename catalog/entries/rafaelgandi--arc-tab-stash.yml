@@ -1,0 +1,72 @@
+schema_version: 1
+id: rafaelgandi--arc-tab-stash
+name: Stash
+description: Browser extension that saves tabs to a personal link list and syncs it between browsers through a GitHub gist.
+category: bookmark-manager
+keywords: [bookmarks, save tabs, read later, links, favorites, sync, tab manager]
+stack: [javascript, preact]
+app_type: extension
+features:
+  - text: Save the current tab with a popup button or Alt+Shift+S
+    evidence: [background.js, components/FooterControls.js]
+  - text: Open or delete saved links from the popup
+    evidence: [components/StashLinkItem.js]
+  - text: Group links under headings that can be renamed and collapsed
+    evidence: [popup.js]
+  - text: Reorder links and headings by drag and drop
+    evidence: [popup.js]
+  - text: Sync the list through a secret GitHub gist
+    evidence: [lib/api.js]
+  - text: Encrypt gist data using the GitHub token as key
+    evidence: [lib/helpers.js, lib/api.js]
+  - text: Show a message on the web page after a tab is saved
+    evidence: [content.js]
+not_included: [Search, Tags, Import and export, Editing saved URLs, Merging changes from two browsers]
+good_for: One person keeping the same short link list in several Chromium or Firefox browsers without running a server.
+not_for: Teams sharing links, large libraries that need search, or users without a GitHub account.
+data_model: [StashItem, gitToken, gistLink]
+auth: [none]
+external_services: [GitHub token with gist access]
+backing_services: []
+ui_languages: [en]
+size: {files: 29, loc: 6297, tokens: 84307}
+requires: [node 22]
+setup: []
+build: null
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: manifest.json, role: 'Active manifest: permissions and shortcuts'}
+  - {path: popup.js, role: 'Popup list, headings, drag and drop, sync on open'}
+  - {path: background.js, role: 'Shortcut, messages, upload when popup closes'}
+  - {path: lib/api.js, role: 'GitHub gist setup, read and write'}
+  - {path: lib/helpers.js, role: 'Storage, encryption and tab helpers'}
+  - {path: components, role: 'List item, footer and settings panel'}
+  - {path: content.js, role: Messages shown on web pages}
+  - {path: build-store.sh, role: Packages zip files for the extension stores}
+customize:
+  - {what: 'Chrome name and shortcuts, copied to manifest.json', where: Manifest-chrome.json}
+  - {what: Popup styles and colors, where: popup.styles.js}
+  - {what: Analytics key and host, where: lib/posthog-init.js}
+  - {what: Pages opened on install and update, where: background.js}
+  - {what: Token instructions link and settings texts, where: components/SettingsModal.js}
+  - {what: 'Gist file name, data format and sync backend', where: lib/api.js}
+  - {what: Heading limit and footer buttons, where: components/FooterControls.js}
+known_issues: ['Imported lib/posthog-js/dist/ph-full.js is missing, so background.js cannot load and saving tabs fails.', Saving a tab needs a connected GitHub token and a network., The PostHog key is the author's; events include tab titles and heading names., A new heading is not stored until renamed or the list otherwise changes., A different token cannot decrypt an existing gist.]
+source: https://github.com/rafaelgandi/arc-tab-stash
+commit: b2aa307898ab63d154ba4070f2a18263fdc13589
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "74d49aca6b365900e8569b043a5ebb892ccef3826e1c271185928c5278c6c266"}
+copyright: Copyright (c) 2023 Rafael Gandionco
+stars: 22
+last_upstream_commit: "2026-03-20"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

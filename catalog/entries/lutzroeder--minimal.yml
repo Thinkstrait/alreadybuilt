@@ -1,0 +1,72 @@
+schema_version: 1
+id: lutzroeder--minimal
+name: Minimal
+description: Static personal website and blog generator that builds HTML from Markdown posts.
+category: blog-cms
+keywords: [blog, personal website, portfolio, homepage, static site, journal, articles]
+stack: [javascript, nodejs, go, python]
+app_type: web
+features:
+  - text: Builds static pages from Markdown posts with title and date
+    evidence: [tools/generator.js]
+  - text: Post list with excerpts; older posts load on scroll
+    evidence: [tools/generator.js]
+  - text: Atom and RSS feeds
+    evidence: [content/blog/feed.atom, content/blog/feed.rss]
+  - text: Three themes picked at build time
+    evidence: [tools/generator.js]
+  - text: Profile header, social links and menu from content.json
+    evidence: [themes/default/header.html]
+  - text: Local preview server with redirects and 404 page
+    evidence: [tools/server.js]
+  - text: Deploy scripts for Netlify, GitHub Pages, S3 and nginx
+    evidence: [deploy/nginx, deploy/s3, deploy/netlify]
+not_included: [Web editor or admin panel, Comments, Site search, Tags or categories, Sitemap, Contact form]
+good_for: A developer's small personal blog and project page, edited as files
+not_for: Writers who want to write and publish in a browser
+data_model: [post, pages, links, feeds]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 31, loc: 2820, tokens: 53231}
+requires: [node 22]
+setup: []
+build: node tools/generator.js build --theme default
+run: node tools/server.js build
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: tools/generator.js, role: 'Site builder: Markdown, templates, feeds'}
+  - {path: tools/server.js, role: Local preview server}
+  - {path: content, role: 'Pages, posts, feed templates and images'}
+  - {path: content.json, role: 'Site name, bio, links and menu'}
+  - {path: themes, role: HTML and CSS for the three themes}
+  - {path: task, role: 'Shell script to build, start, watch and deploy'}
+  - {path: deploy, role: Deploy scripts and their settings}
+  - {path: tools, role: Also holds Go and Python versions of the builder and server}
+customize:
+  - {what: 'Name, bio, social links, menu, site URL, analytics', where: content.json}
+  - {what: Portrait photo, where: content/portrait.jpg}
+  - {what: 'Blog posts, one folder each with index.md', where: content/blog}
+  - {what: Projects page text, where: content/projects/index.html}
+  - {what: Look of the default theme, where: themes/default/site.css}
+  - {what: 'Theme, runtime and deploy target for ./task', where: task.cfg}
+  - {what: URL redirects, where: redirect.map}
+known_issues: ['Preview server crashes on Linux with --browse, which ./task start passes', Markdown converter has no lists or blockquotes, Loading older posts fails if the site is under a subpath, theme in content.json is ignored; use --theme, GitHub Pages script keeps old files and on Linux copies into a build/ folder, Python generator needs python-dateutil, Two identical Pages workflows run on push to main]
+source: https://github.com/lutzroeder/minimal
+commit: "6ec516111aa2cb0ac14a69e5a0e039ed37e8f768"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "586b0753a59c068cf29fb8cf5491ec0cb6020b121ad82810295da42207fcb143"}
+copyright: Copyright (c) Lutz Roeder and Contributors
+stars: 149
+last_upstream_commit: "2026-02-22"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

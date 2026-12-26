@@ -1,0 +1,70 @@
+schema_version: 1
+id: fairnesscoop--permacoop
+name: Permacoop
+description: 'ERP for worker cooperatives: timesheets, leave, HR data and client projects.'
+category: time-tracking
+keywords: [timesheet, leave, vacation, time off, cooperative, hr, payroll]
+stack: [typescript, nestjs, postgresql, typeorm, nunjucks]
+app_type: web
+features:
+  - text: Timesheet calendar by activity, project and task
+    evidence: [src/Infrastructure/FairCalendar/Controller/FairCalendarController.ts]
+  - text: Leave requests that are accepted or refused
+    evidence: [src/Domain/HumanResource/Leave/LeaveRequest.entity.ts]
+  - text: Customer, project and task lists with add and edit
+    evidence: [src/Infrastructure/Customer/customer.module.ts, src/Infrastructure/Project/project.module.ts]
+  - text: Monthly payroll data and meal tickets
+    evidence: [src/Infrastructure/HumanResource/humanResource.module.ts]
+  - text: Leave calendar export as .ics
+    evidence: [src/Infrastructure/HumanResource/Leave/Controller/ExportLeavesCalendarController.ts]
+  - text: Mattermost messages about leave requests
+    evidence: [src/Infrastructure/Adapter/MattermostNotifier.ts]
+not_included: [Invoices and quotes, Password reset, Deleting customers or projects, Self sign-up]
+good_for: French worker cooperatives tracking time and leave
+not_for: Billing or task boards
+data_model: [User, Event, LeaveRequest, Leave, Project, Customer, Task, Cooperative]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [fr]
+size: {files: 580, loc: 20197, tokens: 289388}
+requires: [node 16]
+setup: [npm ci, npm run build, 'npm run migration:migrate', 'npm run seed:run']
+build: npm run build && npm run assets:build
+run: npm run start
+test: npm run test
+port: 3000
+open: /
+env_required: [DATABASE_HOST, DATABASE_PORT, DATABASE_USERNAME, DATABASE_PASSWORD, DATABASE_NAME]
+config_files: []
+structure:
+  - {path: src/Domain, role: Entities and business rules}
+  - {path: src/Application, role: Command and query handlers}
+  - {path: src/Infrastructure, role: 'Controllers, repositories and modules'}
+  - {path: src/templates, role: Nunjucks pages and layouts}
+  - {path: src/assets, role: Browser web components and CSS}
+  - {path: migrations, role: Database schema changes}
+  - {path: src/DataSeeding, role: Demo data factories and seeders}
+  - {path: src/app.module.ts, role: Root module}
+customize:
+  - {what: Colors and theme, where: src/assets/styles/variables.css}
+  - {what: Menu entries, where: src/templates/components/nav_links.njk}
+  - {what: UI locale and translation file path, where: ".env"}
+  - {what: Public holidays and working days, where: src/Infrastructure/Adapter/DateUtilsAdapter.ts}
+  - {what: Maximum time logged per day, where: src/Domain/FairCalendar/Event.entity.ts}
+  - {what: Database connection options, where: src/datasource.ts}
+  - {what: Mattermost integration, where: src/Infrastructure/Adapter/MattermostNotifier.ts}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Web pages have no role guard, only a sign-in check', Bearer API routes have no bearer strategy registered, "4 npm packages with critical vulnerabilities", Needs Node 16]
+source: https://github.com/fairnesscoop/permacoop
+commit: "1eb778033a12d8ef4c8ed5f02c0dc2e640c7c4c2"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d7f11b8b49d662f18768498ac02f31964b508e5a6aed04649e1f47471b526fd1}
+copyright: Copyright (c) 2020 Fairness
+stars: 265
+last_upstream_commit: "2026-04-07"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 5, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

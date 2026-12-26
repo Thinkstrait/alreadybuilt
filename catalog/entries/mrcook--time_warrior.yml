@@ -1,0 +1,66 @@
+schema_version: 1
+id: mrcook--time_warrior
+name: TimeWarrior
+description: Command line time tracker for developers and freelancers to log work on projects and tasks.
+category: time-tracking
+keywords: [time tracker, timesheet, work hours, freelancer, timer, work log, billable hours]
+stack: [go, cobra]
+app_type: cli
+features:
+  - text: Start, pause, resume and complete one timeslip at a time, with a description
+    evidence: [cmd/start.go, timeslip/timeslip.go]
+  - text: Add or subtract hours, minutes or seconds on the pending timeslip
+    evidence: [cmd/adjust.go]
+  - text: Delete the pending timeslip
+    evidence: [cmd/delete.go]
+  - text: Report total time per project, or per task within one project
+    evidence: [reports/reports.go]
+  - text: Filter reports by today, yesterday, or this or last week, month or year
+    evidence: [reports/period/period.go]
+  - text: Save completed timeslips as JSON lines, one file per project
+    evidence: [manager/manager.go]
+not_included: [Editing or deleting completed timeslips, Billing rates or invoices, Report export to CSV or other files, Several timers running at once, Custom date ranges in reports, Graphical or web interface, Sync between devices]
+good_for: One person tracking work hours on client and personal projects from a terminal
+not_for: Teams, or anyone who needs invoicing or a graphical interface
+data_model: [Slip]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 21, loc: 2272, tokens: 25880}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o bin/tw ./tw
+run: bin/tw --help
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: tw/main.go, role: Entry point; creates the data folder and pending file}
+  - {path: cmd, role: Command definitions and their logic}
+  - {path: timeslip, role: 'Timeslip record, state changes and time arithmetic'}
+  - {path: manager/manager.go, role: Reads and writes the data files}
+  - {path: reports, role: 'Report totals, printing and time periods'}
+  - {path: configuration/configuration.go, role: Data folder and pending file names}
+customize:
+  - {what: Data folder and pending file names, where: configuration/configuration.go}
+  - {what: 'Program name, version and main help text', where: cmd/root.go}
+  - {what: Report layout and totals, where: reports/reports.go}
+  - {what: Report periods and first day of the week, where: reports/period/period.go}
+  - {what: Timeslip fields and state rules, where: timeslip/timeslip.go}
+known_issues: [A one-project report adds the pending timeslip to the total even if it belongs to another project, Reports for past periods still add the pending timeslip, Subtracting more than the time worked leaves a running timeslip paused, Unreadable lines in project files are skipped without a message, One test expects the UTC+1 time zone; tests did not pass in the check]
+source: https://github.com/mrcook/time_warrior
+commit: e0d48042a406819c39fe2081b4307554a9ba5d20
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f15a4c7e83820b1b53841975f4b0d3b593fccd2efeaa6958e577590ed8025054}
+copyright: Copyright (c) 2017-2019 Michael R. Cook
+stars: 27
+last_upstream_commit: "2026-01-24"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

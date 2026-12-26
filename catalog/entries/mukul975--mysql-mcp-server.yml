@@ -1,0 +1,66 @@
+schema_version: 1
+id: mukul975--mysql-mcp-server
+name: MCP MySQL Server
+description: MCP server that gives AI assistants tools to query, inspect and administer a MySQL database.
+category: database-tool
+keywords: [database, ai assistant, sql queries, dba, diagnostics, performance, db admin]
+stack: [python, mcp, mysql]
+app_type: cli
+features:
+  - text: SQL query tool with a pattern check for read-only statements
+    evidence: [mysql_server.py]
+  - text: Lists tables and shows their schema, indexes, size and sample rows
+    evidence: [mysql_server.py]
+  - text: Diagnostics for deadlocks, fragmentation, slow queries and buffer pool
+    evidence: [mysql_server.py]
+  - text: Tools to create and drop database users and roles
+    evidence: [mysql_server.py]
+  - text: Tools for events, partitions, stored procedures and functions
+    evidence: [mysql_server.py]
+  - text: MCP resources for tables and schemas, plus two prompts
+    evidence: [mysql_server.py]
+not_included: [Web interface, Sign-in or rate limiting for MCP clients, Server-wide read-only mode, Automated tests]
+good_for: Developers who want a base for connecting an AI assistant to their own MySQL server and can fix code.
+not_for: People who want a visual database manager, or unattended use on production data.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 2, loc: 7346, tokens: 103559}
+requires: [python 3.13]
+setup: ['pip install -r requirements.txt "mcp[cli]<2"']
+build: null
+run: python mysql_server.py --help
+test: null
+port: null
+open: null
+env_required: [MYSQL_HOST, MYSQL_PORT, MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE]
+config_files:
+  - {path: mcp_client_example.py, purpose: 'Small MCP client that starts the server over stdio, lists its tools and lists the database tables.'}
+structure:
+  - {path: mysql_server.py, role: 'Connection, tools, resources, prompts and entry point in one file'}
+  - {path: requirements.txt, role: Dependencies for running the server}
+  - {path: claude_config.json, role: Example MCP client configuration}
+  - {path: pyproject.toml, role: Package metadata; its dependencies omit the mcp library}
+  - {path: main.py, role: Placeholder that only prints a greeting}
+customize:
+  - {what: MySQL connection settings and defaults, where: mysql_server.py}
+  - {what: Patterns that define read-only queries, where: mysql_server.py}
+  - {what: 'Add, remove or restrict tools', where: mysql_server.py}
+  - {what: Script path and credentials in the example client config, where: claude_config.json}
+  - {what: Dependency versions, where: requirements.txt}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', 'In the test run, listing tables failed: ''Context'' object has no attribute ''lifespan''.', 'The test needed mcp[cli] below 2; requirements.txt has no upper limit.', README and Docker files describe an HTTP server; server.py and init.sql are missing., 'User tools put names into SQL text, which allows SQL injection.']
+source: https://github.com/mukul975/mysql-mcp-server
+commit: dd8f4da3c39bb458e41c5818c606b3ba977b788a
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "758c53851aec82006d2dc98e2dbd1606a1f995ad511e2c458451942b14535d52"}
+copyright: Copyright (c) 2025 mukul975
+stars: 22
+last_upstream_commit: "2026-03-15"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

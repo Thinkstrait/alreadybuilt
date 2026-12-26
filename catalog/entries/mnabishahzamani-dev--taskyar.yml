@@ -1,0 +1,74 @@
+schema_version: 1
+id: mnabishahzamani-dev--taskyar
+name: TaskYar
+description: Persian desktop to-do app with a Jalali calendar, alarms and file backups for one person.
+category: todo-list
+keywords: [todo, tasks, planner, persian, farsi, shamsi calendar, reminder]
+stack: [javascript, electron]
+app_type: desktop
+features:
+  - text: My Day list, Saturday-to-Friday week board and Jalali month board with day view
+    evidence: [renderer/js/app.js]
+  - text: Tasks with date, time, notes, subtasks, star and daily/weekly/monthly scope
+    evidence: [renderer/js/app.js]
+  - text: Jalali date picker and calendar conversion
+    evidence: [renderer/js/datepicker.js, renderer/js/utils.js]
+  - text: Timed alarms with sound, system notification and 5-minute snooze
+    evidence: [renderer/js/app.js]
+  - text: Title search and a progress bar on list views
+    evidence: [renderer/js/app.js]
+  - text: Scheduled JSON backups to a chosen folder, keeping the last 25
+    evidence: [main/main.js, renderer/js/app.js]
+  - text: Manual JSON export and restore
+    evidence: [main/main.js]
+  - text: Four color themes and keyboard shortcuts
+    evidence: [renderer/js/app.js]
+not_included: [Recurring tasks, Cloud sync or accounts, Tags or projects, Alarms while the app is closed, Other weeks on the week board, Non-Persian interface]
+good_for: Persian speakers planning personal tasks on Windows
+not_for: Teams, phone users or people who need a non-Persian interface
+data_model: [tasks, subtasks, backupSettings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [fa]
+size: {files: 9, loc: 3370, tokens: 49214}
+requires: [node 22, apt libasound2 libatk-bridge2.0-0, apt libcups2 libdrm2 libgbm1 libgtk-3-0, apt libnotify4 libnss3 libxkbcommon0, apt libxshmfence1 libxss1 libxtst6]
+setup: [npm ci]
+build: null
+run: npm start
+test: null
+port: null
+open: null
+env_required: [ELECTRON_GET_USE_PROXY, NODE_USE_ENV_PROXY, ELECTRON_DISABLE_SANDBOX]
+config_files: []
+structure:
+  - {path: main/main.js, role: 'Window, app menu and backup file handlers'}
+  - {path: preload/preload.js, role: Bridge between the interface and the main process}
+  - {path: renderer/index.html, role: 'Main screen, detail drawer and dialogs'}
+  - {path: renderer/js/app.js, role: 'Views, task actions, alarms, backup and shortcuts'}
+  - {path: renderer/js/state.js, role: 'Task data, settings and local storage'}
+  - {path: renderer/js/utils.js, role: Jalali conversion and date helpers}
+  - {path: renderer/js/datepicker.js, role: Jalali date picker}
+  - {path: renderer/css/style.css, role: 'Layout, themes and right-to-left styling'}
+customize:
+  - {what: 'App name, app ID and installer settings', where: package.json}
+  - {what: 'Sidebar branding, screen texts and About dialog', where: renderer/index.html}
+  - {what: Menu labels and number of backups kept, where: main/main.js}
+  - {what: Theme colors and layout, where: renderer/css/style.css}
+  - {what: Sample tasks and default backup settings, where: renderer/js/state.js}
+  - {what: Month and weekday names, where: renderer/js/utils.js}
+  - {what: App icon, where: build/icon.png}
+known_issues: [Alarms fire only if the app is open during that exact minute, Snooze overwrites the task's date and time, 'Backup timer restarts at launch, so long intervals may never run', Restored files are not validated or fully escaped, First run adds two sample tasks]
+source: https://github.com/mnabishahzamani-dev/taskyar
+commit: ffab911103c677778529e629c6b0201350013cd8
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c7866a93cd1f5bc43106d518e23a96d9d73e0e9d1aee805f99e055cf1ed8c98c}
+copyright: Copyright (c) 2026 Mohammad Nabi Shahzamani
+stars: 25
+last_upstream_commit: "2026-10-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

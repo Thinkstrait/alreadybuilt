@@ -1,0 +1,74 @@
+schema_version: 1
+id: bitoceango--civideo
+name: child-video
+description: Self-hosted video and audiobook player for children, with parent uploads and limits.
+category: video-streaming
+keywords: [kids, children, audiobooks, parental control, screen time, stories]
+stack: [javascript, swift, cloudflare-workers, tauri]
+app_type: mobile
+features:
+  - text: Video library by series and category with resume and favorites
+    evidence: [windows/src/app.js]
+  - text: Audiobook player with chapters and resume
+    evidence: [windows/src/app.js]
+  - text: Daily limit, allowed hours and eye-break reminder
+    evidence: [windows/src/app.js]
+  - text: Token-checked media streaming from R2
+    evidence: [worker/src/index.js]
+  - text: Desktop upload of local files or video URLs
+    evidence: [windows/src/app.js]
+  - text: CLI turns ebooks into audiobooks
+    evidence: [cli/src/ebook.js]
+  - text: SwiftUI app for iPhone, iPad and Mac
+    evidence: [app/ChildVideo/ChildVideoApp.swift]
+not_included: [Search, Offline downloads, Child profiles, Web admin console, Subtitles in the Tauri apps]
+good_for: Families wanting a closed player for their own content
+not_for: Public streaming sites
+data_model: [devices, watch_progress, watch_daily, activation_attempts, videos, audiobooks]
+auth: [api-key]
+external_services: [cloudflare]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 53, loc: 6962, tokens: 128045}
+requires: [node 22]
+setup: [cd worker && npm ci, cd worker && cp wrangler.example.jsonc wrangler.jsonc, cd worker && npx wrangler d1 execute child-video-db --local --file=./schema.sql]
+build: null
+run: cd worker && npx wrangler dev --ip 0.0.0.0 --port 8787
+test: null
+port: 8787
+open: /api/health
+env_required: [WRANGLER_SEND_METRICS]
+config_files:
+  - {path: worker/.dev.vars, purpose: 'Local development secrets for wrangler dev: device activation key and parent PIN.'}
+structure:
+  - {path: worker/src/index.js, role: 'API: activation, media, progress, rules, upload'}
+  - {path: worker/schema.sql, role: D1 tables}
+  - {path: worker/scripts/setup.mjs, role: Backend setup script}
+  - {path: windows/src, role: Web UI shared by the Tauri apps}
+  - {path: windows/src-tauri, role: Desktop shell}
+  - {path: android/src-tauri, role: Android shell}
+  - {path: app/ChildVideo, role: SwiftUI app for Apple devices}
+  - {path: cli/src, role: 'Upload, audiobook and cleanup CLI'}
+  - {path: tests/e2e-backend.sh, role: Backend tests with curl}
+customize:
+  - {what: Screens and texts for Windows and Android, where: windows/src/app.js}
+  - {what: Styles for Windows and Android, where: windows/src/styles.css}
+  - {what: Colors of the Apple app, where: app/ChildVideo/Support/Theme.swift}
+  - {what: 'CV_SERVER_HOST, set in a copy named Local.xcconfig', where: app/Local.example.xcconfig}
+  - {what: 'Domain, bucket and database, in a copy wrangler.jsonc', where: worker/wrangler.example.jsonc}
+  - {what: Desktop app name and identifier, where: windows/src-tauri/tauri.conf.json}
+  - {what: 'Allowed HTTP hosts, includes the author''s domain', where: windows/src-tauri/capabilities/default.json}
+known_issues: ['Tauri parent screen opens with any 4 digits, including sign-out', Tauri keypad only accepts a 4-digit PARENT_PIN, PARENT_PIN checks have no rate limit; watch-stats needs no device token, 'Time limits are enforced by the apps, not the media route', In-app upload needs four R2_* Worker secrets, Desktop build needs yt-dlp and ffmpeg in windows/src-tauri/binaries; CI uses GPL ffmpeg, Ebook conversion needs a Volcengine DOUBAO_TTS_API_KEY]
+source: https://github.com/bitoceango/civideo
+commit: "5f8c9f8f17b82d9330f756f887632cc84dd0327c"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "09a8babde1fb13360d237f406001228b52f72ab0e8b366ec325e6a0bdb7577fa"}
+copyright: Copyright (c) 2026 child-podcast contributors
+stars: 30
+last_upstream_commit: "2026-06-22"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

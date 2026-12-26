@@ -1,0 +1,79 @@
+schema_version: 1
+id: master34413--organum
+name: Organum
+description: Browser extension and web app to save tabs and links into local collections.
+category: bookmark-manager
+keywords: [bookmarks, save tabs, link manager, new tab page, tab organizer, favorites, read later]
+stack: [javascript, vite, indexeddb]
+app_type: extension
+features:
+  - text: Saves selected open tabs into a collection
+    evidence: [src/extension/batch-popup.js]
+  - text: Saves a page by keyboard shortcut or right-click menu
+    evidence: [src/extension/background.js, src/extension/overlay-background.js]
+  - text: Groups links in organizations, spaces and collections
+    evidence: [src/organizations.js]
+  - text: Organize later inbox for links
+    evidence: [src/organizer.js]
+  - text: Tags on links
+    evidence: [src/tags.js]
+  - text: Ctrl/Cmd+K search
+    evidence: [src/command-search.js]
+  - text: Pins up to nine links or collections
+    evidence: [src/pinned-links.js]
+  - text: JSON backup export and import, including Toby
+    evidence: [src/transfer.js, src/imports.js]
+  - text: Fetches page titles and cover images with permission
+    evidence: [src/extension/preview-worker.js]
+  - text: Archives and restores links and collections
+    evidence: [src/archive.js]
+not_included: [Cloud sync between devices, User accounts, Shared team collections, Reading the browser's own bookmarks]
+good_for: A private bookmark and tab collection tool kept in one browser, with no server to run.
+not_for: Teams sharing links, or people who need automatic sync across devices.
+data_model: [organizations, spaces, collections, links, tags]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, es]
+size: {files: 176, loc: 17865, tokens: 463771}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: npm test
+port: 4173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/views.js, role: HTML templates for the library screens}
+  - {path: src/storage.js, role: IndexedDB reads and writes}
+  - {path: src/organizations.js, role: 'Workspace schema, migrations and routes'}
+  - {path: src/extension, role: 'Popup, background worker, quick save and previews'}
+  - {path: extension, role: 'Extension manifest, locale names and site icons'}
+  - {path: vite.config.js, role: 'Web, Chromium and Firefox build modes'}
+  - {path: scripts, role: 'Packaging, service worker and browser checks'}
+  - {path: test, role: Node test files}
+customize:
+  - {what: Extension name and description in English, where: extension/_locales/en/messages.json}
+  - {what: Permissions and keyboard shortcuts, where: extension/manifest.json}
+  - {what: Firefox add-on ID, where: scripts/extension-manifest.mjs}
+  - {what: English interface texts, where: src/english.js}
+  - {what: Color themes, where: src/themes.js}
+  - {what: Logo mark, where: public/brand/organum-mark.svg}
+  - {what: Installable web app name and icons list, where: public/manifest.webmanifest}
+  - {what: Database and saving logic, where: src/storage.js}
+known_issues: ['Tab capture and quick save need the extension, not the web app.', extension/site-icons holds other companies' logos.]
+source: https://github.com/master34413/organum
+commit: "33b7b36c1ab4443bccbdfe51071accb63c4ebcc0"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e233a5fdc836b6f5e6fed3d92adf97cda424a67327955766b7246dd0e1aa34f5}
+copyright: Copyright (c) 2026 Enlaces contributors
+stars: 27
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

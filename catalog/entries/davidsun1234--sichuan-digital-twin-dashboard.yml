@@ -1,0 +1,69 @@
+schema_version: 1
+id: davidsun1234--sichuan-digital-twin-dashboard
+name: Sichuan Digital Twin Dashboard
+description: Chinese Sichuan map dashboard with simulated data for smart city demos.
+category: analytics-dashboard
+keywords: [dashboard, big screen, smart city, map, command center]
+stack: [javascript, html]
+app_type: web
+features:
+  - text: Canvas map of Sichuan's prefecture-level regions with name labels
+    evidence: [app.js, assets/sichuan.geojson]
+  - text: Hover highlights a region and shows a tooltip with a load figure
+    evidence: [app.js]
+  - text: Animated lines from Chengdu to other cities, with points colored by load
+    evidence: [app.js]
+  - text: Top 5 city load bars that re-rank as simulated values change
+    evidence: [app.js]
+  - text: Rotating feed of sample events with status and a closure rate
+    evidence: [app.js]
+  - text: Auto-advancing timeline of coordination tasks
+    evidence: [app.js]
+  - text: Energy gauge with clean share, wind and solar output and storage response, all simulated
+    evidence: [app.js]
+not_included: [Real data feeds from an API or WebSocket, Database or stored history, User login, 'Map drill-down, zoom or pan', Editing screen for cities and events, English interface or language switch]
+good_for: A Chinese-language wall-screen demo or competition entry about smart city or command center operations
+not_for: Live monitoring or dispatch as is, or regions outside Sichuan without replacing map and city data
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 4, loc: 767, tokens: 10945}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: npm run check
+port: 4173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Page layout, titles and fixed panel values'}
+  - {path: app.js, role: 'Sample data, map drawing, hover handling and update timers'}
+  - {path: styles.css, role: 'Colors, layout and narrow-window rules'}
+  - {path: assets/sichuan.geojson, role: Sichuan region boundaries}
+  - {path: scripts/check-project.mjs, role: 'Checks required files, page references and map data'}
+  - {path: ".github/workflows/pages.yml", role: GitHub Pages deployment workflow}
+customize:
+  - {what: 'Title, brand mark and fixed panel figures', where: index.html}
+  - {what: City points and base loads, where: app.js}
+  - {what: Sample events and timeline tasks, where: app.js}
+  - {what: Replace simulated values with real data, where: app.js}
+  - {what: Panel and text colors, where: styles.css}
+  - {what: Map boundary data, where: assets/sichuan.geojson}
+known_issues: [Figures are simulated or hard-coded; service quality and security status are fixed text, Tooltip load is random on each mouse move unless the pointer is on a city point, Source and license of the map boundary file are not stated, 'Map labels need canvas roundRect, missing before Firefox 112 and Safari 16']
+source: https://github.com/davidsun1234/sichuan-digital-twin-dashboard
+commit: d681fe0387903a355294f8da269866ee10daf1ae
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ddeb4030e50f7f23af48932d8646faf6796a36c8573e6fa792b5324ed7547bc6}
+copyright: Copyright (c) 2026 Sichuan Digital Twin Dashboard Contributors
+stars: 204
+last_upstream_commit: "2026-06-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,68 @@
+schema_version: 1
+id: harshshah1997--shopping-cart
+name: Shopping Cart
+description: Small online store where shoppers browse products by category and keep them in a cart.
+category: ecommerce
+keywords: [online store, shop, shopping cart, products, catalog, retail, web shop, storefront]
+stack: [python, flask, sqlite]
+app_type: web
+features:
+  - text: Product list with category links
+    evidence: [main.py, templates/home.html]
+  - text: Category pages and product detail pages
+    evidence: [main.py]
+  - text: Registration and login by email and password
+    evidence: [main.py]
+  - text: Cart with add, remove and subtotal
+    evidence: [main.py, templates/cart.html]
+  - text: Profile editing and password change
+    evidence: [main.py]
+  - text: Pages to add products with an image and to delete them
+    evidence: [main.py]
+not_included: [Checkout and payment, Order history, Product search, Admin login or roles, Cart quantities, Product editing, Category management]
+good_for: Learning or demo base for a very small store.
+not_for: Taking real orders, or public hosting without security fixes.
+data_model: [users, products, kart, categories]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 20, loc: 1068, tokens: 11670}
+requires: [python 3.14]
+setup: [pip install flask pysqlite3]
+build: null
+run: python main.py
+test: null
+port: 5000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: main.py, role: 'Flask routes, queries and login logic'}
+  - {path: database.py, role: Script that creates the SQLite tables}
+  - {path: database.db, role: SQLite database with sample data}
+  - {path: templates, role: HTML pages}
+  - {path: static/css, role: Stylesheets}
+  - {path: static/uploads, role: Product images}
+  - {path: Dockerfile, role: Container build}
+customize:
+  - {what: Store logo, where: static/images/logo.png}
+  - {what: Home page layout and texts, where: templates/home.html}
+  - {what: Header bar styling, where: static/css/topStyle.css}
+  - {what: Session secret key, where: main.py}
+  - {what: Database tables, where: database.py}
+  - {what: Categories and sample products, where: database.db}
+known_issues: [Anyone can add or delete products without login, /updateProfile needs no login and changes the profile of any email sent, Passwords are unsalted MD5 and the session secret is hardcoded, 'Debug mode is on, and Docker listens on all interfaces', 'Checkout, Your orders and View Profile links have no route', Profile form cuts values at the first space; saving stores the cut text, Empty category pages and adding a product without a valid image crash, database.db ships with sample data; database.py fails if it exists and seeds no categories]
+source: https://github.com/HarshShah1997/Shopping-Cart
+commit: acf4e7fc72625d45087e4a6511eae6fc19efa83a
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a42a5484ee0631eb2c5cdbe246d010d50fa2c1cf0b9ab52882dc821d1a8fb7c9}
+copyright: Copyright (c) 2022 Harsh Shah
+stars: 260
+last_upstream_commit: "2026-08-05"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

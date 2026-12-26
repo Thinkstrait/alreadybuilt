@@ -1,0 +1,66 @@
+schema_version: 1
+id: ardcore--chrome-better-bookmark
+name: Better Bookmark
+description: Chrome popup that saves the current tab to a bookmark folder picked by search.
+category: bookmark-manager
+keywords: [bookmarks, favorites, folders, save page, organize links, browser add-on]
+stack: [javascript, html]
+app_type: extension
+features:
+  - text: Lists bookmark folders, most recently modified first
+    evidence: [selectCategory.js]
+  - text: Fuzzy filters folders by name as you type
+    evidence: [selectCategory.js, fuse.js]
+  - text: Saves the current tab to a folder by click or Enter, then closes
+    evidence: [selectCategory.js]
+  - text: Up and down arrow keys move the highlight in the list
+    evidence: [selectCategory.js]
+  - text: Creates a new folder from the typed text and saves the tab in it
+    evidence: [selectCategory.js]
+  - text: Suggested shortcut Ctrl+B or Command+B opens the popup
+    evidence: [manifest.json]
+not_included: ['Editing, moving or deleting existing bookmarks', Searching saved pages; search covers folder names only, 'Options page for font, key bindings or sort order', Choosing the parent of a new folder, Editing the title or address before saving, Icon state showing a page is already bookmarked]
+good_for: A small Chrome popup for people who file pages into many bookmark folders.
+not_for: A full bookmark manager with tags or its own storage and sync.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 3, loc: 487, tokens: 7062}
+requires: [node 22]
+setup: []
+build: null
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: manifest.json, role: 'Extension manifest: popup, icons, shortcut, permissions'}
+  - {path: background.html, role: 'Popup page and styles, despite its name not a background script'}
+  - {path: selectCategory.js, role: 'Folder list, filtering, keyboard handling and saving'}
+  - {path: fuse.js, role: Bundled fuzzy search library}
+  - {path: _locales/en/messages.json, role: Translatable text for the new folder entry}
+customize:
+  - {what: 'Extension name, description and version', where: manifest.json}
+  - {what: Keyboard shortcut and permissions, where: manifest.json}
+  - {what: Toolbar and store icon, where: bookmark.png}
+  - {what: Popup styles and search placeholder, where: background.html}
+  - {what: 'Folder order, match threshold and save behavior', where: selectCategory.js}
+  - {what: Label of the new folder entry, where: _locales/en/messages.json}
+known_issues: ['If no folder matches, Enter saves to the previously highlighted folder instead of a new one.', 'Search text over 32 characters makes fuse.js throw, so the list stops updating.', Folder names and typed text are inserted as HTML through innerHTML., Bundled fuse.js is under the Apache 2.0 license.]
+source: https://github.com/ardcore/chrome-better-bookmark
+commit: fed954edb1e2073ce155b0c6601be1cabdb4e051
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a8ab9e488720b4840260fdb7cc34b73daaab87cd1f5b4a2559e66c9049f354ad}
+copyright: Copyright (c) 2014 Szymon Piłkowski
+stars: 66
+last_upstream_commit: "2026-01-27"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

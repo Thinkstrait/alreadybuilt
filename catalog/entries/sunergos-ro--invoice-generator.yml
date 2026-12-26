@@ -1,0 +1,69 @@
+schema_version: 1
+id: sunergos-ro--invoice-generator
+name: One-off Invoice Generator
+description: Browser page for filling in one invoice with EU VAT and saving it as PDF, for freelancers and small firms.
+category: invoicing
+keywords: [invoice, bill, billing, freelancer, vat, pdf invoice]
+stack: [javascript, html, css]
+app_type: web
+features:
+  - text: Editable invoice with number, dates, seller, client and notes
+    evidence: [form.html, javascript/form.js]
+  - text: Add or remove line items, with subtotal, tax and total
+    evidence: [javascript/form.js]
+  - text: EU VAT at the seller country rate; zero for cross-border B2B
+    evidence: [javascript/form.js]
+  - text: Save and reuse business and client details
+    evidence: [javascript/form.js]
+  - text: Current invoice is autosaved in browser storage
+    evidence: [javascript/form.js]
+  - text: Print or save as PDF through the browser
+    evidence: [javascript/form.js, stylesheets/form.css]
+  - text: Logo from a built-in preset or an image URL
+    evidence: [form.html, javascript/form.js]
+not_included: [Saved invoice history, Currencies other than USD, Manual tax rates or non-EU sales tax, Online payments, Emailing invoices, Automatic invoice numbering, Deleting saved businesses or clients]
+good_for: Freelancers or small sellers billing in USD who need an occasional PDF invoice.
+not_for: Bookkeeping, payment tracking, or teams sharing data across devices.
+data_model: [invoiceData, items, businesses, clients]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 6, loc: 2188, tokens: 33581}
+requires: [python 3.12]
+setup: []
+build: null
+run: python -m http.server 8000
+test: null
+port: 8000
+open: /form.html
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: Landing page}
+  - {path: form.html, role: Invoice editor markup}
+  - {path: javascript/form.js, role: 'State, VAT rules, browser storage and event handling'}
+  - {path: stylesheets/form.css, role: Editor and print styles}
+  - {path: stylesheets/common.css, role: Shared styles}
+  - {path: stylesheets/index.css, role: Landing page styles}
+customize:
+  - {what: 'Default seller, client and sample line item', where: javascript/form.js}
+  - {what: EU VAT rates and tax rules, where: javascript/form.js}
+  - {what: Currency format (formatCurrency), where: javascript/form.js}
+  - {what: Invoice layout and labels, where: form.html}
+  - {what: Print and PDF appearance, where: stylesheets/form.css}
+  - {what: Landing page text and branding, where: index.html}
+known_issues: [Both pages load a third-party analytics script with the author's site ID, 'Reverse-charge checkbox changes the note, not the tax', 'Saving a first profile needs ''+ New'', which overwrites typed fields with sample data', Due date in the heading can show a day early in timezones behind UTC]
+source: https://github.com/sunergos-ro/invoice-generator
+commit: "4179c7a6686da56476eeab7d71207b579d3410d5"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: e8f070503e259f7aef3c4a259740a4045d8cbdc7270824b1463173be1b12e51e}
+copyright: Copyright (c) 2025 Sunergos Invoice Generator
+stars: 48
+last_upstream_commit: "2026-08-26"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,74 @@
+schema_version: 1
+id: devxdojo--ponghub
+name: PongHub
+description: Checks websites and APIs and builds a static status page, for people who run online services.
+category: uptime-monitoring
+keywords: [status page, uptime, website monitor, downtime alert, health check, ssl expiry, outage]
+stack: [go, github-actions, html]
+app_type: cli
+features:
+  - text: Checks HTTP endpoints from YAML by status code or body regex
+    evidence: [internal/checker/endpoints.go]
+  - text: Tracks HTTPS certificate expiry
+    evidence: [internal/checker/cert.go]
+  - text: Keeps check history in a JSON file
+    evidence: [internal/common/logger.go]
+  - text: Builds a static status page with availability and response times
+    evidence: [templates/report.html]
+  - text: Alerts by email, webhook or a failed GitHub Actions run
+    evidence: [internal/notifier/manager.go]
+  - text: Placeholders for dates, random values and env variables in requests
+    evidence: [internal/common/params/params.go]
+  - text: Scheduled run in GitHub Actions, published to GitHub Pages
+    evidence: [".github/workflows/deploy.yml"]
+not_included: [Web interface for editing checks, 'TCP, ping or DNS checks', Login or private status page, Incident or maintenance notices, Recovery notifications]
+good_for: A public status page for a few websites or APIs, with no server to run
+not_for: Minute-level or private monitoring
+data_model: [Service, HistoryEntry]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 40, loc: 5161, tokens: 66359}
+requires: [go 1.24]
+setup: [go mod download, mkdir -p data]
+build: go build -o bin/ponghub ./cmd/ponghub
+run: "./bin/ponghub -h"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/ponghub/main.go, role: 'Entry point: check, notify, log, report'}
+  - {path: internal/checker, role: HTTP and certificate checks}
+  - {path: internal/configure/config.go, role: Loads config.yaml and applies defaults}
+  - {path: internal/common, role: History log and placeholder resolution}
+  - {path: internal/notifier, role: Alert messages and channels}
+  - {path: internal/reporter/report.go, role: Builds the report page}
+  - {path: templates/report.html, role: Status page template}
+  - {path: static, role: 'Stylesheet, logo and icon'}
+  - {path: ".github/workflows/deploy.yml", role: Scheduled run and Pages deployment}
+customize:
+  - {what: Monitored services and notification channels, where: config.yaml}
+  - {what: Custom domain; delete if unused, where: CNAME}
+  - {what: Check schedule and secrets passed to the run, where: ".github/workflows/deploy.yml"}
+  - {what: 'Page texts, colors and footer link', where: templates/report.html}
+  - {what: Logo, where: static/logo.png}
+  - {what: Page styles, where: static/style.css}
+  - {what: 'Default timeout, attempts and log retention', where: internal/types/types/default_config/default_config.go}
+  - {what: Alert title and message text, where: internal/notifier/notify.go}
+known_issues: [Top-level timeout and max_retry_times are ignored, Placeholders in response_regex are not applied, A method such as HEAD or DELETE stops the program, 'The deploy workflow publishes notify.txt, with errors and response bodies', CSS and images break when hosted under a subpath, config.yaml and CNAME hold the author's sites and domain, The workflow checks only once a day]
+source: https://github.com/DevXDojo/PongHub
+commit: "38b319767800dad494d0056810410dba0796724d"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "977a05ab2aad471cf83683ea114bbe6b5de045cd0263574eca55f5234a18e231"}
+copyright: Copyright (c) 2024 Ch3nyang
+stars: 227
+last_upstream_commit: "2026-10-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

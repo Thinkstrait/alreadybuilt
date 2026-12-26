@@ -1,0 +1,71 @@
+schema_version: 1
+id: tomohiro-owada--affine-cli
+name: affine-cli
+description: Command line tool to manage documents and workspaces on an AFFiNE server.
+category: cli-utility
+keywords: [notes, documents, wiki, knowledge base, markdown, terminal, automation]
+stack: [go, javascript, yjs, socket.io, graphql]
+app_type: cli
+features:
+  - text: Create, delete, publish and export documents
+    evidence: [cmd/doc.go]
+  - text: Write Markdown, including tables, into documents
+    evidence: [internal/docops/doc.go]
+  - text: Create database blocks, add columns and rows
+    evidence: [cmd/db.go]
+  - text: Tag documents and manage comments
+    evidence: [cmd/tag.go, cmd/comment.go]
+  - text: Manage workspaces and upload files
+    evidence: [cmd/workspace.go, cmd/blob.go]
+  - text: Manage access tokens and user profile
+    evidence: [cmd/token.go, cmd/user.go]
+  - text: Dry-run preview and command schema
+    evidence: [cmd/root.go, cmd/schema.go]
+not_included: [Graphical interface, Document search, Workspace member invites, File download]
+good_for: Scripts and AI agents working with a self-hosted AFFiNE server
+not_for: A standalone notes app; it needs an AFFiNE server
+data_model: []
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 39, loc: 15255, tokens: 172017}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o affine .
+run: "./affine --help"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: Program entry point}
+  - {path: cmd, role: Command definitions and flags}
+  - {path: internal/docops, role: 'Document, table, database and tag editing'}
+  - {path: internal/yjs, role: Runs the bundled Yjs library inside Go}
+  - {path: internal/socketio, role: Sync connection to the server}
+  - {path: internal/graphql, role: GraphQL client and queries}
+  - {path: internal/config/config.go, role: Settings from environment and config file}
+  - {path: internal/auth/auth.go, role: Email and password sign-in}
+customize:
+  - {what: Command name and global flags, where: cmd/root.go}
+  - {what: Server defaults and setting names, where: internal/config/config.go}
+  - {what: Server API queries, where: internal/graphql/queries.go}
+  - {what: Markdown to block conversion and export, where: internal/docops/doc.go}
+  - {what: Inline text formatting rules, where: internal/yjs/engine.go}
+  - {what: Database columns and default view, where: internal/docops/database.go}
+known_issues: ['Markdown export omits tables, databases and inline formatting', replace-markdown does not build tables from Markdown, 'Piped content is read from /dev/stdin, which Windows lacks', golang.org/x/crypto dependency has 4 critical advisories]
+source: https://github.com/tomohiro-owada/affine-cli
+commit: a65839c020dfabf6132ef3f5754fbdb0b53813aa
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "33dcc9f14cb10f5f5bca723478c03ec950cbeb5e8e5637ca49e3c3dbca09314c"}
+copyright: Copyright (c) 2026 Tomohiro Owada
+stars: 21
+last_upstream_commit: "2026-03-10"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

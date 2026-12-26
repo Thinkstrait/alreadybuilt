@@ -1,0 +1,77 @@
+schema_version: 1
+id: slok--agebox
+name: agebox
+description: Command-line tool that encrypts and tracks secret files in a code repository with age or SSH keys, for developer teams.
+category: security-tool
+keywords: [encrypt files, secrets, passwords, devops, gitops, team secrets, decrypt]
+stack: [go, age]
+app_type: cli
+features:
+  - text: Creates a file that tracks encrypted files
+    evidence: [internal/box/init/init.go]
+  - text: Encrypts files or folders and removes the plain copies
+    evidence: [internal/box/encrypt/encrypt.go]
+  - text: Decrypts chosen or all tracked files
+    evidence: [cmd/agebox/commands/decrypt.go]
+  - text: Prints decrypted content to standard output
+    evidence: [internal/box/cat/cat.go]
+  - text: Re-encrypts tracked files for the current public keys
+    evidence: [internal/box/reencrypt/reencrypt.go]
+  - text: Checks that tracked files are stored encrypted
+    evidence: [internal/box/validate/validate.go]
+  - text: Untracks files, optionally deleting them
+    evidence: [internal/box/untrack/untrack.go]
+  - text: Reads age and SSH keys, including passphrase-protected SSH keys
+    evidence: [internal/key/age/parsers.go]
+not_included: [Graphical interface, Key generation, Per-file recipient lists, Encrypting single values inside a file]
+good_for: Teams keeping secret files in a repository, with checks in CI
+not_for: Access rules per person or secret, or a central secrets server
+data_model: [SecretRegistry, Secret]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 58, loc: 6624, tokens: 85490}
+requires: [go 1.24, apt openssh-client]
+setup: [go mod download]
+build: go build -o bin/agebox ./cmd/agebox
+run: "./bin/agebox --help"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/agebox/main.go, role: 'Entry point, command registration and logger setup'}
+  - {path: cmd/agebox/commands, role: Flags and wiring for each command}
+  - {path: internal/box, role: 'Logic of each operation, one package per command'}
+  - {path: internal/storage/fs, role: 'Reads and writes secrets, keys and the tracking file'}
+  - {path: internal/storage/dryrun.go, role: Repository wrappers used by dry run}
+  - {path: internal/secret/process, role: 'Path cleanup, filtering and file state rules'}
+  - {path: internal/secret/encrypt/age/age.go, role: Encryption and decryption with age}
+  - {path: internal/key/age, role: Public and private key parsing}
+  - {path: internal/model/model.go, role: 'Secret, key and registry types'}
+  - {path: scripts/build, role: Binary and container image builds}
+customize:
+  - {what: 'Command name, help text and registered commands', where: cmd/agebox/main.go}
+  - {what: Tracking file name and format, where: internal/storage/fs/track.go}
+  - {what: Default private key folder, where: cmd/agebox/commands/helper.go}
+  - {what: Permissions of written files and file operations, where: internal/storage/fs/secret.go}
+  - {what: Rules for which files are processed or skipped, where: internal/secret/process/path.go}
+  - {what: Supported key types, where: internal/key/age/age.go}
+  - {what: Encryption method, where: internal/secret/encrypt/age/age.go}
+  - {what: Production container image, where: docker/prod/Dockerfile}
+known_issues: [Decrypted files are written with 0644 permissions, 'reencrypt deletes a plain file if its .agebox copy exists, losing edits', decrypt and untrack fail on the plain name of a file present only as .agebox, "1 package with critical vulnerabilities: golang.org/x/crypto"]
+source: https://github.com/slok/agebox
+commit: "96d1209e4eae9c5a2e26c1dc4c6192487ca08c5b"
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: eccc1c7559b9efee4bf64ba3d5a2dad21f98372715d4adf11c08c5ac38226d9c}
+copyright: null
+stars: 371
+last_upstream_commit: "2025-04-16"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

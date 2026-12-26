@@ -1,0 +1,68 @@
+schema_version: 1
+id: rtzll--django-todolist
+name: Django-Todolist
+description: Todo list web app with user accounts and a REST API, for people keeping simple task lists.
+category: todo-list
+keywords: [todo, to-do, task list, checklist, tasks, chores, productivity]
+stack: [python, django, djangorestframework, sqlite, jquery]
+app_type: web
+features:
+  - text: Start a list from the home page without an account
+    evidence: [lists/views.py]
+  - text: Add todos, check them off or reopen them, in open and finished columns
+    evidence: [lists/templates/lists/todolist.html, lists/static/lists/js/lists.js]
+  - text: Register, log in and log out with username and password
+    evidence: [accounts/views.py]
+  - text: Signed-in users create titled lists and see them in a table with open and finished counts
+    evidence: [lists/templates/lists/overview.html]
+  - text: REST API for lists and todos, with user endpoints for admins
+    evidence: [api/views.py]
+not_included: [Editing or deleting todos or lists in the web pages, Due dates and reminders, Priorities or tags, Private lists or sharing with chosen users, Password reset, Search]
+good_for: A small base for a simple todo app, or for trying Django with a REST API.
+not_for: Private or team task data without first adding access checks.
+data_model: [TodoList, Todo, User]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 35, loc: 1745, tokens: 22798}
+requires: [python 3.12]
+setup: [pip install --user uv, python -m uv sync --frozen, python -m uv run python manage.py migrate]
+build: null
+run: ".venv/bin/python manage.py runserver 0.0.0.0:8000"
+test: ".venv/bin/python manage.py test"
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: lists/models.py, role: TodoList and Todo models}
+  - {path: lists/views.py, role: Web page views}
+  - {path: lists/templates/lists, role: 'Home, single list and overview pages'}
+  - {path: lists/static/lists/js/lists.js, role: Checkbox status updates through the API}
+  - {path: accounts, role: 'Register, login and logout forms, views and pages'}
+  - {path: api, role: 'REST serializers, permissions, routes and tests'}
+  - {path: todolist/settings.py, role: Django settings and database}
+  - {path: todolist/templates/base.html, role: Page layout and navigation}
+customize:
+  - {what: 'App name, navigation and CDN links', where: todolist/templates/base.html}
+  - {what: Style overrides, where: todolist/static/css/custom.css}
+  - {what: Home page headline and start button, where: lists/templates/lists/index.html}
+  - {what: 'Database, secret key, debug and allowed hosts', where: todolist/settings.py}
+  - {what: Todo and list fields (needs a migration), where: lists/models.py}
+  - {what: Who may change items through the API, where: api/views.py}
+  - {what: Access rules for web pages, where: lists/views.py}
+known_issues: [Anyone can read lists and add todos to them; ownerless items can be edited or deleted by anyone, Registering a taken username or adding a todo of only spaces causes a server error, 'created_at changes on each save, so checked items change order', Secret key is committed and DEBUG is on, 'Scripts and styles load from public CDNs, jQuery over plain http', "1 package (Django) has a critical vulnerability"]
+source: https://github.com/rtzll/django-todolist
+commit: "57ed6523618b6cd4016e429ddb152d03c0e770b4"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a087899b36a52b71f9c6a158dfa1e4fca1479f124c41076448632a104e59ba75}
+copyright: Copyright (c) 2015 Christian Rotzoll
+stars: 94
+last_upstream_commit: "2026-08-30"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

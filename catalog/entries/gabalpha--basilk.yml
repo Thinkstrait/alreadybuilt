@@ -1,0 +1,73 @@
+schema_version: 1
+id: gabalpha--basilk
+name: basilk
+description: Terminal app for one person to keep projects and their tasks, each task with a status and priority.
+category: todo-list
+keywords: [todo, tasks, kanban, projects, task list, planner, priorities]
+stack: [rust, ratatui]
+app_type: cli
+features:
+  - text: Create, rename and delete projects, with a delete confirmation
+    evidence: [src/project.rs, src/main.rs]
+  - text: Project list shows done and total task counts, colored by progress
+    evidence: [src/project.rs]
+  - text: Create, rename and delete tasks inside a project
+    evidence: [src/task.rs]
+  - text: Set a task to UpNext, OnGoing or Done
+    evidence: [src/task.rs]
+  - text: Three priority levels; tasks are sorted by priority, then status
+    evidence: [src/task.rs, src/util.rs]
+  - text: Arrow or vim-style keys, with a help footer that a config file can hide
+    evidence: [src/main.rs, src/config.rs]
+  - text: Saves to a local JSON file and upgrades the older data format
+    evidence: [src/json.rs, src/migration.rs]
+not_included: [Kanban board with side-by-side columns, Due dates or reminders, Task descriptions or notes, Search or filtering, Sync or sharing between users, Moving tasks between projects, Undo]
+good_for: One person tracking simple task lists per project in a terminal, stored locally.
+not_for: Teams, browser or mobile use, or planning with deadlines.
+data_model: [Project, Task]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 10, loc: 1121, tokens: 16731}
+requires: [rust 1]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked
+run: "./target/release/basilk"
+test: cargo test --release --locked
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'App state, view modes, key handling and main loop'}
+  - {path: src/project.rs, role: 'Project type, its actions and list rows'}
+  - {path: src/task.rs, role: 'Task type, statuses, priorities, sorting and actions'}
+  - {path: src/view.rs, role: 'Main list, dialogs and help footer'}
+  - {path: src/ui.rs, role: Dialog layout helpers}
+  - {path: src/json.rs, role: 'Data folder, reading and writing the JSON file'}
+  - {path: src/migration.rs, role: Data format upgrades}
+  - {path: src/config.rs, role: config.toml settings}
+customize:
+  - {what: 'Status names, colors and sort order', where: src/task.rs}
+  - {what: Key bindings, where: src/main.rs}
+  - {what: Help footer and dialog texts, where: src/view.rs}
+  - {what: Priority marks, where: src/util.rs}
+  - {what: Settings and their defaults, where: src/config.rs}
+  - {what: Where and how data is stored, where: src/json.rs}
+  - {what: 'Package name, used in the header and data folder', where: Cargo.toml}
+known_issues: [Renaming accepts an empty title, The choice that clears a priority shows as a blank line, A damaged data file makes the program panic at start]
+source: https://github.com/GabAlpha/basilk
+commit: "361f9bf12c101129d6d59fffe53c81307feca67d"
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE-MIT, sha256: "550b090ebc7da4abc1d2b9a00882a19c4c7088eeab05b2d78fd82d09ddf30b02"}
+  - {path: LICENSE-APACHE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: Copyright (c) 2024 Gabriele Alfarano
+stars: 216
+last_upstream_commit: "2025-05-24"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

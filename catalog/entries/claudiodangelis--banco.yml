@@ -1,0 +1,78 @@
+schema_version: 1
+id: claudiodangelis--banco
+name: Banco
+description: Command-line tool that keeps project notes, tasks, bookmarks and repos as plain files, for developers.
+category: project-management
+keywords: [tasks, todo, notes, bookmarks, terminal]
+stack: [rust, clap, crossterm, tiny-http]
+app_type: cli
+features:
+  - text: Keeps notes, tasks and bookmarks as local files
+    evidence: [src/providers/local/notes.rs, src/providers/local/tasks.rs, src/providers/local/bookmarks.rs]
+  - text: Terminal dashboard
+    evidence: [src/tui.rs]
+  - text: Read-only web view of a project
+    evidence: [src/serve.rs]
+  - text: Pulls GitHub and GitLab issues as tasks and clones repos
+    evidence: [src/providers/github/mod.rs, src/providers/gitlab/mod.rs]
+  - text: Clones Gerrit repos
+    evidence: [src/providers/gerrit/mod.rs]
+  - text: Fetches assigned Jira issues through the claude CLI
+    evidence: [src/providers/jira/claude.rs]
+  - text: Searches notes, tasks and repos
+    evidence: [src/search.rs]
+  - text: JSON project snapshot and guide for AI agents
+    evidence: [src/main.rs]
+  - text: Reports data no longer backed by the configuration
+    evidence: [src/tidy.rs]
+not_included: ['Pushing changes to GitHub, GitLab or Jira', Editing in the web view, Due dates or assignees, Command to delete items, User accounts]
+good_for: Developers who want project notes and tasks in plain files under version control
+not_for: Teams needing a shared hosted board with accounts
+data_model: [Notes, Tasks, Bookmarks, Repos]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 38, loc: 8617, tokens: 133939}
+requires: [rust 1]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked
+run: "./target/release/banco --help"
+test: cargo test --locked
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'Command handling, project setup and context output'}
+  - {path: src/cli.rs, role: Command and flag definitions}
+  - {path: src/providers/local, role: 'Notes, tasks, bookmarks and repos modules'}
+  - {path: src/providers, role: 'GitHub, GitLab, Gerrit and Jira providers and git code'}
+  - {path: src/tui.rs, role: Terminal dashboard}
+  - {path: src/serve.rs, role: Web view server and pages}
+  - {path: src/search.rs, role: Search}
+  - {path: src/tidy.rs, role: Stale data report}
+  - {path: src/config.rs, role: Reads and writes .banco/config.yml}
+  - {path: docs/src, role: User documentation}
+customize:
+  - {what: Commands and flags, where: src/cli.rs}
+  - {what: Local task handling, where: src/providers/local/tasks.rs}
+  - {what: Set of local modules, where: src/providers/local/mod.rs}
+  - {what: Web view pages and styling, where: src/serve.rs}
+  - {what: Terminal dashboard layout and keys, where: src/tui.rs}
+  - {what: Instructions printed for AI agents, where: src/agent_guide.md}
+  - {what: Jira fetch prompt and allowed tools, where: src/providers/jira/claude.rs}
+known_issues: [Web view has no login; it binds to 127.0.0.1 unless --bind changes it, Jira sync lets the claude CLI use Bash while it reads issue data, Jira needs a logged-in claude CLI with the Atlassian MCP server, Cloning repos needs git and SSH access to the server]
+source: https://github.com/claudiodangelis/banco
+commit: ef16382f0fec8d38927f7c847c805a9708ba8064
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a19ac82522b09b172fb1394c22a343920cb907fab40bdd557a482eeb64f4279e}
+copyright: Copyright (c) 2026 Claudio d'Angelis
+stars: 58
+last_upstream_commit: "2026-12-11"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

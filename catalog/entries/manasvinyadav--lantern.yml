@@ -1,0 +1,74 @@
+schema_version: 1
+id: manasvinyadav--lantern
+name: Lantern
+description: Self-hosted status dashboard that monitors Docker containers and services for homelabs.
+category: uptime-monitoring
+keywords: [uptime, status page, server monitor, homelab, alerts, downtime]
+stack: [go, sqlite, javascript]
+app_type: web
+features:
+  - text: Finds Docker containers and tracks status
+    evidence: [docker.go]
+  - text: Accepts heartbeats pushed over HTTP
+    evidence: [main.go]
+  - text: Active monitors using HTTP, TCP or ping
+    evidence: [monitors.go]
+  - text: Custom title, logo URL and accent color
+    evidence: [branding.go]
+  - text: Discord, Telegram, Gotify, webhook alerts
+    evidence: [main.go]
+  - text: User accounts with roles
+    evidence: [users.go]
+  - text: TOTP two-factor codes
+    evidence: [totp.go]
+  - text: Scoped API tokens
+    evidence: [tokens.go]
+not_included: [Email alerts, Native Slack alerts, SSO or LDAP sign-in, DNS monitor type, Built-in HTTPS, CPU and memory metrics]
+good_for: Homelabs watching containers and services on a private network
+not_for: Teams needing on-call escalation or clustered monitoring
+data_model: [status_events, active_monitors, users, sessions, status_rollups]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 28, loc: 21810, tokens: 349356}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o lantern .
+run: "./lantern"
+test: go test ./...
+port: 7654
+open: /
+env_required: [LANTERN_DB_PATH]
+config_files: []
+structure:
+  - {path: main.go, role: 'Startup, config, schema, routes, status ingest, webhooks'}
+  - {path: monitors.go, role: Active monitors}
+  - {path: docker.go, role: 'Docker discovery, container restart and logs'}
+  - {path: auth.go, role: 'Sign-in, sessions and auth middleware'}
+  - {path: users.go, role: Accounts and role rules}
+  - {path: features.go, role: Announcement banners and alert routing}
+  - {path: notifications.go, role: Quiet hours and alert digest}
+  - {path: static/index.html, role: Web interface}
+  - {path: docker-compose.yml, role: Deployment and environment settings}
+customize:
+  - {what: 'Interface texts, layout and colors', where: static/index.html}
+  - {what: Installed app name and manifest, where: static/manifest.json}
+  - {what: App icon, where: static/icon.svg}
+  - {what: Environment variables and their defaults, where: main.go}
+  - {what: 'Tokens, webhooks and retention for deployment', where: docker-compose.yml}
+  - {what: What each role may do, where: users.go}
+known_issues: [New install is open to anyone until a login or token is set, 'Status page, badges and /metrics stay public with login on', Mounting the Docker socket gives root-level host access]
+source: https://github.com/ManasvinYadav/lantern
+commit: "3a53b1b37b994d383a5b25e31d23c6b45547514c"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ce75fca883b4f17a734ea4c4df7c2c34c52fa672a7bf015806fd52abdc717307}
+copyright: Copyright (c) 2025 Lantern Contributors
+stars: 40
+last_upstream_commit: "2026-09-11"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

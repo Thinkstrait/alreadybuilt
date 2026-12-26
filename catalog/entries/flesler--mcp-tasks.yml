@@ -1,0 +1,76 @@
+schema_version: 1
+id: flesler--mcp-tasks
+name: MCP Tasks
+description: Task list for AI assistants and terminal users, via MCP server or CLI, saved in Markdown, JSON or YAML files.
+category: todo-list
+keywords: [todo, tasks, to-do list, checklist, ai agent, backlog]
+stack: [typescript, nodejs, fastmcp, zod]
+app_type: cli
+features:
+  - text: MCP server over stdio or HTTP
+    evidence: [src/server.ts]
+  - text: CLI to set up a task file, add, search, move and summarize tasks
+    evidence: [src/cli.ts, src/tools.ts]
+  - text: Task files in Markdown, JSON or YAML, chosen by extension
+    evidence: [src/storage.ts]
+  - text: Add and move tasks in bulk at a chosen position
+    evidence: [src/tools.ts]
+  - text: Search by status, text or task ID
+    evidence: [src/tools.ts]
+  - text: Moves the next To Do task to In Progress automatically
+    evidence: [src/tools.ts]
+  - text: Summaries with counts per status, current tasks and reminders
+    evidence: [src/tools.ts]
+  - text: Status names set by environment variables
+    evidence: [src/env.ts]
+not_included: [Graphical or web interface, Due dates or timed notifications, Priorities or tags, Editing a task's text, Subtasks, User accounts or login]
+good_for: Developers who want an AI coding agent to track tasks in a local file
+not_for: Teams needing a shared web board, accounts or due dates
+data_model: [Source, State, Task]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 19, loc: 1439, tokens: 20598}
+requires: [node 20]
+setup: [npm ci]
+build: npm run build
+run: node dist/index.js --help
+test: npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/index.ts, role: 'Entry point: starts the server, runs a command or prints help'}
+  - {path: src/tools.ts, role: Task operations shared by MCP and CLI}
+  - {path: src/server.ts, role: MCP server setup and transports}
+  - {path: src/cli.ts, role: Command-line runner}
+  - {path: src/env.ts, role: Settings read from environment variables}
+  - {path: src/storage.ts, role: Loads and saves task files}
+  - {path: src/formats, role: 'Markdown, JSON and YAML readers and writers'}
+  - {path: src/sources.ts, role: Registry of set-up task files}
+  - {path: src/schemas.ts, role: Input validation and parameter descriptions}
+  - {path: bin/test-tools.ts, role: Test script for the task operations}
+customize:
+  - {what: 'Default statuses, instructions text and other settings', where: src/env.ts}
+  - {what: 'Task rules, auto in-progress and tool descriptions', where: src/tools.ts}
+  - {what: Parameter descriptions shown to the AI, where: src/schemas.ts}
+  - {what: Markdown file layout, where: src/formats/md.ts}
+  - {what: Register a new storage format, where: src/storage.ts}
+  - {what: Command-line help text, where: src/index.ts}
+  - {what: 'Package name, version and description', where: package.json}
+known_issues: ['HTTP mode has no login; clients can name any .md, .json or .yml path to write', 'An unparsable task file reads as empty, so the next change overwrites it', 'Rewriting a Markdown file drops lines that are not ## headings or list items', DEBUG=true adds a tool that returns the environment variables, "2 npm packages have critical vulnerabilities"]
+source: https://github.com/flesler/mcp-tasks
+commit: "2f7c3f6f73aa86de98ff2996986fc782329b57c4"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0c1c9e7dd9baf9676527072fd4be850b078e52894b508d02f794f6a13a8826dc"}
+copyright: Copyright (c) 2025 Ariel Flesler
+stars: 47
+last_upstream_commit: "2026-08-06"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,69 @@
+schema_version: 1
+id: gambolputty--wikitable2csv
+name: wikitable2csv
+description: Converts tables from Wikipedia and other MediaWiki pages to CSV for spreadsheets.
+category: file-converter
+keywords: [wikipedia, table, csv, spreadsheet, excel, export, converter, scraper]
+stack: [typescript, react, tailwindcss]
+app_type: web
+features:
+  - text: Turns a wiki page URL into a MediaWiki API request
+    evidence: [src/utils/createApiUrl.ts]
+  - text: Finds tables in the page using an editable CSS selector
+    evidence: [src/utils/parseTable.ts, src/components/Form/Form.tsx]
+  - text: Previews each table, with a button to show it in full
+    evidence: [src/components/Results/ResultItem.tsx]
+  - text: Downloads a table as a CSV file or copies it to the clipboard
+    evidence: [src/components/Results/ResultItem.tsx]
+  - text: Options to trim cells, keep line breaks and exclude CSS classes
+    evidence: [src/components/Form/Form.tsx, src/utils/parseTable.ts]
+  - text: Repeats merged cells across the rows and columns they span
+    evidence: [src/utils/parseTable.ts]
+not_included: [Tables from websites that are not MediaWiki, File upload or pasted HTML as input, Excel or JSON export, Choice of CSV delimiter, Batch conversion of several page URLs]
+good_for: People who need wiki tables in a spreadsheet, or a small browser-only base for a table extraction tool.
+not_for: Scraping arbitrary websites, or automation through a server API or command line.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 33, loc: 988, tokens: 11500}
+requires: [node 18]
+setup: [npm ci]
+build: null
+run: npm start
+test: null
+port: 3000
+open: /
+env_required: [BROWSER]
+config_files: []
+structure:
+  - {path: src/App.tsx, role: 'Page layout, default options, help text and footer'}
+  - {path: src/components/Form/Form.tsx, role: URL input and conversion options}
+  - {path: src/components/Results, role: 'Loading, errors, table preview, CSV download and copy'}
+  - {path: src/utils/parseTable.ts, role: 'Table selection, cell text cleanup and CSV escaping'}
+  - {path: src/utils/createApiUrl.ts, role: Maps wiki page URLs to API query URLs}
+  - {path: src/hooks/useFetch.ts, role: Fetches and caches API responses}
+  - {path: src/context/OptionsContext.tsx, role: Shared conversion options}
+  - {path: public/index.html, role: 'Page title, meta tags and analytics script'}
+customize:
+  - {what: 'Heading, how-to text and author links in the footer', where: src/App.tsx}
+  - {what: Default table selector and conversion options, where: src/App.tsx}
+  - {what: 'Page title, meta tags and analytics script', where: public/index.html}
+  - {what: Supported wiki URL patterns and API address, where: src/utils/createApiUrl.ts}
+  - {what: Cell cleanup and CSV quoting rules, where: src/utils/parseTable.ts}
+  - {what: Button colors and sizes, where: src/components/Button/Button.tsx}
+known_issues: [A trailing comma in the excluded classes drops text inside elements in table cells, Loads an analytics script from the author's server, The only test is a starter test that does not match the app, 'Needs internet access to the wiki, with its API under /w/ or at the site root', "4 packages have critical vulnerabilities"]
+source: https://github.com/gambolputty/wikitable2csv
+commit: "6cf805f534009731223c581328b685c8a3483f65"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b7c5abedda61f094fa3c1a15b2f32211572cbbcca6148613e2afcbd4ebbbac3b}
+copyright: Copyright (c) 2022 Gregor Weichbrodt
+stars: 196
+last_upstream_commit: "2024-12-29"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 9, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

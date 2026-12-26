@@ -1,0 +1,71 @@
+schema_version: 1
+id: olaproeis--ironpad
+name: Ironpad
+description: Local project, task and note manager that stores data as Markdown files, for one person.
+category: project-management
+keywords: [tasks, to-do, notes, calendar, planner, journal, knowledge base, developer, offline]
+stack: [rust, axum, vuejs, typescript]
+app_type: web
+features:
+  - text: Project tasks with due dates, tags, subtasks, repeats
+    evidence: [backend/src/routes/tasks.rs]
+  - text: Month, week, day calendar with drag to reschedule
+    evidence: [frontend/src/views/CalendarView.vue]
+  - text: Markdown notes with backlinks
+    evidence: [backend/src/services/backlinks.rs]
+  - text: Daily notes
+    evidence: [backend/src/routes/daily.rs]
+  - text: Text search of Markdown files
+    evidence: [backend/src/services/search.rs]
+  - text: Cross-project dashboard with tag filter
+    evidence: [frontend/src/views/DashboardView.vue]
+not_included: [User accounts or login, Multi-user co-editing, Kanban board, PDF or HTML export, Task reminders, Mobile layout]
+good_for: A single user keeping work in local files; GitHub lists need gh login or GH_TOKEN
+not_for: 'Teams or hosted use: the server listens only on 127.0.0.1'
+data_model: [Note, Project, Task, Comment, Prompt, DailyNote]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 152, loc: 32560, tokens: 390365}
+requires: [rust 1, node 22, apt cmake libdbus-1-dev pkg-config]
+setup: [cd frontend && npm ci, cd backend && cargo fetch]
+build: cd backend && cargo build
+run: (cd backend && cargo run) & cd frontend && npm run dev -- --host 127.0.0.1
+test: cd frontend && npm test
+port: 5173
+open: /
+env_required: [IRONPAD_PORT]
+config_files: []
+structure:
+  - {path: backend/src/main.rs, role: 'Server start, port, API routes, system tray'}
+  - {path: backend/src/routes, role: HTTP API handlers}
+  - {path: backend/src/services, role: 'File storage, Git, search, GitHub, prompts'}
+  - {path: frontend/src/views, role: Screens}
+  - {path: frontend/src/components, role: 'Editor, sidebar, top bar, panels'}
+  - {path: frontend/src/stores, role: Client state}
+  - {path: frontend/src/api/client.ts, role: API client}
+  - {path: frontend/src/router/index.ts, role: Page routes}
+  - {path: data, role: Markdown data folder in development}
+customize:
+  - {what: App name and top bar, where: frontend/src/components/TopBar.vue}
+  - {what: Light and dark theme colors, where: frontend/src/App.vue}
+  - {what: Browser tab title and favicon, where: frontend/index.html}
+  - {what: Server port range, where: backend/src/main.rs}
+  - {what: Data folder location, where: backend/src/config.rs}
+  - {what: Task fields and rules, where: backend/src/routes/tasks.rs}
+  - {what: Daily time budget for day view, where: frontend/src/lib/dayBudget.ts}
+known_issues: ['No API login and CORS allows any origin, so other web pages may reach local data', 'Paths are cut at the first ''data'', which can break custom data folders', data/prompts holds the author's prompt files]
+source: https://github.com/OlaProeis/ironPad
+commit: "73f2768640a24f815e47014679450e4514f3b759"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9d0db52a2b80d0f48cc33526bc762ee58471628321bd08b31540c3795ea1a2f1"}
+copyright: Copyright (c) 2026 Ola Prøis
+stars: 68
+last_upstream_commit: "2026-11-20"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

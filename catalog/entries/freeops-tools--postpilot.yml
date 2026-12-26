@@ -1,0 +1,66 @@
+schema_version: 1
+id: freeops-tools--postpilot
+name: PostPilot
+description: Web app for writing one post and sending it to several social media accounts.
+category: social-network
+keywords: [social media, cross-posting, publishing, marketing, content creator]
+stack: [typescript, react, express, nodejs, sqlite, vite]
+app_type: web
+features:
+  - text: Post editor with character count and image and video previews
+    evidence: [src/components/ContentEditor.tsx]
+  - text: Per-platform checks of text length and media rules
+    evidence: [src/utils/contentValidator.ts]
+  - text: Preview of long X text split into numbered parts
+    evidence: [src/utils/contentValidator.ts]
+not_included: [Scheduled posting, Media upload to the platforms, TikTok publishing, Posting X threads (text is cut to 280), App user login, Post history or drafts]
+good_for: Starting point for a self-hosted, single-user cross-posting tool
+not_for: Ready-to-use publishing, teams or public hosting
+data_model: [Account]
+auth: [none]
+external_services: [LinkedIn app, X developer app, Meta app, TikTok app]
+backing_services: []
+ui_languages: [en]
+size: {files: 21, loc: 1872, tokens: 20970}
+requires: [node 20]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: null
+port: 5173
+open: /
+env_required: [SESSION_SECRET, LINKEDIN_CLIENT_ID, LINKEDIN_CLIENT_SECRET, TWITTER_CONSUMER_KEY, TWITTER_CONSUMER_SECRET, FACEBOOK_APP_ID, FACEBOOK_APP_SECRET]
+config_files: []
+structure:
+  - {path: server/index.ts, role: Express entry point and route mounting}
+  - {path: server/routes/auth.ts, role: 'OAuth flows, account list and delete'}
+  - {path: server/routes/posts.ts, role: Post endpoint with file upload}
+  - {path: server/services/platformService.ts, role: Publishing calls for each platform}
+  - {path: server/database.ts, role: SQLite schema and account queries}
+  - {path: src/App.tsx, role: 'Main page, validation and post flow'}
+  - {path: src/components, role: 'Editor, platform picker, validation results'}
+  - {path: src/services/api.ts, role: Browser client for the backend}
+  - {path: src/utils/contentValidator.ts, role: Content checks and thread splitting}
+customize:
+  - {what: 'Platform limits, names, icons and colors', where: src/constants/platforms.ts}
+  - {what: Publishing logic for each platform, where: server/services/platformService.ts}
+  - {what: 'Title, tagline and page layout', where: src/App.tsx}
+  - {what: Component styles, where: src/App.css}
+  - {what: OAuth scopes and sign-in flows, where: server/routes/auth.ts}
+  - {what: Environment variable names and defaults, where: server/config.ts}
+  - {what: Parsing of the selected platforms list, where: server/routes/posts.ts}
+  - {what: Database tables, where: server/database.ts}
+known_issues: ['Posting from the UI fails: platforms are sent as JSON, which the server does not parse', Backend needs a data/ folder created by hand, 'No login: anyone reaching the server can post as the connected accounts', 'Instagram is broken: it saves a Facebook Page and sends a file object as image URL', No .env.example; variable names are in server/config.ts, 'npm start likely fails: server imports lack .js extensions', OAuth state and PKCE values are fixed; tokens are stored unencrypted, "2 packages with critical vulnerabilities"]
+source: https://github.com/FreeOps-Tools/postpilot
+commit: b51619e40db0197fcacb858f27bd43f48270efbc
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "27885a2c044d9e970a991b7f7edc745966e552da1027eb116539ff79bdc287d2"}
+copyright: Copyright (c) 2023 FreeOps
+stars: 20
+last_upstream_commit: "2025-11-30"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

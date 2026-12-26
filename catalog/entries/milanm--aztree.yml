@@ -1,0 +1,69 @@
+schema_version: 1
+id: milanm--aztree
+name: aztree
+description: Command-line tool that shows Azure users their costs as a treemap in an HTML page.
+category: analytics-dashboard
+keywords: [cloud costs, azure bill, spending, cost report, savings, finops, idle resources]
+stack: [python, javascript, html]
+app_type: cli
+features:
+  - text: Treemap by service, subscription, region, resource group or tag, with zoom and filter
+    evidence: [aztree/viewer.html]
+  - text: Compares spend with the previous period, showing growth and drops
+    evidence: [aztree/viewer.html]
+  - text: Flags known costly meters and idle Azure resources
+    evidence: [aztree/__init__.py]
+  - text: Reads FOCUS cost export files (CSV, CSV.gz) without calling Azure
+    evidence: [aztree/focus.py]
+  - text: Writes a JSON cost summary to hand to an AI agent
+    evidence: [aztree/__init__.py]
+  - text: Demo mode with fake data that needs no Azure account
+    evidence: [aztree/__init__.py]
+not_included: [AWS or Google Cloud costs, Budgets and cost alerts, Built-in scheduled runs, Web server or shared hosted dashboard, Reading Parquet exports]
+good_for: Azure users who want a local report of where money went and what to cut.
+not_for: Multi-cloud cost tracking or continuous monitoring with alerts.
+data_model: [days, views, subscriptions, advisor, forecast, graph]
+auth: [none]
+external_services: [Microsoft Azure]
+backing_services: []
+ui_languages: [en]
+size: {files: 8, loc: 5624, tokens: 142037}
+requires: [python 3.13, node 22]
+setup: []
+build: null
+run: python -m aztree --help
+test: python -m unittest discover -s tests -v
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: aztree/__init__.py, role: 'Azure calls, cost processing, rules, demo data and AI export'}
+  - {path: aztree/focus.py, role: Reads FOCUS export files into the page's data}
+  - {path: aztree/viewer.html, role: 'Report page with treemap, side panel and browser script'}
+  - {path: aztree/__main__.py, role: Entry point for python -m aztree}
+  - {path: tests, role: Unit tests}
+  - {path: packaging/build_native.py, role: Builds a standalone executable with PyInstaller}
+  - {path: dotnet, role: ".NET tool wrapper that runs the built executable"}
+  - {path: ".github/workflows/release.yml", role: Release and publishing workflow}
+customize:
+  - {what: Costly-meter rules and their explanations (PITS), where: aztree/__init__.py}
+  - {what: Idle resource checks (IDLE_QUERIES), where: aztree/__init__.py}
+  - {what: 'Page branding, colors, layout and texts', where: aztree/viewer.html}
+  - {what: Instructions in the AI export (AI_INSTRUCTIONS), where: aztree/__init__.py}
+  - {what: How export files are read, where: aztree/focus.py}
+  - {what: 'Package name, author and command name', where: pyproject.toml}
+known_issues: ['Live data needs an Azure CLI login or AZURE_ACCESS_TOKEN, with a cost-reading role in Azure', Reading billing account scopes with --scope is marked as untested]
+source: https://github.com/milanm/aztree
+commit: "1ceb578ab8c9bb0b918a63aca3727f7ee350482b"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: cd359500ff9fef99ea9a54d5f8fb51b8c589d075135a1e4fdd71a0db98e18442}
+copyright: Copyright (c) 2026 Branko Petric
+stars: 119
+last_upstream_commit: "2026-10-12"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

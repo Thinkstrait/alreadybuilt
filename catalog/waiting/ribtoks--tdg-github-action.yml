@@ -1,0 +1,68 @@
+schema_version: 1
+id: ribtoks--tdg-github-action
+name: tdg-github-action
+description: GitHub Action that opens and closes issues based on TODO comments in a repository's code.
+category: developer-tool
+keywords: [todo, fixme, issue tracking, code comments, tech debt, developers, automation]
+stack: [go, github-actions]
+app_type: bot
+features:
+  - text: Opens issues for new TODO-style comments, with a link to the code lines
+    evidence: [main.go]
+  - text: Closes labelled issues whose comment is gone, with an optional closing comment
+    evidence: [main.go]
+  - text: Can add branch, type, area, language and estimate labels
+    evidence: [main.go]
+  - text: Can assign new issues to the author of the commented line's commit
+    evidence: [main.go]
+  - text: File include and exclude patterns, minimum comment length and per-run limits
+    evidence: [main.go]
+  - text: Dry run mode and an optional separate repository for issues
+    evidence: [main.go]
+  - text: Retries GitHub API calls on rate limits and server errors
+    evidence: [github_api.go]
+not_included: [Reopening closed issues, Updating an issue when its comment body changes, Trackers other than GitHub Issues, Web dashboard, Setting for a GitHub Enterprise server address]
+good_for: Teams on GitHub who want TODO comments in their code tracked as issues by a workflow.
+not_for: Code hosted outside github.com, or teams wanting a standalone task tracker.
+data_model: []
+auth: [none]
+external_services: [GitHub]
+backing_services: []
+ui_languages: [en]
+size: {files: 4, loc: 860, tokens: 9576}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o bin/github-tdg .
+run: null
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: action.yml, role: GitHub Action definition and inputs}
+  - {path: main.go, role: 'Settings, issue creation and closing, labels, assignment'}
+  - {path: github_api.go, role: GitHub API calls with retries}
+  - {path: github_api_test.go, role: Tests for the retry logic}
+  - {path: main_test.go, role: Tests for source path handling}
+  - {path: Dockerfile, role: Container build of the program}
+customize:
+  - {what: 'Action name, inputs and their defaults', where: action.yml}
+  - {what: Issue body text and closing comment, where: main.go}
+  - {what: Label names and prefixes, where: main.go}
+  - {what: 'Fallback minimums, limits and concurrency', where: main.go}
+  - {what: Retry count and delays, where: github_api.go}
+known_issues: ['Dockerfile and Makefile build with -mod=vendor, but no vendor folder is in the repository.', 'Issues are matched by title, so a reworded title closes the old issue and opens a new one.', A comment titled like a closed issue gets no new issue., 'Same-branch closing relies on branch labels, which need extended labels on.']
+source: https://github.com/ribtoks/tdg-github-action
+commit: "2e71a53c3aae01ab7196b87f3575739462cb507d"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "3e855ffa704114a51628ef8f0bf3aeb41728adf9d9070e263bf58aa5640b0eb5"}
+copyright: Copyright (c) 2018 GitHub, Inc. and contributors
+stars: 73
+last_upstream_commit: "2026-04-10"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

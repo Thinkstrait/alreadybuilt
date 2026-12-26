@@ -1,0 +1,72 @@
+schema_version: 1
+id: amber-williams--hackernews-whos-hiring
+name: HN Who's Hiring Database
+description: Turns Hacker News hiring threads into a job database that job seekers query with SQL.
+category: job-board
+keywords: [jobs, job search, job board, hiring, remote work, tech jobs]
+stack: [python, sqlite, javascript, openai]
+app_type: web
+features:
+  - text: Fetches unseen comments from a month's Who is hiring thread
+    evidence: [lib/news_scrapper.py]
+  - text: Extracts job details with OpenAI and saves them to SQLite
+    evidence: [lib/data_extractor_model.py, lib/__init__.py]
+  - text: Writes a month's jobs to a Markdown table
+    evidence: [lib/__init__.py]
+  - text: Runs SQL queries on the job database in the browser
+    evidence: [index.html]
+  - text: 'Preset views: last 30 days, remote San Francisco jobs'
+    evidence: [index.html]
+  - text: Exports query results as CSV or JSON
+    evidence: [index.html]
+not_included: [User accounts, Employers posting jobs, Search form for keywords, Job alerts, Sources other than Hacker News]
+good_for: Job seekers who know SQL, or a base for turning forum threads into data.
+not_for: A job board where employers post and manage listings.
+data_model: [jobs, seen_posts]
+auth: [none]
+external_services: [OpenAI API]
+backing_services: []
+ui_languages: [en]
+size: {files: 12, loc: 1434, tokens: 22756}
+requires: [python 3.11]
+setup: []
+build: null
+run: python -m http.server 8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: Static page that loads and queries the database}
+  - {path: main.py, role: Entry point for scraping and extraction}
+  - {path: final_report.py, role: Entry point for the monthly Markdown report}
+  - {path: lib/__init__.py, role: 'Batching, database writes and report building'}
+  - {path: lib/news_scrapper.py, role: Fetches the thread and its comments}
+  - {path: lib/data_extractor_model.py, role: OpenAI structured extraction}
+  - {path: models/__init__.py, role: Job posting fields and formatting}
+  - {path: config.py, role: Settings read from environment variables}
+  - {path: jobs.db, role: SQLite database the page reads}
+  - {path: table, role: Monthly Markdown job tables}
+  - {path: ".github/workflows", role: Monthly report workflows}
+customize:
+  - {what: Extraction prompt and allowed models, where: lib/data_extractor_model.py}
+  - {what: Fields the model extracts from a post, where: models/__init__.py}
+  - {what: 'Page title, texts, colors and preset queries', where: index.html}
+  - {what: Umami analytics ID and repository link, where: index.html}
+  - {what: Source thread title and account, where: lib/news_scrapper.py}
+  - {what: 'OpenAI key and model, set in a .env copy of this file', where: ".env.example"}
+known_issues: [The page needs internet to load sql.js from a CDN., Query and export buttons fail if the Umami analytics script is blocked., Database values are inserted into the page as unescaped HTML., Exports cut long values at 150 characters., 'A new database fails: code creates job_postings but writes to jobs.', Extraction crashes if posts total under TOKEN_LIMIT tokens or need over 30 batches., 'Model must be gpt-4o-mini, gpt-4o or gpt-4o-2024-08-06.', "3 packages have critical vulnerabilities."]
+source: https://github.com/Amber-Williams/hackernews-whos-hiring
+commit: a11ca494dcce0a9ea6b5ed3f49783ed83a16853d
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2d4db51db2d3eb131cbf6f2377b651f31408d145a6e9a816ec24094f7cfbbff8"}
+copyright: Copyright (c) 2023 Amber Williams
+stars: 21
+last_upstream_commit: "2025-11-04"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

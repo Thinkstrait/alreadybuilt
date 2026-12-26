@@ -1,0 +1,78 @@
+schema_version: 1
+id: hackedrico--2027-cyber-jobs
+name: "2027 Cyber Jobs"
+description: Job board of US cybersecurity internships and entry-level roles for students.
+category: job-board
+keywords: [jobs, internships, new grad, cybersecurity, entry level, students]
+stack: [python, javascript, github-actions]
+app_type: web
+features:
+  - text: Scrapes employer job boards into a listings file
+    evidence: [".github/scripts/scrape_jobs.py"]
+  - text: Sorts roles into security and cloud categories
+    evidence: [".github/scripts/classify.py"]
+  - text: Search with category, state, remote, date and clearance filters
+    evidence: [site/app.js]
+  - text: Saved and applied marks in the browser
+    evidence: [site/app.js]
+  - text: Atom feeds per role type
+    evidence: [".github/scripts/build_site.py"]
+  - text: Adds approved GitHub issue submissions
+    evidence: [".github/scripts/process_approved.py"]
+  - text: Checks links to close dead roles
+    evidence: [".github/scripts/check_links.py"]
+  - text: Announces new roles as GitHub releases
+    evidence: [".github/scripts/notify.py"]
+  - text: Command-line search of open roles
+    evidence: [".github/scripts/find_jobs.py"]
+  - text: Optional Claude review of postings with an API key
+    evidence: [".github/scripts/reader.py", ".github/scripts/scrape_jobs.py"]
+not_included: [User accounts, Employer self-service or paid posting, Resume upload, Salary filter]
+good_for: A free student job board run on GitHub with scheduled scraping.
+not_for: Paid job ads, or other fields without rewriting the rules.
+data_model: [listings, companies, overrides, seen_jobs, health]
+auth: [none]
+external_services: [GitHub Actions and Pages]
+backing_services: []
+ui_languages: [en]
+size: {files: 31, loc: 22637, tokens: 472408}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install --require-hashes -r requirements-dev.txt"]
+build: ".venv/bin/python .github/scripts/build_site.py --out _site"
+run: ".venv/bin/python -m http.server 8080 --directory _site"
+test: ".venv/bin/python .github/scripts/test_classification.py && .venv/bin/python .github/scripts/test_scrapers.py && .venv/bin/python .github/scripts/test_site.py"
+port: 8080
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: ".github/scripts/scrape_jobs.py", role: Job board scrapers and run orchestration}
+  - {path: ".github/scripts/classify.py", role: 'Role, location and category rules'}
+  - {path: companies.yml, role: Employers and their job board IDs}
+  - {path: site, role: Static search page}
+  - {path: ".github/scripts/build_site.py", role: 'Builds the site, feeds and llms.txt'}
+  - {path: ".github/workflows", role: 'Schedules for scraping, checks and publishing'}
+  - {path: listings.json, role: Stored job listings}
+  - {path: ".github/ISSUE_TEMPLATE", role: Submission and report forms}
+customize:
+  - {what: Employers to scrape, where: companies.yml}
+  - {what: Which roles qualify and their categories, where: ".github/scripts/classify.py"}
+  - {what: Page title and text, where: site/index.html}
+  - {what: Colors and layout, where: site/styles.css}
+  - {what: Repository used for report and error links only, where: site/app.js}
+  - {what: Scrape times, where: ".github/scripts/scrape_clock.py"}
+  - {what: Manual accept or reject of postings, where: overrides.yml}
+known_issues: ["1 package has a critical vulnerability.", Page loads files from a CDN., Ships with the original board's data.]
+source: https://github.com/HackedRico/2027-cyber-jobs
+commit: "115435db763c28b18c98a5debc7a1ed2a24a90ff"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4a02074cfc5f8af7a30cc79fe2ddc8bf4c506a9a89c6f6bafab314278ab62e87"}
+copyright: Copyright (c) 2026 HackedRico
+stars: 26
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

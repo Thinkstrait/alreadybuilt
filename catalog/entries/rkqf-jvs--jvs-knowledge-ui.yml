@@ -1,0 +1,70 @@
+schema_version: 1
+id: rkqf-jvs--jvs-knowledge-ui
+name: JVS Knowledge UI
+description: Front end of a knowledge base where teams write and share documents; needs a backend.
+category: wiki
+keywords: [wiki, knowledge base, documents, notes, manuals]
+stack: [vuejs, element-ui]
+app_type: web
+features:
+  - text: Create and delete knowledge bases
+    evidence: [src/views/index/baseInfo.vue]
+  - text: Folder and document tree
+    evidence: [src/views/view/index.vue]
+  - text: Rich text, spreadsheet and mind map editor components
+    evidence: [src/views/common/Tiptap.vue, src/views/common/LuckySheet.vue, src/views/common/MindElixir.vue]
+  - text: Keyword search of documents
+    evidence: [src/views/common/search.vue]
+  - text: Member-only or company-wide viewing
+    evidence: [src/views/common/KnowSet.vue]
+  - text: Comment panel to post, delete and like comments
+    evidence: [src/views/common/Comment.vue, src/views/common/api.js]
+not_included: [Backend server and database, Real-time co-editing, Password-protected share links, English interface]
+good_for: Chinese-speaking teams that run the JVS backend
+not_for: A standalone wiki or phone users
+data_model: []
+auth: [email-password, oauth, other]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 124, loc: 33965, tokens: 280478}
+requires: [node 14]
+setup: [npm install]
+build: null
+run: npm run dev -- --port 8080
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/views/index, role: Landing page and knowledge base list}
+  - {path: src/views/view/index.vue, role: Knowledge base page with document tree}
+  - {path: src/components/doc-lib, role: Editor code that nothing appears to import}
+  - {path: src/views/common, role: 'Editors, top bar, search, comments, members, settings'}
+  - {path: src/router, role: Routes and HTTP request handling}
+  - {path: src/store, role: 'Vuex state, including sign-in'}
+  - {path: src/api, role: Sign-in and generic API calls}
+  - {path: public/index.html, role: Page shell and CDN scripts}
+  - {path: docker, role: Nginx image and proxy config}
+customize:
+  - {what: Backend address in development, where: vue.config.js}
+  - {what: Backend gateway address in Docker, where: docker/my.conf}
+  - {what: 'Client ID, secret and encryption keys', where: src/const/const.js}
+  - {what: Top bar logo, where: src/views/common/img/logo.png}
+  - {what: Company information page, where: src/views/companyInfo/index.vue}
+  - {what: Sign-in dialog, where: src/components/basic-container/login/loginForm.vue}
+known_issues: [Needs the separate jvs-apply-document backend and its gateway, Client secret and encryption key ship in the browser code, 'Loads some scripts from public CDNs, so needs internet', Old build tools; test run used Node 14]
+source: https://github.com/RKQF-JVS/jvs-knowledge-ui
+commit: e51bb7a8f12884c23a521a61905f1623b94ce613
+main_language: vuejs
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 211
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

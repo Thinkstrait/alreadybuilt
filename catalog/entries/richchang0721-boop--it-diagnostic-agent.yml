@@ -1,0 +1,65 @@
+schema_version: 1
+id: richchang0721-boop--it-diagnostic-agent
+name: IT Diagnostic Agent
+description: IT troubleshooting decision tree with guided steps, editor and AI chat.
+category: helpdesk
+keywords: [troubleshooting, it support, help desk, diagnosis, runbook, network, printer, hardware]
+stack: [html, javascript, css]
+app_type: web
+features:
+  - text: Decision tree for network, hardware and software problems
+    evidence: [index.html]
+  - text: Step-by-step guided diagnosis with back button and result screens
+    evidence: [index.html]
+  - text: AI chat through Claude, Gemini, OpenAI-compatible or Ollama models
+    evidence: [index.html]
+  - text: Form editor for tree nodes, node links and guide books, with preview
+    evidence: [index.html]
+  - text: JSON export and import of diagnostic content
+    evidence: [index.html]
+  - text: Runbook mode that hides the AI panel
+    evidence: [index.html]
+not_included: [User accounts or roles, Support tickets or case tracking, Shared server storage; edits stay in one browser, Search of the diagnostic content, Streaming AI replies]
+good_for: IT staff who want editable troubleshooting runbooks without running a backend
+not_for: Teams needing ticketing or centrally shared, access-controlled content
+data_model: [nodes, edges, activeGuides, sessionHistory, providers]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-TW, en]
+size: {files: 1, loc: 3033, tokens: 73158}
+requires: [python 3.12]
+setup: []
+build: null
+run: python3 -m http.server 8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Whole app: markup, styles, scripts and diagnostic content'}
+  - {path: README.md, role: 'Usage and Ollama setup, Traditional Chinese'}
+  - {path: README.en.md, role: 'Usage and Ollama setup, English'}
+  - {path: ".planning", role: 'Development notes, partly older than the code'}
+customize:
+  - {what: Colors and theme variables in the style block, where: index.html}
+  - {what: Interface texts and AI system prompt in object I, where: index.html}
+  - {what: Built-in guided diagnosis steps in GUIDES, where: index.html}
+  - {what: 'Default tree nodes, starting at LEGACY_NODE_SPECS', where: index.html}
+  - {what: Default AI models and endpoints in providers, where: index.html}
+  - {what: AI provider calls in callLLM and related functions, where: index.html}
+known_issues: [AI API keys are stored unencrypted in localStorage and sent from the browser, Default Claude model claude-sonnet-4-20250514 is dated and may be retired, Ollama must allow the page origin; HTTPS hosting can block an HTTP Ollama endpoint]
+source: https://github.com/richchang0721-boop/it-diagnostic-agent
+commit: "5dc317379b5d589888f0267743db13d029810b15"
+main_language: html
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f9454691a64cf414f5c94e56dc4d35db86b5c1561f930bd46f4dcc2ac3d2e976}
+copyright: Copyright (c) 2026 IT Diagnostic Agent Contributors
+stars: 31
+last_upstream_commit: "2026-08-01"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

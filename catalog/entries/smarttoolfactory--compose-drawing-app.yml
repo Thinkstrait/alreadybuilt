@@ -1,0 +1,65 @@
+schema_version: 1
+id: smarttoolfactory--compose-drawing-app
+name: DrawIt
+description: Android app for finger drawing that saves sketches on the device.
+category: image-editor
+keywords: [drawing, sketch, paint, doodle, whiteboard]
+stack: [kotlin, jetpack-compose, sqldelight, sqlite]
+app_type: mobile
+features:
+  - text: Draw by finger, erase, undo, redo, move drawing
+    evidence: [app/src/androidMain/kotlin/com/smarttoolfactory/composedrawingapp/DrawingApp.kt]
+  - text: Color with alpha, stroke width, cap and join
+    evidence: [app/src/androidMain/kotlin/com/smarttoolfactory/composedrawingapp/ui/menu/Menus.kt]
+  - text: Save, reopen, delete named drawings
+    evidence: [app/src/androidMain/kotlin/com/smarttoolfactory/composedrawingapp/data/DrawingRepository.kt]
+  - text: Export cropped PNG to Pictures
+    evidence: [app/src/androidMain/kotlin/com/smarttoolfactory/composedrawingapp/MainActivity.kt]
+  - text: Restore canvas and brush on restart
+    evidence: [app/src/androidMain/kotlin/com/smarttoolfactory/composedrawingapp/MainActivity.kt]
+not_included: [Opening or importing images, Shape or text tools, Layers, Zoom or rotation, Sharing to other apps]
+good_for: A simple offline Android sketch pad to extend
+not_for: Photo editing or shared whiteboards
+data_model: [DrawingStroke, SavedDrawingEntity, SavedDrawingStrokeEntity, DrawingPreferenceEntity]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 23, loc: 2452, tokens: 35889}
+requires: [android sdk 36]
+setup: ["./gradlew testDebugUnitTest"]
+build: "./gradlew assembleDebug"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/androidMain/kotlin/com/smarttoolfactory/composedrawingapp/MainActivity.kt, role: 'Top bar, save and open flow, PNG export'}
+  - {path: app/src/androidMain/kotlin/com/smarttoolfactory/composedrawingapp/DrawingApp.kt, role: 'Canvas, touch handling, eraser, undo and redo'}
+  - {path: app/src/androidMain/kotlin/com/smarttoolfactory/composedrawingapp/ui/menu/Menus.kt, role: 'Tool row, color and brush dialogs'}
+  - {path: app/src/androidMain/kotlin/com/smarttoolfactory/composedrawingapp/data/DrawingRepository.kt, role: Database access and migrations}
+  - {path: app/src/androidMain/kotlin/com/smarttoolfactory/composedrawingapp/ui/screens/SavedDrawingsScreen.kt, role: List of saved drawings}
+  - {path: app/src/commonMain/sqldelight/com/smarttoolfactory/composedrawingapp/data/Drawing.sq, role: Tables and queries}
+customize:
+  - {what: Title in the top bar and export file name, where: app/src/androidMain/kotlin/com/smarttoolfactory/composedrawingapp/MainActivity.kt}
+  - {what: App name in resources, where: app/src/androidMain/res/values/strings.xml}
+  - {what: Theme colors, where: app/src/androidMain/kotlin/com/smarttoolfactory/composedrawingapp/ui/theme/Color.kt}
+  - {what: Default brush width and color, where: app/src/commonMain/kotlin/com/smarttoolfactory/composedrawingapp/model/PathProperties.kt}
+  - {what: Drawing tools and brush options, where: app/src/androidMain/kotlin/com/smarttoolfactory/composedrawingapp/ui/menu/Menus.kt}
+  - {what: 'Application ID, version and SDK levels', where: app/build.gradle}
+known_issues: [Eraser stays active after restart while its button looks off, Old eraser strokes take the current brush width, PNG export ignores the alpha setting, Redo after opening a drawing can add strokes from the previous one, No storage permission request for export on Android 6 to 9, Mode buttons show a debug toast]
+source: https://github.com/SmartToolFactory/Compose-Drawing-App
+commit: e4dbf072f2f20afec9d0a5af063e9e0e6d82edef
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7b0c33a2f25498f198c0a8bc8441f034b3489a4197e8cf8610984fef33914f58"}
+copyright: Copyright (c) 2023 Smart Tool Factory
+stars: 125
+last_upstream_commit: "2026-02-10"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

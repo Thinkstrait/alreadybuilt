@@ -1,0 +1,69 @@
+schema_version: 1
+id: clawgeek--mcd-nutrition-expert
+name: McDonald's Nutrition Diet Expert
+description: Suggests McDonald's China meals for nutrition targets, places orders and logs intake.
+category: health-tracking
+keywords: [mcdonalds, nutrition, calories, meal planner, fast food]
+stack: [python, fastapi, sqlite]
+app_type: web
+features:
+  - text: Calorie and macro targets from body data and goal, plus a fixed daily sodium limit
+    evidence: [skills/mcd-nutrition-expert/scripts/nutrition_engine.py]
+  - text: Chart of foods by nutrient density and sodium, with a target point
+    evidence: [skills/mcd-nutrition-expert/scripts/sp_matrix.py]
+  - text: Suggested meal combos scored against the targets
+    evidence: [skills/mcd-nutrition-expert/scripts/combo_solver.py]
+  - text: Store search and store menu with nutrition labels
+    evidence: [skills/mcd-nutrition-expert/scripts/server.py]
+  - text: Coupon listing and claiming, price calculation and ordering
+    evidence: [skills/mcd-nutrition-expert/scripts/server.py]
+  - text: Stores meals and weight, with trend charts in the page
+    evidence: [skills/mcd-nutrition-expert/scripts/health_store.py, skills/mcd-nutrition-expert/web/index.html]
+not_included: [User accounts, Delivery orders, Applying coupons to orders, Manual meal entry in the page]
+good_for: Chinese-speaking McDonald's China customers who watch their diet
+not_for: Other restaurant chains, multiple users or public hosting
+data_model: [profile, daily_log, meal_log]
+auth: [none]
+external_services: [McDonald's China MCP server]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 20, loc: 6015, tokens: 92405}
+requires: [python 3.12]
+setup: [pip install fastapi uvicorn, cp skills/mcd-nutrition-expert/.env.example skills/mcd-nutrition-expert/.env]
+build: null
+run: cd skills/mcd-nutrition-expert/scripts && python -m uvicorn server:app --host 127.0.0.1 --port 8899
+test: cd skills/mcd-nutrition-expert/scripts && python combo_solver.py --selftest
+port: 8899
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: skills/mcd-nutrition-expert/scripts/server.py, role: 'API routes, menu nutrition matching, price conversion'}
+  - {path: skills/mcd-nutrition-expert/web/index.html, role: Single-file web page with canvas charts}
+  - {path: skills/mcd-nutrition-expert/scripts/mcp_client.py, role: Client for the McDonald's MCP server}
+  - {path: skills/mcd-nutrition-expert/scripts/nutrition_engine.py, role: Nutrition targets and food classification}
+  - {path: skills/mcd-nutrition-expert/scripts/combo_solver.py, role: Meal combo solver with a self-test}
+  - {path: skills/mcd-nutrition-expert/scripts/health_store.py, role: SQLite storage and trend queries}
+  - {path: skills/mcd-nutrition-expert/SKILL.md, role: Instructions for use as an agent skill}
+  - {path: tools, role: 'Video production scripts, chart checks and image generators'}
+customize:
+  - {what: 'MCP token and URL, set in .env copied from this file', where: skills/mcd-nutrition-expert/.env.example}
+  - {what: 'Title, colors and interface text', where: skills/mcd-nutrition-expert/web/index.html}
+  - {what: 'Goal modes, activity factors and macro rules', where: skills/mcd-nutrition-expert/scripts/nutrition_engine.py}
+  - {what: Meal combo constraints and score weights, where: skills/mcd-nutrition-expert/scripts/combo_solver.py}
+  - {what: Chart quadrant thresholds and advice, where: skills/mcd-nutrition-expert/scripts/sp_matrix.py}
+  - {what: Database tables, where: skills/mcd-nutrition-expert/scripts/health_store.py}
+known_issues: ['Menu, chart, suggestions and ordering need a McDonald''s MCP token', The order button creates the order with no confirmation step, Cart total counts only the menu category on screen, Meal log ignores item quantities, 'No sign-in, and CORS allows any origin']
+source: https://github.com/clawgeek/mcd-nutrition-expert
+commit: "4c2acd4c0e695f2644525bdfc642902bed70a468"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1553efc1a0a305d1e20ba71ad159ebfd2a49692e8c6e106019ed9ec9f8d0abed"}
+copyright: Copyright (c) 2026 mcd-nutrition-expert contributors
+stars: 104
+last_upstream_commit: "2026-10-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

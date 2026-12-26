@@ -1,0 +1,66 @@
+schema_version: 1
+id: bokub--nopaste
+name: NoPaste
+description: Pastebin that stores code compressed inside the shared link, with no back end.
+category: snippet-pastebin
+keywords: [pastebin, share code, snippet, paste text, code link]
+stack: [javascript, codemirror, html, css]
+app_type: web
+features:
+  - text: 'Compresses editor text with LZMA into the part of the URL after #'
+    evidence: [script.js]
+  - text: Opens such a link and decompresses the text into the editor
+    evidence: [script.js]
+  - text: Syntax highlighting with a language selector; the choice is kept in the link
+    evidence: [script.js]
+  - text: Creates a Markdown link or iframe embed code
+    evidence: [script.js]
+  - text: Read-only view when embedded or opened with ?readonly, with an Edit link
+    evidence: [index.html, script.js]
+  - text: Line wrapping toggle
+    evidence: [script.js]
+  - text: Service worker caches files for offline use
+    evidence: [sw.js]
+not_included: [User accounts, Server-side storage of pastes, Short links, Deleting or expiring a shared paste, Password encryption of pastes, File upload]
+good_for: Sharing code snippets by link from a static file host, storing nothing on a server.
+not_for: Large texts, encrypted secrets, or pastes that must be revoked later.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 4, loc: 739, tokens: 10413}
+requires: [python 3.12]
+setup: []
+build: null
+run: python3 -m http.server 8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Page markup, toolbar, About and error dialogs, library imports'}
+  - {path: script.js, role: 'Editor setup, language selector, compression and link building'}
+  - {path: style.css, role: 'Layout, colors, fonts and icons'}
+  - {path: sw.js, role: Service worker for offline caching}
+  - {path: Makefile, role: Format and local server commands}
+customize:
+  - {what: 'Colors, fonts and layout', where: style.css}
+  - {what: 'Link, Markdown and embed formats', where: script.js}
+  - {what: Cached file list; change VERSION after editing files, where: sw.js}
+  - {what: Site icon, where: favicon.ico}
+known_issues: ['Needs internet on first load: libraries and fonts come from cdn.jsdelivr.net and fonts.gstatic.com.', Links are not encrypted; anyone who has one can read the text., Long texts make long links that some apps and browsers reject.]
+source: https://github.com/bokub/nopaste
+commit: "1e103973991deb170f381f25d285077dc7db48c8"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5d63a9a4d936d1533e9cc628db0d3fcb1826cd3c96342438b3033367e3ae6845"}
+copyright: Copyright (c) 2020 Boris K
+stars: 456
+last_upstream_commit: "2025-11-03"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

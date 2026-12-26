@@ -1,0 +1,72 @@
+schema_version: 1
+id: misterphilip--omnibug
+name: Omnibug
+description: Browser devtools extension that decodes marketing and analytics tag requests for web testers.
+category: browser-extension
+keywords: [tag debugger, tracking pixel, web analytics, marketing tags, martech]
+stack: [javascript, webextension, grunt]
+app_type: extension
+features:
+  - text: Lists vendor tag requests from a tab while developer tools are open
+    evidence: [src/serviceWorker.js]
+  - text: Decodes URL and POST parameters into named fields per vendor
+    evidence: [src/providers/BaseProvider.js]
+  - text: Filters by provider and account ID, with saved default filters
+    evidence: [src/devtools/panel.js]
+  - text: Exports captured requests to CSV or tab files, with optional notes
+    evidence: [src/devtools/panel.js]
+  - text: Highlights parameters or copies values from a right-click menu
+    evidence: [src/devtools/panel.js]
+  - text: Marks redirected, blocked and HTTP error requests
+    evidence: [src/serviceWorker.js, src/devtools/panel.js]
+  - text: Settings page to disable providers and set highlights, colors and theme
+    evidence: [src/options/options.js]
+not_included: [Importing HAR or exported files, Blocking or editing requests, Capture with developer tools closed, Rule-based tag validation or alerts, JSON or Excel export, Translated interface]
+good_for: Analysts, developers and QA testers checking marketing tags on websites
+not_for: General network debugging or unattended site monitoring
+data_model: [OmnibugSettings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 144, loc: 20326, tokens: 295422}
+requires: [node 20]
+setup: [yarn install --frozen-lockfile]
+build: yarn run build
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/manifest.json, role: Extension manifest and permissions}
+  - {path: src/serviceWorker.js, role: Captures matching requests and sends them to the panel}
+  - {path: src/devtools, role: 'Devtools panel with request list, filters and export'}
+  - {path: src/providers, role: 'Vendor parsers, base class and registry'}
+  - {path: src/libs, role: Settings storage and page helpers}
+  - {path: src/options, role: Settings page}
+  - {path: Gruntfile.js, role: Build that bundles providers and writes browser manifests}
+  - {path: test/providers, role: Tests for vendor parsers}
+customize:
+  - {what: Add or change a vendor parser, where: src/providers}
+  - {what: Panel layout and texts, where: src/devtools/panel.html}
+  - {what: Request rows and export columns, where: src/devtools/panel.js}
+  - {what: Panel styling, where: src/devtools/panel.scss}
+  - {what: Extension icons, where: src/assets/images}
+  - {what: Manifest description and permissions, where: src/manifest.json}
+  - {what: Build and packaging per browser, where: Gruntfile.js}
+known_issues: ['Filtered export matches account IDs by ''contains'' only, ignoring the chosen match type.', "4 npm packages have critical vulnerabilities."]
+source: https://github.com/MisterPhilip/omnibug
+commit: ce9a0aacbb98f0bf7994e1fd14a68307c7b71a75
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e3fc1e0e9525aa6e43ae562a5b642585880394d73d91ac756fdf843519452336}
+copyright: Copyright (c) 2017 Philip Lawrence
+stars: 132
+last_upstream_commit: "2025-06-30"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 8, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

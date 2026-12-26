@@ -1,0 +1,79 @@
+schema_version: 1
+id: potentialhedge--presio
+name: Presio
+description: Presents PDF slides from a browser, with a presenter screen and synced audience views.
+category: document-management
+keywords: [slides, slideshow, presentation, presenter view, lecture]
+stack: [typescript, react, express, socket.io, sqlite, supabase]
+app_type: web
+features:
+  - text: Controller screen with current and next slide and thumbnails
+    evidence: [client/src/pages/ControllerView.tsx]
+  - text: Live viewers on other devices via join code
+    evidence: [server/socket/session.ts]
+  - text: Speaker notes read from the PDF
+    evidence: [client/plugins/notes/main.tsx]
+  - text: Videos, GIFs and HTML animations on slides
+    evidence: [client/plugins/media/slide.ts]
+  - text: Pen, highlighter and laser pointer
+    evidence: [client/plugins/drawing/slide.ts]
+  - text: Installable add-on plugins
+    evidence: [client/src/lib/plugins/registry.ts]
+  - text: Shared control by passphrase
+    evidence: [server/routes/sessions/access.ts]
+  - text: Handout links for reading a deck alone
+    evidence: [server/routes/handouts.ts]
+  - text: MCP tools to present and check PDFs
+    evidence: [server/routes/mcp.ts]
+not_included: [Creating or editing slides, PowerPoint or Keynote import, Built-in audio or video calls, Translated interface, Account deletion]
+good_for: Speakers and teachers who present PDF slides, such as from LaTeX or Typst.
+not_for: Writing slides, or presenting files that are not PDF.
+data_model: [sessions, handouts, newsletter_signups]
+auth: [email-password, oauth]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 374, loc: 46810, tokens: 757289}
+requires: [node 26]
+setup: [npm ci --prefix client, npm ci --prefix server]
+build: npm run build --prefix client
+run: npm start
+test: null
+port: 3001
+open: /
+env_required: [PRESIO_MODE, LOCAL_DATA_DIR, TRUST_PROXY, PORT]
+config_files: []
+structure:
+  - {path: client/src/pages, role: 'Home, controller, viewer, handout and checker screens'}
+  - {path: client/plugins, role: 'Built-in plugins: notes, drawing, media, timer, join code'}
+  - {path: client/src/lib/plugins, role: 'Plugin host, registry and trust checks'}
+  - {path: server/app.ts, role: Express setup and route registration}
+  - {path: server/routes, role: 'REST, MCP and handout endpoints'}
+  - {path: server/socket, role: Live sync over Socket.IO}
+  - {path: server/local, role: SQLite and file storage for local mode}
+  - {path: shared, role: Code used by both client and server}
+  - {path: vscode, role: VS Code extension that previews decks}
+  - {path: deploy, role: Dockerfile and self-hosting guide}
+customize:
+  - {what: Home page layout and texts, where: client/src/pages/Home.tsx}
+  - {what: Home page marketing sections, where: client/src/components/home/MarketingSections.tsx}
+  - {what: Logo, where: client/src/components/PresioLogo.tsx}
+  - {what: Colors and styles, where: client/src/index.css}
+  - {what: 'Page title, meta tags and analytics script', where: client/index.html}
+  - {what: Default keyboard shortcuts, where: client/src/lib/keymap.ts}
+  - {what: Postgres tables for Supabase mode, where: dbschema.sql}
+  - {what: 'Domains and secrets, set in a .env copy of this file', where: deploy/.env.example}
+known_issues: [Loads an analytics script from analytics.presio.ch, Synced PDFs are in a public storage bucket, No HTTP rate limiting, "1 package with a critical vulnerability"]
+source: https://github.com/PotentialHedge/presio
+commit: e16909fe70e8faa9134610927fc7ee62bafda0f5
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "803c74c5336713c6db289e3fb78d8219a2e573e4d37837e443c1188b9c205162"}
+copyright: Copyright (c) 2026 Benedict Armstrong
+stars: 47
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

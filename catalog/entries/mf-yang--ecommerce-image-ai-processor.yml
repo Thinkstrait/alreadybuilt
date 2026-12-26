@@ -1,0 +1,71 @@
+schema_version: 1
+id: mf-yang--ecommerce-image-ai-processor
+name: Ecommerce Image Processor
+description: Batch edits and composites product photos with AI for online shop sellers.
+category: image-editor
+keywords: [product photo, online shop, batch, cutout, background removal]
+stack: [python, pyqt6, pillow, dashscope]
+app_type: desktop
+features:
+  - text: Batch queue of tasks with 1 to 3 images each
+    evidence: [src/core/queue_worker.py]
+  - text: AI compositing of images guided by a prompt
+    evidence: [src/services/ai_service.py]
+  - text: Background removal through an external API
+    evidence: [src/services/background_removal/external_api_remover.py]
+  - text: Background and border settings for image processing
+    evidence: [src/ui/widgets/process_config_panel.py]
+  - text: Visual template editor with text, shape and image layers
+    evidence: [src/ui/widgets/template_editor/layer_items.py, src/models/template_config.py]
+  - text: Applies templates to processed images
+    evidence: [src/services/template_renderer.py]
+not_included: [Queue saved between sessions, Upload to shop platforms, English interface]
+good_for: Chinese-speaking shop operators preparing small batches of product photos
+not_for: Large catalogs, offline AI, or web and mobile use
+data_model: [TemplateConfig, user configuration (config.json)]
+auth: [none]
+external_services: [Alibaba Cloud DashScope]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 125, loc: 37579, tokens: 490789}
+requires: [python 3.11, apt fonts-noto-cjk libdbus-1-3 libegl1, apt libfontconfig1 libgl1 libglib2.0-0, apt libxcb-cursor0 libxcb-icccm4, apt libxcb-image0 libxcb-keysyms1, apt libxcb-randr0 libxcb-render-util0, apt libxcb-shape0 libxcb-xinerama0, apt libxcb-xkb1 libxkbcommon-x11-0]
+setup: [pip install -r requirements-dev.txt]
+build: null
+run: python -m src.main
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.py, role: Application entry point}
+  - {path: src/ui/main_window.py, role: Main application window}
+  - {path: src/core, role: Batch processing and queue thread}
+  - {path: src/services/image_service.py, role: Image processing}
+  - {path: src/services/ai_providers, role: DashScope and OpenAI model clients}
+  - {path: src/services/background_removal, role: Background removal backends}
+  - {path: src/ui/widgets/template_editor, role: Template editor canvas and panels}
+  - {path: src/models, role: 'Config, task and template models'}
+  - {path: tests, role: Unit and integration tests}
+customize:
+  - {what: 'App name, version and update check repository', where: src/utils/constants.py}
+  - {what: Light and dark theme styles, where: src/ui/resources}
+  - {what: API key and service settings form, where: src/ui/dialogs/settings_dialog.py}
+  - {what: Fallback compositing prompt, where: src/services/ai_service.py}
+  - {what: Add or register an AI provider, where: src/services/ai_providers/factory.py}
+  - {what: About dialog text, where: src/ui/dialogs/about_dialog.py}
+  - {what: Packaged app build settings, where: app.spec}
+known_issues: [dashscope is in requirements.txt but missing from pyproject.toml, The external API mode of background removal needs a separate API service, API keys are not kept in the OS keychain, Tests did not pass in a run without internet]
+source: https://github.com/mf-yang/ecommerce-image-ai-processor
+commit: "22f762014dfc7a124ce7f2f7814e4248f056e4c8"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1bfd4385235af0d15762423e62ccdfe3be09505b2f3460f708de41947585cb9e"}
+copyright: Copyright (c) 2026 Yang
+stars: 169
+last_upstream_commit: "2026-04-27"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

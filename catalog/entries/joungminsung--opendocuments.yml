@@ -1,0 +1,73 @@
+schema_version: 1
+id: joungminsung--opendocuments
+name: OpenDocuments
+description: Answers questions over your indexed documents with citations, for teams.
+category: chatbot-rag
+keywords: [document search, ask my files, knowledge base, company docs, chatbot]
+stack: [typescript, nodejs, hono, react, sqlite, lancedb]
+app_type: web
+features:
+  - text: Answers questions with cited sources and confidence
+    evidence: [packages/core/src/rag/engine.ts]
+  - text: Combines vector and keyword search
+    evidence: [packages/core/src/rag/retriever.ts]
+  - text: Uploads and manages documents
+    evidence: [packages/server/src/http/routes/documents.ts]
+  - text: Parses PDF, Word, Excel, PowerPoint and more
+    evidence: [plugins/parser-pdf/src/index.ts]
+  - text: Syncs GitHub, Notion, Drive, Confluence, S3 and web sources
+    evidence: [packages/server/src/bootstrap.ts]
+  - text: Team mode with API keys, roles and workspaces
+    evidence: [packages/server/src/http/middleware/auth.ts]
+  - text: Saved chats with share links
+    evidence: [packages/server/src/http/routes/conversations.ts]
+  - text: MCP server for AI coding tools
+    evidence: [packages/server/src/mcp/server.ts]
+  - text: Backup and restore from the command line
+    evidence: [packages/cli/src/commands/backup.ts]
+not_included: [Email and password accounts, Per-document permissions, SAML or LDAP sign-in, OCR for scanned files, Slack or Jira connectors]
+good_for: Private document Q&A with a self-run Ollama
+not_for: Scanned files or per-user document access
+data_model: [documents, workspaces, connectors, conversations, messages, api_keys]
+auth: [api-key, oauth]
+external_services: []
+backing_services: []
+ui_languages: [en, ko]
+size: {files: 305, loc: 30250, tokens: 455893}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: node packages/cli/dist/index.js start --port 3000
+test: npm test
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: packages/web/src, role: React web interface}
+  - {path: packages/server/src, role: 'HTTP API, MCP server and startup wiring'}
+  - {path: packages/core/src, role: 'Ingest, retrieval, storage, auth and security'}
+  - {path: packages/core/src/storage/migrations, role: SQLite schema}
+  - {path: packages/cli/src, role: 'Command line, including server start and setup'}
+  - {path: plugins, role: 'Document parsers, source connectors and model providers'}
+  - {path: packages/client/src/index.ts, role: TypeScript API client}
+customize:
+  - {what: Interface texts and translations, where: packages/web/src/lib/i18n.ts}
+  - {what: Sidebar and navigation, where: packages/web/src/components/layout/Sidebar.tsx}
+  - {what: Answer prompts, where: packages/core/src/rag/generator.ts}
+  - {what: Retrieval profiles, where: packages/core/src/rag/profiles.ts}
+  - {what: Model providers and connector types, where: packages/server/src/bootstrap.ts}
+known_issues: [Answering needs Ollama or a cloud model key., Default personal mode has no sign-in., Connector tokens are not saved with connector settings.]
+source: https://github.com/joungminsung/OpenDocuments
+commit: f3aba15f0161f1730e746de47a2ffd1e53cbea44
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b3591bf13416da10882bdde006a5f32f3c088d61f6065f9c319226879b3f38cb}
+copyright: Copyright (c) 2026 OpenDocs Contributors
+stars: 126
+last_upstream_commit: "2026-07-27"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

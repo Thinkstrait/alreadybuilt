@@ -1,0 +1,71 @@
+schema_version: 1
+id: rbbydotdev--someday
+name: Someday
+description: Booking page where visitors reserve time on a Gmail user's Google Calendar.
+category: scheduling
+keywords: [appointment, booking, calendar, availability, meetings, calendly, freelancer]
+stack: [typescript, react, google-apps-script, vite, tailwindcss]
+app_type: web
+features:
+  - text: Offers free slots from Google Calendar for the next 28 days
+    evidence: [backend/src/app.ts]
+  - text: Limits slots to set work days and hours
+    evidence: [backend/src/app.ts]
+  - text: Month calendar and time slot picker
+    evidence: [frontend/src/components/calendar-picker.tsx]
+  - text: 'Booking form: name, email, phone, optional note'
+    evidence: [frontend/src/components/calendar-picker.tsx]
+  - text: Rechecks for conflicts, creates the event and invites the visitor
+    evidence: [backend/src/app.ts]
+  - text: Visitor timezone picker with a short city list
+    evidence: [frontend/src/components/timezone-dropdown.tsx]
+  - text: Light and dark theme switch
+    evidence: [frontend/src/components/mode-toggle.tsx]
+not_included: [Cancel or reschedule screen, Admin settings screen, Multiple meeting types, Online payments, Video meeting links, CAPTCHA or rate limiting]
+good_for: A Gmail user who wants a free booking page hosted on their Google account
+not_for: Teams needing per-person booking pages, or users without Google Calendar
+data_model: []
+auth: [none]
+external_services: [Google account]
+backing_services: []
+ui_languages: [en]
+size: {files: 43, loc: 2324, tokens: 28266}
+requires: [node 22]
+setup: [npm ci, npm ci --prefix frontend]
+build: null
+run: npm run dev --prefix frontend -- --port 5173
+test: null
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: backend/src/app.ts, role: 'Apps Script server: availability and booking'}
+  - {path: frontend/src/components/calendar-picker.tsx, role: 'Booking screen, form and confirmation'}
+  - {path: frontend/src/hooks, role: 'Slot loading, booking calls and sample data'}
+  - {path: frontend/src/lib/googlelib.ts, role: 'Access to google.script.run, with a dev mock'}
+  - {path: frontend/src/models/Timeslots.tsx, role: Groups slots by date in the chosen timezone}
+  - {path: appsscript.json, role: Apps Script manifest}
+  - {path: build.sh, role: Builds both parts into dist}
+  - {path: deploy.sh, role: Pushes and deploys with clasp}
+customize:
+  - {what: 'Work days, hours, time zone and slot length', where: backend/src/app.ts}
+  - {what: Calendar event title and description, where: backend/src/app.ts}
+  - {what: 'Heading, form labels and confirmation text', where: frontend/src/components/calendar-picker.tsx}
+  - {what: Timezone choices, where: frontend/src/components/timezone-dropdown.tsx}
+  - {what: Theme colors, where: frontend/src/index.css}
+  - {what: Footer credit, where: frontend/src/App.tsx}
+known_issues: [A timezone other than the browser's books the wrong time, A failed slot load leaves the Loading overlay up, 'Server booking ignores work days, hours and the 28-day limit', Dev server uses sample slots; real booking needs Apps Script, 'CALENDARS property must be a JSON array, not the README''s comma list', "1 package has a critical vulnerability"]
+source: https://github.com/rbbydotdev/someday
+commit: c4ed0475d0aedfbfd7fd5404cec22c3736bd35e5
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1"}
+copyright: null
+stars: 1072
+last_upstream_commit: "2026-03-02"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
