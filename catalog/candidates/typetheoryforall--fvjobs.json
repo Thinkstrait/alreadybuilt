@@ -1,0 +1,101 @@
+{
+ "category": "job-board",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "typetheoryforall--fvjobs",
+  "backing_services": [],
+  "size": {
+   "files": 15,
+   "loc": 2783,
+   "tokens": 50132
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install pyyaml jsonschema"
+  ],
+  "build": "python3 scripts/site.py",
+  "run": "python3 -m http.server -d _site 8000",
+  "test": "python3 -m unittest discover -s scripts -p 'test_*.py'",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/typetheoryforall/FVjobs",
+  "commit": "3f7a0a8c72ce67624dfe41aab954006967b67fe1",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a7b8fced1fc64f378d238fe9d81158b7361e9991ec6d705bd9c867470eccca06"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 typetheoryforall",
+  "stars": 113,
+  "last_upstream_commit": "2026-12-21",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com, storage.ko-fi.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete job board website built from the repository's own data, and it needs only Python with no accounts or services.",
+  "category": "job-board",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install pyyaml jsonschema"
+  ],
+  "build": "python3 scripts/site.py",
+  "run": "python3 -m http.server -d _site 8000",
+  "test": "python3 -m unittest discover -s scripts -p 'test_*.py'",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com",
+   "storage.ko-fi.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Formal verification jobs: Lean, Rocq, Isabelle, hardware | FVjobs",
+  "elements": 527
+ },
+ "page_text": "FVjobs\nAnalytics\nAdd a job\nData\nRSS\nGitHub\nTip me on Ko-fi\nΓ ⊢ you : Lean ∨ Rocq ∨ Isabelle ∨ SMT\nΓ ⊢ live(posting, 2026-12-21)\napply\nΓ ⊢ ∃ j ∈ jobs. you fit j\nJobs in formal verification\n\nProof assistants, automated reasoning, verified compilation, hardware verification, and the growing set of roles where AI writes proofs and something has to check them. Each entry says which proof stack the job uses, whether you can take it from where you live, and when someone last checked that it was open.\n\n536 open roles at 235 companies. Maintained alongside Type Theory Forall.\n\nLast deep search: 2026-12-21, adding 28 roles. Run the next one with your AI. 14 searches so far, run by pedrotst (14).\n\nFVjobs is maintained by the community, and you are very welcome to help.\n\nRun the deep search with your AI. Open the repository in Claude Code, type /fv-deep-search, and send the list of new roles it finds as a pull request. A run uses about 20% of a Claude subscription's 5-hour limit. How it works.\nPre",
+ "attempts": 2,
+ "usage": {
+  "input": 21562,
+  "output": 1617,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05929
+ }
+}

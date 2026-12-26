@@ -1,0 +1,87 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "strelov1--freehire-cli",
+  "backing_services": [],
+  "size": {
+   "files": 83,
+   "loc": 12031,
+   "tokens": 162091
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o freehire ./cmd/freehire",
+  "run": "./freehire --help",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/strelov1/freehire-cli",
+  "commit": "329cd749210c4231bd93a9fffeedbac150b64446",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "867d48cfa3b4f92b1aeb331ad62a8919c732ebc273a16b9414fbcd1926a42328"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 freehire contributors",
+  "stars": 33,
+  "last_upstream_commit": "2026-12-18",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Go command-line client for the freehire job API; it starts and shows help without an account, though most commands need the online service.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o freehire ./cmd/freehire",
+  "run": "./freehire --help",
+  "test": "go test ./...",
+  "example": "./freehire auth status --help && ./freehire --version",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "freehire is a CLI over the freehire API. Authenticate once with `freehire auth login`, then search, open, and apply to jobs. Pass --json for machine-readable output (handy for agents).\n\nUsage:\n  freehire [command]\n\nAvailable Commands:\n  alerts        Manage job alerts: saved searches delivered by email, Telegram, the app or a webhook\n  apply         Mark a job as applied for your account\n  auth          Manage the stored API key\n  auto-apply    Track and review an auto-apply attempt already queued on freehire.me\n  company       Show a company and its open jobs\n  completion    Generate the autocompletion script for the specified shell\n  contribute    Hand freehire a job link\n  contributions List the boards you've contributed\n  cv            Tailor a CV to a vacancy (beta)\n  experience    Read, add to, correct and prune your experience bank\n  facets        List the market's facet values and skills — what you can filter by\n  ghost         Report a posting that never answered your application\n  help          Help about any command\n  inbox         Read and triage your job-application mail\n  job           Show a job's content by its slug\n  jobs          Create and edit job postings (moderator)\n  market-fit    Score your skills against the live market for a filter\n  mcp           Run freehire's MCP server over stdio for a local AI host\n  my            List your tracked jobs (viewed / saved / applied)\n  note          Attach a note to a tracked job\n  profile       Show your saved job-search profile\n  save          Bookmark a job for later\n  search        Search jobs by keyword, with optional facet filters\n  similar       List the postings most similar to one job, nearest first\n  skills        Manage the freehire agent skills\n  stage         Set a job's application stage\n  status        Check whether the freehire ingest pipeline is healthy\n  submissions   List your submissions; review the queue (moderator)\n  unsave        Remove a job's bookmark\n  update        Update freehire to the latest release\n\nFlags:\n      --api-url string   override the API base URL\n  -h, --help             help for freehire\n      --json             output raw JSON from the API\n  -v, --version          version for freehire\n\nUse \"freehire [command] --help\" for more information about a command.\n",
+  "example_output": "Show whether a key is configured and valid\n\nUsage:\n  freehire auth status [flags]\n\nFlags:\n  -h, --help   help for status\n\nGlobal Flags:\n      --api-url string   override the API base URL\n      --json             output raw JSON from the API\nfreehire version dev\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 10417,
+  "output": 617,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.027
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "category": "media-library",
+ "app_type": "other",
+ "fields": {
+  "schema_version": 1,
+  "id": "miguelangel-nubla--immich-upload-optimizer",
+  "backing_services": [],
+  "size": {
+   "files": 7,
+   "loc": 694,
+   "tokens": 7934
+  },
+  "requires": [
+   "go 1.23"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o immich-upload-optimizer .",
+  "run": "./immich-upload-optimizer -upstream http://localhost:3001 -tasks_file config/passthrough-all/tasks.yaml",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/miguelangel-nubla/immich-upload-optimizer",
+  "commit": "0db5e81d799a01e24a48ecd8bc5e9ac8f879acca",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "904673236fb419cfa1917407893bea7a73c5f35b7c07e839504e8846efd90f82"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Miguel Angel Nubla",
+  "stars": 314,
+  "last_upstream_commit": "2026-12-13",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete upload-optimizing proxy server that starts without an Immich server, although forwarding requests needs one.",
+  "category": "media-library",
+  "app_type": "other",
+  "verify": "terminal",
+  "image": "golang:1.23-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o immich-upload-optimizer .",
+  "run": "./immich-upload-optimizer -upstream http://localhost:3001 -tasks_file config/passthrough-all/tasks.yaml",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "2026/12/26 01:37:39 Starting immich-upload-optimizer dev, commit none, built at unknown on :2283...\n\n2026/12/26 01:37:39 NOTICE: immich-upload-optimizer is no longer developed. This is its last release.\n\n2026/12/26 01:37:39 NOTICE: It is replaced by immich-optimizer: https://github.com/miguelangel-nubla/immich-optimizer\n\n2026/12/26 01:37:39 NOTICE: Moving to it is not a plain image swap. Migration guide: https://github.com/miguelangel-nubla/immich-optimizer/blob/main/docs/migration.md\n\n2026/12/26 01:37:39 NOTICE: To stay on this project, pin the image to :v0.5.6 instead of :latest.\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 9935,
+  "output": 1185,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03172
+ }
+}

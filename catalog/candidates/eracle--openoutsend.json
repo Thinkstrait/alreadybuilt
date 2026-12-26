@@ -1,0 +1,96 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "eracle--openoutsend",
+  "backing_services": [],
+  "size": {
+   "files": 145,
+   "loc": 18960,
+   "tokens": 381289
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[dev]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/outsend --help",
+  "test": ".venv/bin/pytest",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/eracle/OpenOutSend",
+  "commit": "5baed063bf1aed49b46037c32511362e1c3d264f",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": null,
+  "stars": 25,
+  "last_upstream_commit": "2026-12-15",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line email sender that stores leads in SQLite without any account; only actual sending and AI writing need a mailbox and model key.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[dev]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/outsend --help",
+  "test": ".venv/bin/pytest",
+  "example": ".venv/bin/outsend < examples/sequences/after-a-demo/leads.jsonl",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "                   one pass: read the mail, answer replies, send the steps\n                                 that are due and the guards allow. With N, keep at it until N\n                                 conversations are open, waiting out the send clocks;\n                                 with `all`, until nobody is left to email.\n                                 --sequence names a folder of step files. The pipe\n                                 enrols into it (cold without it); send sends only it\n                                 (every sequence without it, cold among them)\noutsend send --agent-draft [--subject S] [--body B]\n                                 opt replies and the steps written from a prompt out of\n                                 AI_MODEL: stop at the oldest reply owed, else the\n                                 longest-due prompt step (error type draft_pending,\n                                 carrying its profile_text/company/title, the step —\n                                 \"reply\" for a reply — and its rendered prompt)\n                                 instead of calling the LLM. Resume with\n                                 --subject/--body for a thread's first email, --body\n                                 for a reply or a later step. No count.\noutsend file --message ID --lead ID\n                                 put an unrelated received message, which names nothing\n                                 the store holds, into that lead's newest conversation,\n                                 where it is answered. Sends nothing\noutsend check                  verify this environment can send — what you sell and to\n                                 whom, a model that answers, who signs the mail, and a\n                                 mailbox that accepts its login\n\npositional arguments:\n  {check,send,file}\n  count                 how many conversations to open before returning, or\n                        `all` to empty the pool; omit for a single pass\n\noptions:\n  -h, --help            show this help message and exit\n  --sequence DIR        the sequence folder to enrol into (default: cold) or\n                        to send alone (default: every sequence)\n  --prompt-line PROMPT_LINE\n                        open every email in this pass with one named prompt\n                        line; omit to draw one at random per send\n  --debug               log what each step decided\n  --agent-draft         opt the opener and later steps out of AI_MODEL for\n                        this pass — see USAGE. No count.\n  --subject SUBJECT     answer a prior --agent-draft pass's draft_pending.\n  --body BODY           answer a prior --agent-draft pass's draft_pending.\n  --json                render a failure as {\"error\": {...}} on stderr instead\n                        of one plain line.\n  --message ID          `file`: the Message-ID of the received message to\n                        file.\n  --lead ID             `file`: the lead_id whose conversation it joins.\n",
+  "example_output": "stored 1 lead(s)\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 30519,
+  "output": 2254,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08358
+ }
+}

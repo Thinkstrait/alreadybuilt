@@ -1,0 +1,96 @@
+{
+ "category": "rss-reader",
+ "app_type": "extension",
+ "fields": {
+  "schema_version": 1,
+  "id": "taoso--webfeed",
+  "backing_services": [],
+  "size": {
+   "files": 30,
+   "loc": 3452,
+   "tokens": 33405
+  },
+  "requires": [
+   "node 22",
+   "apt librsvg2-bin make rsync"
+  ],
+  "setup": [
+   "npm install --prefix js"
+  ],
+  "build": "make chrome",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/taoso/webfeed",
+  "commit": "15a3b6ac5722c4cb940031ae41a0beb770aa268b",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "154cc0655e57e9fad6f98c304a32038ba0506c66710f348c56b1b1f3ecd0ed1f"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 WebFeed",
+  "stars": 54,
+  "last_upstream_commit": "2026-07-03",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete RSS/Atom feed reader browser extension that runs entirely in the browser and needs no account.",
+  "category": "rss-reader",
+  "app_type": "extension",
+  "verify": "extension",
+  "image": "node:22-bookworm",
+  "packages": [
+   "make",
+   "rsync",
+   "librsvg2-bin"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm install --prefix js"
+  ],
+  "build": "make chrome",
+  "run": null,
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": "build"
+ },
+ "check": {
+  "manifest_version": 3,
+  "errors": [],
+  "loaded": true,
+  "page": "options.html",
+  "title": "WebFeed Options",
+  "elements": 9
+ },
+ "page_text": "WebFeed\n📡Feeds\n🔬Logs\n⚙️Options\nOptions\nFetch limit:\nFetch interval (min):\n🔄\nFetch timeout (s):\nEntries save days:\nSave",
+ "attempts": 1,
+ "usage": {
+  "input": 6266,
+  "output": 947,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.022
+ }
+}

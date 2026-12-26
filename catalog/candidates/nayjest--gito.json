@@ -1,0 +1,106 @@
+{
+ "category": "code-review",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "nayjest--gito",
+  "backing_services": [],
+  "size": {
+   "files": 93,
+   "loc": 7342,
+   "tokens": 105913
+  },
+  "requires": [
+   "python 3.13",
+   "apt git"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . pytest pytest-asyncio pytest-mock"
+  ],
+  "build": null,
+  "run": ".venv/bin/gito --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "LLM_API_TYPE",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Nayjest/Gito",
+  "commit": "c1a11d8e6e8c30e8f9f680cb9842720f275bf091",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6af83a4d4428bb6a7e73e6b0443b3f0512ef36dc5ade5f798cfd3e8b439fcc4f"
+   }
+  ],
+  "copyright": "Copyright (c) 2025–2026 Vitalii Stepanenko",
+  "stars": 494,
+  "last_upstream_commit": "2026-12-08",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Gito is a complete AI code review CLI that starts and renders reports without an LLM account, which only the review features need.",
+  "category": "code-review",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.13-bookworm",
+  "packages": [
+   "git"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "LLM_API_TYPE",
+    "value": "none"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . pytest pytest-asyncio pytest-mock"
+  ],
+  "build": null,
+  "run": ".venv/bin/gito --help",
+  "test": ".venv/bin/python -m pytest",
+  "example": ".venv/bin/gito report --src tests/fixtures/cr-report-1.json",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "│\n│ --install-completion                               Install completion for    │\n│                                                    the current shell.        │\n│ --show-completion                                  Show completion for the   │\n│                                                    current shell, to copy it │\n│                                                    or customize the          │\n│                                                    installation.             │\n│ --help                                             Show this message and     │\n│                                                    exit.                     │\n╰──────────────────────────────────────────────────────────────────────────────╯\n╭─ Commands ───────────────────────────────────────────────────────────────────╮\n│ github-comment           Leave a GitHub PR comment with the review.          │\n│ gitlab-comment           Leave a GitLab MR comment with the review.          │\n│ linear-comment           Post a comment with specified text to the           │\n│                          associated Linear issue.                            │\n│ fix                      Fix issues from the code review report (latest code │\n│                          review results will be used by default). If no      │\n│                          issue number is provided, attempts to fix all       │\n│                          fixable issues.                                     │\n│ repl                     Python REPL with core functionality loaded for      │\n│                          quick testing/debugging and exploration.            │\n│ deploy                   Create and deploy Gito workflows to your CI         │\n│                          pipeline for automatic code reviews.                │\n│                          Run this command from your repository root.         │\n│                          aliases: init, connect, ci                          │\n│ populate-project-config  Copy Gito's bundled configuration to                │\n│                          .gito/config.toml in the current repository.        │\n│ version                  Show Gito version.                                  │\n│ review                   Perform a code review of the target codebase        │\n│                          changes.                                            │\n│ ask                      Answer questions about the target codebase changes. │\n│ setup                    Configure LLM for local usage interactively.        │\n│ report                   Render and display code review report.              │\n│ files                    List files in the changeset.                        │\n│                          Might be useful to check what will be reviewed if   │\n│                          run `gito review` with current CLI arguments and    │\n│                          options.                                            │\n╰──────────────────────────────────────────────────────────────────────────────╯\n\n",
+  "example_output": "2026-12-26 02:02:10 INFO: Bootstrapping Gito v4.5.1... [verbosity=1]\n2026-12-26 02:02:10 INFO: Loading project-specific configuration from file:////work/app/.gito/config.toml...\n\n  +  +  +  ---==<<[ CODE REVIEW ]>>==---  +  +  +  \n ⚠️ 4 issues  found across  555  files\n\n✨  SUMMARY \nSUMMARY_TEXT\n\n[ 1 ]  ISSUE_1 TITLE\nfile:////work/app/src/example.py:4 Lines 4–6\n\nISSUE_1 DESCR\nLINE_2\nLINE_3\n bug   maintainability  \n\n ╭─────[ 💥 Affected Code   ]──── ─── ── ─\n │  4: \n │  OLD_LINE_4\n │  5: OLD_LINE_5\n │  6: OLD_LINE_6\n ╰─────[ 💡 Proposed Change ]─╮\nNEW_LINE_4\nNEW_LINE_5\n ╰────────────────────────────╯\n\n[ 2 ]  ISSUE_2 TITLE\nfile:////work/app/src/example3.py \n\nISSUE_2 DESCR\n code_smell  \n\n\n[ 3 ]  ISSUE_3 TITLE\nfile:////work/app/src/example3.py:1 \n\nISSUE_3 DESCR\n\n ╭─────[ 💥 Affected Code   ]──── ─── ── ─\n │  1: \n │  OLD_LINE_1\n ╰───\n\n[ 4 ]  ISSUE_4 TITLE\nfile:////work/app/src/example3.py:4 Lines 4, 9–11\n\n ╭─────[ 💥 Affected Code   ]──── ─── ── ─\n │  1: \n │  OLD_LINE_4\n ╰───\n ╭─────[ 💥 Affected Code   ]──── ─── ── ─\n │  9: \n │  OLD_LINE_9\n │  10: OLD_LINE_10\n │  11: OLD_LINE_11\n ╰───\n\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 41324,
+  "output": 2488,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10753
+ }
+}

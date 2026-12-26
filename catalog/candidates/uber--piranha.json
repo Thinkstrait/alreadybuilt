@@ -1,0 +1,107 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "uber--piranha",
+  "backing_services": [],
+  "size": {
+   "files": 358,
+   "loc": 25969,
+   "tokens": 340989
+  },
+  "requires": [
+   "rust 1",
+   "apt python3-dev"
+  ],
+  "setup": [
+   "cargo fetch"
+  ],
+  "build": "cargo build --release",
+  "run": "./target/release/polyglot_piranha --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "example_rules/rules.toml",
+    "purpose": "A small match-only rule that finds Java enum declarations, used by the example command."
+   }
+  ],
+  "source": "https://github.com/uber/piranha",
+  "commit": "4877ea27558817f67068d43e6846e36b99384f3c",
+  "main_language": "rust",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "eeaab2b71a230ef2e9b7c0a985c095bc442295e822274c7fa039301c953ed73e"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "f5b10928274bd0c0018c4927a4c1d76d80594a41951915d8712c525d2dbddd7d"
+   }
+  ],
+  "copyright": "Copyright (c) 2018 Uber Technologies, Inc.",
+  "stars": 2553,
+  "last_upstream_commit": "2026-10-20",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "PolyglotPiranha is a usable command-line code transformation tool that builds from source with Rust and needs no account or special hardware.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1-bookworm",
+  "packages": [
+   "python3-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "example_rules/rules.toml",
+    "content": "[[rules]]\nname = \"find_enums\"\nquery = \"(enum_declaration name: (identifier) @name) @enum_decl\"\n",
+    "purpose": "A small match-only rule that finds Java enum declarations, used by the example command."
+   }
+  ],
+  "setup": [
+   "cargo fetch"
+  ],
+  "build": "cargo build --release",
+  "run": "./target/release/polyglot_piranha --help",
+  "test": "cargo test --no-default-features",
+  "example": "./target/release/polyglot_piranha -c demo/find_replace/java -f example_rules -l java --dry-run -j out.json && cat out.json",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "A refactoring tool that eliminates dead code related to stale feature flags\n\nUsage: polyglot_piranha [OPTIONS] --paths-to-codebase [<PATHS_TO_CODEBASE>...] --path-to-configurations <PATH_TO_CONFIGURATIONS> -l <LANGUAGE>\n\nOptions:\n  -c, --paths-to-codebase [<PATHS_TO_CODEBASE>...]\n          Path to source code folder or file\n      --include [<INCLUDE>...]\n          Paths to include (as glob patterns)\n      --exclude [<EXCLUDE>...]\n          Paths to exclude (as glob patterns)\n  -t, --code-snippet <CODE_SNIPPET>\n          Code snippet to transform [default: \"\"]\n  -s <SUBSTITUTIONS>\n          These substitutions instantiate the initial set of rules. Usage : -s stale_flag_name=SOME_FLAG -s namespace=SOME_NS1\n  -f, --path-to-configurations <PATH_TO_CONFIGURATIONS>\n          Directory containing the configuration files -  `rules.toml` and  `edges.toml` (optional)\n  -j, --path-to-output-summary <PATH_TO_OUTPUT_SUMMARY>\n          Path to output summary json file\n  -l <LANGUAGE>\n          The target language [possible values: java, swift, python, kt, go, tsx, typescript, ruby]\n      --delete-file-if-empty\n          User option that determines whether an empty file will be deleted\n      --delete-consecutive-new-lines\n          Replaces consecutive `\\n`s  with a `\\n`\n      --global-tag-prefix <GLOBAL_TAG_PREFIX>\n          the prefix used for global tag names [default: GLOBAL_TAG.]\n      --number-of-ancestors-in-parent-scope <NUMBER_OF_ANCESTORS_IN_PARENT_SCOPE>\n          The number of ancestors considered when `PARENT` rules [default: 4]\n      --cleanup-comments-buffer <CLEANUP_COMMENTS_BUFFER>\n          The number of lines to consider for cleaning up the comments [default: 2]\n      --cleanup-comments\n          Enables deletion of associated comments\n      --dry-run\n          Disables in-place rewriting of code\n      --allow-dirty-ast\n          Allows syntax errors in the input source code\n      --should-validate\n          To validate a graph\n      --experiment-dyn\n          To validate a graph\n      --path-to-custom-builtin-rules <PATH_TO_CUSTOM_BUILTIN_RULES>\n          Path to custom builtin rules directory [default: \"\"]\n  -h, --help\n          Print help\n",
+  "example_output": "[\n  {\n    \"path\": \"demo/find_replace/java/TestEnum.java\",\n    \"content\": \"/**\\n * Copyright (c) 2023 Uber Technologies, Inc.\\n *\\n * <p>Licensed under the Apache License, Version 2.0 (the \\\"License\\\"); you may not use this file\\n * except in compliance with the License. You may obtain a copy of the License at\\n *\\n * <p>http://www.apache.org/licenses/LICENSE-2.0\\n *\\n * <p>Unless required by applicable law or agreed to in writing, software distributed under the\\n * License is distributed on an \\\"AS IS\\\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either\\n * express or implied. See the License for the specific language governing permissions and\\n * limitations under the License.\\n */\\npackage com.uber.piranha;\\n\\npublic enum Something implements ExperimentName {\\n\\n  /** Show menu */\\n  SHOW_MENU,\\n\\n  /** Foobar */\\n  STALE_FLAG,\\n\\n  /** barfoo. */\\n  BAR_FOO,\\n}\\n\",\n    \"matches\": [\n      [\n        \"find_enums\",\n        {\n          \"matched_string\": \"public enum Something implements ExperimentName {\\n\\n  /** Show menu */\\n  SHOW_MENU,\\n\\n  /** Foobar */\\n  STALE_FLAG,\\n\\n  /** barfoo. */\\n  BAR_FOO,\\n}\",\n          \"range\": {\n            \"start_byte\": 638,\n            \"end_byte\": 782,\n            \"start_point\": {\n              \"row\": 15,\n              \"column\": 0\n            },\n            \"end_point\": {\n              \"row\": 25,\n              \"column\": 1\n            }\n          },\n          \"matches\": {\n            \"name\": \"Something\",\n            \"enum_decl\": \"public enum Something implements ExperimentName {\\n\\n  /** Show menu */\\n  SHOW_MENU,\\n\\n  /** Foobar */\\n  STALE_FLAG,\\n\\n  /** barfoo. */\\n  BAR_FOO,\\n}\"\n          }\n        }\n      ]\n    ],\n    \"rewrites\": [],\n    \"facts\": []\n  }\n]"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 47955,
+  "output": 4485,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14076
+ }
+}

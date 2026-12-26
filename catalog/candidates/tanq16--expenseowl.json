@@ -1,0 +1,114 @@
+{
+ "category": "expense-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "tanq16--expenseowl",
+  "backing_services": [],
+  "size": {
+   "files": 26,
+   "loc": 11196,
+   "tokens": 181224
+  },
+  "requires": [
+   "go 1.27",
+   "node 22"
+  ],
+  "setup": [
+   "go mod download",
+   "npm install --no-save chart.js@4.6.1 lucide-static@1.77.0 pdfjs-dist@6.5.438 tailwindcss@4.3.5 @tailwindcss/cli@4.3.5 @fontsource/inter @fontsource/jetbrains-mono",
+   "node copy-assets.mjs",
+   "npx tailwindcss -i internal/server/tailwind.css -o internal/server/static/css/tailwind.css --minify"
+  ],
+  "build": "go build -o expenseowl .",
+  "run": "./expenseowl -listen 127.0.0.1:8080",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "copy-assets.mjs",
+    "purpose": "Places the icons, Chart.js, PDF.js and fonts from npm packages where the application embeds them."
+   }
+  ],
+  "source": "https://github.com/Tanq16/ExpenseOwl",
+  "commit": "2fb1bbc656befc7dccba646a0eb7697dd0ba2d25",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4c084baadaec64b48337ef6e3a813358dcdb6c02c64d24c688c7a687695d2730"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Tanishq Rupaal",
+  "stars": 1544,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted expense tracker with a web interface and local file storage, and its frontend assets can be taken from npm packages because the public CDNs are not reachable.",
+  "category": "expense-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "copy-assets.mjs",
+    "content": "// Copies the frontend assets from npm packages, for networks without access to the CDNs used by `make assets`.\nimport { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';\n\nconst root = 'internal/server/static';\nconst js = `${root}/js`;\nconst css = `${root}/css`;\nconst fonts = `${root}/fonts`;\nfor (const dir of [`${js}/pdfjs`, css, fonts]) mkdirSync(dir, { recursive: true });\n\nconst names = `archive archive-restore arrow-down-left arrow-down-up arrow-up-right bell-ring calendar calendar-x\nchart-line chart-pie check chevron-down chevron-left chevron-right chevron-up chevrons-up-down\ncircle-alert circle-check circle-help coins copy ellipsis equal external-link eye eye-off\nfile-spreadsheet file-text file-up file-x folder folder-open image info key-round layers\nlayout-dashboard list-filter loader-circle lock log-out minus move-horizontal move-vertical\noctagon-alert paperclip pause pencil piggy-bank play plus receipt-text refresh-cw repeat scroll-text\nsearch settings shield shield-check shield-off tag tags trash-2 triangle-alert upload\nuser-check user-minus user-plus user-round users wallet x zoom-in zoom-out`.split(/\\s+/);\n\nconst entries = names.map((n) => {\n  const svg = readFileSync(`node_modules/lucide-static/icons/${n}.svg`, 'utf8')\n    .replace(/<!--[\\s\\S]*?-->/g, '')\n    .replace(/\\s*\\n\\s*/g, ' ')\n    .trim();\n  return `    '${n}': '${svg}',`;\n});\nwriteFileSync(`${js}/icons.js`, `/* @license lucide-static - ISC */\\nconst ICONS = {\\n${entries.join('\\n')}\\n};\\n`);\n\ncopyFileSync('node_modules/chart.js/dist/chart.umd.js', `${js}/chart.umd.js`);\nfor (const f of ['pdf.min.mjs', 'pdf.worker.min.mjs']) {\n  copyFileSync(`node_modules/pdfjs-dist/build/${f}`, `${js}/pdfjs/${f}`);\n}\n\nconst families = [\n  ['inter', 'Inter', 'inter', [400, 500, 600, 700]],\n  ['google-sans', 'Google Sans', 'inter', [400, 500, 700]],\n  ['jetbrains-mono', 'JetBrains Mono', 'jetbrains-mono', [400, 700]],\n];\nfor (const [slug, family, source, weights] of families) {\n  const rules = weights.map((w) => {\n    const file = `${source}-latin-${w}-normal.woff2`;\n    copyFileSync(`node_modules/@fontsource/${source}/files/${file}`, `${fonts}/${file}`);\n    return `@font-face { font-family: '${family}'; font-style: normal; font-weight: ${w}; font-display: swap; src: url(/static/fonts/${file}) format('woff2'); }`;\n  });\n  writeFileSync(`${css}/${slug}.css`, rules.join('\\n') + '\\n');\n}\nwriteFileSync(`${root}/.assets-stamp`, '');\n",
+    "purpose": "Places the icons, Chart.js, PDF.js and fonts from npm packages where the application embeds them."
+   }
+  ],
+  "setup": [
+   "go mod download",
+   "npm install --no-save chart.js@4.6.1 lucide-static@1.77.0 pdfjs-dist@6.5.438 tailwindcss@4.3.5 @tailwindcss/cli@4.3.5 @fontsource/inter @fontsource/jetbrains-mono",
+   "node copy-assets.mjs",
+   "npx tailwindcss -i internal/server/tailwind.css -o internal/server/static/css/tailwind.css --minify"
+  ],
+  "build": "go build -o expenseowl .",
+  "run": "./expenseowl -listen 127.0.0.1:8080",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/#/setup",
+  "title": "ExpenseOwl",
+  "elements": 12
+ },
+ "page_text": "ExpenseOwl\nCreate the admin account\nSETUP TOKEN\nUSERNAME\nThe admin manages users and settings and has no data of its own.\nPASSWORD\nAt least 12 characters\nCONFIRM PASSWORD\nCreate admin",
+ "attempts": 2,
+ "usage": {
+  "input": 26030,
+  "output": 5981,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11187
+ }
+}

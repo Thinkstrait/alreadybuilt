@@ -1,0 +1,146 @@
+{
+ "category": "social-network",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "nathn--squakr",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 49,
+   "loc": 5964,
+   "tokens": 84710
+  },
+  "requires": [
+   "node 20"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE",
+   "SECRET",
+   "CLOUD_NAME",
+   "CLOUD_API_KEY",
+   "CLOUD_API_SECRET"
+  ],
+  "config_files": [
+   {
+    "path": "variables.env",
+    "purpose": "Environment variables that the README asks for in the root folder."
+   }
+  ],
+  "source": "https://github.com/Nathn/Squakr",
+  "commit": "31c6297217d737d0b503b0077cc2d9f1a1f3fef0",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "24021d09303b90ab466674d3007be78aa84356b630b6932138d082a7605e32c0"
+   }
+  ],
+  "copyright": "Copyright (c) 2020 Nathn",
+  "stars": 23,
+  "last_upstream_commit": "2025-03-13",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 4,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from www.googletagmanager.com, use.fontawesome.com, cdn.jsdelivr.net, rsms.me",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/mongodb GHSA-qmhq-mh7j-xr7c, npm/mongoose GHSA-pcrw-h46h-c93h, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete microblogging web app that runs on MongoDB; Cloudinary, email and Discord are only needed for some features.",
+  "category": "social-network",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:20-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "DATABASE",
+    "value": "mongodb://localhost:27017/squakr"
+   },
+   {
+    "name": "SECRET",
+    "value": "test"
+   },
+   {
+    "name": "CLOUD_NAME",
+    "value": "test"
+   },
+   {
+    "name": "CLOUD_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "CLOUD_API_SECRET",
+    "value": "test"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "variables.env",
+    "content": "DATABASE=mongodb://localhost:27017/squakr\nSECRET=test\nCLOUD_NAME=test\nCLOUD_API_KEY=test\nCLOUD_API_SECRET=test\nPORT=3000\n",
+    "purpose": "Environment variables that the README asks for in the root folder."
+   }
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "www.googletagmanager.com",
+   "use.fontawesome.com",
+   "cdn.jsdelivr.net",
+   "rsms.me"
+  ],
+  "blocked_scripts": 3,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Squakr - Le réseau social libre",
+  "elements": 9
+ },
+ "page_text": "Squakr.fr\nS'inscrire​ • ​Se connecter\n\n\nBienvenue sur Squakr !\nAucun squak intéressant n'a été envoyé récemment, serez-vous le premier ?\n\n© 2020-2026 Squakr · v1.10.4.1\nGithubTwitterCGU\n",
+ "attempts": 1,
+ "usage": {
+  "input": 9380,
+  "output": 817,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02693
+ }
+}

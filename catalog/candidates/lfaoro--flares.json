@@ -1,0 +1,87 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "lfaoro--flares",
+  "backing_services": [],
+  "size": {
+   "files": 6,
+   "loc": 1264,
+   "tokens": 13713
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o flares ./cmd/flares",
+  "run": "./flares --help",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/lfaoro/flares",
+  "commit": "009095d5babf0a3c69b9abcdb21e74bf0b3a79b9",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "17218532bca93d0f2f8911660ab46e8d9a38636fc32ecbddfdf947b9a0ca5c22"
+   }
+  ],
+  "copyright": "Copyright (c) 2019 Leonardo Faoro",
+  "stars": 195,
+  "last_upstream_commit": "2026-08-27",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Cloudflare DNS backup CLI; help and version work without an account, while fetching records needs a Cloudflare token and internet.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o flares ./cmd/flares",
+  "run": "./flares --help",
+  "test": "go test ./...",
+  "example": "./flares --version && ./flares show --help",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "NAME:\n   flares - Cloudflare DNS backup tool\n\nUSAGE:\n   flares [global options] [command [command options]]\n\nVERSION:\n   dev (commit=none, built=unknown)\n\nAUTHOR:\n   Leonardo Faoro <flares@leonardofaoro.com>\n\nCOMMANDS:\n   show, s    Display DNS records for one or more domains\n   export, e  Export DNS records to BIND-formatted zone files\n   zones, z   List all zones in the account\n   help, h    Shows a list of commands or help for one command\n\nGLOBAL OPTIONS:\n   --token TOKEN, -t TOKEN  Cloudflare API TOKEN (create at https://dash.cloudflare.com/profile/api-tokens with Zone.DNS read permission) [$CLOUDFLARE_API_TOKEN, $CF_API_TOKEN]\n   --debug, -d              enable debug output [$FLARES_DEBUG]\n   --threads int, -T int    max concurrent API requests for --all operations (default: 10) [$FLARES_THREADS]\n   --help, -h               show help\n   --version, -v            print the version\n",
+  "example_output": "flares version dev (commit=none, built=unknown)\nNAME:\n   flares show - Display DNS records for one or more domains\n\nUSAGE:\n   flares show [options] [<domain>...]\n\nOPTIONS:\n   --all, -a                   retrieve records for all domains\n   --output FORMAT, -o FORMAT  output FORMAT (text, json) (default: \"text\")\n   --help, -h                  show help\n\nGLOBAL OPTIONS:\n   --token TOKEN, -t TOKEN  Cloudflare API TOKEN (create at https://dash.cloudflare.com/profile/api-tokens with Zone.DNS read permission) [$CLOUDFLARE_API_TOKEN, $CF_API_TOKEN]\n   --debug, -d              enable debug output [$FLARES_DEBUG]\n   --threads int, -T int    max concurrent API requests for --all operations (default: 10) [$FLARES_THREADS]\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 12101,
+  "output": 822,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03242
+ }
+}

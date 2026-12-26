@@ -1,0 +1,87 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "aguacero7--rkik",
+  "backing_services": [],
+  "size": {
+   "files": 24,
+   "loc": 3739,
+   "tokens": 48215
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "target/release/rkik --help",
+  "test": "cargo test --locked",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/aguacero7/rkik",
+  "commit": "1393be1e01c777cbae76be35d05399f0f0434605",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "75e2b5f9f433cb7ec34e83af35cdcec4dd1f5608dcc258fbb0e8c4ebf2b48ff0"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Aguacero 🌧️",
+  "stars": 60,
+  "last_upstream_commit": "2026-11-09",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command line tool for querying NTP and NTS servers that builds and starts without accounts, though real queries need network access.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "target/release/rkik --help",
+  "test": "cargo test --locked",
+  "example": "target/release/rkik config set timeout 5 && target/release/rkik config list",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Rusty Klock Inspection Kit - NTP Query and Compare Tool\n\nUsage: rkik [COMMAND]\n\nCommands:\n  ntp      Run a standard NTP probe loop\n  compare  Compare multiple servers concurrently\n  sync     One-shot synchronization workflow\n  diag     Diagnostic helpers for a single target\n  config   Inspect or update rkik configuration\n  preset   Manage reusable presets\n  help     Print this message or the help of the given subcommand(s)\n\nOptions:\n  -h, --help     Print help\n  -V, --version  Print version\n",
+  "example_output": "timeout = 5.000\nformat = <unset>\nipv6_only = <unset>\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 10310,
+  "output": 1251,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03313
+ }
+}

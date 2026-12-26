@@ -1,0 +1,125 @@
+{
+ "category": "url-shortener",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "smtchahal--url-shortener",
+  "backing_services": [],
+  "size": {
+   "files": 30,
+   "loc": 10254,
+   "tokens": 106833
+  },
+  "requires": [
+   "python 3.14"
+  ],
+  "setup": [
+   "pip install -r requirements.txt",
+   "python manage.py migrate"
+  ],
+  "build": null,
+  "run": "python manage.py runserver 0.0.0.0:8000",
+  "test": "python manage.py test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "SECRET_KEY",
+   "DEBUG",
+   "ALLOWED_HOSTS",
+   "DATABASE_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/smtchahal/url-shortener",
+  "commit": "62a4f307a4c877d3b14c6e4d3924ef8f8ce75a6c",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9329827b5a0939d90510c9aa5de05a7e7820b18b88613c8e7969629491c5be93"
+   }
+  ],
+  "copyright": "Copyright (c) 2016-2026 Sumit Chahal (\"smtchahal\")",
+  "stars": 35,
+  "last_upstream_commit": "2026-12-13",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from maxcdn.bootstrapcdn.com, ajax.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Django URL shortening web app that runs with SQLite and needs no external accounts.",
+  "category": "url-shortener",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.14-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-for-local-check-only"
+   },
+   {
+    "name": "DEBUG",
+    "value": "true"
+   },
+   {
+    "name": "ALLOWED_HOSTS",
+    "value": "localhost,127.0.0.1"
+   },
+   {
+    "name": "DATABASE_URL",
+    "value": "sqlite:///db.sqlite3"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt",
+   "python manage.py migrate"
+  ],
+  "build": null,
+  "run": "python manage.py runserver 0.0.0.0:8000",
+  "test": "python manage.py test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "maxcdn.bootstrapcdn.com",
+   "ajax.googleapis.com"
+  ],
+  "blocked_scripts": 2,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "URL Shortener",
+  "elements": 7
+ },
+ "page_text": "URL Shortener\n\nShorten your long URLs and share them with your friends!\n\nHome\nAnalytics\nLong URL to shorten\nGo!\nAlias (optional)\nlocalhost:8000/\t\n\nCopyright © 2016 – 2026 Sumit Chahal. Source code available on GitHub.",
+ "attempts": 2,
+ "usage": {
+  "input": 16119,
+  "output": 1890,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05113
+ }
+}

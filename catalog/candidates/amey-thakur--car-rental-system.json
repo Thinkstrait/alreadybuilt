@@ -1,0 +1,112 @@
+{
+ "category": "hotel-rental",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "amey-thakur--car-rental-system",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 65,
+   "loc": 22934,
+   "tokens": 299293
+  },
+  "requires": [
+   "php 8.2",
+   "composer",
+   "php extensions mysqli, pdo_mysql",
+   "apt default-mysql-client"
+  ],
+  "setup": [
+   "mysql -h 127.0.0.1 -uroot -papp -e \"CREATE DATABASE IF NOT EXISTS carrental; GRANT ALL ON *.* TO 'root'@'%' IDENTIFIED BY 'app'\"",
+   "mysql -h 127.0.0.1 -uroot -papp carrental < \"Source Code/sqlfile/carrental.sql\""
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t \"Source Code\"",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Amey-Thakur/CAR-RENTAL-SYSTEM",
+  "commit": "2f1e0b44a820149800434972a69bdb4ac7c27409",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6967b7339b93d5bfd081afd9444fa9fb4d231046a3c489abf8260a5422da7e18"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 Amey Thakur",
+  "stars": 40,
+  "last_upstream_commit": "2026-09-05",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Source Code/admin/css/font-awesome.min.css is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete PHP and MySQL car rental web application with a public site and an admin panel, and it needs only a local database.",
+  "category": "hotel-rental",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.2-cli-bookworm",
+  "packages": [
+   "default-mysql-client"
+  ],
+  "php_extensions": [
+   "pdo_mysql",
+   "mysqli"
+  ],
+  "node": null,
+  "services": [
+   "mariadb"
+  ],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "mysql -h 127.0.0.1 -uroot -papp -e \"CREATE DATABASE IF NOT EXISTS carrental; GRANT ALL ON *.* TO 'root'@'%' IDENTIFIED BY 'app'\"",
+   "mysql -h 127.0.0.1 -uroot -papp carrental < \"Source Code/sqlfile/carrental.sql\""
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t \"Source Code\"",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "",
+  "elements": 0
+ },
+ "page_text": "Error: SQLSTATE[HY000] [2002] No such file or directory",
+ "attempts": 1,
+ "usage": {
+  "input": 15597,
+  "output": 757,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03876
+ }
+}

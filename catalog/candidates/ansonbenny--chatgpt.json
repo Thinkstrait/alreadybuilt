@@ -1,0 +1,156 @@
+{
+ "category": "chat",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ansonbenny--chatgpt",
+  "backing_services": [
+   "mongodb",
+   "smtp"
+  ],
+  "size": {
+   "files": 67,
+   "loc": 8630,
+   "tokens": 111186
+  },
+  "requires": [
+   "node 20"
+  ],
+  "setup": [
+   "npm ci --prefix server",
+   "npm ci --prefix client"
+  ],
+  "build": null,
+  "run": "npm start --prefix server & npm run dev --prefix client -- --port 5173",
+  "test": null,
+  "port": 5173,
+  "open": "/login",
+  "env_required": [
+   "PORT",
+   "MONGO_URL",
+   "SITE_URL",
+   "JWT_PRIVATE_KEY",
+   "OPENAI_API_KEY",
+   "OPENAI_ORGANIZATION",
+   "MAIL_EMAIL",
+   "MAIL_SECRET",
+   "VITE_CLIENT_ID"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ansonbenny/ChatGPT",
+  "commit": "f932f86967f012d585bf845525e40a6016a076c7",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1ea6ebed584a67aecfaa4205f34119cdee426af4e033ec5527fa034a7c705af2"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Anson Benny",
+  "stars": 64,
+  "last_upstream_commit": "2025-06-19",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 5,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from accounts.google.com",
+  "Packages with a critical vulnerability: npm/form-data GHSA-fjxv-7rqg-78g4, npm/immutable GHSA-wf6x-7x77-mvgw, npm/mongodb GHSA-qmhq-mh7j-xr7c, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete MERN chat application; it starts with MongoDB and a dummy OpenAI key, and only chat replies, Google login and email need real accounts.",
+  "category": "chat",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:20-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "PORT",
+    "value": "5000"
+   },
+   {
+    "name": "MONGO_URL",
+    "value": "mongodb://localhost:27017/chatgpt"
+   },
+   {
+    "name": "SITE_URL",
+    "value": "http://localhost:5173"
+   },
+   {
+    "name": "JWT_PRIVATE_KEY",
+    "value": "test"
+   },
+   {
+    "name": "OPENAI_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "OPENAI_ORGANIZATION",
+    "value": "test"
+   },
+   {
+    "name": "MAIL_EMAIL",
+    "value": "test@example.com"
+   },
+   {
+    "name": "MAIL_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "VITE_CLIENT_ID",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci --prefix server",
+   "npm ci --prefix client"
+  ],
+  "build": null,
+  "run": "npm start --prefix server & npm run dev --prefix client -- --port 5173",
+  "test": null,
+  "example": null,
+  "port": 5173,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "accounts.google.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/login",
+  "title": "ChatGPT",
+  "elements": 5
+ },
+ "page_text": "Welcome to ChatGPT\n\nLog in with your OpenAI account to continue\n\nLog in\nSign up\nTerms of use\nPrivacy Policy",
+ "attempts": 1,
+ "usage": {
+  "input": 8490,
+  "output": 854,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02552
+ }
+}

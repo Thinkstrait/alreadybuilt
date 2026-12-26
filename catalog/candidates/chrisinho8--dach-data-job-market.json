@@ -1,0 +1,104 @@
+{
+ "category": "analytics-dashboard",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "chrisinho8--dach-data-job-market",
+  "backing_services": [],
+  "size": {
+   "files": 13,
+   "loc": 7095,
+   "tokens": 128619
+  },
+  "requires": [
+   "python 3.11"
+  ],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python -m http.server 8000 --directory docs",
+  "test": "python -m pytest tests/ -v",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Chrisinho8/DACH-data-job-market",
+  "commit": "64a44a8d093756409242c2f0a020ab30e1670203",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "05880d9f2ff15ac74ae60570cebadda6b553232cbe891bbd1b0491794d1c49b0"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Chrisinho",
+  "stars": 254,
+  "last_upstream_commit": "2026-12-25",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "docs/app.js is under CC-BY-4.0",
+  "The page loads files from cdn.jsdelivr.net, fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a job market tracker whose static dashboard in docs/ works from committed data; only refreshing the data needs Databricks and Adzuna accounts.",
+  "category": "analytics-dashboard",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python -m http.server 8000 --directory docs",
+  "test": "python -m pytest tests/ -v",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [
+   "Chart is not defined"
+  ],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net",
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "DACH Data Job Market Tracker · Christoph Ruckensteiner",
+  "elements": 32
+ },
+ "page_text": "DACH AI/Data job market\nMap\nPostings\nSkills\nRole profiles\nRuns\nLimitations\nWhat's up with the AI/data job market in the DACH region?\n\nEvery day at 08:00 UTC+2, data from job-postings across all three DACH countries gets pulled from an API (Adzuna), loaded into a Delta Lake pipeline in Databricks, and aggregated for various insights.\n\nBuilt by Christoph Ruckensteiner\n(LinkedIn)\nGitHub\nEmail\n\nLAST UPDATED\n-\nrefreshed every day at 08:00 UTC+2\nMain overview for Germany, Austria and Switzerland\n\nWhere are the jobs located?\n\nMap style\nBubbles\nHeat map\nRole\nGermany\nAustria\nSwitzerland\nTop cities by listings\nCity\t\tListings\tAvg days\nCompare two cities head to head\n\nPick any two cities having at least 3 live postings, and optionally narrow the comparison to a single role. NOTE: Small cities are noisy.\n\nCITY A\nCITY B\nROLE\nActual figures\nThe pipeline's own error rates\n\nMost dashboards do not publish how wrong they might be. The first two are measured on every run. The two matcher scores are not: t",
+ "attempts": 2,
+ "usage": {
+  "input": 19568,
+  "output": 1698,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05612
+ }
+}

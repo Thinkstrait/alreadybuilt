@@ -1,0 +1,104 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "timmikeladze--pongo",
+  "backing_services": [],
+  "size": {
+   "files": 236,
+   "loc": 25931,
+   "tokens": 312705
+  },
+  "requires": [
+   "bun 1",
+   "node 22"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "bun install --frozen-lockfile",
+   "bun run db:sqlite:migrate"
+  ],
+  "build": null,
+  "run": "bun run dev",
+  "test": "bun run test",
+  "port": 3000,
+  "open": "/shared/status",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/TimMikeladze/pongo",
+  "commit": "3384c483bc1358318267ec68719fd96cf89669f3",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d9af72aee2139b0aa4e0ca58e75fe452c68c673b17c8ce360fa2b916045ea92c"
+   }
+  ],
+  "copyright": "Copyright 2026 Tim Mikeladze",
+  "stars": 32,
+  "last_upstream_commit": "2026-11-08",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m",
+  "Runs scripts during installation: package.json: prepare: simple-git-hooks"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted uptime monitoring and status page app that runs on local SQLite without any external account.",
+  "category": "uptime-monitoring",
+  "app_type": "web",
+  "verify": "web",
+  "image": "oven/bun:1",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "bun install --frozen-lockfile",
+   "bun run db:sqlite:migrate"
+  ],
+  "build": null,
+  "run": "bun run dev",
+  "test": "bun run test",
+  "example": null,
+  "port": 3000,
+  "open": "/shared/status",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/shared/status",
+  "title": "Status | pongo.sh - open-source uptime monitoring",
+  "elements": 181
+ },
+ "page_text": "Skip to content\npongo.sh\nDemo deployment\nGet updates\nStatus\nIncidents\nMaintenance\nUpdates\nHow it works\nAwaiting service checks\n\n3 monitored services\n\n24h\n|\n15m\nAvailability\n—\nAverage response\n—\nRecorded checks\n0\nCurrent status\nAwaiting first check\nService status\n\nBars show the worst recorded state per display period. Inspect a period for checks; the sparkline shows every interval.\n\nVercel\nNo data\nAvailability\n—\nAvg. response\n—\nHistory\nTrend\nDec 25, 01:40\nDec 26, 01:25 UTC\nHacker News\nNo data\nAvailability\n—\nAvg. response\n—\nHistory\nTrend\nDec 25, 01:40\nDec 26, 01:25 UTC\nWikipedia\nNo data\nAvailability\n—\nAvg. response\n—\nHistory\nTrend\nDec 25, 01:40\nDec 26, 01:25 UTC\nOperational\nDegraded\nOutage\nNo data\nAvailability target\n\n99.9% target over the selected period\n\n—\n\nAwaiting measurements\n\nPerformance\nResponse times and error rates · expand to inspect\nRecent incidents\nView incident history\nNo incidents reported\n\nService incidents and their updates will appear here.\n\npongo.sh\nOpen-source uptime m",
+ "attempts": 1,
+ "usage": {
+  "input": 20797,
+  "output": 1086,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05245
+ }
+}

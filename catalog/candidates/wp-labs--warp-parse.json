@@ -1,0 +1,98 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "wp-labs--warp-parse",
+  "backing_services": [],
+  "size": {
+   "files": 45,
+   "loc": 10135,
+   "tokens": 135600
+  },
+  "requires": [
+   "rust 1",
+   "apt cmake libclang-dev libsasl2-dev",
+   "apt libssl-dev libzstd-dev pkg-config",
+   "apt protobuf-compiler"
+  ],
+  "setup": [
+   "cargo fetch"
+  ],
+  "build": "cargo build",
+  "run": "cargo run --bin wparse -- --help",
+  "test": "cargo test --all",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/wp-labs/warp-parse",
+  "commit": "fac7cd9c2c1ebea5e350511f87c1382edbfd0006",
+  "main_language": "rust",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b6fabfa2f3a05a74ebc35764c62e02c47a65ffe2997ff9205f22a83c8bf3192f"
+   }
+  ],
+  "copyright": null,
+  "stars": 186,
+  "last_upstream_commit": "2026-06-29",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete log parsing engine with command line tools that runs locally on files, with external connectors only optional.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1-bookworm",
+  "packages": [
+   "cmake",
+   "pkg-config",
+   "libssl-dev",
+   "libsasl2-dev",
+   "libzstd-dev",
+   "libclang-dev",
+   "protobuf-compiler"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch"
+  ],
+  "build": "cargo build",
+  "run": "cargo run --bin wparse -- --help",
+  "test": "cargo test --all",
+  "example": "mkdir -p demo && cd demo && ../target/debug/wproj init --mode full && ../target/debug/wpgen sample -n 100 && ../target/debug/wparse batch -n 100 -p && ../target/debug/wproj data stat",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.66s\nwarning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`\n     Running `target/debug/wparse --help`\nWarp Parse CLI\n\nUsage: wparse <COMMAND>\n\nCommands:\n  daemon  Run engine in daemon mode (alias of `work --run-mode=daemon`) [aliases: deamon]\n  batch   Run engine in batch mode (alias of `work --batch`)\n  help    Print this message or the help of the given subcommand(s)\n\nOptions:\n  -h, --help     Print help\n  -V, --version  Print version\n",
+  "example_output": "   | 100     | 100.0%   | 2.50  |\n|-------+------------+-----------------+-----------------+-------+---------+----------+-------|\n| Pick  | pick_stat  | file_1          | file,*          | 100   | 100     | 100.0%   | 10.00 |\n|-------+------------+-----------------+-----------------+-------+---------+----------+-------|\n| Sink  | sink_stat  | default/[0]     | default,[0]     | 0     | 0       | 0.0%     | 0.00  |\n|-------+------------+-----------------+-----------------+-------+---------+----------+-------|\n| Sink  | sink_stat  | demo/json       | demo,json       | 100   | 100     | 100.0%   | 0.20  |\n|-------+------------+-----------------+-----------------+-------+---------+----------+-------|\n| Sink  | sink_stat  | demo@recv       |                 | 100   | 100     | 100.0%   | 10.00 |\n|-------+------------+-----------------+-----------------+-------+---------+----------+-------|\n| Sink  | sink_stat  | error/[0]       | error,[0]       | 0     | 0       | 0.0%     | 0.00  |\n|-------+------------+-----------------+-----------------+-------+---------+----------+-------|\n| Sink  | sink_stat  | miss/[0]        | miss,[0]        | 0     | 0       | 0.0%     | 0.00  |\n|-------+------------+-----------------+-----------------+-------+---------+----------+-------|\n| Sink  | sink_stat  | monitor/[0]     | monitor,[0]     | 0     | 0       | 0.0%     | 0.00  |\n|-------+------------+-----------------+-----------------+-------+---------+----------+-------|\n| Sink  | sink_stat  | residue/[0]     | residue,[0]     | 0     | 0       | 0.0%     | 0.00  |\n+-------+------------+-----------------+-----------------+-------+---------+----------+-------+\n== Sources ==\n| Key      | Enabled | Lines | Path                     | Error                                                                                  |\n|----------|---------|-------|--------------------------|----------------------------------------------------------------------------------------|\n| file_1   |    Y    |   100 | .../data/in_dat/gen*.dat | -                                                                                      |\n| syslog_1 |    N    |     - |                          | validation error                                                                       |\n|          |         |       |                          |   -> Info: connector not found: 'syslog_tcp_src' (looked up under connectors/source.d) |\n\nTotal enabled lines: 100\n\n== Sinks ==\n| Scope    | Sink        | Path                         | Lines |\n|----------|-------------|------------------------------|-------|\n| business | demo/json   | .../data/out_dat/demo.json   |   100 |\n| infra    | default/[0] | .../data/out_dat/default.dat |     0 |\n| infra    | error/[0]   | .../data/out_dat/error.dat   |     0 |\n| infra    | miss/[0]    | .../data/out_dat/miss.dat    |     0 |\n| infra    | monitor/[0] | .../data/out_dat/monitor.dat |     0 |\n| infra    | residue/[0] | .../data/out_dat/residue.dat |     0 |\n\nTotal lines: 100\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 19345,
+  "output": 1708,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05577
+ }
+}

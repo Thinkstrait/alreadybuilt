@@ -1,0 +1,87 @@
+{
+ "category": "time-tracking",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "shadoysv--work-break",
+  "backing_services": [],
+  "size": {
+   "files": 5,
+   "loc": 605,
+   "tokens": 8049
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "cargo run --release --locked -- --help",
+  "test": "cargo test --release --locked",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/ShadoySV/work-break",
+  "commit": "59a7db538a61f3ae32cfa61b41f03bf527dcf79b",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a64603b99100a4017f46cab59e34a09b67b320785a7b96034ee59c046b886401"
+   }
+  ],
+  "copyright": "Copyright 2023 Sergei Shadoy",
+  "stars": 24,
+  "last_upstream_commit": "2026-10-12",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete work and rest time tracker used from the command line; only its desktop notifications need a desktop session.",
+  "category": "time-tracking",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "cargo run --release --locked -- --help",
+  "test": "cargo test --release --locked",
+  "example": "cargo run --release --locked -q -- autorun > /dev/null 2>&1 & sleep 3; cargo run --release --locked -q -- status; code=$?; kill $!; exit $code",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "    Finished `release` profile [optimized] target(s) in 0.06s\n     Running `target/release/work-break --help`\nWork and rest time balancer taking into account your current and today strain\n\nUsage: work-break [COMMAND]\n\nCommands:\n  autorun    Run the app in background to send you notifications\n  reload     Asks the app to reload configuration\n  status     Prints the current status (CLI)\n  notify     Sends you notification with the current status\n  work       Tracks work time\n  break      Tracks break time\n  terminate  Terminates the app\n  help       Print this message or the help of the given subcommand(s)\n\nOptions:\n  -h, --help  Print help\n",
+  "example_output": "Phase: Ready\nStrain: 0 min, today: 0 hrs, 0 min\nBreak: 0 min, today: 0 hrs, 0 min\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 19460,
+  "output": 2472,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06364
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "category": "time-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "loopwerk--oxen",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 104,
+   "loc": 5844,
+   "tokens": 97074
+  },
+  "requires": [
+   "python 3.15",
+   "apt fonts-liberation libharfbuzz-subset0",
+   "apt libpango-1.0-0 libpangoft2-1.0-0"
+  ],
+  "setup": [
+   "pip install uv",
+   "python -m uv sync --locked",
+   "python -m uv run ./manage.py migrate --noinput"
+  ],
+  "build": "python -m uv run ./manage.py tailwind build",
+  "run": "python -m uv run ./manage.py runserver 0.0.0.0:8000",
+  "test": "python -m uv run ./manage.py test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "DEBUG",
+   "SECRET_KEY",
+   "SETUP_TOKEN",
+   "POSTGRES_HOST",
+   "POSTGRES_DB",
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "UPDATE_CHECK"
+  ],
+  "config_files": [],
+  "source": "https://github.com/loopwerk/Oxen",
+  "commit": "87f5cedfaabd34f382bcf7642d40521e4cffc155",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "934b116aae8e5bad9277f78468c1a040018977b8ac728c2c52bf997daaa48a59"
+   }
+  ],
+  "copyright": "Copyright (c) Loopwerk",
+  "stars": 31,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Oxen is a complete self-hosted time-tracking and invoicing web app that needs only Python and PostgreSQL.",
+  "category": "time-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.15-bookworm",
+  "packages": [
+   "libpango-1.0-0",
+   "libpangoft2-1.0-0",
+   "libharfbuzz-subset0",
+   "fonts-liberation"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DEBUG",
+    "value": "true"
+   },
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key"
+   },
+   {
+    "name": "SETUP_TOKEN",
+    "value": "test"
+   },
+   {
+    "name": "POSTGRES_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "POSTGRES_DB",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "UPDATE_CHECK",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install uv",
+   "python -m uv sync --locked",
+   "python -m uv run ./manage.py migrate --noinput"
+  ],
+  "build": "python -m uv run ./manage.py tailwind build",
+  "run": "python -m uv run ./manage.py runserver 0.0.0.0:8000",
+  "test": "python -m uv run ./manage.py test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/setup/",
+  "title": "Oxen | Set up Oxen",
+  "elements": 3
+ },
+ "page_text": "Welcome\n\nEnter the setup token from your server's configuration, and choose a username.\n\nSetup token\nUsername\nContinue",
+ "attempts": 1,
+ "usage": {
+  "input": 12659,
+  "output": 1747,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04279
+ }
+}

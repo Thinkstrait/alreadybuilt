@@ -1,0 +1,87 @@
+{
+ "category": "blog-cms",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "dannyvankooten--gozer",
+  "backing_services": [],
+  "size": {
+   "files": 7,
+   "loc": 953,
+   "tokens": 11367
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o gozer .",
+  "run": "./gozer --help",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/dannyvankooten/gozer",
+  "commit": "7711ebef1ac5c50231946bafb00b05d14baf2372",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ffd5fb7f52ac6a199c0158dd91555d6c967b15cffde14b84d5992edc81ff5e7b"
+   }
+  ],
+  "copyright": "Copyright © 2023 Danny van Kooten",
+  "stars": 81,
+  "last_upstream_commit": "2026-08-14",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Gozer is a complete static site generator command line program that builds sites offline without external services.",
+  "category": "blog-cms",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o gozer .",
+  "run": "./gozer --help",
+  "test": "go test ./...",
+  "example": "cd example && ../gozer build && ls -l build/index.html",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Gozer - a fast & simple static site generator\n\nUsage: gozer [OPTIONS] <COMMAND>\n\nCommands:\n\tbuild\tDeletes the output directory if there is one and builds the site\n\tserve\tBuilds the site and starts an HTTP server on http://localhost:8080\n\twatch   Builds the site and watches for file changes\n\tnew     Creates a new site structure in the given directory\n\nOptions:\n\t-r, --root <ROOT> Directory to use as root of project (default: .)\n\t-c, --config <CONFIG> Path to configuration file (default: config.toml)\n\t    --listen <INTERFACE:PORT> Interface to listen on; only used with 'serve',\n\t             'INTERFACE' is optional. e.g. '--listen :9000 serve'\n",
+  "example_output": "Feed found: \"feed.xml\"\nFeed found: \"blog.xml\"\n2026/12/26 01:56:48 [INFO] Building \"content/index.md\"\n2026/12/26 01:56:48 [INFO] Building \"content/about.md\"\n2026/12/26 01:56:48 [INFO] Building \"content/2023-11-01-hello-world.md\"\n2026/12/26 01:56:48 [INFO] Building \"content/contact.dj\"\n2026/12/26 01:56:48 [INFO] Building \"content/djot.dj\"\n2026/12/26 01:56:48 [INFO] Building \"content/blog/2023-11-02-hello-blog.md\"\n2026/12/26 01:56:48 [INFO] Building \"content/2023-12-15-getting-started.md\"\n2026/12/26 01:56:48 [INFO] Building \"content/2024-01-20-customizing-your-site.md\"\n2026/12/26 01:56:48 [INFO] Built 8 pages in 1 ms\n-rw-r--r-- 1 sandbox sandbox 1015 Dec 26 01:56 build/index.html\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 15210,
+  "output": 1796,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04838
+ }
+}

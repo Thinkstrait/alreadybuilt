@@ -1,0 +1,94 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "flandredaisuki--dmhy-subscribe",
+  "backing_services": [],
+  "size": {
+   "files": 29,
+   "loc": 2324,
+   "tokens": 32205
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "pnpm install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "node src/cli/index.mjs --help",
+  "test": "pnpm test",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "NODE_USE_ENV_PROXY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/FlandreDaisuki/dmhy-subscribe",
+  "commit": "ec2731650dd0cc77f8a25e1fd73043d48d2c01ab",
+  "main_language": "javascript",
+  "license": "ISC",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "59459788dc742420dadc6e34600b4fb4be83c9d8fe9fecfbeb360870d554eb2d"
+   }
+  ],
+  "copyright": null,
+  "stars": 58,
+  "last_upstream_commit": "2026-09-17",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command line tool for subscribing to torrent feeds, and its help and local subscription management work without any account.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "buildpack-deps:trixie",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pnpm install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "node src/cli/index.mjs --help",
+  "test": "pnpm test",
+  "example": "node src/cli/index.mjs add 'Bocchi the Rock' 1080p && node src/cli/index.mjs list",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "index.mjs <command>\n\nCommands:\n  index.mjs add <title> [keywords..]        Add a new subscription\n  index.mjs find <title> [keywords..]       Search posts with keywords\n  index.mjs pull [sid..]                    Update the posts of subscriptions\n  index.mjs list [sid]                      List specified or all subscriptions\n                                                                   [aliases: ls]\n  index.mjs config [config-key]             Personalized configuration\n  [config-value]\n  index.mjs remove [sid..]                  Remove subscriptions by sid\n                                                                   [aliases: rm]\n  index.mjs download <sid>                  Download subscribed posts\n  [episode-queries..]                                              [aliases: dl]\n\nOptions:\n  -h, --help     Show help                                             [boolean]\n  -v, --version  Show version number                                   [boolean]\n",
+  "example_output": "Successfully executed \"1.0.0-create-all-tables.sql\"\nSuccessfully added subscription for \"Bocchi the Rock\"!\n┌─────┬────────────────┬────────────────────┐\n│ sid │ Latest Episode │ Subscription Title │\n├─────┼────────────────┼────────────────────┤\n│ QKG │       ??       │ Bocchi the Rock    │\n└─────┴────────────────┴────────────────────┘\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 22345,
+  "output": 2986,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07455
+ }
+}

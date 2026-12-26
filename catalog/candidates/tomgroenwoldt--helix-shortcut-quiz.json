@@ -1,0 +1,114 @@
+{
+ "category": "quiz",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "tomgroenwoldt--helix-shortcut-quiz",
+  "backing_services": [],
+  "size": {
+   "files": 19,
+   "loc": 2075,
+   "tokens": 23467
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "rustup set profile minimal",
+   "rustup default stable",
+   "rustup target add wasm32-unknown-unknown",
+   "cargo install --locked trunk"
+  ],
+  "build": "target/cargo/bin/trunk build",
+  "run": "target/cargo/bin/trunk serve --offline",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "RUSTUP_HOME",
+   "CARGO_HOME"
+  ],
+  "config_files": [],
+  "source": "https://github.com/tomgroenwoldt/helix-shortcut-quiz",
+  "commit": "30eaf358d555e7bbc5d718d193f94913bba3ace2",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0b3e7ceb70f204871f4447f86e737b06412d830d414a01a020650941ecfbd72d"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Tom Groenwoldt",
+  "stars": 45,
+  "last_upstream_commit": "2026-01-21",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Yew web quiz that builds to WebAssembly with Trunk and needs no accounts or external services.",
+  "category": "quiz",
+  "app_type": "web",
+  "verify": "web",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "RUSTUP_HOME",
+    "value": "target/rustup"
+   },
+   {
+    "name": "CARGO_HOME",
+    "value": "target/cargo"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "rustup set profile minimal",
+   "rustup default stable",
+   "rustup target add wasm32-unknown-unknown",
+   "cargo install --locked trunk"
+  ],
+  "build": "target/cargo/bin/trunk build",
+  "run": "target/cargo/bin/trunk serve --offline",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Helix Shortcut Quiz",
+  "elements": 3
+ },
+ "page_text": "Choose a category:\nNormal Mode - Movement\nNormal Mode - Changes\nNormal Mode - Select\nNormal Mode - Search\nView Mode\nGoto Mode\nMatch Mode\nWindow Mode\nSpace Mode\nInsert Mode\nSelect Mode\nPicker\nPrompt\nRandom\nReset this category\nHelix Shortcut Quiz\nChoose a category!\nEsc:\nClear your current input\n\n\nBackspace:\nPop your current input\n\n\nEnter:\nGo to next shortcut after success\n\n\nLeft arrow:\nSkip backward\n\n\nRight arrow:\nSkip forward\n\n\nView source\nCheck out the playground",
+ "attempts": 2,
+ "usage": {
+  "input": 24703,
+  "output": 3830,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08771
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "category": "accounting",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "deb-sig--double-entry-generator",
+  "backing_services": [],
+  "size": {
+   "files": 207,
+   "loc": 19017,
+   "tokens": 224165
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/double-entry-generator .",
+  "run": "./bin/double-entry-generator --help",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/deb-sig/double-entry-generator",
+  "commit": "97a4f653347dcacfc383580ab00d78d7e8eeda8f",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": null,
+  "stars": 750,
+  "last_upstream_commit": "2026-10-03",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line tool that converts bank and payment statements into Beancount or Ledger, and it runs offline without any account.",
+  "category": "accounting",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/double-entry-generator .",
+  "run": "./bin/double-entry-generator --help",
+  "test": "go test ./...",
+  "example": "./bin/double-entry-generator translate --config example/alipay/config.yaml -p alipay --output a.bean example/alipay/example-alipay-records.csv && head -20 a.bean && ls -l a.bean",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Generate double-entry bookkeeping files from bills\n\nUsage:\n  double-entry-generator [command]\n\nAvailable Commands:\n  config      Manage DEG local config\n  help        Help about any command\n  import      Import bills with a runtime template\n  template    Inspect runtime import templates\n  translate   Translate the bills to a given format\n  version     Print the version number of double-entry-generator\n\nFlags:\n      --config string   config file (default is $HOME/.double-entry-generator.yaml)\n  -h, --help            help for double-entry-generator\n\nUse \"double-entry-generator [command] --help\" for more information about a command.\n",
+  "example_output": "[Init-Config] 2026/12/26 01:38:01 Use config file: example/alipay/config.yaml\n[Provider-Alipay] 2026/12/26 01:38:01 Finished to parse the file example/alipay/example-alipay-records.csv\n[Provider-Alipay] 2026/12/26 01:38:01 [orderId xxxx] canceled.\n[Provider-Alipay] 2026/12/26 01:38:01 [orderId 2023xxxxx88_2023xx57] Refund for [orderId 2023xxxxx88].\n[Provider-Alipay] 2026/12/26 01:38:01 [orderId 2xxxxxxxxxxxxxxxx8] refund tx left unprocessed.\n[Compiler-BeanCount] 2026/12/26 01:38:01 Getting the expected account for the bills\n[Compiler-BeanCount] 2026/12/26 01:38:01 Writing to a.bean\n[Compiler-BeanCount] 2026/12/26 01:38:01 Finished to write to a.bean\noption \"title\" \"测试\"\noption \"operating_currency\" \"CNY\"\n\n1970-01-01 open Assets:Alipay\n1970-01-01 open Assets:Alipay:Invest:Fund\n1970-01-01 open Assets:Alipay:Invest:Gold\n1970-01-01 open Assets:FIXME\n1970-01-01 open Expenses:Electronics\n1970-01-01 open Expenses:FIXME\n1970-01-01 open Expenses:Food:Dinner\n1970-01-01 open Expenses:Food:Drink\n1970-01-01 open Expenses:Food:Lunch\n1970-01-01 open Expenses:Groceries\n1970-01-01 open Expenses:Insurance\n1970-01-01 open Income:Alipay:Invest:PnL\n1970-01-01 open Income:Alipay:ShouKuanMa\n1970-01-01 open Income:Alipay:YuEBao:PnL\n1970-01-01 open Income:FIXME\n1970-01-01 open Liabilities:CC:COMM:7449\n\n-rw-r--r-- 1 sandbox sandbox 2810 Dec 26 01:38 a.bean\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 42018,
+  "output": 1964,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10367
+ }
+}

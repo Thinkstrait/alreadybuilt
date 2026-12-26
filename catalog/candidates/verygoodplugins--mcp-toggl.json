@@ -1,0 +1,107 @@
+{
+ "category": "time-tracking",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "verygoodplugins--mcp-toggl",
+  "backing_services": [],
+  "size": {
+   "files": 16,
+   "loc": 3401,
+   "tokens": 42361
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "node dist/index.js --help",
+  "test": "npm test",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "TOGGL_API_KEY"
+  ],
+  "config_files": [
+   {
+    "path": "demo-client.mjs",
+    "purpose": "A small MCP client that starts the server, lists its tools and reads the cache statistics without contacting Toggl."
+   }
+  ],
+  "source": "https://github.com/verygoodplugins/mcp-toggl",
+  "commit": "143fa8a9dbefedc07a74aaf47836ca7b4483ed50",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f92328180914707158f652803052485e3b4511280b9691641b8a32c230e59f51"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Very Good Plugins",
+  "stars": 36,
+  "last_upstream_commit": "2026-11-26",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server for Toggl Track that starts with a test token; only calls that fetch Toggl data need a real account.",
+  "category": "time-tracking",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "TOGGL_API_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "demo-client.mjs",
+    "content": "import { Client } from '@modelcontextprotocol/sdk/client/index.js';\nimport { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';\n\nconst client = new Client({ name: 'demo', version: '1.0.0' });\nawait client.connect(\n  new StdioClientTransport({ command: 'node', args: ['dist/index.js'], env: process.env })\n);\n\nconst { tools } = await client.listTools();\nfor (const tool of tools) console.log(`${tool.name}: ${tool.description}`);\n\nconst stats = await client.callTool({ name: 'toggl_cache_stats', arguments: {} });\nconsole.log(stats.content[0].text);\n\nawait client.close();\nprocess.exit(0);\n",
+    "purpose": "A small MCP client that starts the server, lists its tools and reads the cache statistics without contacting Toggl."
+   }
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "node dist/index.js --help",
+  "test": "npm test",
+  "example": "node demo-client.mjs",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "mcp-toggl - Toggl MCP Server\n\nUsage:\n  npx @verygoodplugins/mcp-toggl@latest [--help] [--version]\n\nEnvironment:\n  TOGGL_API_KEY                Required Toggl API token\n  TOGGL_DEFAULT_WORKSPACE_ID   Optional default workspace id\n  TOGGL_CACHE_TTL              Cache TTL in ms (default: 3600000)\n  TOGGL_CACHE_SIZE             Max cached entities (default: 1000)\n\nClaude Desktop (claude_desktop_config.json):\n  {\n    \"mcpServers\": {\n      \"mcp-toggl\": {\n        \"command\": \"npx @verygoodplugins/mcp-toggl@latest\",\n        \"env\": { \"TOGGL_API_KEY\": \"your_api_key_here\" }\n      }\n    }\n  }\n\nCursor (~/.cursor/mcp.json):\n  {\n    \"mcp\": {\n      \"servers\": {\n        \"mcp-toggl\": {\n          \"command\": \"npx\",\n          \"args\": [\"@verygoodplugins/mcp-toggl@latest\"],\n          \"env\": { \"TOGGL_API_KEY\": \"your_api_key_here\" }\n        }\n      }\n    }\n  }\n\n",
+  "example_output": "Toggl MCP server running\ntoggl_check_auth: Verify Toggl API connectivity and authentication is valid\ntoggl_get_time_entries: Get time entries with optional date range filters. Returns hydrated entries with project/workspace names.\ntoggl_get_current_entry: Get the currently running time entry, if any\ntoggl_start_timer: Start a new time entry timer\ntoggl_stop_timer: Stop the currently running timer\ntoggl_daily_report: Generate a daily report with hours by project and workspace\ntoggl_weekly_report: Generate a weekly report with daily breakdown and project summaries\ntoggl_project_summary: Get total hours per project for a date range\ntoggl_workspace_summary: Get total hours per workspace for a date range\ntoggl_list_workspaces: List all available workspaces\ntoggl_list_projects: List projects for a workspace\ntoggl_list_clients: List clients for a workspace\ntoggl_warm_cache: Pre-fetch and cache workspace, project, client, and tag data for better performance\ntoggl_cache_stats: Get cache statistics and performance metrics\ntoggl_clear_cache: Clear all cached data\ntoggl_get_timeline: Get Toggl Desktop activity timeline showing application usage. PRIVACY NOTE: raw events include window titles that may contain sensitive document names, email subjects, chat text, URLs, OAuth pages, or database names; use include_events: false for privacy-conscious summary-only usage. Requires Toggl Track Desktop timeline sync to be enabled. Response semantics: summary is { [appName: string]: total_seconds }; total_events is the post-filter event count; returned_events is the returned events array length; truncated means only the events array was limited, never the summary. limit does not affect summary calculation. total_seconds is canonical; total_hours is rounded to 4 decimals for display.\n{\n  \"workspaces\": 0,\n  \"projects\": 0,\n  \"clients\": 0,\n  \"tasks\": 0,\n  \"users\": 0,\n  \"tags\": 0,\n  \"hits\": 0,\n  \"misses\": 0,\n  \"lastReset\": \"2026-12-26T01:42:09.148Z\",\n  \"hit_rate\": \"0%\",\n  \"cache_warmed\": false\n}\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 24766,
+  "output": 2842,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07796
+ }
+}

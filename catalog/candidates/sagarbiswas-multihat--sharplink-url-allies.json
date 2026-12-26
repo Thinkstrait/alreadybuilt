@@ -1,0 +1,109 @@
+{
+ "category": "url-shortener",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "sagarbiswas-multihat--sharplink-url-allies",
+  "backing_services": [],
+  "size": {
+   "files": 7,
+   "loc": 855,
+   "tokens": 10076
+  },
+  "requires": [
+   "python 3.11"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt -r requirements-dev.txt"
+  ],
+  "build": null,
+  "run": ".venv/bin/flask --app app run --host=0.0.0.0 --port=5000",
+  "test": ".venv/bin/python -m pytest -q",
+  "port": 5000,
+  "open": "/",
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/SagarBiswas-MultiHAT/SharpLink-URL-Allies",
+  "commit": "00470b14ff01b42fea2a20b643ca6614b8761b0b",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d1f9c7408f9a10b59e8928828906f9a27dc3b90bc19a93833f2faf09426eba3c"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Sagar Biswas",
+  "stars": 30,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Flask URL shortener web app that uses SQLite, and only the optional TinyURL mirror needs internet.",
+  "category": "url-shortener",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt -r requirements-dev.txt"
+  ],
+  "build": null,
+  "run": ".venv/bin/flask --app app run --host=0.0.0.0 --port=5000",
+  "test": ".venv/bin/python -m pytest -q",
+  "example": null,
+  "port": 5000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5000/",
+  "title": "SharpLink · URL Shortener",
+  "elements": 6
+ },
+ "page_text": "LINK CRAFT\n\nSharpen your URLs\n\nCreate branded, expiring links that travel anywhere. Add custom aliases, expiry windows, and optional TinyURL mirrors.\n\nAvailability\n\nWhen online\n\nYour short links work while this service is running\n\nCreate a short link\nDestination URL \nCustom alias (optional) \nExpires at (optional) \nAlso create a TinyURL mirror\nGenerate\n\nResult\n\nResults will appear here. Your links remain private to this server.\n\nDeveloped by Sagar Biswas: https://github.com/SagarBiswas-MultiHAT",
+ "attempts": 2,
+ "usage": {
+  "input": 15587,
+  "output": 1518,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04635
+ }
+}

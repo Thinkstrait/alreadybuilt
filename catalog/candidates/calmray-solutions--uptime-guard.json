@@ -1,0 +1,109 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "calmray-solutions--uptime-guard",
+  "backing_services": [],
+  "size": {
+   "files": 47,
+   "loc": 6035,
+   "tokens": 109770
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm --prefix worker ci",
+   "npm --prefix dashboard ci"
+  ],
+  "build": "npm run build:dashboard",
+  "run": "npm --prefix worker run dev -- --ip 0.0.0.0 --port 8787",
+  "test": null,
+  "port": 8787,
+  "open": "/",
+  "env_required": [
+   "WRANGLER_SEND_METRICS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/CalmRay-Solutions/uptime-guard",
+  "commit": "93b2c904721bd43f9c2366555c99dcee4824f4af",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0ef2ae36359fa01490d4b52dc7e095c7a04b61b973ea327c597c3347bd0d239c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 CalmRay",
+  "stars": 70,
+  "last_upstream_commit": "2026-09-25",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete uptime monitor, and wrangler dev runs the Worker and a local D1 database without a Cloudflare account.",
+  "category": "uptime-monitoring",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "WRANGLER_SEND_METRICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm --prefix worker ci",
+   "npm --prefix dashboard ci"
+  ],
+  "build": "npm run build:dashboard",
+  "run": "npm --prefix worker run dev -- --ip 0.0.0.0 --port 8787",
+  "test": null,
+  "example": null,
+  "port": 8787,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8787",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8787/",
+  "title": "Uptime Guard",
+  "elements": 4
+ },
+ "page_text": "UPTIME GUARD\nSTEP 1 OF 2\nCreate your account\n\nFirst-time setup - choose an owner password. Next you'll pair an authenticator app, which is required.\n\nPassword\nAt least 8 characters.\nConfirm password\nRe-enter your password.\nContinue\nWELCOME\nYour Uptime Guard is deployed and ready.\nClaim this instance with a password and an authenticator app, then add your first monitor. Everything runs on your own Cloudflare account.",
+ "attempts": 1,
+ "usage": {
+  "input": 11476,
+  "output": 1088,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03383
+ }
+}

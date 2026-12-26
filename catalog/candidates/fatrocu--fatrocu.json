@@ -1,0 +1,126 @@
+{
+ "category": "accounting",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "fatrocu--fatrocu",
+  "backing_services": [],
+  "size": {
+   "files": 15,
+   "loc": 4550,
+   "tokens": 66333
+  },
+  "requires": [
+   "rust 1.98.0",
+   "apt libegl1 libgl1-mesa-dri libvulkan1",
+   "apt libwayland-client0 libx11-xcb1",
+   "apt libxcursor1 libxi6",
+   "apt libxkbcommon-x11-0 libxkbcommon0",
+   "apt libxrandr2 mesa-vulkan-drivers",
+   "apt poppler-utils tesseract-ocr",
+   "apt tesseract-ocr-tur"
+  ],
+  "setup": [
+   "git clone https://github.com/Fatrocu/fatrocu-cli ../fatrocu-cli",
+   "git -C ../fatrocu-cli checkout $(cat core-revision.txt)",
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --locked",
+  "run": "cargo run --locked",
+  "test": "cargo test --locked --all-targets",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "RUSTUP_TOOLCHAIN",
+   "CARGO_HOME"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Fatrocu/Fatrocu",
+  "commit": "f21501aaef75780d6ca29f3a6d4dad048ac07582",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "674557ba753abd50d5fcee788d4c70f77949fff0be1763eb1a4a0dbf03b5ecc7"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Nec0ti",
+  "stars": 20,
+  "last_upstream_commit": "2026-12-17",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete native desktop app for reviewing invoices that starts offline on Linux, with ChatGPT and model features optional.",
+  "category": "accounting",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "rust:1.98.0-bookworm",
+  "packages": [
+   "libxkbcommon-x11-0",
+   "libxkbcommon0",
+   "libx11-xcb1",
+   "libxcursor1",
+   "libxi6",
+   "libxrandr2",
+   "libwayland-client0",
+   "libvulkan1",
+   "mesa-vulkan-drivers",
+   "libgl1-mesa-dri",
+   "libegl1",
+   "tesseract-ocr",
+   "tesseract-ocr-tur",
+   "poppler-utils"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "RUSTUP_TOOLCHAIN",
+    "value": "1.98.0"
+   },
+   {
+    "name": "CARGO_HOME",
+    "value": ".cargo-home"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "git clone https://github.com/Fatrocu/fatrocu-cli ../fatrocu-cli",
+   "git -C ../fatrocu-cli checkout $(cat core-revision.txt)",
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --locked",
+  "run": "cargo run --locked",
+  "test": "cargo test --locked --all-targets",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"Fatrocu 3.1\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 24132,
+  "output": 3719,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08545
+ }
+}

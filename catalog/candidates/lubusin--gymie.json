@@ -1,0 +1,153 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "lubusin--gymie",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 539,
+   "loc": 44762,
+   "tokens": 694937
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 22",
+   "apt unzip"
+  ],
+  "setup": [
+   "composer install --no-interaction",
+   "npm ci",
+   "composer run setup-demo"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "php artisan test --compact",
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "DB_CONNECTION",
+   "DB_HOST",
+   "DB_PORT",
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "COMPOSER_PROCESS_TIMEOUT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/lubusIN/gymie",
+  "commit": "005450fc52504aeb8d620f040af3974baf1e4050",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "bfd5485adc1350189702ce2d8c9a62001e8f7268d1819789fe40f89e4d126d0a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 LUBUS",
+  "stars": 526,
+  "last_upstream_commit": "2026-12-16",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Gymie is a complete Laravel gym management web application that runs locally with PHP, Node.js and a MySQL database, without any external account.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [
+   "unzip"
+  ],
+  "php_extensions": [
+   "intl",
+   "pdo_mysql",
+   "zip",
+   "gd",
+   "bcmath"
+  ],
+  "node": "22",
+  "services": [
+   "mysql"
+  ],
+  "env": [
+   {
+    "name": "DB_CONNECTION",
+    "value": "mysql"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "3306"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "COMPOSER_PROCESS_TIMEOUT",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "composer install --no-interaction",
+   "npm ci",
+   "composer run setup-demo"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "php artisan test --compact",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login",
+  "title": "Login - Gymie",
+  "elements": 8
+ },
+ "page_text": "Sign in to Gymie\nEmail address*\nPassword*\nForgot password?\nRemember me\nSign in",
+ "attempts": 1,
+ "usage": {
+  "input": 20070,
+  "output": 2226,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0624
+ }
+}

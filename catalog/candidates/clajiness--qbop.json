@@ -1,0 +1,114 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "clajiness--qbop",
+  "backing_services": [],
+  "size": {
+   "files": 143,
+   "loc": 16256,
+   "tokens": 282664
+  },
+  "requires": [
+   "ruby 4.0.10",
+   "apt dnsutils natpmpc wireguard-tools"
+  ],
+  "setup": [
+   "bundle config set --local mirror.https://gem.coop https://rubygems.org",
+   "bundle install"
+  ],
+  "build": null,
+  "run": "bundle exec puma -p 4567 -e production",
+  "test": "bundle exec rspec",
+  "port": 4567,
+  "open": "/",
+  "env_required": [
+   "BUNDLE_PATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/clajiness/qbop",
+  "commit": "752e8891ec51dc6e8ad09d29baaeccb1306577d1",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "7f3690f07a5c9ac3d295e0fdcaefcd207b5ad827410eec440353a4c0fbf2b4e7"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Chad Lajiness",
+  "stars": 41,
+  "last_upstream_commit": "2026-11-23",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from unpkg.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete port synchronization web app whose UI starts without ProtonVPN, OPNsense or qBittorrent, which only the synchronization needs.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:4.0.10-bookworm",
+  "packages": [
+   "natpmpc",
+   "wireguard-tools",
+   "dnsutils"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "BUNDLE_PATH",
+    "value": "vendor/bundle"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle config set --local mirror.https://gem.coop https://rubygems.org",
+   "bundle install"
+  ],
+  "build": null,
+  "run": "bundle exec puma -p 4567 -e production",
+  "test": "bundle exec rspec",
+  "example": null,
+  "port": 4567,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4567",
+  "status": 200,
+  "type": "text/html;charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "unpkg.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4567/setup",
+  "title": "qbop",
+  "elements": 5
+ },
+ "page_text": "qbop\nwelcome to qbop\n\ncreate the administrator account for this qbop instance.\n\nemail \npassword \nconfirm password ",
+ "attempts": 2,
+ "usage": {
+  "input": 38580,
+  "output": 2623,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10339
+ }
+}

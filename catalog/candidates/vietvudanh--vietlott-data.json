@@ -1,0 +1,104 @@
+{
+ "category": "analytics-dashboard",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "vietvudanh--vietlott-data",
+  "backing_services": [],
+  "size": {
+   "files": 83,
+   "loc": 16565,
+   "tokens": 306162
+  },
+  "requires": [
+   "go 1.27",
+   "apt python3"
+  ],
+  "setup": [
+   "go -C crawler mod download"
+  ],
+  "build": "go -C crawler build -o ../bin/vietlott-crawler ./cmd/vietlott",
+  "run": "python3 -m http.server 8000 --directory docs",
+  "test": "go -C crawler test ./...",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/vietvudanh/vietlott-data",
+  "commit": "a06fb13d11eff1f92c97ebbb9ef6f29c3af2b46f",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d9b9bdb8569b419dd891bfd269253fb946c08f6fa1b5ce96250992ffae6a0f4d"
+   }
+  ],
+  "copyright": "Copyright (c) 2018 The Python Packaging Authority",
+  "stars": 101,
+  "last_upstream_commit": "2026-12-25",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com, www.googletagmanager.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete lottery data crawler with a generated statistics website committed in docs/, which can be served offline without any account.",
+  "category": "analytics-dashboard",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [
+   "python3"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go -C crawler mod download"
+  ],
+  "build": "go -C crawler build -o ../bin/vietlott-crawler ./cmd/vietlott",
+  "run": "python3 -m http.server 8000 --directory docs",
+  "test": "go -C crawler test ./...",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com",
+   "www.googletagmanager.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Dữ liệu Xổ số Vietlott - Kết quả Power 6/55, Mega 6/45, Keno, Max 3D (NDJSON, cập nhật hàng ngày)",
+  "elements": 79
+ },
+ "page_text": "Vietlott Data\nv0.4.0\nTổng quan\nThống kê\nSản phẩm\nPhân tích\nTải dữ liệu\nCLI & Cài đặt\nVI\nEN\nNền tảng Dữ liệu Xổ số Mở\nVietlott Data — Bộ dữ liệu Lịch sử Xổ số Mở\n\nTải miễn phí toàn bộ lịch sử kết quả Power 6/55, Mega 6/45, Power 5/35, Keno, Max 3D & Bingo18 dạng NDJSON chuẩn — thu thập tự động hàng ngày từ vietlott.vn\n\nGo 1.27+ Crawler\nPython 3.11+ Package\nMIT License\nCập nhật hàng ngày\nDữ liệu mới nhất: 2026-12-25\nBài viết Blog\nEnglish Version (/en/) →\nXem Thống kê Dữ liệu\nMã nguồn GitHub\nGIỚI THIỆU DỰ ÁN\nDữ liệu Xổ số Minh bạch & Toàn diện\n\nDự án tự động thu thập và phân tích dữ liệu xổ số Việt Nam từ vietlott.vn, cung cấp thống kê và phân tích toàn diện cho tất cả các sản phẩm xổ số chính. Dữ liệu được lưu trữ dạng NDJSON chuẩn, sẵn sàng cho phân tích thống kê, mô hình máy học và ứng dụng khai phá dữ liệu.\n\nTỔNG QUAN THỐNG KÊ\nThống kê Dữ liệu Các Sản phẩm\n\nCập nhật tự động từ kho dữ liệu JSONL đã thu thập\n\nSẢN PHẨM\tTỔNG SỐ KỲ\tNGÀY BẮT ĐẦU\tNGÀY KẾT THÚC\tTỔNG SỐ BẢN GHI\nPower 655\t1,441",
+ "attempts": 1,
+ "usage": {
+  "input": 21549,
+  "output": 1296,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05606
+ }
+}

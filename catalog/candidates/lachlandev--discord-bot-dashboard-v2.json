@@ -1,0 +1,97 @@
+{
+ "category": "discord-telegram-bot",
+ "app_type": "bot",
+ "fields": {
+  "schema_version": 1,
+  "id": "lachlandev--discord-bot-dashboard-v2",
+  "backing_services": [],
+  "size": {
+   "files": 41,
+   "loc": 5046,
+   "tokens": 83881
+  },
+  "requires": [
+   "node 20"
+  ],
+  "setup": [
+   "cd src && npm ci"
+  ],
+  "build": "cd src && find . -name '*.js' -not -path './node_modules/*' -not -path './public/*' -exec node --check {} \\;",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "src/config/config.json",
+    "purpose": "Bot credentials and dashboard port; replace the test values with your own Discord application values."
+   }
+  ],
+  "source": "https://github.com/LachlanDev/Discord-BOT-Dashboard-V2",
+  "commit": "590ce9abc9b2ea57f277066eb9bae2c32574d1f7",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8169775abedb41b38ac90a5d0ef0003336100db320696f84f82a85b2a737d75c"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 LachlanDev",
+  "stars": 235,
+  "last_upstream_commit": "2026-03-21",
+  "verification": "build",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/form-data GHSA-fjxv-7rqg-78g4, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Discord bot with a web dashboard, but it needs a real Discord bot token and login at runtime, so it may only be checkable by build.",
+  "category": "discord-telegram-bot",
+  "app_type": "bot",
+  "verify": "build",
+  "image": "node:20-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "src/config/config.json",
+    "content": "{\n    \"clientID\": \"test\",\n    \"clientSecret\": \"test\",\n    \"callbackURL\": \"http://localhost:3000/login/api\",\n    \"Admin\": [\"test\"],\n    \"token\": \"test\",\n    \"prefix\": \"-\",\n    \"port\": \"3000\"\n}\n",
+    "purpose": "Bot credentials and dashboard port; replace the test values with your own Discord application values."
+   }
+  ],
+  "setup": [
+   "cd src && npm ci"
+  ],
+  "build": "cd src && find . -name '*.js' -not -path './node_modules/*' -not -path './public/*' -exec node --check {} \\;",
+  "run": "cd src && node index.js",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 8917,
+  "output": 817,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.026
+ }
+}

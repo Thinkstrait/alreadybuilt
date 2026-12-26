@@ -1,0 +1,110 @@
+{
+ "category": "code-review",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "nikita-filonov--ai-review",
+  "backing_services": [],
+  "size": {
+   "files": 406,
+   "loc": 27290,
+   "tokens": 466207
+  },
+  "requires": [
+   "python 3.12",
+   "apt ripgrep"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[test]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/ai-review --help",
+  "test": "AI_REVIEW_CONFIG_FILE_YAML=./ai_review/tests/configs/config-test.yaml .venv/bin/pytest",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [
+   {
+    "path": ".ai-review.yaml",
+    "purpose": "Basic configuration from the README with placeholder tokens; replace them to run real reviews."
+   }
+  ],
+  "source": "https://github.com/Nikita-Filonov/ai-review",
+  "commit": "1cb14ec7d1e9cce953c2b8c92cd158e00894451b",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a7ebfc9bb2a6cf828a73b3dcbec1a2184982c3d022497638ff294e3f2feefbe6"
+   }
+  ],
+  "copyright": "Copyright 2025 Nikita Filonov",
+  "stars": 623,
+  "last_upstream_commit": "2026-11-21",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete code review command line tool that shows help and configuration without accounts; only real reviews need LLM and VCS tokens.",
+  "category": "code-review",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "ripgrep"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [
+   {
+    "path": ".ai-review.yaml",
+    "content": "llm:\n  provider: OPENAI\n\n  meta:\n    model: gpt-4o-mini\n    max_tokens: 1200\n    temperature: 0.3\n\n  http_client:\n    timeout: 120\n    api_url: https://api.openai.com/v1\n    api_token: test\n\nvcs:\n  provider: GITLAB\n\n  pipeline:\n    project_id: \"1\"\n    merge_request_id: \"100\"\n\n  http_client:\n    timeout: 120\n    api_url: https://gitlab.com\n    api_token: test\n",
+    "purpose": "Basic configuration from the README with placeholder tokens; replace them to run real reviews."
+   }
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[test]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/ai-review --help",
+  "test": "AI_REVIEW_CONFIG_FILE_YAML=./ai_review/tests/configs/config-test.yaml .venv/bin/pytest",
+  "example": ".venv/bin/ai-review show-config",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "                                                                                \n Usage: ai-review [OPTIONS] COMMAND [ARGS]...                                   \n                                                                                \n AI Review CLI                                                                  \n                                                                                \n╭─ Options ────────────────────────────────────────────────────────────────────╮\n│ --install-completion        <bool>  Install completion for the current       │\n│                                     shell.                                   │\n│ --show-completion           <bool>  Show completion for the current shell,   │\n│                                     to copy it or customize the              │\n│                                     installation.                            │\n│ --help                      <bool>  Show this message and exit.              │\n╰──────────────────────────────────────────────────────────────────────────────╯\n╭─ Commands ───────────────────────────────────────────────────────────────────╮\n│ run                  Run the full AI review pipeline                         │\n│ run-inline           Run only the inline review                              │\n│ run-context          Run only the context review                             │\n│ run-summary          Run only the summary review                             │\n│ run-inline-reply     Run only the inline reply review                        │\n│ run-summary-reply                                                            │\n│ clear                Remove all tagged review comments and replies           │\n│ clear-inline         Remove all AI-generated inline review comments          │\n│ clear-summary        Remove all AI-generated summary review comments         │\n│ clear-inline-reply   Remove comments tagged with the inline reply tag        │\n│ clear-summary-reply  Remove comments tagged with the summary reply tag       │\n│ show-config          Show the current resolved configuration                 │\n╰──────────────────────────────────────────────────────────────────────────────╯\n\n",
+  "example_output": "Loaded AI Review configuration:\n{\n  \"llm\": {\n    \"provider\": \"OPENAI\",\n    \"meta\": {\n      \"model\": \"gpt-4o-mini\",\n      \"max_tokens\": 1200,\n      \"temperature\": 0.3\n    },\n    \"http_client\": {\n      \"verify\": true,\n      \"timeout\": 120.0,\n      \"api_url\": \"https://api.openai.com/v1\",\n      \"api_token\": \"**********\"\n    }\n  },\n  \"vcs\": {\n    \"provider\": \"GITLAB\",\n    \"pagination\": {\n      \"per_page\": 100,\n      \"max_pages\": 5\n    },\n    \"pipeline\": {\n      \"project_id\": \"1\",\n      \"merge_request_id\": \"100\"\n    },\n    \"http_client\": {\n      \"verify\": true,\n      \"timeout\": 120.0,\n      \"api_url\": \"https://gitlab.com/\",\n      \"api_token\": \"**********\"\n    },\n    \"batch_comments\": false\n  },\n  \"core\": {\n    \"concurrency\": 7\n  },\n  \"agent\": {\n    \"enabled\": false,\n    \"max_iterations\": 25,\n    \"max_protocol_violations\": 2,\n    \"allow_commands\": [\n      \"^ls(?:\\\\s+.*)?$\",\n      \"^cat(?:\\\\s+.*)?$\",\n      \"^grep(?:\\\\s+.*)?$\",\n      \"^git\\\\s+(?:status|show|diff|log|rev-parse|ls-files)(?:\\\\s+.*)?$\"\n    ],\n    \"command_timeout\": 10,\n    \"max_total_context_chars\": 40000,\n    \"max_command_output_chars\": 40000\n  },\n  \"prompt\": {\n    \"context\": {},\n    \"normalize_prompts\": true,\n    \"context_placeholder\": \"<<{value}>>\",\n    \"include_agent_system_prompts\": true,\n    \"include_inline_system_prompts\": true,\n    \"include_context_system_prompts\": true,\n    \"include_summary_system_prompts\": true,\n    \"include_inline_reply_system_prompts\": true,\n    \"include_summary_reply_system_prompts\": true\n  },\n  \"review\": {\n    \"mode\": \"FULL_FILE_DIFF\",\n    \"dry_run\": false,\n    \"inline_tag\": \"#ai-review-inline\",\n    \"inline_reply_tag\": \"#ai-review-inline-reply\",\n    \"inline_fallback_tag\": \"#ai-review-inline-fallback\",\n    \"summary_tag\": \"#ai-review-summary\",\n    \"summary_reply_tag\": \"#ai-review-summary-reply\",\n    \"context_lines\": 10,\n    \"allow_changes\": [],\n    \"ignore_changes\": [],\n    \"ignore_pure_renames\": true,\n    \"review_added_marker\": \" # added\",\n    \"review_removed_marker\": \" # removed\",\n    \"inline_comment_fallback\": true\n  },\n  \"logger\": {\n    \"level\": \"INFO\",\n    \"format\": \"{time:YYYY-MM-DD HH:mm:ss} | {level} | {extra[logger_name]} | {message}\"\n  },\n  \"artifacts\": {\n    \"llm_dir\": \"artifacts/llm\",\n    \"vcs_dir\": \"artifacts/vcs\",\n    \"llm_enabled\": false,\n    \"vcs_enabled\": false\n  }\n}\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 42200,
+  "output": 2752,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11192
+ }
+}

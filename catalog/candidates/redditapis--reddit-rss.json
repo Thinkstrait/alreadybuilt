@@ -1,0 +1,95 @@
+{
+ "category": "rss-reader",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "redditapis--reddit-rss",
+  "backing_services": [],
+  "size": {
+   "files": 7,
+   "loc": 978,
+   "tokens": 18252
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm install"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": "npm test",
+  "port": 8080,
+  "open": "/healthz",
+  "env_required": [
+   "REDDITAPIS_API_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/redditapis/reddit-rss",
+  "commit": "8aa62feae698568ddfe41c630b8396e11d36e232",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "153575c5b06bba58f4bfdf8a406cd6dc34c43442fa85f2cfeb25dfb6889c893d"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 RedditAPIs",
+  "stars": 565,
+  "last_upstream_commit": "2026-10-20",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted feed server that starts with a placeholder API key; only fetching real feeds needs a paid RedditAPIs account.",
+  "category": "rss-reader",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "REDDITAPIS_API_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm install"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": 8080,
+  "open": "/healthz",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/plain; charset=utf-8"
+ },
+ "page_text": "ok\n",
+ "attempts": 1,
+ "usage": {
+  "input": 8833,
+  "output": 727,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02494
+ }
+}

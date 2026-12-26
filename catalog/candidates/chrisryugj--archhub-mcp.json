@@ -1,0 +1,97 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "chrisryugj--archhub-mcp",
+  "backing_services": [],
+  "size": {
+   "files": 12,
+   "loc": 3455,
+   "tokens": 57036
+  },
+  "requires": [
+   "python 3.11"
+  ],
+  "setup": [
+   "pip install -r requirements-dev.txt",
+   "pip install --no-deps PublicDataReader==1.1.1.post2"
+  ],
+  "build": null,
+  "run": "python -m archhub --transport http --host 0.0.0.0 --port 8000",
+  "test": "python -m pytest",
+  "port": 8000,
+  "open": "/health",
+  "env_required": [
+   "ARCHHUB_SERVICE_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/chrisryugj/archhub-mcp",
+  "commit": "d4885f3a2ccd34adbb5d2a85099e3c8c74ce356f",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "07b464885d4c85af3c1d89aa23ea07ca0c3109503d57628978e41a104fdafff1"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Chris (chrisryugj)",
+  "stars": 83,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server that starts in HTTP mode with a test key; only live data queries need a real data.go.kr key.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ARCHHUB_SERVICE_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements-dev.txt",
+   "pip install --no-deps PublicDataReader==1.1.1.post2"
+  ],
+  "build": null,
+  "run": "python -m archhub --transport http --host 0.0.0.0 --port 8000",
+  "test": "python -m pytest",
+  "example": null,
+  "port": 8000,
+  "open": "/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"status\":\"ok\",\"version\":\"0.4.1\",\"key_loaded\":true,\"auth_required\":false,\"api_calls\":0,\"calls_today\":0,\"daily_cap\":null}",
+ "attempts": 2,
+ "usage": {
+  "input": 35313,
+  "output": 2047,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0911
+ }
+}

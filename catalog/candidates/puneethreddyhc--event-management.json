@@ -1,0 +1,115 @@
+{
+ "category": "event-ticketing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "puneethreddyhc--event-management",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 115,
+   "loc": 29621,
+   "tokens": 325552
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions mysqli",
+   "apt default-mysql-client socat"
+  ],
+  "setup": [
+   "mysql -h 127.0.0.1 -uroot -papp -e \"CREATE DATABASE IF NOT EXISTS eventsite\"",
+   "mysql -h 127.0.0.1 -uroot -papp eventsite < database/events.sql",
+   "mysql -h 127.0.0.1 -uroot -papp -e \"GRANT ALL ON *.* TO 'root'@'localhost' IDENTIFIED BY ''; GRANT ALL ON *.* TO 'root'@'127.0.0.1' IDENTIFIED BY '';\""
+  ],
+  "build": null,
+  "run": "socat UNIX-LISTEN:$HOME/mysql.sock,fork,unlink-early TCP:127.0.0.1:3306 & php -d mysqli.default_socket=$HOME/mysql.sock -S 0.0.0.0:8000",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/PuneethReddyHC/event-management",
+  "commit": "478d48309b64ddab54aeee59581cf90d1231953f",
+  "main_language": "php",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "90f3125aa088a4cd0ac04aece7d1171dff858fa5c10e5fbcd865f4fd0e70202f"
+   }
+  ],
+  "copyright": null,
+  "stars": 272,
+  "last_upstream_commit": "2026-03-08",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "fonts/flaticon/font/flaticon.html is under CC-BY-3.0",
+  "css/ionicons.min.css is under CC-BY-4.0"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete PHP and MySQL site for registering users for college fest events, and it needs only a local database.",
+  "category": "event-ticketing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [
+   "default-mysql-client",
+   "socat"
+  ],
+  "php_extensions": [
+   "mysqli"
+  ],
+  "node": null,
+  "services": [
+   "mariadb"
+  ],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "mysql -h 127.0.0.1 -uroot -papp -e \"CREATE DATABASE IF NOT EXISTS eventsite\"",
+   "mysql -h 127.0.0.1 -uroot -papp eventsite < database/events.sql",
+   "mysql -h 127.0.0.1 -uroot -papp -e \"GRANT ALL ON *.* TO 'root'@'localhost' IDENTIFIED BY ''; GRANT ALL ON *.* TO 'root'@'127.0.0.1' IDENTIFIED BY '';\""
+  ],
+  "build": null,
+  "run": "socat UNIX-LISTEN:$HOME/mysql.sock,fork,unlink-early TCP:127.0.0.1:3306 & php -d mysqli.default_socket=$HOME/mysql.sock -S 0.0.0.0:8000",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "",
+  "elements": 0
+ },
+ "page_text": "\nWarning: session_start(): Session cannot be started after headers have already been sent in /work/app/index.php on line 3\n\nFatal error: Uncaught mysqli_sql_exception: Unknown database 'eventmgmt' in /work/app/db/connect.php:9 Stack trace: #0 /work/app/db/connect.php(9): mysqli_connect('localhost', 'root', Object(SensitiveParameterValue), 'eventmgmt') #1 /work/app/index.php(5): include('/work/app/db/co...') #2 {main} thrown in /work/app/db/connect.php on line 9\n",
+ "attempts": 2,
+ "usage": {
+  "input": 20202,
+  "output": 3024,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07064
+ }
+}

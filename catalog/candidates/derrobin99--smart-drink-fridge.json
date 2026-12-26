@@ -1,0 +1,135 @@
+{
+ "category": "inventory",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "derrobin99--smart-drink-fridge",
+  "backing_services": [],
+  "size": {
+   "files": 91,
+   "loc": 16583,
+   "tokens": 258159
+  },
+  "requires": [
+   "python 3.11",
+   "apt fonts-dejavu-core libgl1",
+   "apt libglib2.0-0 libpcsclite-dev",
+   "apt libzbar0 swig"
+  ],
+  "setup": [
+   "pip install -r requirements.txt",
+   "mkdir -p data"
+  ],
+  "build": null,
+  "run": "python app.py",
+  "test": "PYTHONPATH=. python tests/app_smoke_test.py",
+  "port": 5000,
+  "open": "/",
+  "env_required": [
+   "SECRET_KEY",
+   "STORNO_PASSWORT",
+   "DATABASE_PATH",
+   "SCANNER_DATA_DIR",
+   "UPDATE_CHECKER_ENABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/DerRobin99/smart-drink-fridge",
+  "commit": "dccfdb7dd80dc61e7aeca10a05cfb63f70466bf3",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f5fa7732d552c392076b898a999cd2f8402048f3b6caa9f3ae60a6f81f6df457"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Robin Müller",
+  "stars": 21,
+  "last_upstream_commit": "2026-12-16",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Flask drink inventory web app using SQLite, and the scanner, NFC and display hardware are optional separate processes.",
+  "category": "inventory",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [
+   "libzbar0",
+   "libgl1",
+   "libglib2.0-0",
+   "libpcsclite-dev",
+   "swig",
+   "fonts-dejavu-core"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key"
+   },
+   {
+    "name": "STORNO_PASSWORT",
+    "value": "test"
+   },
+   {
+    "name": "DATABASE_PATH",
+    "value": "data/getraenke.db"
+   },
+   {
+    "name": "SCANNER_DATA_DIR",
+    "value": "data"
+   },
+   {
+    "name": "UPDATE_CHECKER_ENABLED",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt",
+   "mkdir -p data"
+  ],
+  "build": null,
+  "run": "python app.py",
+  "test": "PYTHONPATH=. python tests/app_smoke_test.py",
+  "example": null,
+  "port": 5000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5000/setup",
+  "title": "Getränkekühlschrank",
+  "elements": 20
+ },
+ "page_text": "Smart Drink Fridge\n⌂\nStartseite\n▥\nStatistiken anzeigen\n＋\n🔎 Barcode hinzufügen\n⚙\nEinstellungen\nEINRICHTUNGSASSISTENT\nWillkommen bei Smart Drink Fridge\n\nRichte Sprache, Administrator, Hardware, Integrationen und das erste Produkt in einem Durchgang ein.\n\n1. Sprache und Währung\nSprache\n🇸🇦 العربية\n🇨🇿 Čeština\n🇩🇰 Dansk\n🇩🇪 Deutsch\n🇨🇭 Deutsch (Schweiz)\n🇬🇧 English\n🇪🇸 Español\n🇫🇮 Suomi\n🇫🇷 Français\n🇮🇹 Italiano\n🇱🇺 Lëtzebuergesch\n🇳🇱 Nederlands\n🇳🇴 Norsk\n🇵🇱 Polski\n🇵🇹 Português\n🇷🇺 Русский\n🇸🇪 Svenska\n🇹🇷 Türkçe\n🇺🇦 Українська\nStandardwährung\nAUD (A$)\nBRL (R$)\nCAD (C$)\nCHF (CHF)\nCNY (CN¥)\nCZK (Kč)\nDKK (kr)\nEUR (€)\nGBP (£)\nHKD (HK$)\nHUF (Ft)\nIDR (Rp)\nILS (₪)\nINR (₹)\nJPY (¥)\nKRW (₩)\nMXN (MX$)\nMYR (RM)\nNOK (kr)\nNZD (NZ$)\nPHP (₱)\nPLN (zł)\nRON (lei)\nSEK (kr)\nSGD (S$)\nTHB (฿)\nTRY (₺)\nUSD ($)\nZAR (R)\n2. Administrator anlegen\n3. Scanner und Hardware prüfen\n\nPrüfe, ob der Scanner-Container und die Kamera bereit sind, und teste den Piepton.\n\nScanner und Kamera testen\nPiepton testen\n4. Optionale Integrationen\n\nOption",
+ "attempts": 2,
+ "usage": {
+  "input": 47128,
+  "output": 2635,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1206
+ }
+}
