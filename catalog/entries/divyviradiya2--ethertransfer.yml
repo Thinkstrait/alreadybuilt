@@ -1,0 +1,69 @@
+schema_version: 1
+id: divyviradiya2--ethertransfer
+name: EtherTransfer
+description: Desktop app that sends files and folders between computers connected by an Ethernet cable.
+category: file-sharing
+keywords: [file transfer, send files, pc to pc, lan, cable, offline, copy folders]
+stack: [c#, dotnet, avalonia]
+app_type: desktop
+features:
+  - text: Finds peers on the Ethernet link by UDP broadcast
+    evidence: [EtherTransfer.Network/UdpDiscovery/DiscoveryService.cs]
+  - text: Sends files and folders to a chosen device over TCP
+    evidence: [EtherTransfer.Transfer/TransferSender.cs]
+  - text: Receiver accepts or declines an incoming transfer
+    evidence: [EtherTransfer.Transfer/TransferReceiver.cs]
+  - text: Shows transfer progress and speed, with cancel
+    evidence: [EtherTransfer.UI/TransferDialog.axaml.cs]
+  - text: Keeps file timestamps and removes partial files on failure
+    evidence: [EtherTransfer.Transfer/TransferReceiver.cs]
+  - text: Saves a custom device name
+    evidence: [EtherTransfer.Core/SettingsManager.cs]
+not_included: [Encrypted transfers, Device pairing or passwords, Resuming interrupted transfers, Checksum verification of received files, Drag and drop, Transfer history, Mobile apps]
+good_for: Moving large files or folders between Windows or Linux PCs joined directly by a cable.
+not_for: Sharing over Wi-Fi or the internet, or on untrusted networks.
+data_model: [AppSettings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 64, loc: 13201, tokens: 223998}
+requires: [dotnet sdk 10.0, apt fonts-dejavu-core libfontconfig1, apt libice6 libsm6 libx11-6 libxcursor1, apt libxext6 libxi6 libxrandr2]
+setup: [dotnet restore]
+build: dotnet build --no-restore
+run: dotnet run --project EtherTransfer.UI --no-build
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: EtherTransfer.UI, role: 'Avalonia windows, dialogs and app entry point'}
+  - {path: EtherTransfer.Transfer, role: 'Sender, receiver, protocol framing and path checks'}
+  - {path: EtherTransfer.Network, role: 'UDP discovery, TCP server and Ethernet detection'}
+  - {path: EtherTransfer.Services, role: 'Device list, transfer service and firewall helper'}
+  - {path: EtherTransfer.Core, role: 'Models, settings and network configuration'}
+  - {path: EtherTransfer.Tests, role: Automated tests}
+  - {path: install_linux.sh, role: Linux install script}
+  - {path: website, role: Static project website and documentation}
+customize:
+  - {what: Main window texts and layout, where: EtherTransfer.UI/MainWindow.axaml}
+  - {what: 'Colors, styles and icon shapes', where: EtherTransfer.UI/App.axaml}
+  - {what: Logo and window icon files, where: EtherTransfer.UI/Assets}
+  - {what: Transfer dialog layout and texts, where: EtherTransfer.UI/TransferDialog.axaml}
+  - {what: Protocol message types and fields, where: EtherTransfer.Core/Models/TransferProtocol.cs}
+  - {what: Windows 64-bit installer settings, where: EtherTransfer.iss}
+known_issues: [Transfers use plain TCP with no encryption or peer authentication., The TCP listener accepts connections on all network interfaces.]
+source: https://github.com/divyviradiya2/ethertransfer
+commit: d25f9c988694a1ee44656ec6380931230561de3e
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "83a447dd1ec7e2802afa0d1f0dfcfd4e944a50a17de6ba909e45a19bf3d15e49"}
+copyright: Copyright (c) 2026 EtherTransfer Contributors
+stars: 103
+last_upstream_commit: "2026-08-24"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

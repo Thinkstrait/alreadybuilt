@@ -1,0 +1,69 @@
+schema_version: 1
+id: sagarbiswas-multihat--sharplink-url-allies
+name: SharpLink
+description: Web app that turns long URLs into short links, with custom names and expiry dates.
+category: url-shortener
+keywords: [short link, link shortener, tiny url, expiring link, redirect]
+stack: [python, flask, sqlite, javascript]
+app_type: web
+features:
+  - text: Shortens http and https URLs to a random or chosen alias
+    evidence: [app.py]
+  - text: Optional expiry date; expired links show a 410 page
+    evidence: [app.py]
+  - text: Redirects short links; unknown ones show a 404 page
+    evidence: [app.py]
+  - text: Optional TinyURL link to the same destination
+    evidence: [app.py]
+  - text: Copy buttons for the created links
+    evidence: [static/js/app.js]
+  - text: JSON API to create links, rate limited by IP
+    evidence: [app.py]
+not_included: [User accounts, 'Listing, editing or deleting links', Click statistics view, QR codes, Malicious URL blocking]
+good_for: A small self-hosted shortener, or a base to add accounts and statistics to
+not_for: Teams that must manage links, or a public service that needs abuse controls
+data_model: [links]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 7, loc: 855, tokens: 10076}
+requires: [python 3.11]
+setup: [python -m venv .venv, ".venv/bin/pip install -r requirements.txt -r requirements-dev.txt"]
+build: null
+run: ".venv/bin/flask --app app run --host=0.0.0.0 --port=5000"
+test: ".venv/bin/python -m pytest -q"
+port: 5000
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: app.py, role: 'Flask routes, validation, SQLite storage and rate limits'}
+  - {path: templates/index.html, role: Main page with the form and result panel}
+  - {path: templates/expired.html, role: Page for expired links}
+  - {path: templates/not_found.html, role: Page for unknown aliases}
+  - {path: static/js/app.js, role: 'Form submission, result display and copying'}
+  - {path: static/css/styles.css, role: Styles for the pages}
+  - {path: tests/test_app.py, role: Pytest tests for the API and redirects}
+  - {path: data/url_store.json, role: Old-format links imported on first run}
+customize:
+  - {what: 'Title, headline and page texts of the main page', where: templates/index.html}
+  - {what: Colors and layout, where: static/css/styles.css}
+  - {what: 'Alias length, URL length and reserved aliases', where: app.py}
+  - {what: Rate limits, where: app.py}
+  - {what: Database table and queries, where: app.py}
+  - {what: Site icon, where: static/favicon.svg}
+known_issues: ['Expiry picked in the browser is read as UTC, so it shifts by the user''s time zone offset', 'Buttons on the 404 and expired pages point to /templates/index.html, which is not served', 'Redirects and home page are limited per IP to 60 an hour and 200 a day; behind a proxy, visitors can share it', Anyone who can reach the site can create links, Links in data/url_store.json are imported into an empty database on start, README cites a .env.example that is missing]
+source: https://github.com/SagarBiswas-MultiHAT/SharpLink-URL-Allies
+commit: "00470b14ff01b42fea2a20b643ca6614b8761b0b"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d1f9c7408f9a10b59e8928828906f9a27dc3b90bc19a93833f2faf09426eba3c}
+copyright: Copyright (c) 2024 Sagar Biswas
+stars: 30
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

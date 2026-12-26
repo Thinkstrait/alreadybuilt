@@ -1,0 +1,63 @@
+schema_version: 1
+id: nuung--auto-lotto-gitaction
+name: auto-lotto-gitaction
+description: Buys Korean Lotto 6/45 tickets on dhlottery.co.kr and reports the results to Slack.
+category: cli-utility
+keywords: [lotto, lottery, auto purchase, winning numbers, lottery bot, korean lottery]
+stack: [python, playwright, beautifulsoup]
+app_type: bot
+features:
+  - text: Buys a set number of auto-pick Lotto 6/45 tickets with a headless browser
+    evidence: [buy_lotto.py]
+  - text: Skips buying and sends a Slack top-up button if the deposit is too low
+    evidence: [buy_lotto.py]
+  - text: Sends the purchase confirmation and ticket numbers to Slack
+    evidence: [buy_lotto.py]
+  - text: Sends the draw result and marks matching numbers on tickets bought that day
+    evidence: [check_result.py]
+  - text: GitHub Actions workflows run the purchase and result check scripts
+    evidence: [".github/workflows/action.yml", ".github/workflows/action-result.yml"]
+not_included: [Choosing your own ticket numbers, Web or graphical interface, Automatic deposit top-up, Saved purchase or result history, Multiple lottery accounts in one run]
+good_for: A Korean lottery player who wants tickets bought automatically and results sent to Slack.
+not_for: Players of lotteries other than Korean Lotto 6/45, or people who want to pick numbers.
+data_model: []
+auth: [none]
+external_services: [dhlottery.co.kr account with deposit, Slack bot]
+backing_services: []
+ui_languages: [ko]
+size: {files: 2, loc: 319, tokens: 5023}
+requires: [python 3.9]
+setup: [pip install selenium requests twython pillow gspread beautifulsoup4 lxml pytz google-api-python-client oauth2client playwright]
+build: python -m py_compile buy_lotto.py check_result.py
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: buy_lotto.py, role: 'Login, balance check, ticket purchase and Slack messages'}
+  - {path: check_result.py, role: 'Draw result parsing, number matching and Slack message'}
+  - {path: ".github/workflows/action.yml", role: Workflow for the purchase script}
+  - {path: ".github/workflows/action-result.yml", role: Workflow for the result check script}
+  - {path: requirements.txt, role: Pinned Python packages}
+customize:
+  - {what: Purchase run time and arguments, where: ".github/workflows/action.yml"}
+  - {what: Result check run time and arguments, where: ".github/workflows/action-result.yml"}
+  - {what: 'Purchase steps, page selectors and ticket price check', where: buy_lotto.py}
+  - {what: Purchase and low-balance Slack message texts, where: buy_lotto.py}
+  - {what: Number matching and result message format, where: check_result.py}
+known_issues: [The bonus number is marked like a regular winning number, Only the first order in the day's purchase list is read, 'Script arguments in order: ID, password, Slack token, channel, ticket count (purchase only)', 'Relies on the lottery site''s page layout, so site changes can break it', "3 pinned packages have critical vulnerabilities"]
+source: https://github.com/Nuung/auto-lotto-gitaction
+commit: a489fca409199415399970774196fce4ec3b957f
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "3c78d041759286ac9ebf2b1ba3c08f36e0bc75d78254b7dc64476516c15f3405"}
+copyright: Copyright (c) 2023 HyeonWoo Jeong
+stars: 20
+last_upstream_commit: "2025-01-14"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 8, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

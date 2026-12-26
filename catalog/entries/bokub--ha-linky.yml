@@ -1,0 +1,74 @@
+schema_version: 1
+id: bokub--ha-linky
+name: HA Linky
+description: Imports French Linky smart meter data and electricity costs into Home Assistant energy dashboards.
+category: home-automation
+keywords: [linky, enedis, electricity, smart meter, energy, solar, power bill, france]
+stack: [typescript, nodejs, docker]
+app_type: other
+features:
+  - text: Imports up to a year of past data from Conso API for a new meter
+    evidence: [src/linky.ts, src/index.ts]
+  - text: Writes hourly statistics to Home Assistant
+    evidence: [src/ha.ts, src/format.ts]
+  - text: Schedules two syncs each morning
+    evidence: [src/index.ts]
+  - text: Handles several meters, for consumption or production
+    evidence: [src/config.ts]
+  - text: Imports history from an Enedis CSV export
+    evidence: [src/history.ts]
+  - text: Computes costs from kWh prices filtered by time, weekday and date
+    evidence: [src/cost.ts]
+  - text: Uses a Home Assistant entity for variable prices
+    evidence: [src/cost.ts, src/ha.ts]
+  - text: Reset action deletes a meter's statistics
+    evidence: [src/ha.ts, src/index.ts]
+not_included: [Own web interface or charts, Real-time power readings, Gas meters, Subscription fees in cost calculation]
+good_for: Home Assistant users in France who want Linky data in the energy dashboard
+not_for: Homes without Home Assistant or a Linky meter
+data_model: [StatisticDataPoint]
+auth: [api-key]
+external_services: [Conso API, Enedis account]
+backing_services: []
+ui_languages: [en]
+size: {files: 14, loc: 1501, tokens: 21432}
+requires: [node 20]
+setup: [npm ci --ignore-scripts]
+build: npm run build
+run: null
+test: npm test
+port: null
+open: null
+env_required: [TZ]
+config_files: []
+structure:
+  - {path: src/index.ts, role: 'Startup, first import, sync and schedule'}
+  - {path: src/linky.ts, role: Fetches meter data from Conso API}
+  - {path: src/ha.ts, role: Home Assistant websocket client}
+  - {path: src/config.ts, role: Reads and checks user options}
+  - {path: src/cost.ts, role: Cost calculation}
+  - {path: src/format.ts, role: Data conversion and hourly grouping}
+  - {path: src/history.ts, role: CSV history import}
+  - {path: config.yaml, role: Home Assistant app manifest}
+  - {path: standalone.Dockerfile, role: Image for running without the Home Assistant Supervisor}
+customize:
+  - {what: App manifest and default options, where: config.yaml}
+  - {what: Sync schedule, where: src/index.ts}
+  - {what: Cost rules and price unit conversion, where: src/cost.ts}
+  - {what: 'Statistic ids, labels and units', where: src/ha.ts}
+  - {what: CSV file name pattern and folder, where: src/history.ts}
+  - {what: History depth and data fetching, where: src/linky.ts}
+known_issues: ['Standalone use needs /data/options.json, WS_URL and a Home Assistant token in SUPERVISOR_TOKEN', 'For days older than a week, the API import fetches daily totals only', A price of 0 is rejected as missing, Prices in cents per MWh are converted wrongly, 'With a price entity, a sync that gets no new data fails', "1 package has a critical vulnerability"]
+source: https://github.com/bokub/ha-linky
+commit: "02c20a595cd6c315d55d4a59b6e5ca4a14dc6180"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "720a3c228bb02ab405f51c7894ae815cc9300197f32fe83492459e5004172211"}
+copyright: Copyright (c) 2023 Boris K
+stars: 572
+last_upstream_commit: "2026-12-21"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,73 @@
+schema_version: 1
+id: agorafoundation--agora
+name: Agora
+description: Web app for students and researchers to organize notes in workspaces and topics and share them.
+category: notes
+keywords: [notes, research, study, students, education, documents, knowledge base]
+stack: [javascript, nodejs, express, postgresql, ejs]
+app_type: web
+features:
+  - text: Workspaces that group topics
+    evidence: [server/controller/apis/workspaceController.js]
+  - text: Editor for notes
+    evidence: [client/agora/public/js/editorManager.js]
+  - text: Share workspaces with other users
+    evidence: [server/controller/apis/sharedEntityController.js]
+  - text: Friend requests and list
+    evidence: [server/controller/apis/friendController.js]
+  - text: Tags on workspaces
+    evidence: [server/controller/apis/tagController.js]
+  - text: AI suggestion and avatar code whose OpenAI calls fail as written
+    evidence: [server/controller/apis/aiController.js]
+  - text: Email sign-in and password reset
+    evidence: [server/controller/authController.js]
+not_included: [Real-time co-editing, A separate course entity, Admin panel]
+good_for: Self-hosted research notes
+not_for: Graded courses
+data_model: [users, workspaces, topics, resources, tags, shared_entities, friendships]
+auth: [email-password, oauth]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 208, loc: 28383, tokens: 458260}
+requires: [node 20, apt postgresql-client]
+setup: [cp .env.example .env, npm install, chmod 600 .pgpass, psql -h localhost -U app -d app -f server/db/createDatabase.sql]
+build: null
+run: npm start
+test: null
+port: 4200
+open: /
+env_required: [PGPASSFILE]
+config_files:
+  - {path: ".pgpass", purpose: Database passwords for psql while the schema script switches from the admin user to the agora user.}
+structure:
+  - {path: server/agora.js, role: 'Express entry point, security headers, route mounting'}
+  - {path: server/routes, role: Page and API routes}
+  - {path: server/controller, role: Request handlers}
+  - {path: server/service, role: Business logic and data access}
+  - {path: server/db/createDatabase.sql, role: Database schema and seed data}
+  - {path: client/agora/views, role: EJS pages}
+  - {path: client/agora/public/js, role: Browser code for dashboard and editor}
+  - {path: server/agoraApi.yaml, role: API description served at /api-docs}
+customize:
+  - {what: Landing page text, where: client/agora/views/index.ejs}
+  - {what: Colors and theme, where: client/agora/public/css/agora-theme.css}
+  - {what: Side menu links and logo, where: client/agora/views/dashboard/side-menu/side-menu.ejs}
+  - {what: 'Database, email, AI and Stripe settings (copy to .env)', where: ".env.example"}
+  - {what: Database setup script, where: server/db/createDatabase.sql}
+  - {what: AI prompts and model calls, where: server/controller/apis/aiController.js}
+  - {what: Content security policy and CORS, where: server/agora.js}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', createDatabase.sql drops an existing agora database, 'GITHUB_TOGGLE=true fails: controller/ghApi is missing', Pages load scripts and styles from CDNs, 'Stripe checkout is broken: it cannot be started, as its /api/stripe paths are not mounted']
+source: https://github.com/agorafoundation/agora
+commit: "90f7f9c217cf1d5dc9d27f5695cd65b61a4c4759"
+main_language: javascript
+license: BSD-3-Clause
+license_files:
+  - {path: LICENSE, sha256: "44183984e995fd4170d9fe742d99c55a19578a27dd5bcca45551959a2ffc7258"}
+copyright: Copyright (c) 2021-2024, Brian Gormanly
+stars: 97
+last_upstream_commit: "2025-07-22"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

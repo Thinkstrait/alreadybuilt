@@ -1,0 +1,77 @@
+schema_version: 1
+id: duckbugio--flock
+name: Flock
+description: Chat bot for Telegram, VK and LO that runs AI coding agents on your server for allowed users.
+category: discord-telegram-bot
+keywords: [ai coding bot, chat bot, code assistant, pull request, dev team, telegram]
+stack: [go, docker]
+app_type: bot
+features:
+  - text: Separate workspace for each chat
+    evidence: [core/workspace/workspace.go]
+  - text: Claude, Codex or answer-only OpenAI-compatible backend
+    evidence: [internal/airunner/backend.go]
+  - text: Planner, coder, tester, reviewer and arbiter agents
+    evidence: [adapters/telegram/Dockerfile]
+  - text: Scheduled recurring prompts via /schedule
+    evidence: [core/schedule/manager.go]
+  - text: /goal criterion rechecked by a separate evaluator run
+    evidence: [core/goal/goal.go]
+  - text: Reruns repository checks after a run and returns failures
+    evidence: [core/verify/verify.go]
+  - text: CI status watch with optional auto-merge (not in VK)
+    evidence: [core/ciwatch/ciwatch.go]
+  - text: Telegram secretary replies, automatic or after approval
+    evidence: [cmd/flock-telegram/secretary.go]
+  - text: Voice message transcription
+    evidence: [core/voice/voice.go]
+not_included: [Web interface, Discord or Slack bots, Online payments]
+good_for: Developers who drive coding agents from chat on their own server
+not_for: Public or untrusted users, since agents run shell commands and edit files
+data_model: [session, cost, schedule, goal]
+auth: [other]
+external_services: ['Telegram, VK or LO bot account', 'Claude, Codex or compatible AI']
+backing_services: []
+ui_languages: [en]
+size: {files: 205, loc: 43520, tokens: 621920}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o bin/ ./cmd/...
+run: null
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/flock-telegram/main.go, role: Telegram bot entry point and wiring}
+  - {path: cmd/duck-vk/main.go, role: VK bot entry point}
+  - {path: cmd/flock-lo/main.go, role: LO bot entry point}
+  - {path: adapters, role: 'Platform transports, Dockerfiles and env examples'}
+  - {path: core/chat, role: Shared conversation and run handling}
+  - {path: core/agents, role: Subagent prompts}
+  - {path: core/schedule, role: Cron jobs and their store}
+  - {path: internal/config/config.go, role: Settings read from environment variables}
+  - {path: internal/airunner/backend.go, role: AI provider selection}
+customize:
+  - {what: 'Tokens, allowed users and model (copy to .env)', where: adapters/telegram/.env.example}
+  - {what: Dev team workflow instructions, where: core/CLAUDE.workspace.md.tmpl}
+  - {what: Assistant role instructions, where: core/CLAUDE.assistant.md.tmpl}
+  - {what: 'Planner, coder, tester and reviewer prompts', where: core/agents}
+  - {what: Telegram help and welcome texts, where: adapters/telegram/commands.go}
+  - {what: Default limits and feature switches, where: internal/config/config.go}
+  - {what: AI providers, where: internal/airunner/backend.go}
+known_issues: [Claude and Codex backends need their CLI installed., One git token serves the whole deployment.]
+source: https://github.com/duckbugio/flock
+commit: ffd5c4715a3134bec5df024adcf95c3c5f4d83fe
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "27c9bdc7a76f4b9a32eb02f8045a9c91b5e450bbd94f442f1613425517c4252d"}
+copyright: Copyright (c) 2026 DuckBug (https://github.com/duckbugio)
+stars: 454
+last_upstream_commit: "2026-10-15"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

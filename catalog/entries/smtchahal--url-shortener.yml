@@ -1,0 +1,68 @@
+schema_version: 1
+id: smtchahal--url-shortener
+name: URL Shortener
+description: Turns long URLs into short links with click counts, for any site visitor.
+category: url-shortener
+keywords: [short link, link shortener, tiny url, custom alias, click counter]
+stack: [python, django, postgresql, bootstrap]
+app_type: web
+features:
+  - text: Shorten a URL with an optional custom alias
+    evidence: [url_shortener/views.py, url_shortener/forms.py]
+  - text: Random 7-letter alias if none is given or the chosen one is taken
+    evidence: [url_shortener/misc.py, url_shortener/views.py]
+  - text: Redirects ignore alias case, count clicks and append any extra path
+    evidence: [url_shortener/views.py, url_shortener/urls.py]
+  - text: Preview page, at the short link plus +, shows the destination
+    evidence: [url_shortener/views.py]
+  - text: Public paged list of links with creation time and click count
+    evidence: [url_shortener/views.py, templates/url_shortener/analytics.html]
+not_included: [User accounts and login, Editing or deleting links, Link expiry, JSON API, Rate limiting or CAPTCHA, 'Referrer, location or device statistics', QR codes]
+good_for: A simple open link shortener for a small group, or a small Django base to extend.
+not_for: Private links, or a public service that needs abuse controls.
+data_model: [Link]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 30, loc: 10254, tokens: 106833}
+requires: [python 3.14]
+setup: [pip install -r requirements.txt, python manage.py migrate]
+build: null
+run: python manage.py runserver 0.0.0.0:8000
+test: python manage.py test
+port: 8000
+open: /
+env_required: [SECRET_KEY, DEBUG, ALLOWED_HOSTS, DATABASE_URL]
+config_files: []
+structure:
+  - {path: url_shortener/views.py, role: 'Create, preview, redirect and analytics views'}
+  - {path: url_shortener/models.py, role: Link model and display helpers}
+  - {path: url_shortener/forms.py, role: 'Form for long URL and alias, with validation'}
+  - {path: url_shortener/urls.py, role: 'Routes for short links, preview and analytics'}
+  - {path: url_shortener/misc.py, role: Alias generation and short URL building}
+  - {path: templates/url_shortener, role: HTML pages and shared layout}
+  - {path: settings/__init__.py, role: Django settings read from environment variables}
+  - {path: url_shortener/tests.py, role: 'Tests for views, form, model and helpers'}
+  - {path: docker-compose.yml, role: Web app and PostgreSQL containers}
+customize:
+  - {what: 'Site name, header text and footer credit', where: templates/url_shortener/base.html}
+  - {what: Page styles, where: static/url_shortener/main.css}
+  - {what: Generated alias length and alphabet, where: url_shortener/misc.py}
+  - {what: 'Form labels, help texts and alias rules', where: url_shortener/forms.py}
+  - {what: 'Redirect type, analytics access and page size', where: url_shortener/views.py}
+  - {what: 'Database URL and hosts, set in a copy named .env', where: ".env.example"}
+known_issues: [The analytics page is open to everyone and shows where each link leads., 'When the link count is a multiple of 10, the last analytics page lists all links.', 'Redirects are permanent (301), so browsers may cache them and repeat clicks go uncounted.', The Docker entrypoint exits unless the key is mounted at /run/secrets/secret_key.]
+source: https://github.com/smtchahal/url-shortener
+commit: "62a4f307a4c877d3b14c6e4d3924ef8f8ce75a6c"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9329827b5a0939d90510c9aa5de05a7e7820b18b88613c8e7969629491c5be93"}
+copyright: Copyright (c) 2016-2026 Sumit Chahal ("smtchahal")
+stars: 35
+last_upstream_commit: "2026-12-13"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

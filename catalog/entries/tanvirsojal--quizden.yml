@@ -1,0 +1,69 @@
+schema_version: 1
+id: tanvirsojal--quizden
+name: QuizDen
+description: Users build multiple-choice quizzes, share a quiz code and take quizzes for a score.
+category: quiz
+keywords: [quiz, quiz maker, test, trivia, exam, education, classroom, assessment]
+stack: [javascript, react, express, nodejs, mongodb]
+app_type: web
+features:
+  - text: Sign up and log in with email and password
+    evidence: [app/controller/AuthController.js]
+  - text: Build quizzes with multiple-choice questions, each with one correct answer
+    evidence: [client/src/components/QuizBuilder/QuizBuilder.jsx]
+  - text: Find a quiz by its code and take it
+    evidence: [client/src/components/QuizTaker/QuizFetcher.jsx]
+  - text: Server scores submitted answers and returns the number solved
+    evidence: [app/controller/QuizController.js]
+  - text: Dashboard lists own quizzes with codes, participant and perfect-score counts
+    evidence: [client/src/components/Dashboard/Dashboard.jsx]
+not_included: [Editing or deleting quizzes, Quiz time limits, Password reset, Per-participant result list, Question types other than single choice]
+good_for: A small base for sharing simple quizzes by code among registered users.
+not_for: Graded exams where cheating matters.
+data_model: [User, Quizzer, Quiz]
+auth: [email-password]
+external_services: []
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 52, loc: 3221, tokens: 35033}
+requires: [node 22]
+setup: [cp .env.sample .env, npm install --include=dev, npm install --prefix client --include=dev]
+build: npm run build --prefix client
+run: node app.js
+test: null
+port: 5050
+open: /
+env_required: [NODE_ENV, CI]
+config_files: []
+structure:
+  - {path: app.js, role: Server entry; serves the API and the built client}
+  - {path: app/router, role: 'API routes for auth, quizzes and quizzer profiles'}
+  - {path: app/controller, role: 'Login, quiz, scoring and statistics logic'}
+  - {path: app/model, role: Database schemas}
+  - {path: database/DBConnection.js, role: MongoDB connection}
+  - {path: client/src/App.jsx, role: Page routes and shared state}
+  - {path: client/src/components, role: 'Screens: auth, dashboard, quiz builder and taker'}
+  - {path: client/src/service, role: HTTP calls to the API}
+customize:
+  - {what: App name in the header, where: client/src/components/Layout/Logo.jsx}
+  - {what: Logo image, where: client/src/assets/Logo.svg}
+  - {what: Landing page headline and text, where: client/src/components/Landing/Landing.jsx}
+  - {what: Colors and styles, where: client/src/App.css}
+  - {what: Browser tab title, where: client/public/index.html}
+  - {what: Scoring rules, where: app/controller/QuizController.js}
+  - {what: 'Dashboard tool buttons, including disabled Pro ones', where: client/src/components/Dashboard/Tools.jsx}
+  - {what: Database address and token secret (copy to .env), where: ".env.sample"}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., Signing up with a used email or invalid data crashes the server, 'Logged-in users can read quiz answers and others'' emails via the API, and act as another user ID', Quiz created date shows server start time, Failed quiz submit shows no message; unset answers default to option 1, 'API_URI must be /api/v1; client dev proxy uses port 5000, sample env 5050', Login tokens never expire, "4 packages have critical vulnerabilities"]
+source: https://github.com/TanvirSojal/QuizDen
+commit: "1d6a3cc4febd7a4f60fa4e2a1fa12bb4c721ad00"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "487517bb5877bbf1b0fd29e096293cc46f698ed58627a7d501aad70f56337c0d"}
+copyright: Copyright (c) 2021 Tanvir Ahmed Sojal
+stars: 28
+last_upstream_commit: "2025-07-14"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 11, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,71 @@
+schema_version: 1
+id: brianrisk--synthblast-threejs-game
+name: SYNTH BLAST
+description: "3D tank shooter for browser players who clear levels by driving over pads while fighting enemies."
+category: game
+keywords: [tank game, shooter, arcade, retro, synthwave, neon, "3d game"]
+stack: [javascript, threejs, pixijs, vite]
+app_type: game
+features:
+  - text: First-person driving and shooting against enemies that steer toward the player
+    evidence: [js/classes/Enemy.js, js/classes/Gun.js]
+  - text: Levels are cleared by driving over yellow pads; arenas grow and every 7th level is zombie mode
+    evidence: [js/classes/Level.js]
+  - text: Buildings block movement and shrink when shot
+    evidence: [js/classes/Building.js, js/classes/Level.js]
+  - text: Destroyed enemies drop ammo, and collectable shields absorb damage
+    evidence: [js/classes/Level.js]
+  - text: Flip pads or Shift switch between first-person and overhead view
+    evidence: [js/classes/Hero.js]
+  - text: Keyboard controls, plus an on-screen direction pad and fire button on touch devices
+    evidence: [js/classes/ui/LevelScreen.js]
+  - text: Status bars show armor, shield, ammo and pad progress
+    evidence: [js/classes/ui/LevelScreen.js]
+not_included: [Saved progress, High scores or leaderboard, Multiplayer, Pause, Upgrades or shop, Gamepad support]
+good_for: A starting point for a single-player 3D arcade or shooting game in the browser.
+not_for: Multiplayer games or games that need accounts or saved scores.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 25, loc: 2642, tokens: 36710}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev -- --host 0.0.0.0 --port 5173
+test: null
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Entry page: startup, main loop, sounds and input listeners'}
+  - {path: js/classes/Level.js, role: 'Level generation, scene, collisions and pickups'}
+  - {path: js/classes/Hero.js, role: 'Player movement, health, ammo and camera'}
+  - {path: js/classes/Enemy.js, role: Enemy movement and destruction}
+  - {path: js/classes/ui, role: 'Menu, status bars and touch controls'}
+  - {path: js/classes/powerups, role: Pads and shield pickups}
+  - {path: assets, role: 'Sounds, images and fonts'}
+customize:
+  - {what: 'Level layout, spawn rates and fog colors', where: js/classes/Level.js}
+  - {what: 'Player speed, health, shield and ammo limits', where: js/classes/Hero.js}
+  - {what: 'Enemy shape, color and speed', where: js/classes/Enemy.js}
+  - {what: Menu buttons and source code link, where: js/classes/ui/MenuScreen.js}
+  - {what: 'Instructions, level and game over texts', where: js/classes/ui/LevelScreen.js}
+  - {what: Which sound and music files play, where: index.html}
+  - {what: Title banner image shown in the scene, where: assets/img/synthblast.png}
+known_issues: [Pressing I during play gives unlimited ammo, A frame rate counter is shown on screen to players, 'The build does not copy sounds, music, floor and sky images or the drone model into dist', 'Unused fonts in assets/fonts, including pokemon.ttf, have no license files']
+source: https://github.com/brianrisk/SYNTHBLAST-threejs-game
+commit: "69259d57f9bb4f18e8b903cc83a1642cd3e1c69b"
+main_language: javascript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "6227cc82da338c80f7c0303b9d5e8a45f7fe06d73e4771ae4e1592835e755192"}
+copyright: Copyright 2022 Brian Risk
+stars: 142
+last_upstream_commit: "2026-11-30"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

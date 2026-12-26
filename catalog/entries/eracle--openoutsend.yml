@@ -1,0 +1,74 @@
+schema_version: 1
+id: eracle--openoutsend
+name: OpenOutSend
+description: Command-line tool that emails B2B leads in timed sequences from your own mailbox.
+category: newsletter
+keywords: [cold email, sales, outreach, follow-up, leads, email sequence]
+stack: [python, django, pydantic-ai, sqlite]
+app_type: cli
+features:
+  - text: Imports leads as JSON Lines on stdin without duplicating on re-run
+    evidence: [openoutsend/leads/ingest.py]
+  - text: Sends timed email sequences defined by folders of step files
+    evidence: [openoutsend/core/sequences.py]
+  - text: Writes emails with an LLM from the lead profile and history
+    evidence: [openoutsend/core/agents/outreach.py]
+  - text: Optionally answers replies with the LLM
+    evidence: [openoutsend/send_pass.py]
+  - text: Suppresses opted-out and undeliverable addresses
+    evidence: [openoutsend/leads/suppression.py]
+  - text: Daily caps, send spacing, sending hours and optional warmup
+    evidence: [openoutsend/planner.py, openoutsend/emails/warmth.py]
+  - text: Sends through SMTP or Resend
+    evidence: [openoutsend/emails/sender.py]
+  - text: A calling AI agent can write the drafts instead
+    evidence: [openoutsend/send_pass.py]
+not_included: [Web interface, Lead finding or scraping, Open and click tracking]
+good_for: Developers or AI agents running self-hosted cold outreach from a terminal or cron
+not_for: People who want a dashboard, or mail without a project footer
+data_model: [Lead, Deal, Mailbox, Thread, Message, Contact, Suppression]
+auth: [none]
+external_services: [LLM API, SMTP/IMAP mailbox or Resend]
+backing_services: []
+ui_languages: [en]
+size: {files: 145, loc: 18960, tokens: 381289}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[dev]\""]
+build: null
+run: ".venv/bin/outsend --help"
+test: ".venv/bin/pytest"
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: openoutsend/__main__.py, role: Command-line entry and commands}
+  - {path: openoutsend/send_pass.py, role: 'One pass: read mail, answer, send due steps'}
+  - {path: openoutsend/planner.py, role: Chooses due sends and mailboxes}
+  - {path: openoutsend/leads, role: 'Lead and deal models, ingest, lifecycle, suppression'}
+  - {path: openoutsend/emails, role: 'Mailboxes, transports, reply reading, warmup'}
+  - {path: openoutsend/core, role: 'Config, LLM access, sequences, prompts'}
+  - {path: openoutsend/machines, role: Building blocks for email state machines}
+  - {path: openoutsend/tests, role: Test suite}
+customize:
+  - {what: First email prompt, where: openoutsend/sequences/cold/0-opener.prompt.j2}
+  - {what: Writing rules given to the model, where: openoutsend/core/templates/prompts/frame.j2}
+  - {what: Opening-line styles, where: openoutsend/prompt_lines}
+  - {what: Email footer and opt-out text, where: openoutsend/emails/sender.py}
+  - {what: Sending limits and warmup numbers, where: openoutsend/core/conf.py}
+  - {what: Settings read from OUTSEND_ variables, where: openoutsend/core/config.py}
+  - {what: Data folder and database, where: openoutsend/defaults.py}
+known_issues: [Every email ends with 'Sent with OpenOutreach'; no setting removes it, 'Needs OUTSEND_PRODUCT_DOCS, CAMPAIGN_TARGET; model unless --agent-draft; name, mailbox until stored', Resend mode rejects leads without unsubscribe_url]
+source: https://github.com/eracle/OpenOutSend
+commit: "5baed063bf1aed49b46037c32511362e1c3d264f"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: null
+stars: 25
+last_upstream_commit: "2026-12-15"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

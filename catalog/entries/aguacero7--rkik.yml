@@ -1,0 +1,75 @@
+schema_version: 1
+id: aguacero7--rkik
+name: rkik
+description: Command-line tool for system administrators that queries NTP and NTS time servers and reports clock offset and delay.
+category: cli-utility
+keywords: [time server, clock offset, clock drift, clock sync, time check, monitoring, sysadmin]
+stack: [rust, tokio, clap]
+app_type: cli
+features:
+  - text: Queries NTP servers for offset, delay and stratum
+    evidence: [src/services/query.rs]
+  - text: NTS-authenticated queries with key exchange and certificate data
+    evidence: [src/adapters/nts_client.rs]
+  - text: Compares several servers concurrently
+    evidence: [src/services/compare.rs]
+  - text: Repeats probes and reports offset statistics
+    evidence: [src/bin/rkik/legacy.rs, src/stats.rs]
+  - text: Text, JSON and CSV output
+    evidence: [src/fmt/json.rs, src/fmt/csv.rs]
+  - text: Nagios/Centreon plugin output with offset thresholds
+    evidence: [src/bin/rkik/legacy.rs]
+  - text: One-shot system clock sync with dry run, on Unix
+    evidence: [src/sync/mod.rs]
+  - text: Saved defaults and argument presets
+    evidence: [src/bin/rkik/config_store.rs]
+not_included: [Background daemon for continuous sync, PTP (IEEE 1588), Serving time to clients, Graphical or web interface, Measurement history storage, Prometheus metrics]
+good_for: Checking NTP or NTS servers by hand or from a monitoring system
+not_for: Keeping a clock continuously synchronized
+data_model: [Defaults, PresetRecord]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 24, loc: 3739, tokens: 48215}
+requires: [rust 1]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked
+run: target/release/rkik --help
+test: cargo test --locked
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/bin/rkik.rs, role: 'Entry point, subcommands, config and preset commands'}
+  - {path: src/bin/rkik/legacy.rs, role: 'Flags, probe loop, plugin output and exit codes'}
+  - {path: src/bin/rkik/config_store.rs, role: TOML file with defaults and presets}
+  - {path: src/services, role: Single query and comparison logic}
+  - {path: src/adapters, role: 'NTP client, NTS client and DNS resolver'}
+  - {path: src/fmt, role: 'Text, JSON and CSV formatters'}
+  - {path: src/sync/mod.rs, role: Sets the system clock}
+  - {path: src/lib.rs, role: Library exports used by the command-line program}
+  - {path: tests, role: 'CLI, integration and NTS tests'}
+customize:
+  - {what: Text output layout and wording, where: src/fmt/text.rs}
+  - {what: JSON output fields, where: src/fmt/json.rs}
+  - {what: CSV columns, where: src/fmt/csv.rs}
+  - {what: Plugin status line and threshold rules, where: src/bin/rkik/legacy.rs}
+  - {what: 'Subcommands, their options and help text', where: src/bin/rkik.rs}
+  - {what: Config file location and format, where: src/bin/rkik/config_store.rs}
+  - {what: 'Package name, version and build features', where: Cargo.toml}
+known_issues: [A comparison fails entirely if one server fails, Commands without a subcommand ignore saved defaults, Short JSON output omits offset and delay, Setting the clock needs root or CAP_SYS_TIME, The sync subcommand has no NTS option, Needs network access to the time servers]
+source: https://github.com/aguacero7/rkik
+commit: "1393be1e01c777cbae76be35d05399f0f0434605"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "75e2b5f9f433cb7ec34e83af35cdcec4dd1f5608dcc258fbb0e8c4ebf2b48ff0"}
+copyright: Copyright (c) 2025 Aguacero 🌧️
+stars: 60
+last_upstream_commit: "2026-11-09"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,71 @@
+schema_version: 1
+id: goncalopolido--linky
+name: Linky
+description: URL shortener web page with optional custom codes, for hosting your own links.
+category: url-shortener
+keywords: [url shortener, short link, link shortening, custom alias, redirect, share links, vanity url]
+stack: [javascript, nodejs, express, sqlite]
+app_type: web
+features:
+  - text: Shortens http and https links to a random code, 5 characters at first
+    evidence: [server/routes.js, server/shortener.js]
+  - text: Optional custom short code, rejected if already taken
+    evidence: [server/routes.js]
+  - text: Returns the existing code for a repeated URL when no custom code is given
+    evidence: [server/routes.js, server/storage.js]
+  - text: Redirects a short code to its original URL, with a 404 page for unknown ones
+    evidence: [server/server.js]
+  - text: Copy button for the new short link
+    evidence: [public/src/js/script.js]
+  - text: Light and dark theme that follows the system, with a toggle
+    evidence: [public/src/js/script.js, public/src/css/style.css]
+  - text: JSON endpoint to create short links
+    evidence: [server/routes.js]
+not_included: [User accounts, Click statistics, Link expiry, 'Listing, editing or deleting links', Rate limiting or blocking of abusive URLs, QR codes]
+good_for: A small self-hosted shortener served over HTTPS, or a simple base to extend.
+not_for: Public services open to strangers, or teams that need accounts and statistics.
+data_model: [urls]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 8, loc: 769, tokens: 8303}
+requires: [node 20]
+setup: [npm ci]
+build: null
+run: npm start
+test: null
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server/server.js, role: 'Express setup, static files and short code redirect'}
+  - {path: server/routes.js, role: API route that validates and creates short links}
+  - {path: server/storage.js, role: SQLite table and queries}
+  - {path: server/shortener.js, role: Random short code generator}
+  - {path: public/index.html, role: Main page with the form}
+  - {path: public/src/js/script.js, role: 'Form submit, copy button and theme toggle'}
+  - {path: public/src/css/style.css, role: Styles and theme colors}
+  - {path: public/404.html, role: Not found page}
+customize:
+  - {what: 'App name, page texts and GitHub link', where: public/index.html}
+  - {what: Colors and layout, where: public/src/css/style.css}
+  - {what: Short code length and characters, where: server/shortener.js}
+  - {what: Short link address format and URL rules, where: server/routes.js}
+  - {what: Database location and table, where: server/storage.js}
+  - {what: Not found page text, where: public/404.html}
+known_issues: ['Short links are always built with https, so they fail if the server is reached over plain http', 'Anyone can create links through the page or API, with no rate limit', 'README mentions link expiry, but the code has none', "1 package has a critical vulnerability"]
+source: https://github.com/goncalopolido/linky
+commit: ef83f9366178586e684e6983e540d30a40a8b96c
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0fd31a80db00cabfbab6ff9d0631ff6ecbe6fc13ca99c30e3b144f297f2dee77"}
+copyright: Copyright (c) 2025 Gonçalo Alves Polido
+stars: 41
+last_upstream_commit: "2026-07-10"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

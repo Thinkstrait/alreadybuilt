@@ -1,0 +1,75 @@
+schema_version: 1
+id: typetheoryforall--fvjobs
+name: FVjobs
+description: Static job board for formal verification roles, built from YAML files.
+category: job-board
+keywords: [job board, careers, vacancies, hiring, job listings, research jobs, recruiting]
+stack: [python, javascript, html, css]
+app_type: web
+features:
+  - text: Search and filters by kind, proof tool, region, remote and employer size
+    evidence: [site/app.js]
+  - text: Sorting by relevance, date or company, with pagination
+    evidence: [site/app.js, scripts/ranking.py]
+  - text: Static page of open and closed roles built from YAML
+    evidence: [scripts/site.py]
+  - text: RSS feed, JSON export and sitemap
+    evidence: [scripts/site.py]
+  - text: Charts of open roles over time and weekly postings
+    evidence: [scripts/analytics.py]
+  - text: Listing data validation and ID numbering
+    evidence: [scripts/validate.py]
+  - text: Scripts to check whether postings are still up
+    evidence: [scripts/linkcheck.py, scripts/check.py]
+  - text: Report link on open roles that fills in a GitHub issue
+    evidence: [scripts/site.py]
+not_included: [Job submission form on the site, User accounts, Applying through the site, Paid job listings, Email job alerts, Saved jobs]
+good_for: A curated niche job board on GitHub Pages, maintained by editing YAML files through pull requests.
+not_for: Boards where employers post and pay for listings, or candidates apply on the site.
+data_model: [jobs, archive, history]
+auth: [none]
+external_services: [GitHub]
+backing_services: []
+ui_languages: [en]
+size: {files: 15, loc: 2783, tokens: 50132}
+requires: [python 3.12]
+setup: [pip install pyyaml jsonschema]
+build: python3 scripts/site.py
+run: python3 -m http.server -d _site 8000
+test: python3 -m unittest discover -s scripts -p 'test_*.py'
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: data/jobs.yml, role: 'Open roles, the source of the board'}
+  - {path: data/archive.yml, role: Closed roles}
+  - {path: data/schema.json, role: Listing fields and allowed values}
+  - {path: scripts/site.py, role: 'Builds _site: pages, feed, JSON and sitemap'}
+  - {path: site/index.html, role: Main page template}
+  - {path: site/app.js, role: 'Search, filters, sorting and paging in the browser'}
+  - {path: scripts/analytics.py, role: Draws the analytics charts}
+  - {path: scripts/stats.py, role: Rebuilds data/history.csv from git history}
+  - {path: scripts/check.py, role: Checks postings and sweeps employer job boards}
+  - {path: ".github/workflows/pages.yml", role: Builds and deploys to GitHub Pages}
+customize:
+  - {what: 'Main page title, headline, intro and footer', where: site/index.html}
+  - {what: Job listings, where: data/jobs.yml}
+  - {what: Google Analytics ID, where: site/consent.js}
+  - {what: Colors and layout, where: site/style.css}
+  - {what: Regions and place names for the region filter, where: scripts/regions.py}
+  - {what: Employers searched for new roles, where: scripts/watchlist.yml}
+known_issues: ['Ships with the original board''s job listings, over 500 open', The /fv-deep-search skill named on the page is not in the repository, 'Original owner''s Analytics ID, Ko-fi account and site URLs are hardcoded', 'stats.py rebuilds history.csv from git, so a copy without history loses past chart data']
+source: https://github.com/typetheoryforall/FVjobs
+commit: "3f7a0a8c72ce67624dfe41aab954006967b67fe1"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a7b8fced1fc64f378d238fe9d81158b7361e9991ec6d705bd9c867470eccca06}
+copyright: Copyright (c) 2026 typetheoryforall
+stars: 113
+last_upstream_commit: "2026-12-21"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

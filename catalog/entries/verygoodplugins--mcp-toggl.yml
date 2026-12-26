@@ -1,0 +1,73 @@
+schema_version: 1
+id: verygoodplugins--mcp-toggl
+name: MCP Toggl
+description: MCP server that lets AI clients read Toggl Track time data, build reports and start or stop timers.
+category: time-tracking
+keywords: [time tracking, timesheet, timer, work hours, toggl, freelancer, ai assistant]
+stack: [typescript, nodejs]
+app_type: cli
+features:
+  - text: Start and stop a timer and show the running entry
+    evidence: [src/index.ts]
+  - text: List time entries by period or date, with project, client and tag names
+    evidence: [src/index.ts, src/cache-manager.ts]
+  - text: Daily and weekly reports as JSON or text
+    evidence: [src/utils.ts]
+  - text: Total and billable hours per project or workspace
+    evidence: [src/utils.ts]
+  - text: List workspaces, projects and clients, cached in memory
+    evidence: [src/cache-manager.ts]
+  - text: App usage summary from the Toggl Desktop timeline, with optional title redaction
+    evidence: [src/timeline.ts]
+  - text: Retries short rate limits and returns a wait time when Toggl gives one
+    evidence: [src/toggl-api.ts]
+not_included: [Adding past time entries, Creating projects or clients, Charts or a graphical interface, HTTP transport (stdio only)]
+good_for: Asking Claude or another MCP client about your own Toggl Track hours and controlling timers.
+not_for: A standalone or multi-user time tracker. It needs a Toggl Track account and API token.
+data_model: []
+auth: [api-key]
+external_services: [Toggl Track]
+backing_services: []
+ui_languages: [en]
+size: {files: 16, loc: 3401, tokens: 42361}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: node dist/index.js --help
+test: npm test
+port: null
+open: null
+env_required: [TOGGL_API_KEY]
+config_files:
+  - {path: demo-client.mjs, purpose: 'A small MCP client that starts the server, lists its tools and reads the cache statistics without contacting Toggl.'}
+structure:
+  - {path: src/index.ts, role: 'Server entry point, tool definitions and handlers'}
+  - {path: src/toggl-api.ts, role: Toggl API client with retries and paging}
+  - {path: src/cache-manager.ts, role: In-memory cache and adding names to time entries}
+  - {path: src/utils.ts, role: 'Date ranges, grouping, reports and text output'}
+  - {path: src/timeline.ts, role: Filtering and summary of desktop activity}
+  - {path: src/workspace.ts, role: Chooses which workspace a tool uses}
+  - {path: src/types.ts, role: Types for Toggl data and reports}
+  - {path: tests, role: Automated tests}
+  - {path: server.json, role: MCP registry metadata}
+customize:
+  - {what: Add or change tools and their descriptions, where: src/index.ts}
+  - {what: 'Toggl endpoints, retries and paging', where: src/toggl-api.ts}
+  - {what: Report contents and text layout, where: src/utils.ts}
+  - {what: Cache limits logic and names added to entries, where: src/cache-manager.ts}
+  - {what: Activity timeline filtering and title redaction, where: src/timeline.ts}
+  - {what: 'API token and workspace, set in a copy named .env', where: ".env.example"}
+known_issues: ['Failed workspace, project or client fetches return empty lists instead of an error', 'By default, lists over 167 projects, clients or tags are not cached', 'Project totals group by name, so same-named projects merge', 'Build script needs a Unix shell (rm, chmod)', "1 npm package has a critical vulnerability"]
+source: https://github.com/verygoodplugins/mcp-toggl
+commit: "143fa8a9dbefedc07a74aaf47836ca7b4483ed50"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f92328180914707158f652803052485e3b4511280b9691641b8a32c230e59f51}
+copyright: Copyright (c) 2025 Very Good Plugins
+stars: 36
+last_upstream_commit: "2026-11-26"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

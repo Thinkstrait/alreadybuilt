@@ -1,0 +1,69 @@
+schema_version: 1
+id: spacesdrive--luxe
+name: Luxe
+description: Online shop with cart, Stripe checkout, coupons, admin dashboard and an AI shopping chat.
+category: ecommerce
+keywords: [online store, shop, shopping cart, fashion, jewelry, product catalog]
+stack: [javascript, react, nodejs, express, mongodb, redis, hono]
+app_type: web
+features:
+  - text: Product pages and category listings
+    evidence: [frontend/src/pages/ShopPage.jsx, frontend/src/pages/ProductPage.jsx]
+  - text: Saved cart per user
+    evidence: [backend/controllers/cart-controller.js]
+  - text: Stripe checkout with per-user coupons
+    evidence: [backend/controllers/payment-controller.js]
+  - text: AI chat that suggests and compares products
+    evidence: [backend/controllers/chat-controller.js]
+  - text: Admin product editing and featured flag
+    evidence: [frontend/src/pages/AdminPage.jsx]
+  - text: Admin sales and revenue stats
+    evidence: [backend/controllers/analytics-controller.js]
+not_included: [Order history or management, Stripe webhooks, Stock tracking, Shipping address collection]
+good_for: A small shop demo with an AI assistant
+not_for: Real sales without fixing checkout and adding order handling
+data_model: [User, Product, Order, Coupon]
+auth: [email-password]
+external_services: [Stripe, Cloudinary, Groq, Pinecone, NVIDIA]
+backing_services: [mongodb, redis]
+ui_languages: [en]
+size: {files: 139, loc: 11588, tokens: 162120}
+requires: [node 22]
+setup: [npm install, npm install --prefix frontend]
+build: null
+run: npm run dev & npm run dev --prefix frontend -- --port 5173
+test: null
+port: 5173
+open: /
+env_required: [MONGO_DB_URI, REDIS_URL, ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET, STRIPE_SECRET_KEY, GROQ_API_KEY, NVIDIA_API_KEY, PINECONE_API_KEY, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, FRONTEND_URL, BACKEND_URL, NODE_ENV]
+config_files: []
+structure:
+  - {path: backend/server.js, role: Express API entry point used by npm run dev}
+  - {path: backend/controllers, role: Express request logic}
+  - {path: backend/models, role: Mongoose schemas for the Express API}
+  - {path: backend/services, role: 'Chat intent, language model, embeddings and vector search'}
+  - {path: backend/src, role: Hono version of the API for Cloudflare Workers}
+  - {path: frontend/src/pages, role: 'Shop, cart, sign-in and admin screens'}
+  - {path: frontend/src/store, role: 'Auth, cart and product state'}
+  - {path: frontend/src/components, role: 'Navbar, chat widget, product card and UI parts'}
+  - {path: scripts/seed-embeddings.py, role: Script for loading product embeddings}
+customize:
+  - {what: Colors and theme, where: frontend/src/index.css}
+  - {what: Currency and reward coupon rules (Express), where: backend/controllers/payment-controller.js}
+  - {what: Chat assistant prompt (Express), where: backend/services/llm-service.js}
+  - {what: Chat greetings and store replies (Express), where: backend/services/intent-service.js}
+  - {what: Worker URLs and Cloudinary name, where: backend/wrangler.toml}
+known_issues: [The commands were tested with mongodb and redis at 127.0.0.1. Use your own values., Checkout trusts browser-sent prices and issues reward coupons before payment., The cart's shipping fee is never charged. Orders are saved only if the success page loads., 'Express reads backend/.env; backend/src is a second, Worker version of the API.', The admin role must be set in MongoDB., 'Chat is public, with no rate limit.', "4 packages have critical vulnerabilities."]
+source: https://github.com/spacesdrive/luxe
+commit: "7ca6433703f12cb348219cbf6a8075dab39eb5a9"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "629c8ea48dc6cc727488592f72450f5b87f4b524d528c10802cbebc43850dfc0"}
+copyright: Copyright (c) 2026 Ujjwal Kumar Rai
+stars: 44
+last_upstream_commit: "2026-10-14"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 4, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

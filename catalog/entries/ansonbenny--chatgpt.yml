@@ -1,0 +1,67 @@
+schema_version: 1
+id: ansonbenny--chatgpt
+name: ChatGPT
+description: Web app where signed-in users chat with an OpenAI model and save chats.
+category: chatbot-rag
+keywords: [chatbot, ai chat, assistant, chatgpt, q&a]
+stack: [javascript, react, nodejs, express, mongodb]
+app_type: web
+features:
+  - text: Prompts answered by OpenAI, typed out on screen
+    evidence: [server/routes/chat.js]
+  - text: 'Saved chats: reopen or clear all'
+    evidence: [server/helpers/chat.js]
+  - text: Email sign-up with verification and reset
+    evidence: [server/routes/user.js]
+  - text: Google sign-up and login
+    evidence: [server/routes/user.js]
+  - text: Account deletion and dark mode
+    evidence: [client/src/components/menu/menu.jsx]
+not_included: [Earlier messages sent to the model, Streaming replies, Markdown rendering, Rename or delete one chat, Microsoft login (button only), Data export (button only), Paid plans]
+good_for: A starting point for an AI chat site with accounts
+not_for: Production use without security fixes
+data_model: [user, chat, temp]
+auth: [email-password, oauth]
+external_services: [OpenAI API, Google OAuth, Gmail]
+backing_services: [mongodb, smtp]
+ui_languages: [en]
+size: {files: 67, loc: 8630, tokens: 111186}
+requires: [node 20]
+setup: [npm ci --prefix server, npm ci --prefix client]
+build: null
+run: npm start --prefix server & npm run dev --prefix client -- --port 5173
+test: null
+port: 5173
+open: /login
+env_required: [PORT, MONGO_URL, SITE_URL, JWT_PRIVATE_KEY, OPENAI_API_KEY, OPENAI_ORGANIZATION, MAIL_EMAIL, MAIL_SECRET, VITE_CLIENT_ID]
+config_files: []
+structure:
+  - {path: server/app.js, role: Express entry point; also serves a built client from dist}
+  - {path: server/routes, role: Chat and account API endpoints}
+  - {path: server/helpers, role: Database operations for users and chats}
+  - {path: server/mail, role: Email sending and HTML template}
+  - {path: client/src/page, role: 'Chat, login, signup and password reset pages'}
+  - {path: client/src/components, role: 'Sidebar, chat view and sign-in forms'}
+  - {path: client/src/redux, role: 'Client state for user, messages and history'}
+  - {path: client/src/App.jsx, role: Client routes and color mode}
+customize:
+  - {what: 'OpenAI model, API call and reply length', where: server/routes/chat.js}
+  - {what: 'Welcome screen title, example prompts and texts', where: client/src/components/content/new.jsx}
+  - {what: 'Installed app name, colors and icons', where: client/vite.config.js}
+  - {what: Email layout and logo, where: server/mail/template.html}
+  - {what: Mail provider and sender name, where: server/mail/send.js}
+  - {what: Database name, where: server/db/connection.js}
+known_issues: [The commands were tested with mongodb and smtp at 127.0.0.1. Use your own values., 'Model text-davinci-003 is retired, so replies fail', Password reset never checks the secret, History lists only the 10 oldest chats, Regenerate after a reply only replays it, Login sends the password in the URL, 'MAIL_SECRET: a Gmail app password', "4 packages with critical vulnerabilities"]
+source: https://github.com/ansonbenny/ChatGPT
+commit: f932f86967f012d585bf845525e40a6016a076c7
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1ea6ebed584a67aecfaa4205f34119cdee426af4e033ec5527fa034a7c705af2"}
+copyright: Copyright (c) 2024 Anson Benny
+stars: 64
+last_upstream_commit: "2025-06-19"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 5, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

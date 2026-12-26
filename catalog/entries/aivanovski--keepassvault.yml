@@ -1,0 +1,68 @@
+schema_version: 1
+id: aivanovski--keepassvault
+name: KeePassVault
+description: Android app to open, edit and sync KeePass password files.
+category: password-manager
+keywords: [passwords, vault, logins, "2fa", security]
+stack: [kotlin, android, rust]
+app_type: mobile
+features:
+  - text: Password, key file, biometric unlock
+    evidence: [app/src/main/kotlin/com/ivanovsky/passnotes/presentation/unlock/UnlockViewModel.kt]
+  - text: Edit password entries
+    evidence: [app/src/main/kotlin/com/ivanovsky/passnotes/domain/usecases/UpdateNoteUseCase.kt]
+  - text: WebDAV/Git sync and conflicts
+    evidence: [app/src/main/kotlin/com/ivanovsky/passnotes/domain/usecases/SyncUseCases.kt]
+  - text: Android autofill
+    evidence: [app/src/main/kotlin/com/ivanovsky/passnotes/presentation/autofill/PassnotesAutofillService.kt]
+  - text: TOTP and HOTP codes
+    evidence: [app/src/main/kotlin/com/ivanovsky/passnotes/domain/otp/OtpFlowFactory.kt]
+  - text: Password generator
+    evidence: [app/src/main/kotlin/com/ivanovsky/passnotes/domain/usecases/GeneratePasswordUseCase.kt]
+  - text: Auto-lock on a timer
+    evidence: [app/src/main/kotlin/com/ivanovsky/passnotes/domain/DatabaseLockInteractor.kt]
+not_included: [Passkeys, QR code scanning, Hardware key unlock, Screenshot blocking]
+good_for: A KeePass client on Android, syncing with your own server
+not_for: iOS, desktop or web password managers
+data_model: [Note, Group, UsedFile, RemoteFile]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 792, loc: 52381, tokens: 773263}
+requires: [android sdk 35, apt openjdk-21-jdk-headless]
+setup: []
+build: "./gradlew app:compileFdroidDebugKotlin"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/main/kotlin/com/ivanovsky/passnotes/presentation, role: Screens and view models}
+  - {path: app/src/main/kotlin/com/ivanovsky/passnotes/domain, role: 'Use cases, one-time codes, search, locking'}
+  - {path: app/src/main/kotlin/com/ivanovsky/passnotes/data/repository, role: 'KeePass access, file storage, settings'}
+  - {path: app/src/main/kotlin/com/ivanovsky/passnotes/injection, role: Dependency wiring}
+  - {path: keepass-rs, role: Rust bridge for reading and writing KeePass files}
+  - {path: keepass-rs-android, role: Android wrapper and native library build script}
+customize:
+  - {what: 'App id, version and build flavors', where: app/build.gradle.kts}
+  - {what: Interface texts, where: app/src/main/res/values/strings.xml}
+  - {what: Default settings, where: app/src/main/kotlin/com/ivanovsky/passnotes/data/repository/settings/SettingsImpl.kt}
+  - {what: Storage and sync providers, where: app/src/main/kotlin/com/ivanovsky/passnotes/data/repository/file/FileSystemResolver.kt}
+  - {what: Password generation rules, where: app/src/main/kotlin/com/ivanovsky/passnotes/domain/PasswordBuilder.kt}
+known_issues: []
+source: https://github.com/aivanovski/keepassvault
+commit: a65b892defd64a6be5622682f6a5dd3361d185f7
+main_language: kotlin
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: ca0df50462141d13e19637d2266d6a260b7bc7826f505616de57f17fb4c58660}
+copyright: Copyright 2021 Aleksey Ivanovsky
+stars: 125
+last_upstream_commit: "2026-11-18"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

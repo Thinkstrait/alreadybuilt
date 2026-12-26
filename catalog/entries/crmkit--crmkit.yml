@@ -1,0 +1,73 @@
+schema_version: 1
+id: crmkit--crmkit
+name: crmkit
+description: Headless CRM that AI agents operate over a plain-text HTTP API to manage contacts, deals and tickets.
+category: crm
+keywords: [crm, sales, leads, contacts, deals, follow-ups, customer support, fundraising, ai assistant]
+stack: [go, sqlite, postgresql]
+app_type: api
+features:
+  - text: Contacts, companies, deals, tickets, tasks and reminders
+    evidence: [internal/server/handlers_crm.go]
+  - text: Activity timelines and audit log
+    evidence: [internal/store/crm.go]
+  - text: Campaigns with contacts and companies as members
+    evidence: [internal/server/handlers_campaign.go]
+  - text: Search across contacts, companies, deals, tickets
+    evidence: [internal/server/handlers_search.go]
+  - text: Email code login with revocable tokens
+    evidence: [internal/server/handlers_auth.go]
+  - text: Workspaces where admins invite people by email as admin or member
+    evidence: [internal/server/handlers_workspace.go]
+  - text: MCP endpoint with OAuth sign-in for chat apps
+    evidence: [internal/server/handlers_mcp.go]
+not_included: [Web dashboard, CSV import or export, Sending campaign emails, File attachments, Webhooks]
+good_for: A CRM backend for AI agents tracking sales leads, support tickets or investors.
+not_for: People who want to work in CRM screens in a browser.
+data_model: [Contact, Company, Deal, Ticket, Task, Campaign, Activity, Workspace]
+auth: [other, api-key, oauth]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 107, loc: 17593, tokens: 253793}
+requires: [go 1.25]
+setup: [GOBIN="$PWD" go install github.com/crmkit/crmkit/cmd/crmkitd@latest, "./crmkitd migrate --execute"]
+build: null
+run: "./crmkitd --local --listen :8080"
+test: null
+port: 8080
+open: /help
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/crmkitd, role: Server entry point and migrate command}
+  - {path: internal/server, role: 'HTTP routes, handlers, MCP and OAuth'}
+  - {path: internal/store, role: 'SQLite and Postgres storage, migrations'}
+  - {path: internal/auth, role: 'Login codes, tokens and email senders'}
+  - {path: internal/render, role: Plain-text response formatting}
+  - {path: internal/protocol/protocol.go, role: Record types}
+  - {path: internal/config, role: Config file and environment loading}
+  - {path: internal/ratelimit, role: In-memory or Redis rate limiting}
+  - {path: crmkit.go, role: Go package for embedding and adding routes}
+customize:
+  - {what: Plan limits (set in a copy of this example file), where: configs/crmkit.example.yaml}
+  - {what: Record types and fields, where: internal/protocol/protocol.go}
+  - {what: Schema migrations, where: internal/store/migrate.go}
+  - {what: API routes, where: internal/server/server.go}
+  - {what: Email body templates and branding, where: internal/auth/emails.html}
+  - {what: OAuth sign-in page, where: internal/server/authorize.html}
+  - {what: MCP tool description and allowed path prefixes, where: internal/server/mcp_tools.go}
+known_issues: [Plan limits cap members per workspace and new workspaces per user., Local mode returns login codes in responses; not safe on the internet.]
+source: https://github.com/crmkit/crmkit
+commit: "59f21852597bd2de5090293f10f0330151291d05"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7941ef3ef35ed996097edc76dbe8fc716cfa6c0ea1b1f85227d201c3dcbb6213"}
+copyright: Copyright (c) 2026 Petko D. Petkov (https://pdp.im)
+stars: 45
+last_upstream_commit: "2026-07-02"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

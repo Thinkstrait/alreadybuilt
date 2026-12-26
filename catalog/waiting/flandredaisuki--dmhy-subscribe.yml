@@ -1,0 +1,74 @@
+schema_version: 1
+id: flandredaisuki--dmhy-subscribe
+name: dmhy-subscribe
+description: CLI tool to subscribe to anime posts on dmhy by keyword and download magnet links.
+category: cli-utility
+keywords: [anime, torrent, magnet link, auto download, fansub, new episodes]
+stack: [javascript, nodejs, sqlite]
+app_type: cli
+features:
+  - text: Add keyword subscriptions with exclude and episode patterns
+    evidence: [src/cli/commands/add.mjs]
+  - text: List and remove subscriptions and view their stored posts
+    evidence: [src/cli/commands/list.mjs, src/cli/commands/remove.mjs]
+  - text: Search dmhy by keyword, optionally saving it as a subscription
+    evidence: [src/cli/commands/find.mjs]
+  - text: Pull new posts for subscriptions, optionally downloading them
+    evidence: [src/cli/commands/pull.mjs]
+  - text: Download stored posts by episode number or list position
+    evidence: [src/cli/commands/download.mjs]
+  - text: Send magnets to the system handler, aria2, a webhook or stdout
+    evidence: [src/downloaders/aria2.mjs, src/downloaders/webhook.mjs]
+  - text: Docker setup that pulls on a cron schedule and downloads via aria2
+    evidence: [docker/run.sh]
+not_included: [Graphical or web interface, Built-in torrent client, Search sources other than dmhy, Editing an existing subscription]
+good_for: People following anime releases on dmhy from a terminal or a home server.
+not_for: Users wanting a graphical app or other torrent sites.
+data_model: [subscriptions, threads, configurations]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, zh]
+size: {files: 29, loc: 2324, tokens: 32205}
+requires: [node 24]
+setup: [pnpm install --frozen-lockfile]
+build: null
+run: node src/cli/index.mjs --help
+test: pnpm test
+port: null
+open: null
+env_required: [NODE_USE_ENV_PROXY]
+config_files: []
+structure:
+  - {path: src/cli/index.mjs, role: Entry point that registers the commands}
+  - {path: src/cli/commands, role: One file per command}
+  - {path: src/database.mjs, role: SQLite queries and migration runner}
+  - {path: src/utils.mjs, role: 'dmhy feed search, episode parsing, downloader dispatch'}
+  - {path: src/downloaders, role: 'system, aria2, webhook and stdout downloaders'}
+  - {path: src/migrations, role: Database schema and default settings}
+  - {path: src/locales, role: English and Chinese texts}
+  - {path: src/env.mjs, role: Locale detection and data folder}
+  - {path: docker, role: 'Image, compose file with aria2, setup and cron scripts'}
+  - {path: tests, role: Vitest tests with feed fixtures}
+customize:
+  - {what: 'Feed source, search category and episode parsing', where: src/utils.mjs}
+  - {what: Interface texts, where: src/locales}
+  - {what: Add a downloader as a new module, where: src/downloaders}
+  - {what: Database schema and default settings, where: src/migrations}
+  - {what: Database folder default, where: src/env.mjs}
+  - {what: Package and command name, where: package.json}
+  - {what: Docker cron schedule and aria2 defaults, where: docker/setup.sh}
+known_issues: [Needs internet access to share.dmhy.org, A failed feed request exits the whole pull, Webhook reports success without checking HTTP status, Docker setup has a default aria2 secret]
+source: https://github.com/FlandreDaisuki/dmhy-subscribe
+commit: ec2731650dd0cc77f8a25e1fd73043d48d2c01ab
+main_language: javascript
+license: ISC
+license_files:
+  - {path: LICENSE, sha256: "59459788dc742420dadc6e34600b4fb4be83c9d8fe9fecfbeb360870d554eb2d"}
+copyright: null
+stars: 58
+last_upstream_commit: "2026-09-17"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

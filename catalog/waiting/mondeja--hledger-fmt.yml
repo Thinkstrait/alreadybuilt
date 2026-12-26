@@ -1,0 +1,82 @@
+schema_version: 1
+id: mondeja--hledger-fmt
+name: hledger-fmt
+description: Command-line formatter that aligns hledger journal files for people who do plain-text accounting.
+category: cli-utility
+keywords: [accounting, bookkeeping, ledger, formatter, plain text, finance, journal, tidy, align]
+stack: [rust, clap]
+app_type: cli
+features:
+  - text: Aligns amounts by decimal mark, and trailing comments
+    evidence: [src/formatter/mod.rs]
+  - text: Prints unified diffs or the formatted journal
+    evidence: [src/cli/mod.rs]
+  - text: Rewrites files in place with --fix
+    evidence: [src/cli/mod.rs]
+  - text: Finds .journal, .hledger and .j files in folders
+    evidence: [src/cli/mod.rs]
+  - text: Formats standard input for editor use
+    evidence: [src/cli/mod.rs]
+  - text: Reports syntax errors with line and column
+    evidence: [src/parser/errors.rs]
+  - text: Reads included files for declared decimal marks
+    evidence: [src/cli/include.rs]
+  - text: Sets column spacing and line endings
+    evidence: [src/cli/builder.rs]
+  - text: Exit codes and pre-commit hooks for checks
+    evidence: [".pre-commit-hooks.yaml", src/cli/mod.rs]
+  - text: Build option skips git-ignored files
+    evidence: [src/cli/gitignore.rs]
+  - text: Library functions to format journal text
+    evidence: [src/lib.rs]
+not_included: [Balances or financial reports, Sorting transactions by date, Watching files for changes, Settings file for formatting rules]
+good_for: Keeping hledger journals consistently laid out from editors, hooks or CI.
+not_for: Bookkeeping, reporting or a graphical interface.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 31, loc: 11729, tokens: 155714}
+requires: [rust 1]
+setup: [cargo fetch --locked]
+build: cargo build --release
+run: cargo run --release -- --help
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: Binary entry point}
+  - {path: src/cli/mod.rs, role: 'Reads journals, writes output, sets exit codes'}
+  - {path: src/cli/builder.rs, role: Command-line options and help}
+  - {path: src/cli/include.rs, role: Finds and reads included files}
+  - {path: src/cli/gitignore.rs, role: Gitignore rules for folder search}
+  - {path: src/parser, role: Line-by-line journal parser}
+  - {path: src/formatter/mod.rs, role: Writes the aligned output}
+  - {path: src/diff.rs, role: Unified diffs}
+  - {path: src/lib.rs, role: Library API}
+  - {path: src/config.rs, role: Checks environment variable values}
+  - {path: fuzz, role: Fuzz targets and sample journals}
+customize:
+  - {what: Layout and alignment rules, where: src/formatter/mod.rs}
+  - {what: Command-line options and help text, where: src/cli/builder.rs}
+  - {what: How journal lines and amounts are parsed, where: src/parser}
+  - {what: Which files are picked up in folders, where: src/cli/mod.rs}
+  - {what: 'Package name, version and build features', where: Cargo.toml}
+  - {what: Pre-commit hook definitions, where: ".pre-commit-hooks.yaml"}
+known_issues: [HLEDGER_FMT_ variables are read only at build time unless built with the env feature, 'Alignment counts characters, so East Asian wide text can misalign', "--fix overwrites files without a backup"]
+source: https://github.com/mondeja/hledger-fmt
+commit: "95823022f3e4622cb41ee1c7f7554d07270e5170"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "511bec2353dc76dcdf586bfbc511ec6727d43280650339ef523f0bc3622f9026"}
+copyright: Copyright (c) 2024-2027 Álvaro Mondéjar Rubio
+stars: 43
+last_upstream_commit: "2026-12-20"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

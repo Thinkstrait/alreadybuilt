@@ -1,0 +1,73 @@
+schema_version: 1
+id: chrisinho8--dach-data-job-market
+name: DACH Data Job Market Tracker
+description: Shows job seekers AI and data job ads in Germany, Austria and Switzerland.
+category: analytics-dashboard
+keywords: [jobs, job market, hiring, vacancies, skills demand]
+stack: [python, javascript, databricks, pyspark]
+app_type: web
+features:
+  - text: Pulls job ads for DE, AT and CH from Adzuna
+    evidence: [notebooks/01_ingest_adzuna.py]
+  - text: Sorts ads by role and seniority and removes duplicates
+    evidence: [notebooks/03_silver_clean.py]
+  - text: Counts tool and skill mentions
+    evidence: [notebooks/04_skills_extract.py]
+  - text: Job map with Bubbles and Heat map styles
+    evidence: [docs/app.js, docs/index.html]
+  - text: Searchable, filterable list of job ads
+    evidence: [docs/app.js, docs/index.html]
+  - text: Charts new ads and figures over time
+    evidence: [docs/app.js]
+  - text: Opens a GitHub issue when data is stale
+    evidence: [".github/workflows/freshness.yml"]
+not_included: [Job alerts, User accounts, CSV export, Remote or on-site filter, Salary level statistics]
+good_for: A regional job market dashboard on a static site, fed by a daily data pipeline.
+not_for: Job boards where employers post or people apply.
+data_model: [postings_flat, postings, excluded, quarantine, posting_skills, history, postings_registry, postings_public]
+auth: [none]
+external_services: [Adzuna API, Databricks, GitHub]
+backing_services: []
+ui_languages: [en]
+size: {files: 13, loc: 7095, tokens: 128619}
+requires: [python 3.11]
+setup: [pip install -r requirements.txt]
+build: null
+run: python -m http.server 8000 --directory docs
+test: python -m pytest tests/ -v
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: notebooks, role: 'Databricks pipeline, run in order 01 to 06'}
+  - {path: notebooks/setup_uc.py, role: 'Creates catalog, schemas and data volumes'}
+  - {path: docs, role: Static dashboard site}
+  - {path: docs/app.js, role: 'Dashboard logic, map and charts'}
+  - {path: docs/index.html, role: Page layout and texts}
+  - {path: docs/data, role: Published JSON files the site reads}
+  - {path: src, role: Skill matcher and skills dictionary}
+  - {path: tests/test_matcher.py, role: Matcher tests}
+  - {path: ".github/workflows", role: Test run and daily data freshness check}
+customize:
+  - {what: Job titles and countries searched at Adzuna, where: notebooks/01_ingest_adzuna.py}
+  - {what: 'Role, seniority, agency and scope rules', where: notebooks/03_silver_clean.py}
+  - {what: Skill dictionary used by the pipeline, where: notebooks/04_skills_extract.py}
+  - {what: Aggregated metrics and tables, where: notebooks/05_gold_aggregate.py}
+  - {what: Files published to the GitHub repository, where: notebooks/06_publish_to_github.py}
+  - {what: 'Page texts, author links and metadata', where: docs/index.html}
+  - {what: Time of the stale data check, where: ".github/workflows/freshness.yml"}
+known_issues: [GeoNames place data used by the site is under CC BY 4.0, 'Needs internet: chart library comes from a CDN', notebooks/setup_uc.py does not create the conf volume from which notebooks 01 and 06 read adzuna.json and github.json, Committed data is a snapshot of real job ads]
+source: https://github.com/Chrisinho8/DACH-data-job-market
+commit: "64a44a8d093756409242c2f0a020ab30e1670203"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "05880d9f2ff15ac74ae60570cebadda6b553232cbe891bbd1b0491794d1c49b0"}
+copyright: Copyright (c) 2026 Chrisinho
+stars: 254
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

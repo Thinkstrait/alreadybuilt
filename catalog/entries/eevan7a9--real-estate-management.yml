@@ -1,0 +1,70 @@
+schema_version: 1
+id: eevan7a9--real-estate-management
+name: Real Estate Management
+description: Property listings on a map; users post homes or land for sale or rent and get enquiries.
+category: real-estate
+keywords: [property, homes, rentals, for sale, realty, land]
+stack: [typescript, angular, ionic, fastify, mongodb]
+app_type: web
+features:
+  - text: Listing search, filters and sorting
+    evidence: [backend-fastify/src/controllers/properties/get-properties.js]
+  - text: Map of property listings
+    evidence: [frontend/src/app/map/map-leaflet/map-leaflet.component.ts]
+  - text: Edit own listings and upload up to 10 photos
+    evidence: [backend-fastify/src/controllers/properties/update-property.js, backend-fastify/src/controllers/properties/image-property.js]
+  - text: Enquiries and replies between users
+    evidence: [backend-fastify/src/controllers/enquiries/create-enquiry.js]
+  - text: Mortgage calculator with charts
+    evidence: [frontend/src/app/mortgage-calc/mortgage-core-calc/mortgage-core-calc.component.ts]
+  - text: Management dashboard page
+    evidence: [frontend/src/app/management/management.page.ts]
+not_included: [Online payments, Password reset by email, Email sending, Admin panel, Saved favorites, Viewing bookings]
+good_for: A property portal for owners, agents or brokers.
+not_for: Rent collection, leases or tenant management.
+data_model: [User, Property, Enquiry, ContactSubmission, RefreshSession]
+auth: [email-password, oauth]
+external_services: []
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 438, loc: 29248, tokens: 303019}
+requires: [node 22]
+setup: [cp backend-fastify/.env.example backend-fastify/.env, cp frontend/.env.example frontend/.env, npm --prefix backend-fastify ci, npm --prefix frontend install, 'npm --prefix backend-fastify run db:seeder']
+build: null
+run: npm --prefix backend-fastify start & npm --prefix frontend start -- --port 4200
+test: null
+port: 4200
+open: /properties
+env_required: [FRONTEND_ORIGINS, NG_CLI_ANALYTICS]
+config_files: []
+structure:
+  - {path: backend-fastify/src/routes, role: API routes and request schemas}
+  - {path: backend-fastify/src/controllers, role: Server request logic}
+  - {path: backend-fastify/src/models, role: MongoDB schemas}
+  - {path: backend-fastify/src/websocket, role: Live messages to signed-in users}
+  - {path: backend-fastify/scripts/seeders, role: Demo data loader}
+  - {path: frontend/src/app, role: Ionic Angular pages and services}
+  - {path: frontend/src/app/properties, role: Listing pages and forms}
+  - {path: frontend/android, role: Capacitor Android project}
+customize:
+  - {what: App title and logo in the side menu, where: frontend/src/app/app.component.html}
+  - {what: Main menu entries, where: frontend/src/app/app.component.ts}
+  - {what: Theme colors, where: frontend/src/theme/variables.css}
+  - {what: API address and map tiles (copy to .env), where: frontend/.env.example}
+  - {what: 'Database, secret, origins (copy to .env)', where: backend-fastify/.env.example}
+  - {what: Help and support page texts, where: frontend/src/app/help-support/help-support.page.html}
+  - {what: Demo listings and users, where: backend-fastify/scripts/seeders/data}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., Example SECRET_KEY is rejected; set 32+ characters., "3 packages have critical vulnerabilities.", Example env file has a preset Google client ID., Contact messages are saved; no API reads them.]
+source: https://github.com/eevan7a9/real-estate-management
+commit: "0abd3f520bfc288c91c509efb9094112a11fb7ae"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 308
+last_upstream_commit: "2026-09-19"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 10, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

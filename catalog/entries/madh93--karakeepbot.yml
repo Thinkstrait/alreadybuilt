@@ -1,0 +1,70 @@
+schema_version: 1
+id: madh93--karakeepbot
+name: Karakeepbot
+description: Telegram bot that saves the links, text and photos you send it to a Karakeep bookmark server.
+category: bookmark-manager
+keywords: [bookmarks, save links, read later, telegram bot, link saver, tagging]
+stack: [go, docker]
+app_type: bot
+features:
+  - text: Saves links, plain text and photos sent in Telegram as Karakeep bookmarks
+    evidence: [internal/karakeepbot/karakeepbot.go]
+  - text: Adds a telegram tag and the message's hashtags to new bookmarks
+    evidence: [internal/karakeepbot/enricher.go]
+  - text: Adds a note with sender, chat name and date
+    evidence: [internal/karakeepbot/telegram_message.go]
+  - text: Reposts the message with Karakeep's tags as hashtags, then deletes the original
+    evidence: [internal/karakeepbot/karakeepbot.go]
+  - text: Saves forwarded public channel posts without a photo as t.me links
+    evidence: [internal/karakeepbot/karakeepbot.go, internal/karakeepbot/telegram_message.go]
+  - text: Limits use to listed chat IDs and topic IDs
+    evidence: [internal/karakeepbot/karakeepbot.go]
+  - text: Optional proxy for Telegram traffic
+    evidence: [internal/karakeepbot/telegram.go]
+not_included: ['Saving documents, video or audio', Searching or listing bookmarks, Editing or deleting bookmarks, Bot commands]
+good_for: Karakeep users who want to save items from Telegram
+not_for: People without a Karakeep server
+data_model: []
+auth: [api-key]
+external_services: [Telegram]
+backing_services: []
+ui_languages: [en]
+size: {files: 36, loc: 2435, tokens: 31478}
+requires: [go 1.24]
+setup: [go mod download]
+build: go build -o bin/karakeepbot .
+run: null
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: 'Loads config, sets up logging, starts the bot'}
+  - {path: internal/karakeepbot, role: 'Message handling, Telegram and Karakeep clients'}
+  - {path: internal/config, role: Settings from TOML file and environment variables}
+  - {path: internal/fileprocessor, role: Downloads photos to temporary files with a size limit}
+  - {path: internal/validation, role: Checks token and URL formats}
+  - {path: internal/logging, role: Text or JSON logging}
+  - {path: config.default.toml, role: Default configuration file}
+  - {path: Dockerfile, role: Local container build}
+customize:
+  - {what: 'Message handling, reply texts and tag wait limit', where: internal/karakeepbot/karakeepbot.go}
+  - {what: Tags added to new bookmarks, where: internal/karakeepbot/enricher.go}
+  - {what: Origin note attached to bookmarks, where: internal/karakeepbot/telegram_message.go}
+  - {what: 'Karakeep API calls, or another target service', where: internal/karakeepbot/karakeep.go}
+  - {what: 'Allowlist, server URL, file size and logging settings', where: config.default.toml}
+known_issues: ['Needs a Telegram bot token, Karakeep URL and API key, and allowed chat IDs', An empty allowlist lets anyone use the bot, 'If saving or tagging fails, the chat may get no reply', Reposted text loses formatting and hidden links, The mimetypes setting is not applied to downloaded photos, Message text is written to the logs]
+source: https://github.com/Madh93/karakeepbot
+commit: c74e6efa33083a24d464f35828563e7903ea051d
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1d78ee0e63192d594881df745fd23289c189d36cff3016cd012c8db244065e2a"}
+copyright: Copyright (c) 2024 Miguel Hernández
+stars: 99
+last_upstream_commit: "2026-07-14"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

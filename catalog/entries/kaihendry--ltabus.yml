@@ -1,0 +1,78 @@
+schema_version: 1
+id: kaihendry--ltabus
+name: Singapore Bus Arrivals
+description: Shows Singapore bus riders live arrival times for a stop number or the nearest stop.
+category: maps-delivery
+keywords: [bus, arrival times, bus stop, singapore, public transport, commute, transit]
+stack: [go, javascript, aws-lambda]
+app_type: web
+features:
+  - text: Shows up to three arrivals per bus service, soonest first
+    evidence: [main.go, static/index.html]
+  - text: Countdowns render on the server, then tick in the browser
+    evidence: [main.go, static/app.js]
+  - text: Reloads a visible stop page about every 20 seconds
+    evidence: [static/app.js]
+  - text: Underline colour marks fuller buses
+    evidence: [main.go, static/app.css]
+  - text: Finds the closest stop from the device location
+    evidence: [static/app.js, main.go]
+  - text: Lists visited stops, most visited first, saved in the browser
+    evidence: [static/app.js]
+  - text: Generates a coloured page icon with the stop number
+    evidence: [icon.go]
+  - text: Test stop 99999 with made-up buses
+    evidence: [main.go]
+  - text: Counts visitors by cookie from AWS CloudWatch logs
+    evidence: [main.go, visitors.sh]
+not_included: [Search by stop name or road, Map view, Route or trip planning, Arrival alerts, Offline use, User accounts]
+good_for: A light mobile web page for live transit arrivals; real stops need an LTA DataMall account key.
+not_for: Other cities without replacing the data source and stop list; journey planning.
+data_model: [BusStop, history]
+auth: [none]
+external_services: [LTA DataMall]
+backing_services: []
+ui_languages: [en]
+size: {files: 24, loc: 2071, tokens: 27336}
+requires: [go 1.27]
+setup: [go mod download]
+build: go build ./...
+run: go run .
+test: go test ./...
+port: 8081
+open: /?id=99999
+env_required: [PORT]
+config_files: []
+structure:
+  - {path: main.go, role: 'Server, routes, DataMall client, closest stop, test stop, logging'}
+  - {path: icon.go, role: Draws the PNG icon for a stop}
+  - {path: static/index.html, role: 'Page template, meta tags and share button script'}
+  - {path: static/app.js, role: 'Countdown, reload, visit history, geolocation'}
+  - {path: static/app.css, role: Styles for light and dark mode}
+  - {path: static/all.json, role: Bus stop list with names and coordinates}
+  - {path: allthebusstops.sh, role: Downloads the stop list from DataMall}
+  - {path: template.yml, role: AWS SAM deployment template}
+  - {path: e2e, role: Playwright browser tests}
+  - {path: visitors.sh, role: Visitor reports from CloudWatch}
+customize:
+  - {what: 'Titles, meta tags, share text, footer links and email', where: static/index.html}
+  - {what: Arrival data source and response format, where: main.go}
+  - {what: Colours and layout, where: static/app.css}
+  - {what: Bus stop list, where: static/all.json}
+  - {what: 'Reload interval, visit history and location redirect', where: static/app.js}
+  - {what: Installed app name and theme colour, where: static/manifest.json}
+  - {what: 'Deploy domain, certificate and stack name', where: Makefile}
+known_issues: ['''Last updated'' shows elapsed time as a negative number, such as -4s', Share button fails in browsers without the Web Share API, Deploy settings in the Makefile use the author's domain and AWS certificate]
+source: https://github.com/kaihendry/ltabus
+commit: b18776418fb9e31002bc6f59ed09a4e6608a04a6
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "21ac25768a670c2b5b2daeaf6e79acc89c166bbe9014f3860bcbc10cf810d12c"}
+copyright: Copyright (c) 2015-2026 Kai Hendry
+stars: 34
+last_upstream_commit: "2026-12-14"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

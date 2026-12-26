@@ -1,0 +1,68 @@
+schema_version: 1
+id: puneethreddyhc--event-management
+name: CSE2k19
+description: Lists college fest events and takes participant sign-ups for them.
+category: event-ticketing
+keywords: [college fest, event signup, registration, students, competitions]
+stack: [php, mysql, jquery, bootstrap]
+app_type: web
+features:
+  - text: Events grouped by type in collapsible lists, with price and image
+    evidence: [includes/body.php]
+  - text: Event sign-up form saving name, email, mobile, college and branch
+    evidence: [register.php, backend/register.php]
+  - text: Server-side checks on name, email and 10-digit mobile number
+    evidence: [backend/register.php]
+  - text: Countdown to a fest date set in the code
+    evidence: [cssjs/js.php]
+not_included: [Admin panel or login, Event editing in the browser, Online payments, Confirmation emails or tickets, Participant list view, Seat limits]
+good_for: A small college fest whose organizers manage events and sign-ups in the database.
+not_for: Paid ticketing, or public use without security fixes.
+data_model: [events, event_type, participants]
+auth: [none]
+external_services: []
+backing_services: [mariadb]
+ui_languages: [en]
+size: {files: 115, loc: 29621, tokens: 325552}
+requires: [php 8.4, composer, php extensions mysqli, apt default-mysql-client socat]
+setup: [mysql -h 127.0.0.1 -uroot -papp -e "CREATE DATABASE IF NOT EXISTS eventsite", mysql -h 127.0.0.1 -uroot -papp eventsite < database/events.sql, mysql -h 127.0.0.1 -uroot -papp -e "GRANT ALL ON *.* TO 'root'@'localhost' IDENTIFIED BY ''; GRANT ALL ON *.* TO 'root'@'127.0.0.1' IDENTIFIED BY '';"]
+build: null
+run: socat UNIX-LISTEN:$HOME/mysql.sock,fork,unlink-early TCP:127.0.0.1:3306 & php -d mysqli.default_socket=$HOME/mysql.sock -S 0.0.0.0:8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.php, role: Home page entry}
+  - {path: includes/body.php, role: Home page content and event list}
+  - {path: register.php, role: Sign-up form page}
+  - {path: backend/register.php, role: Validates and saves sign-ups}
+  - {path: backend/action.js, role: Sends the sign-up form}
+  - {path: db/connect.php, role: Database connection}
+  - {path: database/events.sql, role: Schema and sample events}
+  - {path: includes/footer.php, role: Footer and chat box}
+  - {path: cssjs, role: Shared style and script tags}
+customize:
+  - {what: Database name and credentials, where: db/connect.php}
+  - {what: 'Sample events, types and prices', where: database/events.sql}
+  - {what: Countdown date and end text, where: cssjs/js.php}
+  - {what: Site name in the navigation bar, where: includes/header.php}
+  - {what: College details and contacts in footer, where: includes/footer.php}
+  - {what: 'Posters, faculty profiles and home texts', where: includes/body.php}
+  - {what: 'Page title, still the template name', where: cssjs/css.php}
+  - {what: Sign-up validation rules, where: backend/register.php}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', db/connect.php expects database eventmgmt but the README says eventsite; the test run failed on this, SQL injection in sign-up; user input is echoed unescaped, Chat box posts to a missing page; footer Registration link is broken, Email check rejects capitals and domains like .ac.in; branch column holds 11 characters, 'Countdown date, February 2021, has passed', A Google Maps API key is hardcoded, Some bundled icon files are under CC-BY licenses]
+source: https://github.com/PuneethReddyHC/event-management
+commit: "478d48309b64ddab54aeee59581cf90d1231953f"
+main_language: php
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "90f3125aa088a4cd0ac04aece7d1171dff858fa5c10e5fbcd865f4fd0e70202f"}
+copyright: null
+stars: 272
+last_upstream_commit: "2026-03-08"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

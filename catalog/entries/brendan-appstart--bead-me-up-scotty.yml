@@ -1,0 +1,76 @@
+schema_version: 1
+id: brendan-appstart--bead-me-up-scotty
+name: Bead Me Up, Scotty
+description: Web board to view and edit Beads issues, for developers using AI coding agents.
+category: kanban
+keywords: [task board, issue tracker, kanban, ai agents, bugs, epics]
+stack: [typescript, nextjs, react, nodejs]
+app_type: web
+features:
+  - text: Status board with drag-and-drop
+    evidence: [components/board/board.tsx]
+  - text: Create new issues and epics
+    evidence: [components/create-bead-modal.tsx]
+  - text: Dependency graph view
+    evidence: [components/graph-view.tsx]
+  - text: Epics with progress tracking
+    evidence: [components/epics-view.tsx]
+  - text: Answer items agents flag for a human
+    evidence: [components/needs-you-view.tsx]
+  - text: Live refresh when data changes
+    evidence: [lib/beads-watch.ts]
+  - text: Multiple local projects and a demo
+    evidence: [lib/config.ts, lib/demo-store.ts]
+  - text: AI help on an issue via Claude CLI
+    evidence: [lib/ai.ts]
+  - text: Static project report publishing
+    evidence: [lib/showcase/generate.ts]
+  - text: Read-only viewing mode
+    evidence: [proxy.ts]
+not_included: [User accounts and login, Roles and permissions, Due dates, Email notifications, Interface translations]
+good_for: A developer tracking agent work locally with the bd command line tool
+not_for: Hosted team tracking with accounts, or projects not using Beads
+data_model: [Bead, Comment, Dependency, ProjectEntry, AppConfig]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 209, loc: 26185, tokens: 473747}
+requires: [node 26]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: null
+port: 3000
+open: /
+env_required: [BEADS_DEMO]
+config_files: []
+structure:
+  - {path: lib/bd.ts, role: Adapter for the bd command line tool}
+  - {path: lib/schema.ts, role: Issue types and input validation}
+  - {path: lib/config.ts, role: Local settings and project list}
+  - {path: app/api, role: Server API routes}
+  - {path: components, role: 'Views, drawer and dialogs'}
+  - {path: proxy.ts, role: 'Refuses cross-site requests, and project data writes in read-only mode'}
+  - {path: bin/bead-me-up-scotty.mjs, role: 'The scotty command: starts the server and opens the browser'}
+customize:
+  - {what: 'Light, dark and named theme color values', where: app/globals.css}
+  - {what: Repository used for bug report links, where: lib/build-info.ts}
+  - {what: Board column rules, where: lib/board-columns.ts}
+  - {what: Issue types, where: lib/schema.ts}
+  - {what: Navigation views, where: lib/views.ts}
+  - {what: Demo data, where: lib/demo-data.ts}
+known_issues: [Real data needs the bd tool and a .beads folder; demo changes are not saved, No login; read-only mode is not access control]
+source: https://github.com/brendan-appstart/bead-me-up-scotty
+commit: ab2fd9648d78c595399ba8caf023b6624899594d
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9400b73a826c88d0db1b3a0ec789fc149419a160d78255294e545b2d22349ebe"}
+copyright: Copyright (c) 2026 Brendan
+stars: 194
+last_upstream_commit: "2026-12-13"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

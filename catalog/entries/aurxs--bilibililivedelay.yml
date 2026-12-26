@@ -1,0 +1,77 @@
+schema_version: 1
+id: aurxs--bilibililivedelay
+name: Live Audio Sync
+description: Browser extension that delays a tab's live audio or video to match another stream.
+category: browser-extension
+keywords: [stream delay, audio sync, commentary, sports, f1, livestream]
+stack: [javascript, web-audio, webcodecs]
+app_type: extension
+features:
+  - text: Delays only a tab's audio, up to 150 seconds
+    evidence: [audio-engine.js, audio-graph.js]
+  - text: Delays audio and video together and plays them in a separate tab
+    evidence: [av-engine.js, viewer.js]
+  - text: Captures an auto-detected player, picked element, drawn box or whole tab
+    evidence: [player-locator.js, element-picker.js, crop.js]
+  - text: "720p or 1080p at 30 or 60 fps, switchable on the playback page"
+    evidence: [video-options.js, viewer.js]
+  - text: Changes delay while running by slider or 0.1 and 0.5 second steps
+    evidence: [control.js, viewer.js]
+  - text: Audio-only sessions can be aligned on the video page, then switched back
+    evidence: [service-worker.js, av-engine.js]
+  - text: Popup shows an update link when a newer GitHub release exists
+    evidence: [release-update.js]
+not_included: [Non-Chinese interface, Saving or recording the stream to a file, Pause or rewind controls for the delayed video, Automatic measurement of the offset between streams, Firefox or Safari support]
+good_for: Matching commentary playing in one tab to live video watched elsewhere, such as F1 races
+not_for: Mobile browsers, or people who want to record or rewind streams
+data_model: [delay, mode, videoOptions, manualCrop]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 47, loc: 4844, tokens: 93844}
+requires: [node 22]
+setup: []
+build: null
+run: null
+test: npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: manifest.json, role: 'Extension manifest, permissions and content security policy'}
+  - {path: service-worker.js, role: 'Coordinates sessions, tab capture and page commands'}
+  - {path: offscreen.js, role: Background document that runs the two capture engines}
+  - {path: audio-engine.js, role: Audio-only capture and delayed output}
+  - {path: av-engine.js, role: Audio and video capture and encoding session}
+  - {path: av-encoder.js, role: WebCodecs encoding of captured frames and sound}
+  - {path: viewer.js, role: 'Delayed playback page, paired with viewer.html'}
+  - {path: control.js, role: 'Toolbar popup logic, paired with control.html'}
+  - {path: player-locator.js, role: Finds the video player area on the source page}
+  - {path: shared.js, role: 'Delay limits, state shape and error helpers'}
+  - {path: tests, role: Node unit tests}
+  - {path: scripts, role: 'Static checks, packaging and release notes'}
+customize:
+  - {what: 'Extension name, description and permissions', where: manifest.json}
+  - {what: 'Popup title, labels and layout', where: control.html}
+  - {what: Popup status and button messages, where: control.js}
+  - {what: Popup colors and styles, where: control.css}
+  - {what: Default and maximum delay, where: shared.js}
+  - {what: Resolution and bitrate of video presets, where: video-options.js}
+  - {what: Site-specific video player detection, where: player-locator.js}
+  - {what: Delayed playback page labels and layout, where: viewer.html}
+known_issues: ['Update check points to the original author''s GitHub; URL is in release-update.js, control.html, manifest.json', npm run check rejects adding content_scripts or host_permissions]
+source: https://github.com/Aurxs/BilibiliLiveDelay
+commit: "49aa3fd29a251b6c8a8d1bb9baace99a86e34dc6"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b31a34059deb2ffe96cb57d725448fa4ad221c042122a40227259d76c0818ae2}
+copyright: Copyright (c) 2026 Aurxs
+stars: 50
+last_upstream_commit: "2026-12-09"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

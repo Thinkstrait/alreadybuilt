@@ -1,0 +1,72 @@
+schema_version: 1
+id: uber--piranha
+name: PolyglotPiranha
+description: Rewrites source code by rules, mainly to help developers remove stale feature flags.
+category: developer-tool
+keywords: [refactoring, codemod, dead code, feature flags, find and replace, code cleanup]
+stack: [rust, tree-sitter, python]
+app_type: cli
+features:
+  - text: Rewrites code using rules written as tree-sitter queries, regex or code patterns
+    evidence: [crates/core/src/models/rule_store.rs]
+  - text: Chains follow-up rules by scope to clean up code after a change
+    evidence: [crates/core/src/models/source_code_unit.rs]
+  - text: Built-in cleanup rules for Java, Kotlin, Go, Swift and Ruby
+    evidence: [crates/core/src/models/language.rs]
+  - text: Writes matches and rewrites to a JSON summary file
+    evidence: [crates/core/src/main.rs]
+  - text: Dry run option that leaves files unchanged
+    evidence: [crates/core/src/models/piranha_arguments.rs]
+  - text: Python API that takes rules as objects and returns the results
+    evidence: [crates/core/src/lib.rs]
+not_included: [Graphical interface for running rewrites, Built-in cleanup rules for Python or TypeScript, 'Support for C#, C++ or JavaScript files', Interactive approval of each change, Detection of which feature flags are stale]
+good_for: Developers scripting repeated code changes, such as removing a retired feature flag
+not_for: People who want a point-and-click tool or type-aware refactoring
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 358, loc: 25969, tokens: 340989}
+requires: [rust 1, apt python3-dev]
+setup: [cargo fetch]
+build: cargo build --release
+run: "./target/release/polyglot_piranha --help"
+test: null
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: example_rules/rules.toml, purpose: 'A small match-only rule that finds Java enum declarations, used by the example command.'}
+structure:
+  - {path: crates/core/src/main.rs, role: Command line entry point}
+  - {path: crates/core/src/lib.rs, role: Main run loop and Python module}
+  - {path: crates/core/src/models, role: 'Rules, rule graph, arguments and rewriting'}
+  - {path: crates/core/src/cleanup_rules, role: Built-in rules and scope settings per language}
+  - {path: crates/concrete-syntax, role: Code pattern parser and matcher}
+  - {path: plugins, role: 'Python migration scripts, such as Spark upgrades'}
+  - {path: demo, role: Example scripts and input code}
+  - {path: playground/tree-sitter, role: Browser page for trying queries}
+customize:
+  - {what: Command line options, where: crates/core/src/models/piranha_arguments.rs}
+  - {what: Default option values, where: crates/core/src/models/default_configs.rs}
+  - {what: 'Grammar, file extension and rules per language', where: crates/core/src/models/language.rs}
+  - {what: Java cleanup rules, where: crates/core/src/cleanup_rules/java/rules.toml}
+  - {what: Order and scope of Java rule chaining, where: crates/core/src/cleanup_rules/java/edges.toml}
+  - {what: Conditions that limit when a rule applies, where: crates/core/src/models/filter.rs}
+  - {what: Fields in the output summary, where: crates/core/src/models/piranha_output.rs}
+known_issues: ['The CLI drops --include, --exclude, --code-snippet, --allow-dirty-ast and --should-validate', 'Ruby is mapped to the .rs extension, so .rb files are skipped']
+source: https://github.com/uber/piranha
+commit: "4877ea27558817f67068d43e6846e36b99384f3c"
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: eeaab2b71a230ef2e9b7c0a985c095bc442295e822274c7fa039301c953ed73e}
+  - {path: NOTICE, sha256: f5b10928274bd0c0018c4927a4c1d76d80594a41951915d8712c525d2dbddd7d}
+copyright: Copyright (c) 2018 Uber Technologies, Inc.
+stars: 2553
+last_upstream_commit: "2026-10-20"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

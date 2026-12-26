@@ -1,0 +1,74 @@
+schema_version: 1
+id: m1k1o--go-transcode
+name: go-transcode
+description: Server that transcodes live streams and video files to HLS on demand with ffmpeg, for self-hosters.
+category: video-streaming
+keywords: [transcoding, live tv, iptv, video on demand, media server, camera feed]
+stack: [go, ffmpeg, bash]
+app_type: api
+features:
+  - text: Live streams to HLS, started on request and stopped when idle
+    evidence: [internal/api/hls.go, hls/manager.go]
+  - text: Seekable HLS from video files, transcoded as segments are requested
+    evidence: [hlsvod/manager.go]
+  - text: Master playlist of quality levels for video files
+    evidence: [internal/api/hlsvod.go]
+  - text: Caching proxy for remote HLS sources
+    evidence: [hlsproxy/manager.go]
+  - text: Channel import from an Enigma2 receiver
+    evidence: [internal/config/enigma2.go]
+  - text: GPU encoding for live profiles when detected
+    evidence: [profiles/.helpers.hwaccel_h264.sh]
+  - text: Browser player page with quality selector
+    evidence: [internal/api/play.html]
+not_included: [User accounts or access control, Audio track and subtitle selection, Web admin interface, Media library browsing, GPU encoding for video files]
+good_for: Home setups needing on-demand HLS from cameras, TV channels or video files
+not_for: A full media center, or public exposure without an access-controlling proxy
+data_model: [ProbeMediaData]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 50, loc: 3520, tokens: 37966}
+requires: [go 1.21, apt ffmpeg]
+setup: [go mod download, mkdir -p media transcode]
+build: go build -o go-transcode
+run: "./go-transcode serve"
+test: go test ./...
+port: 8080
+open: /ping
+env_required: []
+config_files:
+  - {path: config.yaml, purpose: Server configuration; the server does not start without at least one VOD video profile.}
+structure:
+  - {path: cmd, role: 'Command line, serve command and config file loading'}
+  - {path: internal/config, role: 'Flags, config.yaml settings and Enigma2 import'}
+  - {path: internal/api, role: 'Routes for live, video file and proxy requests, plus player page'}
+  - {path: internal/http, role: 'HTTP server, TLS, CORS, static files and request logging'}
+  - {path: hls, role: Runs and cleans up live HLS ffmpeg processes}
+  - {path: hlsvod, role: 'Probes, segments and transcodes video files'}
+  - {path: hlsproxy, role: HLS proxy with in-memory cache}
+  - {path: profiles, role: Shell scripts with ffmpeg settings for live streams}
+  - {path: Dockerfile, role: Container image with ffmpeg}
+customize:
+  - {what: Live quality presets, where: profiles/hls}
+  - {what: Shared ffmpeg arguments for live HLS, where: profiles/hls_h264.sh}
+  - {what: ffmpeg encoding arguments for video files, where: hlsvod/transcode.go}
+  - {what: Segment length and buffer for video files, where: hlsvod/manager.go}
+  - {what: Idle timeouts for live transcodes, where: hls/manager.go}
+  - {what: Player page, where: internal/api/play.html}
+  - {what: Route mounting and stream command, where: internal/api/router.go}
+known_issues: ['Direct live routes /{profile}/{input} and /buf run the HLS profiles, not the HTTP ones', Video file paths with .. can reach files outside media-dir, Proxy does not reject upstream error statuses and returns them as 200, 'Startup fails without a VOD video profile, even for live-only use', Anyone who reaches the port can start transcodes, Player page loads its scripts from unpkg.com]
+source: https://github.com/m1k1o/go-transcode
+commit: f8137e68c7b8da88c51aec9563eec9585c10c723
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: a9b3e3f94968fe0c62428bef5b7a7cbe73b43f4130b7eea565a20d9065ff2486}
+copyright: Copyright 2021 m1k1o
+stars: 293
+last_upstream_commit: "2025-06-17"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

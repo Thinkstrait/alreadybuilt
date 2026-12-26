@@ -1,0 +1,72 @@
+schema_version: 1
+id: noworneverev--react-vscode-portfolio
+name: react-vscode-portfolio
+description: Portfolio site styled like VS Code, with Markdown pages.
+category: portfolio
+keywords: [portfolio, resume, cv, personal site, developer, about me, code editor look]
+stack: [typescript, react, material-ui]
+app_type: web
+features:
+  - text: Pages are rendered from Markdown files
+    evidence: [src/app/components/MDContainer.tsx]
+  - text: Explorer tree opens pages and can be hidden
+    evidence: [src/app/layout/AppTree.tsx, src/app/layout/App.tsx]
+  - text: Closable tabs for open pages
+    evidence: [src/app/layout/AppButtons.tsx]
+  - text: Dark and light theme, remembered in the browser
+    evidence: [src/app/layout/App.tsx]
+  - text: Markdown tables, code highlighting, alert boxes and raw HTML
+    evidence: [src/app/components/MDContainer.tsx]
+  - text: Profile links on the home screen and sidebar
+    evidence: [src/app/pages/links.tsx]
+  - text: Optional Google Analytics page view tracking
+    evidence: [src/app/hooks/usePageTracking.tsx]
+not_included: [Contact form, In-browser content editor, Search, Interface language switching, Backend or database]
+good_for: A developer who wants a personal resume and project site that looks like a code editor.
+not_for: People who want to manage content through an admin screen instead of editing files.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 16, loc: 1402, tokens: 15129}
+requires: [node 18]
+setup: [npm ci]
+build: null
+run: npm start
+test: null
+port: 3000
+open: /
+env_required: [BROWSER]
+config_files: []
+structure:
+  - {path: src/app/layout, role: 'Sidebar, explorer, tabs and status bar'}
+  - {path: src/app/layout/App.tsx, role: 'Layout, theme, tab state and routes'}
+  - {path: src/app/components/MDContainer.tsx, role: Markdown renderer}
+  - {path: src/app/pages, role: 'Home screen, page list and profile links'}
+  - {path: public/pages, role: Markdown content of the pages}
+  - {path: src/app/hooks/usePageTracking.tsx, role: Analytics page view tracking}
+  - {path: ".github/workflows/deploy.yml", role: GitHub Actions deployment workflow}
+customize:
+  - {what: Page texts such as experience and projects, where: public/pages}
+  - {what: 'Page list, order and routes', where: src/app/pages/pages.ts}
+  - {what: Profile and contact links, where: src/app/pages/links.tsx}
+  - {what: Owner name in development mode, where: ".env.development"}
+  - {what: Owner name and analytics id in production, where: ".env.production"}
+  - {what: Tagline on the home screen, where: src/app/pages/Home.tsx}
+  - {what: Image on the home screen, where: src/static/favicon.png}
+  - {what: Published site address (homepage field), where: package.json}
+known_issues: ['Status bar counts, Prettier, bell and feedback items are decorative', 'Author''s name, texts, links and repository address must be replaced', Web app manifest still has the Create React App sample name, Docker setup runs the development server on Node 17, "4 packages have critical vulnerabilities"]
+source: https://github.com/noworneverev/react-vscode-portfolio
+commit: ab26c54bdad5e195647842f36b709e1197eaff10
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: cf5191e2cc38a51d2899488490f6e5ae15342f23c41241d015a2ca2a213ab08f}
+copyright: Copyright (c) 2022 Yan-Ying Liao
+stars: 187
+last_upstream_commit: "2025-04-29"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 9, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

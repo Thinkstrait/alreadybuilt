@@ -1,0 +1,75 @@
+schema_version: 1
+id: nookipedia--nookipedia-api
+name: Nookipedia API
+description: REST API that serves Animal Crossing data from the Nookipedia wiki to app and bot developers.
+category: developer-tool
+keywords: [animal crossing, villagers, game data, fish, furniture, new horizons]
+stack: [python, flask, memcached, sqlite]
+app_type: api
+features:
+  - text: Villager lookup filtered by name, birthday, species or game
+    evidence: [nookipedia/cargo.py]
+  - text: Fish and other critters by month and hemisphere
+    evidence: [nookipedia/api/acnh/fish.py]
+  - text: Furniture, art and other New Horizons item endpoints
+    evidence: [nookipedia/api/acnh/furniture.py]
+  - text: Event calendar filtered by date or type
+    evidence: [nookipedia/cargo.py]
+  - text: API key checks and an admin endpoint that creates keys
+    evidence: [nookipedia/api/admin.py]
+  - text: Caches wiki query results in memcached
+    evidence: [nookipedia/cargo.py]
+  - text: Request monitoring dashboard grouped by API key
+    evidence: [nookipedia/dashboard.py]
+not_included: [Rate limiting, Self-service key signup, Key revocation endpoint, Automated tests]
+good_for: Animal Crossing apps and bots, or a model for an API over a wiki's Cargo tables
+not_for: Storing or editing your own data, or an end-user app
+data_model: [DB_KEYS, DB_ADMIN_KEYS]
+auth: [api-key]
+external_services: []
+backing_services: [memcached]
+ui_languages: [en]
+size: {files: 32, loc: 4347, tokens: 55566}
+requires: [python 3.11, apt libmemcached-dev sqlite3 zlib1g-dev]
+setup: [cp config.example.ini config.ini, python -m venv .venv, ".venv/bin/pip install -r requirements.txt \"Werkzeug<3\""]
+build: null
+run: ".venv/bin/flask run --host=0.0.0.0 --port=5000"
+test: null
+port: 5000
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: nookipedia/__init__.py, role: 'Flask app setup, error handlers and route registration'}
+  - {path: nookipedia/api/acnh, role: 'New Horizons endpoints, one file per data type'}
+  - {path: nookipedia/api/villagers.py, role: Villager endpoint}
+  - {path: nookipedia/api/admin.py, role: API key generation}
+  - {path: nookipedia/cargo.py, role: 'Wiki queries, filters, bot login and caching'}
+  - {path: nookipedia/models.py, role: Reshapes wiki rows into response JSON}
+  - {path: nookipedia/middlewares.py, role: API key check}
+  - {path: nookipedia/db.py, role: SQLite access}
+  - {path: nookipedia/utility.py, role: Field conversion and Accept-Version handling}
+  - {path: static, role: Home page and API documentation}
+customize:
+  - {what: 'Wiki URLs, secret, key database (copy to config.ini)', where: config.example.ini}
+  - {what: Dashboard password and timezone, where: dashboard-config.cfg}
+  - {what: Maximum rows per wiki query, where: limits.ini}
+  - {what: 'Home page text, links and analytics', where: static/index.html}
+  - {what: API documentation text, where: static/doc.yaml}
+  - {what: Response field formats, where: nookipedia/models.py}
+  - {what: Filter rules and wiki page link address, where: nookipedia/cargo.py}
+  - {what: 'Memcached address, fixed at 127.0.0.1', where: nookipedia/cache.py}
+known_issues: [The commands were tested with memcached at 127.0.0.1. Use your own values., SQLite key tables must be created by hand; there is no script, Dashboard login defaults to admin/admin, User input goes unescaped into wiki queries and the key insert SQL, Needs internet access to the Nookipedia wiki, Werkzeug is not pinned; the test run installed a version below 3, Bundled icon fonts and CSS are under OFL 1.1 and CC BY 4.0]
+source: https://github.com/Nookipedia/nookipedia-api
+commit: "3f5eb55eb1729a84c432be12865bd7b35671328a"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ce13d01f05353d7d7980fded3c6a97cb6ba837ea0e821daa23ff0466714bebf7}
+copyright: Copyright (c) 2020 Kevin Payravi
+stars: 55
+last_upstream_commit: "2026-10-26"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

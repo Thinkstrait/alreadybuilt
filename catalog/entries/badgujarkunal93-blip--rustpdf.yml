@@ -1,0 +1,82 @@
+schema_version: 1
+id: badgujarkunal93-blip--rustpdf
+name: RustPDF
+description: Offline desktop app to view, organize, convert, compress and protect PDF files.
+category: document-management
+keywords: [pdf editor, merge pdf, split pdf, compress, pdf viewer, combine files, sign, watermark]
+stack: [rust, egui, lopdf]
+app_type: desktop
+features:
+  - text: View PDFs with thumbnails, contents sidebar and zoom
+    evidence: [src/viewer.rs]
+  - text: Reorder the pages of a PDF
+    evidence: [src/app.rs, src/pdf_engine.rs]
+  - text: Merge several PDF files into one
+    evidence: [src/pdf_engine.rs]
+  - text: Split a PDF by page ranges
+    evidence: [src/pdf_engine.rs]
+  - text: Compress a PDF
+    evidence: [src/pdf_engine.rs]
+  - text: Convert images to a PDF
+    evidence: [src/pdf_engine.rs]
+  - text: Add watermarks, page numbers and signature images; crop pages
+    evidence: [src/pdf_engine.rs]
+  - text: Password-protect a PDF
+    evidence: [src/pdf_engine.rs]
+  - text: Edit metadata and bookmarks; repair and compare PDFs
+    evidence: [src/pdf_engine.rs]
+  - text: 'Windows: register as PDF viewer and set a quick-open hotkey'
+    evidence: [src/windows_integration.rs]
+not_included: [OCR, Certificate-based digital signatures, Editing existing page text, Word or Excel conversion, Filling in PDF forms]
+good_for: Offline PDF work on Windows or Linux desktops
+not_for: Web, mobile or shared team document storage
+data_model: [AppConfig]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 17, loc: 24463, tokens: 368268}
+requires: [rust 1, apt libegl1 libgl1 libgl1-mesa-dri, apt libgtk-3-dev libx11-xcb1 libxcursor1, apt libxi6 libxkbcommon-x11-0, apt libxkbcommon0 libxrandr2, apt poppler-utils]
+setup: [cargo fetch --locked]
+build: cargo build --locked
+run: cargo run --locked
+test: cargo test --locked
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'Entry point, window setup and crash log'}
+  - {path: src/app.rs, role: 'Application state, screens and tool list'}
+  - {path: src/pdf_engine.rs, role: PDF operations}
+  - {path: src/viewer.rs, role: PDF viewer}
+  - {path: src/pdf_preview.rs, role: Page rendering on Windows; Linux code in subfolder}
+  - {path: src/ui_kit.rs, role: Shared interface widgets}
+  - {path: src/config.rs, role: 'Saved settings, logging and error messages'}
+  - {path: src/windows_integration.rs, role: 'Launch arguments, file association and hotkey'}
+  - {path: src/tests.rs, role: Tests}
+  - {path: installer/rustpdf.iss, role: Windows installer script}
+  - {path: docs, role: Static download website}
+customize:
+  - {what: 'Colors, spacing and fonts', where: src/theme.rs}
+  - {what: Tool names and descriptions, where: src/app.rs}
+  - {what: PDF processing rules, where: src/pdf_engine.rs}
+  - {what: 'Default theme, favorites and window size', where: src/config.rs}
+  - {what: Window title, where: src/main.rs}
+  - {what: Window icon image, where: assets/rustpdf.png}
+  - {what: Installer app name and publisher, where: installer/rustpdf.iss}
+  - {what: Windows executable version details, where: build.rs}
+known_issues: [Linux needs poppler-utils for previews and image export, Bundled Lucide icon font has its own license]
+source: https://github.com/badgujarkunal93-blip/rustpdf
+commit: "932218cdddda0f0dd9d7ab05ade23b92aaa49531"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "301ca7f67a15ebea51b7228fea49c334ee91d73450129eae14b8b89e4e8fd4f5"}
+copyright: Copyright (c) 2026 Kunal Badgujar
+stars: 90
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,71 @@
+schema_version: 1
+id: miguelangel-nubla--immich-upload-optimizer
+name: Immich Upload Optimizer
+description: Proxy that compresses photo and video uploads before they reach an Immich server.
+category: file-converter
+keywords: [photo compression, save storage, shrink images, video compressor, immich]
+stack: [go, docker]
+app_type: other
+features:
+  - text: Reverse proxy that passes other requests to the Immich server
+    evidence: [main.go]
+  - text: Processes uploads with shell commands chosen by file extension in a YAML file
+    evidence: [tasks.go, config.go]
+  - text: Sends the original to Immich if the result is not smaller
+    evidence: [jobs.go]
+  - text: Redirects browser uploads to a wait URL to avoid timeouts
+    evidence: [jobs.go]
+  - text: Bundled lossless and lossy task files
+    evidence: [config/lossless/tasks.yaml, config/profile1/tasks.yaml]
+  - text: Runs at most 10 processing commands at once
+    evidence: [tasks.go, main.go]
+  - text: Logs original and processed file sizes
+    evidence: [jobs.go]
+not_included: [Processing files already in the library, Web interface or settings page, Sign-in of its own, HTTPS listener, Database or persistent job queue]
+good_for: Immich owners who want new uploads stored in less space
+not_for: Those needing maintained software or conversion of an existing library
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 7, loc: 694, tokens: 7934}
+requires: [go 1.23]
+setup: [go mod download]
+build: go build -o immich-upload-optimizer .
+run: "./immich-upload-optimizer -upstream http://localhost:3001 -tasks_file config/passthrough-all/tasks.yaml"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: 'Flags, environment variables, HTTP server and request routing'}
+  - {path: jobs.go, role: 'Upload interception, forwarding to Immich and the wait URL'}
+  - {path: tasks.go, role: Temporary files and running of task commands}
+  - {path: config.go, role: Loads and checks the task file}
+  - {path: config, role: Bundled task files and a HEIC conversion script}
+  - {path: Dockerfile.goreleaser, role: Ubuntu image with the conversion tools}
+  - {path: Dockerfile.amd64.goreleaser, role: Image based on jlesage/handbrake}
+  - {path: ".goreleaser.yaml", role: Release build configuration}
+customize:
+  - {what: Default conversion commands and file types in Docker, where: config/lossless/tasks.yaml}
+  - {what: Lossy conversion profile, where: config/profile1/tasks.yaml}
+  - {what: HEIC to JPEG-XL quality and motion photo rule, where: config/profile1/heic2jxl.sh}
+  - {what: 'Flag defaults, concurrency limit and startup notice', where: main.go}
+  - {what: Rule for replacing the original and client redirect list, where: jobs.go}
+  - {what: Conversion tools in the Ubuntu image, where: Dockerfile.goreleaser}
+known_issues: [No longer developed; replaced by immich-optimizer, Upload fails if its tasks fail or no task matches the extension, 'Tasks run before Immich checks credentials, so anyone reaching the proxy can start them', Immich response headers are not returned for intercepted uploads, Needs an Immich server and the tools named in the task file]
+source: https://github.com/miguelangel-nubla/immich-upload-optimizer
+commit: "0db5e81d799a01e24a48ecd8bc5e9ac8f879acca"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "904673236fb419cfa1917407893bea7a73c5f35b7c07e839504e8846efd90f82"}
+copyright: Copyright (c) 2025 Miguel Angel Nubla
+stars: 314
+last_upstream_commit: "2026-12-13"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

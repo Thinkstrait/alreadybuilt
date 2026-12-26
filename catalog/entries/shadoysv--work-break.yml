@@ -1,0 +1,70 @@
+schema_version: 1
+id: shadoysv--work-break
+name: work-break
+description: Command-line work and break timer for desktop users that suggests how long to rest.
+category: time-tracking
+keywords: [pomodoro, break reminder, rest timer, work timer, focus, fatigue]
+stack: [rust, clap]
+app_type: cli
+features:
+  - text: Switches between work and break by command
+    evidence: [src/main.rs, src/activities.rs]
+  - text: Computes suggested break length with an adjustable formula
+    evidence: [src/math.rs]
+  - text: Carries unrested time over into the next work period
+    evidence: [src/activities.rs]
+  - text: Notifies at two strain thresholds, a daily work limit and break end
+    evidence: [src/app.rs]
+  - text: Shows phase, strain, today's work time and suggested break
+    evidence: [src/app.rs]
+  - text: Config file sets phase names, limits and the hour a work day starts
+    evidence: [src/app.rs]
+  - text: Running process accepts reload, notify and terminate commands
+    evidence: [src/main.rs, src/app.rs]
+not_included: [Graphical window or tray icon, History or reports for past days, 'Projects, tasks or tags', Idle or keyboard activity detection, Screen locking or app blocking during breaks, Data export or sync]
+good_for: People who want desktop break reminders controlled by commands or shortcut keys
+not_for: Billing hours, team time tracking or mobile use
+data_model: [State, Activity, Config]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 5, loc: 605, tokens: 8049}
+requires: [rust 1]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked
+run: cargo run --release --locked -- --help
+test: cargo test --release --locked
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: Command parsing and messages to the running process}
+  - {path: src/app.rs, role: 'Config, status text, notifications and background loop'}
+  - {path: src/activities.rs, role: 'Work periods, switching and strain totals'}
+  - {path: src/math.rs, role: 'Break formula, default coefficients and tests'}
+  - {path: extra/linux, role: 'Desktop entry, autostart file and icons'}
+  - {path: extra/osx, role: macOS app bundle template}
+  - {path: windows, role: 'Windows icon, manifest and resource file'}
+  - {path: Makefile, role: Builds the macOS app and disk image}
+customize:
+  - {what: Default break formula coefficients, where: src/math.rs}
+  - {what: 'Default phase limits and names, notification texts', where: src/app.rs}
+  - {what: Commands and their help texts, where: src/main.rs}
+  - {what: Linux menu entry, where: extra/linux/usr/share/applications/Work-break.desktop}
+  - {what: macOS bundle name and identifier, where: extra/osx/Work-break.app/Contents/Info.plist}
+known_issues: ['Built as a Windows GUI program, so status output does not show in a Windows console', 'If not already running, the bare, work and break commands stay in the foreground', Reload panics if phase 1 is not set to end before phase 2]
+source: https://github.com/ShadoySV/work-break
+commit: "59a7db538a61f3ae32cfa61b41f03bf527dcf79b"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a64603b99100a4017f46cab59e34a09b67b320785a7b96034ee59c046b886401}
+copyright: Copyright 2023 Sergei Shadoy
+stars: 24
+last_upstream_commit: "2026-10-12"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

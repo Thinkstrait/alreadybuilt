@@ -1,0 +1,76 @@
+schema_version: 1
+id: mian196--fmhy-bookmarks-extension
+name: FMHY Bookmarks Auto-Sync
+description: Browser extension that syncs FMHY links from GitHub into bookmarks.
+category: bookmark-manager
+keywords: [bookmarks, favorites, link sync, auto update, curated links, free media]
+stack: [javascript, webextension]
+app_type: extension
+features:
+  - text: Writes a GitHub bookmark HTML file into a browser folder
+    evidence: [src/lib/html_parser.js, src/lib/bookmark_sync.js]
+  - text: Checks for new commits at browser start and every 6 hours
+    evidence: [src/background/service_worker.js]
+  - text: Adds, removes and renames only what changed
+    evidence: [src/lib/bookmark_sync.js]
+  - text: Full or starred list, filtered by top-level category
+    evidence: [src/options/options.js]
+  - text: Syncs from a personal fork, private with a token
+    evidence: [src/background/service_worker.js]
+  - text: Puts the folder on the bar, Other Bookmarks or Firefox menu
+    evidence: [src/lib/bookmark_sync.js]
+  - text: Popup with sync status, link count and manual sync
+    evidence: [src/popup/popup.js]
+  - text: Optional desktop notification of changes
+    evidence: [src/background/service_worker.js]
+not_included: [Uploading local bookmark changes to GitHub, Sources outside GitHub, Bookmark backup or restore, Search or editing of bookmarks, Setting for the check interval]
+good_for: FMHY users, or a base for one-way bookmark sync from GitHub
+not_for: Managing or two-way syncing personal bookmarks
+data_model: [settings, lastSyncStatus, lastCommitSha, availableCategories, bookmarks]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 12, loc: 3485, tokens: 44644}
+requires: [python 3.12]
+setup: []
+build: python tools/build.py && python -m zipfile -e dist/*.chromium.zip dist/unpacked
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/background/service_worker.js, role: 'Sync flow, triggers, GitHub requests, notifications'}
+  - {path: src/lib/bookmark_sync.js, role: 'Compares and writes browser bookmarks, category filter'}
+  - {path: src/lib/html_parser.js, role: Parses bookmark HTML into a tree}
+  - {path: src/lib/webextension-polyfill.js, role: Shared API object for Chromium and Firefox}
+  - {path: src/popup, role: Toolbar popup}
+  - {path: src/options, role: Settings page}
+  - {path: platform/chromium/manifest.json, role: Chromium manifest}
+  - {path: platform/firefox/manifest.json, role: Firefox manifest}
+  - {path: tools/build.py, role: Builds ZIP packages for both browsers}
+customize:
+  - {what: Source file names and check interval, where: src/background/service_worker.js}
+  - {what: Category names and descriptions, where: src/options/options.js}
+  - {what: Settings page texts, where: src/options/options.html}
+  - {what: 'Popup layout, captions and footer link', where: src/popup/popup.html}
+  - {what: Toolbar and extension icons, where: src/assets/icons}
+  - {what: Chromium name and permitted hosts, where: platform/chromium/manifest.json}
+  - {what: Firefox add-on ID and permitted hosts, where: platform/firefox/manifest.json}
+  - {what: Rules for adding and removing bookmarks, where: src/lib/bookmark_sync.js}
+known_issues: [Needs internet access to GitHub., A user's own folder named FMHY can be taken over and its items deleted., Installing writes default settings over synced ones., The GitHub token is kept in browser sync storage.]
+source: https://github.com/mian196/fmhy-bookmarks-extension
+commit: cf6e51bb568653847885ac7b3831e06a8ebaabbf
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "184e1e01c90b47c110c8fa92311c17893812d4d9b5dc8078848b48498fa40b72"}
+copyright: Copyright (c) 2026 Muhammad Muzammal
+stars: 148
+last_upstream_commit: "2026-11-23"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,69 @@
+schema_version: 1
+id: eyalzh--kanban-mcp
+name: MCP Kanban
+description: Kanban boards that AI coding agents fill through MCP, with a local web UI for people.
+category: kanban
+keywords: [kanban, task board, ai agent, coding assistant, project planning, task tracker]
+stack: [typescript, nodejs, sqlite, react, fastify]
+app_type: web
+features:
+  - text: MCP tools to create and list boards and add, move, read and delete tasks
+    evidence: [mcp-server/server.ts]
+  - text: Work-in-progress limit of 3 on the In Progress column
+    evidence: [shared/db/src/db.ts, mcp-server/server.ts]
+  - text: MCP prompts to start a project and to resume one
+    evidence: [mcp-server/server.ts]
+  - text: Web list of boards, with deletion after confirmation
+    evidence: [web-ui/src/components/BoardList.tsx]
+  - text: Drag and drop of tasks between columns in the browser
+    evidence: [web-ui/src/components/BoardDetail.tsx]
+  - text: Side panel to read and edit a task's Markdown text
+    evidence: [web-ui/src/components/TaskDetail.tsx]
+not_included: [Creating boards or tasks in the web UI, Custom columns or WIP limits, 'Due dates, assignees, labels or priorities', Reordering tasks within a column, User accounts or sign-in, Search or filtering]
+good_for: Letting an AI agent in an MCP client keep plans and progress on one machine
+not_for: Teams that need a shared or hosted board with accounts
+data_model: [Board, Column, Task]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 26, loc: 2819, tokens: 35860}
+requires: [node 22]
+setup: [npm ci --prefix shared/db, npm ci --prefix web-ui, npm ci --prefix web-server]
+build: npm run build --prefix shared/db && npm run build --prefix web-ui && npm run build --prefix web-server
+run: npm run start --prefix web-server
+test: npm test --prefix shared/db
+port: 8221
+open: /
+env_required: [MCP_KANBAN_DB_FOLDER_PATH]
+config_files: []
+structure:
+  - {path: mcp-server/server.ts, role: MCP tools and prompts over stdio}
+  - {path: shared/db/src/db.ts, role: SQLite schema and board and task logic}
+  - {path: shared/db/test/db_test.ts, role: Database tests}
+  - {path: web-server/src/web-server.ts, role: REST API and serving of the built web UI}
+  - {path: web-server/index.ts, role: Web server entry point}
+  - {path: web-ui/src/components, role: 'Board list, board view and task panel'}
+  - {path: web-ui/src/services/api.ts, role: Browser calls to the API}
+  - {path: Dockerfile, role: Image for the MCP server}
+customize:
+  - {what: Default columns and WIP limits, where: mcp-server/server.ts}
+  - {what: Agent prompts and tool descriptions, where: mcp-server/server.ts}
+  - {what: Header title, where: web-ui/src/App.tsx}
+  - {what: Database schema and task rules, where: shared/db/src/db.ts}
+  - {what: 'Port, host and allowed origins', where: web-server/src/web-server.ts}
+  - {what: Screen refresh interval, where: web-ui/src/main.tsx}
+known_issues: [Set MCP_KANBAN_DB_FOLDER_PATH to the same absolute folder for both servers; their defaults differ, 'The Docker image runs only the MCP server, not the web UI', Moves do not check that the target column is on the same board, Task positions are not renumbered after moves or deletions, A board's Updated At never changes after creation, "2 packages have critical vulnerabilities"]
+source: https://github.com/eyalzh/kanban-mcp
+commit: "834bdb3994942374e1ec9ebe197a6d48442b0ef1"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8ec700410b3e2f6faa18b1972364160b9c8376bbaff45f64c86549475c685f3d"}
+copyright: Copyright (c) 2025 eyalzh
+stars: 41
+last_upstream_commit: "2025-07-13"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

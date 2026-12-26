@@ -1,0 +1,73 @@
+schema_version: 1
+id: nathn--squakr
+name: Squakr
+description: Twitter-like microblog where members post, reply, like and follow each other.
+category: social-network
+keywords: [social network, microblog, twitter clone, community, posts, followers, timeline]
+stack: [javascript, nodejs, express, mongodb, pug]
+app_type: web
+features:
+  - text: Posts with images or video, hashtags and mentions
+    evidence: [controllers/squakController.js]
+  - text: Follows and a timeline of followed accounts
+    evidence: [controllers/appController.js]
+  - text: Notifications page
+    evidence: [controllers/appController.js]
+  - text: Profiles and user search
+    evidence: [controllers/userController.js]
+  - text: Moderators can delete posts
+    evidence: [controllers/squakController.js]
+  - text: Read-only JSON API
+    evidence: [controllers/APIController.js]
+not_included: [Direct messages, Reposts, Password reset, Account deletion, Editing posts, Blocking users, Automated tests]
+good_for: A small self-hosted community microblog in French or English, after bug fixes.
+not_for: Running unchanged, or communities that need private messaging.
+data_model: [User, Tweet, Reply]
+auth: [email-password]
+external_services: [Cloudinary]
+backing_services: [mongodb]
+ui_languages: [fr, en]
+size: {files: 49, loc: 5964, tokens: 84710}
+requires: [node 20]
+setup: [npm ci]
+build: null
+run: npm start
+test: null
+port: 3000
+open: /
+env_required: [DATABASE, SECRET, CLOUD_NAME, CLOUD_API_KEY, CLOUD_API_SECRET]
+config_files:
+  - {path: variables.env, purpose: Environment variables that the README asks for in the root folder.}
+structure:
+  - {path: app.js, role: 'Server setup: database, sessions, CSRF, Cloudinary'}
+  - {path: routes/index.js, role: Routes and rate limit}
+  - {path: controllers/userController.js, role: 'Accounts, profiles, search, follows, likes, emails'}
+  - {path: controllers/squakController.js, role: 'Posts, replies, uploads, delete, report, pin'}
+  - {path: controllers/appController.js, role: Home timeline and notifications}
+  - {path: controllers/APIController.js, role: JSON API}
+  - {path: models, role: 'User, Tweet and Reply schemas'}
+  - {path: views, role: Pug pages and card mixins}
+  - {path: views/scripts/scriptlayout.js, role: Browser script and status messages}
+  - {path: public/style.css, role: Main stylesheet}
+customize:
+  - {what: 'Name, URL and header (in a copy of this example file)', where: variables.env.example}
+  - {what: Colors and layout, where: public/style.css}
+  - {what: Terms of use, where: views/cgu.pug}
+  - {what: Email templates and reserved usernames, where: controllers/userController.js}
+  - {what: Status and error messages, where: views/scripts/scriptlayout.js}
+  - {what: Footer, where: views/mixins/_footer.pug}
+  - {what: User profile fields and default language, where: models/User.js}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., 'No view sends the CSRF token app.js requires, so sign-up, login and posting get 403.', Deleting a post can also delete an unrelated reply., Anyone can confirm accounts; any signed-in user can verify them., The www link rule allows HTML attribute injection in posts., "4 packages have critical vulnerabilities."]
+source: https://github.com/Nathn/Squakr
+commit: "31c6297217d737d0b503b0077cc2d9f1a1f3fef0"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "24021d09303b90ab466674d3007be78aa84356b630b6932138d082a7605e32c0"}
+copyright: Copyright (c) 2020 Nathn
+stars: 23
+last_upstream_commit: "2025-03-13"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 4, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

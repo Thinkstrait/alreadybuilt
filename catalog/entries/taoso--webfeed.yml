@@ -1,0 +1,73 @@
+schema_version: 1
+id: taoso--webfeed
+name: WebFeed
+description: Browser extension that finds RSS/Atom feeds on web pages and collects their posts into one reading list.
+category: rss-reader
+keywords: [rss, feed reader, news reader, blogs, subscribe, aggregator, reading list]
+stack: [javascript, webextension, indexeddb]
+app_type: extension
+features:
+  - text: Detects RSS/Atom feeds on the open tab and lists them in a toolbar popup
+    evidence: [event.js, js/page.js]
+  - text: Previews a feed with subscribe and unsubscribe; subscriptions are saved as bookmarks
+    evidence: [js/show.js, js/store.js]
+  - text: Shows entries from subscribed feeds in one newest-first list that loads on scroll
+    evidence: [js/list.js]
+  - text: Fetches subscribed feeds in the background at a set interval
+    evidence: [event.js, js/utils.js]
+  - text: Imports and exports subscriptions as OPML
+    evidence: [js/feeds.js]
+  - text: Fetch log lists feeds that timed out, were not found, redirected or failed
+    evidence: [js/logs.js]
+  - text: Settings for entries per fetch, interval, timeout and days to keep
+    evidence: [js/options.js]
+not_included: [Per-article read or unread marks, Article search, Folders or tags for feeds, Starring or saving articles, Full article view, Desktop notifications]
+good_for: A simple in-browser feed reader with no account or server.
+not_for: Those needing a hosted reader, a mobile app or per-article read tracking.
+data_model: [Feed, entries, fetchlog]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 30, loc: 3452, tokens: 33405}
+requires: [node 22, apt librsvg2-bin make rsync]
+setup: [npm install --prefix js]
+build: make chrome
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: event.js, role: 'Background script: feed detection on tabs, sync alarm'}
+  - {path: js/store.js, role: 'Bookmarks, IndexedDB entries and browser storage'}
+  - {path: js/utils.js, role: 'Feed fetching, sync and shared helpers'}
+  - {path: js/feed.js, role: Turns RSS and Atom into entries}
+  - {path: js/parser.js, role: Streaming XML parser}
+  - {path: js/list.js, role: Reading list page}
+  - {path: js/show.js, role: Single feed page with subscribe button}
+  - {path: app.json, role: Manifest template}
+  - {path: Makefile, role: Builds the extension into build/}
+  - {path: js/test, role: Sample feeds and expected parser output}
+customize:
+  - {what: Extension manifest settings, where: app.json}
+  - {what: Firefox ID and minimum browser versions, where: app.js}
+  - {what: Extension icons, where: icons}
+  - {what: Page width and header style, where: css/header.css}
+  - {what: URL patterns used to guess feed links, where: js/page.js}
+  - {what: Feed fields read and summary length limit, where: js/feed.js}
+known_issues: ['With 10 or fewer feeds, sync skips the unread badge and old-entry cleanup, as saving is not awaited', A feed with an undated entry fails to display, 'OPML export does not escape feed URLs, so a URL with & gives invalid XML', Popup puts page-supplied feed titles into innerHTML (HTML injection)]
+source: https://github.com/taoso/webfeed
+commit: "15a3b6ac5722c4cb940031ae41a0beb770aa268b"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "154cc0655e57e9fad6f98c304a32038ba0506c66710f348c56b1b1f3ecd0ed1f"}
+copyright: Copyright (c) 2022 WebFeed
+stars: 54
+last_upstream_commit: "2026-07-03"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,69 @@
+schema_version: 1
+id: damientilman--mailchimp-mcp-server
+name: Mailchimp MCP Server
+description: MCP server that lets AI assistants read and manage a Mailchimp account.
+category: newsletter
+keywords: [mailchimp, email marketing, newsletter, campaigns, subscribers, mailing list, ai assistant]
+stack: [python, mcp, requests]
+app_type: cli
+features:
+  - text: 'Reads campaign reports: opens, clicks, bounces, unsubscribes'
+    evidence: [src/mailchimp_mcp_server/server.py]
+  - text: Creates, schedules, sends and deletes campaigns
+    evidence: [src/mailchimp_mcp_server/server.py]
+  - text: Manages audiences, members, tags and segments
+    evidence: [src/mailchimp_mcp_server/server.py]
+  - text: Reads and writes stores, orders, carts and promo codes
+    evidence: [src/mailchimp_mcp_server/server.py]
+  - text: Manages templates, landing pages and uploaded files
+    evidence: [src/mailchimp_mcp_server/server.py]
+  - text: Read-only and dry-run modes block or preview writes
+    evidence: [src/mailchimp_mcp_server/server.py, tests/test_safety_modes.py]
+  - text: Several Mailchimp accounts, chosen per call
+    evidence: [src/mailchimp_mcp_server/server.py, tests/test_accounts.py]
+  - text: Optional audit log and a filter for which tools are exposed
+    evidence: [src/mailchimp_mcp_server/server.py]
+not_included: [Graphical or web interface, HTTP transport for remote hosting, OAuth sign-in to Mailchimp, Transactional (Mandrill) email]
+good_for: Letting an AI assistant with MCP support query and manage Mailchimp accounts.
+not_for: People without Mailchimp, or who want a point-and-click app.
+data_model: []
+auth: [none]
+external_services: [Mailchimp]
+backing_services: []
+ui_languages: [en]
+size: {files: 13, loc: 8996, tokens: 193746}
+requires: [python 3.13]
+setup: [python -m venv .venv, ".venv/bin/pip install --no-user -e \".[dev]\""]
+build: null
+run: ".venv/bin/python -c \"from mailchimp_mcp_server import server as s; print(s.describe_tools())\""
+test: ".venv/bin/python -m pytest"
+port: null
+open: null
+env_required: [MAILCHIMP_API_KEY]
+config_files: []
+structure:
+  - {path: src/mailchimp_mcp_server/server.py, role: 'Tools, API requests, safety guards and account loading'}
+  - {path: tests, role: Pytest suite that mocks the Mailchimp API}
+  - {path: pyproject.toml, role: 'Package metadata, dependencies and commands'}
+  - {path: Dockerfile, role: Container image that runs the server}
+  - {path: ".github/workflows", role: Tests and publishing to PyPI and a container registry}
+customize:
+  - {what: 'Add, remove or change tools and safety rules', where: src/mailchimp_mcp_server/server.py}
+  - {what: 'Package name, version and command names', where: pyproject.toml}
+  - {what: One-click install settings, where: smithery.yaml}
+  - {what: 'Directory listing name, description and author', where: glama.json}
+  - {what: Tests for new or changed tools, where: tests/test_tools_smoke.py}
+known_issues: ['Writes, including sends and deletes, are on unless read-only or dry-run is set.', 'Nearly all code is in one file of about 8,700 lines.']
+source: https://github.com/damientilman/mailchimp-mcp-server
+commit: "04bf75135a731e2e3a39bb35d6b52d45c13af91a"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "31a2aea5416f60160fad04153975b1a6738d77854ecb409509cf63a59331971d"}
+copyright: Copyright (c) 2026 Damien Tilman
+stars: 26
+last_upstream_commit: "2026-11-18"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,79 @@
+schema_version: 1
+id: tanq16--expenseowl
+name: ExpenseOwl
+description: Self-hosted expense and income tracker for one person or a household.
+category: expense-tracking
+keywords: [expense tracker, spending, money, household, receipts, bills, subscriptions, income]
+stack: [go, javascript, tailwindcss, chartjs]
+app_type: web
+features:
+  - text: Expenses and income with tags and receipts
+    evidence: [internal/ledger/store.go]
+  - text: Cycle totals per currency, carried balance
+    evidence: [internal/ledger/query.go]
+  - text: Flags unusual and regular spending
+    evidence: [internal/ledger/query.go]
+  - text: Search, filter and bulk edit entries
+    evidence: [internal/ledger/query.go]
+  - text: Recurring entries
+    evidence: [internal/ledger/recurring.go]
+  - text: Shared ledgers, edit or view-only
+    evidence: [internal/auth/access.go]
+  - text: CSV import with presets and column mapping
+    evidence: [internal/server/static/app.js]
+  - text: CSV export and ZIP backup restore
+    evidence: [internal/ledger/backup.go]
+  - text: Admin-created username logins, optional 2FA
+    evidence: [internal/auth/users.go, internal/auth/totp.go]
+  - text: API tokens, read-only or read-write
+    evidence: [internal/auth/tokens.go]
+not_included: [Bank sync, Budgets, Currency conversion, Account transfers, Self sign-up, Email or push alerts, SSO login]
+good_for: Households wanting a self-hosted log of spending, typed in or imported by CSV
+not_for: Double-entry accounting, envelope budgeting or business books
+data_model: [Transaction, RecurringRule, Attachment, Config, User, Session, Token, Space]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 26, loc: 11196, tokens: 181224}
+requires: [go 1.27, node 22]
+setup: [go mod download, npm install --no-save chart.js@4.6.1 lucide-static@1.77.0 pdfjs-dist@6.5.438 tailwindcss@4.3.5 @tailwindcss/cli@4.3.5 @fontsource/inter @fontsource/jetbrains-mono, node copy-assets.mjs, npx tailwindcss -i internal/server/tailwind.css -o internal/server/static/css/tailwind.css --minify]
+build: go build -o expenseowl .
+run: "./expenseowl -listen 127.0.0.1:8080"
+test: go test ./...
+port: 8080
+open: /
+env_required: []
+config_files:
+  - {path: copy-assets.mjs, purpose: 'Places the icons, Chart.js, PDF.js and fonts from npm packages where the application embeds them.'}
+structure:
+  - {path: main.go, role: Command flags and startup}
+  - {path: internal/server/server.go, role: 'Routes, security headers, hourly recurring job'}
+  - {path: internal/server/handlers.go, role: Ledger API handlers}
+  - {path: internal/ledger, role: 'JSON file storage, queries, recurring, backup'}
+  - {path: internal/auth, role: 'Sign-in, users, sessions, tokens, access'}
+  - {path: internal/server/static, role: Plain JavaScript frontend}
+  - {path: Makefile, role: Asset download and builds}
+customize:
+  - {what: 'Default currency, billing cycle and category', where: internal/ledger/models.go}
+  - {what: Supported currencies, where: internal/ledger/currencies.go}
+  - {what: Theme colors and page header, where: internal/server/static/index.html}
+  - {what: Main screens and CSV import presets, where: internal/server/static/app.js}
+  - {what: Logo, where: internal/server/static/icons/logo.svg}
+  - {what: Installed app name, where: internal/server/static/manifest.json}
+  - {what: Lockout limit and password hashing settings, where: internal/auth/auth.go}
+  - {what: 'Transaction storage, to move to a database', where: internal/ledger/store.go}
+known_issues: [make assets must download frontend files from CDNs before building, Sign-in works only over HTTPS or localhost, Admin setup needs a token from the log]
+source: https://github.com/Tanq16/ExpenseOwl
+commit: "2fb1bbc656befc7dccba646a0eb7697dd0ba2d25"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4c084baadaec64b48337ef6e3a813358dcdb6c02c64d24c688c7a687695d2730"}
+copyright: Copyright (c) 2024 Tanishq Rupaal
+stars: 1544
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

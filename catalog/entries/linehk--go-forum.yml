@@ -1,0 +1,72 @@
+schema_version: 1
+id: linehk--go-forum
+name: go-forum
+description: A simple web forum in Chinese where registered users start threads and post replies.
+category: forum
+keywords: [forum, message board, discussion, bbs, community, threads]
+stack: [go, mysql]
+app_type: web
+features:
+  - text: Sign up with email, username, password and security question
+    evidence: [controller/auth.go]
+  - text: Log in and out with database-stored cookie sessions
+    evidence: [controller/auth.go]
+  - text: Change password by giving the current one
+    evidence: [controller/auth.go]
+  - text: List threads with author, time and post count
+    evidence: [controller/controller.go]
+  - text: Create threads
+    evidence: [controller/thread.go]
+  - text: Read a thread and reply in plain text
+    evidence: [controller/thread.go, controller/post.go]
+not_included: [Editing or deleting threads and posts, Search results (only the form exists), Boards or categories, Pagination, Author names on replies, Password recovery by email]
+good_for: A small base for a Chinese-language forum in Go, or for learning web basics.
+not_for: Public sites without security fixes, or communities needing moderation.
+data_model: [User, Session, Hint, Thread, Post]
+auth: [email-password]
+external_services: []
+backing_services: [mysql]
+ui_languages: [zh-CN]
+size: {files: 26, loc: 1280, tokens: 13103}
+requires: [go 1.24, apt default-mysql-client]
+setup: [go mod download, mysql -h 127.0.0.1 -uroot -papp --skip-ssl < model/setup.sql]
+build: go build -o go-forum
+run: "./go-forum"
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: Starts the HTTP server}
+  - {path: controller/controller.go, role: 'Routes, thread list and template rendering'}
+  - {path: controller/auth.go, role: 'Signup, login, password change, admin, sessions'}
+  - {path: controller/thread.go, role: Create and read threads; empty edit and delete handlers}
+  - {path: controller/post.go, role: Replies; empty edit and delete handlers}
+  - {path: controller/search.go, role: Search page; empty search handlers}
+  - {path: model, role: SQL queries for each table}
+  - {path: model/setup.sql, role: Database schema}
+  - {path: view, role: HTML templates}
+  - {path: config.toml, role: Server and database settings}
+customize:
+  - {what: 'Site title, header and styles', where: view/layout.html}
+  - {what: Listen address and database connection, where: config.toml}
+  - {what: Tables and field lengths, where: model/setup.sql}
+  - {what: Add pages and routes, where: controller/controller.go}
+  - {what: Thread list page, where: view/index.html}
+  - {what: Implement search, where: controller/search.go}
+  - {what: Implement post editing and deletion, where: controller/post.go}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', Anyone can register as admin with a signup checkbox, Any logged-in user can post to /set_admin_action and promote users, 'Promoting a user rehashes the stored hash, breaking their password', No CSRF protection or session expiry; bcrypt uses minimum cost, golang.org/x/crypto has 4 critical advisories, Replies are stored in a 255-character column, model/setup.sql drops existing tables]
+source: https://github.com/linehk/go-forum
+commit: "053e877d4c238eea6981a05eda944bddada1c7d9"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c7286ef53e9fee4c47d4790bdaedd25983ae409e0c006eb5c34fd480836a64b7}
+copyright: Copyright (c) 2019 sulinehk
+stars: 54
+last_upstream_commit: "2025-04-15"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

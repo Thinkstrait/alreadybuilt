@@ -1,0 +1,76 @@
+schema_version: 1
+id: fathiraz--refined-github-projects
+name: Refined GitHub Projects
+description: Browser extension that adds bulk editing and sprint tools to GitHub Projects.
+category: project-management
+keywords: [bulk edit, issues, sprint, project board, duplicate]
+stack: [typescript, react, wxt, graphql]
+app_type: extension
+features:
+  - text: Bulk edit project fields, assignees and labels
+    evidence: [src/background/bulk-update.ts]
+  - text: Close, reopen, lock, pin or remove items in bulk
+    evidence: [src/background/bulk-state.ts]
+  - text: Rename titles and transfer issues in bulk
+    evidence: [src/background/bulk-rename.ts]
+  - text: Duplicate one item with its fields
+    evidence: [src/background/duplicate-handlers.ts]
+  - text: End a sprint, moving unfinished items on
+    evidence: [src/background/sprint-handlers.ts]
+  - text: Export selected rows to CSV
+    evidence: [src/features/bulk-utils.ts]
+  - text: Progress tracker with rate-limit waits
+    evidence: [src/lib/queue.ts]
+  - text: Set project fields while creating an issue
+    evidence: [src/background/create-issue.ts]
+  - text: Show issue hierarchy in a hover card on table rows
+    evidence: [src/features/hierarchy-injections.tsx, src/features/hierarchy-chip-tooltip.tsx]
+not_included: [GitHub Enterprise Server support, OAuth sign-in, CSV import, Translated interface, Scheduled or automatic actions]
+good_for: Teams that triage many items in GitHub Projects tables
+not_for: Other issue trackers or GitHub Enterprise Server
+data_model: [pat, username, SprintSettings]
+auth: [api-key]
+external_services: [GitHub]
+backing_services: []
+ui_languages: [en]
+size: {files: 181, loc: 29444, tokens: 401372}
+requires: [node 24]
+setup: [npx --yes pnpm@11.5.0 install --frozen-lockfile]
+build: npm run build
+run: null
+test: npm test
+port: null
+open: null
+env_required: [NODE_USE_ENV_PROXY]
+config_files: []
+structure:
+  - {path: src/entries, role: 'Background, content script, popup and options entry points'}
+  - {path: src/background, role: Message handlers that call the GitHub API}
+  - {path: src/features, role: Interface injected into GitHub pages}
+  - {path: src/ui, role: Shared interface components}
+  - {path: src/lib, role: 'API client, queries, queue, storage and page helpers'}
+  - {path: src/lib/messages.ts, role: Typed messages between page and background}
+  - {path: wxt.config.ts, role: Build settings and extension manifest}
+customize:
+  - {what: 'Extension name, permissions and Firefox ID', where: wxt.config.ts}
+  - {what: Toolbar and store icons, where: static/icon}
+  - {what: Token setup screen and requested scopes, where: src/features/token-setup.tsx}
+  - {what: Options page texts, where: src/entries/options/main.tsx}
+  - {what: Pages the content script runs on and what it injects, where: src/entries/content.ts}
+  - {what: Entries in the bulk actions overflow menu, where: src/features/bulk-actions-menu.tsx}
+  - {what: GitHub write operations, where: src/lib/graphql-mutations.ts}
+  - {what: Task spacing and rate-limit retries, where: src/lib/queue.ts}
+known_issues: ['Needs a GitHub token with project, read:org and repo scopes', Firefox add-on ID is an example.com placeholder, Some bulk actions are silently dropped when too many runs are active, Changes to GitHub's page markup can break it]
+source: https://github.com/fathiraz/refined-github-projects
+commit: "4697db8abc718fb8e6614d2ea4af7b45c16c2453"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5e2dfd6c6ba9e11a8a214c7bc7df08715980a5776644f8a19c5edcc1ed501758"}
+copyright: Copyright (c) 2026 Refined GitHub Projects Contributors
+stars: 39
+last_upstream_commit: "2026-08-22"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

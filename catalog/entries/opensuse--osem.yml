@@ -1,0 +1,75 @@
+schema_version: 1
+id: opensuse--osem
+name: OSEM
+description: 'Web app for organizing conferences: talk proposals, schedule, registration and tickets.'
+category: event-ticketing
+keywords: [conference, event, tickets, call for papers, schedule, speakers, summit]
+stack: [ruby, ruby-on-rails, postgresql]
+app_type: web
+features:
+  - text: Talk proposals with accept, reject and confirm states
+    evidence: [app/controllers/proposals_controller.rb]
+  - text: Dated calls for talks, tracks and booths
+    evidence: [app/models/cfp.rb]
+  - text: Conference registration with attendee limit
+    evidence: [app/models/registration.rb]
+  - text: Free tickets or card payment through Stripe
+    evidence: [app/models/payment.rb, app/models/ticket_purchase.rb]
+  - text: PDF tickets with QR codes
+    evidence: [app/pdfs/ticket_pdf.rb]
+  - text: Schedule pages and iCalendar export
+    evidence: [app/controllers/schedules_controller.rb]
+  - text: Organizer and staff roles per conference
+    evidence: [app/models/admin_ability.rb]
+  - text: Email notices to speakers and attendees
+    evidence: [app/mailers/mailbot.rb]
+not_included: [Refunds, Discount codes, Invoices, PayPal payments]
+good_for: Community or open source conferences with talk submissions
+not_for: Concerts or events with assigned seating
+data_model: [Conference, Event, Track, Registration, Ticket, TicketPurchase, Payment, User]
+auth: [email-password, oauth, sso]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 904, loc: 35129, tokens: 529014}
+requires: [ruby 3.4, node 22, apt imagemagick libpq-dev]
+setup: [bundle install, 'bin/rails db:schema:load db:seed']
+build: null
+run: bin/rails server -b 0.0.0.0 -p 3000
+test: RAILS_ENV=test bundle exec rspec spec/models
+port: 3000
+open: /
+env_required: [DATABASE_URL, OSEM_DB_HOST, OSEM_DB_USER, OSEM_DB_PASSWORD]
+config_files: []
+structure:
+  - {path: config/routes.rb, role: 'Public, admin and JSON API routes'}
+  - {path: app/models, role: 'Conference, program, ticket and user logic'}
+  - {path: app/controllers, role: Request handling for public pages}
+  - {path: app/controllers/admin, role: Organizer back office}
+  - {path: app/views, role: HAML page templates}
+  - {path: app/models/ability.rb, role: Permissions outside the admin area}
+  - {path: app/models/admin_ability.rb, role: Permissions for staff roles}
+  - {path: db/migrate, role: Database migrations}
+  - {path: config/initializers, role: 'Sign-in, Stripe, reCAPTCHA and Sentry setup'}
+customize:
+  - {what: 'Site name, SMTP, Stripe keys (in a copy of dotenv.example)', where: dotenv.example}
+  - {what: Look and styles, where: app/assets/stylesheets/osem.scss}
+  - {what: Public conference pages, where: app/views/conferences}
+  - {what: Card charge logic, where: app/models/payment.rb}
+  - {what: Default talk types and difficulty levels, where: app/models/program.rb}
+  - {what: PDF ticket layout, where: app/pdfs/ticket_pdf.rb}
+  - {what: Outgoing emails, where: app/mailers/mailbot.rb}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Critical vulnerability in activestorage, Map attribution in app/views/conferences/_venue_map.haml puts the displayed map material under CC-BY-SA 2.0, First sign-up becomes admin, Charges use the first ticket's currency, Queued email needs the Procfile worker]
+source: https://github.com/openSUSE/osem
+commit: "9f4015c83ac38e292c5756d1126e7519b311ab9f"
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "319d45c9593d119b5ecc69728cb83efb4ba9b56604a71a142ff8ba5bf3e054e2"}
+copyright: Copyright (c) 2013 Matt Barringer
+stars: 930
+last_upstream_commit: "2026-12-15"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,70 @@
+schema_version: 1
+id: deb-sig--double-entry-generator
+name: double-entry-generator
+description: Converts bank, payment app and broker exports to Beancount or Ledger for plain-text bookkeepers.
+category: accounting
+keywords: [bookkeeping, accounting, bank statement, converter, alipay, wechat pay, ledger]
+stack: [go]
+app_type: cli
+features:
+  - text: Converts exports from 23 bank, payment, shopping, broker and crypto sources
+    evidence: [pkg/provider/interface.go]
+  - text: YAML rules assign accounts and tags by payee, item, time or amount
+    evidence: [pkg/analyser/alipay/alipay.go]
+  - text: Imports files using YAML templates, local or from an online registry
+    evidence: [pkg/cmd/import.go, pkg/importer/engine.go]
+  - text: Lists and searches registry templates and creates a personal rule file
+    evidence: [pkg/cmd/template.go, pkg/cmd/config.go]
+  - text: Has a WebAssembly build for converting files in a browser
+    evidence: [cmd/wasm/main.go]
+not_included: [Desktop graphical interface, Direct bank connection or statement download, Duplicate transaction detection]
+good_for: Plain-text bookkeepers with Chinese, Hong Kong, Canadian or Interactive Brokers statement exports
+not_for: People wanting a bookkeeping app with screens, reports or bank sync
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, zh]
+size: {files: 207, loc: 19017, tokens: 224165}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o bin/double-entry-generator .
+run: "./bin/double-entry-generator --help"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: pkg/cmd, role: Commands and flags}
+  - {path: pkg/provider, role: 'Statement parsers, one folder per source'}
+  - {path: pkg/analyser, role: Rule matching that picks accounts and tags}
+  - {path: pkg/compiler, role: Beancount and Ledger writers}
+  - {path: pkg/ir/ir.go, role: Shared transaction model between parsers and writers}
+  - {path: pkg/importer, role: Template-driven import engine and registry access}
+  - {path: pkg/config/config.go, role: Structure of the YAML config file}
+  - {path: cmd/wasm/main.go, role: WebAssembly entry point}
+  - {path: example, role: 'Sample configs, statements and expected output'}
+  - {path: test/e2e.sh, role: Output tests for the providers}
+customize:
+  - {what: 'Accounts and Alipay rules, in a copy of the example', where: example/alipay/config.yaml}
+  - {what: Beancount entry layout, where: pkg/compiler/beancount/template.go}
+  - {what: Ledger entry layout, where: pkg/compiler/ledger/template.go}
+  - {what: Default template registry address, where: pkg/importer/store.go}
+  - {what: How Alipay rules are matched, where: pkg/analyser/alipay/alipay.go}
+  - {what: WeChat statement parsing, where: pkg/provider/wechat/parse.go}
+  - {what: Choice of help text language, where: pkg/cmd/i18n.go}
+known_issues: [Registry templates are downloaded from GitHub and need internet, The WebAssembly build lists only 13 of the providers, 'The default output name ends in .beancount, also for Ledger']
+source: https://github.com/deb-sig/double-entry-generator
+commit: "97a4f653347dcacfc383580ab00d78d7e8eeda8f"
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: null
+stars: 750
+last_upstream_commit: "2026-10-03"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

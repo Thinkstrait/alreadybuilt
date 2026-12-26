@@ -1,0 +1,71 @@
+schema_version: 1
+id: seonh0--naver-land-mcp
+name: naver-land-mcp
+description: MCP server that lets AI assistants look up Korean apartment listings and prices from Naver Real Estate.
+category: real-estate
+keywords: [apartment, real estate, house hunting, jeonse, rent, korea]
+stack: [python, fastmcp, requests]
+app_type: other
+features:
+  - text: Search sale, jeonse and rent listings by district and price
+    evidence: [server.py, naver_land.py]
+  - text: Sort sale listings by price per pyeong, rentals by price or deposit
+    evidence: [filter.py]
+  - text: Show complex details and unit types by number or name
+    evidence: [server.py, naver_land.py]
+  - text: Show market prices and recent actual sale prices by unit type
+    evidence: [naver_land.py]
+  - text: Write a Markdown report of sale listings for named complexes
+    evidence: [report.py, naver_land.py]
+  - text: Detect new, removed and repriced listings since the last check
+    evidence: [snapshot.py]
+  - text: Look up region codes by name and list provinces
+    evidence: [server.py]
+not_included: [Web or graphical interface, 'Villa, officetel or house listings', Scheduled checks or notifications, Loan or mortgage calculation]
+good_for: Personal apartment hunting in Korea through an MCP client such as Claude.
+not_for: Commercial services, markets outside Korea, or users needing an official data source.
+data_model: [snapshot, articles]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [ko]
+size: {files: 6, loc: 1006, tokens: 14226}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install \"mcp[cli]>=1.0\" \"fastmcp>=3\" \"requests>=2.31\""]
+build: null
+run: ".venv/bin/fastmcp list --help"
+test: null
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: server.py, role: MCP server entry point and the six tool definitions}
+  - {path: naver_land.py, role: 'Naver Real Estate client, district crawl and complex watching'}
+  - {path: filter.py, role: 'Price parsing, listing format, filtering and sorting'}
+  - {path: report.py, role: Markdown report for watched complexes}
+  - {path: snapshot.py, role: Saves listings and compares them with the previous run}
+  - {path: config.py, role: 'API address, headers, delays, limits and snapshot path'}
+  - {path: pyproject.toml, role: Python dependencies}
+customize:
+  - {what: 'Tool names, parameters and descriptions', where: server.py}
+  - {what: Report layout and Korean texts, where: report.py}
+  - {what: 'Request delay, retries and timeout', where: config.py}
+  - {what: District search cap (DEFAULT_MAX_COMPLEXES times 5), where: config.py}
+  - {what: Snapshot storage location, where: config.py}
+  - {what: Property type searched (apartments only) and API calls, where: naver_land.py}
+  - {what: Listing fields and sort order, where: filter.py}
+known_issues: [Needs internet; Naver's unofficial API may change or block access, District search covers only the 25 complexes with most listings, Changing watched complexes or price range causes false changes, Report omits complex names of removed listings, Below-market star compares all sizes with the first unit type's price]
+source: https://github.com/Seonh0/naver-land-mcp
+commit: "69fd95ffd4732a920be0e0a68fb6cd1aba6ebd4a"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5681ee574eaa115cda9aea06e604b0af9fee9864292dc6239b26a61a720e8e2b"}
+copyright: Copyright (c) 2026 naver-land-mcp contributors
+stars: 20
+last_upstream_commit: "2026-04-17"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
