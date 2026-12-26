@@ -69,6 +69,19 @@ class Statistics(unittest.TestCase):
             row["success"] = row["arm"] == "A" or row["task_id"] in ("t0", "t1")
         self.assertEqual(analyze.quality(rows)["verdict"], "dropped")
 
+    def test_trend_with_size(self):
+        sizes = {f"t{i}": 1000 * (i + 1) for i in range(6)}
+        rows = [run(t, "A", 1000) for t in sizes] + [run(t, "E", 2000 - 200 * i) for i, t in enumerate(sizes)]
+        trend = analyze.size_trend(analyze.ratio(rows, "total_tokens", "E"), sizes)
+        self.assertAlmostEqual(trend["rank_correlation"], -1)
+        self.assertAlmostEqual(trend["p"], 2 / 720)
+        self.assertGreater(trend["smaller"], trend["larger"])
+        planned = {"settings": {"model": "m"}, "runs": [{"run_id": r["run_id"], "task_id": r["task_id"], "size": sizes[r["task_id"]]} for r in rows]}
+        result = analyze.analyze(rows, {}, planned)
+        self.assertEqual(result["by_size"]["E/A"]["total_tokens"], trend)
+        self.assertIsNone(result["by_size"]["B/A"]["total_tokens"])
+        self.assertIn("E", result["by_arm"])
+
     def test_natural_distribution(self):
         rows = [run(f"c{i}", a, 50 if a == "B" else 100) for i in range(3) for a in "AB"]
         rows += [run(f"n{i}", a, 100, "none") for i in range(3) for a in "AB"]
@@ -188,6 +201,18 @@ class Files(unittest.TestCase):
         self.folder("r1", {"output": 100}, log(1000))
         runs, _ = analyze.load(self.folder("r2", {"total_tokens": 0}, log(500)))
         self.assertEqual((runs[1]["output"], runs[1]["tokens_complete"]), (50, False))
+
+    def test_long_prompts_of_the_reader_cost_more(self):
+        def events(reported):
+            return [{"type": "assistant", "parent_tool_use_id": "x", "message": {
+                        "id": i, "model": "claude-haiku-5-5", "usage": {"input_tokens": n}, "content": []}} for i, n in (("a", 50_000), ("b", 200_000))] + [
+                    {"type": "result", "modelUsage": {"claude-haiku-5-5": {"inputTokens": 250_000, "costUSD": reported}, "m": {}}}]
+        extra = {"models_used": ["claude-haiku-5-5", "m"], "cost_usd": 1}
+        self.folder("r1", extra, events(0.025))  # As if every prompt was short.
+        self.folder("r2", extra, events(0.105))  # Already right.
+        runs, _ = analyze.load(self.folder("r3", {**extra, "model": "claude-opus-5-6", "total_tokens": 0}, events(0)))
+        for got, cost in zip(runs, (1.08, 1, 0.105)):
+            self.assertAlmostEqual(got["cost_usd"], cost)
 
     def test_limit_use_across_a_reset(self):
         values = [("1", 1, 0.5), ("2", 1, 0.7), ("3", 1, 0.69), ("4", 2, 0.1), ("5", 2, 0.15)]

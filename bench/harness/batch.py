@@ -31,12 +31,14 @@ import measure  # noqa: E402
 PRODUCT = Path(os.environ.get("PRODUCT_DIR", Path(__file__).resolve().parents[2]))
 IMAGE = os.environ.get("BENCH_IMAGE", measure.IMAGE)
 PAUSE = 30 * 60  # After the subscription limit is hit, start nothing for this long.
-# What each arm adds to the same prompt.
+PLUGIN = {"B": "plugin", "E": "plugin-reader"}  # In E a cheaper model reads the copied application.
+# What each arm adds to the same prompt. A plan can set other sentences in settings.arm_text.
 ARM_TEXT = {
     "A": "",
     "B": "",
     "C": "The current folder already contains an open source project that suits this. Start from it and keep its license file.",
     "D": "If a suitable open source project exists on GitHub, start from it and adapt it. Keep its license file.",
+    "E": "",
 }
 # Not needed to read or rebuild a delivered application.
 JUNK = {"node_modules", ".git", ".venv", "venv", "target", ".next", ".nuxt", "__pycache__", ".gradle", ".angular", "obj",
@@ -101,7 +103,7 @@ def prepare(args):
     write(out / "run.json", run)
     text = subprocess.run([sys.executable, Path(args.bench) / "lib/prompt.py", run["task_id"]],
                           check=True, capture_output=True, text=True).stdout
-    extra = ARM_TEXT[run["arm"]]
+    extra = {**ARM_TEXT, **run.get("arm_text", {})}[run["arm"]]
     (out / "prompt.md").write_text(text.rstrip() + (f"\n\n{extra}\n" if extra else "\n"))
     shutil.copy(next(Path(args.bench).glob(f"tasks/*/{run['task_id']}/request.md")), out / "request.md")
     if run["arm"] == "C":
@@ -124,8 +126,9 @@ def agent(args):
     out = Path(args.run)
     run = read(out / "run.json")
     kw = {"expect_file": "run.sh"}
-    if run["arm"] == "B":
-        kw.update(plugin=PRODUCT / "plugin", mcp_config=mcp_config(PRODUCT / "plugin", out / "mcp.json"))
+    if run["arm"] in PLUGIN:
+        plugin = PRODUCT / PLUGIN[run["arm"]]
+        kw.update(plugin=plugin, mcp_config=mcp_config(plugin, out / "mcp.json"))
     if run["arm"] == "C":
         kw["start"] = out / "start"
     measure.run_and_record(options(run, out / "agent", **kw), (out / "prompt.md").read_text())

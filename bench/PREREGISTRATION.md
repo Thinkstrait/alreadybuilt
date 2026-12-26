@@ -169,6 +169,39 @@ It is exploratory, and it was added knowing the results of the other arms.
   12 of the 36 runs of the extra tasks were finished. None of these 12 belongs to the task that the rule selects.
 - The first paragraph about the extra tasks says that they were written to fit the catalog.
 
+## Larger applications
+
+Added on 2026-12-26, after the pilot and before any run of this part. **It is exploratory** and never part of the main test. The pilot found no saving on
+small applications. The question here is whether that changes when the application is larger.
+
+| Arm | Setup |
+| --- | --- |
+| **A** | Claude Code alone |
+| **B** | With the AlreadyBuilt plugin, and one sentence that asks to use it |
+| **E** | The same as B, but Claude Haiku 5.5 reads the copied application and reports to the main model |
+
+- **Tasks:** 6, each written from an application of the catalog with more than 10,000 own lines of code, which covers 83% to 88% of the requirements. All are `close`.
+  Before any run it was checked that the search finds the application and that it can be copied, for all 6. No task is dropped after its runs.
+- **Runs:** 6 tasks, 3 arms, 1 repetition: 18. The three arms of a task run at the same time. After the first task only this is looked at: did the runs end without a failure of the
+  infrastructure, did B and E copy an application, and did the reader run in E. If the reader or the plugin turns out to be broken, it is repaired, these three runs are repeated, and the report says so.
+- **Plugin and catalog:** one commit for all arms, `0262bcdc41841b1cc1d0b874cd6921713ff818e7`.
+- **The sentence in B and E**, word for word the same: "Start from a suitable application in the AlreadyBuilt catalog and adapt it. Keep its license file." The agent still searches and chooses by
+  itself. So the result says what AlreadyBuilt does **when it is used**, not how often it is used or what it does on average.
+  A run that still copies nothing stays in its arm, and the report names it.
+- **Limits of a run:** 150 minutes and $60 at list price, because the limits of the pilot are too low for this size. A run that reaches one counts as failed, and its tokens count.
+- **No judges**, to save usage. Quality is measured by the hidden checks only.
+- **Measures:** total tokens and list price with equal weight, both including subagents, and tokens for each model. E can lower the price without lowering the tokens. Then the
+  report says both in one sentence. Haiku 5.5 costs five times as much for prompts over 100,000 tokens. If the total of Claude Code leaves that out, `analyze.py` adds it from the log.
+  A run of E in which the main model never called the reader stays in E, and the report names it.
+- **Comparisons:** B/A, E/A and E/B, with the interval and the test from above. With 6 tasks, a difference can only be shown if all 6 point in the same direction. Everything else is "no
+  difference could be shown".
+- **Size** is the number of own lines of the application that the task was written from. It was counted before the runs. The tokens of arm A are not used as size, because they are
+  also the denominator of the ratio, which would create a trend by itself. For B/A and E/A the report gives the ratio of the 3 smaller and the 3 larger tasks and the rank
+  correlation between size and ratio with its exact p-value. With 6 tasks this can only give a hint.
+- **Even larger applications** are worth a test if, for B or E, the ratio of the 3 larger tasks is lower than that of the 3 smaller ones in both tokens and list price.
+
+The tasks were written to fit the catalog, which favors AlreadyBuilt. One repetition cannot separate the effect of an arm from chance within a single task.
+
 ## Known limits
 
 - Models wrote the tasks, checks and catalog entries, and act as judges. They may share blind spots.
@@ -185,3 +218,4 @@ It is exploratory, and it was added knowing the results of the other arms.
 - 2026-12-25, after 12 of the 36 runs of the extra tasks: the measures and the example for the report of the pilot were added. The author had seen the
   tokens, times and checks of these 12 runs, which belong to two tasks. Nothing that was already fixed changed.
 - 2026-12-25, after all 72 runs of the pilot: arm C was added for the 6 extra tasks, with the results of the other arms known.
+- 2026-12-26, after the pilot and before any of its runs: the part about larger applications was added, with arm E. Nothing about the main test changed.

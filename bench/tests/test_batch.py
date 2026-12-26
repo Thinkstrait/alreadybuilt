@@ -141,6 +141,32 @@ class Product(unittest.TestCase):
                 self.assertEqual(config["mcpServers"]["x"]["args"], ["/opt/plugin/s.mjs"])
 
 
+class Arms(unittest.TestCase):
+    def test_each_arm_gets_its_plugin_and_sentence(self):
+        for arm, plugin in {"A": None, "B": "plugin", "E": "plugin-reader"}.items():
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp = Path(tmp)
+                for name in ("plugin", "plugin-reader"):
+                    (tmp / name / ".claude-plugin").mkdir(parents=True)
+                    batch.write(tmp / name / ".claude-plugin/plugin.json", {"mcpServers": {}})
+                task = tmp / "tasks/dev/x"
+                task.mkdir(parents=True)
+                (task / "request.md").write_text("Build it")
+                (tmp / "lib").mkdir()
+                (tmp / "lib/prompt.py").write_text("print('Build it')")
+                (tmp / "plans").mkdir()
+                batch.write(tmp / "plans/p.json", make_plan.make({
+                    "seed": 1, "settings": {**SETTINGS, "arm_text": {"B": "Use it.", "E": "Use it."}}, "sizes": {"x": 12},
+                    "parts": [{"tasks": ["x"], "arms": [arm], "reps": 1}]}))
+                (tmp / "run").mkdir()
+                batch.prepare(argparse.Namespace(bench=tmp, results=tmp, plan="p", index=0, run=tmp / "run"))
+                self.assertEqual((tmp / "run/prompt.md").read_text(), "Build it\n" + ("\nUse it.\n" if plugin else ""))
+                self.assertEqual(batch.read(tmp / "run/run.json")["size"], 12)
+                with mock.patch.object(batch, "PRODUCT", tmp), mock.patch.object(measure, "run_and_record") as record:
+                    batch.agent(argparse.Namespace(run=tmp / "run"))
+                self.assertEqual(record.call_args[0][0].plugin, plugin and tmp / plugin)
+
+
 class Copy(unittest.TestCase):
     def test_judges_do_not_see_where_the_code_came_from(self):
         with tempfile.TemporaryDirectory() as tmp:
