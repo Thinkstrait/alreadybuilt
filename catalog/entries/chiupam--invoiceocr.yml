@@ -1,0 +1,78 @@
+schema_version: 1
+id: chiupam--invoiceocr
+name: invoiceOCR
+description: Web app for one user to scan, store and export Chinese invoices with OCR.
+category: document-management
+keywords: [invoice, receipt, fapiao, reimbursement, vat, train ticket, medical bill, scan, expenses]
+stack: [python, flask, sqlite]
+app_type: web
+features:
+  - text: OCR of invoice images and PDFs via Tencent Cloud or a vision model
+    evidence: [app/utils.py]
+  - text: Tries local text extraction first for PDFs
+    evidence: [app/utils.py]
+  - text: Types for VAT invoices, medical receipts and train tickets
+    evidence: [core/doc_types/__init__.py]
+  - text: Manual entry and editing of invoices with line items
+    evidence: [app/routes.py]
+  - text: Invoice list with number search, filters and sorting
+    evidence: [app/routes.py]
+  - text: Projects for grouping invoices
+    evidence: [app/routes.py]
+  - text: CSV or Excel export of an invoice, Excel export of a project
+    evidence: [core/invoice_export.py]
+  - text: Password login with TOTP two-step codes and lockout
+    evidence: [app/auth.py]
+not_included: [More than one user account, Issuing or sending invoices to customers, Payment tracking, Approval or reimbursement workflow]
+good_for: One person filing Chinese invoices by project
+not_for: Teams, full bookkeeping, or users who need a non-Chinese interface
+data_model: [Invoice, InvoiceItem, Project, Settings, User]
+auth: [other]
+external_services: [Tencent Cloud OCR (optional), SiliconFlow or own OCR server (optional)]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 72, loc: 11700, tokens: 194150}
+requires: [python 3.12, apt libgl1 libglib2.0-0]
+setup: [pip install -r requirements.txt pytest]
+build: null
+run: python run.py
+test: python -m pytest
+port: 5001
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: app/routes.py, role: 'Invoice, project, upload and settings routes'}
+  - {path: app/auth.py, role: 'Login, first-time setup and two-step routes'}
+  - {path: app/models.py, role: Database models}
+  - {path: app/utils.py, role: 'Upload processing, statistics, export and cleanup'}
+  - {path: app/templates, role: Page templates}
+  - {path: app/static, role: 'Styles, scripts and uploaded files'}
+  - {path: core/doc_types, role: Document types and their fields}
+  - {path: core/extractors, role: OCR backends and layout parsers}
+  - {path: core/invoice_export.py, role: CSV and Excel export}
+  - {path: run.py, role: 'Entry point, CLI commands and daily cleanup'}
+  - {path: test, role: Parser tests}
+customize:
+  - {what: App name and sidebar menu of main pages, where: app/templates/base.html}
+  - {what: Shared styles for pages built on base.html, where: app/static/css/style.css}
+  - {what: Database address and file size limit, where: app/config.py}
+  - {what: Add or change a document type, where: core/doc_types}
+  - {what: Change how local PDF text is parsed, where: core/extractors/local/parsers}
+  - {what: Export layout and columns, where: core/invoice_export.py}
+  - {what: Default request rate limits, where: app/__init__.py}
+  - {what: Failed login lockout rule, where: app/models.py}
+known_issues: [Files in /static/uploads are readable without login, run.py starts debug mode on all interfaces, SECRET_KEY has a fixed fallback, Settings form will not save without Tencent keys, Limit of 50 requests an hour can block normal use, 'Pillow: 4 critical advisories', Pages load assets from CDNs]
+source: https://github.com/chiupam/invoiceOCR
+commit: "5ab78d4e1b3f714ffd1b47170ce4e64fae08afa3"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 59
+last_upstream_commit: "2026-08-05"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 8, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

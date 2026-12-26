@@ -1,0 +1,73 @@
+schema_version: 1
+id: giovantenne--lastsignal
+name: LastSignal
+description: Self-hosted dead man's switch that sends encrypted messages if you stop checking in.
+category: security-tool
+keywords: [dead man switch, legacy messages, last wishes, after death, check-in]
+stack: [ruby, ruby-on-rails, sqlite]
+app_type: web
+features:
+  - text: Email check-ins and reminders, then automatic delivery
+    evidence: [app/jobs/process_checkins_job.rb]
+  - text: Messages encrypted in the browser
+    evidence: [app/javascript/lastsignal/crypto.js]
+  - text: Recipient invites, passphrase keys and decrypt links
+    evidence: [app/controllers/invites_controller.rb]
+  - text: Per-recipient access delay
+    evidence: [app/models/message_recipient.rb]
+  - text: Trusted contact can pause delivery
+    evidence: [app/models/trusted_contact.rb]
+  - text: Emergency stop with a recovery code
+    evidence: [app/controllers/emergency_controller.rb]
+  - text: Check-in webhook with token
+    evidence: [app/controllers/external_checkins_controller.rb]
+  - text: Owner pages in English; recipient and contact pages also in Italian, German, Spanish, French
+    evidence: [app/controllers/concerns/person_locale.rb, config/application.rb]
+not_included: [File attachments, SMS notifications, Multiple trusted contacts]
+good_for: People self-hosting private messages to be sent if they go silent
+not_for: Legal wills or anyone without their own server
+data_model: [User, Recipient, RecipientKey, Message, MessageRecipient, TrustedContact, DeliveryToken, AuditLog]
+auth: [other, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, it, de, es, fr]
+size: {files: 237, loc: 20432, tokens: 348394}
+requires: [ruby 3.4]
+setup: [cp .env.example .env, bundle install, 'bin/rails db:prepare']
+build: bin/rails tailwindcss:build
+run: bin/rails server -b 0.0.0.0 -p 3000
+test: bundle exec rspec --exclude-pattern "spec/system/**/*_spec.rb"
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: app/models/user.rb, role: Account states and check-in cycle}
+  - {path: app/jobs/process_checkins_job.rb, role: 'Reminders, trusted contact pings, delivery'}
+  - {path: app/controllers, role: 'Web pages, token links and webhook'}
+  - {path: app/javascript/lastsignal/crypto.js, role: Client-side encryption}
+  - {path: app/views, role: Pages and email templates}
+  - {path: config/routes.rb, role: URL map}
+  - {path: db/schema.rb, role: Database schema}
+customize:
+  - {what: 'Timing defaults, account limits, link lifetimes', where: config/initializers/app_config.rb}
+  - {what: 'SMTP, base URL, allowed emails (set in a copy)', where: ".env.production.example"}
+  - {what: Styles and colors, where: app/assets/tailwind/application.css}
+  - {what: Page and email layouts and owner texts, where: app/views}
+  - {what: Translated texts for recipients (English), where: config/locales/en.yml}
+  - {what: Job schedule, where: config/recurring.yml}
+  - {what: Rate limit rules, where: config/initializers/rack_attack.rb}
+known_issues: [Anyone can sign up unless ALLOWED_EMAILS is set, Check-in jobs are scheduled only in production, A stolen database allows offline guessing of passphrases, Needs an SMTP server to send email; it can be self-run]
+source: https://github.com/giovantenne/lastsignal
+commit: e7c1b337171f8738a244bde41bd5395085fa9e8c
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "36e587ed6d9b6bbbcd08277d6b994f744e884c96f70d19c14a4b1cc9eaa956b8"}
+copyright: Copyright (c) 2026 Claudio Benvenuti
+stars: 788
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
