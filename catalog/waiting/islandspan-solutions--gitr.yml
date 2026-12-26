@@ -1,0 +1,72 @@
+schema_version: 1
+id: islandspan-solutions--gitr
+name: gitr
+description: Desktop viewer of a git repository's commit graph and diffs, for developers.
+category: developer-tool
+keywords: [git history, commit graph, gitk, version control, branches, diff viewer, git client]
+stack: [rust, egui]
+app_type: desktop
+features:
+  - text: Commit graph with branch lanes and branch and tag labels
+    evidence: [src/commit.rs, src/app.rs]
+  - text: Graph rows for uncommitted changes and stashes
+    evidence: [src/app.rs]
+  - text: Changed file list and diffs, with a side-by-side view
+    evidence: [src/app.rs, src/diff.rs]
+  - text: Search commits by message, author or short hash
+    evidence: [src/app.rs]
+  - text: Create, check out, rename and delete branches
+    evidence: [src/app.rs]
+  - text: Delete local tags and push tags to origin
+    evidence: [src/app.rs]
+  - text: Reloads when the repository changes
+    evidence: [src/app.rs]
+  - text: Options for repository path, commit limit and current branch only
+    evidence: [src/main.rs]
+  - text: Checks GitHub releases for updates and downloads them
+    evidence: [src/app.rs]
+not_included: [Staging files or making commits, 'Merge, rebase, cherry-pick or revert', Pull or fetch from a remote, Creating tags, Opening another repository from the window, Light theme]
+good_for: Developers who want a small local git history viewer with basic branch actions.
+not_for: People who need a full git client for committing, merging and syncing.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 5, loc: 2211, tokens: 39065}
+requires: [rust 1, apt libegl1 libfontconfig1-dev libgl1, apt libgl1-mesa-dri libgtk-3-dev, apt libssl-dev libx11-xcb1, apt libxcb-render0-dev libxcb-shape0-dev, apt libxcb-xfixes0-dev libxcursor1, apt libxi6 libxkbcommon-dev, apt libxkbcommon-x11-0 libxrandr2]
+setup: [git init, git add -A, git -c user.name=test -c user.email=test@example.com commit -m "Initial commit", cargo fetch]
+build: cargo build --release
+run: cargo run --release && sleep infinity
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'Command-line options, detaching and window startup'}
+  - {path: src/app.rs, role: 'Interface, git commands, dialogs, file watching and updater'}
+  - {path: src/commit.rs, role: Reads commits and refs and assigns graph lanes}
+  - {path: src/diff.rs, role: Diff handling module}
+  - {path: src/config.rs, role: 'Constants for colors, graph sizes, version and repository'}
+  - {path: Makefile, role: Build and install commands}
+  - {path: ".github/workflows/release.yml", role: Builds release files}
+customize:
+  - {what: 'About text, donation button, menus and dialogs', where: src/app.rs}
+  - {what: 'Window size, default commit limit and options', where: src/main.rs}
+  - {what: Commit loading and lane layout, where: src/commit.rs}
+  - {what: Release packaging, where: ".github/workflows/release.yml"}
+known_issues: [Needs the git command installed, 'Updater looks for Linux x86_64 builds and installs with rm, cp and chmod', Git errors from branch rename and tag delete are not shown]
+source: https://github.com/islandspan-solutions/gitr
+commit: f5f56b6edc478a084a51f063200b2de5e7a4d65a
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1e04f95c77a24c83f64db09ff0ceec2cfe2eada73bd65bf5f205df013c79d99c"}
+copyright: Copyright (c) 2026 Samishka
+stars: 23
+last_upstream_commit: "2026-09-22"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

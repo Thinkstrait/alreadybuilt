@@ -1,0 +1,73 @@
+schema_version: 1
+id: paul-eff--minecraftofflineonlineconverter
+name: MinecraftOfflineOnlineConverter
+description: Converts a Minecraft server's player files between online and offline UUIDs for admins.
+category: cli-utility
+keywords: [minecraft, server admin, offline mode, cracked, inventory]
+stack: [java, gradle]
+app_type: cli
+features:
+  - text: Renames UUID-named files and replaces UUIDs in text files, both directions
+    evidence: [src/main/java/me/pauleff/converter/ConverterV3.java]
+  - text: Rewrites UUIDs in whitelist, ops, ban and user cache files
+    evidence: [src/main/java/me/pauleff/converter/plugins/UpdateDefaultServerFiles.java]
+  - text: Sets online-mode and edits other server.properties values
+    evidence: [src/main/java/me/pauleff/converter/plugins/UpdateProperties.java, src/main/java/me/pauleff/converter/plugins/ApplyCliServerProperties.java]
+  - text: Can limit conversion to one folder or file
+    evidence: [src/main/java/me/pauleff/converter/api/PluginContext.java]
+  - text: Copies player data from another world after confirmation
+    evidence: [src/main/java/me/pauleff/converter/plugins/CopyCliPlayerData.java]
+  - text: Accepts custom Mojang-compatible profile API URLs
+    evidence: [src/main/java/me/pauleff/common/handlers/uuid/ProfileApiConfig.java]
+not_included: [Automatic backup or undo, Dry-run preview, Graphical interface, 'UUID changes inside region or NBT data, such as pet owners']
+good_for: Minecraft server owners switching between online and offline mode
+not_for: Pre-1.7.6 worlds or hands-off automated runs
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 54, loc: 5070, tokens: 73114}
+requires: [java 25]
+setup: []
+build: "./gradlew clean shadowJar --no-daemon"
+run: java -jar build/libs/MinecraftOfflineOnlineConverter-26.2.jar --help
+test: null
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: example-server/server.properties, purpose: Sample Minecraft server settings for the example conversion}
+  - {path: example-server/usercache.json, purpose: Sample player cache that maps the UUID to a name}
+  - {path: example-server/whitelist.json, purpose: Sample file to convert to offline UUIDs}
+  - {path: example-server/world/playerdata/.keep, purpose: Creates the sample world folder}
+structure:
+  - {path: src/main/java/me/pauleff/Main.java, role: Entry point}
+  - {path: src/main/java/me/pauleff/common/argparse, role: Command-line options and parsing}
+  - {path: src/main/java/me/pauleff/converter/PluginOrchestrator.java, role: Runs plugin phases and asks for confirmation}
+  - {path: src/main/java/me/pauleff/converter/plugins, role: 'Detection, update, copy and conversion steps'}
+  - {path: src/main/java/me/pauleff/converter/ConverterV3.java, role: File renaming and UUID replacement}
+  - {path: src/main/java/me/pauleff/common/handlers, role: 'NBT, file, HTTP and UUID helpers'}
+  - {path: src/test/java/me/pauleff, role: Unit tests for file handlers}
+customize:
+  - {what: Command-line flags and help texts, where: src/main/java/me/pauleff/common/argparse/CliOptions.java}
+  - {what: Default profile API URLs, where: src/main/java/me/pauleff/common/handlers/uuid/ProfileApiConfig.java}
+  - {what: Which conversion steps run, where: src/main/java/me/pauleff/converter/PluginRegistry.java}
+  - {what: Server files that get UUIDs rewritten, where: src/main/java/me/pauleff/converter/plugins/UpdateDefaultServerFiles.java}
+  - {what: File extensions skipped during conversion, where: src/main/java/me/pauleff/converter/ConverterV3.java}
+  - {what: Server type detection rules, where: src/main/java/me/pauleff/converter/plugins/DetectServerType.java}
+  - {what: Player tags kept when copying data, where: src/main/java/me/pauleff/common/handlers/NBTHandler.java}
+known_issues: [Needs Java 25, Offline to online needs usercache.json; unresolved players are skipped, Name lookups need internet access to Mojang or a compatible API, 'ConvertFtbQuests.java is not registered, so it never runs']
+source: https://github.com/paul-eff/MinecraftOfflineOnlineConverter
+commit: "33412f0f3857dc3a8a5913d287c93b151f5ae91a"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "94f4b304e68d46418e05852dabadd0b92557d2fe714f9e8e9f6513577b2cc8f6"}
+copyright: Copyright (c) 2024 Paul Ferlitz
+stars: 68
+last_upstream_commit: "2026-11-02"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

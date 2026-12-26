@@ -1,0 +1,74 @@
+schema_version: 1
+id: feng-liu-1994--workbuddy-finance-workbench
+name: WorkBuddy Finance Workbench
+description: 'Chinese finance desk: monthly totals, close checklist, exceptions, AI prompts.'
+category: accounting
+keywords: [accounting, finance, bookkeeping, month end, cash flow]
+stack: [javascript, react, nodejs]
+app_type: web
+features:
+  - text: Enter monthly totals; see profit and a 6-period income/expense chart
+    evidence: [src/finance-dashboard.jsx]
+  - text: Todos with category, priority and due date
+    evidence: [src/finance-dashboard.jsx]
+  - text: Exception register needs an evidence note to close; CSV export
+    evidence: [src/finance-dashboard.jsx]
+  - text: Month-end close checklist of preset tasks
+    evidence: [src/finance-data.js]
+  - text: View and copy prompts for 25 finance workflows
+    evidence: [src/finance-data.js]
+  - text: JSON backup and restore of browser data
+    evidence: [src/finance-storage.js]
+  - text: Index local files, then search them
+    evidence: [src/workbuddy-widget.jsx]
+not_included: [Double-entry ledger or journal vouchers, Reading or calculating spreadsheet contents, Built-in AI model calls, 'Invoice, customer or supplier records', User accounts or shared server database]
+good_for: A Chinese-speaking accountant wanting a local checklist and prompt desk beside an AI agent.
+not_for: Teams needing real bookkeeping, multi-user access or automatic processing of finance files.
+data_model: [profile, todos, closeTasks, exceptions, snapshots, auditLog, fieldDictionary, settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 50, loc: 26509, tokens: 512289}
+requires: [node 22]
+setup: [npm ci --replace-registry-host=always]
+build: null
+run: node scripts/preview.mjs
+test: null
+port: 4173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/finance-dashboard.jsx, role: 'Main interface: pages, state and themes'}
+  - {path: src/finance-data.js, role: 'Workflows, module pages, navigation and default records'}
+  - {path: src/finance-dashboard-helpers.js, role: 'Calculations, validation and backup format'}
+  - {path: src/finance-storage.js, role: 'Browser storage read, write and restore'}
+  - {path: src/workbuddy-widget.jsx, role: Entry for the WorkBuddy widget}
+  - {path: src/workbuddy-mcp-server.mjs, role: MCP server that serves the widget}
+  - {path: src/client.jsx, role: DeepSeek Harness interface plugin}
+  - {path: src/index.js, role: DeepSeek Harness file upload and download service}
+  - {path: scripts/preview.mjs, role: Local preview server}
+  - {path: scripts/build-workbuddy-app.mjs, role: Builds the widget and server into workbuddy/}
+  - {path: agents/finance-workbench, role: Agent skill with workflow prompts}
+customize:
+  - {what: 'Workflows, module pages and menu', where: src/finance-data.js}
+  - {what: 'Default close tasks, todos and field rules', where: src/finance-data.js}
+  - {what: 'Title, default profile, thresholds and currency', where: src/finance-dashboard.jsx}
+  - {what: Colors and layout styles, where: src/finance-dashboard-styles.js}
+  - {what: Wording of the composed prompt, where: src/task-prompt.js}
+  - {what: Exception risk rules and backup checks, where: src/finance-dashboard-helpers.js}
+known_issues: [A separate AI agent runs workflows; the preview only copies the instruction., Preview serves built files in workbuddy/; rebuild after editing src/., Field dictionary entries are not added to the prompts.]
+source: https://github.com/feng-liu-1994/workbuddy-finance-workbench
+commit: "5689d65599357e50a814622640ace1656b45799e"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: cca39cca9a6cd0c0b1b2c4a86a0200c09b104a7b06f054190f5035e0ed3a713e}
+copyright: Copyright (c) 2026 WorkBuddy Finance Workbench contributors
+stars: 29
+last_upstream_commit: "2026-10-08"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

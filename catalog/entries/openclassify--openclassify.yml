@@ -1,0 +1,76 @@
+schema_version: 1
+id: openclassify--openclassify
+name: OpenClassify
+description: Classifieds site to post ads, chat with sellers and make offers.
+category: auction-marketplace
+keywords: [classifieds, marketplace, buy and sell, second hand, ads]
+stack: [laravel, php, filament, postgresql]
+app_type: web
+features:
+  - text: Listing search with category and price filters
+    evidence: [Modules/Listing/Models/Listing.php]
+  - text: Multi-step posting with photos and videos
+    evidence: [Modules/Panel/App/Livewire/PanelQuickListingForm.php]
+  - text: AI category guess from a photo
+    evidence: [Modules/Listing/Support/QuickListingCategorySuggester.php]
+  - text: Buyer-seller messages
+    evidence: [Modules/Conversation/App/Models/Conversation.php]
+  - text: Price offers
+    evidence: [Modules/Offer/Models/Offer.php]
+  - text: Saved listings, sellers and searches
+    evidence: [Modules/Favorite/App/Http/Controllers/FavoriteController.php]
+  - text: Seller reviews
+    evidence: [Modules/Review/Models/Review.php]
+  - text: Featured listing plans
+    evidence: [Modules/Promotion/Models/PromotionOrder.php]
+  - text: Filament admin panel
+    evidence: [Modules/Admin/Providers/AdminPanelProvider.php]
+not_included: [Online payments, Shopping cart, Email alerts]
+good_for: Local or niche classifieds sites
+not_for: Online stores with checkout
+data_model: [Listing, Category, User, Offer]
+auth: [email-password, oauth]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en, tr]
+size: {files: 434, loc: 24531, tokens: 361482}
+requires: [php 8.4, composer, php extensions in composer.json, node 22, apt ffmpeg]
+setup: [cp .env.example .env, composer install, npm install, 'php artisan key:generate', php artisan migrate --force, 'php artisan db:seed --force', 'php artisan storage:link']
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /
+env_required: [COMPOSER_NO_SECURITY_BLOCKING, COMPOSER_NO_BLOCKING, DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD, FILESYSTEM_DISK, MEDIA_DISK, CLOUD_MEDIA_DISK, BROADCAST_CONNECTION, APP_LOCALE]
+config_files: []
+structure:
+  - {path: Modules, role: One folder per business feature}
+  - {path: Modules/Listing/Models/Listing.php, role: Listing queries and rules}
+  - {path: Modules/Panel, role: Seller dashboard and posting wizard}
+  - {path: Modules/Site, role: 'Layout, home page and settings'}
+  - {path: Modules/Admin/Providers/AdminPanelProvider.php, role: Admin panel setup}
+  - {path: app/Support, role: Cross-module lookups}
+  - {path: resources, role: Hand-written CSS and TypeScript}
+customize:
+  - {what: Colors and design tokens, where: resources/css/base/tokens.css}
+  - {what: 'Header, footer and layout', where: Modules/Site/resources/views/layouts/app.blade.php}
+  - {what: Home page, where: Modules/Site/resources/views/home.blade.php}
+  - {what: Default site settings, where: database/settings/2026_03_03_120000_create_general_settings.php}
+  - {what: Category tree, where: Modules/Category/Database/Seeders/CategorySeeder.php}
+  - {what: Countries and cities, where: Modules/Location/Database/Seeders/LocationSeeder.php}
+  - {what: Promotion plans and prices, where: Modules/Promotion/Database/Seeders/PromotionPlanSeeder.php}
+  - {what: Posting steps and validation rules, where: Modules/Panel/App/Livewire/PanelQuickListingForm.php}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Promotion plans have prices but activate without any payment, 'ar, zh, es, fr, de, pt, ru, ja are only partly done']
+source: https://github.com/openclassify/openclassify
+commit: "5aa966254a6360171428d2d48bcf877c0e3dbaa0"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "7376f6cef78862d6271f0c35f869b3c226a48e1261d812c02bae09f930f24fe0"}
+copyright: Copyright (c) 2019-2026 OpenClassify
+stars: 344
+last_upstream_commit: "2026-11-04"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,71 @@
+schema_version: 1
+id: gauthiernelkinsky--shipshipship
+name: ShipShipShip
+description: Self-hosted changelog and roadmap manager with email newsletter for product teams.
+category: blog-cms
+keywords: [changelog, roadmap, release notes, product updates, newsletter, feedback]
+stack: [svelte, go, sqlite, sveltekit, gin]
+app_type: web
+features:
+  - text: Rich text editor for entries
+    evidence: [admin/src/lib/components/TiptapEditor.svelte, admin/src/lib/components/EventModal.svelte]
+  - text: Kanban board of entries
+    evidence: [admin/src/lib/components/KanbanView.svelte]
+  - text: API to toggle emoji reactions on entries, tracked by IP address
+    evidence: [backend/handlers/reaction.go]
+  - text: API for newsletter sign-up and subscriber listing
+    evidence: [backend/handlers/newsletter.go]
+  - text: Emails subscribers when an entry moves to a chosen status
+    evidence: [backend/services/newsletter_automation.go]
+  - text: API to assign a status to a category defined by the current theme
+    evidence: [backend/handlers/status_mapping.go]
+not_included: [Built-in public changelog page, Multiple users or roles, Multiple projects, Comments, RSS feed, Slack or webhook alerts]
+good_for: One team publishing product updates
+not_for: Teams needing several accounts or products
+data_model: [Event, Tag, EventStatusDefinition, EventReaction, NewsletterSubscriber, EmailTemplate]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en, de, es, fa, fr, nl, zh]
+size: {files: 97, loc: 21540, tokens: 317095}
+requires: [go 1.25, node 22]
+setup: [npm --prefix admin install, npm --prefix admin install --no-save @inlang/plugin-message-format@4 @inlang/plugin-m-function-matcher@2, go -C backend mod download]
+build: NODE_OPTIONS="--import $PWD/inlang-local-plugins.mjs" npm --prefix admin run build && go -C backend build -o ../server .
+run: "./server"
+test: null
+port: 8080
+open: /admin
+env_required: [ADMIN_USERNAME, ADMIN_PASSWORD, JWT_SECRET]
+config_files:
+  - {path: inlang-local-plugins.mjs, purpose: Loads translation compiler plugins from node_modules instead of the CDN.}
+structure:
+  - {path: backend/main.go, role: Routes and serving of theme and admin files}
+  - {path: backend/handlers, role: API request handlers}
+  - {path: backend/models, role: Stored data models}
+  - {path: backend/services, role: 'Email, newsletter automation, file cleanup'}
+  - {path: backend/database/database.go, role: SQLite connection and migrations}
+  - {path: admin/src/routes/admin, role: Admin pages}
+  - {path: admin/src/lib/components, role: 'Editor, Kanban and list views, UI parts'}
+  - {path: admin/src/lib/api.ts, role: API client used by the admin interface}
+customize:
+  - {what: 'Admin login, set in a .env copy of this file', where: ".env.example"}
+  - {what: Default email templates, where: backend/constants/email_templates.go}
+  - {what: English interface texts, where: admin/messages/en.json}
+  - {what: Admin colors and styles, where: admin/src/app.css}
+  - {what: Login rules and token lifetime, where: backend/middleware/auth.go}
+  - {what: Default theme and theme install, where: backend/handlers/theme.go}
+  - {what: Feedback rate limits, where: backend/middleware/ratelimit.go}
+known_issues: ['With ADMIN_USERNAME and ADMIN_PASSWORD both unset, the admin API needs no login', JWT_SECRET set only in .env is ignored; a default key in the code signs tokens, Public page needs a theme downloaded from the internet, Unsubscribing needs only an email address, "2 Go packages have critical vulnerabilities"]
+source: https://github.com/GauthierNelkinsky/ShipShipShip
+commit: "6024b5b0c7776c2d4a766e2484c9a5bd10c1d194"
+main_language: svelte
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "469fab44cecc2833cea77e75f724fecfe94ca75c3e4daf2397c1ca09d1e65322"}
+copyright: null
+stars: 303
+last_upstream_commit: "2026-02-18"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 9, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

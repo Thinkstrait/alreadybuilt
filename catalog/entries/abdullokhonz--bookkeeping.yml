@@ -1,0 +1,66 @@
+schema_version: 1
+id: abdullokhonz--bookkeeping
+name: Bookkeeping
+description: App for accountants to keep an IFRS chart of accounts and record incoming cash orders.
+category: accounting
+keywords: [accounting, bookkeeping, cash receipts, chart of accounts, ifrs]
+stack: [c#, blazor, aspnet-core, postgresql, mudblazor]
+app_type: web
+features:
+  - text: Seeder with a preset chart of accounts in Russian
+    evidence: [Bookkeeping/Bookkeeping/Services/Seeders/ChartOfAccountsSeeder.cs]
+  - text: Yearly-numbered cash receipt orders
+    evidence: [Bookkeeping/Bookkeeping/Services/Implementations/CashReceiptOrders/CashReceiptOrderService.cs]
+  - text: Reference entries get a sub-account
+    evidence: [Bookkeeping/Bookkeeping/Services/Implementations/ReferenceBooks/ReferenceBookService.cs]
+  - text: File attachments for orders
+    evidence: [Bookkeeping/Bookkeeping/Controllers/CashReceiptOrders/ImageController.cs]
+  - text: Sign-up with emailed or SMS code
+    evidence: [Bookkeeping/Bookkeeping/Controllers/Auth/AuthController.cs]
+not_included: [General ledger and account balances, Outgoing cash orders, Financial reports or export, Multiple currencies]
+good_for: Base for a Russian-language cash receipt register oriented to Tajikistan
+not_for: Full accounting or tax reporting
+data_model: [IfrsAccount, CashReceiptOrder, ReferenceBook, IncomeCategory, VatTax, User]
+auth: [email-password]
+external_services: [OsonSMS (for phone codes)]
+backing_services: [postgresql, smtp]
+ui_languages: [ru]
+size: {files: 391, loc: 17278, tokens: 297951}
+requires: [dotnet sdk 10.0]
+setup: [dotnet restore Bookkeeping/Bookkeeping/Bookkeeping.csproj, dotnet tool install dotnet-ef --version 10.0.5 --tool-path .tools, dotnet build Bookkeeping/Bookkeeping/Bookkeeping.csproj, "./.tools/dotnet-ef database update --project Bookkeeping/Bookkeeping --no-build --connection \"Host=localhost;Database=app;Username=app;Password=app\""]
+build: dotnet build Bookkeeping/Bookkeeping/Bookkeeping.csproj
+run: dotnet run --project Bookkeeping/Bookkeeping --no-build --no-launch-profile
+test: null
+port: 5000
+open: /
+env_required: [ASPNETCORE_ENVIRONMENT, ASPNETCORE_URLS, ConnectionStrings__DefaultConnection, ConnectionStrings__PostgreSQL, ConnectionStrings__PostgreSQLConnection, ConnectionStrings__PostgreSQLConnectionString, ConnectionStrings__PostgreSQLDbContext, ConnectionStrings__PostgreSQLDb, ConnectionStrings__Postgres, ConnectionStrings__PostgresConnection, ConnectionStrings__BookkeepingDb, ConnectionStrings__BookkeepingConnection, ConnectionStrings__DbConnection, ConnectionStrings__Default, AuthOptions__Issuer, AuthOptions__Audience, AuthOptions__Key]
+config_files: []
+structure:
+  - {path: Bookkeeping/Bookkeeping/Program.cs, role: Server startup}
+  - {path: Bookkeeping/Bookkeeping/Controllers, role: REST API}
+  - {path: Bookkeeping/Bookkeeping/Services, role: Business rules}
+  - {path: Bookkeeping/Bookkeeping/Entities, role: Data models}
+  - {path: Bookkeeping/Bookkeeping.Client/Pages, role: UI pages}
+  - {path: Bookkeeping.Contracts, role: Shared DTOs and enums}
+customize:
+  - {what: Database and JWT settings, where: Bookkeeping/Bookkeeping/appsettings.json}
+  - {what: Menu items, where: Bookkeeping/Bookkeeping/Components/Layout/NavMenu.razor}
+  - {what: Colors and theme, where: Bookkeeping/Bookkeeping/Components/Themes/DefaultTheme.cs}
+  - {what: Preset chart of accounts, where: Bookkeeping/Bookkeeping/Services/Seeders/ChartOfAccountsSeeder.cs}
+  - {what: Order numbering and cash account, where: Bookkeeping/Bookkeeping/Services/Implementations/CashReceiptOrders/CashReceiptOrderService.cs}
+  - {what: Dashboard (replace sample data), where: Bookkeeping/Bookkeeping/Components/Pages/Home.razor.cs}
+  - {what: SMS provider, where: Bookkeeping/Bookkeeping/Services/Implementations/Notifications/SmsService.cs}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', Any signed-in user can edit or delete users and accounting data, Dashboard figures are random sample data, Editing an order resets its date to now, New orders require account 1010000]
+source: https://github.com/abdullokhonz/Bookkeeping
+commit: "82fb2b93facfed093032c7d8b49ba0e140c3f1c7"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: bc4ca7dc797cf4ecc9f79dfd9d39c12d6f8b55967c49cf7c01af373c41e44298}
+copyright: Copyright (c) 2026 Abdullokhon Ghaibulloev
+stars: 83
+last_upstream_commit: "2026-07-31"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

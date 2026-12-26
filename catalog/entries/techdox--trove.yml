@@ -1,0 +1,80 @@
+schema_version: 1
+id: techdox--trove
+name: Trove
+description: Read-only inventory of services on Docker, Kubernetes, Proxmox and Linux hosts, for homelab owners.
+category: uptime-monitoring
+keywords: [homelab, server inventory, service catalog, monitoring, containers, virtual machines, alerts]
+stack: [go, sqlite, javascript]
+app_type: web
+features:
+  - text: Agent reports Docker containers, health and ports
+    evidence: [cmd/trove-agent-docker/collect.go]
+  - text: Agent reports Kubernetes workloads and pods
+    evidence: [cmd/trove-agent-k8s/collect.go]
+  - text: Agent reports Proxmox VMs and LXCs
+    evidence: [cmd/trove-agent-proxmox/proxmox.go]
+  - text: Agent reports Linux systemd units
+    evidence: [cmd/trove-agent-local/main.go]
+  - text: Marks services stale when a host stops reporting
+    evidence: [internal/server/server.go]
+  - text: Flags images that are behind their registry tag
+    evidence: [internal/server/freshness.go]
+  - text: Webhook, Discord and ntfy alerts, plus email digest
+    evidence: [internal/alert/engine.go, internal/alert/digest.go]
+  - text: Creates agents with a setup snippet per platform, and deletes agents
+    evidence: [internal/server/install.go]
+  - text: Optional OIDC sign-in for dashboard and API
+    evidence: [internal/server/oidc.go]
+not_included: ['Starting, stopping or editing workloads', Manually added service entries, Local user accounts and roles, Historical metric charts, HTTP or ping checks]
+good_for: Homelab owners who want one view of what runs across several hosts
+not_for: Managing or deploying workloads
+data_model: [agents, hosts, services, events, image_checks, alert_state]
+auth: [api-key, sso]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 103, loc: 18673, tokens: 251349}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o bin/trove-server ./cmd/trove-server
+run: TROVE_DB="$PWD/trove.db" ./bin/trove-server
+test: go test ./...
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/trove-server, role: Server entry point and command-line tools}
+  - {path: cmd/trove-agent-docker, role: Docker agent}
+  - {path: cmd/trove-agent-k8s, role: Kubernetes agent}
+  - {path: cmd/trove-agent-proxmox, role: Proxmox agent}
+  - {path: cmd/trove-agent-local, role: Linux systemd agent}
+  - {path: internal/server, role: 'HTTP API, sign-in and background loops'}
+  - {path: internal/store, role: SQLite queries and migrations}
+  - {path: internal/alert, role: Alerts and email digest}
+  - {path: internal/registry, role: Image registry lookups}
+  - {path: pkg/model, role: Report format shared by agents and server}
+  - {path: web/public, role: 'Dashboard in plain JavaScript, HTML and CSS'}
+customize:
+  - {what: 'Page title, tagline, headings and footer', where: web/public/index.html}
+  - {what: Colors and layout, where: web/public/styles.css}
+  - {what: 'Dashboard rows, filters and drawers', where: web/public/app.js}
+  - {what: Logo wordmark, where: web/public/trove-wordmark.svg}
+  - {what: Setup snippets shown by Add agent, where: internal/server/install.go}
+  - {what: Alert rules, where: internal/alert/engine.go}
+  - {what: API routes, where: internal/server/server.go}
+  - {what: Database schema, where: internal/store/migrations}
+known_issues: ['Dashboard and API are open unless OIDC is set, including adding and deleting agents', Server has no built-in HTTPS]
+source: https://github.com/Techdox/trove
+commit: "00afae3166a8ecdd0482477aa3b24fcedd1ae991"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f238eac6ba245ec4fd9815ae6711160d5fb6c11f8c46543718993cc99439c422}
+copyright: Copyright (c) 2026 Techdox
+stars: 68
+last_upstream_commit: "2026-09-10"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

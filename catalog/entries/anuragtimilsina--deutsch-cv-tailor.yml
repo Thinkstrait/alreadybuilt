@@ -1,0 +1,77 @@
+schema_version: 1
+id: anuragtimilsina--deutsch-cv-tailor
+name: Deutsch CV Tailor
+description: Tailors a CV to a job ad with AI and exports German or English PDFs, for job seekers.
+category: portfolio
+keywords: [resume, cv, lebenslauf, job application, germany, ats]
+stack: [python, fastapi, react, typescript, latex]
+app_type: web
+features:
+  - text: Imports PDF or .tex CVs into editable fields
+    evidence: [backend/app/services/cv_importer.py]
+  - text: Asks AI gap questions about a job ad and can save answers
+    evidence: [backend/app/services/gap_analyzer.py]
+  - text: Tailors from a master CV and up to 3 side CVs, in German and/or English
+    evidence: [backend/app/services/cv_tailor.py]
+  - text: "4 LaTeX templates with PDF, .tex and zip export"
+    evidence: [backend/app/api/workflow.py]
+  - text: ATS score with suggestions to approve
+    evidence: [backend/app/services/ats_scorer.py]
+  - text: In-browser LaTeX editor
+    evidence: [frontend/src/components/LatexCodeEditor.tsx]
+  - text: Crops and frames a CV photo
+    evidence: [backend/app/services/photo_processor.py]
+  - text: Application history with pin, rename and delete
+    evidence: [backend/app/storage/local_store.py]
+  - text: Uses Gemini, OpenAI, Anthropic, Ollama or compatible APIs
+    evidence: [backend/app/services/llm/factory.py]
+not_included: [Cover letters, User accounts, Application status tracking]
+good_for: One person applying for jobs in Germany or abroad, running it locally
+not_for: Hosted multi-user use or recruiters screening applicants
+data_model: [MasterCV, SideCV, QAMemoryEntry, ApplicationRecord]
+auth: [api-key]
+external_services: ['LLM API key, or local Ollama']
+backing_services: []
+ui_languages: [en]
+size: {files: 69, loc: 17700, tokens: 240954}
+requires: [python 3.12, node 22, apt texlive-fonts-recommended, apt texlive-lang-german, apt texlive-latex-extra, apt texlive-latex-recommended, apt texlive-xetex]
+setup: [pip install -r requirements.txt, cd frontend && npm ci, cp backend/.env.example backend/.env]
+build: cd frontend && npm run build
+run: python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: backend/app/main.py, role: 'API app, security checks, serves the built UI'}
+  - {path: backend/app/api, role: 'Profile, workflow and ATS routes'}
+  - {path: backend/app/services, role: 'CV import, gap analysis, tailoring, scoring'}
+  - {path: backend/app/services/llm, role: LLM provider adapters}
+  - {path: backend/app/renderers, role: LaTeX rendering and templates}
+  - {path: backend/app/schemas, role: Data models}
+  - {path: backend/app/storage/local_store.py, role: JSON file storage}
+  - {path: frontend/src, role: React interface}
+  - {path: scripts/tailor_cli.py, role: Command line version of the workflow}
+customize:
+  - {what: 'LLM provider, key and model (copy to backend/.env)', where: backend/.env.example}
+  - {what: CV tailoring prompt and rules, where: backend/app/services/cv_tailor.py}
+  - {what: Gap question logic, where: backend/app/services/gap_analyzer.py}
+  - {what: ATS scoring rules, where: backend/app/services/ats_scorer.py}
+  - {what: CV layouts, where: backend/app/renderers/templates}
+  - {what: UI styles and colors, where: frontend/src/styles.css}
+  - {what: Logo, where: frontend/public/logo.svg}
+known_issues: ['Setting APP_API_TOKEN breaks the web UI, which never sends the token', 'Scanned PDFs need Gemini, OpenAI or Anthropic']
+source: https://github.com/AnuragTimilsina/deutsch-cv-tailor
+commit: da97ffbeecb15b84cfb8d9414892d6825dad3b3d
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4472ae7c795ce0dcb593ba422c30df5c2e7dbc0e62208ce60a2460c4dd35e811"}
+copyright: Copyright (c) 2026 Anurag Timilsina
+stars: 26
+last_upstream_commit: "2026-12-09"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

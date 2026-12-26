@@ -1,0 +1,80 @@
+schema_version: 1
+id: abhishekmandapmalvi--autoapply
+name: AutoApply
+description: Finds jobs on LinkedIn and Indeed and applies to them for a job seeker, from a local dashboard.
+category: job-board
+keywords: [job search, auto apply, resume, cover letter, job hunting, cv]
+stack: [python, flask, playwright, sqlite, javascript]
+app_type: web
+features:
+  - text: Searches LinkedIn and Indeed in a browser
+    evidence: [bot/search/linkedin.py, bot/search/indeed.py]
+  - text: Scores jobs 0-100; skips blacklisted firms and duplicates
+    evidence: [core/filter.py]
+  - text: Applies on LinkedIn, Indeed, Greenhouse, Lever, Workday, Ashby
+    evidence: [bot/bot.py]
+  - text: Writes tailored resumes and cover letters with an LLM
+    evidence: [core/ai_engine.py]
+  - text: 'Review mode: approve, skip, edit letter or apply by hand'
+    evidence: [routes/bot.py]
+  - text: Builds resumes from a knowledge base of career data
+    evidence: [core/resume_assembler.py]
+  - text: Application history with statuses, notes, CSV export
+    evidence: [routes/applications.py]
+  - text: Runs the bot on set days and hours
+    evidence: [core/scheduler.py]
+  - text: Auto-login with saved job portal credentials
+    evidence: [core/portal_auth.py]
+not_included: [Job search on sites such as Glassdoor, CAPTCHA solving, Email notifications, Multiple user accounts]
+good_for: One job seeker automating applications locally
+not_for: Employers, teams, or those who can't risk job site account bans
+data_model: [Application, ResumeVersion, FeedEvent, KB entry, Role, Uploaded document]
+auth: [api-key]
+external_services: [LinkedIn account for LinkedIn search]
+backing_services: []
+ui_languages: [en, es]
+size: {files: 141, loc: 34255, tokens: 557284}
+requires: [python 3.11]
+setup: ['pip install -e ".[dev]"']
+build: null
+run: python run.py
+test: null
+port: 5000
+open: /
+env_required: [AUTOAPPLY_DEV]
+config_files: []
+structure:
+  - {path: app.py, role: 'Flask app factory, API token check, rate limits'}
+  - {path: run.py, role: Entry point for server or desktop mode}
+  - {path: bot/bot.py, role: 'Main loop: search, score, generate, apply'}
+  - {path: bot/search, role: LinkedIn and Indeed searchers}
+  - {path: bot/apply, role: Form fillers per application platform}
+  - {path: core, role: 'Scoring, AI, resume and scheduling logic'}
+  - {path: routes, role: REST API blueprints}
+  - {path: db/database.py, role: SQLite schema and queries}
+  - {path: templates/index.html, role: Single-page dashboard}
+  - {path: static/js, role: Dashboard scripts}
+  - {path: shell, role: Desktop window and tray}
+customize:
+  - {what: Job scoring rules, where: core/filter.py}
+  - {what: 'AI providers, models and document generation', where: core/ai_engine.py}
+  - {what: 'Default score threshold, daily limit and delays', where: config/settings.py}
+  - {what: Register job searchers and appliers, where: bot/bot.py}
+  - {what: LaTeX resume layouts, where: templates/latex}
+  - {what: English interface texts, where: static/locales/en.json}
+  - {what: Colors and styles, where: static/css/main.css}
+  - {what: Dashboard layout and branding, where: templates/index.html}
+known_issues: [Loads files from cdnjs.cloudflare.com, Start page exposes the API token to anyone who opens it, AUTOAPPLY_DEV=1 turns off API auth and rate limits, 'Knowledge-base resumes get a template cover letter, not AI']
+source: https://github.com/AbhishekMandapmalvi/AutoApply
+commit: "053071ba1bba5733b522d78c3d645002d817e55a"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8c4a2e58da95de772716a936a83d3a5286c08fee7b3a074f0e5d8b4a535ae873"}
+copyright: Copyright (c) 2026 Abhishek Mandapmalvi
+stars: 23
+last_upstream_commit: "2026-03-13"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

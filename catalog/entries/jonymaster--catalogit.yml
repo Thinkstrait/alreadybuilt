@@ -1,0 +1,73 @@
+schema_version: 1
+id: jonymaster--catalogit
+name: CatalogIT
+description: Tracks software subscriptions, hardware, costs and renewals for IT teams.
+category: asset-management
+keywords: [it inventory, saas tracking, licenses, renewals, laptops]
+stack: [typescript, python, fastapi, react, postgresql]
+app_type: web
+features:
+  - text: Service catalog with owners, vendors, renewal dates and tags
+    evidence: [backend/app/routers/services.py]
+  - text: Inventory of laptops, phones, tablets and accessories
+    evidence: [backend/app/routers/hardware_assets.py]
+  - text: Yearly cost records and fiscal year close
+    evidence: [backend/app/services/fiscal_year_close.py]
+  - text: Renewal reminder emails through Gmail
+    evidence: [backend/app/notifications/renewal_dispatch.py]
+  - text: Roles plus finance and hardware view permissions
+    evidence: [backend/app/dependencies/auth.py]
+  - text: OIDC sign-in and SCIM user provisioning
+    evidence: [backend/app/routers/auth.py, backend/app/routers/scim.py]
+  - text: Audit log of changes to services, hardware and users
+    evidence: [backend/app/audit.py]
+  - text: File attachments in S3-compatible storage
+    evidence: [backend/app/routers/attachments.py]
+  - text: MCP server for AI assistants
+    evidence: [mcp/src/catalogit_mcp/server.py]
+not_included: [CSV import, Barcode or QR scanning, Asset depreciation, Two-factor login]
+good_for: IT teams self-hosting a register of software and devices
+not_for: Helpdesk or accounting work
+data_model: [Service, HardwareAsset, CostRecord, User, Vendor, Attachment]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 369, loc: 48935, tokens: 717622}
+requires: [python 3.12, node 22]
+setup: [pip install --user uv, python -m uv sync --directory backend --locked, python -m uv pip install --python backend/.venv pytest, cd backend && .venv/bin/alembic upgrade head, npm --prefix frontend ci]
+build: null
+run: (cd backend && . .venv/bin/activate && uvicorn app.main:app --port 8000) & sleep 15 && npm --prefix frontend run dev
+test: cd backend && .venv/bin/python -m pytest -q
+port: 5173
+open: /
+env_required: [DATABASE_URL, JWT_SECRET, SCIM_TOKEN, ADMIN_DEFAULT_PASSWORD, ADMIN_EMAIL, SEED_SAMPLE_DATA, FRONTEND_URL, PUBLIC_BASE_URL, MINIO_ENDPOINT, MINIO_ACCESS_KEY, MINIO_SECRET_KEY, VITE_PROXY_TARGET]
+config_files: []
+structure:
+  - {path: backend/app/main.py, role: 'Creates the API, runs migrations, seeds admin and sample data'}
+  - {path: backend/app/routers, role: API endpoints}
+  - {path: backend/app/models, role: Database tables}
+  - {path: backend/alembic/versions, role: Database migrations}
+  - {path: frontend/src/pages, role: Screens}
+  - {path: mcp/src/catalogit_mcp, role: MCP server}
+customize:
+  - {what: Logo and brand mark, where: frontend/src/components/BrandMark.tsx}
+  - {what: Default renewal email, where: backend/app/resources/email/renewal_default.html}
+  - {what: 'Admin login and secrets, in .env copied from this', where: ".env.example"}
+  - {what: Labels and form fields of reference lists, where: backend/app/reference_data_registry.py}
+  - {what: User permission types, where: backend/app/permissions.py}
+  - {what: Demo data, where: backend/sample_data}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Reminders need a daily cron job, OIDC login passes token in the URL]
+source: https://github.com/jonymaster/catalogIT
+commit: "9e75be15bb3ce291ce86f62c58c831bbdb19c404"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4f1caa197746b4d023557603942506a10536d7d213904ef35c4bec10f3cabef3"}
+copyright: Copyright (c) 2026 CatalogIT
+stars: 129
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

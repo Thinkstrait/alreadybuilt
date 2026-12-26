@@ -1,0 +1,80 @@
+schema_version: 1
+id: margbug01--manymail
+name: ManyMail
+description: Self-hosted mail server and webmail for your own domains, with forwarding rules and a REST API.
+category: email-client
+keywords: [email server, webmail, temp mail, disposable email, email forwarding]
+stack: [go, sqlite, solidjs, typescript, nodejs]
+app_type: web
+features:
+  - text: Receives mail by SMTP for set domains
+    evidence: [smtpd.go]
+  - text: Webmail to read, search and trash mail; picks out 6-digit codes
+    evidence: [viewer.go]
+  - text: Composes and replies with attachments via Resend
+    evidence: [viewer.go]
+  - text: Rules forward, tag, trash or push to ntfy, Telegram, webhook
+    evidence: [router.go, rules.go]
+  - text: REST API to create mailboxes and read mail
+    evidence: [api.go]
+  - text: Bridge to view external IMAP accounts
+    evidence: [imap-bridge/server.js]
+  - text: DNS check for MX, SPF and DMARC
+    evidence: [dnscheck.go]
+  - text: SMTP blacklist, greylist, phrase spam filter, rate limits
+    evidence: [smtpd.go]
+  - text: Cleanup loop deletes mail older than MESSAGE_TTL_DAYS (default 3)
+    evidence: [main.go, store.go]
+not_included: [DKIM signing, IMAP or POP3 server, Two-factor login, Address book, Account deletion]
+good_for: Temporary or verification-code inboxes on your own domains
+not_for: Company mail needing desktop clients or calendars
+data_model: [domains, accounts, messages, attachments, sent_messages, sender_keys, routing_rules]
+auth: [other, email-password, api-key]
+external_services: [Resend (only to send and forward mail)]
+backing_services: []
+ui_languages: [en, zh-CN, zh-TW, ja, ko, es, fr, de, ru]
+size: {files: 80, loc: 19587, tokens: 295152}
+requires: [go 1.27, node 22]
+setup: [cd frontend && npm ci --replace-registry-host=always, go mod download]
+build: (cd frontend && npm run build) && go build -o manymail .
+run: "./manymail"
+test: go test ./...
+port: 5000
+open: /
+env_required: [DB_PATH, SMTP_PORT, DOMAINS, ACCESS_PASSWORD]
+config_files: []
+structure:
+  - {path: main.go, role: Settings from environment variables and startup}
+  - {path: smtpd.go, role: SMTP receiver and spam checks}
+  - {path: store.go, role: SQLite schema and queries}
+  - {path: api.go, role: REST API}
+  - {path: viewer.go, role: 'Web routes, login, domains and sending through Resend'}
+  - {path: router.go, role: Rule actions and rules API}
+  - {path: rules.go, role: Rule validation and matching}
+  - {path: frontend/src, role: SolidJS mail interface}
+  - {path: web, role: Templates and static files embedded in the binary}
+  - {path: imap-bridge, role: Node.js service for external IMAP accounts}
+  - {path: docker-compose.yml, role: 'App, IMAP bridge and Caddy containers'}
+customize:
+  - {what: 'Domains, passwords, retention (in a .env copy)', where: ".env.example"}
+  - {what: Top navigation bar, where: frontend/src/components/Navbar.tsx}
+  - {what: Login page, where: web/templates/login.html}
+  - {what: Site icon, where: web/static/favicon.svg}
+  - {what: Translation files, where: i18n}
+  - {what: Hardcoded domain for a Resend key, where: main.go}
+  - {what: Database tables for mail and accounts, where: store.go}
+  - {what: Rule conditions and action checks, where: rules.go}
+known_issues: ['UNIFIED_PASSWORD, used when no password is given, has a public default', main.go hardcodes one domain for a Resend key variable, Pages load scripts and styles from cdn.jsdelivr.net, "1 npm package has a critical vulnerability"]
+source: https://github.com/margbug01/ManyMail
+commit: "3982609904e70cafb5912e8cee2e788450b2adc8"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "792e9e76898be7cf7e546b33543e59bc4572e43b5b0e5de1e3385911b5eec7d9"}
+copyright: Copyright (c) 2026 margbug01
+stars: 46
+last_upstream_commit: "2026-10-21"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

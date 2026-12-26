@@ -1,0 +1,71 @@
+schema_version: 1
+id: receiptline--receiptio
+name: ReceiptIO
+description: Command-line tool and module that prints marked-up text receipts on receipt printers.
+category: cli-utility
+keywords: [receipt, thermal printer, point of sale, cash drawer, kitchen ticket, restaurant, retail, kiosk]
+stack: [javascript, nodejs]
+app_type: cli
+features:
+  - text: Prints receipt markup to a network printer by IP address
+    evidence: [lib/receiptio.js]
+  - text: Prints over serial ports or Linux USB device files
+    evidence: [lib/receiptio.js]
+  - text: Reports print result or status such as cover open or paper empty
+    evidence: [lib/receiptio.js]
+  - text: Checks printer or cash drawer status without printing
+    evidence: [lib/receiptio.js]
+  - text: Detects the printer's command language automatically
+    evidence: [lib/receiptio.js]
+  - text: Converts receipts to SVG, plain text, PNG or printer command data
+    evidence: [lib/receiptio.js]
+  - text: Sets line width, margins, upside-down or landscape layout and paper cut
+    evidence: [lib/receiptio.js]
+  - text: Usable from Node.js code as a promise or a transform stream
+    evidence: [lib/receiptio.js]
+not_included: [Graphical interface or receipt editor, HTTP server for print requests, Network printer discovery, Printing through OS printer drivers, 'Sales, product or order records']
+good_for: Adding receipt printing to a point of sale or kiosk system
+not_for: Users who need a ready point of sale app or office printer support
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 4, loc: 1969, tokens: 34090}
+requires: [node 22]
+setup: [npm install, ln -sfn .. node_modules/receiptio]
+build: null
+run: node bin/cli.js -h || true
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: lib/receiptio.js, role: 'Printer connections, status handling, options and output conversion'}
+  - {path: bin/cli.js, role: 'Command-line entry point, help text and exit codes'}
+  - {path: lib/receiptio.d.ts, role: TypeScript types for the module}
+  - {path: example/example.js, role: Sample that builds a receipt from data and prints it}
+  - {path: example/example.receipt, role: Sample receipt markup file}
+  - {path: package.json, role: 'Package name, command name and dependencies'}
+customize:
+  - {what: 'Default width, margins, timeout and other options', where: lib/receiptio.js}
+  - {what: Network port and printer connection handling, where: lib/receiptio.js}
+  - {what: Printer detection and status rules, where: lib/receiptio.js}
+  - {what: Character encoding used for each language, where: lib/receiptio.js}
+  - {what: Help text and exit codes, where: bin/cli.js}
+  - {what: Sample receipt content and printer address, where: example/example.js}
+known_issues: ['serialport, puppeteer and sharp are not listed dependencies; add for serial or PNG', PNG output is empty if neither puppeteer nor sharp is installed, Network printers need an IP address (port 9100); host names fail, 'From a source checkout, link the package as receiptio for the CLI']
+source: https://github.com/receiptline/receiptio
+commit: "958c53e5ac02d20343f3273fbceb2f27a0cba4f0"
+main_language: javascript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 109
+last_upstream_commit: "2026-07-29"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

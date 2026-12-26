@@ -1,0 +1,72 @@
+schema_version: 1
+id: georgeantonopoulos--basecamp-mcp-server
+name: Basecamp MCP Server
+description: MCP server that lets AI assistants read and change data in a Basecamp account.
+category: developer-tool
+keywords: [basecamp, ai assistant, project management, to-dos, tasks, kanban, team chat]
+stack: [python, fastmcp]
+app_type: api
+features:
+  - text: Tools for projects, to-dos, messages, card tables, schedules and documents
+    evidence: [basecamp_fastmcp.py]
+  - text: HTTP mode where each user signs in to Basecamp
+    evidence: [basecamp_mcp_server/oauth_provider.py]
+  - text: HTTP mode protected by one access key
+    evidence: [basecamp_mcp_server/http_server.py]
+  - text: Commands to run over stdio, sign in, check status and print client setup
+    evidence: [basecamp_mcp_server/cli.py]
+  - text: Written guides for status digests, own work, card boards and safe changes
+    evidence: [basecamp_fastmcp.py]
+  - text: Short summaries for long lists, with an option for full records
+    evidence: [payload_shaping.py]
+not_included: [Retry on API rate limits, Creating new file folders, Web screens for browsing Basecamp data, Encryption of stored Basecamp tokens, Basecamp 2 or Classic support]
+good_for: Basecamp 3 or 4 users who want an AI assistant to work in their account
+not_for: People without Basecamp, or wanting a standalone project manager
+data_model: [clients, users, access, refresh]
+auth: [oauth, api-key]
+external_services: [Basecamp]
+backing_services: []
+ui_languages: [en]
+size: {files: 75, loc: 20444, tokens: 343107}
+requires: [python 3.12]
+setup: [pip install -r requirements.txt]
+build: null
+run: python -m basecamp_mcp_server serve --port 8000
+test: python -m pytest tests/
+port: 8000
+open: /.well-known/oauth-authorization-server
+env_required: [BASECAMP_CLIENT_ID, BASECAMP_CLIENT_SECRET]
+config_files: []
+structure:
+  - {path: basecamp_fastmcp.py, role: Main MCP server with the tool definitions}
+  - {path: basecamp_client.py, role: Client for the Basecamp API}
+  - {path: basecamp_retrieval_mcp.py, role: Default server with four discovery tools}
+  - {path: basecamp_mcp_server/cli.py, role: Command line entry point}
+  - {path: basecamp_mcp_server/oauth_provider.py, role: Per-user sign-in for HTTP mode}
+  - {path: basecamp_oauth.py, role: OAuth calls to 37signals}
+  - {path: token_storage.py, role: Saves the local Basecamp token}
+  - {path: mcp_server_cli.py, role: 'Second, separate server implementation'}
+  - {path: tests, role: Pytest suite}
+customize:
+  - {what: Add or change tools, where: basecamp_fastmcp.py}
+  - {what: Add Basecamp API calls, where: basecamp_client.py}
+  - {what: 'Tool categories, search ranking and read/write rule', where: basecamp_tool_retrieval.py}
+  - {what: Skill guides for assistants, where: basecamp_mcp_server/skills}
+  - {what: Compact response fields, where: payload_shaping.py}
+  - {what: Sign-in pages and token lifetimes, where: basecamp_mcp_server/oauth_provider.py}
+  - {what: Default HTTP host and port, where: basecamp_mcp_server/http_server.py}
+  - {what: Sign-in error messages, where: sign_in_messages.py}
+known_issues: [Needs a 37signals app whose redirect URI matches the server's /auth/callback, Needs internet access to Basecamp, 'Pending HTTP sign-ins are held in memory, so a restart drops them']
+source: https://github.com/georgeantonopoulos/Basecamp-MCP-Server
+commit: "867d7aa725b63aef43197ab0fc6646ead464e6e8"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "76f66f87a7554616eb474cc7fa20602a1e917276682d1c00b22cdb977117b853"}
+copyright: Copyright (c) 2025 The Basecamp MCP Server Contributors
+stars: 101
+last_upstream_commit: "2026-11-25"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

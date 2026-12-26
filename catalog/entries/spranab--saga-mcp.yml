@@ -1,0 +1,79 @@
+schema_version: 1
+id: spranab--saga-mcp
+name: saga-mcp
+description: 'Project and task tracker for AI coding agents: an MCP server and local web UI over one SQLite file.'
+category: project-management
+keywords: [task tracker, issue tracker, to-do, kanban board, agent memory]
+stack: [typescript, nodejs, sqlite, javascript]
+app_type: web
+features:
+  - text: MCP tools for projects, epics, tasks and subtasks
+    evidence: [src/tools/tasks.ts]
+  - text: Task dependencies auto-block; cycles are refused
+    evidence: [src/tools/tasks.ts]
+  - text: Recommends the next task with a reason
+    evidence: [src/tools/next.ts]
+  - text: Web UI to view and edit the same database
+    evidence: [src/web/index.ts]
+  - text: Task comments and typed notes
+    evidence: [src/tools/comments.ts, src/tools/notes.ts]
+  - text: Reusable task templates
+    evidence: [src/tools/templates.ts]
+  - text: JSON export and import of a project
+    evidence: [src/tools/export-import.ts]
+  - text: Epic archiving and restorable task removal
+    evidence: [src/tools/epics.ts, src/tools/tasks.ts]
+  - text: Lockable task descriptions
+    evidence: [src/tools/tasks.ts]
+not_included: [User accounts or login, Roles and permissions, MCP over HTTP (stdio only), File attachments, Email or push notifications]
+good_for: Developers who want a coding agent to keep its plan between sessions.
+not_for: Teams needing a hosted tracker with accounts and permissions.
+data_model: [projects, epics, tasks, subtasks, comments, notes, templates, activity_log]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 55, loc: 9502, tokens: 167556}
+requires: [node 22]
+setup: [npm ci, npm run build, node init-db.mjs]
+build: null
+run: node dist/web/index.js --port 3000
+test: node --test
+port: 3000
+open: /
+env_required: [DB_PATH]
+config_files:
+  - {path: init-db.mjs, purpose: 'Creates the SQLite database through the MCP server, because saga-web only opens an existing one.'}
+structure:
+  - {path: src/index.ts, role: MCP server entry and tool registration}
+  - {path: src/tools, role: Tool definitions and handlers}
+  - {path: src/helpers, role: 'Shared rules: scoping, locks, dependencies, logging'}
+  - {path: src/schema.ts, role: SQLite table definitions}
+  - {path: src/db.ts, role: Database connection and migrations}
+  - {path: src/web/index.ts, role: HTTP server and JSON endpoints for the web UI}
+  - {path: src/web/ui.ts, role: Web page served to the browser}
+  - {path: src/web/queries.ts, role: Read queries for the web UI}
+  - {path: test, role: Tests run with node --test}
+  - {path: manifest.json, role: Extension manifest and user settings}
+customize:
+  - {what: 'Web page branding, texts and styles', where: src/web/ui.ts}
+  - {what: Database tables and fields, where: src/schema.ts}
+  - {what: Migrations for existing databases, where: src/db.ts}
+  - {what: Task rules and task tools, where: src/tools/tasks.ts}
+  - {what: Ranking of the next recommended task, where: src/tools/next.ts}
+  - {what: 'Registered tools, core tool set and server name', where: src/index.ts}
+  - {what: 'Write actions allowed from the web UI, default port', where: src/web/index.ts}
+known_issues: [Web UI has no login; using --host beyond localhost exposes it to the network., The web UI only opens an existing database; the MCP server creates it., "1 package (cross-spawn) has a critical vulnerability."]
+source: https://github.com/spranab/saga-mcp
+commit: "1dc726f8e6c5083a99d4c0049968b8757ebd1568"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8602c373fa829dfea2eab9442420b2b579ea1512aac1fdcd138858c06ef110bb"}
+copyright: Copyright (c) 2025 Pranab Sarkar
+stars: 45
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

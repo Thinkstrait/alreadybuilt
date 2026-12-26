@@ -1,0 +1,69 @@
+schema_version: 1
+id: rohanmistry231--ecommerce-project
+name: Ecommerce Project
+description: Online store with a cart, checkout and admin pages for products and orders.
+category: ecommerce
+keywords: [online store, shop, shopping cart, product catalog, orders]
+stack: [javascript, react, nodejs, express, mongodb, tailwindcss]
+app_type: web
+features:
+  - text: Email and password sign-up and login
+    evidence: [Backend/controller/Auth.js]
+  - text: Product list with category and brand filters, sorting and pages
+    evidence: [Backend/controller/Product.js]
+  - text: Cart with quantity changes and item removal
+    evidence: [Backend/controller/Cart.js]
+  - text: Checkout with saved addresses and a cash or card choice
+    evidence: [Frontend/src/pages/Checkout.js]
+  - text: Admin adds, edits and soft-deletes products
+    evidence: [Frontend/src/features/admin/components/ProductForm.js]
+  - text: Admin order list with status updates
+    evidence: [Frontend/src/features/admin/components/AdminOrders.js]
+not_included: [Online payment processing, Product search, Password reset emails, Written product reviews]
+good_for: A learning or demo base for a small single-seller shop.
+not_for: Live selling without first adding server-side security and payments.
+data_model: [User, Product, Category, Brand, Cart, Order]
+auth: [email-password]
+external_services: []
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 80, loc: 6136, tokens: 89777}
+requires: [node 20]
+setup: [npm install --prefix Backend, npm ci --prefix Frontend --legacy-peer-deps]
+build: null
+run: node Backend/index.js & npm start --prefix Frontend
+test: null
+port: 3000
+open: /
+env_required: [BROWSER, CI]
+config_files: []
+structure:
+  - {path: Backend/index.js, role: 'Express server, routers and MongoDB connection'}
+  - {path: Backend/model, role: Mongoose schemas}
+  - {path: Backend/controller, role: Request handlers}
+  - {path: Backend/routes, role: API routes}
+  - {path: Frontend/src/App.js, role: Page routes and route guards}
+  - {path: Frontend/src/features, role: 'Components, Redux slices and API calls by feature'}
+  - {path: Frontend/src/pages, role: 'Page components, including checkout'}
+customize:
+  - {what: Database connection address and server port, where: Backend/index.js}
+  - {what: 'Store heading, logo use and menu links', where: Frontend/src/features/navbar/Navbar.js}
+  - {what: Payment choices and address form, where: Frontend/src/pages/Checkout.js}
+  - {what: Stored product fields, where: Backend/model/Product.js}
+  - {what: Items per page and discount price rule, where: Frontend/src/app/constants.js}
+  - {what: Logo image, where: Frontend/public/ecommerce.png}
+  - {what: Browser tab title, where: Frontend/public/index.html}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., API has no authentication; anyone can read or change its data, 'Passwords are stored in plain text and returned by GET /users/:id', 'Signup API accepts a role field, so anyone can register as admin', Login is lost on page reload, Mobile menu links are broken, "4 packages have critical vulnerabilities"]
+source: https://github.com/rohanmistry231/Ecommerce-Project
+commit: f2c9a37762ebef831421893e6d419773828589c6
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: bd4a2834bf4761c90e3e1dc28567c87853141f7be4933eb2e820e9aa4d022bfb}
+copyright: Copyright (c) 2025 rohanmistry231
+stars: 32
+last_upstream_commit: "2026-03-23"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

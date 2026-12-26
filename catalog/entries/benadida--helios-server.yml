@@ -1,0 +1,79 @@
+schema_version: 1
+id: benadida--helios-server
+name: Helios Voting
+description: Runs online elections for clubs and organisations with encrypted, verifiable ballots.
+category: polls-voting
+keywords: [election, ballot, online voting, secret ballot, university, association]
+stack: [python, django, postgresql, javascript]
+app_type: web
+features:
+  - text: Single or multiple choice questions with voting times
+    evidence: [helios/views.py]
+  - text: Browser-encrypted ballots that voters can audit or cast
+    evidence: [heliosbooth/vote.html]
+  - text: Voter list by CSV upload or open registration
+    evidence: [helios/models.py]
+  - text: Trustee keys and decryption with proofs
+    evidence: [helios/views.py]
+  - text: Tally of encrypted ballots, then result release
+    evidence: [helios/workflows/homomorphic.py, helios/views.py]
+  - text: Browser election verifier
+    evidence: [heliosverifier/verify.html]
+  - text: Voter emails, vote receipts and email opt-out
+    evidence: [helios/tasks.py, server_ui/glue.py]
+  - text: Private elections, voter aliases, co-admins
+    evidence: [helios/security.py, helios/views.py]
+not_included: [Ranked-choice voting, Write-in candidates]
+good_for: Clubs and universities needing verifiable elections.
+not_for: Quick informal polls or ranked-choice elections.
+data_model: [Election, Voter, CastVote, Trustee, User]
+auth: [oauth, email-password, sso, other]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 269, loc: 40938, tokens: 633210}
+requires: [python 3.13, apt libldap2-dev libsasl2-dev]
+setup: [pip install --user uv, python -m uv sync, python -m uv run python manage.py migrate]
+build: null
+run: ".venv/bin/python manage.py runserver 0.0.0.0:8000"
+test: ".venv/bin/python manage.py test --settings=settings_local_test"
+port: 8000
+open: /
+env_required: [DJANGO_SETTINGS_MODULE]
+config_files:
+  - {path: settings_local.py, purpose: Local settings that connect to the local PostgreSQL server without SSL.}
+  - {path: settings_local_test.py, purpose: The project's CI test settings with the local database connection.}
+structure:
+  - {path: helios/models.py, role: 'Elections, voters, ballots, trustees'}
+  - {path: helios/views.py, role: 'Election, ballot and trustee views'}
+  - {path: helios/election_urls.py, role: Per-election routes}
+  - {path: helios/crypto, role: ElGamal and zero-knowledge proofs}
+  - {path: helios/tasks.py, role: Background tasks}
+  - {path: helios/templates, role: Election pages and emails}
+  - {path: helios_auth/auth_systems, role: Login providers}
+  - {path: heliosbooth, role: JavaScript voting booth}
+  - {path: heliosverifier, role: JavaScript election verifier}
+  - {path: server_ui, role: 'Site shell, static pages and CSS'}
+customize:
+  - {what: 'Site title, welcome text, logo, login methods', where: settings.py}
+  - {what: LDAP server and who may create elections, where: settings.py}
+  - {what: Shared page layout, where: server_ui/templates/base.html}
+  - {what: Home page, where: server_ui/templates/index.html}
+  - {what: Site styles, where: server_ui/media/main.css}
+  - {what: Voter notice and password email texts, where: helios/templates/email}
+  - {what: Vote receipt email, where: server_ui/templates/email}
+  - {what: Voting booth screens, where: heliosbooth/templates}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Voter and account passwords are stored in plaintext., 'DEBUG defaults to on, enabling a password-free devlogin.', 'LDAP, on by default, points to a public test server.', Needs a db_worker process to verify votes and tally., Django version has 1 critical vulnerability.]
+source: https://github.com/benadida/helios-server
+commit: "4b5956d3953a680b1d6e66ddd389ccd226e408a2"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1}
+copyright: null
+stars: 931
+last_upstream_commit: "2026-11-29"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

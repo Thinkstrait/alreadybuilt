@@ -1,0 +1,72 @@
+schema_version: 1
+id: glydric--flowtime
+name: FlowTime
+description: Flowtime technique timer that counts focus time and then gives a proportional break.
+category: time-tracking
+keywords: [focus timer, pomodoro, productivity, study, work breaks, time tracker, concentration]
+stack: [dart, flutter]
+app_type: mobile
+features:
+  - text: Count-up focus timer ended by a break button
+    evidence: [lib/screens/home_screen.dart]
+  - text: Break countdown of one fifth of focus time
+    evidence: [lib/models/relax_model.dart]
+  - text: Sound when the break countdown ends
+    evidence: [lib/screens/relax_screen.dart]
+  - text: Create, edit and delete colored profiles
+    evidence: [lib/screens/profiles_screen.dart]
+  - text: Session count and total time per profile, saved locally
+    evidence: [lib/models/profile_model.dart]
+  - text: Animated breathing exercise
+    evidence: [lib/screens/relax_screen.dart]
+  - text: Light, dark or system theme
+    evidence: [lib/screens/settings_screen.dart]
+not_included: [Timer-end notifications, Pause button, Dated session history or charts, Accounts or cloud sync, Adjustable break ratio, macOS menu bar app]
+good_for: One person who wants a simple Flowtime timer with totals per type of work.
+not_for: Teams, hourly billing or detailed time reports.
+data_model: [Profile]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 19, loc: 1276, tokens: 15653}
+requires: [flutter]
+setup: [flutter pub get]
+build: flutter build web --release --no-web-resources-cdn
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: lib/main.dart, role: 'App entry, providers and theme setup'}
+  - {path: lib/screens/home_screen.dart, role: 'Timer, profile picker and session finish'}
+  - {path: lib/screens/relax_screen.dart, role: 'Break countdown, sound and breathing exercise'}
+  - {path: lib/screens/profiles_screen.dart, role: Profile list and edit dialog}
+  - {path: lib/screens/settings_screen.dart, role: 'Settings switches, theme choice and about box'}
+  - {path: lib/models, role: 'Timer, break and profile state'}
+  - {path: lib/services, role: Local storage and theme provider}
+  - {path: pubspec.yaml, role: 'Dependencies, assets, fonts and icon settings'}
+customize:
+  - {what: Break length ratio, where: lib/models/relax_model.dart}
+  - {what: Theme seed color and font family, where: lib/main.dart}
+  - {what: Profile color choices, where: lib/screens/profiles_screen.dart}
+  - {what: End-of-break sound, where: assets/audio/audio.wav}
+  - {what: 'About text, version and copyright', where: lib/screens/settings_screen.dart}
+  - {what: App icon source image, where: assets/icons/logo.png}
+  - {what: Android application ID and release signing, where: android/app/build.gradle.kts}
+known_issues: ['Notification, Sound and Start on Boot switches have no effect', 'Chosen theme is lost on restart: saved and loaded with different storage APIs', Breathing animation does not follow the 4-7-8 timing it describes, README describes a macOS menu bar app; no macOS code is present, Only test is a counter template; tests did not pass, Android release is signed with debug keys]
+source: https://github.com/Glydric/FlowTime
+commit: "1ae25e747354a8e154b95cb522ab94d2186be89b"
+main_language: dart
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "66dde5b7109ab591bbb848122c7165211cf4b3b2c529286166928a88d1f6d1c9"}
+copyright: Copyright (c) 2022 Leonardo Migliorelli
+stars: 22
+last_upstream_commit: "2025-05-29"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

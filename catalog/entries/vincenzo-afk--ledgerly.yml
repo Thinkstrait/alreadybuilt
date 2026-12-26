@@ -1,0 +1,68 @@
+schema_version: 1
+id: vincenzo-afk--ledgerly
+name: Ledgerly
+description: Expense tracker that saves in the browser, for one person, with a monthly budget and charts.
+category: expense-tracking
+keywords: [spending, budget, money, finance, bills, rupee]
+stack: [typescript, react, vite, recharts, tailwindcss, express]
+app_type: web
+features:
+  - text: Add, edit and delete expenses with amount, category, date and note
+    evidence: [client/src/pages/Home.tsx]
+  - text: Optional monthly budget with progress bar and amount left
+    evidence: [client/src/pages/Home.tsx]
+  - text: Total, count, largest expense and daily average for the filtered list
+    evidence: [client/src/pages/Home.tsx]
+  - text: Seven-day, category and six-month spending charts
+    evidence: [client/src/pages/Home.tsx]
+  - text: Text search and filters by this month, last month, all time or category
+    evidence: [client/src/pages/Home.tsx]
+  - text: CSV and JSON download of stored expenses
+    evidence: [client/src/pages/Home.tsx]
+not_included: [User accounts or cloud sync, Import of exported files, Income tracking, Recurring expenses, Custom categories, Currency choice in the interface, Bank connection]
+good_for: A single person logging everyday spending in rupees in one browser.
+not_for: Shared or multi-device bookkeeping, or business accounting.
+data_model: [Expense]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 72, loc: 7682, tokens: 105615}
+requires: [node 22]
+setup: [npx --yes pnpm@10.4.1 install --frozen-lockfile]
+build: null
+run: npm run dev -- --port 3000
+test: null
+port: 3000
+open: /
+env_required: [VITE_ANALYTICS_ENDPOINT, VITE_ANALYTICS_WEBSITE_ID]
+config_files: []
+structure:
+  - {path: client/src/pages/Home.tsx, role: 'Dashboard, entry form, filters, charts, storage and export'}
+  - {path: client/src/index.css, role: 'Styles, colors and responsive layout'}
+  - {path: client/src/App.tsx, role: App shell and routes}
+  - {path: client/index.html, role: Page metadata and analytics tag}
+  - {path: server/index.ts, role: Express server for the built static files}
+  - {path: vite.config.ts, role: Build settings and Manus development plugins}
+  - {path: client/src/components/ui, role: Prebuilt interface components}
+customize:
+  - {what: 'Currency symbol and date format (INR, en-IN)', where: client/src/pages/Home.tsx}
+  - {what: Expense categories and their colors, where: client/src/pages/Home.tsx}
+  - {what: 'App name, headline and repository link on the page', where: client/src/pages/Home.tsx}
+  - {what: Where expenses and budget are saved, where: client/src/pages/Home.tsx}
+  - {what: 'Theme colors, fonts and layout', where: client/src/index.css}
+  - {what: 'Page title, site address in metadata and analytics', where: client/index.html}
+known_issues: [Narrow screens hide the budget field and CSV button, 'Budget is compared with the filtered total, which may not be this month', A saved budget of exactly 30000 is reset to 0 on reload, 'Default date and 7-day chart use UTC dates, so they can be off by a day', 'index.html has an analytics tag: set VITE_ANALYTICS values or remove it', 'The dev server injects a script that logs console, network and UI events', "1 package has a critical vulnerability"]
+source: https://github.com/vincenzo-afk/Ledgerly
+commit: f2c7d88bd8c7af7682bc4e4311ec699644bca373
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ddf9725976f321a5011723ccbfba107f4fc5864154bbf85fb1b65e78d0a26837}
+copyright: Copyright (c) 2026 BHARANI KUMAR S
+stars: 22
+last_upstream_commit: "2026-08-22"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

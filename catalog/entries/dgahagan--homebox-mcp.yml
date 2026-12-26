@@ -1,0 +1,66 @@
+schema_version: 1
+id: dgahagan--homebox-mcp
+name: homebox-mcp
+description: MCP server that lets Homebox users ask an AI assistant to find, add and edit things in their home inventory.
+category: inventory
+keywords: [home inventory, belongings, find my stuff, storage bins, warranty]
+stack: [python, mcp, httpx, pillow]
+app_type: other
+features:
+  - text: Searches items by keyword, tag or location and shows details
+    evidence: [homebox_mcp.py]
+  - text: Creates items and locations, with bulk CSV import
+    evidence: [homebox_mcp.py]
+  - text: Edits and moves items and sets warranty details
+    evidence: [homebox_mcp.py]
+  - text: Adds and downloads attachments such as manuals and receipts
+    evidence: [homebox_mcp.py]
+  - text: Script that marks shelves on a photo and can upload the images
+    evidence: [annotate_location_photos.py]
+not_included: [Web or graphical interface, Own database; data stays in Homebox, HTTP network transport, Username and password sign-in, Homebox templates and notifiers]
+good_for: People running their own Homebox 0.26+ server who want to manage it by chatting with an MCP client.
+not_for: Anyone without a Homebox server, or wanting a standalone inventory app.
+data_model: []
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 23, loc: 4018, tokens: 70165}
+requires: [python 3.12]
+setup: [pip install . pytest respx]
+build: null
+run: (cat mcp-requests.jsonl; sleep 5) | python -m homebox_mcp
+test: python -m pytest -q
+port: null
+open: null
+env_required: [HOMEBOX_URL, HOMEBOX_TOKEN]
+config_files:
+  - {path: mcp-requests.jsonl, purpose: MCP client messages that initialize the server and ask for its list of tools over stdin.}
+structure:
+  - {path: homebox_mcp.py, role: 'MCP server: configuration, Homebox API calls and tools'}
+  - {path: server.py, role: Shim that starts the server for older registrations}
+  - {path: annotate_location_photos.py, role: Command-line script that labels shelf photos}
+  - {path: heic2jpg.py, role: Command-line HEIC to JPEG converter}
+  - {path: tests, role: Pytest tests with an in-memory fake Homebox}
+  - {path: pyproject.toml, role: Package metadata and dependencies}
+  - {path: server.json, role: MCP server manifest}
+customize:
+  - {what: 'Homebox URL and API key, set in a .env copy', where: ".env.example"}
+  - {what: 'Item ID field and label folder, set in a .env copy', where: ".env.example"}
+  - {what: Assistant tools and their descriptions, where: homebox_mcp.py}
+  - {what: Shelf photo box color and fonts, where: annotate_location_photos.py}
+  - {what: 'Package name, command and dependencies', where: pyproject.toml}
+known_issues: [Needs a separate Homebox 0.26 or newer server., The attach tool can upload any local file the process can read., 'Warranty search fetches items one by one, slow for large inventories.', The photo script is not in the built package.]
+source: https://github.com/dgahagan/homebox-mcp
+commit: cf9a1ae0e60e6c39e5a53e183d9c4756fccfc28a
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f5fa53c4b244edf4a3b077657f5928697904aa2e3069482da2e1bc87181c6309}
+copyright: Copyright (c) 2026 Dan Gahagan
+stars: 26
+last_upstream_commit: "2026-12-10"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

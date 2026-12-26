@@ -1,0 +1,80 @@
+schema_version: 1
+id: zeroa234--ryza-ai-revive
+name: Ryza Chat
+description: Chat with an animated 2D anime character using your own AI and voice APIs.
+category: chatbot-rag
+keywords: [ai companion, anime, roleplay, virtual friend, character chat, voice chat, game]
+stack: [javascript, electron, android, java]
+app_type: web
+features:
+  - text: Character chat through an OpenAI-compatible LLM
+    evidence: [web/js/api.js]
+  - text: Spine-animated 2D character with zoom buttons
+    evidence: [web/js/avatar.js, web/index.html]
+  - text: Optional spoken replies from several TTS backends
+    evidence: [web/js/providers.js]
+  - text: Voice input by browser or transcription API
+    evidence: [web/js/stt.js]
+  - text: Stamina, money, inventory and quests
+    evidence: [web/js/game.js]
+  - text: Summaries and long-term memory of talks
+    evidence: [web/js/memory.js]
+  - text: World map with places and time of day
+    evidence: [web/js/world.js]
+  - text: Alarms with snooze and dismiss
+    evidence: [web/js/alarm.js, web/index.html]
+  - text: Outfit import from a ZIP file
+    evidence: [web/js/crfstore.js]
+not_included: [User accounts, Cloud sync, Bundled language model, Streamed replies, Real-money purchases]
+good_for: A personal AI character companion run locally with your own API keys
+not_for: Commercial products or multi-user services
+data_model: [llm, tts, stt, chara, profile, state, inventory, quests, memory, longterm, alarm, daily, crf]
+auth: [none]
+external_services: [OpenAI-compatible LLM API]
+backing_services: []
+ui_languages: [zh, zh-TW, ja, en, hi, id, pt-BR]
+size: {files: 88, loc: 28407, tokens: 501486}
+requires: [python 3.12, node 22]
+setup: []
+build: null
+run: python scripts/serve.py
+test: node scripts/boot_smoke.js && node scripts/game_logic_regression.js && node scripts/memory_regression.js
+port: 8765
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: web/index.html, role: Single page with the screens and overlays}
+  - {path: web/js/app.js, role: 'Boot, talk loop, HUD and module wiring'}
+  - {path: web/js/api.js, role: 'LLM, TTS and STT calls and reply parsing'}
+  - {path: web/js/avatar.js, role: Spine avatar renderer}
+  - {path: web/js/config.js, role: App configuration and settings}
+  - {path: web/assets, role: 'Data tables, icons, animations and Spine asset files'}
+  - {path: desktop/main.js, role: 'Electron window, app protocol and proxy'}
+  - {path: android/app/src/main/java/com/ryza/chat, role: 'Android WebView host, local server and alarms'}
+  - {path: scripts/serve.py, role: Local web server with API proxy}
+  - {path: scripts, role: 'Build, asset restore and regression tests'}
+  - {path: config/layers.json, role: Module layering rules checked by a script}
+customize:
+  - {what: Character prompt and reply format, where: web/js/api.js}
+  - {what: Default settings, where: web/js/config.js}
+  - {what: Interface texts and languages, where: web/js/i18n.js}
+  - {what: Page title and title screen heading, where: web/index.html}
+  - {what: Colors and layout, where: web/css/app.css}
+  - {what: Speech providers, where: web/js/providers.js}
+  - {what: Quests and actions, where: web/js/quests.js}
+  - {what: Desktop app name and installer, where: desktop/package.json}
+known_issues: [Runtime binaries are not in git; scripts/restore_media.py copies them from a release APK or desktop build, Character is from the Atelier Ryza games, 'Spine runtime has its own license, not MIT', LLM endpoint is user-set; desktop proxy allows plain http only to loopback]
+source: https://github.com/zeroa234/ryza-ai-revive
+commit: "45e75ad6f6f0eb7952676b1bf24a674256082941"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "83498f657ba1d28b68a916915749bf52a638239bca7f08f544fbca6d7ffbe621"}
+copyright: Copyright (c) 2026 zeroa234
+stars: 227
+last_upstream_commit: "2026-10-05"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

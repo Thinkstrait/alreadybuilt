@@ -1,0 +1,71 @@
+schema_version: 1
+id: vanekpetr--investment-funnel
+name: Investment Funnel
+description: Dashboard for testing ETF investment strategies on past data.
+category: personal-finance
+keywords: [investing, portfolio, backtest, etf, mutual funds, retirement, asset allocation, finance, risk]
+stack: [python, dash]
+app_type: web
+features:
+  - text: Risk and return chart of funds for chosen dates, highlighting searched funds
+    evidence: [funnel/pages/overview.py]
+  - text: Marks the top 10% performers per asset class
+    evidence: [funnel/pages/models/overview.py]
+  - text: Narrows funds by spanning tree or clustering; shows graph and stats table
+    evidence: [funnel/pages/models/ai_feature.py]
+  - text: Backtests CVaR or Markowitz portfolios against chosen benchmark funds
+    evidence: [funnel/pages/backtest.py, funnel/pages/models/backtest.py]
+  - text: Bootstrap or Monte Carlo scenarios, 250 to 2000
+    evidence: [funnel/pages/backtest.py]
+  - text: Lifecycle simulation with end year, starting value, withdrawals and risk level
+    evidence: [funnel/pages/lifecycle.py, funnel/pages/models/lifecycle.py]
+not_included: [User accounts or login, Saving portfolios or results, Export or download of results, Uploading your own price data, Tracking your actual holdings, Broker connection or trading]
+good_for: Students and hobby investors comparing fund allocation strategies
+not_for: Tracking personal money or placing trades
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 24, loc: 2845, tokens: 45376}
+requires: [python 3.12]
+setup: [pip install --user uv, python -m uv sync --frozen]
+build: null
+run: ".venv/bin/funnel"
+test: ".venv/bin/pytest"
+port: 8222
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: funnel/app.py, role: 'Creates the Dash app, layout and server entry points'}
+  - {path: funnel/nav.py, role: Sidebar with logo and page links}
+  - {path: funnel/pages, role: Page layouts and button callbacks}
+  - {path: funnel/pages/models, role: Input and output classes and calls into ifunnel}
+  - {path: funnel/pages/styles/styles.py, role: Shared inline style dictionaries}
+  - {path: funnel/assets, role: 'Logo, custom CSS and images'}
+  - {path: tests, role: Pytest tests and a sample fund returns file}
+  - {path: docker/Dockerfile, role: Container image served by gunicorn}
+  - {path: pyproject.toml, role: 'Dependencies, including the ifunnel wheel'}
+customize:
+  - {what: Sidebar links and sidebar background color, where: funnel/nav.py}
+  - {what: Logo image, where: funnel/assets/logo.png}
+  - {what: 'Button, text and panel styles', where: funnel/pages/styles/styles.py}
+  - {what: 'Backtest form: models, solvers, scenarios', where: funnel/pages/backtest.py}
+  - {what: Lifecycle form defaults and year range, where: funnel/pages/lifecycle.py}
+  - {what: Top performer percentage, where: funnel/pages/models/overview.py}
+  - {what: Library that holds the models and data loading, where: pyproject.toml}
+known_issues: ['Models and fund data come from the ifunnel package, not this repository', Minimum weight slider and lifecycle top-assets slider are hidden, Missing form choices give no message to the user, The Mosek solver option needs a license, Loads Bootstrap CSS from a public CDN, Locked certifi and pillow have critical vulnerabilities]
+source: https://github.com/VanekPetr/investment-funnel
+commit: "96dca2e527a051aedd01a3a96f750ca6779f1883"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: cef097345bf3222ea9adfbeeeaeb6eb532f3549624eff44712dcecbd34fa89b9}
+copyright: Copyright (c) 2023 Petr Vanek
+stars: 77
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
