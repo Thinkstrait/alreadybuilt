@@ -1,0 +1,123 @@
+{
+ "category": "music-player",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "dedpnd--yaradio-yamusic",
+  "backing_services": [],
+  "size": {
+   "files": 27,
+   "loc": 1246,
+   "tokens": 13950
+  },
+  "requires": [
+   "node 16",
+   "apt libasound2 libatk-bridge2.0-0",
+   "apt libdrm2 libgbm1 libgtk-3-0",
+   "apt libnotify4 libnss3 libxshmfence1",
+   "apt libxss1 libxtst6"
+  ],
+  "setup": [
+   "npm install"
+  ],
+  "build": null,
+  "run": "npm run electron:serve",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "ELECTRON_DISABLE_SANDBOX",
+   "ELECTRON_GET_USE_PROXY",
+   "GLOBAL_AGENT_ENVIRONMENT_VARIABLE_NAMESPACE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/dedpnd/yaradio-yamusic",
+  "commit": "b9f659968aeabb3ec80723710841abda909c5cb9",
+  "main_language": "vue",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cea59fab6a546b299040932620ad01ba4f590cc427ebd9d6f3ae8c271a1055ac"
+   }
+  ],
+  "copyright": "Copyright (c) 2018 dedpnd",
+  "stars": 221,
+  "last_upstream_commit": "2025-11-23",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: postinstall: electron-builder install-app-deps"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Electron desktop player for Yandex Music and Radio whose window opens without an account, although streaming needs internet access to Yandex.",
+  "category": "music-player",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "node:16-bookworm",
+  "packages": [
+   "libgtk-3-0",
+   "libnss3",
+   "libasound2",
+   "libgbm1",
+   "libxss1",
+   "libxtst6",
+   "libnotify4",
+   "libatk-bridge2.0-0",
+   "libdrm2",
+   "libxshmfence1"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ELECTRON_DISABLE_SANDBOX",
+    "value": "1"
+   },
+   {
+    "name": "ELECTRON_GET_USE_PROXY",
+    "value": "1"
+   },
+   {
+    "name": "GLOBAL_AGENT_ENVIRONMENT_VARIABLE_NAMESPACE",
+    "value": ""
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm install"
+  ],
+  "build": null,
+  "run": "npm run electron:serve",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"YaMusic\"",
+   "\"electron\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 31083,
+  "output": 4750,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10967
+ }
+}

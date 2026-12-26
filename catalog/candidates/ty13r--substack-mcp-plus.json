@@ -1,0 +1,112 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "ty13r--substack-mcp-plus",
+  "backing_services": [],
+  "size": {
+   "files": 106,
+   "loc": 14104,
+   "tokens": 221335
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install -e \".[dev]\" \"mcp>=1.10,<2\""
+  ],
+  "build": null,
+  "run": "python mcp_client.py --help",
+  "test": "python -m pytest tests/unit",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "SUBSTACK_PUBLICATION_URL",
+   "SUBSTACK_SESSION_TOKEN"
+  ],
+  "config_files": [
+   {
+    "path": "mcp_client.py",
+    "purpose": "Small MCP client that starts the server and lists its tools, since the server only speaks MCP over stdio."
+   }
+  ],
+  "source": "https://github.com/ty13r/substack-mcp-plus",
+  "commit": "41a9ad578850a2966a9f13fa5cce28b07abc1a2f",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "e6948e069db42365e3183caa8034cce165762fd0342f43d53cb36ee40e8f09fa"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 ty13r and contributors",
+  "stars": 27,
+  "last_upstream_commit": "2026-04-30",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: postinstall: node scripts/postinstall.js"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server that can start and list its tools without a Substack account, which only the actual Substack operations need.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SUBSTACK_PUBLICATION_URL",
+    "value": "https://test.substack.com"
+   },
+   {
+    "name": "SUBSTACK_SESSION_TOKEN",
+    "value": "test"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "mcp_client.py",
+    "content": "\"\"\"Minimal MCP client: starts the server over stdio and lists its tools.\"\"\"\n\nimport argparse\nimport asyncio\nimport os\nimport sys\n\nfrom mcp import ClientSession, StdioServerParameters\nfrom mcp.client.stdio import stdio_client\n\n\nasync def list_tools():\n    params = StdioServerParameters(\n        command=sys.executable, args=[\"-m\", \"src.server\"], env=dict(os.environ)\n    )\n    async with stdio_client(params) as (read, write):\n        async with ClientSession(read, write) as session:\n            await session.initialize()\n            result = await session.list_tools()\n            for tool in result.tools:\n                lines = (tool.description or \"\").strip().splitlines()\n                print(f\"{tool.name}: {lines[0] if lines else ''}\")\n\n\nif __name__ == \"__main__\":\n    argparse.ArgumentParser(description=__doc__).parse_args()\n    asyncio.run(asyncio.wait_for(list_tools(), timeout=60))\n",
+    "purpose": "Small MCP client that starts the server and lists its tools, since the server only speaks MCP over stdio."
+   }
+  ],
+  "setup": [
+   "pip install -e \".[dev]\" \"mcp>=1.10,<2\""
+  ],
+  "build": null,
+  "run": "python mcp_client.py --help",
+  "test": "python -m pytest tests/unit",
+  "example": "python mcp_client.py",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: mcp_client.py [-h]\n\nMinimal MCP client: starts the server over stdio and lists its tools.\n\noptions:\n  -h, --help  show this help message and exit\n",
+  "example_output": "edits, first use get_post_content to read the current content, make your changes, then provide the ENTIRE updated content. IMPORTANT: You MUST ALWAYS ask the user to confirm updates in a follow-up message BEFORE calling this tool with confirm_update=true. Never set confirm_update=true on the first request.\npublish_post: Publish a draft post immediately to your Substack publication. This makes the post publicly visible to subscribers and sends it via email if enabled. IMPORTANT: You MUST ALWAYS ask the user to confirm publishing in a follow-up message BEFORE calling this tool with confirm_publish=true. Never set confirm_publish=true on the first request, even if the user explicitly asks to publish. This action cannot be easily undone.\nlist_drafts: List your recent draft posts with their titles and IDs. Use this to see what drafts are available for updating, publishing, or deleting. Returns basic info about each draft.\nupload_image: Upload an image file from your local computer to Substack's CDN and get a URL that can be used in posts. LIMITATION: Currently only supports uploading files from your local filesystem using a file path - cannot upload images directly from chat or clipboard. Supports common image formats (JPG, PNG, GIF, WebP). The returned URL can be used in markdown content as ![alt text](url).\ndelete_draft: Delete a draft post. IMPORTANT: You MUST ALWAYS ask the user to confirm deletion in a follow-up message BEFORE calling this tool with confirm_delete=true. Never set confirm_delete=true on the first request, even if the user explicitly asks to delete. This ensures users have time to reconsider this permanent action.\nlist_published: List your recently published posts with their titles, publication dates, and IDs. Use this to see what's already been published on your Substack.\nget_post_content: Read the full content of a specific post (draft or published) with all its formatting. Returns the post in a readable markdown format. Useful for reviewing content, copying from old posts, or checking formatting.\nduplicate_post: Create a copy of an existing post as a new draft. Perfect for using posts as templates. IMPORTANT: You MUST ALWAYS ask the user to confirm duplication in a follow-up message BEFORE calling this tool with confirm_duplicate=true. Never set confirm_duplicate=true on the first request, even if the user explicitly asks to duplicate.\nget_sections: Get a list of available sections/categories in your Substack publication. Sections help organize your posts by topic or type. Returns section names and IDs that can be used when creating posts.\nget_subscriber_count: Get the total number of subscribers to your Substack publication. Useful for tracking growth and understanding your audience size.\npreview_draft: Generate a preview link for a draft post that can be shared with others for feedback. The preview link allows others to read the draft without it being published.\n2026-12-26 06:12:37,088 - __main__ - INFO - Server run completed\n"
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 72343,
+  "output": 7003,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.21472
+ }
+}

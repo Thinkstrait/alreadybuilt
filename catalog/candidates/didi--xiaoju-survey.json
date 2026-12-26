@@ -1,0 +1,125 @@
+{
+ "category": "forms-surveys",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "didi--xiaoju-survey",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 579,
+   "loc": 53253,
+   "tokens": 552531
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "cd server && npx -y pnpm@10 install",
+   "cd web && npm install"
+  ],
+  "build": "cd server && npm run build && cd ../web && npm run build-only",
+  "run": "(cd server && npm run start:prod) & cd web && npx vite preview --port 8080",
+  "test": "cd server && npm test",
+  "port": 8080,
+  "open": "/management",
+  "env_required": [
+   "XIAOJU_SURVEY_MONGO_URL",
+   "MONGOMS_DISABLE_POSTINSTALL"
+  ],
+  "config_files": [
+   {
+    "path": "server/pnpm-workspace.yaml",
+    "purpose": "Gets SheetJS 0.20 for node-xlsx from the npm registry, since cdn.sheetjs.com is unreachable."
+   }
+  ],
+  "source": "https://github.com/didi/xiaoju-survey",
+  "commit": "bf3fc28d0dc75e8a198fabba2b1c792f32522336",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d4315f85d2eae719b7a8c51e974bbf3667321d5a01d5dc1690c87157b5fd2fcf"
+   }
+  ],
+  "copyright": "Copyright (C) 2023 Beijing Didi Infinity Technology and Development Co.,Ltd. All rights reserved.",
+  "stars": 3807,
+  "last_upstream_commit": "2026-10-16",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete survey system (NestJS server and Vue web app) that needs only MongoDB; AI and cloud storage are optional.",
+  "category": "forms-surveys",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "XIAOJU_SURVEY_MONGO_URL",
+    "value": "mongodb://localhost:27017"
+   },
+   {
+    "name": "MONGOMS_DISABLE_POSTINSTALL",
+    "value": "1"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "server/pnpm-workspace.yaml",
+    "content": "packages:\n  - '.'\noverrides:\n  'node-xlsx>xlsx': 'npm:@e965/xlsx@0.20.3'\nnodeLinker: hoisted\ndangerouslyAllowAllBuilds: true\n",
+    "purpose": "Gets SheetJS 0.20 for node-xlsx from the npm registry, since cdn.sheetjs.com is unreachable."
+   }
+  ],
+  "setup": [
+   "cd server && npx -y pnpm@10 install",
+   "cd web && npm install"
+  ],
+  "build": "cd server && npm run build && cd ../web && npm run build-only",
+  "run": "(cd server && npm run start:prod) & cd web && npx vite preview --port 8080",
+  "test": "cd server && npm test",
+  "example": null,
+  "port": 8080,
+  "open": "/management",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/management/login",
+  "title": "登录",
+  "elements": 7
+ },
+ "page_text": "您好，请登录\n账号\n密码\n验证码\n注册\n登录",
+ "attempts": 3,
+ "usage": {
+  "input": 125788,
+  "output": 12751,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.37909
+ }
+}

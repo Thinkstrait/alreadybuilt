@@ -1,0 +1,127 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "eschava--psmqtt",
+  "backing_services": [],
+  "size": {
+   "files": 31,
+   "loc": 4034,
+   "tokens": 73312
+  },
+  "requires": [
+   "python 3.14",
+   "apt mosquitto smartmontools"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install '.[test]'"
+  ],
+  "build": null,
+  "run": "/usr/sbin/mosquitto -d && .venv/bin/psmqtt",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER",
+   "SETUPTOOLS_SCM_PRETEND_VERSION",
+   "PSMQTTCONFIG",
+   "PSMQTTCONFIGSCHEMA"
+  ],
+  "config_files": [
+   {
+    "path": "psmqtt.local.yaml",
+    "purpose": "Local broker and metrics that need neither root permissions nor hardware sensors."
+   }
+  ],
+  "source": "https://github.com/eschava/psmqtt",
+  "commit": "fe0ac4587a1134f841e832a57aed3a562bd01073",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8d986b867c491f4f03bcaac49ffd42e018a29dcbb39f14a1bea4feb5ee7be5f1"
+   }
+  ],
+  "copyright": "Copyright (c) 2016 Eugene Schava",
+  "stars": 185,
+  "last_upstream_commit": "2026-09-21",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete daemon that publishes system metrics to MQTT, and it runs here with a local Mosquitto broker and a configuration without hardware-dependent tasks.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "python:3.14-bookworm",
+  "packages": [
+   "mosquitto",
+   "smartmontools"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   },
+   {
+    "name": "SETUPTOOLS_SCM_PRETEND_VERSION",
+    "value": "0.0.0"
+   },
+   {
+    "name": "PSMQTTCONFIG",
+    "value": "psmqtt.local.yaml"
+   },
+   {
+    "name": "PSMQTTCONFIGSCHEMA",
+    "value": "src/psmqtt/schema/psmqtt.schema.yaml"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "psmqtt.local.yaml",
+    "content": "logging:\n  level: INFO\nmqtt:\n  broker:\n    host: localhost\n    port: 1883\nschedule:\n  - cron: \"every 10 seconds\"\n    tasks:\n      - task: cpu_percent\n        params: [ \"total\" ]\n      - task: virtual_memory\n        params: [ \"percent\" ]\n      - task: disk_usage\n        params: [ \"percent\", \"/\" ]\n",
+    "purpose": "Local broker and metrics that need neither root permissions nor hardware sensors."
+   }
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install '.[test]'"
+  ],
+  "build": null,
+  "run": "/usr/sbin/mosquitto -d && .venv/bin/psmqtt",
+  "test": ".venv/bin/pytest -m unit",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "INFO:root:psmqtt version 0.0.0 starting up\n\nINFO:root:Task.run_task(schedule0.task0.cpu_percent): MQTT topic is 'psmqtt/7ab608465258/cpu_percent/total'\n\nINFO:root:Task.run_task(schedule0.task1.virtual_memory): MQTT topic is 'psmqtt/7ab608465258/virtual_memory/percent'\n\nINFO:root:Task.run_task(schedule0.task2.disk_usage): MQTT topic is 'psmqtt/7ab608465258/disk_usage/percent/|'\n\nINFO:root:SCHEDULE#0: Periodicity: every 10 seconds; Max interval: 10sec; Contains 3 tasks: [{'task': 'cpu_percent', 'params': ['total'], 'formatter': None, 'topic': None, 'ha_discovery': None}, {'task': 'virtual_memory', 'params': ['percent'], 'formatter': None, 'topic': None, 'ha_discovery': None}, {'task': 'disk_usage', 'params': ['percent', '/'], 'formatter': None, 'topic': None, 'ha_discovery': None}]\n\nINFO:root:PSMQTT status will be published on topic psmqtt/7ab608465258/psmqtt_status every 3600sec\n\nINFO:root:Connecting to MQTT broker 'localhost:1883' with client_id=psmqtt-25\n\nINFO:root:Connecting to MQTT broker 'localhost:1883'... return code was 0\n\nINFO:root:started MQTT client loop for connection_id=0; return code was 0\n\nINFO:root:Successfully connected to MQTT broker with connection_id=1\n\nINFO:root:Subscribing to REQUEST topic 'request/#'\n\n"
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 39862,
+  "output": 5457,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13429
+ }
+}

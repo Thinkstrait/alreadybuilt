@@ -1,0 +1,103 @@
+{
+ "category": "chat",
+ "app_type": "mobile",
+ "fields": {
+  "schema_version": 1,
+  "id": "connectycube--android-messenger-app",
+  "backing_services": [],
+  "size": {
+   "files": 134,
+   "loc": 10049,
+   "tokens": 157873
+  },
+  "requires": [
+   "android sdk 35",
+   "apt openjdk-17-jdk-headless"
+  ],
+  "setup": [
+   "git clone --depth 1 --filter=blob:none --sparse --branch v8.14.0 https://github.com/gradle/gradle.git \"$HOME/gradle-src\"",
+   "git -C \"$HOME/gradle-src\" sparse-checkout set gradle/wrapper",
+   "cp \"$HOME/gradle-src/gradle/wrapper/gradle-wrapper.jar\" gradle/wrapper/"
+  ],
+  "build": "sh gradlew --no-daemon :app:assembleDebug",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "JAVA_HOME",
+   "GRADLE_OPTS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ConnectyCube/android-messenger-app",
+  "commit": "55507b6b7fbf0aeb510d29007aecdcf962234e4d",
+  "main_language": "kotlin",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6895f01aeea985c2fdb9910802673eabecdf7a4a736972a7c2274f7765472114"
+   }
+  ],
+  "copyright": "Copyright 2019 ConnectyCube",
+  "stars": 56,
+  "last_upstream_commit": "2025-08-01",
+  "verification": "build",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Android chat and calling app that needs a ConnectyCube account and a device to use, but it can be compiled here with JDK 17.",
+  "category": "chat",
+  "app_type": "mobile",
+  "verify": "build",
+  "image": "ghcr.io/cirruslabs/android-sdk:35",
+  "packages": [
+   "openjdk-17-jdk-headless"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "JAVA_HOME",
+    "value": "/usr/lib/jvm/java-17-openjdk-amd64"
+   },
+   {
+    "name": "GRADLE_OPTS",
+    "value": "-Dorg.gradle.internal.repository.max.tentatives=10 -Dorg.gradle.internal.repository.initial.backoff=2000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "git clone --depth 1 --filter=blob:none --sparse --branch v8.14.0 https://github.com/gradle/gradle.git \"$HOME/gradle-src\"",
+   "git -C \"$HOME/gradle-src\" sparse-checkout set gradle/wrapper",
+   "cp \"$HOME/gradle-src/gradle/wrapper/gradle-wrapper.jar\" gradle/wrapper/"
+  ],
+  "build": "sh gradlew --no-daemon :app:assembleDebug",
+  "run": null,
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 57099,
+  "output": 5076,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.16496
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "category": "accounting",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "adolfousier--invoicepilot",
+  "backing_services": [],
+  "size": {
+   "files": 32,
+   "loc": 4949,
+   "tokens": 76835
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch"
+  ],
+  "build": "cargo build --release",
+  "run": "./target/release/invoicepilot --help",
+  "test": "cargo test",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "GOOGLE_GMAIL_CLIENT_ID",
+   "GOOGLE_GMAIL_CLIENT_SECRET",
+   "GOOGLE_DRIVE_CLIENT_ID",
+   "GOOGLE_DRIVE_CLIENT_SECRET",
+   "GOOGLE_DRIVE_FOLDER_LOCATION",
+   "FETCH_INVOICES_DAY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/adolfousier/invoicepilot",
+  "commit": "693648efefd28f9cd2eaf3c56156cc0c5ad03f62",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5a07370e7acf7e4d4030e84f86a90b07b83f00e3f656c8742663de057c250586"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Invoice Pilot - Created by Adolfo Usier (GitHub: https://github.com/adolfousier)",
+  "stars": 44,
+  "last_upstream_commit": "2026-03-14",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete invoice tool with documented command-line subcommands; its terminal interface stayed empty in earlier attempts (cause not confirmed), so this checks the command-line mode, and Google accounts are only needed for processing.",
+  "category": "accounting",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "GOOGLE_GMAIL_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "GOOGLE_GMAIL_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "GOOGLE_DRIVE_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "GOOGLE_DRIVE_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "GOOGLE_DRIVE_FOLDER_LOCATION",
+    "value": "billing/all-expenses/2025"
+   },
+   {
+    "name": "FETCH_INVOICES_DAY",
+    "value": "5"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cargo fetch"
+  ],
+  "build": "cargo build --release",
+  "run": "./target/release/invoicepilot --help",
+  "test": "cargo test",
+  "example": "./target/release/invoicepilot auth reset",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Automated invoice fetcher from Gmail to Google Drive\n\nUsage: invoicepilot [COMMAND]\n\nCommands:\n  tui        Run in interactive TUI mode (default)\n  manual     Run manually (legacy CLI mode)\n  scheduled  Run in scheduled mode (legacy CLI mode)\n  auth       Manage authentication tokens (legacy CLI mode)\n  help       Print this message or the help of the given subcommand(s)\n\nOptions:\n  -h, --help  Print help\n",
+  "example_output": "🔄 Resetting all authentication tokens...\n\n\n✅ All tokens cleared! Run manual or scheduled mode to re-authenticate.\n"
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 45626,
+  "output": 4533,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13658
+ }
+}
