@@ -1,0 +1,75 @@
+schema_version: 1
+id: polonx--switchseerr
+name: Switchseerr
+description: Jellyseerr client for desktop and Nintendo Switch users to browse and request movies and TV.
+category: media-library
+keywords: [movies, tv shows, media requests, jellyfin, home server, console]
+stack: [c++, borealis, xmake, libcurl]
+app_type: desktop
+features:
+  - text: Saves and removes servers and users
+    evidence: [source/activity/ServerList.cpp]
+  - text: Jellyfin or local account sign-in
+    evidence: [source/auth/AuthService.cpp]
+  - text: 'Discover rows: recent, trending, popular, upcoming'
+    evidence: [source/tab/DiscoverTab.cpp]
+  - text: Movie/TV grids and search
+    evidence: [source/view/MediaGridView.cpp, source/view/SearchGridView.cpp]
+  - text: Movie and TV preview panels
+    evidence: [source/view/MoviePreview.cpp, source/view/TvPreview.cpp]
+  - text: Requests movies or chosen TV seasons
+    evidence: [source/view/RequestView.cpp]
+  - text: Server and quality choice for advanced requesters
+    evidence: [source/view/RequestView.cpp]
+  - text: Language and light/dark theme settings
+    evidence: [source/tab/SettingsTab.cpp]
+not_included: [Plex sign-in, Approving or declining requests, List of past requests, Issue reporting]
+good_for: Requesting media on a self-hosted Jellyseerr server from a PC or Switch
+not_for: Playing media or administering Jellyseerr
+data_model: [AppServer, AppUser]
+auth: [email-password, other]
+external_services: []
+backing_services: []
+ui_languages: [en-US, fr]
+size: {files: 76, loc: 6925, tokens: 110850}
+requires: [gcc 14, apt autoconf automake cmake, apt extra-cmake-modules git, apt libcurl4-openssl-dev libdbus-1-dev, apt libegl1-mesa-dev libfmt-dev, apt libgl1-mesa-dev libgl1-mesa-dri, apt libglfw3-dev libglm-dev, apt libreadline-dev libssl-dev]
+setup: ['git clone --depth 1 --branch v3.0.4 --recurse-submodules --shallow-submodules https://github.com/xmake-io/xmake.git ~/xmake-src', cd ~/xmake-src && ./configure && make -j$(nproc) && make install PREFIX=$HOME/.local, ~/.local/bin/xmake f -m release --yes]
+build: ~/.local/bin/xmake --yes
+run: ~/.local/bin/xmake run
+test: null
+port: null
+open: null
+env_required: [XMAKE_MAIN_REPO, XMAKE_BINARY_REPO]
+config_files: []
+structure:
+  - {path: source/main.cpp, role: 'Startup, theme colors, view registration'}
+  - {path: source/api/Jellyseerr.cpp, role: Jellyseerr API calls and parsing}
+  - {path: source/api/services, role: Radarr and Sonarr request posting}
+  - {path: source/auth/AuthService.cpp, role: 'Sign-in, cookies and permissions'}
+  - {path: source/activity, role: Server list and main sidebar}
+  - {path: source/tab, role: 'Tabs, add-server and login screens'}
+  - {path: source/view, role: 'Grids, carousels, previews, request dialog'}
+  - {path: resources/xml, role: Screen layouts}
+  - {path: xmake.lua, role: Build for desktop and Switch}
+customize:
+  - {what: Theme colors, where: source/main.cpp}
+  - {what: English interface texts, where: resources/i18n/en-US/main.json}
+  - {what: Sidebar tabs, where: source/activity/MainActivity.cpp}
+  - {what: Which discover rows appear, where: source/tab/DiscoverTab.cpp}
+  - {what: Discover queries and trending language, where: source/api/Jellyseerr.cpp}
+  - {what: 'Version, Switch author and icon', where: xmake.lua}
+  - {what: Config storage location, where: source/utils/Config.cpp}
+known_issues: [Posters come from image.tmdb.org, Sonarr quality profiles are fetched from the Radarr endpoint, Request screen uses an unset service if none is marked default, Request button does nothing without a Radarr or Sonarr service, Logout does not clear saved session cookies, Debug log prints session cookies after Jellyfin login, Trending is requested in French]
+source: https://github.com/PoloNX/Switchseerr
+commit: "3542c71f40e88734490f47373188bf6f89f46d1c"
+main_language: c++
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1"}
+copyright: null
+stars: 34
+last_upstream_commit: "2025-10-25"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

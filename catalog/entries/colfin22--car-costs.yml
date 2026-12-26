@@ -1,0 +1,74 @@
+schema_version: 1
+id: colfin22--car-costs
+name: Car Costs
+description: Tracks running costs and renewal dates of household cars, with Irish defaults.
+category: expense-tracking
+keywords: [car expenses, fuel log, mileage, vehicle, car service, motor tax, insurance, tyres]
+stack: [python, fastapi, sqlite, javascript]
+app_type: web
+features:
+  - text: Log fuel, tolls, parking, tax, insurance and service costs
+    evidence: [main.py]
+  - text: Yearly cost by category, cost per km and L/100km per car
+    evidence: [main.py]
+  - text: Due dates for NCT, tax, insurance, service and timing belt
+    evidence: [main.py]
+  - text: Tyre log with tread depth and wear estimate
+    evidence: [main.py]
+  - text: Several cars, with photos and retiring of old ones
+    evidence: [main.py]
+  - text: Receipt and document attachments on entries or cars
+    evidence: [main.py]
+  - text: Crops and flattens photographed receipts
+    evidence: [main.py]
+  - text: Password login with optional TOTP and recovery codes
+    evidence: [main.py]
+  - text: Summary data for Home Assistant sensors and reminders
+    evidence: [examples/car_costs.yaml]
+not_included: [Separate user accounts, CSV export or import, Currencies other than euro, Miles or gallons, Offline use, Cost charts]
+good_for: A household in Ireland tracking its own cars on a self-run server
+not_for: Business fleets or multi-tenant use
+data_model: [cars, entries, attachments, settings]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 3, loc: 2764, tokens: 57230}
+requires: [python 3.12]
+setup: [python3 -m venv venv, venv/bin/pip install --no-user -r requirements.txt]
+build: null
+run: venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: main.py, role: 'API, login, database schema, cost and due-date logic'}
+  - {path: static/app.js, role: Single-page interface in plain JavaScript}
+  - {path: static/index.html, role: Page shell and styles}
+  - {path: static/manifest.json, role: Home-screen app settings}
+  - {path: examples/car_costs.yaml, role: Home Assistant sensors and reminder automation}
+  - {path: Dockerfile, role: Container image}
+  - {path: docker-compose.yml, role: Container run settings and data volume}
+customize:
+  - {what: 'Euro formatting, forms and interface texts', where: static/app.js}
+  - {what: Colours and layout, where: static/index.html}
+  - {what: 'Cost categories, entry rules and service intervals', where: main.py}
+  - {what: Login page text and style, where: main.py}
+  - {what: Installed app name and theme colour, where: static/manifest.json}
+  - {what: 'Password and database path, set in a copy', where: ".env.example"}
+known_issues: [Without CARCOSTS_PASSWORD the app is open to anyone who can reach it., 'Private-IP clients without a Cloudflare header skip login, which can include reverse proxy traffic.', 'The login cookie is Secure-only, so sign-in over plain HTTP from a non-private address does not stick.', A wrong login attempt stalls the whole server for 1.5 seconds.]
+source: https://github.com/colfin22/car-costs
+commit: "208657e7237b3ae03a7505c1f70a1ae62a34c5f7"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "52958cb0bc238ffe5beac66ea4056a4f46957a405adece593df49cff2b67e034"}
+copyright: Copyright (c) 2026 Colm Finn
+stars: 22
+last_upstream_commit: "2026-10-30"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

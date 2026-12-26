@@ -1,0 +1,64 @@
+schema_version: 1
+id: poboll--bosszhipin_spider
+name: BOSS Zhipin Job Scraper
+description: Saves BOSS Zhipin job listings to Excel and merges workbooks.
+category: cli-utility
+keywords: [job scraper, job market, salary, recruitment, crawler, merge excel]
+stack: [python, pyppeteer, pandas, lxml, openpyxl]
+app_type: cli
+features:
+  - text: Searches a chosen city on BOSS Zhipin by keyword using Chrome
+    evidence: [p.py]
+  - text: Exports job title, salary, company, area, experience, education and skills to Excel
+    evidence: [p.py]
+  - text: Stops at a security check, or waits for manual verification in a visible browser
+    evidence: [p.py]
+  - text: Can use a set browser profile folder to keep a session between runs
+    evidence: [p.py]
+  - text: Merges the sheets of .xlsx files in a folder, aligning columns by header name
+    evidence: [q.py]
+not_included: [Graphical or web interface, Charts or data analysis code, Removal of duplicate job rows, Scheduled runs, Database storage, Opening each job's detail page]
+good_for: Collecting a small set of Chinese job listings into a spreadsheet
+not_for: Unattended bulk crawling or job sites other than BOSS Zhipin
+data_model: [job listing row (Excel)]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 4, loc: 572, tokens: 8530}
+requires: [python 3.11]
+setup: [pip install -r requirements.txt]
+build: null
+run: python p.py --help
+test: python -m unittest discover -s tests -v
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: p.py, role: 'Scraper command: browser control, card parsing, Excel export'}
+  - {path: q.py, role: Excel workbook merge command}
+  - {path: tests, role: Tests for the parser and the merge}
+  - {path: requirements.txt, role: Python dependencies}
+  - {path: environment.yml, role: Conda environment definition}
+customize:
+  - {what: 'Default city, keyword and output file', where: p.py}
+  - {what: Page selectors when the site layout changes, where: p.py}
+  - {what: Job card parsing and output columns, where: p.py}
+  - {what: Security check detection and waiting, where: p.py}
+  - {what: Next page handling, where: p.py}
+  - {what: How sheets are read and merged, where: q.py}
+known_issues: ['Paging likely fails: p.py calls evaluate on element handles, which pyppeteer 2 lacks, so only page 1 is read', Needs internet and Chrome or Chromium; the site's security checks or layout changes can stop scraping, List fields such as skills are saved in Excel as Python list text, Bundled .xlsx files hold old scraped job data, Chrome is started with --no-sandbox]
+source: https://github.com/poboll/bosszhipin_spider
+commit: "3d70ae397a61b288c416ec7995d8e6f6216f6d31"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "39cf3708fc05d2062fc99bf8e19847c4a38afba2efc20a53f0b67437a35d28f1"}
+copyright: Copyright (c) 2023 在虎
+stars: 78
+last_upstream_commit: "2026-07-31"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

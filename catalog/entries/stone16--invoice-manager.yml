@@ -1,0 +1,71 @@
+schema_version: 1
+id: stone16--invoice-manager
+name: Invoice Manager
+description: Self-hosted ledger that reads Chinese e-invoices and builds expense claims.
+category: accounting
+keywords: [invoice, expense claim, reimbursement, fapiao, receipts]
+stack: [python, fastapi, react, postgresql, paddleocr]
+app_type: web
+features:
+  - text: Upload PDF, image, OFD, XML and ZIP invoices
+    evidence: [backend/app/routers/invoices.py]
+  - text: Read fields from PDF text or with local PaddleOCR
+    evidence: [backend/app/services/ocr_service.py]
+  - text: Optional vision LLM check; resolve differences
+    evidence: [backend/app/services/llm_service.py]
+  - text: Flag duplicate invoices by number
+    evidence: [packages/invoice-core/src/invoice_core/checks/dedupe.py]
+  - text: Claim sets exported as Excel, merged PDF or ZIP
+    evidence: [backend/app/routers/reimbursement_sets.py]
+  - text: Optional accounts with three roles, or OIDC sign-on
+    evidence: [backend/app/services/auth_service.py, backend/app/routers/oidc.py]
+  - text: Command-line batch filing of invoice folders
+    evidence: [packages/invoice-core/src/invoice_core/cli.py]
+not_included: [Issuing invoices, Tax authority online verification, Approval workflow, English interface]
+good_for: Chinese e-invoice expense claims for individuals and small firms
+not_for: Firms needing separate books per company
+data_model: [Invoice, OcrResult, LlmResult, ParsingDiff, ReimbursementSet, User]
+auth: [email-password, sso]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [zh-CN]
+size: {files: 132, loc: 29578, tokens: 432715}
+requires: [python 3.11, node 20, apt libgl1 libglib2.0-0 libgomp1 libsm6, apt libxext6 libxrender1]
+setup: [pip install -r backend/requirements.txt ./packages/invoice-core, cd frontend && npm ci --replace-registry-host=always]
+build: cd frontend && npm run build && cp -r dist ../backend/static
+run: cd backend && python -m uvicorn app.main:app --host 0.0.0.0 --port 18080
+test: cd backend && python -m pytest -q
+port: 18080
+open: /
+env_required: [DATABASE_URL]
+config_files: []
+structure:
+  - {path: backend/app/routers, role: HTTP API}
+  - {path: backend/app/services, role: 'OCR, LLM, auth and export logic'}
+  - {path: backend/app/models, role: Database tables}
+  - {path: backend/app/database.py, role: Table creation and column upgrades}
+  - {path: packages/invoice-core/src/invoice_core, role: 'Parsing, checks, export and CLI'}
+  - {path: frontend/src/pages, role: Screens}
+  - {path: frontend/src/services/api.ts, role: API client}
+  - {path: deploy/docker-compose.yml, role: 'Runs the published image, not local code'}
+customize:
+  - {what: Sidebar name and menu, where: frontend/src/components/layout/Sidebar/Sidebar.tsx}
+  - {what: Invoice field extraction rules, where: packages/invoice-core/src/invoice_core/extract.py}
+  - {what: LLM extraction prompts, where: packages/invoice-core/src/invoice_core/prompts.py}
+  - {what: LLM providers and default models, where: backend/app/services/provider_presets.py}
+  - {what: Excel claim form layout, where: packages/invoice-core/src/invoice_core/export/excel.py}
+  - {what: Invoice warning rules, where: packages/invoice-core/src/invoice_core/checks/anomalies.py}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Login is off by default: visitors get full rights', Login needs PUBLIC_BASE_URL and app.cli bootstrap-admin, Pillow and imgaug have critical vulnerabilities]
+source: https://github.com/stone16/Invoice-Manager
+commit: a2e3a4b4ad124f16a05d2f5db1a239a95e1bded2
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0254f386aa8bca31747a8a669307cfed3b2c705fa3a43d12152f9e9c17c64787"}
+copyright: Copyright (c) 2026 stone16
+stars: 66
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 6, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

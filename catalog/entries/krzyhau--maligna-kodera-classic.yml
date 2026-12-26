@@ -1,0 +1,74 @@
+schema_version: 1
+id: krzyhau--maligna-kodera-classic
+name: maligna kodera
+description: Puzzle game prototype where the player types on a character grid and enters commands to steer the cursor.
+category: game
+keywords: [typing game, puzzle, word puzzle, coding game, indie game, game jam]
+stack: [rust, bevy]
+app_type: game
+features:
+  - text: Typing and Backspace on a grid; the cursor is blocked by occupied cells
+    evidence: [src/cursor.rs]
+  - text: Typing up, down, left or right, then Enter, turns the writing direction
+    evidence: [src/actions.rs]
+  - text: Ctrl+Z reverts text typed since a command, and earlier commands
+    evidence: [src/action_reverting.rs]
+  - text: A final command ends the game and shows characters typed and time
+    evidence: [src/gameflow.rs, src/actions.rs]
+  - text: Music volume depends on the cursor's distance from points on the map
+    evidence: [src/soundscape.rs]
+  - text: Camera follows the cursor, with zoom set per map region
+    evidence: [src/gamecamera.rs]
+  - text: Sounds for typing, Enter, Backspace, undo and errors
+    evidence: [src/cursor_sfx.rs]
+  - text: Map editing with tile types, camera regions and Ctrl+S saving
+    evidence: [src/editor_tools.rs, src/tilegrid_data.rs]
+not_included: [Main menu, Volume settings, Player save slots, Gamepad or touch controls, Restart after the ending]
+good_for: A base for a keyboard-driven puzzle or story game built on a text map.
+not_for: A finished multi-level game or mobile play.
+data_model: [TileGridData, TileProperties, CameraTileMagnetData, SoundscapeData]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 17, loc: 2016, tokens: 25675}
+requires: [rust 1, apt dbus dbus-x11 libasound2-dev libegl1, apt libgl1-mesa-dri libudev-dev, apt libvulkan1 libwayland-dev libx11-dev, apt libx11-xcb1 libxcursor1 libxi6, apt libxkbcommon-dev libxkbcommon-x11-0, apt libxrandr2 mesa-vulkan-drivers, apt pkg-config x11-utils xauth xvfb]
+setup: [cargo fetch --locked]
+build: cargo build --locked
+run: cargo run --locked
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: App setup and plugin list}
+  - {path: src/cursor.rs, role: 'Typing, Backspace and Enter handling'}
+  - {path: src/tilegrid.rs, role: 'Grid, tile types and change events'}
+  - {path: src/tilegrid_data.rs, role: Map file loading and saving}
+  - {path: src/tile_visuals.rs, role: Tile drawing and highlight effects}
+  - {path: src/editor_tools.rs, role: Editor keys and debug overlays}
+  - {path: src/gameflow.rs, role: 'Fade-in, ending and stats screen'}
+  - {path: assets/map.dat, role: Level data}
+customize:
+  - {what: 'Level text, start point, camera and music zones', where: assets/map.dat}
+  - {what: Typed commands and their effects, where: src/actions.rs}
+  - {what: Colors, where: src/colors.rs}
+  - {what: Ending text and fade timing, where: src/gameflow.rs}
+  - {what: 'Font, sound files and music track list', where: src/asset_util.rs}
+  - {what: Remove the editor tools plugin, where: src/main.rs}
+  - {what: Web loading message, where: wasm-template/index.html}
+known_issues: ['Editor keys, zone outlines and a debug readout are always on for players', Must run from the repository root to find assets/map.dat, 'No web build script, only a page template', Bundled font has its own license; audio sources are not stated]
+source: https://github.com/Krzyhau/maligna-kodera-classic
+commit: "02c03a5d2915aaff1e74a9f93a565769e38836bf"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d3384bbcac3c6b9dfd07dfb257c7b3d205a06ddc42435db797824c52695bb4b2}
+copyright: Copyright (c) 2026 Krzyhau
+stars: 22
+last_upstream_commit: "2026-03-06"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

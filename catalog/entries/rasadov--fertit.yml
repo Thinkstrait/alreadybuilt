@@ -1,0 +1,65 @@
+schema_version: 1
+id: rasadov--fertit
+name: Fertit
+description: Mailing list app where subscribers pick email topics and one admin mails them.
+category: newsletter
+keywords: [newsletter, mailing list, email, subscribers, unsubscribe, announcements, bulk email]
+stack: [go, gin, postgresql, redis, gorm]
+app_type: web
+features:
+  - text: First signup stores an email with five topics on; later signups are rejected
+    evidence: [internal/services/subscriber.go]
+  - text: Per-subscriber link to switch topics on or off
+    evidence: [internal/handlers/subscriber.go]
+  - text: Admin login locks an IP after 3 failures
+    evidence: [internal/services/ratelimiter.go]
+  - text: Paged subscriber list for the admin
+    evidence: [internal/handlers/admin.go]
+not_included: [Double opt-in, Subscriber import or admin editing, Saved drafts or send history, Scheduled sending]
+good_for: A small single-admin mailing list base, if you will fix its bugs
+not_for: Ready-to-run sending or campaign analytics
+data_model: [Subscriber, User]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql, redis, smtp]
+ui_languages: [en]
+size: {files: 25, loc: 1159, tokens: 12637}
+requires: [go 1.23, apt postgresql-client]
+setup: [go mod download, psql -f internal/database/postgres/migrations/001_initial_migration.sql, psql -f internal/database/postgres/migrations/002_initial_tables.sql, psql -f internal/database/postgres/migrations/003_initial_triggers.sql]
+build: go build -o fertit ./cmd/server
+run: "./fertit"
+test: null
+port: 8080
+open: /admin/xxxloginyyy
+env_required: [JWT_SECRET, JWT_ISSUER, ADMIN_USER, ADMIN_USERNAME, ADMIN_PASSWORD, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, REDIS_HOST, REDIS_PORT, POSTGRES_HOST, POSTGRES_PORT, POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB, PGHOST, PGUSER, PGPASSWORD, PGDATABASE]
+config_files: []
+structure:
+  - {path: cmd/server/main.go, role: 'Startup, service setup and routes'}
+  - {path: internal/handlers, role: 'Admin, subscriber and home page handlers'}
+  - {path: internal/services, role: 'Login, mail, subscriber and rate limit logic'}
+  - {path: internal/repository, role: Database queries}
+  - {path: internal/models, role: Subscriber and User structs}
+  - {path: internal/config/config.go, role: Environment variables}
+  - {path: internal/database/postgres/migrations, role: SQL schema and triggers}
+  - {path: web/templates, role: 'Login, dashboard, preferences and success pages'}
+customize:
+  - {what: 'SMTP, database and admin password, set in a .env copy', where: ".env.example"}
+  - {what: Admin login path and login attempt limit, where: cmd/server/main.go}
+  - {what: Unsubscribe footer text and send workers, where: internal/services/email.go}
+  - {what: Preferences page text and branding, where: web/templates/preferences.tmpl}
+  - {what: Admin dashboard layout, where: web/templates/dashboard.tmpl}
+  - {what: Login session length, where: pkg/utils/jwt.go}
+known_issues: ['The commands were tested with postgresql and redis and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', 'Newsletters reach nobody: the query uses Find(subs), not Find(&subs)', Signup rejects new emails once one subscriber exists, Login accepts any username; logs show DB password and session token, Category is put into SQL unchecked; POST without uuid edits a subscriber, ".env.example has ADMIN_USER, code reads ADMIN_USERNAME; no BASE_URL", App skips SQL migrations; 003 names a missing table, "2 packages have critical vulnerabilities"]
+source: https://github.com/rasadov/Fertit
+commit: "3fc96c5c4f69a6da0708da5b614b0c8e50db51e5"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "36d03ec191f33125748f2e3a51bf5d406fa817f5a1ca0fcdd39d3a5d9a22d674"}
+copyright: Copyright (c) 2025 Rauf Asadov
+stars: 23
+last_upstream_commit: "2025-07-23"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 9, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

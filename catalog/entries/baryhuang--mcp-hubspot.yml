@@ -1,0 +1,71 @@
+schema_version: 1
+id: baryhuang--mcp-hubspot
+name: HubSpot MCP Server
+description: MCP server that lets AI assistants read and edit HubSpot CRM data and search what was fetched.
+category: crm
+keywords: [crm, hubspot, ai assistant, contacts, companies, tickets, sales]
+stack: [python, mcp, faiss, sentence-transformers]
+app_type: other
+features:
+  - text: Create, read, update and list recent companies
+    evidence: [src/mcp_server_hubspot/handlers/company_handler.py]
+  - text: Create, read, update and list recent contacts
+    evidence: [src/mcp_server_hubspot/handlers/contact_handler.py]
+  - text: Get a company's activity history
+    evidence: [src/mcp_server_hubspot/clients/company_client.py]
+  - text: Read tickets and their conversation threads
+    evidence: [src/mcp_server_hubspot/clients/ticket_client.py]
+  - text: Read recent conversation threads with messages
+    evidence: [src/mcp_server_hubspot/clients/conversation_client.py]
+  - text: Get and update property definitions
+    evidence: [src/mcp_server_hubspot/clients/property_client.py]
+  - text: Semantic search over previously fetched data
+    evidence: [src/mcp_server_hubspot/utils.py]
+not_included: [Deals, Deleting or archiving records, Creating or updating tickets, Sending emails or replying to threads]
+good_for: AI assistants that edit HubSpot contacts and companies
+not_for: A standalone CRM, or a hosted multi-user service
+data_model: [company, company_activity, contact, conversation_thread, ticket, ticket_conversation_thread]
+auth: [none]
+external_services: [HubSpot]
+backing_services: []
+ui_languages: [en]
+size: {files: 23, loc: 3773, tokens: 63022}
+requires: [python 3.10]
+setup: [python -m venv .venv, ".venv/bin/pip install -e ."]
+build: ".venv/bin/python -m compileall -q src && .venv/bin/python -c \"import mcp_server_hubspot.server\""
+run: null
+test: null
+port: null
+open: null
+env_required: [HUBSPOT_ACCESS_TOKEN, PIP_USER]
+config_files: []
+structure:
+  - {path: src/mcp_server_hubspot/server.py, role: 'Startup, MCP tool list and call routing'}
+  - {path: src/mcp_server_hubspot/handlers, role: Tool input schemas and request handling}
+  - {path: src/mcp_server_hubspot/clients, role: HubSpot API calls by object type}
+  - {path: src/mcp_server_hubspot/hubspot_client.py, role: Access token loading and client wrapper}
+  - {path: src/mcp_server_hubspot/faiss_manager.py, role: Daily vector index files}
+  - {path: src/mcp_server_hubspot/utils.py, role: 'Embedding, storing and searching data'}
+  - {path: src/mcp_server_hubspot/core, role: 'Thread cache, error handling, date formatting'}
+  - {path: Dockerfile, role: Container image with the embedding model downloaded}
+customize:
+  - {what: 'Add, remove or rename tools', where: src/mcp_server_hubspot/server.py}
+  - {what: Ticket selection rules, where: src/mcp_server_hubspot/clients/ticket_client.py}
+  - {what: Company list fields and sort order, where: src/mcp_server_hubspot/clients/company_client.py}
+  - {what: Message truncation length, where: src/mcp_server_hubspot/handlers/conversation_handler.py}
+  - {what: Days of search history kept, where: src/mcp_server_hubspot/faiss_manager.py}
+  - {what: Docker image that Smithery starts, where: smithery.yaml}
+known_issues: [Set HUBSPOT_STORAGE_DIR_LOCAL outside Docker; default is /storage, 'Thread cache is written to ./storage, not the set storage folder', 'Creating a property fails: wrong SDK argument names', "4 packages have critical vulnerabilities"]
+source: https://github.com/baryhuang/mcp-hubspot
+commit: "4a8345f2507b4159fc84eb500c74669329076f53"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d000f075fb2492a107d4d4ec79c628bfbb3e9ef2c66ed9453e9201d7ee3dfd22}
+copyright: Copyright (c) 2024 peakmojo
+stars: 129
+last_upstream_commit: "2025-11-11"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 17, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

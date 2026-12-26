@@ -1,0 +1,72 @@
+schema_version: 1
+id: leywino--wakepoint
+name: WakePoint
+description: Android alarm that alerts travellers when they near a saved destination.
+category: maps-delivery
+keywords: [location alarm, gps alarm, wake up, missed stop, bus, train, commute, travel, nap]
+stack: [flutter, dart, kotlin]
+app_type: mobile
+features:
+  - text: Pick a destination on a map and set its alert radius
+    evidence: [lib/widgets/map_widget.dart]
+  - text: Search places or type coordinates
+    evidence: [lib/widgets/auto_complete_textfield.dart]
+  - text: Save, edit, rename and delete destinations
+    evidence: [lib/pages/home_screen.dart]
+  - text: Background geofence monitoring of one trip
+    evidence: [lib/controller/location_provider.dart]
+  - text: Alarm screen with ringtone and vibration
+    evidence: [lib/pages/alarm_screen.dart]
+  - text: Optional early notice before arrival
+    evidence: [lib/controller/location_provider.dart]
+  - text: Settings for theme, units and alarm sound
+    evidence: [lib/pages/settings_screen.dart]
+not_included: [iOS version, Snooze, Tracking several destinations at once, Accounts or cloud sync, Trip history, Route or arrival time estimates]
+good_for: Bus or train riders with Android phones who want to be woken near their stop
+not_for: iPhone users or people who need turn-by-turn navigation
+data_model: [LocationModel]
+auth: [none]
+external_services: [Google Maps SDK, Google Places API]
+backing_services: []
+ui_languages: [en]
+size: {files: 44, loc: 4454, tokens: 59562}
+requires: [flutter]
+setup: ['git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git ../flutter', "../flutter/bin/flutter pub get", keytool -genkeypair -keystore android/app/debug.keystore -storepass android -keypass android -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname CN=Test, 'mkdir -p ~/.gradle && printf ''org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g\norg.gradle.workers.max=2\nkotlin.compiler.execution.strategy=in-process\n'' > ~/.gradle/gradle.properties']
+build: "../flutter/bin/flutter build apk --debug --target-platform android-arm64"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: android/local.properties, purpose: The Gradle build requires a Google Maps API key; this is a test placeholder.}
+  - {path: android/key.properties, purpose: 'Debug and release builds both sign with this configuration, using a locally generated test keystore.'}
+structure:
+  - {path: lib/controller/location_provider.dart, role: Destinations and trip tracking logic}
+  - {path: lib/pages, role: App screens}
+  - {path: lib/widgets, role: Map and place search field}
+  - {path: lib/services, role: 'Alarm, location, places and geofence code'}
+  - {path: android/app/src/main/kotlin/com/leywin/wakepoint, role: 'Native geofencing, notifications and tones'}
+customize:
+  - {what: Color theme, where: lib/main.dart}
+  - {what: Shared UI texts; others are inline in screens, where: lib/config/constant_strings.dart}
+  - {what: App name shown on the phone, where: android/app/src/main/AndroidManifest.xml}
+  - {what: Launcher and notification icons, where: android/app/src/main/res}
+  - {what: Default settings, where: lib/controller/settings_provider.dart}
+  - {what: Vibration pattern and alarm playback, where: lib/services/alarm_service.dart}
+  - {what: Application ID and Maps key loading, where: android/app/build.gradle.kts}
+  - {what: Dark map style, where: assets/map_dark_mode.json}
+known_issues: [Place search needs GOOGLE_PLACES_API_KEY passed with --dart-define, Debug builds also need android/key.properties and a keystore, Places API key is written to the log, 'Manifest accepts shared text, but no code handles it', Ringtone starts only when the app's alarm screen opens]
+source: https://github.com/leywino/wakepoint
+commit: "05398c682beab184bf7424b34ffd1bb800f6d23d"
+main_language: dart
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "98646b7274205644bf1087b7de876b6047a87ab0c527cf331a86b34590578d7a"}
+copyright: Copyright (c) 2026 Muhammad Arshad
+stars: 23
+last_upstream_commit: "2026-11-25"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

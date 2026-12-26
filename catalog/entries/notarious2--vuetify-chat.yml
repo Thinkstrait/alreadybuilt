@@ -1,0 +1,72 @@
+schema_version: 1
+id: notarious2--vuetify-chat
+name: Ponder Pal
+description: Browser client for one-to-one real-time chat; the server it needs is not included.
+category: chat
+keywords: [chat, messenger, instant messaging, direct messages, private chat, friends]
+stack: [vuejs, vuetify, pinia, vite, javascript]
+app_type: web
+features:
+  - text: Real-time one-to-one text chat
+    evidence: [src/store/websocketStore.js]
+  - text: Read ticks and unread counts
+    evidence: [src/store/messageStore.js]
+  - text: Online status and typing indicator
+    evidence: [src/store/websocketStore.js]
+  - text: Contact search to start a chat
+    evidence: [src/components/ContactsList.vue]
+  - text: Delete a chat for both users
+    evidence: [src/components/chat/ChatBoxHeader.vue]
+  - text: Sign-up with photo; password or Google login
+    evidence: [src/views/TheRegister.vue, src/store/userStore.js]
+  - text: Reconnect and retry of failed messages
+    evidence: [src/store/websocketStore.js]
+not_included: [Backend server and database, Group chats (placeholder tab only), Sending files or images, Voice or video calls, Editing or deleting single messages, Password reset, Profile editing]
+good_for: Front end for a messenger with your own chat API
+not_for: Use without building or hosting a chat server
+data_model: []
+auth: [email-password, oauth]
+external_services: []
+backing_services: []
+ui_languages: [en, ru, es, zh-Hans, hi, ar]
+size: {files: 52, loc: 4713, tokens: 55981}
+requires: [node 22]
+setup: [npm install]
+build: null
+run: npm run dev -- --host 0.0.0.0
+test: null
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/views, role: 'Landing, login, sign-up, chat and Google callback pages'}
+  - {path: src/components/chat, role: 'Conversation window, header, messages and rows'}
+  - {path: src/components/auth, role: Shared sign-in screen and password field}
+  - {path: src/store, role: 'Pinia stores for user, chats, messages and WebSocket'}
+  - {path: src/api/axios.js, role: HTTP client with session refresh}
+  - {path: src/router/index.js, role: Routes and login guards}
+  - {path: src/locales, role: Translations and language selection}
+  - {path: src/layouts/default, role: Page layout and top bar}
+customize:
+  - {what: Theme colors, where: src/plugins/vuetify.js}
+  - {what: English interface texts, where: src/locales/en.json}
+  - {what: Available languages, where: src/locales/index.js}
+  - {what: Landing page, where: src/views/Home.vue}
+  - {what: Real-time messages exchanged with the server, where: src/store/websocketStore.js}
+  - {what: Sign-up fields and rules, where: src/views/TheRegister.vue}
+  - {what: Message box and 5000 character limit, where: src/components/chat/SelectedChatWindow.vue}
+known_issues: [Needs a separate API and WebSocket server with cookie sign-in., 'No env example: set VITE_API_ENDPOINT, VITE_WEBSOCKET_URL, VITE_GOOGLE_CLIENT_ID, VITE_GA_MEASUREMENT_ID.', The attach button only previews a file; nothing is sent., Courgette and Sriracha fonts have no license file.]
+source: https://github.com/notarious2/vuetify-chat
+commit: fde5e521a9d6d12af16891eb881a65c94a6a0699
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f519a36d3c67262c935061e09598832a55a31806a91b8610a4b72d6425c938db}
+copyright: Copyright (c) 2024 Bekzod Mirahmedov
+stars: 27
+last_upstream_commit: "2026-12-13"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

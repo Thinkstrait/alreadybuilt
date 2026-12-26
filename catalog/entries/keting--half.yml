@@ -1,0 +1,72 @@
+schema_version: 1
+id: keting--half
+name: HALF
+description: Console for developers to plan tasks for AI coding agents, hand out prompts and track results via Git.
+category: project-management
+keywords: [ai agents, task board, workflow, developers, prompts]
+stack: [python, fastapi, react, typescript, sqlite]
+app_type: web
+features:
+  - text: Projects with a goal, Git repo and chosen agents
+    evidence: [src/backend/routers/projects.py]
+  - text: Planning prompts and JSON plans that become dependent tasks
+    evidence: [src/backend/routers/plans.py]
+  - text: Task graph and prompts to copy for manual dispatch
+    evidence: [src/frontend/src/components/DagView.tsx, src/backend/routers/tasks.py]
+  - text: Polls the Git repo for result files to update task status
+    evidence: [src/backend/services/polling_service.py]
+  - text: Reusable workflow templates with agent slots
+    evidence: [src/backend/routers/process_templates.py]
+  - text: Agent list with subscription expiry and quota reset times
+    evidence: [src/backend/routers/agents.py]
+  - text: Feishu alerts for task and project events
+    evidence: [src/backend/services/feishu_service.py]
+  - text: Admins change user roles and freeze accounts
+    evidence: [src/backend/routers/users.py]
+not_included: [Automatic sending of prompts to agents, English interface, Projects shared between users]
+good_for: People coordinating several AI coding agents by hand through a Git repo
+not_for: Unattended agent runs or general project management
+data_model: [User, Agent, Project, ProjectPlan, Task, TaskEvent, ProcessTemplate]
+auth: [email-password]
+external_services: [Git repository host]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 116, loc: 24449, tokens: 367714}
+requires: [python 3.12, node 22]
+setup: [pip install uv, cd src/backend && python -m uv sync --frozen, cd src/frontend && npm ci]
+build: null
+run: (cd src/backend && .venv/bin/python -m uvicorn main:app --port 8000) & cd src/frontend && npm run dev -- --host 0.0.0.0
+test: cd src/backend && .venv/bin/python -m pytest tests/ && cd ../frontend && npm test
+port: 3000
+open: /
+env_required: [HALF_SECRET_KEY, HALF_ADMIN_PASSWORD]
+config_files: []
+structure:
+  - {path: src/backend/main.py, role: 'App startup, schema updates and seeding'}
+  - {path: src/backend/models.py, role: Database tables}
+  - {path: src/backend/routers, role: API endpoints}
+  - {path: src/backend/services, role: 'Polling, prompts, Git and notifications'}
+  - {path: src/frontend/src/App.tsx, role: Page routes}
+  - {path: src/frontend/src/pages, role: Screens}
+  - {path: src/docker-compose.yml, role: Backend and frontend containers}
+  - {path: templates, role: Example workflow JSON files}
+customize:
+  - {what: 'Secret key, admin password, signup (copy to .env)', where: src/.env.example}
+  - {what: Wording of generated prompts, where: src/backend/services/prompt_service.py}
+  - {what: Colors and styles, where: src/frontend/src/styles/index.css}
+  - {what: 'Default agent types, models and demo data', where: src/backend/services/demo_seed.py}
+  - {what: Accepted Git repository URLs, where: src/backend/validators/git_url.py}
+known_issues: ["3 packages have critical vulnerabilities", Agent expiry and reset times use Beijing time, Private repos need Git credentials in the backend]
+source: https://github.com/keting/half
+commit: f041e60713f3acc55cf6ab9194437a1964a7f8ac
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "8ce4fc9c7c2b803e5aaf9968229a88441e1ad571b77564c421b6ded4eeaa97af"}
+copyright: Copyright 2026 Keting Yin
+stars: 30
+last_upstream_commit: "2026-09-17"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

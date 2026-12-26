@@ -1,0 +1,76 @@
+schema_version: 1
+id: simonlin1212--hiring-radar
+name: Hiring Radar
+description: CLI tool and MCP server that gathers open jobs from company hiring systems and job boards.
+category: job-board
+keywords: [job search, vacancies, job aggregator, hiring, careers, market research, china jobs]
+stack: [python, sqlite]
+app_type: cli
+features:
+  - text: Fetches a company's open jobs from 24 supported hiring systems
+    evidence: [radar/ats/__init__.py, radar/cli.py]
+  - text: Searches 12 cross-company sources by keyword, country and age
+    evidence: [radar/boards/__init__.py, radar/sweep.py]
+  - text: Reads China company career portals through parser scripts
+    evidence: [radar/local.py, parsers/companies.seed]
+  - text: Merges duplicate postings and flags likely agencies
+    evidence: [radar/process.py]
+  - text: Resumes an interrupted multi-source search
+    evidence: [radar/sweep.py]
+  - text: Archives runs and counts new and removed jobs
+    evidence: [radar/store.py]
+  - text: MCP server so AI assistants can search jobs
+    evidence: [radar/mcp.py]
+  - text: Downloads a directory of which hiring system companies use
+    evidence: [radar/directory.py]
+not_included: [Web or graphical interface, Alerts by email or chat for new jobs, Built-in scheduled runs, Job applications or resume handling, 'LinkedIn, Indeed or SEEK sources']
+good_for: Job seekers or researchers tracking hiring from a terminal or AI assistant.
+not_for: Employers posting jobs or managing applicants, or users who need a web app.
+data_model: [runs, jobs, seen]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 64, loc: 4629, tokens: 81957}
+requires: [python 3.12]
+setup: [pip install -r requirements.txt]
+build: null
+run: python hiring_radar.py --help
+test: python tests/smoke_test.py && python tests/test_offline.py
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: hiring_radar.py, role: Entry point}
+  - {path: radar/cli.py, role: 'Command-line options, lookup flow and terminal output'}
+  - {path: radar/ats, role: One module per company hiring system}
+  - {path: radar/boards, role: Cross-company job sources}
+  - {path: parsers, role: China career portal scripts and company list}
+  - {path: radar/http.py, role: 'Shared requests, rate limits, block detection, key masking'}
+  - {path: radar/schema.py, role: Common job fields and date handling}
+  - {path: radar/sweep.py, role: Multi-source runs with resume}
+  - {path: radar/store.py, role: SQLite archive and history}
+  - {path: radar/mcp.py, role: MCP server over stdio}
+customize:
+  - {what: Add China companies, where: parsers/companies.seed}
+  - {what: Built-in company shortcuts and search limits, where: radar/cli.py}
+  - {what: Register a new hiring system, where: radar/ats/__init__.py}
+  - {what: Register a new job source, where: radar/boards/__init__.py}
+  - {what: User-Agent identity and request handling, where: radar/http.py}
+  - {what: Agency detection and duplicate rules, where: radar/process.py}
+  - {what: Tools offered to AI assistants, where: radar/mcp.py}
+known_issues: [Needs internet access to job sites, 'Reed, Adzuna and USAJOBS need API keys; noted as untested live', Downloaded company directory is licensed CC BY-SA 4.0, Dedupe can merge same-title jobs in different cities]
+source: https://github.com/simonlin1212/Hiring-Radar
+commit: dae32964f9c3b7289a85eac8693225e5248e7c82
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "368a6d52391486ea171b30f52d687a6772cc6b48526f59e5b39c37f976f4af37"}
+copyright: Copyright (c) 2026 Simon
+stars: 42
+last_upstream_commit: "2026-10-12"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

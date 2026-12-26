@@ -1,0 +1,74 @@
+schema_version: 1
+id: mat-nolen--tldr-radio
+name: TLDR Radio
+description: Turns daily TLDR newsletters into chaptered audio for people who prefer to listen.
+category: music-player
+keywords: [podcast, text to speech, tech news, read aloud, audio news]
+stack: [python, fastapi, sqlite, javascript]
+app_type: web
+features:
+  - text: Fetches and parses TLDR issues for a chosen date
+    evidence: [app/pipeline/fetch.py, app/pipeline/parse.py]
+  - text: Voices each story as its own chapter via a Kokoro server
+    evidence: [app/pipeline/synth.py]
+  - text: Browser player with chapters, speed control and resume
+    evidence: [app/static/app.js]
+  - text: Downloads an episode as one tagged MP3
+    evidence: [app/pipeline/concat.py]
+  - text: Optional overnight builds with retries and webhook alerts
+    evidence: [app/main.py]
+  - text: Optional sponsor chapters read in a second voice
+    evidence: [app/pipeline/script.py, app/pipeline/synth.py]
+  - text: Built-in catalog of 14 TLDR newsletters, each with a name and description
+    evidence: [app/editions.py]
+  - text: Deletes episodes older than the retention period
+    evidence: [app/retention.py]
+not_included: [User accounts or login, Podcast RSS feed, Sources other than TLDR, Pasting or uploading text, AI summaries]
+good_for: One person listening to TLDR newsletters on their own computer or home server.
+not_for: Public or multi-user hosting, or narrating your own articles and feeds.
+data_model: [episodes, chapters, playback, settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 39, loc: 6244, tokens: 114561}
+requires: [python 3.13]
+setup: [pip install -r requirements-dev.txt]
+build: null
+run: python -m uvicorn app.main:app --host 0.0.0.0 --port 7777
+test: python -m pytest
+port: 7777
+open: /
+env_required: [DATA_DIR]
+config_files: []
+structure:
+  - {path: app/main.py, role: 'API routes, settings, overnight scheduler'}
+  - {path: app/worker.py, role: Job queue that builds episodes}
+  - {path: app/pipeline, role: 'Fetch, parse, script, speech and MP3 joining'}
+  - {path: app/db.py, role: SQLite schema and queries}
+  - {path: app/static, role: 'HTML pages, JavaScript and styles'}
+  - {path: app/config.py, role: Environment settings}
+  - {path: docker-compose.yml, role: App and Kokoro speech server}
+  - {path: tests, role: pytest tests and HTML fixtures}
+customize:
+  - {what: 'Newsletter list, names and descriptions', where: app/editions.py}
+  - {what: 'Spoken intro, outro and sponsor lead-in', where: app/pipeline/script.py}
+  - {what: How jargon is pronounced, where: app/pipeline/pronounce.py}
+  - {what: Source address and page fetching, where: app/pipeline/fetch.py}
+  - {what: Story extraction rules, where: app/pipeline/parse.py}
+  - {what: Colors for both themes, where: app/static/styles/design-tokens.css}
+  - {what: 'Timezone, schedule, voices (copy to .env)', where: ".env.example"}
+known_issues: ['No login, and Compose publishes port 7777, so others on the network can delete episodes.', The development route /api/dev/pipeline is left open., Needs a Kokoro-FastAPI server and internet access to tldr.tech., The job queue is held in memory and is lost on restart.]
+source: https://github.com/mat-nolen/tldr-radio
+commit: bd9163de236a15c5acaaded1b631f23e6d94530b
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f348d22caf9b0b4728d096e5b2978216c962aeffc9b639a1d1d84f8be1dc8cc0}
+copyright: Copyright (c) 2026 Mat Nolen
+stars: 115
+last_upstream_commit: "2026-08-29"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

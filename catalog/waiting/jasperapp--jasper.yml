@@ -1,0 +1,73 @@
+schema_version: 1
+id: jasperapp--jasper
+name: Jasper
+description: Desktop reader for developers to follow GitHub issues and pull requests.
+category: developer-tool
+keywords: [issue reader, pull requests, inbox, maintainer, alerts]
+stack: [typescript, electron, react, sqlite]
+app_type: desktop
+features:
+  - text: Saved GitHub searches as polled streams
+    evidence: [src/Renderer/Repository/Polling/StreamPolling.ts]
+  - text: Read, bookmark and archive issues
+    evidence: [src/Renderer/Repository/IssueRepo.ts]
+  - text: Filtering of stored issues
+    evidence: [src/Renderer/Repository/FilterSQLRepo.ts]
+  - text: Built-in browser for issue pages
+    evidence: [src/Main/Service/BrowserViewService.ts]
+  - text: Desktop notifications
+    evidence: [src/Renderer/Fragment/Other/NotificationFragment.tsx]
+  - text: Multiple accounts and GitHub Enterprise
+    evidence: [src/Renderer/Repository/UserPrefRepo.ts]
+  - text: Keyboard shortcuts
+    evidence: [src/Main/Window/MainWindow/MainWindowMenu.ts]
+not_included: [Trackers other than GitHub, Web or mobile version, Automatic update installation, Cloud sync between computers, Automated tests]
+good_for: Developers and maintainers who follow many GitHub issues and pull requests
+not_for: Teams wanting a shared web tracker
+data_model: [issues, streams, streams_issues, subscription_issues]
+auth: [oauth, api-key]
+external_services: [GitHub]
+backing_services: []
+ui_languages: [en, ja]
+size: {files: 212, loc: 20407, tokens: 281413}
+requires: [node 22, apt build-essential libasound2, apt libatk-bridge2.0-0 libatk1.0-0, apt libcairo2 libcups2 libdrm2 libgbm1, apt libgtk-3-0 libnotify4 libnss3, apt libpango-1.0-0 libsecret-1-0, apt libxcomposite1 libxdamage1, apt libxkbcommon0 libxrandr2 libxss1]
+setup: [npm ci]
+build: npm run build:dev
+run: npx electron . --no-sandbox --disable-gpu
+test: null
+port: null
+open: null
+env_required: [ELECTRON_GET_USE_PROXY, ELECTRON_DISABLE_SANDBOX]
+config_files: []
+structure:
+  - {path: src/index.ts, role: Main process entry and IPC binding}
+  - {path: src/Main, role: 'Windows, menu and main process services'}
+  - {path: src/IPC, role: Bridges between main and renderer processes}
+  - {path: src/Renderer/Fragment, role: React screens and panels}
+  - {path: src/Renderer/Repository, role: 'Database access, polling and setup'}
+  - {path: src/Renderer/Library/GitHub, role: GitHub REST and GraphQL clients}
+  - {path: src/Renderer/Library/View, role: Shared UI components}
+  - {path: script, role: 'Setup, build and packaging scripts'}
+customize:
+  - {what: 'In-window UI texts (English, Japanese)', where: src/Renderer/Library/View/Translate.tsx}
+  - {what: Menu texts, where: src/Main/Window/MainWindow/MainWindowTranslate.ts}
+  - {what: Menu items and shortcuts, where: src/Main/Window/MainWindow/MainWindowMenu.ts}
+  - {what: Colors and themes, where: src/Renderer/Library/Style}
+  - {what: Default user settings, where: src/Renderer/Repository/UserPrefRepo.ts}
+  - {what: Database tables and migrations, where: src/Renderer/Repository/Setup/DBSetup.ts}
+  - {what: Google Analytics tracking ID, where: src/Renderer/Repository/GARepo.ts}
+  - {what: Update check URLs, where: src/Renderer/Repository/Polling/VersionPolling.ts}
+known_issues: [Tokens are saved unencrypted in a local JSON file, Fine-grained tokens (github_pat_) are rejected, 'npm start calls macOS-only app.dock, so it fails on Linux and Windows', "1 package has a critical vulnerability"]
+source: https://github.com/jasperapp/jasper
+commit: a7cbefefaa79dd764099217a3946b8210423b0ed
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0a83ce418feb829350b6323b6105d4b43d1a491f063a7a9dc368849191167a50"}
+copyright: Copyright (c) 2018 Ryo Maruyama
+stars: 1327
+last_upstream_commit: "2025-09-02"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

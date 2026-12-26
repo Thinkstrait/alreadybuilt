@@ -1,0 +1,76 @@
+schema_version: 1
+id: sikandarjodd--form-builder
+name: Svelte Form Builder
+description: Visual form designer that exports SvelteKit form code.
+category: forms-surveys
+keywords: [form builder, form maker, drag and drop, contact form, signup form, code generator]
+stack: [svelte, sveltekit, typescript, tailwindcss]
+app_type: web
+features:
+  - text: Add fields and reorder them by drag and drop in an editor
+    evidence: [src/lib/components/v2/layout/EditorPanel.svelte]
+  - text: Export code for remote functions, Superforms, SPA or plain SvelteKit
+    evidence: [src/lib/components/v2/utils/code-generator.ts]
+  - text: Choose Zod, Valibot or ArkType validation
+    evidence: [src/lib/components/v2/utils/schema-options.ts]
+  - text: Draft or reword a form from a text prompt with AI
+    evidence: [src/lib/ai/generate-form.server.ts]
+  - text: Start from ready-made templates
+    evidence: [src/lib/components/v2/utils/templates.ts]
+  - text: Save named forms in the browser
+    evidence: [src/lib/components/v2/state/form-v2.svelte.ts]
+  - text: Share a form by link
+    evidence: [src/lib/components/v2/layout/Header.svelte]
+  - text: Import a form from JSON
+    evidence: [src/lib/components/v2/modal/ImportFormModal.svelte]
+not_included: [Hosted forms that collect responses, Server database for forms, User accounts, Multi-step forms, Conditional field logic]
+good_for: SvelteKit developers who want to design a form and copy its code into a project.
+not_for: People who want to publish a survey and collect answers without writing code.
+data_model: [SavedFormV2, FieldRow, EncryptedKey]
+auth: [none]
+external_services: [openrouter (only for AI generation)]
+backing_services: []
+ui_languages: [en]
+size: {files: 450, loc: 19867, tokens: 265556}
+requires: [node 24]
+setup: [npx -y pnpm@10.28.0 install --frozen-lockfile]
+build: null
+run: npm run dev -- --port 5173
+test: null
+port: 5173
+open: /playground
+env_required: [OPENROUTER_API_KEY]
+config_files: []
+structure:
+  - {path: src/routes, role: 'Landing, playground, docs and component pages'}
+  - {path: src/routes/api/ai/generate-form/+server.ts, role: Endpoint for AI form generation}
+  - {path: src/lib/components/v2/layout, role: Playground panels and header}
+  - {path: src/lib/components/v2/state, role: Editor state and saved forms}
+  - {path: src/lib/components/v2/utils, role: 'Code generation, templates, schema options'}
+  - {path: src/lib/ai, role: 'OpenRouter calls, AI output schema, key encryption'}
+  - {path: src/lib/form-field.ts, role: List of field and display element types}
+  - {path: src/lib/components/ui, role: Shared interface components}
+  - {path: src/lib/landing/comps, role: Landing page sections}
+customize:
+  - {what: Available field types and default labels, where: src/lib/form-field.ts}
+  - {what: Starter form templates, where: src/lib/components/v2/utils/templates.ts}
+  - {what: Exported code, where: src/lib/components/v2/utils}
+  - {what: AI instructions and limits, where: src/lib/ai/generate-form.server.ts}
+  - {what: Navigation links and logo, where: src/lib/components/main/Navbar.svelte}
+  - {what: Theme colors and styles, where: src/routes/layout.css}
+  - {what: Analytics script and default meta tags, where: src/app.html}
+  - {what: 'Hosting adapter, set to Vercel', where: vite.config.ts}
+known_issues: ['AI generation uses an OpenRouter key typed by each user, not the OPENROUTER_API_KEY variable', src/app.html loads a third-party analytics script]
+source: https://github.com/SikandarJODD/form-builder
+commit: "1ef0795e8e76e7bfc7e62d0de3957dd76519a190"
+main_language: svelte
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b38e9a2f4f0906381ad50441fc99f06e860fa9426cd0715e6f715464e2f3d42f}
+copyright: Copyright (c) 2025 Sikandar Bhide
+stars: 249
+last_upstream_commit: "2026-12-18"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

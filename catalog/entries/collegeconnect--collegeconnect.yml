@@ -1,0 +1,71 @@
+schema_version: 1
+id: collegeconnect--collegeconnect
+name: College Connect
+description: Android app for college students to track attendance and classes and share PDF study notes.
+category: school-management
+keywords: [college, student, attendance, timetable, notes, campus]
+stack: [java, kotlin, android, firebase]
+app_type: mobile
+features:
+  - text: Email and Google sign-in, email verification, password reset
+    evidence: [app/src/main/java/com/college/collegeconnect/activities/MainActivity.java]
+  - text: Per-subject attendance tracking against a target %
+    evidence: [app/src/main/java/com/college/collegeconnect/ui/attendance/AttendanceFragment.kt]
+  - text: Weekly class timetable
+    evidence: [app/src/main/java/com/college/collegeconnect/timetable/NewTimeTable.kt]
+  - text: PDF notes upload and browsing by course, branch, semester
+    evidence: [app/src/main/java/com/college/collegeconnect/activities/UploadNotes.java, app/src/main/java/com/college/collegeconnect/activities/DownloadNotes.java]
+  - text: Event listings and details
+    evidence: [app/src/main/java/com/college/collegeconnect/ui/event/EventsFragment.java]
+  - text: Room locator shown only to one Delhi college
+    evidence: [app/src/main/java/com/college/collegeconnect/ui/tools/ToolsFragment.java]
+not_included: [Teacher or admin screens, Account deletion, Cloud sync of attendance]
+good_for: A base for an Android student companion app.
+not_for: Colleges needing staff-managed official records.
+data_model: [User, SubjectDetails, MondayEntity, TuesdayEntity, WednesdayEntity, ThursdayEntity, FridayEntity, SaturdayEntity, SundayEntity, Upload, Events]
+auth: [email-password, oauth]
+external_services: [Firebase]
+backing_services: []
+ui_languages: [en]
+size: {files: 122, loc: 9828, tokens: 169827}
+requires: [android sdk 34, apt openjdk-17-jdk-headless]
+setup: []
+build: "./gradlew assembleDebug --init-script r8.init.gradle"
+run: null
+test: null
+port: null
+open: null
+env_required: [JAVA_HOME]
+config_files:
+  - {path: app/google-services.json, purpose: Placeholder Firebase config needed to build; use your own for Firebase features.}
+  - {path: r8.init.gradle, purpose: 'Uses a newer D8/R8 than the one in Android Gradle Plugin 7.4.2, which crashes while dexing recent AndroidX libraries.'}
+structure:
+  - {path: app/src/main/java/com/college/collegeconnect/activities, role: 'Login, sign-up and notes screens'}
+  - {path: app/src/main/java/com/college/collegeconnect/ui, role: 'Home, attendance, notes, tools and events'}
+  - {path: app/src/main/java/com/college/collegeconnect/timetable, role: Timetable screens and alarms}
+  - {path: app/src/main/java/com/college/collegeconnect/database, role: 'Room database, DAOs and entities'}
+  - {path: app/src/main/java/com/college/collegeconnect/adapters, role: 'List adapters, including notes actions'}
+  - {path: app/src/main/java/com/college/collegeconnect/settingsActivity, role: 'Settings, profile and my files'}
+  - {path: app/src/main/res/layout, role: Screen layouts}
+customize:
+  - {what: Firebase config (add your own google-services.json), where: app}
+  - {what: App name and texts, where: app/src/main/res/values/strings.xml}
+  - {what: Colors, where: app/src/main/res/values/colors.xml}
+  - {what: About text, where: app/src/main/assets/about_text.txt}
+  - {what: App ID and version, where: app/build.gradle}
+  - {what: College that sees the room locator, where: app/src/main/java/com/college/collegeconnect/ui/tools/ToolsFragment.java}
+  - {what: User profile fields, where: app/src/main/java/com/college/collegeconnect/datamodels/User.java}
+known_issues: [Sign-up details screen crashes if the database has no Colleges list., 'No receiver in the manifest, so class reminders may not fire.']
+source: https://github.com/collegeconnect/CollegeConnect
+commit: "2835f77cbe1ef40463a1e71553a06019ad612866"
+main_language: java
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "394c8dc3bc5c97df74774304358452f277d3116c677aad8466849144be9a94f8"}
+copyright: Copyright (c) 2020 College Connect
+stars: 126
+last_upstream_commit: "2025-01-16"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

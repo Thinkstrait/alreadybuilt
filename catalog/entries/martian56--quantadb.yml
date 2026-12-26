@@ -1,0 +1,75 @@
+schema_version: 1
+id: martian56--quantadb
+name: QuantaDB
+description: Experimental SQL database server for developers, usable from PostgreSQL clients.
+category: database-tool
+keywords: [database, sql, database server, relational database, data storage, transactions, tables, db engine]
+stack: [rust, tokio]
+app_type: other
+features:
+  - text: Single-table SQL reads and writes with WHERE, ORDER BY and LIMIT
+    evidence: [engine/src/database.rs]
+  - text: Typed columns with primary key, unique and not-null rules
+    evidence: [engine/src/schema.rs]
+  - text: Unique and multi-column secondary indexes
+    evidence: [engine/src/database.rs]
+  - text: Transactions with snapshot isolation
+    evidence: [mvcc/src/database.rs]
+  - text: Write-ahead log with group commit and recovery
+    evidence: [storage/src/wal.rs]
+  - text: PostgreSQL wire protocol for clients such as psql
+    evidence: [server/src/pg.rs]
+  - text: JSON-over-TCP protocol to parse and run SQL
+    evidence: [server/src/protocol.rs]
+  - text: Optional HTTP bridge, off by default
+    evidence: [server/src/http.rs]
+not_included: [Joins and subqueries, GROUP BY and aggregate functions, ALTER TABLE, Foreign keys, 'Date, time and decimal column types', 'Logins, user roles and TLS', Replication, Backup and restore]
+good_for: 'Studying or extending a Rust database engine: parser, storage, transactions and protocols.'
+not_for: Production data, or apps that need joins, reports or access control.
+data_model: [TableSchema, ColumnSchema, IndexSchema]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 58, loc: 16278, tokens: 222747}
+requires: [rust 1.96.0]
+setup: [cargo fetch --locked]
+build: cargo build -p quantadb-server
+run: cargo run -p quantadb-server
+test: cargo test --workspace
+port: null
+open: null
+env_required: [RUSTUP_TOOLCHAIN, CARGO_HOME, RUST_LOG]
+config_files: []
+structure:
+  - {path: syntax/src, role: 'SQL lexer, syntax tree and parser'}
+  - {path: engine/src, role: 'Catalog, constraints and statement execution'}
+  - {path: mvcc/src, role: Snapshot transactions and conflict checks}
+  - {path: storage/src, role: 'Pages, write-ahead log, recovery and cache'}
+  - {path: index/src, role: Persistent B+ tree}
+  - {path: server/src, role: 'Server binary, native, PostgreSQL and HTTP listeners'}
+  - {path: bench/src/main.rs, role: Load generator for benchmarks}
+  - {path: web, role: Static project web page}
+customize:
+  - {what: SQL grammar, where: syntax/src/parser.rs}
+  - {what: Statement execution and constraint rules, where: engine/src/database.rs}
+  - {what: Index choice for queries, where: engine/src/access.rs}
+  - {what: 'Default addresses, data folder and limits', where: server/src/config.rs}
+  - {what: PostgreSQL client compatibility, where: server/src/pg.rs}
+  - {what: HTTP bridge behaviour, where: server/src/http.rs}
+  - {what: Project web page text, where: web/index.html}
+known_issues: [No password check or TLS on its listeners, 'Each INSERT reads the whole target table, slowing as it grows']
+source: https://github.com/martian56/quantadb
+commit: b70d50041d63f331781d1fae536c01d07e9cf72b
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+  - {path: NOTICE, sha256: dc49e5633b2719b9ab6aff4273cc0ce6e8e1c6cc587000960419586dc5f04451}
+copyright: Copyright 2025 Fuad Elizade
+stars: 35
+last_upstream_commit: "2026-07-25"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

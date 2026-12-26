@@ -1,0 +1,68 @@
+schema_version: 1
+id: mehmetmasa--finova
+name: Finova
+description: Turkish income, expense and customer tracker for small businesses.
+category: accounting
+keywords: [income, expenses, bookkeeping, cash flow, crm, debts, freelancer, agency]
+stack: [php, laravel, livewire, filament, mysql]
+app_type: web
+features:
+  - text: Bank, card, crypto and POS accounts
+    evidence: [app/Models/Account.php]
+  - text: Debt and loan tracking
+    evidence: [app/Livewire/Debt/DebtManager.php, app/Livewire/Loan/LoanManager.php]
+  - text: Create, edit, delete and filter customers
+    evidence: [app/Livewire/Customer/CustomerManager.php]
+  - text: Project boards with task lists and tasks
+    evidence: [app/Livewire/Project/Board/BoardManager.php, app/Models/TaskList.php]
+  - text: Cash flow analysis screen
+    evidence: [app/Livewire/Analysis/CashFlowAnalysis.php]
+  - text: AI chat that can query the database to answer questions
+    evidence: [app/Livewire/AI/ChatWidget.php]
+not_included: [Invoicing, Data export, Sign-up page, Two-factor login]
+good_for: Turkish small firms and freelancers
+not_for: Non-Turkish users, non-TRY base currency
+data_model: [Transaction, Account, Customer, Debt, Loan]
+auth: [email-password]
+external_services: []
+backing_services: [mysql]
+ui_languages: [tr]
+size: {files: 312, loc: 33186, tokens: 523174}
+requires: [php 8.4, composer, php extensions in composer.json, node 22]
+setup: [mkdir -p storage/framework/views storage/framework/sessions storage/framework/cache/data storage/logs bootstrap/cache, cp .env.example .env, composer install, 'php artisan key:generate', php artisan migrate --seed --force, 'php artisan storage:link', npm ci]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /
+env_required: [DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD, APP_URL]
+config_files: []
+structure:
+  - {path: routes/web.php, role: Pages and their permissions}
+  - {path: app/Livewire, role: Screens by module}
+  - {path: app/Services, role: Business logic}
+  - {path: app/Models, role: Database models}
+  - {path: database/migrations, role: Database tables}
+  - {path: database/seeders, role: 'Admin, permissions, settings and demo data'}
+  - {path: resources/views, role: Blade templates}
+customize:
+  - {what: Default site title and settings, where: database/seeders/SettingSeeder.php}
+  - {what: Sidebar menu, where: resources/views/components/partials/sidebar.blade.php}
+  - {what: Default admin email and password, where: database/seeders/DatabaseSeeder.php}
+  - {what: Default categories, where: database/seeders/CategorySeeder.php}
+  - {what: Payment methods, where: app/Enums/PaymentMethodEnum.php}
+  - {what: 'AI keys and model, set in a copy of this file', where: ".env.example"}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', Payment alerts are never scheduled, Proposal template screens have no ProposalTemplate model in app/Models, 'Gemini option is broken: class not imported', Inactive users can still sign in, Seeding adds a default admin with a known password]
+source: https://github.com/mehmetmasa/finova
+commit: "141279a7311e883a7892756d9005994ccc88e589"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "12e74a78137c6688bf8776f60c010a22dd7697106744270135feff2b59cee6a5"}
+copyright: Copyright (c) 2025 Mikpa Yazılım
+stars: 34
+last_upstream_commit: "2026-09-15"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

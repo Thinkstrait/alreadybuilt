@@ -1,0 +1,69 @@
+schema_version: 1
+id: sadatrafsanjani--point-of-sales
+name: Inventory Management System
+description: Desktop stock and point of sale system for a shop, with admin and cashier screens.
+category: inventory
+keywords: [stock, shop, retail, point of sale, cashier]
+stack: [java, javafx, hibernate, mysql]
+app_type: desktop
+features:
+  - text: Cashier cart with search and stock check
+    evidence: [src/main/java/com/rafsan/inventory/controller/pos/PosController.java]
+  - text: Product management with search
+    evidence: [src/main/java/com/rafsan/inventory/controller/product/ProductController.java]
+  - text: Purchases add to stock
+    evidence: [src/main/java/com/rafsan/inventory/controller/purchase/AddController.java]
+  - text: Supplier and category records
+    evidence: [src/main/java/com/rafsan/inventory/model/SupplierModel.java, src/main/java/com/rafsan/inventory/model/CategoryModel.java]
+  - text: Staff accounts
+    evidence: [src/main/java/com/rafsan/inventory/model/EmployeeModel.java]
+not_included: [Returns and refunds, Card payments, Low-stock alerts]
+good_for: A small single-shop counter
+not_for: Web or multi-shop retail
+data_model: [Product, Category, Supplier, Employee, Invoice, Sale, Purchase]
+auth: [other]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 58, loc: 4765, tokens: 68694}
+requires: [maven 3, java 21, apt default-mysql-client, apt fonts-dejavu-core libgl1 libgtk-3-0, apt libxtst6 libxxf86vm1]
+setup: [mysql -h 127.0.0.1 -uroot -papp -e 'CREATE DATABASE IF NOT EXISTS inventory', mysql -h 127.0.0.1 -uroot -papp inventory < inventory.sql, sh create-db-user.sh, 'mvn -B dependency:go-offline']
+build: mvn -B clean compile
+run: mvn -o -B javafx:run
+test: null
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: create-db-user.sh, purpose: 'Creates the local MySQL user named in application.properties, so the application can log in to the database.'}
+structure:
+  - {path: src/main/java/com/rafsan/inventory/MainApp.java, role: 'Entry point, opens the login window'}
+  - {path: src/main/java/com/rafsan/inventory/controller, role: 'Screen logic, one folder per module'}
+  - {path: src/main/java/com/rafsan/inventory/model, role: Database reads and writes}
+  - {path: src/main/java/com/rafsan/inventory/entity, role: Stored records and cart objects}
+  - {path: src/main/resources/fxml, role: Screen layouts}
+  - {path: src/main/resources/styles, role: CSS styles}
+  - {path: inventory.sql, role: Database schema and sample data}
+  - {path: pom.xml, role: Maven build}
+customize:
+  - {what: VAT rate and discount calculation, where: src/main/java/com/rafsan/inventory/controller/pos/PosController.java}
+  - {what: Database address and login, where: src/main/resources/application.properties}
+  - {what: PDF receipt layout and file name, where: src/main/java/com/rafsan/inventory/pdf/PrintInvoice.java}
+  - {what: Currency sign on the change label, where: src/main/java/com/rafsan/inventory/controller/pos/ConfirmController.java}
+  - {what: 'Tables, seed accounts and sample data', where: inventory.sql}
+  - {what: Login screen text and layout, where: src/main/resources/fxml/Login.fxml}
+  - {what: Logo, where: src/main/resources/images/logo.png}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', Checkout likely fails after saving the invoice (closed session reused), Invoices always use employee ID 2, 'Purchases pick items by list position, not ID', 'Seed logins: admin/admin, user/user', iText library is AGPL]
+source: https://github.com/sadatrafsanjani/Point-of-Sales
+commit: "6b97cbf2ad6077ae4e6de2668d2e322db213391f"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e27bf4335a8ff6a9410f340ce0ebacb49a99f2c918acc009d54ab5a8f77489f4}
+copyright: Copyright (c) 2026 JFXPOS
+stars: 319
+last_upstream_commit: "2026-09-08"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

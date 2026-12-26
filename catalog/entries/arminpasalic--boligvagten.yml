@@ -1,0 +1,71 @@
+schema_version: 1
+id: arminpasalic--boligvagten
+name: Boligvagten
+description: Watches Danish rental and for-sale housing sites and alerts home hunters to new listings.
+category: real-estate
+keywords: [housing, apartment, rent, home alerts, denmark, copenhagen, lejebolig, for sale]
+stack: [python, playwright]
+app_type: cli
+features:
+  - text: Polls five Danish housing sites and tracks which listings were seen
+    evidence: [boligvagten/monitor.py, boligvagten/sources/__init__.py]
+  - text: Alerts on new listings by ntfy phone push and macOS banner
+    evidence: [boligvagten/notify.py]
+  - text: Filters by price, rooms, size, ownership fee and keywords
+    evidence: [boligvagten/filters.py]
+  - text: Local browser page for settings, status, live log and search
+    evidence: [boligvagten/web.py, boligvagten/web_ui.html]
+  - text: Optional auto-fill of CEJ and Kereby contact forms, as dry run or real send
+    evidence: [boligvagten/contact.py, boligvagten/contact_cej.py]
+  - text: One-off listing table or single check from the terminal
+    evidence: [boligvagten/monitor.py]
+not_included: [Email alerts, Map view or commute-time search, Price-drop alerts, User accounts, 'Auto-contact for Boligportal, City Apartment or Boligsiden', Dockerfile or system service setup]
+good_for: A home hunter in Denmark who runs a listing watcher on their own computer.
+not_for: A hosted multi-user property portal, or use outside Denmark without new parsers.
+data_model: [seen, actions]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, da]
+size: {files: 37, loc: 5292, tokens: 99623}
+requires: [python 3.13]
+setup: ['pip install -e ".[dev]"']
+build: null
+run: python monitor.py
+test: null
+port: null
+open: null
+env_required: [PYTHONUNBUFFERED]
+config_files: []
+structure:
+  - {path: boligvagten/monitor.py, role: 'Command line, poll loop, saved state, contact queue'}
+  - {path: boligvagten/sources, role: One module per listing site}
+  - {path: boligvagten/filters.py, role: Listing filter rules}
+  - {path: boligvagten/notify.py, role: ntfy and macOS notifications}
+  - {path: boligvagten/web.py, role: Local HTTP server for the browser page}
+  - {path: boligvagten/web_ui.html, role: Browser page}
+  - {path: boligvagten/settings.py, role: Web settings loading and validation}
+  - {path: boligvagten/contact.py, role: Shared auto-contact logic}
+  - {path: config.example.py, role: Default configuration}
+  - {path: tests, role: Tests and recorded site fixtures}
+customize:
+  - {what: Starting code for a new site parser, where: boligvagten/sources/_template.py}
+  - {what: Register or remove listing sites, where: boligvagten/sources/__init__.py}
+  - {what: Browser page texts and look, where: boligvagten/web_ui.html}
+  - {what: Alert title and message wording, where: boligvagten/monitor.py}
+  - {what: Notification channels, where: boligvagten/notify.py}
+  - {what: Filter rules, where: boligvagten/filters.py}
+known_issues: [Needs internet access to the listing sites, Site redesigns or API changes can break the parsers, The Kereby API URL in config.example.py has a hardcoded key, Auto-contact downloads Playwright and Chromium if missing]
+source: https://github.com/arminpasalic/boligvagten
+commit: "956a151edcd68d795f4938396cc24a99714bdfe7"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "47a0baff88848a7758dd1fe3ea11c75507e93add25164b1f2f5e6570c469b34f"}
+copyright: Copyright (c) 2026 Armin Pasalic
+stars: 42
+last_upstream_commit: "2026-10-02"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

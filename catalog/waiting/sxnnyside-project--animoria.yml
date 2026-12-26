@@ -1,0 +1,71 @@
+schema_version: 1
+id: sxnnyside-project--animoria
+name: Animoria
+description: Finds unused, duplicate and oversized images and animations in a codebase, for developers.
+category: developer-tool
+keywords: [unused images, duplicate images, asset cleanup, animations, icons]
+stack: [rust, typescript, lit, kotlin]
+app_type: cli
+features:
+  - text: Scans folders for images and animations and reads metadata
+    evidence: [packages/animoria-core-rust/src/cli/commands/scan.rs]
+  - text: Traces which source files reference assets
+    evidence: [packages/animoria-core-rust/src/tracing/detector.rs]
+  - text: Checks unused, duplicate, size, dimension and naming rules
+    evidence: [packages/animoria-core-rust/src/governance/engine.rs]
+  - text: Health score, JSON and SARIF output, CI exit codes
+    evidence: [packages/animoria-core-rust/src/cli/commands/check.rs]
+  - text: Moves duplicates to a local trash, with restore
+    evidence: [packages/animoria-core-rust/src/remediation/trash.rs]
+  - text: VS Code extension with an asset tree view, hover provider and diagnostics
+    evidence: [packages/animoria-vscode/src/extension.ts]
+  - text: JetBrains plugin that starts the Rust engine as a background process
+    evidence: [packages/animoria-jetbrains/src/main/kotlin/com/sxnnyside/animoria/backend/CoreProcessManager.kt]
+not_included: [Image compression or conversion, Image editing, Visually similar image detection]
+good_for: Developers finding unused or duplicate visual assets, locally or in CI
+not_for: A hosted media library for non-developers
+data_model: [SessionManifest, SessionItemStored, AuditEvent, AnalysisSnapshot]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 306, loc: 41934, tokens: 623568}
+requires: [rust 1]
+setup: [cargo fetch --manifest-path packages/animoria-core-rust/Cargo.toml]
+build: cargo build --release --manifest-path packages/animoria-core-rust/Cargo.toml
+run: cargo run --release --manifest-path packages/animoria-core-rust/Cargo.toml -- --help
+test: cargo test --manifest-path packages/animoria-core-rust/Cargo.toml
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: packages/animoria-core-rust/src, role: Rust engine and command-line program}
+  - {path: packages/animoria-core-rust/src/daemon, role: Server over standard I/O for editor hosts}
+  - {path: packages/animoria-core-rust/src/governance, role: 'Rules, policy and SARIF report'}
+  - {path: packages/animoria-vscode/src, role: VS Code extension}
+  - {path: packages/animoria-jetbrains/src/main, role: JetBrains plugin}
+  - {path: packages/animoria-ui/src, role: Shared Lit web components}
+  - {path: packages/animoria-contracts/src, role: TypeScript types generated from Rust}
+  - {path: apps/animoria-sandbox, role: Development sandbox for the UI}
+customize:
+  - {what: Governance rules, where: packages/animoria-core-rust/src/governance/rules}
+  - {what: Rule settings and defaults, where: packages/animoria-core-rust/src/governance/policy.rs}
+  - {what: Reference detection patterns, where: packages/animoria-core-rust/src/tracing/patterns.rs}
+  - {what: CLI commands and help text, where: packages/animoria-core-rust/src/cli/args.rs}
+  - {what: 'Extension name, commands and settings', where: packages/animoria-vscode/package.json}
+  - {what: UI colors and design tokens, where: packages/animoria-ui/src/styles/tokens.css}
+known_issues: [Editor extensions need the native engine binary built and bundled]
+source: https://github.com/sxnnyside-project/animoria
+commit: "2631b011246ac98a88188721214ea7770f04b1f3"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a90d5d9af132a9474d15de0d0785734d8cf66b8c1ae7c3e8598b4d1122b30e86}
+copyright: Copyright (c) 2026 Sxnnyside Project
+stars: 20
+last_upstream_commit: "2026-12-08"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -441,6 +441,16 @@ class StateTest(unittest.TestCase):
         self.assertIn("cdn.example.com", " ".join(result["notes"]))
         self.assertEqual(collect.known_ids() & {"a--one", "b--two", "c--three"}, {"a--one", "b--two"})
 
+        # A card that was refused in between stays refused when the same collection is continued.
+        refused = {"id": "a--one", "stage": "describe", "code": "card_failed", "commit": STATIC["commit"]}
+        before = (self.work / "rejected.jsonl").read_text()
+        (self.work / "rejected.jsonl").write_text(before + json.dumps(refused) + "\n")
+        (self.work / "candidates" / "a--one.json").unlink()
+        collect.stage_finish(self.state)
+        self.assertFalse((self.work / "candidates" / "a--one.json").exists())
+        (self.work / "rejected.jsonl").write_text(before)
+        collect.stage_finish(self.state)
+
         # The owner asks for removal. Results of a collection that was still running do not bring the project back.
         (self.work / "entries").mkdir()
         (self.work / "entries" / "a--one.yml").write_text("card")

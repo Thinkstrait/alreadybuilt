@@ -1,0 +1,81 @@
+schema_version: 1
+id: dejavumoe--nanorss
+name: NanoRSS
+description: Self-hosted RSS reader for one person.
+category: rss-reader
+keywords: [rss, feed reader, news reader, subscriptions, follow blogs, news aggregator, self-hosted]
+stack: [rust, svelte, typescript, sqlite, axum]
+app_type: web
+features:
+  - text: Feed discovery and scheduled refresh
+    evidence: [src/feed/discover.rs, src/fetch/schedule.rs]
+  - text: Reader with unread and starred views
+    evidence: [web/src/routes/Reader.svelte]
+  - text: Folders and OPML import/export
+    evidence: [src/opml.rs, src/store/folders.rs]
+  - text: Fetches full article text
+    evidence: [src/fetch/fulltext.rs]
+  - text: Follows GitHub repositories as feeds
+    evidence: [src/github/mod.rs]
+  - text: Named outbound proxies, default or per feed
+    evidence: [src/store/proxies.rs]
+  - text: Article translation via Azure, OpenAI-compatible or Anthropic
+    evidence: [src/translate/mod.rs]
+  - text: Simplified/Traditional Chinese conversion
+    evidence: [src/zh.rs]
+  - text: Public pages with RSS, Atom and JSON Feed
+    evidence: [src/public/mod.rs]
+not_included: [Article full-text search, Multiple user accounts, Google Reader or Fever API, Article tags, Keyword filter rules, Offline mode, Two-factor login]
+good_for: One person running a small private reader, in English or Chinese
+not_for: Teams, or people who sync with native reader apps
+data_model: [feeds, entries, folders, collections, proxies, users, sessions, github_sources, github_repos, github_token, translations]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en, zh-CN]
+size: {files: 221, loc: 41965, tokens: 726594}
+requires: [rust 1, node 24]
+setup: [npx --yes pnpm@11 -C web install --frozen-lockfile, cargo fetch --locked]
+build: npx --yes pnpm@11 -C web build && cargo build --release --locked
+run: "./target/release/nanorss serve"
+test: cargo test --locked
+port: 8080
+open: /
+env_required: [NANORSS_DATA_DIR, NANORSS_LISTEN, NANORSS_BASE_URL]
+config_files: []
+structure:
+  - {path: src/main.rs, role: Startup and wiring of services}
+  - {path: src/web, role: 'JSON API, routing, auth and static files'}
+  - {path: src/store, role: SQLite queries and migration runner}
+  - {path: src/fetch, role: 'Feed scheduler, full text and icons'}
+  - {path: src/feed, role: 'Feed parsing, discovery and HTML sanitizing'}
+  - {path: src/safehttp, role: Outbound HTTP with address checks}
+  - {path: src/public, role: Server-rendered public pages and feeds}
+  - {path: src/translate, role: Translation providers}
+  - {path: web/src/routes, role: 'Login, setup, reader and settings screens'}
+  - {path: web/src/lib/model, role: Frontend state logic and its tests}
+  - {path: migrations, role: Database schema}
+  - {path: e2e, role: Browser and load tests}
+customize:
+  - {what: Colors and design tokens, where: web/src/styles/tokens.css}
+  - {what: English UI text (source strings in code are Chinese), where: web/public/i18n/en.json}
+  - {what: Powered by credit in the web app, where: web/src/ui/Credit.svelte}
+  - {what: Public page styling, where: src/public/style.css}
+  - {what: Environment variables and their defaults, where: src/config.rs}
+  - {what: 'Base URL, port and volume for deployment', where: compose.yaml}
+  - {what: Register new schema migrations (SQL files in migrations), where: src/store/migrate.rs}
+  - {what: API routes, where: src/web/mod.rs}
+known_issues: ['Build web/ before cargo build, or the app page is missing', First account needs the setup token from the server log]
+source: https://github.com/DejavuMoe/NanoRSS
+commit: a148b17bd58271313c92a30337edbd72e5f399a8
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: null
+stars: 21
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

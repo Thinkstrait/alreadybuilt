@@ -1,0 +1,79 @@
+schema_version: 1
+id: ergut--mcp-logseq
+name: MCP LogSeq
+description: Lets AI assistants read, search and edit a user's Logseq notes over MCP.
+category: notes
+keywords: [notes, logseq, ai assistant, knowledge base, semantic search]
+stack: [python, mcp, lancedb]
+app_type: cli
+features:
+  - text: Create, read, update, rename and delete pages
+    evidence: [src/mcp_logseq/tools/pages.py]
+  - text: Turn Markdown and frontmatter into nested blocks
+    evidence: [src/mcp_logseq/parser.py]
+  - text: Read, insert, edit and delete blocks
+    evidence: [src/mcp_logseq/tools/blocks.py]
+  - text: Text search and Logseq DSL queries
+    evidence: [src/mcp_logseq/tools/search.py]
+  - text: Backlinks, namespace listings and property lookup
+    evidence: [src/mcp_logseq/tools/pages.py, src/mcp_logseq/tools/namespace.py]
+  - text: Semantic search using Ollama or OpenAI-compatible embeddings
+    evidence: [src/mcp_logseq/vector/embedder.py]
+  - text: Command to index note files and watch for changes
+    evidence: [src/mcp_logseq/bin/logseq_sync.py]
+  - text: Blocks pages by tag or namespace; can limit writes by namespace
+    evidence: [src/mcp_logseq/access.py]
+  - text: stdio or token-protected HTTP(S); read-only mode
+    evidence: [src/mcp_logseq/__init__.py]
+not_included: [Moving existing blocks, Uploading attachments, Per-user accounts or OAuth]
+good_for: Giving an MCP client access to a Logseq graph
+not_for: Those without Logseq, or wanting a notes app with screens
+data_model: [LogseqChunk, FileState, SyncMeta]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 53, loc: 15133, tokens: 256661}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e '.[vector]' pytest pytest-mock pytest-asyncio responses"]
+build: null
+run: ".venv/bin/mcp-logseq --help"
+test: ".venv/bin/python -m pytest"
+port: null
+open: null
+env_required: [LOGSEQ_API_TOKEN, PIP_USER]
+config_files:
+  - {path: mcp-requests.jsonl, purpose: Sample MCP client messages that initialize the server and list its tools.}
+structure:
+  - {path: src/mcp_logseq/__init__.py, role: 'Command line options, logging and startup'}
+  - {path: src/mcp_logseq/server.py, role: 'MCP server, tool registration and dispatch'}
+  - {path: src/mcp_logseq/tools, role: 'Tool handlers for pages, blocks, search, namespaces'}
+  - {path: src/mcp_logseq/logseq.py, role: Client for the Logseq HTTP API}
+  - {path: src/mcp_logseq/parser.py, role: Markdown to Logseq block parser}
+  - {path: src/mcp_logseq/access.py, role: Tag and namespace access rules}
+  - {path: src/mcp_logseq/vector, role: 'Chunking, embeddings, index and sync'}
+  - {path: src/mcp_logseq/transport, role: HTTP transport and bearer token check}
+  - {path: tests, role: Unit and integration tests}
+customize:
+  - {what: Which tools are registered or blocked in read-only, where: src/mcp_logseq/server.py}
+  - {what: Page tool descriptions and behavior, where: src/mcp_logseq/tools/pages.py}
+  - {what: Calls made to Logseq, where: src/mcp_logseq/logseq.py}
+  - {what: Connection settings and timeouts, where: src/mcp_logseq/settings.py}
+  - {what: Access and write restriction rules, where: src/mcp_logseq/access.py}
+  - {what: Embedding provider implementations and selection, where: src/mcp_logseq/vector/embedder.py}
+  - {what: Markdown conversion rules, where: src/mcp_logseq/parser.py}
+  - {what: Dependencies and command entry points, where: pyproject.toml}
+known_issues: [Needs Logseq running with its HTTP API server on, 'Vector search needs a JSON file named by LOGSEQ_CONFIG_FILE, with vector.enabled and logseq_graph_path', "3 dependencies have critical advisories"]
+source: https://github.com/ergut/mcp-logseq
+commit: "0769877448a2be921c280689f7cf57694ed6b0a0"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e5bab0d063624685f32cb8be3c9a791c94546569bf76eedc7958232093dc993a}
+copyright: Copyright (c) 2026 Salih Ergüt
+stars: 354
+last_upstream_commit: "2026-09-27"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

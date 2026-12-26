@@ -1,0 +1,74 @@
+schema_version: 1
+id: immodded--hotelhub
+name: HotelHub
+description: Records rooms, guests and reservations for hotel front-desk staff.
+category: hotel-rental
+keywords: [hotel, guesthouse, hostel, front desk, room booking, reservations, lodging]
+stack: [python, django, sqlite]
+app_type: web
+features:
+  - text: Add rooms with number, type and nightly price
+    evidence: [room/views.py]
+  - text: Show each room as booked or available now
+    evidence: [room/models.py]
+  - text: Add, list and view guests with government ID
+    evidence: [guest/views.py]
+  - text: Book rooms for guests, rejecting overlapping dates
+    evidence: [main/views.py]
+  - text: Dashboard with room, guest and reservation totals
+    evidence: [main/views.py]
+  - text: Password login and profile editing
+    evidence: [hotelmanagement/urls.py, accounts/views.py]
+  - text: Edit and delete records in the admin site
+    evidence: [room/admin.py, main/admin.py]
+not_included: [Online payments or invoices, Check-in and check-out actions, Booking pages for guests, Guest search, Room maintenance status]
+good_for: A simple base for staff of a small hotel or guesthouse to record bookings.
+not_for: Public booking sites or billing and accounting.
+data_model: [Room, Guest, Reservation, User]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 47, loc: 1021, tokens: 13343}
+requires: [python 3.12]
+setup: [pip install -r requirements.txt, python manage.py makemigrations, python manage.py migrate]
+build: null
+run: python manage.py runserver 0.0.0.0:8000
+test: python manage.py test
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: main/views.py, role: 'Dashboard, reservation form and views, overlap check'}
+  - {path: main/models.py, role: Reservation model}
+  - {path: room/models.py, role: Room model and booked-now rule}
+  - {path: room/views.py, role: 'Room create, list and detail views'}
+  - {path: guest, role: 'Guest model, views and templates'}
+  - {path: accounts, role: 'Profile, password change and login template'}
+  - {path: main/templates/base.html, role: 'Layout, menu and pagination'}
+  - {path: room/templates/form.html, role: Shared create and update form}
+  - {path: hotelmanagement/settings.py, role: Django settings and SQLite database}
+customize:
+  - {what: 'Header name, menu and footer', where: main/templates/base.html}
+  - {what: Colours and styling, where: main/static/styles.css}
+  - {what: 'Database, time zone and secret key', where: hotelmanagement/settings.py}
+  - {what: Room fields, where: room/models.py}
+  - {what: Guest fields, where: guest/models.py}
+  - {what: Booking rules and reservation form, where: main/views.py}
+  - {what: Currency symbol for room price, where: room/templates/room_detail.html}
+  - {what: About page and contact email, where: main/templates/modd.html}
+known_issues: [Updating a reservation fails if its new dates overlap its old ones in the same room, Check-out before check-in is accepted, 'Password change ends in an error: no ''index'' URL', Room filter on reservations crashes for non-numeric room numbers, Secret key is hardcoded and DEBUG is on, No sign-up; create the first user with createsuperuser, Dashboard totals show without login]
+source: https://github.com/immodded/hotelhub
+commit: "61c5665937bd2d12abd54112e36db45c64b0d7c5"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "122b2d44da451d91c512f48e4e172d144e6b15e1c34fb1057c65883d3a9da65f"}
+copyright: Copyright (c) 2023 immodded
+stars: 22
+last_upstream_commit: "2025-12-01"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

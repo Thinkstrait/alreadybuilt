@@ -1,0 +1,70 @@
+schema_version: 1
+id: ani-in--multi-agent-customer-support
+name: Music Store Assistant
+description: Chat assistant for music store customers' catalog and invoice questions.
+category: chatbot-rag
+keywords: [music store, chatbot, customer support, invoices, songs, albums]
+stack: [python, langgraph, gradio, sqlite]
+app_type: web
+features:
+  - text: Chat page with response time and a new conversation button
+    evidence: [src/ui/app.py]
+  - text: Supervisor agent routes questions to a catalog agent or an invoice agent
+    evidence: [src/agents/graph.py]
+  - text: Identifies customers by ID, email or phone number
+    evidence: [src/agents/nodes.py]
+  - text: Searches albums and tracks by artist, genre or song title
+    evidence: [src/tools/music_catalog.py]
+  - text: Looks up a customer's invoices, purchased tracks and support rep
+    evidence: [src/tools/invoice.py]
+  - text: Remembers stated music likes per customer until restart
+    evidence: [src/agents/nodes.py]
+not_included: [Password or one-time code check, 'Buying, cart or payments', Refunds or account changes, Handoff to a human agent, Chat history kept after restart]
+good_for: A starting point for a support chatbot over a store database.
+not_for: Real customer data without adding proper sign-in.
+data_model: [Customer, Invoice, InvoiceLine, Track, Album, Artist, Genre, Employee, UserProfile]
+auth: [other]
+external_services: [OpenAI-compatible LLM API]
+backing_services: []
+ui_languages: [en]
+size: {files: 17, loc: 1349, tokens: 22262}
+requires: [python 3.12]
+setup: [pip install -r requirements.txt "gradio<6" pytest, 'python -c "from urllib.request import*;urlretrieve(''https://raw.githubusercontent.com/lerocha/chinook-database/master/ChinookDatabase/DataSources/Chinook_Sqlite.sql'',''Chinook_Sqlite.sql'')"']
+build: null
+run: python app.py
+test: python -m pytest tests/
+port: 7860
+open: /
+env_required: [OPENAI_API_KEY, GRADIO_ANALYTICS_ENABLED]
+config_files: []
+structure:
+  - {path: app.py, role: Entry point that launches the web app}
+  - {path: src/ui/app.py, role: Gradio chat interface and graph streaming}
+  - {path: src/agents/graph.py, role: 'Builds the agents, supervisor and main graph'}
+  - {path: src/agents/nodes.py, role: Identification and preference memory steps}
+  - {path: src/agents/prompts.py, role: System prompts for the agents}
+  - {path: src/tools, role: SQL tools for catalog and invoices}
+  - {path: src/db/database.py, role: Loads the Chinook sample data into SQLite in memory}
+  - {path: tests, role: Tests for database helpers and tools}
+customize:
+  - {what: App title and welcome text, where: src/config.py}
+  - {what: 'Agent behavior, routing and refusal wording', where: src/agents/prompts.py}
+  - {what: Colors and layout styles, where: src/ui/styles.py}
+  - {what: 'Chat placeholder, avatar, theme and footer', where: src/ui/app.py}
+  - {what: Database source and loading, where: src/db/database.py}
+  - {what: How customers are identified, where: src/agents/nodes.py}
+  - {what: 'API key, endpoint and model, set in a copy of this file', where: ".env.example"}
+known_issues: ['A customer ID, email or phone alone opens that customer''s invoices.', Invoice tools trust the customer ID that the model passes., Catalog tools cannot be reached until the user is identified., The status line never shows data sources., First start downloads Chinook data from the internet., pillow has 4 critical advisories.]
+source: https://github.com/ANI-IN/Multi-Agent-Customer-Support
+commit: a85f7a35783691c124a9506ddbc20cef04fe84b1
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1f36f03c44f934e991a912a56f400565dce9d74200501c1fb7a7018fc643547b"}
+copyright: Copyright (c) 2026 Animesh Kumar
+stars: 28
+last_upstream_commit: "2026-05-23"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 6, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

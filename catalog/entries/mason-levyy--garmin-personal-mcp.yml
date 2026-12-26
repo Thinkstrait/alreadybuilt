@@ -1,0 +1,77 @@
+schema_version: 1
+id: mason-levyy--garmin-personal-mcp
+name: Garmin Personal MCP
+description: Lets AI assistants read your own Garmin Connect health and workout data.
+category: health-tracking
+keywords: [garmin, smartwatch, sleep, running, workouts, fitness, ai assistant, recovery]
+stack: [python, mcp, docker]
+app_type: cli
+features:
+  - text: One-day health overview
+    evidence: [src/garmin_personal_mcp/day.py]
+  - text: Step, stress and hydration trends by date range
+    evidence: [src/garmin_personal_mcp/daily_summary.py]
+  - text: Sleep and HRV by night or range
+    evidence: [src/garmin_personal_mcp/sleep.py, src/garmin_personal_mcp/hrv.py]
+  - text: Heart rate, SpO2 and Body Battery
+    evidence: [src/garmin_personal_mcp/wellness.py]
+  - text: Weight and food log
+    evidence: [src/garmin_personal_mcp/weight.py, src/garmin_personal_mcp/nutrition.py]
+  - text: Activity search and detail
+    evidence: [src/garmin_personal_mcp/activities.py]
+  - text: Lap data from activity files
+    evidence: [src/garmin_personal_mcp/laps.py]
+  - text: Time in zones, best efforts, decoupling
+    evidence: [src/garmin_personal_mcp/analysis.py]
+  - text: VO2 max, fitness age, menstrual cycle
+    evidence: [src/garmin_personal_mcp/profile.py, src/garmin_personal_mcp/womens_health.py]
+  - text: Serves over stdio or HTTP
+    evidence: [src/garmin_personal_mcp/cli.py]
+not_included: [Changing data in Garmin, Web interface or charts, Local database of history, Multiple user accounts]
+good_for: Garmin owners who ask an AI client about their sleep, recovery and workouts
+not_for: Those wanting a dashboard, or data from other wearables
+data_model: []
+auth: [none]
+external_services: [Garmin Connect Personal API]
+backing_services: []
+ui_languages: [en]
+size: {files: 40, loc: 4836, tokens: 72817}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e . 'pytest>=8'"]
+build: null
+run: ".venv/bin/garmin-personal-mcp --help"
+test: ".venv/bin/python -m pytest"
+port: null
+open: null
+env_required: [PIP_USER]
+config_files:
+  - {path: list_tools.py, purpose: A small MCP client that starts the server over stdio and prints the names of its tools.}
+structure:
+  - {path: src/garmin_personal_mcp/server.py, role: MCP tool definitions and instructions}
+  - {path: src/garmin_personal_mcp/cli.py, role: Command line entry point and HTTP settings}
+  - {path: src/garmin_personal_mcp/garmin_client.py, role: 'API key, token exchange and retry'}
+  - {path: src/garmin_personal_mcp/garmin_api.py, role: Query building and date range splitting}
+  - {path: src/garmin_personal_mcp/analysis.py, role: Activity analysis from FIT files}
+  - {path: src/garmin_personal_mcp/fit.py, role: FIT file decoder}
+  - {path: tests, role: Pytest suite}
+  - {path: Dockerfile, role: Container image}
+customize:
+  - {what: 'Server name, tool descriptions and AI instructions', where: src/garmin_personal_mcp/server.py}
+  - {what: 'Default HTTP host, port and allowed hosts', where: src/garmin_personal_mcp/cli.py}
+  - {what: Best effort durations and distances, where: src/garmin_personal_mcp/efforts.py}
+  - {what: Lap fields and sport names, where: src/garmin_personal_mcp/laps.py}
+  - {what: 'Package name, version and dependencies', where: pyproject.toml}
+known_issues: [HTTP mode has no authentication, 'Needs internet access and a Garmin Personal API key, which can expire']
+source: https://github.com/Mason-Levyy/garmin-personal-mcp
+commit: b5d6c2aa6347c99cb48ce4aee36ee0beac3c6b8e
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "91da3e97563da97b45d2c834146ad7c8d8138a9487007a4056261751ac8222ba"}
+copyright: Copyright (c) 2026 Mason Levy
+stars: 103
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

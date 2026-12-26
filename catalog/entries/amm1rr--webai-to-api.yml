@@ -1,0 +1,75 @@
+schema_version: 1
+id: amm1rr--webai-to-api
+name: WebAI-to-API
+description: Local server that offers Google Gemini through an OpenAI-style API for developers.
+category: developer-tool
+keywords: [gemini, ai proxy, chatbot api, llm, openai compatible, google ai, self-hosted ai]
+stack: [python, fastapi, playwright, sqlite]
+app_type: api
+features:
+  - text: OpenAI-style chat completions with streaming
+    evidence: [src/app/endpoints/chat.py]
+  - text: Stateless chat with one function tool call per reply
+    evidence: [src/app/services/providers/gemini/stateless_chat.py]
+  - text: Gemini through web cookies or a Playwright browser
+    evidence: [src/app/services/providers/gemini/provider.py]
+  - text: Dashboard with status, models, playground and chats
+    evidence: [src/app/endpoints/ui.py]
+  - text: Stores conversation state in SQLite for follow-ups
+    evidence: [src/app/services/providers/sqlite_repository.py]
+  - text: File attachments for Gemini WebAPI
+    evidence: [src/app/services/multimodal.py]
+  - text: Routes atlas/ models to Atlas Cloud
+    evidence: [src/app/services/providers/atlas/provider.py]
+  - text: Google Generative AI style endpoint
+    evidence: [src/app/endpoints/google_generative.py]
+not_included: [API keys or login for callers, Embeddings endpoint, ChatGPT or Claude web providers]
+good_for: Developers using Gemini from OpenAI-style clients on their own machine
+not_for: Public hosting, or work that needs an official, supported API
+data_model: [ConversationSnapshot]
+auth: [none]
+external_services: [Google Gemini account]
+backing_services: []
+ui_languages: [en]
+size: {files: 169, loc: 43371, tokens: 709490}
+requires: [python 3.12]
+setup: [cp config.conf.example config.conf, cp .env.example .env, python -m venv .venv, ".venv/bin/pip install -r requirements.txt", ".venv/bin/pip install \"pytest<9\" \"pytest-asyncio<0.27\" pytest-mock pytest-timeout"]
+build: null
+run: ".venv/bin/python src/run.py --host 0.0.0.0 --port 6969"
+test: null
+port: 6969
+open: /ui
+env_required: [PYTHONPATH, PIP_USER]
+config_files: []
+structure:
+  - {path: src/run.py, role: Server start script}
+  - {path: src/app/main.py, role: 'FastAPI app, middleware and routers'}
+  - {path: src/app/endpoints, role: API routes and dashboard handlers}
+  - {path: src/app/services/providers, role: 'Gemini and Atlas providers, SQLite store'}
+  - {path: src/app/services/browser, role: Playwright browser runtime and auth}
+  - {path: src/app/services/factory.py, role: Picks the provider for a request}
+  - {path: src/app/templates/ui, role: Dashboard HTML templates}
+  - {path: verify_login.py, role: Interactive browser login script}
+  - {path: tests, role: Test suite}
+customize:
+  - {what: 'Backend, model, cookies, proxy (in config.conf copy)', where: config.conf.example}
+  - {what: Atlas API key (in .env copy), where: ".env.example"}
+  - {what: Register a new provider, where: src/app/services/factory.py}
+  - {what: Dashboard name and page layout, where: src/app/templates/ui/base.html}
+  - {what: Dashboard styles, where: src/app/static/ui/css/dashboard.css}
+  - {what: CORS and middleware, where: src/app/main.py}
+  - {what: Request fields and validation, where: src/app/schemas/request.py}
+known_issues: [No caller authentication; CORS allows any origin, Legacy /gemini and /gemini-chat pass caller-given server file paths to Gemini, 'Uses unofficial access to Gemini''s web app, which may change or be blocked', "2 packages have critical vulnerabilities"]
+source: https://github.com/Amm1rr/WebAI-to-API
+commit: "971f4cca753a3c0b517f9f538cf7da5e584ba267"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: de29b9a1b13e512c470b678653c4060302c4e6ab848057ec821c7ed67f1ced2a}
+copyright: Copyright (c) 2026 Mohammad
+stars: 1426
+last_upstream_commit: "2026-11-01"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

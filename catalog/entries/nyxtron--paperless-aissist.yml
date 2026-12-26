@@ -1,0 +1,71 @@
+schema_version: 1
+id: nyxtron--paperless-aissist
+name: Paperless-AIssist
+description: Uses AI to title, classify, tag and OCR documents for Paperless-ngx users.
+category: document-management
+keywords: [scanned documents, paperwork, invoices, ocr, auto tagging, filing]
+stack: [python, fastapi, react, typescript, sqlite]
+app_type: web
+features:
+  - text: Sets title, correspondent, type, tags and date
+    evidence: [backend/app/services/processor.py]
+  - text: Extracts custom fields
+    evidence: [backend/app/services/steps/fields_step.py]
+  - text: Vision OCR and OCR correction
+    evidence: [backend/app/services/steps/ocr_step.py]
+  - text: Manual or scheduled runs on tagged files
+    evidence: [backend/app/services/scheduler.py]
+  - text: Optional review tag for unsure picks
+    evidence: [backend/app/services/decision/service.py]
+  - text: Processing stats and logs
+    evidence: [backend/app/routers/stats.py]
+  - text: REST automation API and MCP server
+    evidence: [backend/app/routers/automation.py, backend/app/mcp/server.py]
+not_included: [Own document upload and storage, User roles or permissions, Notifications, Embedding-based search]
+good_for: Paperless-ngx users wanting AI metadata with local or hosted models
+not_for: Use as a standalone document archive without Paperless-ngx
+data_model: [Config, Prompt, ProcessingLog]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, de]
+size: {files: 202, loc: 30622, tokens: 501103}
+requires: [python 3.11, node 22]
+setup: [python -m venv .venv, ".venv/bin/pip install -r backend/requirements.txt", mkdir -p backend/data, cd frontend && npm install]
+build: null
+run: (cd backend && ../.venv/bin/uvicorn app.main:app --port 8000) & cd frontend && npm run dev -- --host 0.0.0.0 --port 5173
+test: cd backend && ../.venv/bin/python -m pytest -q
+port: 5173
+open: /
+env_required: [DATA_DIR, PIP_USER]
+config_files: []
+structure:
+  - {path: backend/app/main.py, role: 'API startup, routers and default prompt loading'}
+  - {path: backend/app/routers, role: HTTP endpoints}
+  - {path: backend/app/services/processor.py, role: Processing pipeline}
+  - {path: backend/app/services/steps, role: One module per processing step}
+  - {path: backend/app/services/llm_handler.py, role: Calls to model providers}
+  - {path: backend/app/services/paperless.py, role: Paperless-ngx API client}
+  - {path: backend/app/models.py, role: Database tables}
+  - {path: backend/alembic/versions, role: Database migrations}
+  - {path: frontend/src/components, role: 'Dashboard, queue, settings and prompt UI'}
+customize:
+  - {what: Default prompts, where: examples/prompts}
+  - {what: UI texts and languages, where: frontend/src/locales}
+  - {what: Chat system prompt, where: backend/app/routers/documents.py}
+  - {what: Model provider handling, where: backend/app/services/llm_handler.py}
+  - {what: Login and token rules, where: backend/app/auth.py}
+known_issues: ['Needs a Paperless-ngx server and token, plus a model server or API key', Login is off by default; it checks Paperless accounts, 'No roles: a logged-in user can change settings', API keys are stored unencrypted, PyMuPDF dependency is AGPL or commercial]
+source: https://github.com/nyxtron/paperless-aissist
+commit: "81cb454bb234b9250b06203615275ebc86be50f7"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "992718f53d9e02c90401a6d1a0bb124030e09e36adb9b849f9284c2871582cc6"}
+copyright: Copyright (c) 2024 Paperless-AIssist
+stars: 86
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
