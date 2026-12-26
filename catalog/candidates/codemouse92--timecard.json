@@ -1,0 +1,120 @@
+{
+ "category": "time-tracking",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "codemouse92--timecard",
+  "backing_services": [],
+  "size": {
+   "files": 22,
+   "loc": 2132,
+   "tokens": 29699
+  },
+  "requires": [
+   "python 3.12",
+   "apt libdbus-1-3 libegl1 libfontconfig1",
+   "apt libgl1 libxcb-cursor0 libxcb-icccm4",
+   "apt libxcb-image0 libxcb-keysyms1",
+   "apt libxcb-randr0 libxcb-render-util0",
+   "apt libxcb-shape0 libxcb-xinerama0",
+   "apt libxcb-xkb1 libxkbcommon-x11-0",
+   "apt libxkbcommon0"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e ."
+  ],
+  "build": null,
+  "run": ".venv/bin/Timecard-App",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/CodeMouse92/Timecard",
+  "commit": "2078585c3b52b3fb8d0ae5c7b811cbcbfe990bf8",
+  "main_language": "python",
+  "license": "BSD-3-Clause",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f4f92000a24f797c7d797e50ade268a959f3b96eb77d451f82a8043ca0445141"
+   }
+  ],
+  "copyright": "Copyright (c) 2019, Jason C. McDonald",
+  "stars": 30,
+  "last_upstream_commit": "2026-06-22",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Timecard is a complete Qt desktop time tracker that runs locally without accounts or special hardware.",
+  "category": "time-tracking",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "libgl1",
+   "libegl1",
+   "libxkbcommon0",
+   "libxkbcommon-x11-0",
+   "libxcb-cursor0",
+   "libxcb-icccm4",
+   "libxcb-image0",
+   "libxcb-keysyms1",
+   "libxcb-randr0",
+   "libxcb-render-util0",
+   "libxcb-shape0",
+   "libxcb-xinerama0",
+   "libxcb-xkb1",
+   "libdbus-1-3",
+   "libfontconfig1"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e ."
+  ],
+  "build": null,
+  "run": ".venv/bin/Timecard-App",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"Timecard\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 22065,
+  "output": 2385,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06798
+ }
+}

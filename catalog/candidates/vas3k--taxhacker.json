@@ -1,0 +1,132 @@
+{
+ "category": "accounting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "vas3k--taxhacker",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 257,
+   "loc": 20198,
+   "tokens": 280008
+  },
+  "requires": [
+   "node 26",
+   "apt ghostscript graphicsmagick"
+  ],
+  "setup": [
+   "npm ci",
+   "npx prisma generate",
+   "npx prisma migrate deploy"
+  ],
+  "build": "npm run build",
+  "run": "npm run start -- -p 7331",
+  "test": "npm test",
+  "port": 7331,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "UPLOAD_PATH",
+   "SELF_HOSTED_MODE",
+   "BETTER_AUTH_SECRET"
+  ],
+  "config_files": [],
+  "source": "https://github.com/vas3k/TaxHacker",
+  "commit": "97f8a59af4361b8e772752204617098e17f299e2",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a7c06f0f31517183b4ba8f6ca0ba915e61e7ec342b25e7b2dea47bb6d3970158"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Vasily Zubarev, me@vas3k.ru",
+  "stars": 6958,
+  "last_upstream_commit": "2026-11-21",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted accounting web app that starts with PostgreSQL alone; only the AI features need an LLM API key.",
+  "category": "accounting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:26-bookworm",
+  "packages": [
+   "ghostscript",
+   "graphicsmagick"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "UPLOAD_PATH",
+    "value": "./data/uploads"
+   },
+   {
+    "name": "SELF_HOSTED_MODE",
+    "value": "true"
+   },
+   {
+    "name": "BETTER_AUTH_SECRET",
+    "value": "test-secret-test-secret-test-secret"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npx prisma generate",
+   "npx prisma migrate deploy"
+  ],
+  "build": "npm run build",
+  "run": "npm run start -- -p 7331",
+  "test": "npm test",
+  "example": null,
+  "port": 7331,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:7331",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:7331/self-hosted",
+  "title": "TaxHacker",
+  "elements": 11
+ },
+ "page_text": "TaxHacker: Self-Hosted Edition\n\nWelcome to your own instance of TaxHacker. Let's set up a couple of settings to get started.\n\nLLM provider\nOpenAI\nOpenAI\nGoogle\nMistral\nOpenAI-compatible (Ollama, vLLM, z.ai, etc.)\nDefault Currency\n€\nEUR\n$USD\n€EUR\n£GBP\n₹INR\n$AUD\n$CAD\n$SGD\nFrCHF\nRMMYR\n¥JPY\n¥CNY\n$NZD\n฿THB\nFtHUF\nد.إAED\n$HKD\n$MXN\nRZAR\n₱PHP\nkrSEK\nRpIDR\nR$BRL\n﷼SAR\n₺TRY\nKShKES\n₩KRW\n£EGP\nع.دIQD\nkrNOK\nد.كKWD\n₽RUB\nkrDKK\n₨PKR\n₪ILS\nzłPLN\n﷼QAR\n﷼OMR\n$COP\n$CLP\nNT$TWD\n$ARS\nKčCZK\n₫VND\nد.م.MAD\nد.اJOD\n.د.بBHD\nCFAXOF\n₨LKR\n₴UAH\n₦NGN\nد.تTND\nUShUGX\nleiRON\n৳BDT\nS/PEN\n₾GEL\nFCFAXAF\n$FJD\nBsVEF\nBs.SVES\nBrBYN\nлвUZS\nлвBGN\nد.جDZD\n﷼IRR\nRD$DOP\nkrISK\n₡CRC\n£SYP\nJ$JMD\nل.دLYD\n₵GHS\n₨MUR\nKzAOA\n$UUYU\n؋AFN\nل.لLBP\n₣XPF\nTT$TTD\nTShTZS\nLekALL\n$XCD\nQGTQ\n₨NPR\nBs.BOB\nZ$ZWD\n$BBD\n$CUC\n₭LAK\n$BND\nPBWP\nLHNL\n₲PYG\nBrETB\n$NAD\nKPGK\nج.س.SDG\nMOP$MOP\n$BMD\nC$NIO\nKMBAM\n₸KZT\nB/.PAB\n$GYD\n﷼YER\nArMGA\n$KYD\nMTMZN\nдин.RSD\n₨SCR\n֏AMD\n₼AZN\n$SBD\nLeSLL\nT$TOP\nBZ$BZD\nDGMD\nMKMWK\nFBuBIF\nGHTG\nSSOS\nFGGNF\n₮MNT\nRfMVR\nFCCDF\nDbSTN\nЅМTJS\n₩KPW\nлвKGS\n$LRD\nLLSL\nKMMK\n£GIP\nLM",
+ "attempts": 1,
+ "usage": {
+  "input": 22858,
+  "output": 1260,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05832
+ }
+}

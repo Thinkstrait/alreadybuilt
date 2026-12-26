@@ -1,0 +1,103 @@
+{
+ "category": "newsletter",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "toomore--mailbox",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 31,
+   "loc": 2042,
+   "tokens": 23957
+  },
+  "requires": [
+   "go 1.25",
+   "apt default-mysql-client"
+  ],
+  "setup": [
+   "go mod download",
+   "mysql -h 127.0.0.1 -uapp -papp app < sql/tables.sql"
+  ],
+  "build": "go build -o mailbox .",
+  "run": "./mailbox --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "MAILBOX_DB_DSN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/toomore/mailbox",
+  "commit": "5d18f072bba6d231e2941abe2c4f9b1ad5092a20",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3a4d2a6ff9f868201cbe46a5d5e41e31690cfe8512705e231884418b52574f8e"
+   }
+  ],
+  "copyright": "Copyright © 2017 Toomore Chiang, http://toomore.net/ <toomore0929@gmail.com>",
+  "stars": 26,
+  "last_upstream_commit": "2026-03-27",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "reason": "A complete newsletter CLI and tracking server that needs only MariaDB to start; AWS SES is needed just for actually sending mail.",
+  "is_application": true,
+  "runnable": true,
+  "category": "newsletter",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.25-bookworm",
+  "packages": [
+   "default-mysql-client"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mariadb"
+  ],
+  "env": [
+   {
+    "name": "MAILBOX_DB_DSN",
+    "value": "app:app@tcp(localhost:3306)/app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "mysql -h 127.0.0.1 -uapp -papp app < sql/tables.sql"
+  ],
+  "build": "go build -o mailbox .",
+  "run": "./mailbox --help",
+  "test": null,
+  "example": "./mailbox campaign create && ./mailbox campaign list",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "簡易電子報發送系統，使用 Golang 實作。建立發送 campaign 資訊、匯入訂閱者資訊（群組標記）、簡易發送系統、開信追蹤與連結點擊追蹤。\n\n以 docker container 運行。\n\nUsage:\n  mailbox [flags]\n  mailbox [command]\n\nAvailable Commands:\n  campaign    Campaign operator\n  completion  Generate the autocompletion script for the specified shell\n  help        Help about any command\n  send        Send paper\n  server      Run tiny server for open, click trace\n  user        User info\n\nFlags:\n      --config string   config file (default is $HOME/.mailbox.yaml)\n  -h, --help            help for mailbox\n\nUse \"mailbox [command] --help\" for more information about a command.\n",
+  "example_output": "2026/12/26 08:07:31 id: 74c70fa9, seed: 977f1747\nid|seed|created|updated*\n2026/12/26 08:07:31 [err] sql: Scan error on column index 2, name \"created\": unsupported Scan, storing driver.Value type []uint8 into type *time.Time\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 10489,
+  "output": 702,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.028
+ }
+}

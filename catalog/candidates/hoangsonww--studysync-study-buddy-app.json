@@ -1,0 +1,134 @@
+{
+ "category": "learning-lms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "hoangsonww--studysync-study-buddy-app",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 54,
+   "loc": 12563,
+   "tokens": 137335
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci --prefix backend --replace-registry-host=always",
+   "npm ci --prefix frontend/study-sync-app --replace-registry-host=always"
+  ],
+  "build": null,
+  "run": "npm start --prefix backend & npm run serve --prefix frontend/study-sync-app -- --port 8080",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "MONGO_URI",
+   "JWT_SECRET",
+   "PORT",
+   "VUE_APP_API_URL",
+   "VUE_APP_BACKEND_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/hoangsonww/StudySync-Study-Buddy-App",
+  "commit": "0c1a067385d178d48d70ebe55e83329fa2e83652",
+  "main_language": "vue",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "513a9af3a3abdb291e8171ab3cc7c2aa121c2533ff4daf7892e06df0709fa725"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Son Nguyen",
+  "stars": 30,
+  "last_upstream_commit": "2026-02-07",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 10,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/form-data GHSA-fjxv-7rqg-78g4, npm/mongodb GHSA-qmhq-mh7j-xr7c, npm/mongoose GHSA-m7xq-9374-9rvx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete study app with a Vue frontend and an Express/MongoDB backend that starts without the Spotify, OpenWeather or Gemini keys, which only some features need.",
+  "category": "learning-lms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "MONGO_URI",
+    "value": "mongodb://localhost:27017/studysync"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "PORT",
+    "value": "5000"
+   },
+   {
+    "name": "VUE_APP_API_URL",
+    "value": "http://localhost:5000/api"
+   },
+   {
+    "name": "VUE_APP_BACKEND_URL",
+    "value": "http://localhost:5000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci --prefix backend --replace-registry-host=always",
+   "npm ci --prefix frontend/study-sync-app --replace-registry-host=always"
+  ],
+  "build": null,
+  "run": "npm start --prefix backend & npm run serve --prefix frontend/study-sync-app -- --port 8080",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "StudySync - Your Ultimate Study Partner",
+  "elements": 13
+ },
+ "page_text": "StudySync\nSign In\n\nACADEMIC PERFORMANCE PLATFORM\n\nProfessional Study Operations for\nFoc\n|\n\nPlan workload, track learning velocity, and coordinate focused sessions across your week from one clean workspace designed for discipline and measurable growth.\n\nGo to Workspace\nSign Up for Free\nNo credit card required\nSetup in under 2 minutes\nWorks on desktop and mobile\n\nLive Platform Snapshot\n\nHigh-volume study systems demand clear metrics.\n\nLearners Onboarded\n\n0+\n\nStudy Hours Planned\n\n0+\n\nCourses & Cohorts\n\n0+\n\nWeekly Retention\n\n0.0%\n\nPLATFORM AT A GLANCE\n\nBig Numbers. Clear Outcomes. No Noise.\n\nFrom daily execution to long-term progress, these numbers show what consistent learners can operate at using structured workflows.\n\n0+\n\nFocused Sessions Completed\n\n0+\n\nGoals Delivered On Time\n\n0+\n\nPractice Quizzes Generated\n\n0+\n\nFlashcard Reviews\n\n0+\n\nProductive Minutes This Month\n\n0.0/5\n\nAverage Platform Rating\n\nCORE CAPABILITIES\n\nEverything Required For Serious Study Cycles\n\nEach module is built to s",
+ "attempts": 2,
+ "usage": {
+  "input": 34999,
+  "output": 2509,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09509
+ }
+}

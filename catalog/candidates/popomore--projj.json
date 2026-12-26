@@ -1,0 +1,87 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "popomore--projj",
+  "backing_services": [],
+  "size": {
+   "files": 17,
+   "loc": 2962,
+   "tokens": 38658
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch"
+  ],
+  "build": "cargo build --release",
+  "run": "cargo run --release -- --help",
+  "test": "cargo test",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/popomore/projj",
+  "commit": "1083f8a45206df20d5f437b45275aa7fd7074f2b",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "eeab8fc70367e448704b4e77091675549166934c116f668c9c69f48dcf277a79"
+   }
+  ],
+  "copyright": "Copyright (c) 2017-present popomore",
+  "stars": 284,
+  "last_upstream_commit": "2026-04-09",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Projj is a complete Rust command-line tool for managing git repositories, and it needs only Cargo and git, with no accounts or external services.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch"
+  ],
+  "build": "cargo build --release",
+  "run": "cargo run --release -- --help",
+  "test": "cargo test",
+  "example": "cargo run --release -- shell-setup bash",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "warning: `package.homepage` is redundant with `package.repository`\n --> Cargo.toml:8:12\n  |\n7 | repository = \"https://github.com/popomore/projj\"\n  |              -----------------------------------\n8 | homepage = \"https://github.com/popomore/projj\"\n  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  |\n  = note: `cargo::redundant_homepage` is set to `warn` by default\nhelp: consider removing `package.homepage`\nwarning: `projj` (manifest) generated 1 warning\nwarning: unused dependency `walkdir`\n  --> Cargo.toml:23:1\n   |\n23 | walkdir = \"2\"\n   | ^^^^^^^^^^^^^\n   |\n   = note: `cargo::unused_dependencies` is set to `warn` by default\nhelp: consider removing the dependency on `walkdir`\nwarning: `projj` (manifest) generated 1 warning\n    Finished `release` profile [optimized] target(s) in 0.04s\n     Running `target/release/projj --help`\nManage git repositories with directory conventions\n\nUsage: projj <COMMAND>\n\nCommands:\n  init    Initialize configuration\n  add     Add repository\n  find    Find repository\n  remove  Remove repository\n  run     Run script in repository\n  list    List all repositories\n  help    Print this message or the help of the given subcommand(s)\n\nOptions:\n  -h, --help     Print help\n  -V, --version  Print version\n",
+  "example_output": "                  ;;\n            esac\n            COMPREPLY=( $(compgen -W \"${opts}\" -- \"${cur}\") )\n            return 0\n            ;;\n        projj__list)\n            opts=\"-h --raw --help\"\n            if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then\n                COMPREPLY=( $(compgen -W \"${opts}\" -- \"${cur}\") )\n                return 0\n            fi\n            case \"${prev}\" in\n                *)\n                    COMPREPLY=()\n                    ;;\n            esac\n            COMPREPLY=( $(compgen -W \"${opts}\" -- \"${cur}\") )\n            return 0\n            ;;\n        projj__remove)\n            opts=\"-h --help <KEYWORD>\"\n            if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then\n                COMPREPLY=( $(compgen -W \"${opts}\" -- \"${cur}\") )\n                return 0\n            fi\n            case \"${prev}\" in\n                *)\n                    COMPREPLY=()\n                    ;;\n            esac\n            COMPREPLY=( $(compgen -W \"${opts}\" -- \"${cur}\") )\n            return 0\n            ;;\n        projj__run)\n            opts=\"-h --all --match --help <SCRIPT> [ARGS]...\"\n            if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then\n                COMPREPLY=( $(compgen -W \"${opts}\" -- \"${cur}\") )\n                return 0\n            fi\n            case \"${prev}\" in\n                --match)\n                    COMPREPLY=($(compgen -f \"${cur}\"))\n                    return 0\n                    ;;\n                *)\n                    COMPREPLY=()\n                    ;;\n            esac\n            COMPREPLY=( $(compgen -W \"${opts}\" -- \"${cur}\") )\n            return 0\n            ;;\n        projj__shell__setup)\n            opts=\"-h --help bash elvish fish powershell zsh\"\n            if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then\n                COMPREPLY=( $(compgen -W \"${opts}\" -- \"${cur}\") )\n                return 0\n            fi\n            case \"${prev}\" in\n                *)\n                    COMPREPLY=()\n                    ;;\n            esac\n            COMPREPLY=( $(compgen -W \"${opts}\" -- \"${cur}\") )\n            return 0\n            ;;\n    esac\n}\n\nif [[ \"${BASH_VERSINFO[0]}\" -eq 4 && \"${BASH_VERSINFO[1]}\" -ge 4 || \"${BASH_VERSINFO[0]}\" -gt 4 ]]; then\n    complete -F _projj -o nosort -o bashdefault -o default projj\nelse\n    complete -F _projj -o bashdefault -o default projj\nfi\n\n# projj: quick navigation\np() {\n  local dir\n  dir=$(projj find \"$@\")\n  [ -n \"$dir\" ] && cd \"$dir\"\n}\n\n# projj run: complete task names (first arg only)\n_projj_run_complete() {\n  [[ $COMP_CWORD -ne 2 ]] && return\n  local tasks=\"\"\n  local config=\"$HOME/.projj/config.toml\"\n  if [[ -f \"$config\" ]]; then\n    tasks+=\"$(sed -n '/^\\[tasks\\]/,/^\\[/{ /^[a-zA-Z_-]* *=/s/ *=.*//p }' \"$config\" 2>/dev/null)\"\n  fi\n  local tasks_dir=\"$HOME/.projj/tasks\"\n  if [[ -d \"$tasks_dir\" ]]; then\n    tasks+=\" $(ls \"$tasks_dir\" 2>/dev/null)\"\n  fi\n  COMPREPLY=($(compgen -W \"$tasks\" -- \"${COMP_WORDS[COMP_CWORD]}\"))\n}\ncomplete -F _projj_run_complete projj run\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 13671,
+  "output": 1362,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04096
+ }
+}

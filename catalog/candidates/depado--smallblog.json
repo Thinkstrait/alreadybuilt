@@ -1,0 +1,122 @@
+{
+ "category": "blog-cms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "depado--smallblog",
+  "backing_services": [],
+  "size": {
+   "files": 24,
+   "loc": 1691,
+   "tokens": 16636
+  },
+  "requires": [
+   "go 1.27"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o smallblog",
+  "run": "./smallblog serve",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "conf.yml",
+    "purpose": "Blog settings with a global author, which the RSS feed needs at startup."
+   },
+   {
+    "path": "pages/hello-world.md",
+    "purpose": "Sample article so the blog has content to show."
+   }
+  ],
+  "source": "https://github.com/depado/smallblog",
+  "commit": "5eb3001e057005a966299dc0703c98f0047a2f64",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "7d2b1ade313766592433592819fa7d1c9c928f2bc6eeddde62682206548f8d3d"
+   }
+  ],
+  "copyright": "Copyright (c) 2016 Paul Lhussiez",
+  "stars": 45,
+  "last_upstream_commit": "2026-12-18",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "assets/fa/LICENSE.txt is under CC-BY-4.0",
+  "assets/fa/LICENSE.txt is under OFL-1.1",
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted Markdown blog server that runs from flat files without any external account or service.",
+  "category": "blog-cms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "conf.yml",
+    "content": "blog:\n  title: My Blog\n  description: A simple blog powered by Smallblog\n  pages: pages/\n  author:\n    name: Test Author\n    github: test\n    twitter: test\n    site: example.com\n",
+    "purpose": "Blog settings with a global author, which the RSS feed needs at startup."
+   },
+   {
+    "path": "pages/hello-world.md",
+    "content": "title: \"Hello World\"\ndescription: \"A first article.\"\nslug: hello-world\nauthor:\n  name: Test Author\ntags: [hello]\ndate: \"2026-01-01 12:00:00\"\n\n# Hello\n\nThis is a sample article written in **Markdown**.\n",
+    "purpose": "Sample article so the blog has content to show."
+   }
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o smallblog",
+  "run": "./smallblog serve",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Home",
+  "elements": 5
+ },
+ "page_text": " \nMy Blog\nA simple blog powered by Smallblog\nTest Author\n  \n\nHello World\n\n 2026/01/01 12:00\n\nA first article.\n\nhello",
+ "attempts": 2,
+ "usage": {
+  "input": 25508,
+  "output": 2261,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07363
+ }
+}

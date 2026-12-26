@@ -1,0 +1,129 @@
+{
+ "category": "notes",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "athlon1600--notepad",
+  "backing_services": [],
+  "size": {
+   "files": 28,
+   "loc": 1260,
+   "tokens": 14748
+  },
+  "requires": [
+   "node 24",
+   "apt chromium"
+  ],
+  "setup": [
+   "mkdir -p local",
+   "cp -r package.json backend frontend local",
+   "npm install --prefix local/backend",
+   "npm install --prefix local/frontend"
+  ],
+  "build": "npm run build --prefix local",
+  "run": "npm start --prefix local",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "PUPPETEER_SKIP_DOWNLOAD",
+   "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD",
+   "PUPPETEER_EXECUTABLE_PATH",
+   "CHROMIUM_FLAGS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Athlon1600/notepad",
+  "commit": "c55c8630343274792edb7005e925dcf9a27c86c4",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "90243e40db019f033e15c0b1d22c22b1e067da86447382f11d0b9281ca32b9cc"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 Athlon1600",
+  "stars": 178,
+  "last_upstream_commit": "2026-04-12",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 5,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/immutable GHSA-wf6x-7x77-mvgw, npm/minimist GHSA-xvch-5gv4-984h, npm/proxy-addr GHSA-jqcg-44mw-7w3h, npm/sha.js GHSA-95m3-7q98-8xr5"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete encrypted web notepad (Express backend and Vue frontend) that stores notes in local files and needs no external services.",
+  "category": "notes",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [
+   "chromium"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PUPPETEER_SKIP_DOWNLOAD",
+    "value": "true"
+   },
+   {
+    "name": "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD",
+    "value": "true"
+   },
+   {
+    "name": "PUPPETEER_EXECUTABLE_PATH",
+    "value": "/usr/bin/chromium"
+   },
+   {
+    "name": "CHROMIUM_FLAGS",
+    "value": "--no-sandbox"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "mkdir -p local",
+   "cp -r package.json backend frontend local",
+   "npm install --prefix local/backend",
+   "npm install --prefix local/frontend"
+  ],
+  "build": "npm run build --prefix local",
+  "run": "npm start --prefix local",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Online Notepad - store your notes securely online",
+  "elements": 5
+ },
+ "page_text": "📃notepad.mx\nStore your notes securely online\nGitHub Repo\n🔑 Login with a unique passphrase\nCan be as short as you want, but in order to make it harder for others to guess (or brute-force), make it at least 4 words.\n\nCharacters: 0 Words: 0 Entropy: 0 bits\n\nA simple web-based application for people to write and store notes securely online. Can be accessed from any device anywhere in the world. Built to be as a more portable, more secure alternative to Simplenote and Evernote.\n\nFeatures\n🔑 Uses passphrase as your universal login - no accounts to create, no emails to verify. Pick some hard to guess combination of words, and that is your one and only login.\n🔐 Fully encrypted - your notes are encrypted client-side before being sent and stored on the server. No one (not even the authorities) will be able to decrypt or view the contents of your notes, unless they can guess your passphrase.\n💻 Open source - see how this all works, and deploy your own version of this application on your own servers",
+ "attempts": 2,
+ "usage": {
+  "input": 19264,
+  "output": 3758,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07611
+ }
+}

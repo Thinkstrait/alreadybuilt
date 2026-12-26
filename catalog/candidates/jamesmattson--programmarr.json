@@ -1,0 +1,111 @@
+{
+ "category": "media-library",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "jamesmattson--programmarr",
+  "backing_services": [],
+  "size": {
+   "files": 87,
+   "loc": 20389,
+   "tokens": 372404
+  },
+  "requires": [
+   "python 3.11",
+   "node 20"
+  ],
+  "setup": [
+   "pip install -r backend/requirements-dev.txt",
+   "cd frontend && npm install"
+  ],
+  "build": "cd frontend && npm run build",
+  "run": "python -m uvicorn main:app --app-dir backend --host 0.0.0.0 --port 7979",
+  "test": "python -m pytest",
+  "port": 7979,
+  "open": "/",
+  "env_required": [
+   "PROGRAMMARR_DATA",
+   "PROGRAMMARR_SCRIPTS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/jamesmattson/programmarr",
+  "commit": "7c22ef397e9f71795c7fe005343b37cd60a5cb75",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "aa2dad1f77c886fe6ba28c9cb36ef210f387f796616be371c2d23ce2be14ebc7"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 James Mattson",
+  "stars": 38,
+  "last_upstream_commit": "2026-12-07",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted web app whose UI and onboarding wizard start without Plex or Tunarr, which only the channel features need.",
+  "category": "media-library",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "20",
+  "services": [],
+  "env": [
+   {
+    "name": "PROGRAMMARR_DATA",
+    "value": "data"
+   },
+   {
+    "name": "PROGRAMMARR_SCRIPTS",
+    "value": "."
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -r backend/requirements-dev.txt",
+   "cd frontend && npm install"
+  ],
+  "build": "cd frontend && npm run build",
+  "run": "python -m uvicorn main:app --app-dir backend --host 0.0.0.0 --port 7979",
+  "test": "python -m pytest",
+  "example": null,
+  "port": 7979,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:7979",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:7979/",
+  "title": "Programmarr",
+  "elements": 17
+ },
+ "page_text": "Programmarr\n\nLet's get you set up\n\nSecurity\nConnect\nChannels\n\nCreate login credentials\n\nProtects the UI with HTTP Basic Auth. Skip this if you're on a trusted home network.\n\nUsername\nPassword\nConfirm password\nSkip — no auth\nNext",
+ "attempts": 2,
+ "usage": {
+  "input": 28801,
+  "output": 2559,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0832
+ }
+}

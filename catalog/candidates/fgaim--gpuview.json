@@ -1,0 +1,107 @@
+{
+ "category": "analytics-dashboard",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "fgaim--gpuview",
+  "backing_services": [],
+  "size": {
+   "files": 9,
+   "loc": 589,
+   "tokens": 8422
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install -r requirements.txt",
+   "pip install -e ."
+  ],
+  "build": null,
+  "run": "python -m gpuview run --demo --port 9988",
+  "test": "python -m pytest gpuview/test_gpuview.py",
+  "port": 9988,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/fgaim/gpuview",
+  "commit": "2817f6941f1de79ca762f265496675c270182300",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "335ab04baa534808d3d60f7887024aa61e86265d063527237e9a79a61b73b7ff"
+   }
+  ],
+  "copyright": "Copyright (c) 2018 Fitsum Gaim <fitsum@geezlab.com>",
+  "stars": 220,
+  "last_upstream_commit": "2025-10-30",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net, cdn.datatables.net, cdnjs.cloudflare.com, code.jquery.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete GPU monitoring web dashboard, and its documented --demo mode runs with synthetic data without a GPU.",
+  "category": "analytics-dashboard",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt",
+   "pip install -e ."
+  ],
+  "build": null,
+  "run": "python -m gpuview run --demo --port 9988",
+  "test": "python -m pytest gpuview/test_gpuview.py",
+  "example": null,
+  "port": 9988,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:9988",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [
+   "DataTable is not defined"
+  ],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net",
+   "cdn.datatables.net",
+   "cdnjs.cloudflare.com",
+   "code.jquery.com"
+  ],
+  "blocked_scripts": 4,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:9988/",
+  "title": "gpuview",
+  "elements": 4
+ },
+ "page_text": "gpuview dashboard \ndemo-node-1\n[0] NVIDIA A100\n68°C\n74%\n91%\n2\ndemo-node-1\n[1] NVIDIA A100\n57°C\n70%\n60%\n1\ndemo-node-1\n[2] NVIDIA A100\n82°C\n17%\n54%\n0\ndemo-node-1\n[3] NVIDIA A100\n12°C\n94%\n2%\n0\ndemo-node-2\n[0] NVIDIA H100\n16°C\n38%\n95%\n1\ndemo-node-2\n[1] NVIDIA H100\n56°C\n62%\n50%\n3\ndemo-node-2\n[2] NVIDIA H100\n67°C\n74%\n77%\n0\ndemo-node-2\n[3] NVIDIA H100\n15°C\n40%\n54%\n1\ndemo-node-3\n[0] NVIDIA H200\n14°C\n28%\n12%\n2\ndemo-node-3\n[1] NVIDIA H200\n31°C\n43%\n79%\n3\ndemo-node-3\n[2] NVIDIA H200\n60°C\n90%\n27%\n3\ndemo-node-3\n[3] NVIDIA H200\n51°C\n27%\n96%\n3\ndemo-node-4\n[0] NVIDIA L40S\n45°C\n67%\n41%\n3\ndemo-node-4\n[1] NVIDIA L40S\n31°C\n69%\n47%\n1\ndemo-node-4\n[2] NVIDIA L40S\n28°C\n43%\n36%\n1\ndemo-node-4\n[3] NVIDIA L40S\n12°C\n20%\n98%\n1\nAll Nodes and GPUs\nNode\tDevice\tTemp.\tUtil.\tMemory Use/Cap\tPower Use/Cap\tUser Processes\ndemo-node-1\t[0] NVIDIA A100\t68°C\t91%\t74% (18068/24576)\t292 / 350\tuser0(python, 21096M)\ndemo-node-1\t[1] NVIDIA A100\t57°C\t60%\t70% (17122/24576)\t72 / 350\tuser0(nvprof, 9050M)\ndemo-node-1\t[2] NVIDIA A100\t82°C\t54",
+ "attempts": 2,
+ "usage": {
+  "input": 16588,
+  "output": 1863,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0518
+ }
+}

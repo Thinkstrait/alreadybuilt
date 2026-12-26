@@ -1,0 +1,126 @@
+{
+ "category": "chatbot-rag",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "hiberius--whatsapp-receptionist",
+  "backing_services": [],
+  "size": {
+   "files": 409,
+   "loc": 55299,
+   "tokens": 740069
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm run start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "NEXT_PUBLIC_APP_URL",
+   "NEXT_PUBLIC_SUPABASE_URL",
+   "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+   "SUPABASE_SERVICE_ROLE_KEY",
+   "NEXT_TELEMETRY_DISABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Hiberius/whatsapp-receptionist",
+  "commit": "20f147e636b4d3f604a19569715c3a60cae15a61",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "56817608d2a85dccaa9b2f53cbbaa10277343e3dcb93d0dcd3d8b597f165f0a4"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Christian Calabrò",
+  "stars": 41,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Next.js receptionist app whose public and sign-in pages start with placeholder Supabase settings, while signing in and messaging need external accounts.",
+  "category": "chatbot-rag",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "NEXT_PUBLIC_APP_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "NEXT_PUBLIC_SUPABASE_URL",
+    "value": "http://localhost:54321"
+   },
+   {
+    "name": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+    "value": "test"
+   },
+   {
+    "name": "SUPABASE_SERVICE_ROLE_KEY",
+    "value": "test"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm run start",
+  "test": "npm run test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "WhatsApp Receptionist: open-source AI receptionist that books appointments",
+  "elements": 16
+ },
+ "page_text": "Skip to the content\nWhatsApp Receptionist\nGitHub\nHire us\nSign in\nIt is 9 pm and someone wants to book.\n\nWhatsApp Receptionist answers them. It knows your prices, your hours and your calendar, and it hands over to you when a person is needed. Open source, on Claude Opus 5.6.\n\nGet it on GitHub\nHave us set it up\nNorthlight Dental\nA made-up practice, with real answers from the app\nHi, how much is teeth whitening?\nHi, I'm Ava, the AI assistant here. Teeth whitening is $290 and takes 60 minutes. To book it, tell me the service and the day.\nok can I book a whitening on Saturday?\nHere is what is free for Teeth whitening:\n\n1. Saturday, December 26 at 9:00 AM\n2. Saturday, December 26 at 10:00 AM\n3. Saturday, December 26 at 11:00 AM\n\nReply 1, 2 or 3 to confirm.\n1\nBooked: Teeth whitening on Saturday, December 26 at 9:00 AM.\nSat 26, 9:00 AM\nSofia Marin, teeth whitening\nWhat it does on its own\nBooks, moves and cancels\n\nIt looks at your hours, your calendar and how long the service takes, then offers",
+ "attempts": 1,
+ "usage": {
+  "input": 25642,
+  "output": 1267,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06395
+ }
+}

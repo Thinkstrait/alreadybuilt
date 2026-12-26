@@ -1,0 +1,114 @@
+{
+ "category": "weather",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ayushcmd--air-atlas",
+  "backing_services": [
+   "redis"
+  ],
+  "size": {
+   "files": 70,
+   "loc": 5221,
+   "tokens": 68789
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm --prefix backend ci",
+   "npm --prefix frontend ci",
+   "cp backend/.env.example backend/.env"
+  ],
+  "build": null,
+  "run": "npm --prefix backend run dev & npm --prefix frontend run dev -- --host 0.0.0.0",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/ayushcmd/air-atlas",
+  "commit": "6a468e37045a4780aa0709e45b290658c8f75eca",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ff8f8833302f23f560f71c578c7b801dbc1ddf89869e2454a3ecabdaef5ed2aa"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 ayushcmd - https://github.com/ayushcmd/air-atlas",
+  "stars": 85,
+  "last_upstream_commit": "2026-11-05",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /api/usage 500, /api/usage 500",
+  "The page loads files from cartodb-basemaps-b.global.ssl.fastly.net, cartodb-basemaps-a.global.ssl.fastly.net",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/maplibre-gl GHSA-jrc7-96c5-q579, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete climate dashboard with a React frontend and an Express API that starts without API keys, though live data and map tiles need internet and history needs InfluxDB.",
+  "category": "weather",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "redis"
+  ],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm --prefix backend ci",
+   "npm --prefix frontend ci",
+   "cp backend/.env.example backend/.env"
+  ],
+  "build": null,
+  "run": "npm --prefix backend run dev & npm --prefix frontend run dev -- --host 0.0.0.0",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cartodb-basemaps-b.global.ssl.fastly.net",
+   "cartodb-basemaps-a.global.ssl.fastly.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/usage 500",
+   "/api/usage 500"
+  ],
+  "url": "http://localhost:3000/",
+  "title": "AIR ATLAS — Climate & Impact Global Tracker",
+  "elements": 18
+ },
+ "page_text": "AIR ATLAS\n🔔\nLive\n⏸\nPause live updates\n↻ 30s\nClick the map or search for a location to see weather data.\n🗺️ 2D Map\n🌍 3D Globe\n© OpenStreetMap contributors, © CARTO\nLayers\n🌡️\nTemperature\n🌧️\nPrecipitation\n☁️\nClouds\n💨\nWind Speed\n🔵\nPressure\n📊 Analytics\n▲ Open\nSelect a location to view historical data.",
+ "attempts": 1,
+ "usage": {
+  "input": 15644,
+  "output": 1111,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0424
+ }
+}

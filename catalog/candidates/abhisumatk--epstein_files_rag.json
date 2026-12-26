@@ -1,0 +1,121 @@
+{
+ "category": "chatbot-rag",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "abhisumatk--epstein_files_rag",
+  "backing_services": [],
+  "size": {
+   "files": 6,
+   "loc": 729,
+   "tokens": 11455
+  },
+  "requires": [
+   "python 3.11"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "python -m venv .venv",
+   ".venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu || .venv/bin/pip install torch",
+   ".venv/bin/pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": ".venv/bin/streamlit run app.py --server.headless true --server.port 8501",
+  "test": null,
+  "port": 8501,
+  "open": "/",
+  "env_required": [
+   "PIP_USER",
+   "HF_HUB_OFFLINE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/AbhisumatK/Epstein_Files_RAG",
+  "commit": "98925cffb0daee861b79d08232156dd54d7f13bc",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "22ec5a75d2c11b1c9a52fa4fc6afbc0d710b639286ae0a0f63e0fcf035edd83e"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Abhisumat Kundu",
+  "stars": 51,
+  "last_upstream_commit": "2026-07-24",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /media/31e8685c4f8858b083f53d26c4a2cbcf.png 500",
+  "The page loads files from data.streamlit.io"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Streamlit RAG chat app whose page should start without an LLM, although answering questions needs Ollama or an API key and ingested data.",
+  "category": "chatbot-rag",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   },
+   {
+    "name": "HF_HUB_OFFLINE",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "python -m venv .venv",
+   ".venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu || .venv/bin/pip install torch",
+   ".venv/bin/pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": ".venv/bin/streamlit run app.py --server.headless true --server.port 8501",
+  "test": null,
+  "example": null,
+  "port": 8501,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8501",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "data.streamlit.io"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/media/31e8685c4f8858b083f53d26c4a2cbcf.png 500"
+  ],
+  "url": "http://localhost:8501/",
+  "title": "Epstein Files RAG Explorer",
+  "elements": 22
+ },
+ "page_text": "keyboard_double_arrow_left\nConfiguration\n\nSelect LLM Provider\n\nOllama Model\n\n♻️ Clear RAG Cache\n\n🟡 Reranker: not yet loaded\n\nDeploy\nEpstein Files RAG Explorer\n\nQuery the unsealed Epstein court documents using open-source RAG.\n\n🔍 Suggested Questions\n\nWho are the prominent individuals mentioned in the flight logs?\n\nWhich countries has Jeffery Epstein visited?\n\nWhat is the name of the aircraft used by Epstein?\n\nList the documents related to the victims' depositions.",
+ "attempts": 2,
+ "usage": {
+  "input": 12900,
+  "output": 2048,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04628
+ }
+}

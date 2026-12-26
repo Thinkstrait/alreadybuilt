@@ -1,0 +1,89 @@
+{
+ "category": "todo-list",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "flesler--mcp-tasks",
+  "backing_services": [],
+  "size": {
+   "files": 19,
+   "loc": 1439,
+   "tokens": 20598
+  },
+  "requires": [
+   "node 20"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "node dist/index.js --help",
+  "test": "npm test",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/flesler/mcp-tasks",
+  "commit": "2f7c3f6f73aa86de98ff2996986fc782329b57c4",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0c1c9e7dd9baf9676527072fd4be850b078e52894b508d02f794f6a13a8826dc"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Ariel Flesler",
+  "stars": 47,
+  "last_upstream_commit": "2026-08-06",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete task manager usable as an MCP server and command-line tool, and it works offline with local files.",
+  "category": "todo-list",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "node:20-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "node dist/index.js --help",
+  "test": "npm test",
+  "example": "node dist/index.js setup tasks.md \"$PWD\" && node dist/index.js add \"Write tests\" && ls -l tasks.md && cat tasks.md",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "flesler/mcp-tasks 1.6.1\nAn efficient task manager. Designed to minimize tool confusion and maximize LLM budget efficiency while providing powerful search, filtering, and organization capabilities across multiple file formats (Markdown, JSON, YAML)\n\nServer Usage:\n  mcp-tasks                    # Run MCP server with stdio transport\n  TRANSPORT=http mcp-tasks      # Run MCP server with HTTP transport\n\nCLI Usage:\n  mcp-tasks setup <file-path> [workspace]        # Setup a task file\n  mcp-tasks add <text> [status] [index]          # Add a task\n  mcp-tasks search [statuses] [terms]            # Search tasks\n  mcp-tasks update <task-ids> <status>           # Update task status\n  mcp-tasks summary                              # Get task summary\n\nExamples:\n  mcp-tasks setup tasks.md /home/user/project\n  mcp-tasks add \"Implement login\" \"To Do\" 0\n  mcp-tasks search \"To Do,Done\" \"auth,login\"\n  mcp-tasks update m3Qw,p9Lx \"Done\"\n  mcp-tasks summary\n\n",
+  "example_output": "{\"source\":{\"path\":\"/work/app/tasks.md\",\"id\":\"or7g\"},\"In Progress\":0,\"To Do\":0,\"Backlog\":0,\"Done\":0,\"Reminders\":0,\"Notes\":0,\"Deleted\":0,\"total\":0,\"instructions\":\"Use mcp-tasks tools when the user mentions new or updated tasks\",\"reminders\":[],\"inProgress\":[]}\n{\"source\":{\"path\":\"/work/app/tasks.md\",\"id\":\"or7g\"},\"In Progress\":0,\"To Do\":1,\"Backlog\":0,\"Done\":0,\"Reminders\":0,\"Notes\":0,\"Deleted\":0,\"total\":1,\"added\":[{\"id\":\"gnsw\",\"text\":\"Write tests\",\"status\":\"To Do\",\"index\":0}],\"instructions\":\"Use mcp-tasks tools when the user mentions new or updated tasks\",\"reminders\":[],\"inProgress\":[]}\n-rw-r--r-- 1 sandbox sandbox 84 Dec 26 07:52 tasks.md\n# Tasks - Tasks\n\n## In Progress\n\n\n## To Do\n\n- [ ] Write tests\n\n## Backlog\n\n\n## Done\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 11630,
+  "output": 909,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03235
+ }
+}

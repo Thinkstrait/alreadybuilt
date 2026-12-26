@@ -1,0 +1,101 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "cassiobotaro--certificates",
+  "backing_services": [],
+  "size": {
+   "files": 4,
+   "loc": 436,
+   "tokens": 6452
+  },
+  "requires": [
+   "python 3.12",
+   "apt inkscape"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . pytest pytest-cov",
+   "mkdir -p output"
+  ],
+  "build": null,
+  "run": ".venv/bin/certificates --help",
+  "test": ".venv/bin/python -m pytest",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/cassiobotaro/certificates",
+  "commit": "168caa983cc8604661f7131a17d02c5d3e3ed616",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 60,
+  "last_upstream_commit": "2026-11-28",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command line tool that generates certificates from a CSV and an SVG template, needing only Inkscape, which is a Debian package.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "inkscape"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . pytest pytest-cov",
+   "mkdir -p output"
+  ],
+  "build": null,
+  "run": ".venv/bin/certificates --help",
+  "test": ".venv/bin/python -m pytest",
+  "example": ".venv/bin/certificates participants.csv template.svg --output output && ls -l output",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: certificates [-h] [--output OUTPUT] participants template\n\npositional arguments:\n  participants          csv filename containing participants\n  template              certificate template in svg format used to build\n\noptions:\n  -h, --help            show this help message and exit\n  --output OUTPUT, -o OUTPUT\n                        destination of the generated certificates\n",
+  "example_output": "Detected Inkscape version: 1.2\nRunning command: inkscape output/Joe Doe.svg --export-type=png --export-filename=output/Joe Doe.png\n\n** (inkscape:31): WARNING **: 08:28:45.488: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.\nExport successful!\nRunning command: inkscape output/Ozzy Osbourne.svg --export-type=png --export-filename=output/Ozzy Osbourne.png\n\n** (inkscape:52): WARNING **: 08:28:45.684: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.\nExport successful!\ntotal 304\n-rw-r--r-- 1 sandbox sandbox 152081 Dec 26 08:28 Joe Doe.png\n-rw-r--r-- 1 sandbox sandbox 155246 Dec 26 08:28 Ozzy Osbourne.png\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 13014,
+  "output": 2005,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04608
+ }
+}

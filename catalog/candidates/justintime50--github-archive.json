@@ -1,0 +1,96 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "justintime50--github-archive",
+  "backing_services": [],
+  "size": {
+   "files": 13,
+   "loc": 1390,
+   "tokens": 20961
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e '.[dev]'"
+  ],
+  "build": null,
+  "run": ".venv/bin/github-archive --help",
+  "test": ".venv/bin/pytest",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Justintime50/github-archive",
+  "commit": "3fc7d5291d6bdbbdac956924538962aa3233574c",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "79eb73bdd68068fc1d59b43796b215340b1412298c3d9208dbe5bde295628282"
+   }
+  ],
+  "copyright": "Copyright (c) 2019 Justin Hammond",
+  "stars": 216,
+  "last_upstream_commit": "2026-12-15",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command line tool that starts without an account, although archiving repositories needs access to GitHub.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e '.[dev]'"
+  ],
+  "build": null,
+  "run": ".venv/bin/github-archive --help",
+  "test": ".venv/bin/pytest",
+  "example": ".venv/bin/github-archive --version",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: github-archive [-h] [-t TOKEN] [-u USERS] [-o ORGS] [-g GISTS]\n                      [-s STARS] [-v] [-c] [-p] [-f] [--include INCLUDE]\n                      [--exclude EXCLUDE] [--languages LANGUAGES] [--forks]\n                      [--location LOCATION] [--https] [--timeout TIMEOUT]\n                      [--threads THREADS] [--base_url BASE_URL]\n                      [--log_level {info,warning,error,debug,critical}]\n                      [--version]\n\nA powerful tool to concurrently clone or pull user and org repos and gists to\ncreate a GitHub archive.\n\noptions:\n  -h, --help            show this help message and exit\n  -t TOKEN, --token TOKEN\n                        Provide your GitHub token to authenticate with the\n                        GitHub API and gain access to private repos and gists.\n  -u USERS, --users USERS\n                        Pass a comma separated list of users to get repos for.\n  -o ORGS, --orgs ORGS  Pass a comma separated list of orgs to get repos for.\n  -g GISTS, --gists GISTS\n                        Pass a comma separated list of users to get gists for.\n  -s STARS, --stars STARS\n                        Pass a comma separated list of users to get starred\n                        repos for.\n  -v, --view            Pass this flag to view git assets (dry run).\n  -c, --clone           Pass this flag to clone git assets.\n  -p, --pull            Pass this flag to pull git assets.\n  -f, --fork            Pass this flag to fork git assets.\n  --include INCLUDE     Pass a comma separated list of repos to filter what is\n                        included in the Archive.\n  --exclude EXCLUDE     Pass a comma separated list of repos to filter what is\n                        excluded from the Archive.\n  --languages LANGUAGES\n                        Pass a comma separated list of languages to filter\n                        what is included in the Archive.\n  --forks               Pass this flag to include forked git assets (when\n                        cloning or pulling).\n  --location LOCATION   The location where you want your GitHub Archive to be\n                        stored. Default: ~/github-archive\n  --https               Use HTTPS URLs instead of SSH.\n  --timeout TIMEOUT     The number of seconds before a git operation times\n                        out. Default: 300\n  --threads THREADS     The number of concurrent threads to run. Default: 10\n  --base_url BASE_URL   The base URL of your GitHub instance (useful for\n                        enterprise users with custom hostnames). Default:\n                        https://api.github.com\n  --log_level {info,warning,error,debug,critical}\n                        The log level used for the tool. Default: info\n  --version             show program's version number and exit\n",
+  "example_output": "github-archive 7.0.5\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 17396,
+  "output": 1808,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05287
+ }
+}

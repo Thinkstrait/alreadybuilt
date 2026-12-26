@@ -1,0 +1,96 @@
+{
+ "category": "notes",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "hiwwhi--nicenotes",
+  "backing_services": [],
+  "size": {
+   "files": 56,
+   "loc": 11856,
+   "tokens": 139769
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "port": 8787,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/HiwwHi/nicenotes",
+  "commit": "3d7c4d731b85728b37228cbeec535351557a8c62",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8264d1be346a8ae844f1b1654cc82b6da071959824f649e3c9418420c63070fb"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 NiceNotes contributors",
+  "stars": 67,
+  "last_upstream_commit": "2026-12-26",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete spaced-repetition notes web app with its own backend using embedded SQLite, needing no external accounts or services.",
+  "category": "notes",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": 8787,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8787",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8787/",
+  "title": "NiceNotes — 写一句，它会在你快忘记时回来找你",
+  "elements": 23
+ },
+ "page_text": "NiceNotes\n/\n记一条\n第一次见\n还没复习过 · 记于 12 天前\n本地优先不是「离线能用」，是「本地数据才是唯一真相」。\n\n服务器只是另一台设备。同步是两台设备交换各自知道的事实，不是把数据上传备份。\n这个区别决定了断网时你到底还能不能干活。\n\n想不起来，看内容\n空格\n改一下\n复制\n这条先跳过\n\n这些是示例，随便改、随便删。按 N 记一条你自己的，按 / 搜任何词。\n\n全部笔记9 条\n按时间\n按到期\n随机\n选择\n今天\nprobe 慢，先怀疑 regulator 的上电时序，最后才怀疑内核。\n顺序是：量 regulator enable 到输出稳定的时间 → 看 driver 的 probe 里有没有 I2C 轮询等待 → 查有没有 -EPROBE_DEFER 反复重试 → 才轮到调度和 CPU 频率。 大多数「内核慢」最后都是硬件时序。\n刚刚\n还没看过\n昨天\n看到 -517 就是 EPROBE_DEFER，不是失败。\n-517 的意思是「我依赖的东西还没准备好」，内核让你等一等。真正要查的是那个依赖为什么没起来 —— 常见是 regulator、clk、gpio 的驱动还没 probe 完。\n昨天\n还没看过\n12 月 24 日 · 周四\ndmesg 里 Freeing unused kernel memory 是内核态和用户态的分界线。\n它之前全是内核初始化，之后才是 init。算启动耗时必须先按这一刀切开，否则会把用户态的慢算到内核头上。\n2 天前\n还没看过\n12 月 23 日 · 周三\n两份 dts 用了同一个 GPIO，编译一声不响，上板才发现。\npinctrl 里 A 节点用了 GPIO3_A2，B 节点也用了。合并时不会报冲突，因为语法完全合法。只有运行时读 pinmux 寄存器才知道谁赢了。 多人并行改 dts 时这是高频事故。\n3 天前\n还没看过\n12 月 21 日 · 周一\ninitcall_debug 只能启动前打开，别人的 log 事后用不上。\n所以拿到一份现成的 dmesg，只能靠时间戳差值人工找嫌疑： [ 0.823] probe of 1c28000.i2c returned 0 after 1204 usecs [ 1.457] probe of fe2b0000.ethernet returned -517 after 3 u",
+ "attempts": 1,
+ "usage": {
+  "input": 12867,
+  "output": 578,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03151
+ }
+}

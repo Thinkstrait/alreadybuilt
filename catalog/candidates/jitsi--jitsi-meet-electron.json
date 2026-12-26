@@ -1,0 +1,133 @@
+{
+ "category": "video-conferencing",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "jitsi--jitsi-meet-electron",
+  "backing_services": [],
+  "size": {
+   "files": 98,
+   "loc": 4410,
+   "tokens": 52103
+  },
+  "requires": [
+   "node 24",
+   "apt libasound2 libatk-bridge2.0-0",
+   "apt libcups2 libdrm2 libgbm1 libgtk-3-0",
+   "apt libnss3 libpng-dev libsecret-1-0",
+   "apt libx11-dev libx11-xcb1",
+   "apt libxcomposite1 libxdamage1",
+   "apt libxkbcommon0 libxrandr2",
+   "apt libxshmfence1 libxss1 libxtst-dev"
+  ],
+  "setup": [
+   "npm ci",
+   "npx install-electron"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "ELECTRON_DISABLE_SANDBOX",
+   "NODE_USE_ENV_PROXY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/jitsi/jitsi-meet-electron",
+  "commit": "9976b8dd2bcb49aa0e77aad082a91d6943751920",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "bfe1e9b746a3bbf96986b8fde493dab0a95e2295fd8504cf0fbf506b517b2eba"
+   }
+  ],
+  "copyright": null,
+  "stars": 1641,
+  "last_upstream_commit": "2026-12-19",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: postinstall: patch-package"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Electron desktop client whose welcome window opens without an account; only joining meetings needs a Jitsi server over the network.",
+  "category": "video-conferencing",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "node:24-bookworm",
+  "packages": [
+   "libx11-dev",
+   "zlib1g-dev",
+   "libpng-dev",
+   "libxtst-dev",
+   "libgtk-3-0",
+   "libnss3",
+   "libasound2",
+   "libgbm1",
+   "libxss1",
+   "libxtst6",
+   "libatk-bridge2.0-0",
+   "libdrm2",
+   "libcups2",
+   "libxkbcommon0",
+   "libxcomposite1",
+   "libxdamage1",
+   "libxrandr2",
+   "libxshmfence1",
+   "libx11-xcb1",
+   "libsecret-1-0"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ELECTRON_DISABLE_SANDBOX",
+    "value": "1"
+   },
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npx install-electron"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"Jitsi Meet\"",
+   "\"WebRTC Internals\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 27197,
+  "output": 2667,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08106
+ }
+}

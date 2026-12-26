@@ -1,0 +1,89 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "devxdojo--ponghub",
+  "backing_services": [],
+  "size": {
+   "files": 40,
+   "loc": 5161,
+   "tokens": 66359
+  },
+  "requires": [
+   "go 1.24"
+  ],
+  "setup": [
+   "go mod download",
+   "mkdir -p data"
+  ],
+  "build": "go build -o bin/ponghub ./cmd/ponghub",
+  "run": "./bin/ponghub -h",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/DevXDojo/PongHub",
+  "commit": "38b319767800dad494d0056810410dba0796724d",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "977a05ab2aad471cf83683ea114bbe6b5de045cd0263574eca55f5234a18e231"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Ch3nyang",
+  "stars": 227,
+  "last_upstream_commit": "2026-10-25",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "PongHub is a complete status monitoring program that checks services from config.yaml and generates an HTML report, with no account or special hardware required.",
+  "category": "uptime-monitoring",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "mkdir -p data"
+  ],
+  "build": "go build -o bin/ponghub ./cmd/ponghub",
+  "run": "./bin/ponghub -h",
+  "test": "go test ./...",
+  "example": "./bin/ponghub && ls -l data/index.html",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "2026/12/26 07:49:22 FAILED - Error: Get \"https://blog.ch3nyang.top\": dial tcp: lookup blog.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://blog.ch3nyang.top\": dial tcp: lookup blog.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://file.ch3nyang.top\": dial tcp: lookup file.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://file.ch3nyang.top\": dial tcp: lookup file.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://til.ch3nyang.top\": dial tcp: lookup til.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://til.ch3nyang.top\": dial tcp: lookup til.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://mind.ch3nyang.top\": dial tcp: lookup mind.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://mind.ch3nyang.top\": dial tcp: lookup mind.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://2024.ch3nyang.top/health\": dial tcp: lookup 2024.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://2024.ch3nyang.top/health\": dial tcp: lookup 2024.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://2024.ch3nyang.top\": dial tcp: lookup 2024.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://2024.ch3nyang.top\": dial tcp: lookup 2024.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 Notification manager is not enabled or no services configured\n2026/12/26 07:49:22 Logs written to data/ponghub_log.json\n2026/12/26 07:49:22 Report generated at data/index.html\n",
+  "example_output": "2026/12/26 07:49:22 FAILED - Error: Get \"https://blog.ch3nyang.top\": dial tcp: lookup blog.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://blog.ch3nyang.top\": dial tcp: lookup blog.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://file.ch3nyang.top\": dial tcp: lookup file.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://file.ch3nyang.top\": dial tcp: lookup file.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://til.ch3nyang.top\": dial tcp: lookup til.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://til.ch3nyang.top\": dial tcp: lookup til.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://mind.ch3nyang.top\": dial tcp: lookup mind.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://mind.ch3nyang.top\": dial tcp: lookup mind.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://2024.ch3nyang.top/health\": dial tcp: lookup 2024.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://2024.ch3nyang.top/health\": dial tcp: lookup 2024.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://2024.ch3nyang.top\": dial tcp: lookup 2024.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 FAILED - Error: Get \"https://2024.ch3nyang.top\": dial tcp: lookup 2024.ch3nyang.top on 127.0.0.11:53: server misbehaving\n2026/12/26 07:49:22 Notification manager is not enabled or no services configured\n2026/12/26 07:49:22 Logs written to data/ponghub_log.json\n2026/12/26 07:49:22 Report generated at data/index.html\n-rw-r--r-- 1 sandbox sandbox 161522 Dec 26 07:49 data/index.html\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 12732,
+  "output": 1305,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03851
+ }
+}

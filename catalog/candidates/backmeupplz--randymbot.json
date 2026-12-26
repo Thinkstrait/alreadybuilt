@@ -1,0 +1,107 @@
+{
+ "category": "discord-telegram-bot",
+ "app_type": "bot",
+ "fields": {
+  "schema_version": 1,
+  "id": "backmeupplz--randymbot",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 32,
+   "loc": 3159,
+   "tokens": 49667
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx --yes yarn@1 install --frozen-lockfile"
+  ],
+  "build": "npm run build-ts",
+  "run": null,
+  "test": "node --test test/*.test.js",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "TOKEN",
+   "USERNAME",
+   "MONGO"
+  ],
+  "config_files": [],
+  "source": "https://github.com/backmeupplz/randymbot",
+  "commit": "fd2deaa7edd93864edb235eef18eda926945720d",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "143ad59eec2ade72b831c8a0716a895b955332a351843888d14cb239355f6248"
+   }
+  ],
+  "copyright": "Copyright (c) 2018 Nikita Kolmogorov",
+  "stars": 100,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "build",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Telegram giveaway bot, but it needs a real bot token and Telegram access to start, so only its build can be checked.",
+  "category": "discord-telegram-bot",
+  "app_type": "bot",
+  "verify": "build",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "TOKEN",
+    "value": "test"
+   },
+   {
+    "name": "USERNAME",
+    "value": "randymbot"
+   },
+   {
+    "name": "MONGO",
+    "value": "mongodb://localhost:27017/randym"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx --yes yarn@1 install --frozen-lockfile"
+  ],
+  "build": "npm run build-ts",
+  "run": "node dist/app.js",
+  "test": "node --test test/*.test.js",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 15886,
+  "output": 2568,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05746
+ }
+}

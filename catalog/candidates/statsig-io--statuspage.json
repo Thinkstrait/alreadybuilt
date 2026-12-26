@@ -1,0 +1,92 @@
+{
+ "category": "status-page",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "statsig-io--statuspage",
+  "backing_services": [],
+  "size": {
+   "files": 4,
+   "loc": 620,
+   "tokens": 5661
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [],
+  "build": null,
+  "run": "python3 -m http.server 8000",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/statsig-io/statuspage",
+  "commit": "ba296cc496d1a1cb2ce2dda7169b8fc6f399fb5b",
+  "main_language": "javascript",
+  "license": "ISC",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "27cc00620b2a268e83c28709e19c28228d32cda69f4d7c62ffb09d4ed3822075"
+   }
+  ],
+  "copyright": "Copyright (c) 2021, Statsig, Inc.",
+  "stars": 772,
+  "last_upstream_commit": "2026-09-29",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete static status page with its own health-check script, and it can be served locally without any account.",
+  "category": "status-page",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [],
+  "build": null,
+  "run": "python3 -m http.server 8000",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Status Page",
+  "elements": 7
+ },
+ "page_text": "SYSTEM STATUS\nGOOGLE \nNo Data Available\nhttps://google.com\n100.00% in the last 30 days\nHN \nNo Data Available\nhttps://news.ycombinator.com\n100.00% in the last 30 days\nREDDIT \nNo Data Available\nhttps://reddit.com\n100.00% in the last 30 days\nSTATSIG \nNo Data Available\nhttps://www.statsig.com\n100.00% in the last 30 days\nWORLDCLOCK \nNo Data Available\nhttp://worldclockapi.com/api/json/utc/now\n99.35% in the last 30 days\nForked from Statsig's Open-Source Status Page.",
+ "attempts": 1,
+ "usage": {
+  "input": 5332,
+  "output": 678,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.01744
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "category": "backup-sync",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "chenbin3625--opensync",
+  "backing_services": [],
+  "size": {
+   "files": 195,
+   "loc": 44303,
+   "tokens": 560111
+  },
+  "requires": [
+   "go 1.26",
+   "node 24"
+  ],
+  "setup": [
+   "cd frontend && npm ci",
+   "cd backend && go mod download"
+  ],
+  "build": "cd frontend && npm run build && cd ../backend && go build -o opensync ./cmd/server",
+  "run": "cd backend && ./opensync",
+  "test": "cd backend && go test ./...",
+  "port": 8023,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/chenbin3625/OpenSync",
+  "commit": "1887ed81f3a2fcb964b4898c6c93a76305fa9d3e",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "84c439a871f9e91502b4dd2dba8ef55a007515a932609a9692fb66bda9833800"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 chenbin3625",
+  "stars": 74,
+  "last_upstream_commit": "2026-12-16",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete web app (Go backend with a React UI and embedded SQLite) that starts without AList/OpenList, which is only needed to run sync jobs.",
+  "category": "backup-sync",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cd frontend && npm ci",
+   "cd backend && go mod download"
+  ],
+  "build": "cd frontend && npm run build && cd ../backend && go build -o opensync ./cmd/server",
+  "run": "cd backend && ./opensync",
+  "test": "cd backend && go test ./...",
+  "example": null,
+  "port": 8023,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8023",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8023/login",
+  "title": "OpenSync",
+  "elements": 10
+ },
+ "page_text": "OpenSync\n\n创建管理员账号\n\n用户名 *\n密码 *\n\n密码长度为 8-72 字符\n\n确认密码 *\n创建管理员并初始化",
+ "attempts": 1,
+ "usage": {
+  "input": 24080,
+  "output": 1034,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0585
+ }
+}

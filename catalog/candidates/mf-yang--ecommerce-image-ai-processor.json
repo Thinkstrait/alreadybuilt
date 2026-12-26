@@ -1,0 +1,115 @@
+{
+ "category": "image-editor",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "mf-yang--ecommerce-image-ai-processor",
+  "backing_services": [],
+  "size": {
+   "files": 125,
+   "loc": 37579,
+   "tokens": 490789
+  },
+  "requires": [
+   "python 3.11",
+   "apt fonts-noto-cjk libdbus-1-3 libegl1",
+   "apt libfontconfig1 libgl1 libglib2.0-0",
+   "apt libxcb-cursor0 libxcb-icccm4",
+   "apt libxcb-image0 libxcb-keysyms1",
+   "apt libxcb-randr0 libxcb-render-util0",
+   "apt libxcb-shape0 libxcb-xinerama0",
+   "apt libxcb-xkb1 libxkbcommon-x11-0"
+  ],
+  "setup": [
+   "pip install -r requirements-dev.txt"
+  ],
+  "build": null,
+  "run": "python -m src.main",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/mf-yang/ecommerce-image-ai-processor",
+  "commit": "22f762014dfc7a124ce7f2f7814e4248f056e4c8",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1bfd4385235af0d15762423e62ccdfe3be09505b2f3460f708de41947585cb9e"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Yang",
+  "stars": 169,
+  "last_upstream_commit": "2026-04-27",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete PyQt6 desktop app for batch product image processing that starts without API keys; only the AI features need a paid account.",
+  "category": "image-editor",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "python:3.11-bookworm",
+  "packages": [
+   "libgl1",
+   "libegl1",
+   "libglib2.0-0",
+   "libfontconfig1",
+   "libdbus-1-3",
+   "libxkbcommon0",
+   "libxkbcommon-x11-0",
+   "libxcb-cursor0",
+   "libxcb-icccm4",
+   "libxcb-image0",
+   "libxcb-keysyms1",
+   "libxcb-randr0",
+   "libxcb-render-util0",
+   "libxcb-shape0",
+   "libxcb-xinerama0",
+   "libxcb-xkb1",
+   "fonts-noto-cjk"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements-dev.txt"
+  ],
+  "build": null,
+  "run": "python -m src.main",
+  "test": "QT_QPA_PLATFORM=offscreen python -m pytest",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"电商图片批量AI合成与处理桌面工具 v1.0.4\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 28823,
+  "output": 2442,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08206
+ }
+}

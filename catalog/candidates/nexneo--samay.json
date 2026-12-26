@@ -1,0 +1,86 @@
+{
+ "category": "time-tracking",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "nexneo--samay",
+  "backing_services": [],
+  "size": {
+   "files": 31,
+   "loc": 4174,
+   "tokens": 44198
+  },
+  "requires": [
+   "go 1.24"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o samay .",
+  "run": "./samay -database samay.db",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/nexneo/samay",
+  "commit": "18602179f2596ac73e73beb15e7ddb1ddf97790d",
+  "main_language": "go",
+  "license": "BSD-3-Clause",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3ed2d14eb6cdd6320f86da833dbacca4b39418908593a76268ac3a239cdc4567"
+   }
+  ],
+  "copyright": "Copyright (c) 2013 Niket Patel(niket@niketpatel.com). All rights reserved.",
+  "stars": 36,
+  "last_upstream_commit": "2026-02-27",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete terminal time tracker that stores its data in a local SQLite database and needs no external services.",
+  "category": "time-tracking",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "golang:1.24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o samay .",
+  "run": "./samay -database samay.db",
+  "test": "go test ./...",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "\n[>4;2m[=1;1u\nPlease choose a project   │   Project actions\n│\n\n No items.│     Select a project to see available actions.\n│     Press 'n' to create a new project.\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n│\n\n↑/↓: navigate | n: new project | r: monthly report (list) | o: weekly overview | q: quit\n\n[>4m[=0;1uDatabase located at: /work/app/samay.db\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 7666,
+  "output": 763,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02296
+ }
+}

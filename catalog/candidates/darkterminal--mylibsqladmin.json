@@ -1,0 +1,131 @@
+{
+ "category": "database-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "darkterminal--mylibsqladmin",
+  "backing_services": [],
+  "size": {
+   "files": 436,
+   "loc": 38894,
+   "tokens": 584009
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 22"
+  ],
+  "setup": [
+   "cd webapp && composer install --no-interaction",
+   "cd webapp && npm ci",
+   "cp webapp/.env.example webapp/.env",
+   "cd webapp && php artisan key:generate",
+   "touch webapp/database/database.sqlite",
+   "cd webapp && php artisan migrate --seed --force"
+  ],
+  "build": "cd webapp && npm run build",
+  "run": "cd webapp && php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "cd webapp && vendor/bin/pest",
+  "port": 8000,
+  "open": "/login",
+  "env_required": [
+   "DB_CONNECTION",
+   "SESSION_SECURE_COOKIE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/darkterminal/mylibsqladmin",
+  "commit": "8b90898fb7d5c54845214b0c02bd33e6e565599d",
+  "main_language": "php",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "aa63eef9e4fb27bacbb5fb24be0c3597ce33ee3933a8a5f36b25a5a474d0e7d9"
+   }
+  ],
+  "copyright": "Copyright 2025 Imam Ali Mustofa <darkterminal@duck.com>",
+  "stars": 62,
+  "last_upstream_commit": "2026-11-23",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.bunny.net"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel web GUI for managing libSQL databases, and it can start with a local SQLite app database, with only the database management features needing a libsql server.",
+  "category": "database-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "intl",
+   "zip",
+   "gd",
+   "bcmath",
+   "pcntl"
+  ],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "DB_CONNECTION",
+    "value": "sqlite"
+   },
+   {
+    "name": "SESSION_SECURE_COOKIE",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd webapp && composer install --no-interaction",
+   "cd webapp && npm ci",
+   "cp webapp/.env.example webapp/.env",
+   "cd webapp && php artisan key:generate",
+   "touch webapp/database/database.sqlite",
+   "cd webapp && php artisan migrate --seed --force"
+  ],
+  "build": "cd webapp && npm run build",
+  "run": "cd webapp && php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "cd webapp && vendor/bin/pest",
+  "example": null,
+  "port": 8000,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.bunny.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login",
+  "title": "Log in - Laravel",
+  "elements": 10
+ },
+ "page_text": "MylibSQLAdmin\nMylibSQLAdmin\n\nYour managed libSQL Database Platform\n\nUsername\nPassword\nForgot password?\nRemember me\nLog in\n\nDeveloped by darkterminal, creator of the libSQL PHP extension",
+ "attempts": 1,
+ "usage": {
+  "input": 32254,
+  "output": 2129,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0858
+ }
+}

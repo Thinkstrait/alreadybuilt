@@ -1,0 +1,98 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "mholzen--workflowy",
+  "backing_services": [],
+  "size": {
+   "files": 64,
+   "loc": 11599,
+   "tokens": 132223
+  },
+  "requires": [
+   "go 1.24"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build ./cmd/...",
+  "run": "go run ./cmd/... --help",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "sample.workflowy.backup",
+    "purpose": "Small sample Workflowy backup so that search can run offline without an account."
+   }
+  ],
+  "source": "https://github.com/mholzen/workflowy",
+  "commit": "86e8cd5abd695383a197c5b78744561c2b6aa2e2",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "48afd4f2a4ee99f6bcd9b7f65f179f69a475db7aee58bbf51b857875c35ea05a"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Marc von Holzen",
+  "stars": 74,
+  "last_upstream_commit": "2026-04-02",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete CLI and MCP server for Workflowy; live data needs an account, but help and offline backup mode work without one.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "sample.workflowy.backup",
+    "content": "[\n  {\n    \"id\": \"11111111-1111-1111-1111-111111111111\",\n    \"nm\": \"Shopping list\",\n    \"ct\": 1000,\n    \"lm\": 2000,\n    \"ch\": [\n      {\"id\": \"22222222-2222-2222-2222-222222222222\", \"nm\": \"Buy milk\", \"ct\": 1100, \"lm\": 2100},\n      {\"id\": \"33333333-3333-3333-3333-333333333333\", \"nm\": \"Buy bread\", \"ct\": 1200, \"lm\": 2200}\n    ]\n  }\n]\n",
+    "purpose": "Small sample Workflowy backup so that search can run offline without an account."
+   }
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build ./cmd/...",
+  "run": "go run ./cmd/... --help",
+  "test": "go test ./...",
+  "example": "go run ./cmd/... search -i milk --method=backup --backup-file=sample.workflowy.backup",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "NAME:\n   workflowy - Interact with Workflowy API\n\nUSAGE:\n   workflowy [global options] [command [command options]]\n\nVERSION:\n   dev\n\nDESCRIPTION:\n   Retieve, create and update nodes.  Generate usage reports and upload them to Workflowy.\n\n   Specify how to access the data using the --method flag:\n     --method=get      Use GET API (default for depth 1-3)\n     --method=export   Use Export API (default for depth 4+, --all)\n     --method=backup   Use local backup file (fastest, offline)\n\n   Further customize the access method with the following flags:\n     --api-key-file    Path to API key file (default: ~/.workflowy/api.key)\n     --force-refresh   Bypass export cache (use with --method=export)\n     --backup-file     Path to backup file (default: latest in ~/Dropbox/Apps/Workflowy/Data)\n\n   Examples:\n     workflowy get --method=backup\n     workflowy list --force-refresh\n     workflowy report count --upload\n\nCOMMANDS:\n   get         Get node and descendants\n   list        List descendants as flat list\n   create      Create a new node\n   update      Update an existing node\n   move        Move a node to a new parent\n   delete      Permanently delete a node\n   complete    Mark a node as complete\n   uncomplete  Mark a node as uncomplete\n   targets     List all available targets (shortcuts and system targets)\n   report      Generate reports from Workflowy data\n   search      Search for nodes by name\n   replace     Search and replace text in node names using regular expressions\n   transform   Transform node names and/or notes using built-in or shell transformations\n   id          Resolve a short ID or target key to full UUID\n   mcp         Run as MCP server (stdio transport)\n   version     Show version information\n   help, h     Shows a list of commands or help for one command\n\nGLOBAL OPTIONS:\n   --format string, -f string  Output format: list, json, or markdown (default: \"list\")\n   --log string                Log level: debug, info, warn, error (default: \"info\")\n   --log-file string           Write logs to file instead of stderr\n   --api-key-file string       Path to API key file (overrides WORKFLOWY_API_KEY env var) (default: \"/work/home/.workflowy/api.key\")\n   --write-root-id string      Restrict write operations to this node and its descendants (default: \"None\")\n   --read-root-id string       Restrict all operations to this node and its descendants (default: \"None\")\n   --help, -h                  show help\n   --version, -v               print the version\n",
+  "example_output": "WARN: cannot create API client -- using backup method (error='cannot read API key file -- get an API key from https://workflowy.com/api-key/ (file='/work/home/.workflowy/api.key', error='open /work/home/.workflowy/api.key: no such file or directory')')\n- [Buy **milk**](https://workflowy.com/#/22222222-2222-2222-2222-222222222222)\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 26640,
+  "output": 3152,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0848
+ }
+}

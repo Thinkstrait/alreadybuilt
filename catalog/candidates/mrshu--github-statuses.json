@@ -1,0 +1,97 @@
+{
+ "category": "status-page",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mrshu--github-statuses",
+  "backing_services": [],
+  "size": {
+   "files": 17,
+   "loc": 7594,
+   "tokens": 103770
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [],
+  "build": null,
+  "run": "python -m http.server 8000",
+  "test": "python -m unittest discover -s tests",
+  "port": 8000,
+  "open": "/site/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/mrshu/github-statuses",
+  "commit": "bf83305a968ec7d46b0686b8cbd2c3adc2bf7613",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d328b0f2a6c3df7bee8fa2a8ede39763f94a811b880a0b366baf02b48c821743"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 Marek Šuppa",
+  "stars": 583,
+  "last_upstream_commit": "2026-12-25",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: PyPI/certifi GHSA-6q48-6c7w-9gw2, PyPI/transformers GHSA-fgcw-684q-jj6r"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete static status site with an incident extractor, and the site runs from the committed parsed data with any HTTP server.",
+  "category": "status-page",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [],
+  "build": null,
+  "run": "python -m http.server 8000",
+  "test": "python -m unittest discover -s tests",
+  "example": null,
+  "port": 8000,
+  "open": "/site/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/site/",
+  "title": "The Missing GitHub Status Page",
+  "elements": 49
+ },
+ "page_text": "View source\nPRS WELCOME\nThe Missing GitHub Status Page\nFEATURED IN\nGitHub seems to be struggling with three nines availability\nThe Register\nFeb 10, 2026\n↗\nLast 90 days uptime\n90 days\nAll time\nUpdated Dec 22, 2026\n74 incidents\nGitHub Platform\n94.42% uptime\n90 days ago\nToday\nOperational\nMaintenance\nMinor\nMajor\nCritical\nby Marek Šuppa · @mareksuppa\nCopy card\nCopy a clean PNG to clipboard\nWhy is this page ‘missing’? Read about the mirror →\nService uptime (90 days)\n\nPer-component uptime from tagged incidents.\n\nGit Operations\n99.41% uptime\nWebhooks\n99.03% uptime\nAPI Requests\n99.23% uptime\nIssues\n98.62% uptime\nPull Requests\n98.07% uptime\nActions\n97.20% uptime\nPackages\n99.45% uptime\nPages\n99.43% uptime\nCodespaces\n100.00% uptime\nCopilot\n99.57% uptime\nUptime history\nOctober 2026 to December 2026\n‹\n›\nOctober 2026\n92.75%\nNovember 2026\n93.40%\nDecember 2026\n97.39%\nIncident timeline\nDate (newest first)\nDuration (longest first)\nDuration (shortest first)\n–\n‹\nPage 1 of 158\n›\nCRITICAL\nMAJOR\nMINOR\nMAINTEN",
+ "attempts": 1,
+ "usage": {
+  "input": 10146,
+  "output": 924,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02953
+ }
+}

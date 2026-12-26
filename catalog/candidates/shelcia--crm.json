@@ -1,0 +1,142 @@
+{
+ "category": "crm",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "shelcia--crm",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 197,
+   "loc": 14911,
+   "tokens": 186522
+  },
+  "requires": [
+   "go 1.24",
+   "node 22"
+  ],
+  "setup": [
+   "cd backend && go mod download",
+   "cd backend && go run ./cmd/seed",
+   "cd frontend && npm install"
+  ],
+  "build": "cd backend && go build -o server .",
+  "run": "(cd backend && ./server) & cd frontend && VITE_API_URL=/api npm run dev -- --port 5173",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "DB_CONNECT",
+   "TOKEN_SECRET",
+   "CRYPTR_SECRET",
+   "EMAIL_ID",
+   "EMAIL_PWD",
+   "FRONTEND_LINK"
+  ],
+  "config_files": [],
+  "source": "https://github.com/shelcia/CRM",
+  "commit": "d81a242947939c2d34c3486db4d8be24ebefccae",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 92,
+  "last_upstream_commit": "2026-04-01",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 7,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc, Go/golang.org/x/crypto GHSA-jppx-rxg9-jmrx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete CRM with a Go API and React frontend; it needs only MongoDB, and email sending is the only feature requiring an account.",
+  "category": "crm",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "DB_CONNECT",
+    "value": "mongodb://localhost:27017/tinycrm"
+   },
+   {
+    "name": "TOKEN_SECRET",
+    "value": "test-token-secret-test-token-secret"
+   },
+   {
+    "name": "CRYPTR_SECRET",
+    "value": "test-cryptr-secret-test-cryptr-secret"
+   },
+   {
+    "name": "EMAIL_ID",
+    "value": "test@example.com"
+   },
+   {
+    "name": "EMAIL_PWD",
+    "value": "test"
+   },
+   {
+    "name": "FRONTEND_LINK",
+    "value": "http://localhost:5173/"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd backend && go mod download",
+   "cd backend && go run ./cmd/seed",
+   "cd frontend && npm install"
+  ],
+  "build": "cd backend && go build -o server .",
+  "run": "(cd backend && ./server) & cd frontend && VITE_API_URL=/api npm run dev -- --port 5173",
+  "test": null,
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/",
+  "title": "Tiny CRM",
+  "elements": 22
+ },
+ "page_text": "Tiny CRM\nUnder development · contributions welcome\nThe CRM that actually stays out of your way\n\nTiny CRM gives your team contacts, tickets, a deal pipeline, project boards, and scheduled email — nothing more, nothing less. Simple, fast, open source.\n\nGet started free\nSign in\nOpen source & free forever\nDark mode included\nRole-based permissions\nCSV import & export\nScheduled email delivery\n\nEVERYTHING YOU NEED\n\nContact Tracking\n\nManage leads and customers with activity notes, CSV import/export, and server-side search and filters.\n\nSupport Tickets\n\nTrack and resolve customer issues with priority, category, and status filters built into the table.\n\nDeal Pipeline\n\nVisualise your sales funnel on a Kanban board and move deals through stages at a glance.\n\nProject Boards\n\nDrag-and-drop Kanban boards with custom columns, task cards, and team assignees.\n\nScheduled Emails\n\nBuild email templates and schedule them — one-time, daily, weekly, or monthly — delivered automatically via SMTP.\n\nUser Managem",
+ "attempts": 1,
+ "usage": {
+  "input": 15381,
+  "output": 849,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03925
+ }
+}

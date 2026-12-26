@@ -1,0 +1,99 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "kikobeats--tom",
+  "backing_services": [],
+  "size": {
+   "files": 38,
+   "loc": 2123,
+   "tokens": 20798
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm install --omit=dev"
+  ],
+  "build": null,
+  "run": "node bin/index.js",
+  "test": null,
+  "port": 3000,
+  "open": "/ping",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "tom.config.js",
+    "purpose": "Minimal company configuration that tom loads at startup."
+   }
+  ],
+  "source": "https://github.com/Kikobeats/tom",
+  "commit": "1d6469a1730e117d14df64e309cfa76d3ed7e2e1",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4c847310ca3d05412b90019e3184d172ec38dd4a907b542f4c75ae080cbcf23f"
+   }
+  ],
+  "copyright": "Copyright © 2017 Kiko Beats <> (https://github.com/Kikobeats)",
+  "stars": 156,
+  "last_upstream_commit": "2026-12-15",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete backoffice HTTP microservice and CLI that starts with only a local configuration file; Stripe, email, Slack and Telegram accounts are needed only for those features.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "tom.config.js",
+    "content": "module.exports = {\n  company: {\n    name: 'example',\n    site: 'example.com',\n    link: 'https://example.com',\n    logo: 'https://example.com/logo.png',\n    email: 'hello@example.com',\n    copyright: 'Copyright © Example. All rights reserved.'\n  }\n}\n",
+    "purpose": "Minimal company configuration that tom loads at startup."
+   }
+  ],
+  "setup": [
+   "npm install --omit=dev"
+  ],
+  "build": null,
+  "run": "node bin/index.js",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/ping",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/plain; charset=utf-8"
+ },
+ "page_text": "pong",
+ "attempts": 1,
+ "usage": {
+  "input": 13315,
+  "output": 1519,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04182
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "larksuite--meegle-cli",
+  "backing_services": [],
+  "size": {
+   "files": 292,
+   "loc": 57352,
+   "tokens": 768834
+  },
+  "requires": [
+   "go 1.23"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o dist/meegle ./cmd/meegle",
+  "run": "./dist/meegle --help",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/larksuite/meegle-cli",
+  "commit": "49eae540ccb02ca2836aedcda2c2157a4281f8dd",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c969fc7e3af68e6bf40b0d8dd9c3dcc377eb685a2139535b203b39fdcad739ee"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Lark Technologies Pte. Ltd.",
+  "stars": 276,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 7,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc, Go/golang.org/x/crypto GHSA-jppx-rxg9-jmrx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Go command-line client for Meegle that builds and shows help offline; only commands that call the service need an account.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.23-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o dist/meegle ./cmd/meegle",
+  "run": "./dist/meegle --help",
+  "test": "go test ./...",
+  "example": "./dist/meegle url decode --url \"https://project.feishu.cn/demo/story/detail/123456\"",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "del:\n  workitem ─ Core entity, identified by work-item-id\n  ├─ workflow ─ Node transitions & state transitions, depends on work-item-id\n  │    └─ subtask ─ Subtasks under a node, depends on node-id\n  ├─ comment ─ Comments on work items, depends on work-item-id\n  ├─ workhour ─ Time tracking & scheduling, depends on work-item-id\n  └─ relation ─ Relationships between work items\n\n  mywork ─ Cross-space personal to-do / done items\n  view ─ Fixed views, filtered views\n  chart ─ Charts under a view, depends on view-id\n  team / user ─ Teams & users\n  project ─ Project space information\n\nTypical Workflows:\n  Create a work item:         workitem meta-types → workitem meta-create-fields → workitem create\n  Transition a node:          workflow get-node → workflow list-state-transitions → workflow transition\n  View relations:             relation meta-definitions → relation list\n\nNote: Not logged in. Only basic commands are shown. Run the following to access all commands:\n  meegle auth login\n\nUsage:\n  meegle [command]\n\nAvailable Commands:\n  ai-handoff  Hand work off to the AI assistant\n  auth        Manage authentication\n  completion  Generate or install shell completion scripts\n  config      Manage configuration\n  extension   Inspect compiled CLI extensions\n  help        Help about any command\n  inspect     Show parameter details for a command (e.g. inspect workitem.create)\n  preference  Manage personal CLI preferences\n  telemetry   Control failed-command diagnostics\n  url         Parse Meegle / Feishu Project URLs into structured fields\n  version     Print the CLI version.\n\nFlags:\n      --auto-paginate             Automatically fetch and merge all pages when the response contains pagination signals (next_page_token or pagination.has_more).\n      --dry-run                   Render the normalized request without executing the backend.\n      --envelope                  Wrap result in {data, meta, error} envelope.\n  -o, --format string             Output format. Default json.\n  -h, --help                      help for meegle\n      --input-file stringArray    Read a UTF-8 JSON parameter object from @path (once, max 32 MiB); conflicts with --params. (default [])\n      --output-file stringArray   Save selected fields as JSON: {\"path\":\"result.json\",\"fields\":[\"data.items\"]}; accepts an array or repeated objects, never overwrites. (default [])\n  -P, --params string             JSON object whose top-level keys are merged as CLI flags.\n      --profile string            Specify the configuration profile name\n      --refresh                   Refresh cached commands from server\n      --select string             Field projection; comma-separated dot paths, e.g. id,creator.email.\n      --set strings               Set nested parameters using key=value, supports dot path. (default [])\n  -v, --verbose                   Show more columns in --format table.\n      --version                   version for meegle\n\nUse \"meegle [command] --help\" for more information about a command.\n",
+  "example_output": "{\n  \"url_kind\": \"workitem_detail\",\n  \"host\": \"project.feishu.cn\",\n  \"pathname\": \"/demo/story/detail/123456\",\n  \"simple_name\": \"demo\",\n  \"work_item_type\": \"story\",\n  \"work_item_id\": \"123456\",\n  \"raw\": \"https://project.feishu.cn/demo/story/detail/123456\"\n}\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 20074,
+  "output": 1003,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05018
+ }
+}

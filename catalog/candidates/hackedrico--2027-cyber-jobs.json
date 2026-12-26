@@ -1,0 +1,110 @@
+{
+ "category": "job-board",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "hackedrico--2027-cyber-jobs",
+  "backing_services": [],
+  "size": {
+   "files": 31,
+   "loc": 22637,
+   "tokens": 472408
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install --require-hashes -r requirements-dev.txt"
+  ],
+  "build": ".venv/bin/python .github/scripts/build_site.py --out _site",
+  "run": ".venv/bin/python -m http.server 8080 --directory _site",
+  "test": ".venv/bin/python .github/scripts/test_classification.py && .venv/bin/python .github/scripts/test_scrapers.py && .venv/bin/python .github/scripts/test_site.py",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/HackedRico/2027-cyber-jobs",
+  "commit": "115435db763c28b18c98a5debc7a1ed2a24a90ff",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4a02074cfc5f8af7a30cc79fe2ddc8bf4c506a9a89c6f6bafab314278ab62e87"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 HackedRico",
+  "stars": 26,
+  "last_upstream_commit": "2026-12-26",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net",
+  "Packages with a critical vulnerability: PyPI/certifi GHSA-6q48-6c7w-9gw2"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete job board with its own scraper and searchable web page, which builds from the committed listings.json without any account or internet.",
+  "category": "job-board",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install --require-hashes -r requirements-dev.txt"
+  ],
+  "build": ".venv/bin/python .github/scripts/build_site.py --out _site",
+  "run": ".venv/bin/python -m http.server 8080 --directory _site",
+  "test": ".venv/bin/python .github/scripts/test_classification.py && .venv/bin/python .github/scripts/test_scrapers.py && .venv/bin/python .github/scripts/test_site.py",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "2027 Cyber Jobs board",
+  "elements": 1514
+ },
+ "page_text": "Skip to the roles\n2027\nCyber Jobs\nSearch roles, companies and places\n/\nGet alerts\nSubmit a role\nGitHub\n\nUPDATED DEC 25\n\nUS cybersecurity internships, new-grad and early-career roles\n\nRoles asking for 0 to 2 years, in the US or remote. Scraped several times a day from hundreds of employer job boards, plus roles students submit.\n\nOpen roles\n486\nNew in 7 days\n189\nEmployers\n164\nOpen roles by day added\n104\nNov 27\nToday\nFILTERS\nClear all\nCategory\nAI Security & Safety\n6\nOffensive Security\n2\nSOC & Detection\n5\nThreat Intelligence\n0\nForensics & IR\n1\nAppSec & ProdSec\n7\nCloud & Infra Security\n2\nIdentity & IAM\n1\nGRC & Risk\n12\nSecurity Engineering\n109\nCloud Engineering\n11\nSolutions Architecture\n5\nEngineering @ Security Co\n23\nLocation\nAnywhere in the US\nRemote (US)\nAlabama (AL)\nArizona (AZ)\nArkansas (AR)\nCalifornia (CA)\nColorado (CO)\nConnecticut (CT)\nDistrict of Columbia (DC)\nFlorida (FL)\nGeorgia (GA)\nHawaii (HI)\nIdaho (ID)\nIllinois (IL)\nIndiana (IN)\nIowa (IA)\nKansas (KS)\nLouisiana (LA)\nMaine (ME)\nMa",
+ "attempts": 2,
+ "usage": {
+  "input": 55097,
+  "output": 2014,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13033
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "milanm--aztree",
+  "backing_services": [],
+  "size": {
+   "files": 8,
+   "loc": 5624,
+   "tokens": 142037
+  },
+  "requires": [
+   "python 3.13",
+   "node 22"
+  ],
+  "setup": [],
+  "build": null,
+  "run": "python -m aztree --help",
+  "test": "python -m unittest discover -s tests -v",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/milanm/aztree",
+  "commit": "1ceb578ab8c9bb0b918a63aca3727f7ee350482b",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cd359500ff9fef99ea9a54d5f8fb51b8c589d075135a1e4fdd71a0db98e18442"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Branko Petric",
+  "stars": 119,
+  "last_upstream_commit": "2026-10-12",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command line tool that shows Azure costs as a treemap, and its demo mode works without an Azure account.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.13-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [],
+  "build": null,
+  "run": "python -m aztree --help",
+  "test": "python -m unittest discover -s tests -v",
+  "example": "python -m aztree --demo --no-open --out aztree.html && ls -l aztree.html",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: aztree [-h] [--version] [--demo] [--subscription ID_OR_NAME | --all |\n              --scope SCOPE | --focus PATH] [--days DAYS]\n              [--metric {ActualCost,AmortizedCost}] [--no-advisor] [--tag KEY]\n              [--no-graph] [--from [JSON]] [--out OUT] [--no-open]\n              [--export [FILE]] [--verbose]\n\nSee where your Azure money goes, as a treemap.\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n  --demo                use fake data (no Azure access needed)\n  --subscription ID_OR_NAME\n                        subscription to read, repeat for more (default: the\n                        Azure CLI's current one)\n  --all                 read every enabled subscription you can see\n  --scope SCOPE         any Cost Management scope, e.g. a billing account (not\n                        tested yet)\n  --focus PATH          read Cost Management FOCUS export files (CSV) instead\n                        of calling Azure: a file or a folder, repeat for more\n  --days DAYS           period to show, compared with the period before it\n                        (default 30)\n  --metric {ActualCost,AmortizedCost}\n                        AmortizedCost spreads reservation and savings plan\n                        purchases over their term\n  --no-advisor          skip Azure Advisor's cost recommendations\n  --tag KEY             tag for the tag view (default: the tag on the most\n                        resources)\n  --no-graph            skip the Resource Graph checks for idle resources\n  --from [JSON]         reopen saved data without calling Azure (default: the\n                        last run)\n  --out OUT             where to write the page (default\n                        ~/.aztree/aztree.html)\n  --no-open             don't open the browser\n  --export [FILE]       write a summary JSON for an AI agent (default\n                        ~/.aztree/aztree-export.json) instead of the page\n  --verbose             print pages, rows and query units per request\n",
+  "example_output": "aztree: wrote /work/app/aztree.html\n-rw-r--r-- 1 sandbox sandbox 194611 Dec 26 07:50 aztree.html\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 14821,
+  "output": 759,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03723
+ }
+}

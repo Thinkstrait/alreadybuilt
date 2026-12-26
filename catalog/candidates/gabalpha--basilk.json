@@ -1,0 +1,90 @@
+{
+ "category": "kanban",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "gabalpha--basilk",
+  "backing_services": [],
+  "size": {
+   "files": 10,
+   "loc": 1121,
+   "tokens": 16731
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "./target/release/basilk",
+  "test": "cargo test --release --locked",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/GabAlpha/basilk",
+  "commit": "361f9bf12c101129d6d59fffe53c81307feca67d",
+  "main_language": "rust",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE-MIT",
+    "sha256": "550b090ebc7da4abc1d2b9a00882a19c4c7088eeab05b2d78fd82d09ddf30b02"
+   },
+   {
+    "path": "LICENSE-APACHE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Gabriele Alfarano",
+  "stars": 216,
+  "last_upstream_commit": "2025-05-24",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete terminal kanban task manager that stores its data in local JSON files and needs no external services.",
+  "category": "kanban",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "./target/release/basilk",
+  "test": "cargo test --release --locked",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "::basilk::┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││││└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘<Up/Downk/j>next/prev-<Enter/Right/l>gototasks-<n>new-<r>rename-<d>delete-<q>quit"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 6708,
+  "output": 595,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.01937
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "category": "security-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "slok--agebox",
+  "backing_services": [],
+  "size": {
+   "files": 58,
+   "loc": 6624,
+   "tokens": 85490
+  },
+  "requires": [
+   "go 1.24",
+   "apt openssh-client"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/agebox ./cmd/agebox",
+  "run": "./bin/agebox --help",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/slok/agebox",
+  "commit": "96d1209e4eae9c5a2e26c1dc4c6192487ca08c5b",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "eccc1c7559b9efee4bf64ba3d5a2dad21f98372715d4adf11c08c5ac38226d9c"
+   }
+  ],
+  "copyright": null,
+  "stars": 371,
+  "last_upstream_commit": "2025-04-16",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 7,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc, Go/golang.org/x/crypto GHSA-jppx-rxg9-jmrx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "agebox is a complete command line tool for encrypting repository files, and it runs locally with no external services or accounts.",
+  "category": "security-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.24-bookworm",
+  "packages": [
+   "openssh-client"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/agebox ./cmd/agebox",
+  "run": "./bin/agebox --help",
+  "test": "go test ./...",
+  "example": "mkdir -p demo/keys && cd demo && ssh-keygen -qt ed25519 -N '' -f id && cp id.pub keys && date>s && ../bin/agebox init && ../bin/agebox encrypt s && ../bin/agebox cat s.agebox --private-keys id",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: agebox [<flags>] <command> [<args> ...]\n\nAge based repo file encrypt helper.\n\n\nFlags:\n  --[no-]help       Show context-sensitive help (also try --help-long and\n                    --help-man). ($AGEBOX_HELP)\n  --[no-]version    Show application version. ($AGEBOX_VERSION)\n  --[no-]debug      Enable debug mode. ($AGEBOX_DEBUG)\n  --[no-]no-log     Disable logger. ($AGEBOX_NO_LOG)\n  --[no-]no-color   Disable logger color. ($AGEBOX_NO_COLOR)\n  --logger=default  Selects the logger type. ($AGEBOX_LOGGER)\n\nCommands:\nhelp [<command>...]\n    Show help.\n\ninit\n    Initializes the repository (box) for encrypting files with agebox.\n\nencrypt [<flags>] [<files>...]\n    Encrypts and tracks any number of files.\n\ndecrypt [<flags>] [<files>...]\n    Decrypts any number of tracked files.\n\nreencrypt [<flags>]\n    Reencrypts the tracked files.\n\nuntrack [<flags>] [<files>...]\n    Untracks any number of tracked files.\n\ncat [<flags>] [<files>...]\n    Decrypts any number of tracked files and prints them to stdout.\n\nvalidate [<flags>]\n    Validates the files are in correct state (e.g encrypted and not decrypted).\n\n\n",
+  "example_output": "INFO[0000] Box initialized                               svc=box.init.Service version=dev\nINFO[0000] Loaded public keys                            keys=1 svc=storage.fs.KeyRepository version=dev\nINFO[0000] Secret encrypted                              secret-id=s svc=box.encrypt.Service version=dev\nSat Dec 26 07:55:08 UTC 2026\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 27030,
+  "output": 3128,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08534
+ }
+}

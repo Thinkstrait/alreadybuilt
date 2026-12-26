@@ -1,0 +1,98 @@
+{
+ "category": "forms-surveys",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "surveyjs--surveyjs-aspnet-core",
+  "backing_services": [],
+  "size": {
+   "files": 169,
+   "loc": 15133,
+   "tokens": 320577
+  },
+  "requires": [
+   "dotnet sdk 10.0"
+  ],
+  "setup": [
+   "dotnet restore surveyjs-aspnet-core.csproj",
+   "dotnet restore tests/SurveyJs.Tests"
+  ],
+  "build": "dotnet build surveyjs-aspnet-core.csproj --no-restore",
+  "run": "dotnet run --no-build",
+  "test": "dotnet test tests/SurveyJs.Tests",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/surveyjs/surveyjs-aspnet-core",
+  "commit": "2bf5633058e915ec3a2f03494a85ea9b8e5e2f51",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "356a3beba2c1277a63d20da80b2dcd0903da065a2335cdcc8df48e5b6f8f4a16"
+   }
+  ],
+  "copyright": "Copyright (c) 2015-2026 Devsoft Baltic OÜ - https://surveyjs.io/",
+  "stars": 117,
+  "last_upstream_commit": "2026-12-09",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a runnable ASP.NET Core example application with its own pages and SQLite storage; only some examples need the external SurveyJS service or an AI key.",
+  "category": "forms-surveys",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "dotnet restore surveyjs-aspnet-core.csproj",
+   "dotnet restore tests/SurveyJs.Tests"
+  ],
+  "build": "dotnet build surveyjs-aspnet-core.csproj --no-restore",
+  "run": "dotnet run --no-build",
+  "test": "dotnet test tests/SurveyJs.Tests",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "ASP.NET Core Backend Integration · SurveyJS",
+  "elements": 99
+ },
+ "page_text": "Step-by-Step ASP.NET Core Backend Integration\n\nBuild an ASP.NET Core Backend for Your SurveyJS Forms\n\nLearn how to connect SurveyJS components to a .NET backend using ASP.NET Core. These working examples accompany the ASP.NET Core integration guide and show the code behind each request. SurveyJS does not include a backend, so use these examples as a starting point for your application.\n\nRun Forms\nWork with Records\nAnalyze Results with Dashboard\nEdit Forms in Survey Creator\nRun Server-Side Workflows\nView on GitHub\nRun Forms\n\nSurveyJS Form Library displays forms in the browser. Start with an ASP.NET Core endpoint that saves submitted answers, then add the workflows your application needs.\n\nMIT\nSave Responses\n\nUse when: Your form needs to collect and store submitted answers.\n\nRun Example\nView Source ↗︎\nRead Guide ↗︎\n\nMIT\nLoad JSON Schemas, Variables, and Answers\n\nUse when: Your form needs user-specific data or previously saved answers.\n\nRun Example\nView Source ↗︎\nRead Guide ↗︎\n\nMIT\nResume",
+ "attempts": 1,
+ "usage": {
+  "input": 21771,
+  "output": 1421,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05775
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "category": "rss-reader",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "juherr--kill-the-news",
+  "backing_services": [],
+  "size": {
+   "files": 124,
+   "loc": 22243,
+   "tokens": 287943
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build:client",
+  "run": "npx wrangler dev --port 8787",
+  "test": "npm test",
+  "port": 8787,
+  "open": "/",
+  "env_required": [
+   "WRANGLER_SEND_METRICS"
+  ],
+  "config_files": [
+   {
+    "path": "wrangler.toml",
+    "purpose": "Local Wrangler configuration with a simulated KV namespace and a test admin password."
+   }
+  ],
+  "source": "https://github.com/juherr/kill-the-news",
+  "commit": "44fcbfc4f647919d98a1325d1f2209643df3443d",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6ddc83af2c59ec99b1d6b3f716d14f1e15cc99d6a47063845f4f3b8ba30e352c"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Young Lee",
+  "stars": 28,
+  "last_upstream_commit": "2026-05-25",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Runs scripts during installation: package.json: prepare: husky && npm run build:client"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete newsletter-to-RSS Cloudflare Worker with an admin UI, and wrangler dev runs it locally without a Cloudflare account.",
+  "category": "rss-reader",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "WRANGLER_SEND_METRICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "wrangler.toml",
+    "content": "name = \"kill-the-news\"\nmain = \"src/index.ts\"\ncompatibility_date = \"2026-05-01\"\ncompatibility_flags = [\"nodejs_compat\"]\n\n[[rules]]\ntype = \"Text\"\nglobs = [\"**/*.css\"]\nfallthrough = true\n\n[[kv_namespaces]]\nbinding = \"EMAIL_STORAGE\"\nid = \"local-email-storage\"\n\n[vars]\nDOMAIN = \"localhost\"\nADMIN_PASSWORD = \"test\"\n",
+    "purpose": "Local Wrangler configuration with a simulated KV namespace and a test admin password."
+   }
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build:client",
+  "run": "npx wrangler dev --port 8787",
+  "test": "npm test",
+  "example": null,
+  "port": 8787,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8787",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8787/",
+  "title": "Status — kill-the-news",
+  "elements": 4
+ },
+ "page_text": "kill-the-news\nstatus\nkill-the-news\n\nInstance status & monitoring\n\nGo to admin\n0\nActive feeds\n0\nEmails received\nFEEDS\n0\nFeeds created\n0\nFeeds deleted\n0\nNet feeds\n0\nUnsubscribes sent\nNever\nLast feed created\nEMAILS\n0\nEmails received\n0\nEmails rejected\n0\nForwarded (catch-all)\n0\nDeduplicated\n—\nAcceptance rate\n—\nAvg emails / feed\nNever\nLast email\nDISTRIBUTION\n0\nWebSub subscribers\nSTORAGE\n—\nKV space used (est.)\nOff\nAttachments (R2)\nINSTANCE\n—\nUptime\nNever\nOnline since\nkill-the.news\n·\n♥ Sponsor\n·\nv0.4.0-develop",
+ "attempts": 1,
+ "usage": {
+  "input": 17942,
+  "output": 1665,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05253
+ }
+}

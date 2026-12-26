@@ -1,0 +1,109 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "mllam--neural-lam",
+  "backing_services": [],
+  "size": {
+   "files": 103,
+   "loc": 30747,
+   "tokens": 453315
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --group dev --locked"
+  ],
+  "build": null,
+  "run": ".venv/bin/python -m neural_lam.train_model --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "MPLBACKEND"
+  ],
+  "config_files": [
+   {
+    "path": "make_example_graph.py",
+    "purpose": "Builds a mesh graph from the synthetic test datastore, so the example needs no downloaded weather data."
+   }
+  ],
+  "source": "https://github.com/mllam/neural-lam",
+  "commit": "b9d5b26c80214f72e4853b06f2f37fbbf0f56ca5",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.txt",
+    "sha256": "185d225f39304aa454cd585f51b46c8621f336df35a5af1d5c11e451bba1f049"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Neural-LAM Contributors",
+  "stars": 323,
+  "last_upstream_commit": "2026-12-07",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a command-line program for building graphs and training and evaluating weather forecasting models, and it runs on CPU without any account when PyTorch is installed from PyPI.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "MPLBACKEND",
+    "value": "Agg"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "make_example_graph.py",
+    "content": "import os\n\nfrom neural_lam.create_graph import create_graph_from_datastore\nfrom tests.dummy_datastore import DummyDatastore\n\noutput_dir = \"graph_example\"\ncreate_graph_from_datastore(DummyDatastore(), output_dir)\nprint(\"Created graph files:\", sorted(os.listdir(output_dir)))\n",
+    "purpose": "Builds a mesh graph from the synthetic test datastore, so the example needs no downloaded weather data."
+   }
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --group dev --locked"
+  ],
+  "build": null,
+  "run": ".venv/bin/python -m neural_lam.train_model --help",
+  "test": ".venv/bin/python -m pytest tests/test_gnn_layers.py tests/test_ensemble_metrics.py",
+  "example": ".venv/bin/python make_example_graph.py && ls -l graph_example",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "                    1)\n  --create_gif                   If set, create GIF animations from prediction PNG frames and save\n                                 to disk. PNGs are always created and logged to wandb/mlflow.\n                                 (default: False)\n\nLogger Settings:\n  --logger {wandb,mlflow}        Logger to use for training (wandb/mlflow) (default: wandb)\n  --logger-project LOGGER_PROJECT\n                                 Logger project name, for eg. Wandb (default: neural_lam)\n  --logger_run_name LOGGER_RUN_NAME\n                                 Logger run name, for e.g. MLFlow (with default value `None` neural-\n                                 lam's default format string is used) (default: None)\n  --wandb_id WANDB_ID            Wandb run ID to use. If the run ID already exists in the project,\n                                 W&B resumes that run. If it does not exist, W&B creates a new run\n                                 with that ID. Useful on HPC systems with limited job runtimes or\n                                 that may crash, allowing training to be continued across multiple\n                                 job submissions. (default: None)\n\nMetrics & Monitoring:\n  --val_steps_to_log VAL_STEPS_TO_LOG [VAL_STEPS_TO_LOG ...]\n                                 Steps to log val loss for (default: [1, 2, 3, 5, 10])\n  --train_steps_to_log TRAIN_STEPS_TO_LOG [TRAIN_STEPS_TO_LOG ...]\n                                 Steps to log train loss for during training (optional) (default:\n                                 [])\n  --metrics_watch METRICS_WATCH [METRICS_WATCH ...]\n                                 List of metrics to watch, including any prefix (e.g. val_rmse)\n                                 (default: [])\n  --var_leads_metrics_watch VAR_LEADS_METRICS_WATCH\n                                 JSON string with variable-IDs and lead times to log watched metrics\n                                 (e.g. '{\"1\": [1, 2], \"3\": [3, 4]}') (default: {})\n\nData Loading & Forcing:\n  --num_past_forcing_steps NUM_PAST_FORCING_STEPS\n                                 Number of past time steps to use as input for forcing data\n                                 (default: 1)\n  --num_future_forcing_steps NUM_FUTURE_FORCING_STEPS\n                                 Number of future time steps to use as input for forcing data\n                                 (default: 1)\n  --num_past_boundary_steps NUM_PAST_BOUNDARY_STEPS\n                                 Number of past time steps to use as input for boundary forcing,\n                                 when present (default: 1)\n  --num_future_boundary_steps NUM_FUTURE_BOUNDARY_STEPS\n                                 Number of future time steps to use as input for boundary forcing,\n                                 when present (default: 1)\n  --load_single_member           If set, only use ensemble member 0 instead of treating all ensemble\n                                 members as independent samples. (default: False)\n",
+  "example_output": "2026-12-26 08:35:56.190 | INFO     | neural_lam.create_graph:create_graph:434 - Writing graph components to graph_example\n/work/app/.venv/lib/python3.12/site-packages/torch_geometric/utils/convert.py:249: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)\n  data[key] = torch.tensor(value)\nCreated graph files: ['g2m_edge_index.pt', 'g2m_features.pt', 'm2g_edge_index.pt', 'm2g_features.pt', 'm2m_edge_index.pt', 'm2m_features.pt', 'mesh_features.pt', 'metainfo.yaml']\ntotal 1660\n-rw-r--r-- 1 sandbox sandbox 214170 Dec 26 08:35 g2m_edge_index.pt\n-rw-r--r-- 1 sandbox sandbox 160972 Dec 26 08:35 g2m_features.pt\n-rw-r--r-- 1 sandbox sandbox 641626 Dec 26 08:35 m2g_edge_index.pt\n-rw-r--r-- 1 sandbox sandbox 481612 Dec 26 08:35 m2g_features.pt\n-rw-r--r-- 1 sandbox sandbox  99162 Dec 26 08:35 m2m_edge_index.pt\n-rw-r--r-- 1 sandbox sandbox  74764 Dec 26 08:35 m2m_features.pt\n-rw-r--r-- 1 sandbox sandbox   7443 Dec 26 08:35 mesh_features.pt\n-rw-r--r-- 1 sandbox sandbox     20 Dec 26 08:35 metainfo.yaml\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 41904,
+  "output": 4472,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.12852
+ }
+}

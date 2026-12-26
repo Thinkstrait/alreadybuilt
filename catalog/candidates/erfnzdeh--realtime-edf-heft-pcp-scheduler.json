@@ -1,0 +1,89 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "erfnzdeh--realtime-edf-heft-pcp-scheduler",
+  "backing_services": [],
+  "size": {
+   "files": 25,
+   "loc": 1949,
+   "tokens": 29955
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python -m rtsim.demo --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/erfnzdeh/realtime-edf-heft-pcp-scheduler",
+  "commit": "e1f388622d2c6965c10d604926a8dd213f50e847",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "14bec052d0d261da7642165b44ecc9b6352e6d33c54d2762c53e8596b4d3ba85"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Pourya Erfanzadeh",
+  "stars": 76,
+  "last_upstream_commit": "2026-08-11",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 6,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/pillow GHSA-332p-7hrc-92wf, PyPI/pillow GHSA-3f63-hfp8-52jq, PyPI/pillow GHSA-5x8w-8jj5-q52h, PyPI/pillow GHSA-8g5g-8vmr-9782"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line real-time scheduling simulator that needs only Python packages and works offline.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python -m rtsim.demo --help",
+  "test": null,
+  "example": "python -m rtsim.demo",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: demo.py [-h] [--seed SEED] [--out OUT] [--no-gantt] [-v]\n\nSchedule and report one task set.\n\noptions:\n  -h, --help     show this help message and exit\n  --seed SEED    random seed\n  --out OUT      output directory\n  --no-gantt     skip the Gantt chart\n  -v, --verbose  print the chronological scheduler event trace (dispatch,\n                 preempt, PCP lock/block/release, finish)\n",
+  "example_output": "CR*C_i=5593  avg per edge=174.8  internal-edge comm range=91..260\n tau_3: comm budget CCR*C_i=725  avg per edge=8.5  internal-edge comm range=4..13\n tau_4: comm budget CCR*C_i=7441  avg per edge=225.5  internal-edge comm range=120..332\n tau_5: comm budget CCR*C_i=765  avg per edge=25.5  internal-edge comm range=13..37\n tau_6: comm budget CCR*C_i=743  avg per edge=8.2  internal-edge comm range=4..12\n tau_7: comm budget CCR*C_i=989  avg per edge=10.4  internal-edge comm range=5..16\n\n======================================================================\nSTEP 7-8  RESOURCES & CRITICAL SECTIONS\n======================================================================\nresource access distribution (total = 50):\n   resource l_0: 16 accesses\n   resource l_1: 9 accesses\n   resource l_2: 10 accesses\n   resource l_3: 15 accesses\nnodes containing critical sections: 46\n\n======================================================================\nSTEP 9  PCP GLOBAL CEILINGS\n======================================================================\nceiling = highest priority (min deadline, then max rank) among users\n   resource l_0: ceiling=(deadline=2000, rank=245)\n   resource l_1: ceiling=(deadline=2000, rank=153)\n   resource l_2: ceiling=(deadline=2000, rank=200)\n   resource l_3: ceiling=(deadline=2000, rank=155)\n\n======================================================================\nSTEP 1  PLATFORM GAPS (background load -> idle intervals)\n======================================================================\n core 0: occ=0.35  gaps: [0,1796], [3476,5190], [5241,5370], [5739,6000]\n core 1: occ=0.35  gaps: [0,760], [2860,6000]\n core 2: occ=0.35  gaps: [0,424], [1162,3132], [3217,3545], [4822,6000]\n core 3: occ=0.35  gaps: [0,511], [835,1759], [2718,4828], [4942,5072], [5433,5507], [5849,6000]\n core 4: occ=0.35  gaps: [0,659], [705,971], [1039,2549], [2624,2990], [4414,4884], [5371,6000]\n core 5: occ=0.35  gaps: [0,528], [755,776], [1089,4116], [5676,6000]\n core 6: occ=0.35  gaps: [0,889], [921,977], [3044,6000]\n core 7: occ=0.35  gaps: [0,187], [1817,2143], [2613,6000]\n\n======================================================================\nSTEP 6  SCHEDULING RESULT (EDF + HEFT rank, preemptive, PCP)\n======================================================================\n tau_0: finish=   379.8  deadline=2000  [OK ]\n tau_1: finish=  1925.1  deadline=4000  [OK ]\n tau_2: finish=  3099.1  deadline=4000  [OK ]\n tau_3: finish=  1864.3  deadline=2000  [OK ]\n tau_4: finish=  5141.4  deadline=6000  [OK ]\n tau_5: finish=  3479.3  deadline=4000  [OK ]\n tau_6: finish=   380.5  deadline=2000  [OK ]\n tau_7: finish=   380.9  deadline=2000  [OK ]\n\n======================================================================\nSTEP 10  OUTCOME\n======================================================================\nschedulable             : True  (metric=1)\nQoS (linear deadline)    : 1.000\ndeadline misses          : 0 / 8\nexecution segments       : 3759\n\nGantt chart saved to: out/gantt_seed12345.png\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 14475,
+  "output": 1645,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0454
+ }
+}

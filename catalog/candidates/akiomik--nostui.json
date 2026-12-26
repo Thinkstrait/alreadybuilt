@@ -1,0 +1,113 @@
+{
+ "category": "social-network",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "akiomik--nostui",
+  "backing_services": [],
+  "size": {
+   "files": 57,
+   "loc": 12611,
+   "tokens": 191251
+  },
+  "requires": [
+   "rust 1.91.1",
+   "apt libdbus-1-dev pkg-config tmux"
+  ],
+  "setup": [
+   "mkdir -p ~/.config/nostui",
+   "cp config.example.local.json ~/.config/nostui/config.json",
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --locked",
+  "run": "tmux -u -S .tmux.sock new-session cargo run --locked",
+  "test": "TZ=Asia/Tokyo cargo test --all-features --workspace",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "TERM"
+  ],
+  "config_files": [
+   {
+    "path": "config.example.local.json",
+    "purpose": "Read-only configuration with a public key, copied to ~/.config/nostui/config.json"
+   }
+  ],
+  "source": "https://github.com/akiomik/nostui",
+  "commit": "fa14cd20111e6ebd8be482ea895da67ca0503a2f",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1a3a8f18116ae9207bda3416f2c0a1a449eb417c257044c7df58d3553376797b"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Akiomi Kamakura <akiomik@gmail.com>",
+  "stars": 72,
+  "last_upstream_commit": "2026-12-21",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete terminal client for Nostr that starts in read-only mode with a public key, needing no account and using relays only for content.",
+  "category": "social-network",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "rust:1.91.1-bookworm",
+  "packages": [
+   "libdbus-1-dev",
+   "pkg-config",
+   "tmux"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "TERM",
+    "value": "xterm-256color"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "config.example.local.json",
+    "content": "{\n  \"key\": \"npub1sg6plzptd64u62a878hep2kev88swjh3tw00gjsfl8f237lmu63q0uf63m\",\n  \"relays\": [\"ws://localhost:7777\"]\n}\n",
+    "purpose": "Read-only configuration with a public key, copied to ~/.config/nostui/config.json"
+   }
+  ],
+  "setup": [
+   "mkdir -p ~/.config/nostui",
+   "cp config.example.local.json ~/.config/nostui/config.json",
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --locked",
+  "run": "tmux -u -S .tmux.sock new-session cargo run --locked",
+  "test": "TZ=Asia/Tokyo cargo test --all-features --workspace",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       (B                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                (B                                                                                                                                                                                                                                                                                                    sg6pl:uf63m(B                                                                                                             (B[Home]loading...\n\n[0] 0:target/debug/nostui*                                                                \"b1e132e4802e\" 08:28 26-Dec-26(B(B>[terminated]\n\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 29586,
+  "output": 3288,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09205
+ }
+}

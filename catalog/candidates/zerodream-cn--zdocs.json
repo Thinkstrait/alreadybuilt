@@ -1,0 +1,96 @@
+{
+ "category": "wiki",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "zerodream-cn--zdocs",
+  "backing_services": [],
+  "size": {
+   "files": 15,
+   "loc": 10595,
+   "tokens": 107328
+  },
+  "requires": [
+   "php 8.4",
+   "composer"
+  ],
+  "setup": [],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/ZeroDream-CN/ZDocs",
+  "commit": "2bf7db2cab4df2f0e05d6d57b34af6297cb44300",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "02eb909109db0e9ffeeb6e8b973490c9da60f2bcf748438de41e7b10b784de8d"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 ZeroDream-CN",
+  "stars": 59,
+  "last_upstream_commit": "2026-07-12",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "public/css/font-awesome.min.css is under CC-BY-4.0",
+  "public/css/font-awesome.min.css is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "ZDocs is a complete PHP documentation system used in the browser, and it appears to need only PHP, with no paid account or special hardware.",
+  "category": "wiki",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "",
+  "elements": 0
+ },
+ "page_text": "\nFatal error: Uncaught PDOException: could not find driver in /work/app/zdocs/zdocs.php:17 Stack trace: #0 /work/app/zdocs/zdocs.php(17): PDO->__construct('mysql:host=\\xE6\\x95\\xB0\\xE6...', '\\xE6\\x95\\xB0\\xE6\\x8D\\xAE\\xE5\\xBA\\x93\\xE8\\xB4\\xA6\\xE5\\x8F\\xB7', Object(SensitiveParameterValue)) #1 /work/app/zdocs/zdocs.php(12): ZDocs->InitDatabase() #2 /work/app/index.php(5): ZDocs->__construct() #3 {main} thrown in /work/app/zdocs/zdocs.php on line 17\n",
+ "attempts": 1,
+ "usage": {
+  "input": 12548,
+  "output": 1567,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04077
+ }
+}

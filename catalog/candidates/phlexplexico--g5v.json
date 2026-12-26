@@ -1,0 +1,110 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "phlexplexico--g5v",
+  "backing_services": [],
+  "size": {
+   "files": 46,
+   "loc": 9034,
+   "tokens": 96224
+  },
+  "requires": [
+   "node 16"
+  ],
+  "setup": [
+   "yarn install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "yarn serve --port 8080",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/PhlexPlexico/G5V",
+  "commit": "30d550726a7102ffe6aa4527d5a17fc88c093051",
+  "main_language": "vue",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "83c7599cdcb1dec6bf5c59c9e0ff8368c8a6fbd020c77e57e2be6d42be426739"
+   }
+  ],
+  "copyright": "Copyright (c) 2019 PhlexPlexico",
+  "stars": 69,
+  "last_upstream_commit": "2026-10-11",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 8,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /api/isLoggedIn 500, /api/isLoggedIn 500, /api/leaderboard 500",
+  "The page loads files from fonts.googleapis.com, cdn.jsdelivr.net",
+  "Packages with a critical vulnerability: npm/@babel/traverse GHSA-67hx-6x53-jw92, npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/immutable GHSA-wf6x-7x77-mvgw, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete web panel for CS:GO match management, and its front end starts on its own, although data and login need a separate G5API server.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:16-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "yarn install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "yarn serve --port 8080",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/isLoggedIn 500",
+   "/api/isLoggedIn 500",
+   "/api/leaderboard 500",
+   "/api/leaderboard/players 500",
+   "/api/matches/limit/3 500",
+   "/api/isLoggedIn 500"
+  ],
+  "url": "http://localhost:8080/",
+  "title": "G5V",
+  "elements": 21
+ },
+ "page_text": "Get5Vue\nTeam Leaderboard\nTeam Name\tWins\tLosses\tRound Difference\nNo data available\nRows per page:\n10\n–\nPlayer Leaderboard\nUser\tTotal Wins1\tKills2\tDeaths\tAssists\tFlashbang Assists\tTotal Rounds Played\tRating\t\nNo data available\nRows per page:\n10\n–\n2026 — Phlex Plexico — Powered by Steam",
+ "attempts": 1,
+ "usage": {
+  "input": 10899,
+  "output": 925,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03105
+ }
+}
