@@ -1,0 +1,67 @@
+schema_version: 1
+id: "0x30c4--ghostbin"
+name: GhostBin
+description: Pastebin server where people upload text from a terminal with curl and get a link with expiry and read limits.
+category: snippet-pastebin
+keywords: [pastebin, paste, share text, snippets, burn after read, terminal upload]
+stack: [go, redis, docker]
+app_type: api
+features:
+  - text: Upload a file or piped output with curl and get back a paste link
+    evidence: [pkg/webappsrv/handlers/handlers.handlers.go]
+  - text: Expiry in seconds (default 69 days) and read limit (default 4096)
+    evidence: [internal/services/paste.services.go]
+  - text: Random paste IDs of 8 or more characters on request
+    evidence: [internal/services/paste.services.go]
+  - text: Delete a paste using the secret set at upload
+    evidence: [internal/repositories/paste.repositories.go]
+  - text: Shell script that uploads with these options
+    evidence: [gbin.sh]
+not_included: [Web form for creating pastes, User accounts, Syntax highlighting, Editing pastes, Rate limiting or IP blocking]
+good_for: Self-hosting a paste service that is used from terminals and scripts
+not_for: People who paste through a browser, or public hosting without added abuse controls
+data_model: [Paste]
+auth: [none]
+external_services: []
+backing_services: [redis]
+ui_languages: [en]
+size: {files: 26, loc: 1145, tokens: 13014}
+requires: [go 1.23]
+setup: [cp env-example .env, cp env-example .env.dev, mkdir -p data/pasteData data/paste_data_dev logs, go mod download]
+build: go build -o bin/ghostbin ./cmd/webapp
+run: "./bin/ghostbin"
+test: go test ./...
+port: 8080
+open: /
+env_required: [HOST, PORT, REDIS_ADDRESS, REDIS_PASSWORD, REDIS_DB_NUMBER]
+config_files: []
+structure:
+  - {path: cmd/webapp/main.go, role: Startup and environment settings}
+  - {path: pkg/webappsrv/handlers, role: Routes and request handling}
+  - {path: internal/services, role: Paste rules and file saving}
+  - {path: internal/repositories/paste.repositories.go, role: 'Paste metadata in Redis, read counts, deletion'}
+  - {path: internal/models/pastes.models.go, role: Paste record}
+  - {path: pkg/webappsrv/server.go, role: HTTP server setup}
+  - {path: public, role: Usage pages for browsers and command line}
+  - {path: docker-compose.yml, role: Production app and Redis containers}
+customize:
+  - {what: 'Usage text, terms, contact and donation details', where: public/index.html}
+  - {what: Short help shown to command line clients, where: public/index_cli.html}
+  - {what: Server address used by the upload script, where: gbin.sh}
+  - {what: 'Default expiry, read limit and random ID rule', where: internal/services/paste.services.go}
+  - {what: Characters used in random paste IDs, where: internal/services/utils.services.go}
+  - {what: Server timeouts, where: pkg/webappsrv/server.go}
+known_issues: [The commands were tested with redis at 127.0.0.1. Use your own values., 'Files stay on disk after expiry, last read or deletion', 'Oversized uploads still return a link, which then gives 404', 'Default paste URLs are sequential hex numbers, so others can guess them', Delete secrets are stored in plain text, Page text and gbin.sh point to gbin.me; script uploads go there until changed, Page says IP and user agent are stored per upload; code only logs the address, 'deepurl below 8 is ignored, though the page shows 3']
+source: https://github.com/0x30c4/GhostBin
+commit: "41766ece6c9e7958003ac03126ca65432587aef9"
+main_language: go
+license: BSD-3-Clause
+license_files:
+  - {path: LICENSE, sha256: ed2675031ff477c2867cba3b644826bdf5fe5e5855a2d3ce51e1ed85983bae5f}
+copyright: Copyright (c) 2018, the respective contributors, as shown by the AUTHORS file.
+stars: 60
+last_upstream_commit: "2026-05-03"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,72 @@
+schema_version: 1
+id: demokratie-live--democracy-development
+name: DEMOCRACY
+description: Imports German Bundestag bills and votes, serves an API and a vote editor.
+category: polls-voting
+keywords: [parliament, bundestag, votes, legislation, deputies]
+stack: [typescript, nodejs, mongodb, graphql, nextjs]
+app_type: api
+features:
+  - text: GraphQL API for bills, polls and deputies
+    evidence: [bundestag.io/api/src/graphql/resolvers/Procedure.ts]
+  - text: Imports bills from the Bundestag DIP system
+    evidence: [services/cron-jobs/crawler/src/importProceduresExecutor.ts]
+  - text: Imports named poll results
+    evidence: [services/cron-jobs/import-named-polls/src/process-named-poll.ts]
+  - text: Admin UI to enter party vote results
+    evidence: [bundestag.io/admin/src/components/Procedures/VoteResultsForm.tsx]
+  - text: AI finds the vote passage in protocols
+    evidence: [services/non-named-votes-ai/src/utils.ts]
+  - text: Sends queued push notifications
+    evidence: [services/cron-jobs/push-send-queued/src/index.ts]
+  - text: Website with vote lists and search
+    evidence: [democracy/desktop/src/pages/suche.tsx]
+not_included: [Casting votes by citizens, SMS sending for phone checks, User registration]
+good_for: Tracking German Bundestag bills and votes with an editor back office
+not_for: Running polls, or other parliaments without new importers
+data_model: [Procedure, NamedPoll, Deputy, Device, PushNotification]
+auth: [api-key, other]
+external_services: [Bundestag DIP API key, Firebase, Anthropic API]
+backing_services: [mongodb]
+ui_languages: [de]
+size: {files: 430, loc: 24595, tokens: 333326}
+requires: [node 22]
+setup: [npx --yes pnpm@10.26.0 install --frozen-lockfile --filter "bundestag.io..."]
+build: npx --yes pnpm@10.26.0 --filter "bundestag.io..." run build
+run: npx --yes pnpm@10.26.0 --filter bundestag.io run dev
+test: npx --yes pnpm@10.26.0 --filter bundestag.io run test
+port: 3100
+open: POST /
+env_required: [DB_URL, PORT, GRAPHQL_PATH, BIO_EDIT_TOKEN]
+config_files: []
+structure:
+  - {path: bundestag.io/api, role: GraphQL API server}
+  - {path: bundestag.io/admin, role: Editor interface}
+  - {path: democracy/desktop, role: Public website}
+  - {path: common, role: Shared database models}
+  - {path: services/cron-jobs, role: 'Import, sync and push jobs'}
+  - {path: services/non-named-votes-ai, role: Protocol text extraction service}
+  - {path: services/procedures, role: REST API for procedure lists}
+customize:
+  - {what: Party seat counts per legislative period, where: bundestag.io/api/src/graphql/resolvers/Procedure.ts}
+  - {what: Website name and site settings, where: democracy/desktop/src/utils/AppConfig.ts}
+  - {what: Website GraphQL client, where: democracy/desktop/src/utils/Client.ts}
+  - {what: Website theme, where: democracy/desktop/tailwind.config.js}
+  - {what: AI instructions and model, where: services/non-named-votes-ai/src/utils.ts}
+  - {what: Stored fields of a bill, where: common/bundestagio/src/models/Procedure/schema.ts}
+  - {what: Editor to-do list rules, where: bundestag.io/admin/src/components/Procedures/todo.ts}
+  - {what: 'Admin login and API token, set in a copy of this file', where: bundestag.io/admin/.env.example}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., The server for the website's list and search queries is not included, signIn and scrapeProcedures have no resolver, "4 packages with critical vulnerabilities"]
+source: https://github.com/demokratie-live/democracy-development
+commit: cc2aa3c4910122601e14b2eef2dd905a33d09638
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "445733c6dace8a6eed186302bd5d0c41e183d9c3e53775b5302071b355a12e6d"}
+copyright: null
+stars: 70
+last_upstream_commit: "2026-12-12"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 18, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,72 @@
+schema_version: 1
+id: dedpnd--yaradio-yamusic
+name: YaMusic
+description: Desktop app that opens Yandex Music and adds tray controls, media keys and track alerts.
+category: music-player
+keywords: [music player, yandex music, streaming, songs, media keys, system tray]
+stack: [vuejs, electron, typescript, vuetify]
+app_type: desktop
+features:
+  - text: Shows music.yandex.ru in an embedded web view
+    evidence: [src/views/YandexMusic.vue]
+  - text: Global media keys for play/pause, next, previous and mute
+    evidence: [src/electron/globalShortcut.ts, src/components/Home.vue]
+  - text: Tray menu with play, next, like, dislike, show/hide and quit
+    evidence: [src/electron/menu.ts]
+  - text: Desktop notification with track title, artists and cover
+    evidence: [src/electron/notification.ts]
+  - text: Blocks listed ad and tracking requests and hides banners
+    evidence: [src/background.ts, src/views/YandexMusic.vue]
+  - text: Closing the window hides it; window bounds are saved on quit
+    evidence: [src/background.ts]
+  - text: Applies an HTTP or SOCKS proxy from stored settings
+    evidence: [src/electron/proxy.ts]
+not_included: [Playback of local audio files, Offline downloads, Own library or playlists, 'Yandex Radio view (file exists, not routed)']
+good_for: Wrapping a music website as a desktop app with tray and media keys.
+not_for: Playing your own music files or running your own music service.
+data_model: [settings, lastWindowState]
+auth: [none]
+external_services: [Yandex Music]
+backing_services: []
+ui_languages: [en]
+size: {files: 27, loc: 1246, tokens: 13950}
+requires: [node 16, apt libasound2 libatk-bridge2.0-0, apt libdrm2 libgbm1 libgtk-3-0, apt libnotify4 libnss3 libxshmfence1, apt libxss1 libxtst6]
+setup: [npm install]
+build: null
+run: npm run electron:serve
+test: null
+port: null
+open: null
+env_required: [ELECTRON_DISABLE_SANDBOX, ELECTRON_GET_USE_PROXY, GLOBAL_AGENT_ENVIRONMENT_VARIABLE_NAMESPACE]
+config_files: []
+structure:
+  - {path: src/background.ts, role: 'Main process: window, request blocking, update check'}
+  - {path: src/electron, role: 'Tray menu, shortcuts, notifications, proxy, settings store'}
+  - {path: src/App.vue, role: Hover toolbar with reload button and settings dialog}
+  - {path: src/views/YandexMusic.vue, role: Web view with injected CSS and script}
+  - {path: src/components/Home.vue, role: Passes tray and key commands to the web view}
+  - {path: src/router/index.ts, role: Routes; only the music view is used}
+  - {path: vue.config.js, role: Build and installer configuration}
+customize:
+  - {what: Website loaded and CSS that hides page elements, where: src/views/YandexMusic.vue}
+  - {what: Blocked request list and window size, where: src/background.ts}
+  - {what: 'Product name, app id, installer targets and icons', where: vue.config.js}
+  - {what: Repository used for releases and updates, where: package.json}
+  - {what: Tray menu items, where: src/electron/menu.ts}
+  - {what: Keyboard shortcuts, where: src/electron/globalShortcut.ts}
+  - {what: Default settings and settings file location, where: src/electron/store.ts}
+  - {what: 'Settings dialog, support link and copyright', where: src/App.vue}
+known_issues: ['Settings dialog and main process use different files: changes are not applied', Ctrl/Cmd+Q is registered as a system-wide quit shortcut by default, 'Blocked requests never call the callback, so they hang instead of cancelling', Needs internet; playback control uses the page's externalAPI]
+source: https://github.com/dedpnd/yaradio-yamusic
+commit: b9f659968aeabb3ec80723710841abda909c5cb9
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: cea59fab6a546b299040932620ad01ba4f590cc427ebd9d6f3ae8c271a1055ac}
+copyright: Copyright (c) 2018 dedpnd
+stars: 221
+last_upstream_commit: "2025-11-23"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
