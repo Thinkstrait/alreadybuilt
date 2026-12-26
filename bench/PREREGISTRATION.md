@@ -219,3 +219,6 @@ The tasks were written to fit the catalog, which favors AlreadyBuilt. One repeti
   tokens, times and checks of these 12 runs, which belong to two tasks. Nothing that was already fixed changed.
 - 2026-12-25, after all 72 runs of the pilot: arm C was added for the 6 extra tasks, with the results of the other arms known.
 - 2026-12-26, after the pilot and before any of its runs: the part about larger applications was added, with arm E. Nothing about the main test changed.
+- 2026-12-26, after 7 of the 18 runs on larger applications: the subscription limit stopped the other 11, before they had a result. They are repeated later, if possible with a second
+  subscription. Model, version, image, plugin, catalog, limits and checks stay the same. For one task, arm A had finished and B and E had not, so there the arms do not run at the same
+  time. The report names this task and gives the comparison also without it. Nobody had looked at tokens, prices or checks of the 7 runs.

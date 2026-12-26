@@ -27,4 +27,5 @@ an agent that searches GitHub. They then move here. See D3 in the [decisions](..
 3. Results are on the `results` branch of the private repository: `results/<plan>/<run>/row.json` has the measurements and scores, `raw.tar.gz`
    the full log, code and screenshots, and `infra-*.json` the attempts that did not count.
 
+With `account: second` the runs use another subscription, from the secret `CLAUDE_CODE_OAUTH_TOKEN_2`.
 The workflow needs the secrets `CLAUDE_CODE_OAUTH_TOKEN` and `BENCH_REPO_TOKEN` (see D7 and D20 in the [decisions](../docs/DECISIONS.md)).
