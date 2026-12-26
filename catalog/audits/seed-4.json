@@ -1,0 +1,161 @@
+{
+ "date": "2026-12-26",
+ "model": "claude-opus-5-6",
+ "seed": 4,
+ "picked_by_chance": true,
+ "cards": [
+  "afify--sfm",
+  "agynio--gh-pr-review",
+  "apache--hertzbeat-collector-go",
+  "ashraf-kabir--mern-ecommerce",
+  "besoeasy--originless",
+  "brianrisk--synthblast-threejs-game",
+  "c0d-0x--cruxpass",
+  "dejavumoe--nanorss",
+  "divyviradiya2--ethertransfer",
+  "eoleedi--timetree-exporter",
+  "fivefold--linkding-injector",
+  "frewsxcv--cargo-all-features",
+  "giovantenne--lastsignal",
+  "hashenudara--edoc-doctor-appointment-system",
+  "haskellweekly--haskellweekly",
+  "houbkneghtes--weltenschaft",
+  "htwmedia--htv",
+  "idealistyu--china-ex-city",
+  "jeessy2--backup-x",
+  "lfaoro--flares",
+  "mason-levyy--garmin-personal-mcp",
+  "matt-goldman--blake",
+  "paul-eff--minecraftofflineonlineconverter",
+  "rbardini--resumed",
+  "roshanx0--restaurant-ordering-saas",
+  "samjoshuadud--waylandar",
+  "tanq16--expenseowl",
+  "vincenzo-afk--proctored-mcq-exam-platform",
+  "ybh-ybh--know-where",
+  "zorchenhimer--movienight"
+ ],
+ "open": [],
+ "claims": 1292,
+ "verdicts": {
+  "supported": 1286,
+  "partial": 3,
+  "unsupported": 3
+ },
+ "supported_share": 0.9954,
+ "features_supported_share": 0.9948,
+ "passed": true,
+ "by_field": {
+  "app_type": {
+   "supported": 30
+  },
+  "auth": {
+   "supported": 29,
+   "unsupported": 1
+  },
+  "category": {
+   "supported": 29,
+   "unsupported": 1
+  },
+  "customize": {
+   "supported": 201,
+   "partial": 1,
+   "unsupported": 1
+  },
+  "data_model": {
+   "supported": 30
+  },
+  "description": {
+   "supported": 30
+  },
+  "external_services": {
+   "supported": 30
+  },
+  "features": {
+   "supported": 193,
+   "partial": 1
+  },
+  "good_for": {
+   "supported": 30
+  },
+  "keywords": {
+   "supported": 30
+  },
+  "known_issues": {
+   "supported": 118,
+   "partial": 1
+  },
+  "name": {
+   "supported": 30
+  },
+  "not_for": {
+   "supported": 30
+  },
+  "not_included": {
+   "supported": 142
+  },
+  "stack": {
+   "supported": 30
+  },
+  "structure": {
+   "supported": 274
+  },
+  "ui_languages": {
+   "supported": 30
+  }
+ },
+ "false_claims_added": {
+  "noticed": 90
+ },
+ "tokens": {
+  "input": 2313954,
+  "output": 124985,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 11.75556
+ },
+ "objections": [
+  {
+   "id": "apache--hertzbeat-collector-go",
+   "place": "customize[0]",
+   "claim": "To change \"Manager address, protocol, identity, mode, metrics port\", edit etc/hertzbeat-collector.yaml",
+   "verdict": "partial",
+   "reason": "The metrics port has no effect: internal/config/config.go parses with sigs.k8s.io/yaml, which ignores yaml tags, so the key metrics never fills the field MetricsConfig; the other settings work."
+  },
+  {
+   "id": "fivefold--linkding-injector",
+   "place": "auth",
+   "claim": "How users or clients sign in to it: api-key (possible: none, email-password, oauth, sso, api-key, other)",
+   "verdict": "unsupported",
+   "reason": "Nobody signs in to the extension; the token in src/linkding.js is only sent out to authenticate against the separate linkding server."
+  },
+  {
+   "id": "hashenudara--edoc-doctor-appointment-system",
+   "place": "known_issues[0]",
+   "claim": "Known issue: The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.",
+   "verdict": "partial",
+   "reason": "The test record shows mariadb at 127.0.0.1 with user root and password app, but no command in it uses a user named app; connection.php also uses only root."
+  },
+  {
+   "id": "lfaoro--flares",
+   "place": "category",
+   "claim": "Of the categories in the list, the best one is cli-utility",
+   "verdict": "unsupported",
+   "reason": "cmd/flares/main.go calls itself a DNS backup tool, so backup-sync fits better than cli-utility, which is for tools with another purpose."
+  },
+  {
+   "id": "roshanx0--restaurant-ordering-saas",
+   "place": "features[7]",
+   "claim": "Report page with revenue and order charts, top items and CSV export",
+   "verdict": "partial",
+   "reason": "src/pages/restaurant/Reports.tsx has the order charts, top items and CSV export, but it sums a nonexistent total_amount field, so the revenue chart and total never show revenue."
+  },
+  {
+   "id": "zorchenhimer--movienight",
+   "place": "customize[4]",
+   "claim": "To change \"HTML and wording of chat messages and events\", edit common/chatdata.go",
+   "verdict": "unsupported",
+   "reason": "The server sends JSON and static/js/chat.js builds the displayed HTML and wording, so the HTML() methods in common/chatdata.go do not affect the chat."
+  }
+ ]
+}
