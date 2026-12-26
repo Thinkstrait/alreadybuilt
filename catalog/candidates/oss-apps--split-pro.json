@@ -1,0 +1,167 @@
+{
+ "category": "expense-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "oss-apps--split-pro",
+  "backing_services": [
+   "postgresql",
+   "smtp"
+  ],
+  "size": {
+   "files": 399,
+   "loc": 40467,
+   "tokens": 563291
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx --yes pnpm@12.18.0 install --frozen-lockfile",
+   "npx prisma db execute --file pg_cron_stub.sql",
+   "npx prisma db push",
+   "npx prisma db execute --file prisma/migrations/20251108122842_add_balance_view/migration.sql"
+  ],
+  "build": "npx next build",
+  "run": "npx next start -p 3000",
+  "test": "npx jest --config jest.config.ts",
+  "port": 3000,
+  "open": "/home",
+  "env_required": [
+   "DATABASE_URL",
+   "NEXTAUTH_SECRET",
+   "NEXTAUTH_URL",
+   "FROM_EMAIL",
+   "EMAIL_SERVER_HOST",
+   "EMAIL_SERVER_PORT",
+   "EMAIL_SERVER_USER",
+   "EMAIL_SERVER_PASSWORD"
+  ],
+  "config_files": [
+   {
+    "path": "pg_cron_stub.sql",
+    "purpose": "Stand-in for the pg_cron schema on a PostgreSQL server without the extension. Jobs are recorded but never run."
+   }
+  ],
+  "source": "https://github.com/oss-apps/split-pro",
+  "commit": "0c3acca77e33f6f2a7e3210c8663c072bf4bcc67",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "31ec187d660274c097e494cab39d2d8e03855e4d00c6ff184edcb1fd62408a9a"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 OSS Apps",
+  "stars": 1533,
+  "last_upstream_commit": "2026-12-21",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from api.producthunt.com",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m",
+  "Runs scripts during installation: package.json: postinstall: prisma generate; package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "SplitPro is a complete self-hosted expense-sharing web app that runs on PostgreSQL; a small stand-in for the pg_cron objects lets it start, but recurring expenses will not execute.",
+  "category": "expense-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "NEXTAUTH_SECRET",
+    "value": "test-secret-for-local-use-only"
+   },
+   {
+    "name": "NEXTAUTH_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "FROM_EMAIL",
+    "value": "test@example.com"
+   },
+   {
+    "name": "EMAIL_SERVER_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "EMAIL_SERVER_PORT",
+    "value": "1025"
+   },
+   {
+    "name": "EMAIL_SERVER_USER",
+    "value": "test"
+   },
+   {
+    "name": "EMAIL_SERVER_PASSWORD",
+    "value": "test"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "pg_cron_stub.sql",
+    "purpose": "Stand-in for the pg_cron schema on a PostgreSQL server without the extension. Jobs are recorded but never run.",
+    "content": "CREATE SCHEMA IF NOT EXISTS cron;\n\nCREATE TABLE IF NOT EXISTS cron.job (\n  jobid bigserial PRIMARY KEY,\n  schedule text NOT NULL,\n  command text NOT NULL,\n  nodename text NOT NULL DEFAULT 'localhost',\n  nodeport integer NOT NULL DEFAULT 5432,\n  database text NOT NULL DEFAULT current_database(),\n  username text NOT NULL DEFAULT current_user,\n  active boolean NOT NULL DEFAULT true,\n  jobname text UNIQUE\n);\n\nCREATE OR REPLACE FUNCTION cron.schedule(job_name text, schedule text, command text) RETURNS bigint LANGUAGE sql AS $$\n  INSERT INTO cron.job (jobname, schedule, command) VALUES ($1, $2, $3)\n  ON CONFLICT (jobname) DO UPDATE SET schedule = EXCLUDED.schedule, command = EXCLUDED.command\n  RETURNING jobid;\n$$;\n\nCREATE OR REPLACE FUNCTION cron.schedule(schedule text, command text) RETURNS bigint LANGUAGE sql AS $$\n  INSERT INTO cron.job (schedule, command) VALUES ($1, $2) RETURNING jobid;\n$$;\n\nCREATE OR REPLACE FUNCTION cron.unschedule(job_id bigint) RETURNS boolean LANGUAGE sql AS $$\n  DELETE FROM cron.job WHERE jobid = $1;\n  SELECT true;\n$$;\n\nCREATE OR REPLACE FUNCTION cron.unschedule(job_name text) RETURNS boolean LANGUAGE sql AS $$\n  DELETE FROM cron.job WHERE jobname = $1;\n  SELECT true;\n$$;\n"
+   }
+  ],
+  "setup": [
+   "npx --yes pnpm@12.18.0 install --frozen-lockfile",
+   "npx prisma db execute --file pg_cron_stub.sql",
+   "npx prisma db push",
+   "npx prisma db execute --file prisma/migrations/20251108122842_add_balance_view/migration.sql"
+  ],
+  "build": "npx next build",
+  "run": "npx next start -p 3000",
+  "test": "npx jest --config jest.config.ts",
+  "example": null,
+  "port": 3000,
+  "open": "/home",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [
+   "api.producthunt.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/en/home",
+  "title": "SplitPro: Split Expenses with your friends for free",
+  "elements": 30
+ },
+ "page_text": "SplitPro\n\nEnglish\nTerms\nPrivacy\nSplit expenses with your friends for free.\nAn open source alternative to SplitWise.\nAdd Expense\nStar us on github\n\nFeatures\n\nGroups and Friends\n\nCan create multiple groups or add balance directly. Everything will be consolidated\n\nMultiple currencies\n\nNeed to add expense with different currency for same user? No problem!\n\nUnequal Split\n\nAdvanced split options. By shares, percentage or exact amounts.\n\nPWA support\n\nLove mobile apps? We got you covered. Install it as a PWA and you won't even notice!\n\nUpload Receipts\n\nUpload receipts along with the expense\n\nOpen source\n\nWhich makes it hard to become evil. Easy to self host\n\nImport from splitwise\n\nDon't have to manually migrate balances. You can import users and groups from splitwise\n\nPush notification\n\nNever miss important notifications. Get notified when someone adds an expense or settles up\n\nDebt Simplification\n\nAutomatically simplify group debts to reduce the number of transactions needed between friends\n\n",
+ "attempts": 3,
+ "usage": {
+  "input": 96771,
+  "output": 10578,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.29932
+ }
+}

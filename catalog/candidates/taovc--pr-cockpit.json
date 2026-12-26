@@ -1,0 +1,112 @@
+{
+ "category": "code-review",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "taovc--pr-cockpit",
+  "backing_services": [],
+  "size": {
+   "files": 953,
+   "loc": 30211,
+   "tokens": 689404
+  },
+  "requires": [
+   "node 24",
+   "apt gh"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "npx -y pnpm@9.12.0 install --frozen-lockfile"
+  ],
+  "build": "npm run build",
+  "run": "npm run preview",
+  "test": null,
+  "port": 3001,
+  "open": "/",
+  "env_required": [
+   "ELECTRON_SKIP_BINARY_DOWNLOAD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/taovc/pr-cockpit",
+  "commit": "c635b53dfb501d1e497f9e78a435d760c19bd5fb",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ecf46a13426c2159c7c95c535efdf85c56149fed863257c77c1557774503051f"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Weijie Tao",
+  "stars": 485,
+  "last_upstream_commit": "2026-11-25",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 5,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: npm/@simple-git/argv-parser GHSA-v5rq-49vh-5v5c, npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/proxy-addr GHSA-jqcg-44mw-7w3h, npm/shell-quote GHSA-pqg4-j6r4-53mv",
+  "Runs scripts during installation: package.json: postinstall: nuxt prepare"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete local web app for reviewing pull requests that starts without any account; only the GitHub and AI features need gh and Claude or Codex logins.",
+  "category": "code-review",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [
+   "gh"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ELECTRON_SKIP_BINARY_DOWNLOAD",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "npx -y pnpm@9.12.0 install --frozen-lockfile"
+  ],
+  "build": "npm run build",
+  "run": "npm run preview",
+  "test": "npm test",
+  "example": null,
+  "port": 3001,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3001",
+  "status": 200,
+  "type": "text/html;charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3001/",
+  "title": "PR Cockpit",
+  "elements": 10
+ },
+ "page_text": "PR COCKPIT\nPROJECTS\n+\nINBOX\nDASHBOARD\nAGENT CONFIG\n\nNo projects yet\nClick + above to create\n\nPR Cockpit\n\nLocal batch PR review. Terminal agent at the core, web for gatekeeping and state management.\n\nGH CLI\nNot ready — run gh auth login first\nDEFAULT MODEL\nclaude · sonnet\nPROJECTS\n0\n\nCreate your first project with + on the left.",
+ "attempts": 3,
+ "usage": {
+  "input": 64330,
+  "output": 4801,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.17667
+ }
+}

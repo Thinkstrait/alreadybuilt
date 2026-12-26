@@ -1,0 +1,130 @@
+{
+ "category": "url-shortener",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "zquestz--em-shorty",
+  "backing_services": [
+   "mariadb",
+   "memcached"
+  ],
+  "size": {
+   "files": 17,
+   "loc": 882,
+   "tokens": 10565
+  },
+  "requires": [
+   "ruby 2.3.8"
+  ],
+  "setup": [
+   "gem install bundler -v 2.3.27",
+   "bundle install",
+   "bundle exec rake db:migrate"
+  ],
+  "build": null,
+  "run": "bundle exec thin -R config.ru start",
+  "test": "unset DATABASE_URL && RACK_ENV=test bundle exec rake db:migrate && bundle exec rake test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "MYSQL_URI",
+   "MEMCACHED_URI",
+   "SCHEMA"
+  ],
+  "config_files": [],
+  "source": "https://github.com/zquestz/em-shorty",
+  "commit": "d162af564518f6185db077aeccd6b5ffba8a1665",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3558b4442ac6a33e3bb45b6856a51bc76785b3a6b2edb0979b9abc4a4290d805"
+   }
+  ],
+  "copyright": "Copyright (c) 2020 Josh Ellithorpe",
+  "stars": 57,
+  "last_upstream_commit": "2026-12-07",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: RubyGems/activerecord GHSA-3hhc-qp5v-9p2j, RubyGems/activerecord GHSA-f57c-hx33-hvh8"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete URL shortener web app that needs only a MySQL-compatible database and memcached, both available locally.",
+  "category": "url-shortener",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:2.3.8",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mariadb",
+   "memcached"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "em-mysql2://app:app@127.0.0.1:3306/app"
+   },
+   {
+    "name": "MYSQL_URI",
+    "value": "mysql://app:app@127.0.0.1:3306/app"
+   },
+   {
+    "name": "MEMCACHED_URI",
+    "value": "127.0.0.1:11211"
+   },
+   {
+    "name": "SCHEMA",
+    "value": "/tmp/schema.rb"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "gem install bundler -v 2.3.27",
+   "bundle install",
+   "bundle exec rake db:migrate"
+  ],
+  "build": null,
+  "run": "bundle exec thin -R config.ru start",
+  "test": "unset DATABASE_URL && RACK_ENV=test bundle exec rake db:migrate && bundle exec rake test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html;charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "em-shorty",
+  "elements": 5
+ },
+ "page_text": "\n\nem-shorty ©2026",
+ "attempts": 3,
+ "usage": {
+  "input": 26564,
+  "output": 7138,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.12451
+ }
+}

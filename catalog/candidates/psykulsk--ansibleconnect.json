@@ -1,0 +1,104 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "psykulsk--ansibleconnect",
+  "backing_services": [],
+  "size": {
+   "files": 13,
+   "loc": 650,
+   "tokens": 11799
+  },
+  "requires": [
+   "python 3.9",
+   "apt sshpass tmux"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install 'ansible<3' 'jinja2<3.1' pytest -r test_requirements.txt",
+   ".venv/bin/pip install -e ."
+  ],
+  "build": null,
+  "run": ".venv/bin/ansibleconnect --help",
+  "test": ".venv/bin/python -m pytest tests",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/psykulsk/ansibleconnect",
+  "commit": "75d6d59f1623a4bf66c85923fea8f4139e64a777",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6e8b943dd799f453aff18e1d765449f94782a9cf79c83e4b6e3ab3f33696f4ca"
+   }
+  ],
+  "copyright": "Copyright (c) 2019 Piotr Sykulski",
+  "stars": 26,
+  "last_upstream_commit": "2025-01-02",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/pyyaml GHSA-8q59-q68h-6hv4, PyPI/pyyaml GHSA-rprw-h62v-c2w7"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command line tool that turns an Ansible inventory into a tmux SSH script, and generating the script needs no account or remote host.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.9-bookworm",
+  "packages": [
+   "tmux",
+   "sshpass"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install 'ansible<3' 'jinja2<3.1' pytest -r test_requirements.txt",
+   ".venv/bin/pip install -e ."
+  ],
+  "build": null,
+  "run": ".venv/bin/ansibleconnect --help",
+  "test": ".venv/bin/python -m pytest tests",
+  "example": ".venv/bin/ansibleconnect -i tests/files/inventory.yml",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: ansibleconnect [-h] -i INVENTORY [-g GROUPS] [--hosts HOSTS]\n                      [-vars VARIABLES] [-novars NO_VARIABLES] [-w]\n\noptional arguments:\n  -h, --help            show this help message and exit\n  -i INVENTORY, --inventory INVENTORY\n                        Path to the ansible inventory file\n  -g GROUPS, --groups GROUPS\n                        Groups to connect with. Example: -g\n                        'computes:!storage'\n  --hosts HOSTS         Hostnames to connect with. Example: --hosts\n                        'compute1,storage1'\n  -vars VARIABLES, --variables VARIABLES\n                        Inventory variables to select hosts. Example: -v\n                        type:dev,team:ui\n  -novars NO_VARIABLES, --no-variables NO_VARIABLES\n                        Inventory variables to deselect hosts. Example:\n                        -novars type:prod,team:sales\n  -w, --windows         If present, then the output tmux command will create\n                        new window for each host session instead of a new pane\n",
+  "example_output": "[WARNING]: Found both group and host with same name: localhost\ntmux new-session -s ansibleconnect-2026-12-26-11-11 \\; send-keys ' ssh -C -o ControlMaster=auto -o ControlPersist=60s  -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no root@10.0.0.4' C-m \\; split-window -h \\; select-layout tiled \\; send-keys ' ssh -C -o ControlMaster=auto -o ControlPersist=60s  -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o ProxyCommand=\"ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o ServerAliveInterval=5 -o ServerAliveCountMax=60 -W %h:%p -q root@1.2.3.4\" root@10.0.0.5' C-m \\; split-window -h \\; select-layout tiled \\; send-keys ' ssh -C -o ControlMaster=auto -o ControlPersist=60s  -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o ProxyCommand=\"ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o ServerAliveInterval=5 -o ServerAliveCountMax=60 -W %h:%p -q root@9.8.7.6\" root@192.168.0.2' C-m \\; split-window -h \\; select-layout tiled \\; send-keys ' ssh -C -o ControlMaster=auto -o ControlPersist=60s  -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o ProxyCommand=\"ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o ServerAliveInterval=5 -o ServerAliveCountMax=60 -W %h:%p -q root@4.3.2.1\" root@172.16.0.43' C-m \\; split-window -h \\; select-layout tiled \\; send-keys ' ssh -C -o ControlMaster=auto -o ControlPersist=60s   localhost' C-m \\; split-window -h \\; select-layout tiled \\; send-keys ' ssh -C -o ControlMaster=auto -o ControlPersist=60s  -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no root@9.8.7.6' C-m \\; split-window -h \\; select-layout tiled \\; send-keys ' ssh -C -o ControlMaster=auto -o ControlPersist=60s  -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no root@172.16.0.8' C-m \\; split-window -h \\; select-layout tiled \\; send-keys ' ssh -C -o ControlMaster=auto -o ControlPersist=60s  -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no root@172.16.0.30' C-m\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 14288,
+  "output": 2321,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05179
+ }
+}

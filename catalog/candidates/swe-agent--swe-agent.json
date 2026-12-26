@@ -1,0 +1,96 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "swe-agent--swe-agent",
+  "backing_services": [],
+  "size": {
+   "files": 121,
+   "loc": 13851,
+   "tokens": 225297
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e '.[dev]'"
+  ],
+  "build": null,
+  "run": ".venv/bin/sweagent --help",
+  "test": ".venv/bin/python -m pytest tests/test_parsing.py tests/test_history_processors.py",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/SWE-agent/SWE-agent",
+  "commit": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "7610ed3916f6674e34b78417894abd57ff538b3cfdda3085e3643d82acbaf31f"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 John Yang, Carlos E. Jimenez, Alexander Wettig, Shunyu Yao, Karthik Narasimhan, Ofir Press",
+  "stars": 21028,
+  "last_upstream_commit": "2026-07-16",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "SWE-agent is a complete command-line agent; solving issues needs a language model and Docker, but the CLI and its trajectory tools start without them.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e '.[dev]'"
+  ],
+  "build": null,
+  "run": ".venv/bin/sweagent --help",
+  "test": ".venv/bin/python -m pytest tests/test_parsing.py tests/test_history_processors.py",
+  "example": ".venv/bin/sweagent quick-stats tests/test_data/trajectories",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "👋 INFO     This is SWE-agent version 1.1.0 (hash='unavailable') with SWE-ReX   \n            version 1.4.0 (rex_hash='unavailable').                             \nMain command line interface for SWE-agent.\n\n=== USAGE ===\n\nsweagent <command> \n\nDisplay usage instructions for a specific command:\n\nsweagent <command> --help\n\n=== SUBCOMMANDS TO RUN SWE-AGENT ===\n\nrun or r: Run swe-agent on a single problem statement, for example a github \nissue.\nrun-batch or b: Run swe-agent on a batch of problem statements, e.g., on \nSWE-Bench.\n\n=== MISC SUBCOMMANDS ===\n\nmerge-preds: Merge multiple prediction files into a single file. In most cases\n    run-batch will already do this, but you can use this to merge predictions\n    from multiple directories.\ninspect or i: Open a single trajectory file in a terminal-based viewer.\ninspector or I: Open trajectories in a web-based viewer.\nrun-replay: Replay a trajectory file or a demo file.\n    This can be useful to fill in environment output when creating \ndemonstrations.\ntraj-to-demo: Convert a trajectory file to an easy to edit demo file.\nrun-api: Run swe-agent as a backend for a GUI\nremove-unfinished or ru: Remove unfinished trajectories\nquick-stats or qs: Calculate quick stats from a directory of trajectories\n\n",
+  "example_output": "👋 INFO     This is SWE-agent version 1.1.0 (hash='unavailable') with SWE-ReX   \n            version 1.4.0 (rex_hash='unavailable').                             \n📊 INFO     Exit statuses:                                                      \n📊 INFO     submitted: 3                                                        \n📊 INFO     Avg api calls: 7.333333333333333                                    \n\n## `submitted`\n\ntests/test_data/trajectories/gpt4__swe-bench-dev-easy_first_only__default__t-0.00__p-0.95__c-3.00__install-1 tests/test_data/trajectories/gpt4__swe-agent-test-repo__default_from_url__t-0.00__p-0.95__c-3.00__install-1 tests/test_data/trajectories/gpt4__swe-agent__test-repo__default_from_url__t-0.00__p-0.95__c-3.00__install-1\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 37045,
+  "output": 2992,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10401
+ }
+}

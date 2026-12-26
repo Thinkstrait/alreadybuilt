@@ -1,0 +1,99 @@
+{
+ "category": "scheduling",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "aashanm--arboric",
+  "backing_services": [],
+  "size": {
+   "files": 54,
+   "loc": 11071,
+   "tokens": 185699
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[dev,enterprise]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/arboric api --port 8000",
+  "test": null,
+  "port": 8000,
+  "open": "POST /api/v1/optimize",
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/aashanm/arboric",
+  "commit": "c00cc344c91ff959d71067deb9104956ffcd0151",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9bbdeea6d67be77bc74cf5c84fbf5cf28bc1759bbdcfb08b4b8cd2ac359ee328"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Aashan Meiyappan",
+  "stars": 45,
+  "last_upstream_commit": "2026-04-10",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete CLI and REST API scheduler that runs offline on a simulated grid, with no account needed.",
+  "category": "scheduling",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[dev,enterprise]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/arboric api --port 8000",
+  "test": ".venv/bin/python -m pytest",
+  "example": null,
+  "port": 8000,
+  "open": "POST /api/v1/optimize",
+  "request_body": "{\"workload\":{\"name\":\"Training Job\",\"duration_hours\":6,\"power_draw_kw\":120,\"deadline_hours\":24,\"instance_type\":\"p3.8xlarge\",\"cloud_provider\":\"aws\"},\"region\":\"westus2\",\"runs_per_week\":1}",
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"command\":\"optimize\",\"timestamp\":\"2026-12-26T11:28:49.583660\",\"version\":\"0.1.0\",\"data\":{\"region\":\"westus2\",\"on_demand_rate_per_hr\":12.24,\"workload\":{\"id\":\"06b249ae-bac5-476f-ba7d-648024ae0acb\",\"name\":\"Training Job\",\"duration_hours\":6.0,\"power_draw_kw\":120.0,\"deadline_hours\":24.0,\"workload_type\":\"generic\",\"priority\":\"normal\",\"description\":null,\"dependencies\":[],\"instance_type\":\"p3.8xlarge\",\"cloud_provider\":\"aws\",\"energy_kwh\":720.0},\"optimization\":{\"optimal_start\":\"2026-12-26T11:00:00\",\"optimal_end\":\"2026-12-26T17:00:00\",\"baseline_start\":\"2026-12-26T11:00:00\",\"baseline_end\":\"2026-12-26T17:00:00\",\"delay_hours\":0.0,\"optimal_start_clock\":\"11:00 AM\",\"deadline_slack_hours\":18.0},\"metrics\":{\"optimized\":{\"cost\":53.62690785399161,\"carbon_kg\":127.93237469969779,\"avg_price\":8.937817975665268,\"avg_carbon\":177.68385374958027},\"baseline\":{\"cost\":53.62690785399161,\"carbon_kg\":127.93237469969779,\"avg_price\":8.937817975665268,\"avg_carbon\":177.68385374958027},\"savings\":{\"cost\":0.0,\"cost_percent\":0.0,\"ca",
+ "attempts": 3,
+ "usage": {
+  "input": 44130,
+  "output": 2965,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11791
+ }
+}

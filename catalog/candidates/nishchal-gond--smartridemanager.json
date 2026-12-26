@@ -1,0 +1,137 @@
+{
+ "category": "fitness",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "nishchal-gond--smartridemanager",
+  "backing_services": [],
+  "size": {
+   "files": 51,
+   "loc": 2410,
+   "tokens": 30498
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npm install --no-save tailwindcss@3"
+  ],
+  "build": null,
+  "run": "npm run dev -- --host 0.0.0.0 --port 5173",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "VITE_FIREBASE_API_KEY",
+   "VITE_FIREBASE_AUTH_DOMAIN",
+   "VITE_FIREBASE_PROJECT_ID",
+   "VITE_FIREBASE_STORAGE_BUCKET",
+   "VITE_FIREBASE_MESSAGING_SENDER_ID",
+   "VITE_FIREBASE_APP_ID",
+   "VITE_FIREBASE_DATABASE_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/nishchal-gond/SmartRideManager",
+  "commit": "73e3cc106c2bdf9bdee8c328dd9c916585c819ad",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5afc22050b6dfd55677fab336d50f1ac0b9173a53a4cb6bb99b9ef2525b3306c"
+   }
+  ],
+  "copyright": null,
+  "stars": 20,
+  "last_upstream_commit": "2026-09-02",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/protobufjs GHSA-xq3m-2v4x-88gg, npm/websocket-driver GHSA-v36f-rjg3-3v46, npm/websocket-driver GHSA-xv26-6w52-cph6"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a ride management app whose React web client starts without a real Firebase account, although sign-in and data features need one.",
+  "category": "fitness",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "VITE_FIREBASE_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "VITE_FIREBASE_AUTH_DOMAIN",
+    "value": "test.firebaseapp.com"
+   },
+   {
+    "name": "VITE_FIREBASE_PROJECT_ID",
+    "value": "test"
+   },
+   {
+    "name": "VITE_FIREBASE_STORAGE_BUCKET",
+    "value": "test.appspot.com"
+   },
+   {
+    "name": "VITE_FIREBASE_MESSAGING_SENDER_ID",
+    "value": "1234567890"
+   },
+   {
+    "name": "VITE_FIREBASE_APP_ID",
+    "value": "test"
+   },
+   {
+    "name": "VITE_FIREBASE_DATABASE_URL",
+    "value": "https://test-default-rtdb.firebaseio.com"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npm install --no-save tailwindcss@3"
+  ],
+  "build": null,
+  "run": "npm run dev -- --host 0.0.0.0 --port 5173",
+  "test": null,
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/login",
+  "title": "SmartRideManager - RideSync",
+  "elements": 6
+ },
+ "page_text": "Welcome to RideSync\n\nSign in to your account\n\nEmail\nPassword\nSign In\nOr continue with\nGoogle\n\nDon't have an account? Sign up",
+ "attempts": 2,
+ "usage": {
+  "input": 20626,
+  "output": 2075,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.062
+ }
+}

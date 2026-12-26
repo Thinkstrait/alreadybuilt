@@ -1,0 +1,154 @@
+{
+ "category": "hr-recruiting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "resume-llm--resume-ai",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 35,
+   "loc": 2306,
+   "tokens": 31578
+  },
+  "requires": [
+   "python 3.11",
+   "node 22",
+   "apt pandoc postgresql-client"
+  ],
+  "setup": [
+   "pip install -r requirements-run.txt",
+   "npm --prefix backend install",
+   "npm --prefix frontend install",
+   "PGPASSWORD=app psql -h localhost -U app -d app -f docker/postgres/init.sql"
+  ],
+  "build": null,
+  "run": "python -m uvicorn app.main:app --app-dir kanban_api --port 8000 & PORT=5001 node backend/server.js & PORT=8080 npm --prefix frontend start",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "CORS_ORIGIN",
+   "REACT_APP_API_BASE",
+   "REACT_APP_BACKEND_URL",
+   "BROWSER",
+   "CI"
+  ],
+  "config_files": [
+   {
+    "path": "requirements-run.txt",
+    "purpose": "Project requirements with langchain 0.3, since the pinned 1.3.9 conflicts with the other pins."
+   }
+  ],
+  "source": "https://github.com/resume-llm/resume-ai",
+  "commit": "f9a1f6b0a3a62075226ca7a9f84b4df7110983cf",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "license",
+    "sha256": "590946b8edb373c2ab494a22eb66212a77204f816fb115b5972714bab8af2547"
+   }
+  ],
+  "copyright": "Copyright (c) 2025",
+  "stars": 397,
+  "last_upstream_commit": "2026-09-21",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete job-tracking and resume web app that starts with PostgreSQL; only the AI features need a model provider.",
+  "category": "hr-recruiting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [
+   "pandoc",
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql+psycopg2://app:app@localhost:5432/app"
+   },
+   {
+    "name": "CORS_ORIGIN",
+    "value": "http://localhost:8080"
+   },
+   {
+    "name": "REACT_APP_API_BASE",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "REACT_APP_BACKEND_URL",
+    "value": "http://localhost:5001"
+   },
+   {
+    "name": "BROWSER",
+    "value": "none"
+   },
+   {
+    "name": "CI",
+    "value": "true"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "requirements-run.txt",
+    "content": "fastapi==0.112.2\nuvicorn[standard]==0.30.6\nSQLAlchemy==2.0.34\npsycopg2-binary==2.9.9\npydantic==2.9.2\npython-dotenv==1.2.2\nalembic==1.13.2\nlangchain>=0.3,<0.4\nlangchain-ollama==0.2.0\nlangchain-openai==0.2.4\n",
+    "purpose": "Project requirements with langchain 0.3, since the pinned 1.3.9 conflicts with the other pins."
+   }
+  ],
+  "setup": [
+   "pip install -r requirements-run.txt",
+   "npm --prefix backend install",
+   "npm --prefix frontend install",
+   "PGPASSWORD=app psql -h localhost -U app -d app -f docker/postgres/init.sql"
+  ],
+  "build": null,
+  "run": "python -m uvicorn app.main:app --app-dir kanban_api --port 8000 & PORT=5001 node backend/server.js & PORT=8080 npm --prefix frontend start",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/resume",
+  "title": "Resume AI",
+  "elements": 4
+ },
+ "page_text": "Resume AI\nResume\nKanban\nResume Generator\nPaste your profile and a job description to generate a tailored resume\nYour profile\nJob description\nGenerate Resume\nPreview\nYour generated resume will appear here.",
+ "attempts": 2,
+ "usage": {
+  "input": 35222,
+  "output": 6114,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13159
+ }
+}

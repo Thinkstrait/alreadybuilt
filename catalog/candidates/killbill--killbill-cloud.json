@@ -1,0 +1,100 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "killbill--killbill-cloud",
+  "backing_services": [],
+  "size": {
+   "files": 95,
+   "loc": 9368,
+   "tokens": 172783
+  },
+  "requires": [
+   "ruby 3.2"
+  ],
+  "setup": [
+   "cd kpm && bundle install",
+   "cd kpm && bundle exec bin/kpm install_java_plugin dev:hello --from-source-file=examples/hello-plugin-1.0.0.jar --version=1.0.0 --destination=bundles"
+  ],
+  "build": null,
+  "run": "cd kpm && bundle exec bin/kpm help",
+  "test": "cd kpm && bundle exec rake test:spec",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "kpm/examples/hello-plugin-1.0.0.jar",
+    "purpose": "Stand-in plugin file that is installed from disk, so inspect has something to show without a download."
+   }
+  ],
+  "source": "https://github.com/killbill/killbill-cloud",
+  "commit": "71d1e947a4adf9232b532510d73b37ebb162ea69",
+  "main_language": "ruby",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+   }
+  ],
+  "copyright": null,
+  "stars": 68,
+  "last_upstream_commit": "2026-12-13",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "The repository ships KPM, a complete command line tool for managing Kill Bill, which can install a local plugin file and inspect it without an account or server.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "ruby:3.2-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "kpm/examples/hello-plugin-1.0.0.jar",
+    "content": "placeholder plugin file for trying out a local installation\n",
+    "purpose": "Stand-in plugin file that is installed from disk, so inspect has something to show without a download."
+   }
+  ],
+  "setup": [
+   "cd kpm && bundle install",
+   "cd kpm && bundle exec bin/kpm install_java_plugin dev:hello --from-source-file=examples/hello-plugin-1.0.0.jar --version=1.0.0 --destination=bundles"
+  ],
+  "build": null,
+  "run": "cd kpm && bundle exec bin/kpm help",
+  "test": "cd kpm && bundle exec rake test:spec",
+  "example": "cd kpm && bundle exec bin/kpm inspect --destination=bundles",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\nfatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\nfatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\nCommands:\n  kpm account                                      # export/import accounts\n  kpm cleanup                                      # Delete old plugins\n  kpm diagnostic                                   # exports and 'zips' the a...\n  kpm help [COMMAND]                               # Describe available comma...\n  kpm info                                         # Describe information abo...\n  kpm inspect                                      # Inspect current deployment\n  kpm install config_file                          # Install Kill Bill server...\n  kpm install_java_plugin plugin-key <kb-version>  # Pulls a java plugin and ...\n  kpm migrations repository from to                # Download migration files...\n  kpm pull_defaultbundles <kb-version>             # Pulls the default OSGI b...\n  kpm pull_kaui_war <version>                      # Pulls Kaui war and place...\n  kpm pull_kb_server_war <version>                 # Pulls Kill Bill server w...\n  kpm search_for_kaui                              # Searches for all version...\n  kpm search_for_kb_server                         # Searches for all version...\n  kpm search_for_plugins                           # Searches for all availab...\n  kpm system                                       # Gather information about...\n  kpm tenant_config                                # export all tenant-level ...\n  kpm uninstall plugin                             # Uninstall the specified ...\n  kpm version                                      # Return current KPM version.\n\n",
+  "example_output": "fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\nfatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\nfatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n\n______________________________________________________________________________________________________________\n|  PLUGIN NAME | PLUGIN KEY | TYPE | GROUP ID | ARTIFACT ID | PACKAGING | VERSIONS sha1=[], def=(*), del=(x) |\n______________________________________________________________________________________________________________\n| hello-plugin |  dev:hello | java |      ??? |         ??? |       ??? |                      1.0.0[???](*) |\n______________________________________________________________________________________________________________\n\n"
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 95232,
+  "output": 8078,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.27125
+ }
+}

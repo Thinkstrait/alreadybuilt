@@ -1,0 +1,118 @@
+{
+ "category": "status-page",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "tadhglewis--issue-status",
+  "backing_services": [],
+  "size": {
+   "files": 57,
+   "loc": 3326,
+   "tokens": 40583
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx --yes pnpm@12.28.0 install --no-frozen-lockfile"
+  ],
+  "build": "npm run build:cli --prefix packages/issue-status",
+  "run": "npm run dev --prefix apps/local",
+  "test": "npm test --prefix packages/issue-status",
+  "port": 5173,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "apps/local/package.json",
+    "purpose": "A local status page project in the workspace, like the one create-issue-status scaffolds."
+   },
+   {
+    "path": "apps/local/issue-status.config.ts",
+    "purpose": "Status page configuration with static sample data, so no GitHub or GitLab access is needed."
+   }
+  ],
+  "source": "https://github.com/tadhglewis/issue-status",
+  "commit": "b819dbdcf19fef4420f4469911405d2e85fed90f",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "78cc38d93cce69f066d57b256455b5a29e3910f1764146ce614f1573c3b14099"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Tadhg Lewis",
+  "stars": 432,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: prepare: cp README.md packages/issue-status/README.md"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete status page application with its own CLI, and it runs offline with the built-in static data provider.",
+  "category": "status-page",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "apps/local/package.json",
+    "content": "{\n  \"name\": \"@issue-status/local\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"issue-status dev\",\n    \"build\": \"issue-status build\"\n  },\n  \"dependencies\": {\n    \"issue-status\": \"workspace:*\"\n  }\n}\n",
+    "purpose": "A local status page project in the workspace, like the one create-issue-status scaffolds."
+   },
+   {
+    "path": "apps/local/issue-status.config.ts",
+    "content": "import { defineConfig } from \"issue-status\";\nimport { staticProvider } from \"issue-status/providers\";\n\nexport default defineConfig({\n  name: \"My Status Page\",\n  description: \"Status page for my services\",\n  provider: staticProvider({\n    components: [\n      { id: \"api\", name: \"API\", status: \"operational\" },\n      { id: \"database\", name: \"Database\", status: \"degradedPerformance\" },\n    ],\n    incidents: [\n      {\n        id: \"1\",\n        title: \"API Response Times\",\n        description: \"We are investigating slower than normal API response times.\",\n        createdAt: \"2023-01-01T00:00:00Z\",\n        scheduled: false,\n        active: true,\n      },\n    ],\n  }),\n});\n",
+    "purpose": "Status page configuration with static sample data, so no GitHub or GitLab access is needed."
+   }
+  ],
+  "setup": [
+   "npx --yes pnpm@12.28.0 install --no-frozen-lockfile"
+  ],
+  "build": "npm run build:cli --prefix packages/issue-status",
+  "run": "npm run dev --prefix apps/local",
+  "test": "npm test --prefix packages/issue-status",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/",
+  "title": "My Status Page",
+  "elements": 1
+ },
+ "page_text": "My Status Page\nJanuary 1 at 12:00 AM\nActive\nAPI Response Times\n\nWe are investigating slower than normal API response times.\n\nDegraded Performance\nAPI\nOperational\nDatabase\nDegraded Performance\nPast Incidents\nPowered by Issue Status",
+ "attempts": 2,
+ "usage": {
+  "input": 30373,
+  "output": 5132,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11206
+ }
+}

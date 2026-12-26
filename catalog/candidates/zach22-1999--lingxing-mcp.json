@@ -1,0 +1,105 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "zach22-1999--lingxing-mcp",
+  "backing_services": [],
+  "size": {
+   "files": 33,
+   "loc": 5601,
+   "tokens": 82651
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install requests pytest"
+  ],
+  "build": null,
+  "run": "python mcp-servers/lingxing-openapi/http_server.py --host 127.0.0.1 --port 8765",
+  "test": "python -m pytest skills/zach-lingxing-mcp/tests skills/zach-lingxing-openapi-client/tests",
+  "port": 8765,
+  "open": "/healthz",
+  "env_required": [
+   "LINGXING_APP_ID",
+   "LINGXING_APP_SECRET",
+   "LINGXING_MCP_BEARER_TOKEN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/zach22-1999/lingxing-mcp",
+  "commit": "09372d54a71306124f20aae3f296db42e71c419b",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9878dc9ec255fedb1dd8a1430411977faebd88dee437aa3420ec25c0b576c539"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Zach",
+  "stars": 46,
+  "last_upstream_commit": "2026-07-14",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete read-only MCP server with HTTP and stdio entry points, and only real data queries need a Lingxing account.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "LINGXING_APP_ID",
+    "value": "test"
+   },
+   {
+    "name": "LINGXING_APP_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "LINGXING_MCP_BEARER_TOKEN",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install requests pytest"
+  ],
+  "build": null,
+  "run": "python mcp-servers/lingxing-openapi/http_server.py --host 127.0.0.1 --port 8765",
+  "test": "python -m pytest skills/zach-lingxing-mcp/tests skills/zach-lingxing-openapi-client/tests",
+  "example": null,
+  "port": 8765,
+  "open": "/healthz",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8765",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\"ok\": true, \"server\": \"lingxing-openapi\", \"version\": \"0.3.0\", \"auth\": {\"modes\": [\"single\"], \"bootstrap_enabled\": true, \"tokens_file\": null, \"active_member_tokens\": 0}}",
+ "attempts": 2,
+ "usage": {
+  "input": 42120,
+  "output": 2671,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11095
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "category": "developer-tool",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "1595901624--trovekit",
+  "backing_services": [],
+  "size": {
+   "files": 110,
+   "loc": 17908,
+   "tokens": 284386
+  },
+  "requires": [
+   "rust 1",
+   "node 22",
+   "apt build-essential",
+   "apt libayatana-appindicator3-dev",
+   "apt libgtk-3-dev librsvg2-dev libssl-dev",
+   "apt libwebkit2gtk-4.1-dev libxdo-dev",
+   "apt pkg-config"
+  ],
+  "setup": [
+   "COREPACK_NPM_REGISTRY=$(npm config get registry | sed 's:/$::') pnpm install --frozen-lockfile",
+   "cargo fetch --manifest-path src-tauri/Cargo.toml"
+  ],
+  "build": "cargo build --manifest-path src-tauri/Cargo.toml",
+  "run": "pnpm tauri dev",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "NODE_USE_ENV_PROXY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/1595901624/TroveKit",
+  "commit": "d992694b9ec1d38f9029b8d138a0acfab90313d2",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "86d1a389dfd76a18037ccf9c2b8852a268f6b52e1400ccaf14f6bd1ee96c21b6"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Cloris",
+  "stars": 119,
+  "last_upstream_commit": "2026-08-23",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/fast-xml-parser GHSA-m7jm-9gc2-mpf2, npm/sm-crypto GHSA-vh45-f885-3848"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete offline Tauri desktop toolbox that supports Linux and needs no account or special hardware.",
+  "category": "developer-tool",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "rust:1-bookworm",
+  "packages": [
+   "build-essential",
+   "pkg-config",
+   "libwebkit2gtk-4.1-dev",
+   "libgtk-3-dev",
+   "libayatana-appindicator3-dev",
+   "librsvg2-dev",
+   "libssl-dev",
+   "libxdo-dev"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "COREPACK_NPM_REGISTRY=$(npm config get registry | sed 's:/$::') pnpm install --frozen-lockfile",
+   "cargo fetch --manifest-path src-tauri/Cargo.toml"
+  ],
+  "build": "cargo build --manifest-path src-tauri/Cargo.toml",
+  "run": "pnpm tauri dev",
+  "test": "pnpm test",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"TroveKit\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 62328,
+  "output": 5492,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.17958
+ }
+}

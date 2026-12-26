@@ -1,0 +1,112 @@
+{
+ "category": "job-board",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "srvskr1--stellenpilot",
+  "backing_services": [],
+  "size": {
+   "files": 98,
+   "loc": 16495,
+   "tokens": 463884
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install -e \".[gmail]\"",
+   "python -m stellenpilot --home data init"
+  ],
+  "build": null,
+  "run": "python -m stellenpilot --home data serve",
+  "test": null,
+  "port": 8765,
+  "open": "/",
+  "env_required": [
+   "STELLENPILOT_NO_BROWSER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/srvskr1/stellenpilot",
+  "commit": "0422f17e8356d45defcde4df7ea01133f5d9055e",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "234b005077190a117a560f6c0d9f2506483c062321d9ab6c6bb3a84ddd5f3bf3"
+   },
+   {
+    "path": "NOTICE.md",
+    "sha256": "d7d441276399cd7c548b558100b7b3d864957e9066344797fb56869630740d80"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Sourav Sarker",
+  "stars": 22,
+  "last_upstream_commit": "2026-12-07",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "NOTICE.md is under OFL-1.1",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete local job search dashboard that starts without any account; only job fetching and AI features need internet or a model.",
+  "category": "job-board",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "STELLENPILOT_NO_BROWSER",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -e \".[gmail]\"",
+   "python -m stellenpilot --home data init"
+  ],
+  "build": null,
+  "run": "python -m stellenpilot --home data serve",
+  "test": "python -m unittest discover -s tests",
+  "example": null,
+  "port": 8765,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8765",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8765/",
+  "title": "Stellenpilot",
+  "elements": 64
+ },
+ "page_text": "Stellenpilot\nToday\nJobs\nApplications\nMy CV\nSettings\nAutomatic search off\nTurn it on in Settings\nRun setup again\nReport a bug\nStar on GitHub\nGood morning, Alex\n\nYour first search finds jobs that fit your CV.\n\nSearch now\nNo search yet. Press Search now to find your first jobs.\nYour job hunt\n4 weeks\n8 weeks\n12 weeks\nCompare\nNew matches\n0\nwas 0\nApplied\n0\nwas 0\nReply rate\n—\nAverage match\n—\nInterviews\n0\nwas 0\nNew matches, 8 weeks\n0\nThis period\nPeriod before\n4\n3\n2\n1\n0\n2 Nov\n9 Nov\n16 Nov\n23 Nov\n30 Nov\n7 Dec\n14 Dec\n21 Dec\nWhen could an offer come\nEstimate\n\nThe forecast needs 10 sent applications. You have 0.\n\nApply next\nBy match\nFor you\n\nNo new match over your line right now. The next search adds them here.\n\nSorted by how well your CV fits\n\nSkills in demand\nShare of matches · 12 weeks\n\nSkills in demand needs 6 weeks with matches.\n\nWhy your CV misses jobs\n\nToo few jobs under your line in this range to tell.\n\nGrow your market value\nTick what you would learn\n\nNot enough jobs yet: 0 of 10 scored jo",
+ "attempts": 2,
+ "usage": {
+  "input": 45728,
+  "output": 1932,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11077
+ }
+}

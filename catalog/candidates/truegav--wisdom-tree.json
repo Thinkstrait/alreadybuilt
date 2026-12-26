@@ -1,0 +1,106 @@
+{
+ "category": "time-tracking",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "truegav--wisdom-tree",
+  "backing_services": [],
+  "size": {
+   "files": 8,
+   "loc": 1022,
+   "tokens": 14761
+  },
+  "requires": [
+   "python 3.13",
+   "apt libvlc5 vlc-plugin-base"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e ."
+  ],
+  "build": null,
+  "run": ".venv/bin/wisdom-tree",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "SETUPTOOLS_SCM_PRETEND_VERSION",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/truegav/wisdom-tree",
+  "commit": "2c8d3ac1d2eecad50db78e8bcbf6b913ce240087",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "374735e66ca16448df2c2f60540a98fada11a71179c77802e054ebbdb67db297"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 HACKER097",
+  "stars": 415,
+  "last_upstream_commit": "2025-06-20",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/certifi GHSA-6q48-6c7w-9gw2"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete terminal Pomodoro app that needs only libVLC; sound output is not needed to show the interface and YouTube features need internet.",
+  "category": "time-tracking",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "python:3.13-bookworm",
+  "packages": [
+   "libvlc5",
+   "vlc-plugin-base"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SETUPTOOLS_SCM_PRETEND_VERSION",
+    "value": "0.0.0"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e ."
+  ],
+  "build": null,
+  "run": ".venv/bin/wisdom-tree",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "snd_func_refer returned error: No such file or directory\nALSA lib conf.c:5703:(snd_config_expand) Evaluate error: No such file or directory\nALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM default\nALSA lib confmisc.c:855:(parse_card) cannot find card '0'\nALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory\nALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings\nALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory\nALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name\nALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory\nALSA lib conf.c:5703:(snd_config_expand) Evaluate error: No such file or directory\nALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM default\nALSA lib confmisc.c:855:(parse_card) cannot find card '0'\nALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory\nALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings\nALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory\nALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name\nALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory\nALSA lib conf.c:5703:(snd_config_expand) Evaluate error: No such file or directory\nALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM default\nALSA lib confmisc.c:855:(parse_card) cannot find card '0'\nALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory\nALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings\nALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory\nALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name\nALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory\nALSA lib conf.c:5703:(snd_config_expand) Evaluate error: No such file or directory\nALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM default\nALSA lib confmisc.c:855:(parse_card) cannot find card '0'\nALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory\nALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings\nALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory\nALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name\nALSA lib conf.c:5180:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory\nALSA lib conf.c:5703:(snd_config_expand) Evaluate error: No such file or directory\nALSA lib pcm.c:2666:(snd_pcm_open_noupdate) Unknown PCM default\n/(B      /////(B /(B88op(BB*9/O8/D(B /*UO/cbp(B  /(B  ///*/(B      /(B  (B /(B   /(B |//(B   ///..///|||\\\\\\/(B\n>"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 14809,
+  "output": 1965,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04927
+ }
+}

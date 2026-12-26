@@ -1,0 +1,114 @@
+{
+ "category": "weather",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "caiyunapp--mcp-caiyun-weather",
+  "backing_services": [],
+  "size": {
+   "files": 5,
+   "loc": 430,
+   "tokens": 6064
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . \"mcp[cli]<2\""
+  ],
+  "build": null,
+  "run": ".venv/bin/python list_tools.py --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "CAIYUN_WEATHER_API_TOKEN",
+   "PIP_USER"
+  ],
+  "config_files": [
+   {
+    "path": "list_tools.py",
+    "purpose": "A small MCP client that starts the server and lists its tools, because the server itself speaks only to MCP clients."
+   }
+  ],
+  "source": "https://github.com/caiyunapp/mcp-caiyun-weather",
+  "commit": "cbbdd7c29f4657567b6a33cb0ce19ae1a4715980",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a5cd6940f6ee40ff96234020921e7bd819cf9b8d97a8a77837217c54eac8bdba"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Beijing ColorfulClouds Technology Co.,Ltd.",
+  "stars": 49,
+  "last_upstream_commit": "2026-09-01",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/anyio GHSA-82r6-8w77-94w6, PyPI/certifi GHSA-6q48-6c7w-9gw2, PyPI/h11 GHSA-vqfr-h8mv-ghfj"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP weather server that clients can start and list tools from; only real weather queries need a Caiyun API key and internet.",
+  "category": "weather",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "CAIYUN_WEATHER_API_TOKEN",
+    "value": "test"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "list_tools.py",
+    "content": "import argparse\nimport asyncio\nimport os\n\nfrom mcp import ClientSession, StdioServerParameters\nfrom mcp.client.stdio import stdio_client\n\n\nasync def list_tools():\n    server = StdioServerParameters(command=\".venv/bin/mcp-caiyun-weather\", env=dict(os.environ))\n    async with stdio_client(server) as (read, write):\n        async with ClientSession(read, write) as session:\n            await session.initialize()\n            for tool in (await session.list_tools()).tools:\n                print(tool.name, \"-\", (tool.description or \"\").strip())\n\n\nargparse.ArgumentParser(\n    description=\"Start the Caiyun Weather MCP server over stdio and list its tools.\"\n).parse_args()\nasyncio.run(list_tools())\n",
+    "purpose": "A small MCP client that starts the server and lists its tools, because the server itself speaks only to MCP clients."
+   }
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . \"mcp[cli]<2\""
+  ],
+  "build": null,
+  "run": ".venv/bin/python list_tools.py --help",
+  "test": null,
+  "example": ".venv/bin/python list_tools.py",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: list_tools.py [-h]\n\nStart the Caiyun Weather MCP server over stdio and list its tools.\n\noptions:\n  -h, --help  show this help message and exit\n",
+  "example_output": "[12/26/26 11:28:34] INFO     Processing request of type            server.py:733\n                             ListToolsRequest                                   \nget_realtime_weather - Get the realtime weather for a location.\nget_hourly_forecast - Get hourly weather forecast for the requested number of hours.\nget_weekly_forecast - Get daily weather forecast for up to 7 days (free tier returns 3 days).\nget_historical_weather - Get historical weather data for the past 24 hours.\nget_weather_alerts - Get weather alerts for the location.\n"
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 35524,
+  "output": 6771,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13876
+ }
+}

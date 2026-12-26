@@ -1,0 +1,112 @@
+{
+ "category": "inventory",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "grocy--grocy",
+  "backing_services": [],
+  "size": {
+   "files": 537,
+   "loc": 55335,
+   "tokens": 781528
+  },
+  "requires": [
+   "php 8.5",
+   "composer",
+   "php extensions gd, intl",
+   "node 24",
+   "apt git unzip"
+  ],
+  "setup": [
+   "composer install --no-interaction",
+   "npx --yes yarn@1 install",
+   "mkdir -p data/viewcache",
+   "cp config-dist.php data/config.php"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t public",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/grocy/grocy",
+  "commit": "6f3a1f6dd1ed5e1822a057600373c3e2d530cc7e",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "8ed5277fef47c50c718ec0816cbe79fc4ec0a751b9983745069a272060c63177"
+   }
+  ],
+  "copyright": "Copyright (c) 2017-2026 Bernd Bestel (<https://berrnd.de>)",
+  "stars": 9807,
+  "last_upstream_commit": "2026-12-20",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Grocy is a complete self-hosted household management web app that runs on PHP with an embedded SQLite database.",
+  "category": "inventory",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.5-cli-bookworm",
+  "packages": [
+   "unzip",
+   "git"
+  ],
+  "php_extensions": [
+   "gd",
+   "intl"
+  ],
+  "node": "24",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "composer install --no-interaction",
+   "npx --yes yarn@1 install",
+   "mkdir -p data/viewcache",
+   "cp config-dist.php data/config.php"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t public",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login",
+  "title": "Login | Grocy",
+  "elements": 6
+ },
+ "page_text": "Login\nUsername\nPassword\nRemember Me\nOK",
+ "attempts": 3,
+ "usage": {
+  "input": 44794,
+  "output": 4125,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13085
+ }
+}

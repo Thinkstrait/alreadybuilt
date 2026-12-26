@@ -1,0 +1,99 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "twisted--towncrier",
+  "backing_services": [],
+  "size": {
+   "files": 33,
+   "loc": 6565,
+   "tokens": 93410
+  },
+  "requires": [
+   "python 3.12",
+   "apt mercurial"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e '.[dev]'"
+  ],
+  "build": null,
+  "run": ".venv/bin/towncrier --help",
+  "test": ".venv/bin/trial towncrier",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/twisted/towncrier",
+  "commit": "45614dc351dbb3a0eaeddd7a9fcf614f0c9988a3",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6abd88421f3494877da46e1fe4eb56e37762838f8bb61375216dd699b1c0751c"
+   }
+  ],
+  "copyright": "Copyright (c) 2015, Amber Brown and the towncrier contributors",
+  "stars": 940,
+  "last_upstream_commit": "2026-12-08",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Towncrier is a complete command line tool for building changelogs, and it needs only Python and local files.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "mercurial"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e '.[dev]'"
+  ],
+  "build": null,
+  "run": ".venv/bin/towncrier --help",
+  "test": ".venv/bin/trial towncrier",
+  "example": ".venv/bin/towncrier build --draft --version 26.9.0",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: towncrier [OPTIONS] COMMAND [ARGS]...\n\n  Towncrier is a utility to produce useful, summarised news files for your\n  project. Rather than reading the Git history as some newer tools to produce\n  it, or having one single file which developers all write to, towncrier reads\n  \"news fragments\" which contain information useful to end users.\n\n  Towncrier delivers the news which is convenient to those that hear it, not\n  those that write it.\n\n  That is, a “news fragment” (a small file containing just enough information\n  to be useful to end users) can be written that summarises what has changed\n  from the “developer log” (which may contain complex information about the\n  original issue, how it was fixed, who authored the fix, and who reviewed the\n  fix). By compiling a collection of these fragments, towncrier can produce a\n  digest of the changes which is valuable to those who may wish to use the\n  software.\n\nOptions:\n  --version  Show the version and exit.\n  --help     Show this message and exit.\n\nCommands:\n  build*  Build a combined news file from news fragment.\n  check   Check for new fragments on a branch.\n  create  Create a new news fragment.\n",
+  "example_output": "Loading template...\nFinding news fragments...\nRendering news fragments...\nDraft only -- nothing has been written.\nWhat is seen below is what would be written.\n\ntowncrier 26.9.0 (2026-12-26)\n=============================\n\nBugfixes\n--------\n\n- Files ending in ~ are now ignored when searching for newsfragments. (`#556 <https://github.com/twisted/towncrier/issues/556>`_)\n- The SOURCE_DATE_EPOCH is now loaded in UTC. It was previously loaded as local time. (`#763 <https://github.com/twisted/towncrier/issues/763>`_)\n\n\nImproved Documentation\n----------------------\n\n- Clarified how to define Markdown headings using title_format. (`#758 <https://github.com/twisted/towncrier/issues/758>`_)\n\n\nDeprecations and Removals\n-------------------------\n\n- The supported Python versions are now 3.11 to 3.15. (`#771 <https://github.com/twisted/towncrier/issues/771>`_)\n\n\nMisc\n----\n\n- `#767 <https://github.com/twisted/towncrier/issues/767>`_, `#770 <https://github.com/twisted/towncrier/issues/770>`_, `#772 <https://github.com/twisted/towncrier/issues/772>`_\n\n\n\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 25270,
+  "output": 1973,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07027
+ }
+}

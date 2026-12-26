@@ -1,0 +1,98 @@
+{
+ "category": "accounting",
+ "app_type": "other",
+ "fields": {
+  "schema_version": 1,
+  "id": "kimlawtech--korean-jangbu-for",
+  "backing_services": [],
+  "size": {
+   "files": 29,
+   "loc": 4569,
+   "tokens": 66647
+  },
+  "requires": [
+   "python 3.12",
+   "apt poppler-utils"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e './mcp-server[test]' 'mcp<2'",
+   ".venv/bin/python scripts/seed.py"
+  ],
+  "build": ".venv/bin/python -c \"import jangbu_mcp.server\"",
+  "run": null,
+  "test": ".venv/bin/python -m pytest mcp-server",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/kimlawtech/korean-jangbu-for",
+  "commit": "592f6d7c7be138ae578be9ed6769239cc527ddea",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1594cef69754c2de20c830ea145c9c27be899269b8a9cc42cfe47d4878376a64"
+   }
+  ],
+  "copyright": "Copyright 2026 kimlawtech (SpeciAI)",
+  "stars": 93,
+  "last_upstream_commit": "2026-08-29",
+  "verification": "build",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a local bookkeeping MCP server that an MCP client can use over stdio, and only CODEF data collection needs an account.",
+  "category": "accounting",
+  "app_type": "other",
+  "verify": "build",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "poppler-utils"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e './mcp-server[test]' 'mcp<2'",
+   ".venv/bin/python scripts/seed.py"
+  ],
+  "build": ".venv/bin/python -c \"import jangbu_mcp.server\"",
+  "run": ".venv/bin/python -m jangbu_mcp",
+  "test": ".venv/bin/python -m pytest mcp-server",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 40824,
+  "output": 3375,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1154
+ }
+}

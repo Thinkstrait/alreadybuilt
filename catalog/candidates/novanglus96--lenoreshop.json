@@ -1,0 +1,154 @@
+{
+ "category": "todo-list",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "novanglus96--lenoreshop",
+  "backing_services": [],
+  "size": {
+   "files": 100,
+   "loc": 13005,
+   "tokens": 164157
+  },
+  "requires": [
+   "python 3.11",
+   "node 22",
+   "apt default-libmysqlclient-dev",
+   "apt pkg-config"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r backend/requirements.txt",
+   "npm --prefix frontend ci",
+   "mkdir -p backend/data",
+   "cd backend && ../.venv/bin/python manage.py migrate",
+   "cd backend && ../.venv/bin/python manage.py loaddata version"
+  ],
+  "build": "cd frontend && npx vite build --config vite.local.config.js",
+  "run": "(cd backend && ../.venv/bin/daphne -p 8000 backend.asgi:application) & cd frontend && npx vite preview --config vite.local.config.js --host --port 8080 --strictPort",
+  "test": "cd backend && ../.venv/bin/python manage.py test api",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "PIP_USER",
+   "SECRET_KEY",
+   "DEBUG",
+   "DJANGO_ALLOWED_HOSTS",
+   "CSRF_TRUSTED_ORIGINS"
+  ],
+  "config_files": [
+   {
+    "path": "frontend/vite.local.config.js",
+    "purpose": "Points the frontend proxy at the local backend instead of the author's remote development server."
+   }
+  ],
+  "source": "https://github.com/Novanglus96/LenoreShop",
+  "commit": "df553d9f4fe893a24411c2494d29bd5c1127eb05",
+  "main_language": "vue",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cd429c9eae6a3659d9a0d3af6b45fa146583bc95999ca012c3eba743309525f6"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 John Adams",
+  "stars": 66,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete shopping list web app (Django API with a Vue frontend) that runs locally with SQLite and needs no external account or special hardware.",
+  "category": "todo-list",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [
+   "default-libmysqlclient-dev",
+   "pkg-config"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   },
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key"
+   },
+   {
+    "name": "DEBUG",
+    "value": "1"
+   },
+   {
+    "name": "DJANGO_ALLOWED_HOSTS",
+    "value": "localhost 127.0.0.1"
+   },
+   {
+    "name": "CSRF_TRUSTED_ORIGINS",
+    "value": "http://localhost:8080"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "frontend/vite.local.config.js",
+    "content": "import base from \"./vite.config.js\";\n\n// Same as vite.config.js, but proxies to the backend running on this machine.\nexport default env => {\n  const config = base(env);\n  config.server.proxy = {\n    \"/api\": { target: \"http://127.0.0.1:8000\" },\n    \"/media\": { target: \"http://127.0.0.1:8000\" },\n    \"/ws\": { target: \"ws://127.0.0.1:8000\", ws: true },\n  };\n  return config;\n};\n",
+    "purpose": "Points the frontend proxy at the local backend instead of the author's remote development server."
+   }
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r backend/requirements.txt",
+   "npm --prefix frontend ci",
+   "mkdir -p backend/data",
+   "cd backend && ../.venv/bin/python manage.py migrate",
+   "cd backend && ../.venv/bin/python manage.py loaddata version"
+  ],
+  "build": "cd frontend && npx vite build --config vite.local.config.js",
+  "run": "(cd backend && ../.venv/bin/daphne -p 8000 backend.asgi:application) & cd frontend && npx vite preview --config vite.local.config.js --host --port 8080 --strictPort",
+  "test": "cd backend && ../.venv/bin/python manage.py test api",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "LenoreShop",
+  "elements": 4
+ },
+ "page_text": "Welcome to LenoreShop!\n\nNo stores have been set up yet. Add your first store to get started, or load demo data to explore the app.\n\nLOAD DEMO DATA",
+ "attempts": 2,
+ "usage": {
+  "input": 45963,
+  "output": 5016,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14209
+ }
+}
