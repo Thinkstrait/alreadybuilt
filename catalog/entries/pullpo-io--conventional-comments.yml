@@ -1,0 +1,72 @@
+schema_version: 1
+id: pullpo-io--conventional-comments
+name: Conventional Comments
+description: Adds Conventional Comments label buttons to GitHub and GitLab comment boxes for code reviewers.
+category: code-review
+keywords: [code review, pull request, merge request, comment labels, feedback]
+stack: [javascript]
+app_type: extension
+features:
+  - text: Toolbar of comment labels above GitHub and GitLab comment boxes
+    evidence: [src/content/badges.js, src/content/platform.js]
+  - text: Adds blocking, non-blocking or if-minor decorations
+    evidence: [src/content/badges.js]
+  - text: Writes the label as plain text or as a colored badge
+    evidence: [src/content/badges.js]
+  - text: Settings popup turns badges and Slack buttons on or off
+    evidence: [src/popups/default.js]
+  - text: Open in Slack buttons on review threads via Pullpo's API
+    evidence: [src/content/slack-threads.js, src/background.js]
+  - text: Builds for Chrome and Firefox from one source
+    evidence: [build-manifests.js]
+not_included: [Custom labels or decorations in settings, Self-hosted GitLab or GitHub Enterprise sites, Bitbucket or Azure DevOps support, Keyboard shortcuts for labels, Filtering or reports by label]
+good_for: Teams that want labeled review comments on github.com or gitlab.com.
+not_for: Reviews on other code hosts, or automated code analysis.
+data_model: [prettify, slack]
+auth: [none]
+external_services: [Pullpo (only for Slack buttons)]
+backing_services: []
+ui_languages: [en]
+size: {files: 15, loc: 2176, tokens: 27500}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build:chrome
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/content.js, role: Content script entry; watches pages for new comment boxes}
+  - {path: src/content/badges.js, role: 'Labels, decorations, toolbar and prefix formatting'}
+  - {path: src/content/platform.js, role: GitHub and GitLab selectors and settings access}
+  - {path: src/content/slack-threads.js, role: Slack status check and thread buttons}
+  - {path: src/content/popup.js, role: 'Opens popups, with an in-page fallback'}
+  - {path: src/background.js, role: Background script calling GitHub and Pullpo APIs}
+  - {path: src/popups, role: Settings and Pullpo install popups}
+  - {path: manifest-base.json, role: Manifest shared by both browsers}
+  - {path: build-manifests.js, role: Bundles the Chrome and Firefox builds}
+customize:
+  - {what: 'Labels, decorations and badge colors', where: src/content/badges.js}
+  - {what: Badge image and link URLs, where: src/content/badges.js}
+  - {what: Page selectors for GitHub and GitLab, where: src/content/platform.js}
+  - {what: Slack lookup API addresses, where: src/background.js}
+  - {what: Settings popup text and support links, where: src/popups/default.html}
+  - {what: Promo popup text and logos, where: src/popups/install-pullpo.html}
+  - {what: Toolbar look in light and dark themes, where: src/style.css}
+  - {what: Firefox add-on ID, where: build-manifests.js}
+known_issues: ['Slack lookup is on by default and sends repository, PR number and user ID to api.pullpo.io', Badge format is the default; badges load from img.shields.io and link to pullpo.io, Install popup advertises Pullpo and shows other companies' logos]
+source: https://github.com/pullpo-io/conventional-comments
+commit: "24350079eb9c19aea918ba397a8653fdc151f090"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "38fe10f99e44b190a5bbace1db65a064fd101e1e555dcd8eac51484a54c85531"}
+copyright: Copyright (c) 2025 TOPUS SOFTWARE SL
+stars: 131
+last_upstream_commit: "2026-01-07"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

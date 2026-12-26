@@ -1,0 +1,72 @@
+schema_version: 1
+id: quentintou--agent-board
+name: Agent Board
+description: Kanban task board for teams of AI agents, with a web dashboard, REST API and MCP server.
+category: kanban
+keywords: [kanban, task board, ai agents, to-do, workflow, project tracker]
+stack: [typescript, nodejs, express]
+app_type: web
+features:
+  - text: Six-column board with drag and drop and assignee filter
+    evidence: [dashboard/app.js]
+  - text: REST API for projects, tasks, comments and task templates
+    evidence: [src/routes.ts]
+  - text: MCP tools to manage projects, tasks and comments
+    evidence: [src/mcp-server.ts]
+  - text: Dependency and review gates, auto-retry, task chaining
+    evidence: [src/services.ts]
+  - text: Webhooks to OpenClaw agents on task events
+    evidence: [src/routes.ts]
+  - text: Read-only client progress page per project
+    evidence: [dashboard/client.html, src/routes.ts]
+  - text: Audit log and task statistics
+    evidence: [src/audit.ts, src/routes.ts]
+not_included: [User accounts and roles, Editing or deleting tasks in the dashboard, Setting dependencies or deadlines in the dashboard, File attachments, Built-in AI agents or model calls]
+good_for: Self-hosted coordination of AI agents, notably OpenClaw
+not_for: Human teams needing logins and permissions
+data_model: [Project, Task, Agent, Comment, AuditEntry]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 18, loc: 4567, tokens: 62013}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: npm test
+port: 3456
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/index.ts, role: 'Express server start, --port and --data flags, static dashboard'}
+  - {path: src/routes.ts, role: 'REST API, API key check, templates, webhooks, statistics'}
+  - {path: src/services.ts, role: 'Task move rules, auto-retry and chaining'}
+  - {path: src/store.ts, role: JSON file storage with write locks and backups}
+  - {path: src/schemas.ts, role: Input validation for the REST API}
+  - {path: src/mcp-server.ts, role: MCP server over stdio}
+  - {path: dashboard, role: 'Plain HTML, JavaScript and CSS web interface'}
+  - {path: tests, role: API and storage tests}
+customize:
+  - {what: OpenClaw agent map and webhook message texts, where: src/routes.ts}
+  - {what: 'Rules for moving, retrying and chaining tasks', where: src/services.ts}
+  - {what: Dashboard title and header, where: dashboard/index.html}
+  - {what: Dashboard colors and theme, where: dashboard/style.css}
+  - {what: 'Client page texts, colors and visible columns', where: dashboard/client.html}
+  - {what: Task templates, where: templates}
+  - {what: 'Data storage, to replace JSON files with a database', where: src/store.ts}
+known_issues: ['Open to anyone unless API keys are set; with keys, dashboard and client page get 401', Updating a task's column directly skips the gates, "--data does not move the audit log", Webhook texts are partly French, "2 packages have critical vulnerabilities"]
+source: https://github.com/quentintou/agent-board
+commit: "6a6d5d6e268288defbeb99d229bcb8e04d18d540"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fd30b56c4f75d226c141e4ed60062d8f65d95322612d018063dc92fd247440f5}
+copyright: Copyright (c) 2026 Quentin Tousart
+stars: 36
+last_upstream_commit: "2026-02-05"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,79 @@
+schema_version: 1
+id: hassanrazadev--laravelinventorywithpos
+name: IMS-POS
+description: Point of sale for a small shop that records sales, stock, purchases and expenses.
+category: pos
+keywords: [point of sale, cash register, checkout, inventory, stock control, retail, receipts]
+stack: [php, laravel, mysql, bootstrap]
+app_type: web
+features:
+  - text: Checkout with discount, tax and change due
+    evidence: [app/Http/Controllers/OrderController.php]
+  - text: "80mm/58mm receipts, optional network printer"
+    evidence: [app/Services/ThermalReceiptService.php]
+  - text: Products with stock and images
+    evidence: [app/Models/Product.php]
+  - text: Supplier purchases add stock
+    evidence: [app/Models/Purchase.php]
+  - text: Returns with optional restock
+    evidence: [app/Http/Controllers/SaleReturnController.php]
+  - text: Customers and order history
+    evidence: [app/Http/Controllers/CustomerController.php]
+  - text: Expense records
+    evidence: [app/Http/Controllers/ExpenseController.php]
+  - text: Sales and low-stock dashboard
+    evidence: [app/Http/Controllers/HomeController.php]
+  - text: Staff roles and permissions
+    evidence: [app/Http/Controllers/RoleController.php]
+not_included: [Online card processing, Multiple locations, CSV or PDF export, Currency setting, Split or partial payments]
+good_for: One small shop needing checkout and stock control
+not_for: Multi-branch chains or sales on credit
+data_model: [User, Category, Product, Supplier, Purchase, Customer, Order, OrderDetail, SaleReturn, Expense]
+auth: [email-password]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 200, loc: 21650, tokens: 318826}
+requires: [php 8.4, composer, 'php extensions gd, pdo_mysql, zip']
+setup: [composer install, 'php artisan key:generate', 'php artisan storage:link', php artisan migrate --seed]
+build: null
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: php artisan test
+port: 8000
+open: /user/login
+env_required: []
+config_files:
+  - {path: ".env", purpose: Local environment settings pointing at the MySQL server}
+structure:
+  - {path: routes/web.php, role: Routes}
+  - {path: app/Http/Controllers, role: 'Request handling and sale, return logic'}
+  - {path: app/Models, role: 'Data models, product and purchase logic'}
+  - {path: app/Services/ThermalReceiptService.php, role: Thermal printer output}
+  - {path: resources/views, role: Blade pages}
+  - {path: public/assets/js/pos.js, role: Checkout screen script}
+  - {path: database/migrations, role: Database schema}
+  - {path: database/seeders, role: 'Roles, admin account and demo data'}
+  - {path: tests, role: PHPUnit tests}
+customize:
+  - {what: 'Store name, address and receipt footer', where: config/pos.php}
+  - {what: Payment methods, where: app/Models/Order.php}
+  - {what: Expense categories, where: app/Models/Expense.php}
+  - {what: Manager and cashier permissions, where: database/seeders/RolesTableSeeder.php}
+  - {what: First admin account, where: database/seeders/CreateAdminSeeder.php}
+  - {what: Receipt layout in the browser, where: resources/views/orders/receipt.blade.php}
+  - {what: Colors and styling, where: public/assets/css/modern-theme.css}
+  - {what: Sidebar menu, where: resources/views/components/sidebar.blade.php}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', Seeding always creates admin@test.com / 123456, Cancelling after a restocked return adds units twice, Sign-in has no rate limit]
+source: https://github.com/hassanrazadev/LaravelInventoryWithPOS
+commit: e65b0d0660f965d7176b5aedf5dbaa1740ce6cb2
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e710cc60dfffc3e7799bd036f4af556d74ae3708cb6594e03e64c60fbbd5952c}
+copyright: Copyright (c) 2020-2026 Hassan Raza
+stars: 176
+last_upstream_commit: "2026-12-03"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

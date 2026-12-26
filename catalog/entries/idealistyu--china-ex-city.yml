@@ -1,0 +1,78 @@
+schema_version: 1
+id: idealistyu--china-ex-city
+name: china-ex-city
+description: Map for marking which Chinese cities you have visited and sharing it.
+category: travel-planning
+keywords: [travel map, footprint, visited, china, cities, check-in]
+stack: [javascript, vite, svg]
+app_type: web
+features:
+  - text: Zoomable China map with country and province views
+    evidence: [src/main.js]
+  - text: Five visit levels per city, with colors, score and counts
+    evidence: [src/levels.js]
+  - text: Exports country and province footprint images
+    evidence: [src/export.js, src/export-province.js]
+  - text: Achievements unlocked from marked cities
+    evidence: [src/achievements.js]
+  - text: Share link opens a read-only copy of your map
+    evidence: [src/share.js]
+  - text: Infers levels from GPS tracks, Google Timeline or Fog of World
+    evidence: [src/track/worker.js]
+  - text: JSON backup export and import
+    evidence: [src/backup.js]
+  - text: Search for cities and provinces
+    evidence: [src/locator.js]
+not_included: [User accounts or cloud sync, Maps outside China, 'Visit dates, notes or photos', Trip planning]
+good_for: People recording which Chinese cities they have been to and showing friends
+not_for: Planning trips or tracking travel outside China
+data_model: [levels]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-Hans, en, ja, ko]
+size: {files: 79, loc: 11589, tokens: 221102}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: npm run dev -- --host 0.0.0.0 --port 5173
+test: null
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Single page markup, dialogs and meta tags'}
+  - {path: src/main.js, role: 'Startup, country and province views, routing, marking'}
+  - {path: src/map.js, role: 'SVG map building, coloring and zoom'}
+  - {path: src/store.js, role: Marks saved in the browser's localStorage}
+  - {path: src/track, role: Track file parsing and analysis in a web worker}
+  - {path: src/track-ui.js, role: Track import preview interface}
+  - {path: src/map-data.json, role: 'Coarse map outlines, cities and provinces'}
+  - {path: src/share.js, role: Share link encoding with a fixed city code list}
+  - {path: i18n, role: 'English, Japanese and Korean text and build plugin'}
+  - {path: public, role: 'About pages, icons and search engine files'}
+  - {path: vite.config.js, role: 'Build setup, one build per language'}
+customize:
+  - {what: 'Visit level names, hints and colors', where: src/levels.js}
+  - {what: Achievement list and unlock rules, where: src/achievements.js}
+  - {what: 'Page title, texts, header links and meta tags', where: index.html}
+  - {what: Look and layout, where: src/style.css}
+  - {what: Language list and site address for language builds, where: i18n/languages.js}
+  - {what: Visitor counter domain, where: src/visits.js}
+  - {what: Donation QR code image, where: public/pay/zan.jpg}
+known_issues: ['scripts/ and tests/ are missing, so data, font and test commands fail', Fonts are OFL-1.1 subsets; new characters may fall back to system fonts, 'Author''s donation code, domain and Vercel analytics are built in']
+source: https://github.com/IdealistYu/china-ex-city
+commit: ec171b97c5000557143016c4dc2209be928adc6c
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fc753d83920c3448cd5c44dd603d38f0741eb1f1216928f4fa8e9ad418edd175}
+  - {path: NOTICE, sha256: "63275c1189e1a4351868b35aeda7cbb6be2d68f8f64c6b0af81ead45eea269f4"}
+copyright: Copyright (c) 2026 Minato
+stars: 43
+last_upstream_commit: "2026-12-13"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

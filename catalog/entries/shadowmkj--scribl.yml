@@ -1,0 +1,75 @@
+schema_version: 1
+id: shadowmkj--scribl
+name: Scribl
+description: Desktop whiteboard for sketching and diagrams on an infinite canvas with mouse or stylus.
+category: whiteboard-diagrams
+keywords: [whiteboard, drawing, sketch, diagram, handwriting, flowchart, stylus]
+stack: [typescript, react, tauri, rust, lua]
+app_type: desktop
+features:
+  - text: Freehand pen and eraser, pan and zoom
+    evidence: [src/core/input/PointerRouter.ts]
+  - text: Rectangle, circle, diamond, line, arrow
+    evidence: [src/core/engine/shapeGeometry.ts]
+  - text: Text on the canvas
+    evidence: [src/components/canvas/TextEditorOverlay.tsx]
+  - text: Pasted and dropped images
+    evidence: [src/core/clipboard/clipboard.ts]
+  - text: Undo, redo and element locking
+    evidence: [src/stores/useDocumentStore.ts]
+  - text: Autosave and .scribl open and save
+    evidence: [src/core/persistence/autoSave.ts]
+  - text: Imports Excalidraw and tldraw files
+    evidence: [src/core/persistence/importers/index.ts]
+  - text: PNG export and copy
+    evidence: [src/core/persistence/fileIO.ts]
+  - text: Lua config with custom keys, reloaded on change
+    evidence: [src-tauri/src/lua_engine.rs, src-tauri/src/watcher.rs]
+not_included: [Real-time collaboration, Multiple boards or pages, SVG or PDF export, Cloud sync, Sticky notes]
+good_for: Solo offline sketching and diagrams with keyboard shortcuts
+not_for: Teams drawing together
+data_model: [StrokeElement, ShapeElement, TextElement, ImageElement]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 104, loc: 22182, tokens: 289682}
+requires: [node 22]
+setup: [npx -y pnpm@10 install --frozen-lockfile]
+build: null
+run: npm run dev
+test: npm test
+port: 1420
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/App.tsx, role: 'App shell, config loading, file open, save and export'}
+  - {path: src/components, role: 'Canvas, toolbar and settings UI'}
+  - {path: src/core/engine, role: 'Rendering, inking and hit testing'}
+  - {path: src/core/input, role: Pointer and keyboard handling}
+  - {path: src/core/persistence, role: 'Autosave, export and file importers'}
+  - {path: src/stores, role: 'State for document, tools, camera and config'}
+  - {path: src-tauri/src, role: 'Rust side: Lua config, file watcher, menu'}
+customize:
+  - {what: 'App name, window, bundle id and file association', where: src-tauri/tauri.conf.json}
+  - {what: Options set in the starter init.lua of new installs, where: src-tauri/src/watcher.rs}
+  - {what: 'Browser fallback options, keys and toolbar', where: src/stores/useConfigStore.ts}
+  - {what: Theme presets in the interface, where: src/core/theme/themeManager.ts}
+  - {what: Commands run by keys, where: src/core/commands/CommandRegistry.ts}
+  - {what: 'Top bar logo, name text and buttons', where: src/components/ui/TopHeader.tsx}
+  - {what: Tool dock, where: src/components/ui/FloatingDock.tsx}
+known_issues: [The auto_save setting is ignored, macOS menu Settings sends an event the app does not listen for, Saving settings overwrites hand edits in init.lua, No separate license file for the bundled Excalifont font]
+source: https://github.com/shadowmkj/scribl
+commit: "23e8b78ace9945846520277079e4e286cd7ff206"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "926e1cfa0319a784ae961a67f94078d975bc85308a4deeb8826b3d017a59f33a"}
+copyright: Copyright (c) 2026 Milan Pramod
+stars: 39
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

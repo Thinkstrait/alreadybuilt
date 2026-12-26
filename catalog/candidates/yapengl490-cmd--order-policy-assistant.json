@@ -1,0 +1,194 @@
+{
+ "category": "helpdesk",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "yapengl490-cmd--order-policy-assistant",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 188,
+   "loc": 30814,
+   "tokens": 714310
+  },
+  "requires": [
+   "python 3.12",
+   "node 22",
+   "apt postgresql-client"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/python -m pip install -r requirements.lock.txt",
+   "PGPASSWORD=app psql -h localhost -U app -d app -v ON_ERROR_STOP=1 -c \"CREATE ROLE postgres LOGIN SUPERUSER PASSWORD '$POSTGRES_PASSWORD'\" -c \"CREATE DATABASE datus_core\"",
+   "mkdir -p local",
+   ".venv/bin/python deploy_init.py"
+  ],
+  "build": null,
+  "run": ".venv/bin/python serve.py",
+  "test": ".venv/bin/python -B -m unittest discover -s tests -p 'test_*.py'",
+  "port": 18080,
+  "open": "/",
+  "env_required": [
+   "PIP_USER",
+   "DATUS_DEPLOYMENT",
+   "DB_HOST",
+   "PGHOSTADDR",
+   "DB_PORT",
+   "DB_NAME",
+   "DB_USER",
+   "DB_PASSWORD",
+   "MEMORY_DB_USER",
+   "MEMORY_DB_PASSWORD",
+   "POSTGRES_PASSWORD",
+   "VERIFY_ACCESS_TOKEN",
+   "MODEL_ENABLED",
+   "MEMORY_ENABLED",
+   "MCP_ENABLED",
+   "MCP_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/yapengl490-cmd/order-policy-assistant",
+  "commit": "267d308ecac8798ff29b8c736d6d5eb5e731ba8d",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "676c12e7a56cc2397e949a66610e3871e1a29f40830a35c5d104bcaa19fd1fc7"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 yapengl490-cmd",
+  "stars": 117,
+  "last_upstream_commit": "2026-11-25",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete FastAPI web application for order and after-sales checks on PostgreSQL, and its model and external platforms are off by default.",
+  "category": "helpdesk",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   },
+   {
+    "name": "DATUS_DEPLOYMENT",
+    "value": "container"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "db"
+   },
+   {
+    "name": "PGHOSTADDR",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "DB_NAME",
+    "value": "datus_core"
+   },
+   {
+    "name": "DB_USER",
+    "value": "datus_reader"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "test_reader_password_0123456789abcdef0123456789"
+   },
+   {
+    "name": "MEMORY_DB_USER",
+    "value": "datus_memory"
+   },
+   {
+    "name": "MEMORY_DB_PASSWORD",
+    "value": "test_memory_password_0123456789abcdef0123456789"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "test_admin_password_0123456789abcdef0123456789"
+   },
+   {
+    "name": "VERIFY_ACCESS_TOKEN",
+    "value": "test_access_token_0123456789abcdefghijklmnopqrstuvwxyz"
+   },
+   {
+    "name": "MODEL_ENABLED",
+    "value": "0"
+   },
+   {
+    "name": "MEMORY_ENABLED",
+    "value": "1"
+   },
+   {
+    "name": "MCP_ENABLED",
+    "value": "1"
+   },
+   {
+    "name": "MCP_URL",
+    "value": "http://mcp:18081/mcp"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/python -m pip install -r requirements.lock.txt",
+   "PGPASSWORD=app psql -h localhost -U app -d app -v ON_ERROR_STOP=1 -c \"CREATE ROLE postgres LOGIN SUPERUSER PASSWORD '$POSTGRES_PASSWORD'\" -c \"CREATE DATABASE datus_core\"",
+   "mkdir -p local",
+   ".venv/bin/python deploy_init.py"
+  ],
+  "build": null,
+  "run": ".venv/bin/python serve.py",
+  "test": ".venv/bin/python -B -m unittest discover -s tests -p 'test_*.py'",
+  "example": null,
+  "port": 18080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:18080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:18080/",
+  "title": "订单核查助手",
+  "elements": 2
+ },
+ "page_text": "订单核查助手\n本机演示 · 合成业务数据\n让每个数字都有依据\n\n查看自己的订单、核对退款，或询问演示店铺的政策。\n\n登录角色（须已获授权）\n买家 · 本人订单（默认）\n商家 · 授权店铺\n\n选择角色不会增加账号权限；公开数据演示账号请选择商家。\n\n本机测试凭证\n进入助手\n\n凭证在本机设置，不能通过聊天自报买家编号切换身份。请勿将凭证发送到聊天或提交到版本库。\n\n金额来自程序核算；政策材料为标注版本的演示内容。模型解释需结合下方原始依据核对。",
+ "attempts": 3,
+ "usage": {
+  "input": 53446,
+  "output": 8018,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.18707
+ }
+}

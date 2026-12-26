@@ -1,0 +1,65 @@
+schema_version: 1
+id: traccar--traccar-manager-android
+name: Traccar Manager for Android
+description: Android client that shows a Traccar GPS tracking server's web interface.
+category: maps-delivery
+keywords: [gps tracking, fleet, vehicle tracker, live map, car location, logistics, asset tracking]
+stack: [kotlin, android]
+app_type: mobile
+features:
+  - text: Checks and saves a server address entered on first start
+    evidence: [app/src/main/java/org/traccar/manager/StartFragment.kt]
+  - text: Shows the server web interface, with file upload and download
+    evidence: [app/src/main/java/org/traccar/manager/MainFragment.kt]
+  - text: Releases a saved login token after a biometric prompt
+    evidence: [app/src/main/java/org/traccar/manager/SecurityManager.kt]
+  - text: Push notifications that open the app with the event (google flavor)
+    evidence: [app/src/google/java/org/traccar/manager/ManagerMessagingService.kt]
+  - text: Grants the web page location access after the user permits it
+    evidence: [app/src/main/java/org/traccar/manager/MainFragment.kt]
+not_included: [Native map or device screens, Sending the phone's position to the server, Push notifications in the regular flavor, Multiple saved servers, Offline mode]
+good_for: Owners of a Traccar server who want an Android app for it
+not_for: Use without a Traccar server, or as a phone location tracker
+data_model: [url, managerToken]
+auth: [other]
+external_services: [Firebase (google flavor)]
+backing_services: []
+ui_languages: [en]
+size: {files: 9, loc: 703, tokens: 11110}
+requires: [android sdk 35]
+setup: []
+build: "./gradlew assembleRegularDebug"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/main/java/org/traccar/manager/MainActivity.kt, role: Entry point; picks start or web screen}
+  - {path: app/src/main/java/org/traccar/manager/StartFragment.kt, role: Server address screen and connection check}
+  - {path: app/src/main/java/org/traccar/manager/MainFragment.kt, role: Web view and bridge between page and app}
+  - {path: app/src/main/java/org/traccar/manager/SecurityManager.kt, role: Login token storage and biometric prompt}
+  - {path: app/src/google/java/org/traccar/manager, role: Firebase messaging and analytics for the google flavor}
+  - {path: app/src/main/res, role: 'Layouts, texts, colors and icons'}
+  - {path: app/build.gradle, role: 'App ID, version, flavors and dependencies'}
+customize:
+  - {what: App name and interface texts, where: app/src/main/res/values/strings.xml}
+  - {what: Colors, where: app/src/main/res/values/colors.xml}
+  - {what: 'Application ID, version and build flavors', where: app/build.gradle}
+  - {what: Server address screen layout, where: app/src/main/res/layout/fragment_start.xml}
+  - {what: Messages accepted from the web page, where: app/src/main/java/org/traccar/manager/MainFragment.kt}
+known_issues: [README says this is the old version and development moved to a new repository, Needs a running Traccar server, 'Google flavor needs a Firebase google-services.json, copied from a folder outside the repository', Login token is stored unencrypted in shared preferences, Uses deprecated Android fragment and AsyncTask APIs]
+source: https://github.com/traccar/traccar-manager-android
+commit: "187f8fc8f2ffd8d54f520613745852ee9f07fde0"
+main_language: kotlin
+license: Apache-2.0
+license_files:
+  - {path: LICENSE.txt, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: null
+stars: 324
+last_upstream_commit: "2025-06-07"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

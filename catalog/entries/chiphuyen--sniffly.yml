@@ -1,0 +1,73 @@
+schema_version: 1
+id: chiphuyen--sniffly
+name: Sniffly
+description: Local dashboard that shows developers statistics from their Claude Code logs.
+category: analytics-dashboard
+keywords: [usage tracker, token cost, ai coding, log viewer, spending, statistics, prompt history]
+stack: [python, fastapi, javascript]
+app_type: web
+features:
+  - text: Usage statistics from Claude Code logs
+    evidence: [sniffly/core/stats.py]
+  - text: Project overview with token and cost charts
+    evidence: [sniffly/static/js/overview.js]
+  - text: Error type breakdown chart
+    evidence: [sniffly/static/js/charts.js]
+  - text: Command and message lists with CSV export
+    evidence: [sniffly/static/js/commands-tab.js, sniffly/static/js/messages-tab.js]
+  - text: Viewer for raw JSONL logs
+    evidence: [sniffly/static/js/jsonl-viewer.js]
+  - text: Public or private share links
+    evidence: [sniffly/share.py]
+  - text: Google sign-in for the share site admin
+    evidence: [sniffly-site/auth.py]
+not_included: [Logs from other coding assistants, Sign-in for the local dashboard, Budgets or spending alerts, Database storage, Deleting shared links from the dashboard]
+good_for: Developers reviewing their own Claude Code usage, cost and errors
+not_for: Live team-wide tracking across machines or other data sources
+data_model: [messages, stats, config]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 80, loc: 25204, tokens: 390737}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e . -r requirements-dev.txt"]
+build: null
+run: ".venv/bin/sniffly init"
+test: null
+port: 8081
+open: /
+env_required: [PIP_USER, AUTO_BROWSER]
+config_files: []
+structure:
+  - {path: sniffly/cli.py, role: Command line entry point and config commands}
+  - {path: sniffly/server.py, role: FastAPI routes for pages and data}
+  - {path: sniffly/core, role: 'Log parsing, statistics and cross-project totals'}
+  - {path: sniffly/utils, role: 'Log discovery, caches and cost calculation'}
+  - {path: sniffly/share.py, role: Creates and uploads shared dashboards}
+  - {path: sniffly/templates, role: Overview and project dashboard pages}
+  - {path: sniffly/static, role: Dashboard JavaScript and CSS}
+  - {path: sniffly-site, role: Share and gallery website with admin page}
+  - {path: tests, role: Tests and sample logs}
+customize:
+  - {what: 'Default port, host, limits and share URLs', where: sniffly/config.py}
+  - {what: How log entries are parsed, where: sniffly/core/processor.py}
+  - {what: Which statistics are calculated, where: sniffly/core/stats.py}
+  - {what: Model price calculation and fallback, where: sniffly/utils/pricing.py}
+  - {what: Project dashboard layout and texts, where: sniffly/templates/dashboard.html}
+  - {what: Overview page title and texts, where: sniffly/templates/overview.html}
+  - {what: Dashboard colors and styles, where: sniffly/static/css/dashboard.css}
+known_issues: [Local API has no sign-in and allows any web origin, Sharing uploads to sniffly.dev by default, Pages load files from cdn.jsdelivr.net, share_enabled setting does not turn sharing off, "1 package with a critical vulnerability (orjson)"]
+source: https://github.com/chiphuyen/sniffly
+commit: a237d7e9a9b37181626c049046c99b496f6c33c5
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "224b47996b60ef5fedc386c1df7b01e32168aa91c76e9046c89dee1385c86113"}
+copyright: Copyright (c) 2025 Chip Huyen
+stars: 1287
+last_upstream_commit: "2025-08-08"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

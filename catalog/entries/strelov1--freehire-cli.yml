@@ -1,0 +1,79 @@
+schema_version: 1
+id: strelov1--freehire-cli
+name: freehire CLI
+description: Command-line client for job seekers and AI agents to search and track jobs on the freehire service.
+category: job-board
+keywords: [job search, vacancies, careers, job tracker, applications, resume, job alerts]
+stack: [go, cobra]
+app_type: cli
+features:
+  - text: Keyword job search with filters, job details and similar postings
+    evidence: [internal/cli/jobs.go]
+  - text: Save jobs, mark applied, set stage and notes
+    evidence: [internal/cli/jobs.go, internal/cli/track.go]
+  - text: Create and manage job alerts
+    evidence: [internal/cli/alerts.go]
+  - text: Edit work history; export and import profile as JSON
+    evidence: [internal/cli/experience.go, internal/cli/profile_transfer.go]
+  - text: Tailor a CV to a vacancy and download a PDF
+    evidence: [internal/cli/cv.go]
+  - text: Upload and classify application mail
+    evidence: [internal/cli/inbox.go]
+  - text: Compare skills with market demand
+    evidence: [internal/cli/marketfit.go]
+  - text: Sign in by browser or API key
+    evidence: [internal/cli/auth.go]
+  - text: Relay the hosted MCP server over stdio
+    evidence: [internal/mcpproxy/relay.go]
+  - text: Install bundled AI agent skills
+    evidence: [internal/cli/skills.go]
+not_included: [Job database or server backend, Graphical or web interface, Starting a new auto-apply attempt, Windows install script or release build]
+good_for: Terminal users and AI agents managing a job hunt with a freehire account
+not_for: Anyone needing a standalone job board or an offline application tracker
+data_model: [Creds]
+auth: [oauth, api-key]
+external_services: [freehire.me]
+backing_services: []
+ui_languages: [en]
+size: {files: 83, loc: 12031, tokens: 162091}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o freehire ./cmd/freehire
+run: "./freehire --help"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/freehire/main.go, role: Program entry point}
+  - {path: internal/cli, role: Cobra commands and terminal output}
+  - {path: internal/client, role: HTTP client for the freehire API}
+  - {path: internal/config/config.go, role: Stored token and API URL}
+  - {path: internal/oauthlogin, role: Browser sign-in with OAuth and PKCE}
+  - {path: internal/mcpproxy/relay.go, role: Stdio relay to the hosted MCP server}
+  - {path: internal/selfupdate/selfupdate.go, role: Release check and binary replacement}
+  - {path: skills, role: Agent skill files embedded in the binary}
+  - {path: commands, role: Slash command prompts for agents}
+customize:
+  - {what: Default API server URL, where: internal/config/config.go}
+  - {what: 'Command name, help text and command list', where: internal/cli/root.go}
+  - {what: API endpoints and request handling, where: internal/client}
+  - {what: Release source for self-update, where: internal/selfupdate/selfupdate.go}
+  - {what: Install script repository and binary name, where: install.sh}
+  - {what: Instructions given to AI agents, where: skills}
+  - {what: Browser page shown after sign-in, where: internal/oauthlogin/callback_page.go}
+known_issues: ['Needs internet and the freehire server, which is not in this repository', Self-update installs binaries without checksum or signature checks]
+source: https://github.com/strelov1/freehire-cli
+commit: "329cd749210c4231bd93a9fffeedbac150b64446"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "867d48cfa3b4f92b1aeb331ad62a8919c732ebc273a16b9414fbcd1926a42328"}
+copyright: Copyright (c) 2026 freehire contributors
+stars: 33
+last_upstream_commit: "2026-12-18"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

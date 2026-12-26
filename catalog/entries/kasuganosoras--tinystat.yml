@@ -1,0 +1,73 @@
+schema_version: 1
+id: kasuganosoras--tinystat
+name: TinyStat
+description: Status page that checks HTTP, TCP, UDP and ICMP services and shows their uptime to visitors.
+category: status-page
+keywords: [status page, uptime, monitoring, server monitor, downtime, outage, incidents, alerts]
+stack: [php, mysql, sqlite, jquery]
+app_type: web
+features:
+  - text: HTTP, TCP, UDP and ICMP checks run by a command-line loop
+    evidence: [cron.php]
+  - text: HTTP checks can set expected code, body text, method and headers
+    evidence: [includes/functions.php]
+  - text: Public page with daily uptime bars and percentages
+    evidence: [js/main.js.php]
+  - text: Signed-in users add, edit, delete and reorder services
+    evidence: [index.php]
+  - text: Markdown broadcast message and daily incident notes
+    evidence: [index.php]
+  - text: Status change alerts by email, Discord, Kook, DingTalk or WeCom
+    evidence: [cron.php]
+not_included: [Visitor subscriptions, Response time charts, Scheduled maintenance, Web-based user management, Login rate limiting]
+good_for: A small self-hosted status page for a few services
+not_for: Hosts that cannot run a background PHP process
+data_model: [users, services, status, incidents, config]
+auth: [email-password]
+external_services: []
+backing_services: [mariadb]
+ui_languages: [en, zh, fr, de]
+size: {files: 23, loc: 11246, tokens: 167356}
+requires: [php 8.3, composer, 'php extensions pdo_mysql, sockets']
+setup: [php setup-database.php, php console.php install]
+build: null
+run: php -S 0.0.0.0:8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files:
+  - {path: setup-database.php, purpose: Creates the MariaDB login and database that the shipped config.php expects.}
+structure:
+  - {path: index.php, role: Status page and its JSON actions}
+  - {path: cron.php, role: 'Check loop, status history and alert sending'}
+  - {path: console.php, role: 'Database install, user creation and alert tests'}
+  - {path: config.php, role: 'Database, thresholds and alert settings'}
+  - {path: includes/functions.php, role: 'Service checks, validation and helpers'}
+  - {path: js/main.js.php, role: Uptime charts and edit dialogs}
+  - {path: includes/database.php, role: MySQL or SQLite connection}
+  - {path: locales, role: Interface and alert texts per language}
+  - {path: themes, role: Light and dark stylesheets}
+customize:
+  - {what: Database connection, where: config.php}
+  - {what: 'Check interval, timeout and failure thresholds', where: config.php}
+  - {what: Alert channels and their credentials, where: config.php}
+  - {what: Interface language and theme choice, where: config.php}
+  - {what: Interface and alert wording, where: locales}
+  - {what: Colors and styling, where: themes}
+  - {what: Page layout and footer credit, where: index.php}
+  - {what: Database tables, where: console.php}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', 'config.php lacks NOTIFY_FREEMOBILE, so on PHP 8 cron.php crashes when it sends an alert', A new service is never marked down until one check has succeeded, The page loads only 90 status rows for all services combined, 'UDP checks send no data, so they miss outages', Bundles paid-license Pro icon fonts and LGPL PHPMailer code, Discontinued by its author]
+source: https://github.com/kasuganosoras/TinyStat
+commit: fd5de7b8c48a40b671f83c25232d60eaf5f8d856
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c7c7544d19b5cb1ac2e9f6963fc1d16433a172467aeefc750e2a89c953f83f0b}
+copyright: Copyright (c) 2023 Akkariin Meiko
+stars: 58
+last_upstream_commit: "2026-12-05"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

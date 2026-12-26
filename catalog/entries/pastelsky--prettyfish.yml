@@ -1,0 +1,79 @@
+schema_version: 1
+id: pastelsky--prettyfish
+name: Pretty Fish
+description: Browser editor that turns Mermaid text into diagrams, arranged on a canvas in pages.
+category: whiteboard-diagrams
+keywords: [diagram, flowchart, chart maker, er diagram, uml, mind map]
+stack: [typescript, react, vite, mermaid, cloudflare-workers]
+app_type: web
+features:
+  - text: Mermaid code editing with live rendering
+    evidence: [src/hooks/useRenderQueue.ts]
+  - text: Diagrams moved and resized on a zoomable canvas
+    evidence: [src/components/canvas/InfiniteCanvas.tsx]
+  - text: Multi-page projects autosaved in the browser
+    evidence: [src/lib/storage.ts]
+  - text: SVG and PNG export
+    evidence: [src/lib/export.ts]
+  - text: Share links that carry the diagram data
+    evidence: [src/lib/share.ts]
+  - text: Save and load project files
+    evidence: [src/hooks/useProjectIO.ts]
+  - text: Themes and diagram settings
+    evidence: [src/components/editor/ConfigPanel.tsx]
+  - text: Mermaid syntax reference panel
+    evidence: [src/components/docs/ReferenceDocs.tsx]
+  - text: AI agents edit diagrams over an MCP relay
+    evidence: [src/relay/worker.ts]
+  - text: Starter templates by diagram type
+    evidence: [src/lib/templates.ts]
+not_included: [User accounts, Real-time collaboration between users, Drag-and-drop shape drawing, PDF export]
+good_for: Developers who document flows, data models and architecture as text
+not_for: Freeform drawing or teams editing together live
+data_model: [AppState, DiagramPage, Diagram]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 161, loc: 28117, tokens: 472738}
+requires: [node 24]
+setup: [npm ci]
+build: null
+run: npm run dev:app
+test: npm test
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/App.tsx, role: Main screen layout and wiring}
+  - {path: src/components, role: 'Header, canvas, editor and docs panel UI'}
+  - {path: src/hooks, role: 'Actions, history, saving and relay client'}
+  - {path: src/state/appStore.ts, role: 'appStoreReducer: handles page, diagram, render and UI actions'}
+  - {path: src/lib, role: 'Rendering, export, sharing, themes and templates'}
+  - {path: src/types.ts, role: 'Diagram and page types, MERMAID_THEMES, DEFAULT_DIAGRAM_CONFIG'}
+  - {path: src/relay/worker.ts, role: MCP relay and Durable Object sessions}
+  - {path: src/worker.ts, role: Cloudflare entry serving the app and relay}
+  - {path: tests/e2e, role: Playwright browser tests}
+customize:
+  - {what: Page title and meta tags, where: index.html}
+  - {what: Themes listed in MERMAID_THEMES, where: src/types.ts}
+  - {what: Diagram starter templates, where: src/lib/templates.ts}
+  - {what: Analytics key and host, where: src/lib/analytics.ts}
+  - {what: Allowed relay origins and MCP tools, where: src/relay/worker.ts}
+  - {what: Sponsorship prompt text, where: src/components/app/SponsorNudge.tsx}
+  - {what: Cloudflare deployment name and bindings, where: wrangler.jsonc}
+known_issues: [Hard-coded analytics key reports to the author's server., Anyone with a session's MCP URL can edit that workspace., Relay allows only the original domains and localhost as origins., "3 packages have critical vulnerabilities."]
+source: https://github.com/pastelsky/prettyfish
+commit: "99567a1d78715cec8379d2ad6e28693f4a07d425"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "7505b489cc8ad7f16ba08343184320f1583303cfacdb9121b9b756bc073df1ab"}
+copyright: null
+stars: 82
+last_upstream_commit: "2026-08-08"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

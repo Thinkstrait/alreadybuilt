@@ -1,0 +1,78 @@
+schema_version: 1
+id: wp-labs--warp-parse
+name: Warp Parse
+description: Command-line engine that parses, transforms and routes log data using rule files, for security and ops teams.
+category: cli-utility
+keywords: [log parsing, log collector, etl, data pipeline, siem, observability]
+stack: [rust, tokio]
+app_type: cli
+features:
+  - text: Parses logs in batch or daemon mode using WPL and OML rules
+    evidence: [src/wparse/main.rs]
+  - text: Sources include files, syslog and Kafka; sinks include ClickHouse and Elasticsearch
+    evidence: [src/feats.rs]
+  - text: Token-protected HTTP API for daemon status and rule reload
+    evidence: [src/admin_api.rs]
+  - text: Updates rules from a Git repository by version
+    evidence: [src/project_remote/mod.rs]
+  - text: Creates a project skeleton and checks its config and rules
+    evidence: [src/wproj/handlers/project.rs]
+  - text: Generates test log data from rules or sample files
+    evidence: [src/wpgen/main.rs]
+  - text: Counts source and output lines and validates output ratios
+    evidence: [src/wproj/handlers/stat.rs, src/wproj/handlers/validate.rs]
+  - text: Reprocesses rescue data in batch mode
+    evidence: [src/wprescue/main.rs]
+  - text: Checks for and installs new releases
+    evidence: [src/wproj/handlers/self_update.rs]
+not_included: [Web dashboard or graphical interface, User accounts or roles]
+good_for: Security or operations teams ingesting and normalizing logs on their own servers
+not_for: Users who need a graphical rule editor or dashboard
+data_model: [sources, sinks, wpl, oml, knowdb]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, zh]
+size: {files: 45, loc: 10135, tokens: 135600}
+requires: [rust 1, apt cmake libclang-dev libsasl2-dev, apt libssl-dev libzstd-dev pkg-config, apt protobuf-compiler]
+setup: [cargo fetch]
+build: cargo build
+run: cargo run --bin wparse -- --help
+test: cargo test --all
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/wparse, role: Engine entry point for daemon and batch modes}
+  - {path: src/wproj/handlers, role: Logic of the project management commands}
+  - {path: src/wpgen, role: Test data generator}
+  - {path: src/wprescue/main.rs, role: Rescue data tool}
+  - {path: src/feats.rs, role: Registration of sources and sinks}
+  - {path: src/admin_api.rs, role: HTTP admin API of the daemon}
+  - {path: src/project_remote, role: Git-based project sync and state}
+  - {path: docker, role: Runtime image and default project files}
+  - {path: tests/admin_api_daemon.rs, role: Admin API tests against a daemon}
+customize:
+  - {what: Add or remove connectors, where: src/feats.rs}
+  - {what: Engine and connector versions, where: Cargo.toml}
+  - {what: wproj commands and help texts, where: src/wproj/args.rs}
+  - {what: Self-update download address, where: src/wproj/handlers/self_update.rs}
+  - {what: Admin API endpoints and behavior, where: src/admin_api.rs}
+  - {what: Admin API config added by wproj init, where: src/wproj/handlers/project.rs}
+  - {what: Example parse rule in the Docker image, where: docker/default_setting/models/wpl/parse.wpl}
+  - {what: Engine settings in the Docker image, where: docker/default_setting/conf/wparse.toml}
+known_issues: [Self-update pulls upstream wp-labs releases by default, Dockerfile says ELv2 license; Cargo.toml says Apache-2.0]
+source: https://github.com/wp-labs/warp-parse
+commit: fac7cd9c2c1ebea5e350511f87c1382edbfd0006
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: b6fabfa2f3a05a74ebc35764c62e02c47a65ffe2997ff9205f22a83c8bf3192f}
+copyright: null
+stars: 186
+last_upstream_commit: "2026-06-29"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,73 @@
+schema_version: 1
+id: scribble-rs--scribble.rs
+name: Scribble.rs
+description: Browser game where players take turns drawing a word while others in the same lobby guess it.
+category: game
+keywords: [drawing game, pictionary, guess the word, party game, multiplayer, sketching, skribbl, friends]
+stack: [go, javascript]
+app_type: web
+features:
+  - text: Timed drawing turns over rounds, with word choice and hints
+    evidence: [internal/game/lobby.go]
+  - text: Shared canvas with lines, fill, undo and clear, synced live
+    evidence: [internal/game/lobby.go]
+  - text: Guessing chat with close-guess notice and spam limit
+    evidence: [internal/game/lobby.go]
+  - text: Chill and competitive scoring modes
+    evidence: [internal/game/lobby.go]
+  - text: Vote kick and spectator mode
+    evidence: [internal/game/lobby.go]
+  - text: Public or private lobbies with set rounds, draw time and player limits
+    evidence: [internal/api/createparse.go]
+  - text: List of public lobbies
+    evidence: [internal/api/v1.go]
+not_included: [User accounts, Database or saved game history, Leaderboards across games, Team play]
+good_for: Casual drawing games among friends or communities on a self-hosted server.
+not_for: Games that need accounts, saved progress or several server instances.
+data_model: [Lobby, Player]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, de, es, fr, pl, ar, fa, he, id]
+size: {files: 60, loc: 11145, tokens: 158794}
+requires: [go 1.27]
+setup: [go mod download]
+build: go build -o scribblers ./cmd/scribblers
+run: "./scribblers"
+test: go test ./...
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/scribblers/main.go, role: 'Server start, route registration and shutdown'}
+  - {path: internal/game, role: 'Game rules, events, scoring and word lists'}
+  - {path: internal/api, role: 'HTTP and WebSocket endpoints, input checks'}
+  - {path: internal/frontend, role: 'Server-rendered pages, browser scripts and assets'}
+  - {path: internal/state, role: In-memory lobby list and cleanup}
+  - {path: internal/config, role: Settings from environment variables or .env}
+  - {path: internal/translations, role: Interface texts per language}
+  - {path: linux.Dockerfile, role: Linux container build}
+customize:
+  - {what: Guessing words per language, where: internal/game/words}
+  - {what: Scoring rules and offered word languages, where: internal/game/lobby.go}
+  - {what: Default lobby settings and allowed limits, where: internal/config/config.go}
+  - {what: Interface texts, where: internal/translations}
+  - {what: Base styles and colors, where: internal/frontend/resources/root.css}
+  - {what: 'Logo, background, icons and sounds', where: internal/frontend/resources}
+  - {what: Footer links, where: internal/frontend/templates/footer.html}
+  - {what: Game screen layout, where: internal/frontend/templates/lobby.html}
+known_issues: ['Logo, background and favicon are all rights reserved, not under the BSD-3 license', Lobbies are kept only in memory and are lost on restart, Per-IP player limit trusts the X-Forwarded-For header sent by the client]
+source: https://github.com/scribble-rs/scribble.rs
+commit: "460317e3d19ad117f75d87d44fe590d6154a4902"
+main_language: go
+license: BSD-3-Clause
+license_files:
+  - {path: LICENSE, sha256: "7303c9a9537e604d574d53f62ad8c0b742635c646d58de28ad826b2c230601c6"}
+copyright: Copyright (c) 2019, scribble-rs
+stars: 677
+last_upstream_commit: "2026-12-12"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

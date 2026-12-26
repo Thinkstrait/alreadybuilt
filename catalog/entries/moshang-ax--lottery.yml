@@ -1,0 +1,72 @@
+schema_version: 1
+id: moshang-ax--lottery
+name: Annual Party Lottery
+description: "3D name-sphere prize draw for company annual parties, with an Excel participant list and result export."
+category: giveaway-contest
+keywords: [raffle, lucky draw, lottery, annual party, prize draw]
+stack: [javascript, vuejs, threejs, express]
+app_type: web
+features:
+  - text: Spins a 3D sphere of name cards and shows the winners
+    evidence: [product/src/lottery/engine.js]
+  - text: Prize tiers with winners per draw, then a special prize
+    evidence: [server/config.js, product/src/lottery/engine.js]
+  - text: Prize sidebar with images and remaining counts
+    evidence: [product/src/components/PrizeBar.vue]
+  - text: Redraw button voids the last winners and draws replacements
+    evidence: [product/src/lottery/engine.js]
+  - text: Reads participants (ID, name, department) from an Excel file
+    evidence: [server/help.js]
+  - text: Exports winners by prize to an Excel download
+    evidence: [server/server.js]
+  - text: Saves winners to JSON files; a reset button clears them
+    evidence: [server/server.js]
+not_included: [Editing prizes in the browser, Uploading the participant list in the browser, Sign-in or operator password, QR check-in or self sign-up, Weighted odds]
+good_for: Chinese-language company party draws run by one operator
+not_for: 'Public or audited raffles: picks use Math.random in the browser'
+data_model: [prizes, users, luckyData, errorData]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 24, loc: 2929, tokens: 28532}
+requires: [node 22]
+setup: [npm --prefix server ci, npm --prefix product ci]
+build: npm --prefix product run build
+run: cd product/dist && node ../../server/index.js 8888 n
+test: null
+port: 8888
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: product/src/lottery/engine.js, role: "3D card scene, animations and draw logic"}
+  - {path: product/src/lottery/store.js, role: Shared reactive state and pop-up messages}
+  - {path: product/src/components, role: 'Prize bar, control buttons, music, star background'}
+  - {path: product/src/api/index.js, role: Calls to the server}
+  - {path: server/server.js, role: 'Express routes, static files and Excel export'}
+  - {path: server/help.js, role: 'Excel reading and writing, JSON result files'}
+  - {path: server/config.js, role: 'Prizes, winners per draw, company name'}
+  - {path: product/vite.config.js, role: Build settings; dev mode also starts the server}
+customize:
+  - {what: 'Prizes, draw sizes, company name (type = list index)', where: server/config.js}
+  - {what: Participants (file holds sample names), where: server/data/users.xlsx}
+  - {what: Prize images, where: product/public/img}
+  - {what: Page title, where: product/index.html}
+  - {what: Draw rules and winner announcement text, where: product/src/lottery/engine.js}
+  - {what: Colors and layout, where: product/src/lottery/index.css}
+  - {what: Background music, where: product/public/data/music.mp3}
+known_issues: [The latest round is saved only when the next draw starts or results are exported, 'No API authentication: anyone reaching the server can reset or add winners', 'If too few people remain, earlier winners become eligible again', 'docker-compose.yml runs a prebuilt image, not this code', "3 packages have critical vulnerabilities"]
+source: https://github.com/moshang-ax/lottery
+commit: "1590205dacb44a5a8a3a1a2c77b58e9466dc6bf1"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "31b9322292d82cb0c379222948f0e23648da2e0fb8bdea752ec6207fe57b3cfe"}
+copyright: Copyright (c) 2017 Pavel
+stars: 4600
+last_upstream_commit: "2026-09-04"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

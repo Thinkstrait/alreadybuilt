@@ -1,0 +1,75 @@
+schema_version: 1
+id: quinten--black-hole-square
+name: Black Hole Square
+description: Space puzzle game where players tap tiles to clear a grid in a limited number of moves.
+category: game
+keywords: [puzzle, brain teaser, logic game, space, casual game, levels, tile puzzle]
+stack: [javascript, webpack]
+app_type: game
+features:
+  - text: Arrow, X and neutron star tiles push or remove squares on a 6x6 grid
+    evidence: [src/systems/updates/puzzle.js]
+  - text: Move limit with win, out of moves and stuck detection
+    evidence: [src/systems/updates/puzzle.js]
+  - text: Swipe or sideways scroll to reset, skip or go back between puzzles
+    evidence: [src/systems/updates/puzzle.js]
+  - text: Progress dots mark solved puzzles and jump to a chosen one
+    evidence: [src/systems/updates/progress.js]
+  - text: Keeps current puzzle and solved list in browser storage
+    evidence: [src/systems/data.js, src/index.js]
+  - text: Generated sounds for taps, wins and fails
+    evidence: [src/systems/sound.js]
+  - text: Service worker caches the game for offline use
+    evidence: [src/sw.js]
+  - text: A Web Monetization event switches to a bonus puzzle sequence
+    evidence: [src/systems/game.js]
+not_included: [Level editor, Single-move undo, Hints or solver, Online leaderboards, Sound mute or settings menu, Keyboard controls]
+good_for: A small mouse or touch puzzle game, or a base for other grid-based tap puzzles.
+not_for: Multiplayer games or games that need accounts or a server.
+data_model: [current, solved, solutions, payed]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 32, loc: 1553, tokens: 23125}
+requires: [node 16]
+setup: [npm ci]
+build: null
+run: npm start
+test: null
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/index.js, role: 'Entry point: loads progress, starts game, registers service worker'}
+  - {path: src/entities.json, role: 'Game objects, puzzle definitions and level order'}
+  - {path: src/systems/game.js, role: Main loop and canvas setup}
+  - {path: src/systems/updates, role: 'Puzzle rules, progress dots and tile movement'}
+  - {path: src/systems/draws, role: 'Canvas drawing for tiles, title and background'}
+  - {path: src/components, role: Default data for each component}
+  - {path: src/systems/sound.js, role: Web Audio synthesizer}
+  - {path: webpack.config.js, role: Dev server and production build into one HTML file}
+  - {path: public, role: Committed build output}
+customize:
+  - {what: Puzzles and level order, where: src/entities.json}
+  - {what: Tile rules and win or fail messages, where: src/systems/updates/puzzle.js}
+  - {what: Tile shapes and colors, where: src/systems/draws}
+  - {what: 'Title lettering, drawn as vector paths', where: src/systems/draws/maintitle.js}
+  - {what: Name and theme colors; name also keys saved progress, where: src/manifest.json}
+  - {what: App icon, where: src/assets/icon.png}
+  - {what: Web Monetization payment pointer, where: src/index.html}
+known_issues: ['Bonus unlock relies on the old document.monetization API, which browsers lack natively', The payment pointer in the page is the original author's, 'The interface is drawn on a canvas, with no text for screen readers']
+source: https://github.com/Quinten/black-hole-square
+commit: "4a760a0f3d182c833e345937a0fe4b7704afd737"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1ac9a90e63439c672e6cf3c0561d88ef779788307051baf95496ed53f9a9b868"}
+copyright: Copyright (c) 2021 Quinten Clause
+stars: 65
+last_upstream_commit: "2026-02-16"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

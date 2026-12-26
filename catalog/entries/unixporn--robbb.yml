@@ -1,0 +1,73 @@
+schema_version: 1
+id: unixporn--robbb
+name: Robbb
+description: Discord moderation and community bot for a single server, written for the Unixporn community.
+category: discord-telegram-bot
+keywords: [discord, moderation, mute, ban, warnings, anti-spam, word filter, mod log]
+stack: [rust, serenity, poise, sqlite]
+app_type: bot
+features:
+  - text: Stores history of warnings, mutes and bans
+    evidence: [crates/robbb_db/src/db/mod_action.rs]
+  - text: Timed mutes that are lifted automatically
+    evidence: [crates/robbb/src/events/ready.rs]
+  - text: Deletes messages that match blocked regexes
+    evidence: [crates/robbb/src/events/handle_blocklist.rs]
+  - text: Mutes new accounts that spam and bans posters in a honeypot channel
+    evidence: [crates/robbb/src/events/message_create.rs]
+  - text: Sends a DM when a member's highlight word is mentioned
+    evidence: [crates/robbb/src/events/message_create.rs]
+  - text: Saved text tags
+    evidence: [crates/robbb_commands/src/commands/tag.rs]
+  - text: Member profiles of computer setups
+    evidence: [crates/robbb_commands/src/commands/fetch/mod.rs]
+  - text: Rules for showcase and feedback channels
+    evidence: [crates/robbb/src/events/message_create.rs]
+not_included: [Web dashboard, XP or level system, Ticket system, Temporary bans]
+good_for: One Discord server that wants a self-hosted moderation bot
+not_for: A public bot serving many servers, or Telegram communities
+data_model: [mod_action, mute, fetch, blocked_regexes, tag, highlights, emoji_stats, hard_to_moderate]
+auth: [none]
+external_services: [Discord]
+backing_services: []
+ui_languages: [en]
+size: {files: 75, loc: 8357, tokens: 117847}
+requires: [rust 1.94.0, apt clang cmake libssl-dev pkg-config, apt protobuf-compiler]
+setup: [cargo fetch --locked]
+build: cargo build --locked
+run: null
+test: cargo test --locked
+port: null
+open: null
+env_required: [RUSTUP_TOOLCHAIN, DATABASE_URL, SQLX_OFFLINE]
+config_files: []
+structure:
+  - {path: crates/robbb/src/main.rs, role: 'Startup, command framework and Discord client setup'}
+  - {path: crates/robbb/src/events, role: Handlers for Discord events}
+  - {path: crates/robbb_commands/src/commands, role: Slash and context menu commands}
+  - {path: crates/robbb_db/src/db, role: SQLite queries}
+  - {path: crates/robbb_util/src, role: 'Configuration, embeds and helpers'}
+  - {path: migrations, role: Database schema}
+  - {path: ".sqlx", role: Saved query data for offline builds}
+customize:
+  - {what: 'Token, role and channel IDs, set in a copy of this file', where: ".env.example"}
+  - {what: Which settings the bot reads, where: crates/robbb_util/src/config.rs}
+  - {what: Which commands are offered, where: crates/robbb_commands/src/commands/mod.rs}
+  - {what: 'Spam, honeypot, showcase and feedback rules', where: crates/robbb/src/events/message_create.rs}
+  - {what: Permission levels and channels that block commands, where: crates/robbb_commands/src/checks.rs}
+  - {what: Wording of moderation log entries, where: crates/robbb_commands/src/modlog.rs}
+  - {what: Bot status text and command prefix, where: crates/robbb/src/main.rs}
+known_issues: [Needs Server Members and Message Content intents, Needs many channel and role IDs from a prepared server, Mutes over 28 days get the mute role but no Discord timeout, Texts are Unixporn-specific and include profanity]
+source: https://github.com/unixporn/robbb
+commit: "40873e22832930a328a50047bdb1e01d68f6cdf7"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5115b3401f089f5868083fe423b3835fd1a347293b3b3cc5d7882f5bb39e1053"}
+copyright: Copyright (c) 2021 ElKowar
+stars: 144
+last_upstream_commit: "2026-06-13"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

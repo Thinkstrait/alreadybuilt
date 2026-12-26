@@ -1,0 +1,76 @@
+schema_version: 1
+id: aayush412--real-estate-website
+name: BuildEstate
+description: Property listing site with admin panel and AI search, for India.
+category: real-estate
+keywords: [property, real estate, flats, apartments, villas]
+stack: [typescript, react, nodejs, express, mongodb]
+app_type: web
+features:
+  - text: Listing search with price, type and bedroom filters
+    evidence: [frontend/src/components/properties/FilterBar.tsx]
+  - text: Viewing requests by guests or signed-in users
+    evidence: [backend/services/domain/bookings.js]
+  - text: Email sign-up, verification and password reset
+    evidence: [backend/controller/userController.js]
+  - text: Users submit listings that an admin approves or rejects
+    evidence: [backend/services/domain/review.js]
+  - text: Admin manages listings, users and appointments
+    evidence: [backend/routes/adminRoutes.js]
+  - text: Contact inbox, subscriber list and activity log with CSV export
+    evidence: [backend/routes/adminRoutes.js]
+  - text: AI property search using Firecrawl data and AI model analysis
+    evidence: [backend/services/firecrawlService.js]
+not_included: [Online payments, Saved favorites, Buyer-owner chat]
+good_for: Listing sites with moderated owner submissions and viewing requests
+not_for: Taking payments or running many agencies
+data_model: [Property, User, Admin, Appointment, AIModel]
+auth: [email-password]
+external_services: [ImageKit (required in production), Brevo (emails in production)]
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 303, loc: 34914, tokens: 553944}
+requires: [node 22]
+setup: [npm run setup, npm --prefix backend run seed]
+build: null
+run: npm --prefix backend start & npm --prefix frontend run dev
+test: npm --prefix frontend test && npm --prefix admin test
+port: 5173
+open: /
+env_required: [MONGO_URI]
+config_files: []
+structure:
+  - {path: frontend/src/pages, role: Public website pages}
+  - {path: frontend/src/components, role: Website sections and shared UI}
+  - {path: frontend/src/services/api.ts, role: Website calls to the API}
+  - {path: admin/src/features, role: 'Admin screens, one folder per section'}
+  - {path: backend/server.js, role: API entry point}
+  - {path: backend/routes, role: API endpoints}
+  - {path: backend/controller, role: Request handlers}
+  - {path: backend/services, role: 'Business rules, AI and email'}
+  - {path: backend/models, role: Database schemas}
+  - {path: shared/contracts, role: Shared contracts package}
+  - {path: scripts, role: 'Setup, seed and dev commands'}
+customize:
+  - {what: Home page headline and hero card, where: frontend/src/components/home/HeroSection.tsx}
+  - {what: Home page statistics, where: frontend/src/components/home/StatsSection.tsx}
+  - {what: Header and navigation, where: frontend/src/components/common/Navbar.tsx}
+  - {what: Privacy and terms text, where: frontend/src/pages/ProjectPolicyPage.tsx}
+  - {what: Listing and booking validation rules, where: shared/contracts/index.js}
+  - {what: Email designs, where: backend/email.js}
+  - {what: AI analysis prompts, where: backend/services/aiService.js}
+  - {what: 'Keys and admin login, set in a copy of this file', where: backend/.env.example}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., 'Home page figures and sample property are fixed, in US dollars', Only the admin matching ADMIN_EMAIL can sign in, MongoDB must be a replica set, AI search asks users for a Firecrawl key, mongodb package has a critical vulnerability]
+source: https://github.com/AAYUSH412/Real-Estate-Website
+commit: "1cf7a4f4efc874c0fef1e25c702ce4ae8d52e2db"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "76c566b7d288385ca2baa8c30fe354cf820fda44114f46c80e97bf916f0a07f2"}
+copyright: Copyright (c) 2024 Aayush Vaghela
+stars: 151
+last_upstream_commit: "2026-11-05"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

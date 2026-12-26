@@ -1,0 +1,74 @@
+schema_version: 1
+id: jolars--tomat
+name: Tomat
+description: Command-line Pomodoro timer for Linux and macOS, with a background daemon and status bar output.
+category: time-tracking
+keywords: [pomodoro, focus timer, countdown, productivity, work breaks, status bar, terminal]
+stack: [rust, tokio, clap]
+app_type: cli
+features:
+  - text: Work, short break and long break cycles with set durations and session count
+    evidence: [src/timer.rs]
+  - text: Commands to start, pause, resume, skip, reset and stop the timer in a background daemon
+    evidence: [src/cli.rs, src/server.rs]
+  - text: Status output for Waybar, i3status-rs or plain text, with text templates
+    evidence: [src/timer.rs, src/main.rs]
+  - text: Desktop notifications on phase changes
+    evidence: [src/timer.rs]
+  - text: Plays phase-change sounds and optional ticking; sound files can be replaced in settings
+    evidence: [src/audio.rs, src/config.rs]
+  - text: User-defined commands run as hooks on timer events
+    evidence: [src/config.rs]
+  - text: Installs as a systemd user service or macOS LaunchAgent
+    evidence: [src/service.rs]
+not_included: [Graphical interface or tray icon, History or statistics of completed sessions, Task list or labels for sessions, Windows support, Sync between devices]
+good_for: Linux or macOS users wanting a Pomodoro timer in a terminal or status bar
+not_for: People who need a graphical app or productivity reports
+data_model: [TimerState]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 34, loc: 8555, tokens: 119804}
+requires: [rust 1.95.0, apt libasound2-dev pkg-config]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked
+run: "./target/release/tomat --help"
+test: cargo test --locked
+port: null
+open: null
+env_required: [RUSTUP_TOOLCHAIN]
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'Entry point, command dispatch and status printing'}
+  - {path: src/cli.rs, role: Command and option definitions}
+  - {path: src/server.rs, role: 'Daemon, Unix socket protocol and state file'}
+  - {path: src/timer.rs, role: 'Phases, transitions, notifications and output formats'}
+  - {path: src/config.rs, role: 'TOML settings, defaults and hooks'}
+  - {path: src/audio.rs, role: Sound playback}
+  - {path: src/service.rs, role: systemd and LaunchAgent install}
+  - {path: build.rs, role: Generates man pages and shell completions}
+  - {path: tests/integration, role: Command-line integration tests}
+  - {path: assets, role: 'Sounds, icon and service file'}
+customize:
+  - {what: Default durations and other settings, where: src/config.rs}
+  - {what: 'Commands, options and help text', where: src/cli.rs}
+  - {what: Status output formats and tooltip, where: src/timer.rs}
+  - {what: Notification messages, where: src/config.rs}
+  - {what: Built-in alert and ticking sounds, where: assets/sounds}
+  - {what: 'Name, version and package metadata', where: Cargo.toml}
+  - {what: Example status bar setups, where: examples}
+known_issues: [Building on Linux with audio needs ALSA development headers, "1 JavaScript tooling package has a critical vulnerability", docs/mermaid-init.js is under MPL-2.0]
+source: https://github.com/jolars/tomat
+commit: "34dbb3e0059473648a75da68eb137189ca6802ec"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9b5fb2b2350c64e6dbf6a4be9188530865ae677c3316d399404e1fd92858eb6c"}
+copyright: Copyright (c) 2025 Johan Larsson
+stars: 73
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

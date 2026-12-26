@@ -1,0 +1,72 @@
+schema_version: 1
+id: barelyhuman--mark
+name: Mark
+description: Markdown editor for one person, with tabbed documents kept in the browser and file export.
+category: notes
+keywords: [markdown, notes, text editor, writing, drafts]
+stack: [vuejs, javascript, vite, quill]
+app_type: web
+features:
+  - text: Rich text editing with Markdown shortcuts
+    evidence: [src/components/editor-rich.vue]
+  - text: Raw Markdown mode with syntax highlighting
+    evidence: [src/components/editor.vue]
+  - text: 'Sidebar of documents: add, rename, close'
+    evidence: [src/components/sidebar.vue]
+  - text: Saves documents in browser local storage
+    evidence: [src/stores/tabs.js]
+  - text: Copy as Markdown or HTML
+    evidence: [src/pages/Home.vue]
+  - text: Download as Markdown, HTML, PDF or PNG
+    evidence: [src/pages/Home.vue]
+  - text: Dark mode following the system setting
+    evidence: [src/styles/index.css]
+not_included: [User accounts, Sync between devices, Side-by-side preview pane, Opening or importing files, Search across documents, Folders or tags]
+good_for: Writing Markdown drafts in a self-hosted web page without a backend
+not_for: Teams, shared documents or work across several devices
+data_model: [tabs, settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 27, loc: 1832, tokens: 16948}
+requires: [node 24]
+setup: [npx --yes pnpm@10.19.0 install --frozen-lockfile]
+build: null
+run: npm run dev -- --host 0.0.0.0 --port 5173
+test: null
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/pages/Home.vue, role: 'Main screen, menu, export and shortcuts'}
+  - {path: src/components/editor-rich.vue, role: Quill rich editor}
+  - {path: src/components/editor.vue, role: Raw Markdown editor}
+  - {path: src/components/sidebar.vue, role: Document list}
+  - {path: src/stores/tabs.js, role: Document state and local storage}
+  - {path: src/lib/marked/index.js, role: Markdown to HTML}
+  - {path: src/lib/quill/delta-md.js, role: Converts editor content to and from Markdown}
+  - {path: src/main.js, role: App entry and route table}
+customize:
+  - {what: Page title and social meta tags, where: index.html}
+  - {what: Light and dark theme colors, where: src/styles/index.css}
+  - {what: Sample text shown in an empty document, where: src/resources/default-md.js}
+  - {what: 'Menu items, export and shortcuts', where: src/pages/Home.vue}
+  - {what: PDF export styling, where: src/lib/get-md-styles.js}
+  - {what: Settings options, where: src/components/settings-modal.vue}
+  - {what: Document storage, where: src/stores/tabs.js}
+known_issues: [Code block HTML renderer uses an outdated marked signature and omits a >, 'Save as Image targets the rich editor, so it fails in raw mode', Ctrl+Shift+C and S check lowercase keys and may not fire, 'Only the path / renders, so subfolder hosting shows a blank page', Loads fonts and a code style from other sites, "1 package has a critical vulnerability"]
+source: https://github.com/barelyhuman/mark
+commit: "15f6ca8889e7b42b436c5e00cac9e94d7c616a06"
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6509e6a433e13605475835c96624f400ccd0b799386299c69e0e7c2a3b4dd61d"}
+copyright: Copyright (c) 2021 Reaper
+stars: 135
+last_upstream_commit: "2026-09-02"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

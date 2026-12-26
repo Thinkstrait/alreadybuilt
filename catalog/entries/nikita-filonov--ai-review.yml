@@ -1,0 +1,78 @@
+schema_version: 1
+id: nikita-filonov--ai-review
+name: AI Review
+description: Command-line tool that posts AI code review comments on pull and merge requests for development teams.
+category: code-review
+keywords: [code review, pull request, merge request, ai reviewer, code quality, ci bot]
+stack: [python, typer, pydantic]
+app_type: cli
+features:
+  - text: Inline comments on changed lines
+    evidence: [ai_review/services/review/runner/inline.py]
+  - text: Summary review comment
+    evidence: [ai_review/services/review/runner/summary.py]
+  - text: Multi-file review in one request
+    evidence: [ai_review/services/review/runner/context.py]
+  - text: Replies in comment threads
+    evidence: [ai_review/services/review/runner/inline_reply.py]
+  - text: GitHub, GitLab, Bitbucket, Azure DevOps, Gitea
+    evidence: [ai_review/services/vcs/factory.py]
+  - text: OpenAI, Claude, Gemini, Ollama, Bedrock, OpenRouter, Azure
+    evidence: [ai_review/services/llm/factory.py]
+  - text: Agent mode explores the repo with commands
+    evidence: [ai_review/services/agent/loop/service.py]
+  - text: Custom prompts and file filters
+    evidence: [ai_review/libs/config/prompt.py, ai_review/services/policy/service.py]
+  - text: Deletes its earlier comments
+    evidence: [ai_review/services/review/gateway/review_comment_gateway.py]
+not_included: [Web dashboard, Webhook server, PR approval or blocking]
+good_for: Running AI review of pull requests from a CI pipeline
+not_for: Those wanting a hosted service with a web UI
+data_model: []
+auth: [api-key]
+external_services: [LLM API or own Ollama, Git hosting platform]
+backing_services: []
+ui_languages: [en]
+size: {files: 406, loc: 27290, tokens: 466207}
+requires: [python 3.12, apt ripgrep]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[test]\""]
+build: null
+run: ".venv/bin/ai-review --help"
+test: AI_REVIEW_CONFIG_FILE_YAML=./ai_review/tests/configs/config-test.yaml .venv/bin/pytest
+port: null
+open: null
+env_required: [PIP_USER]
+config_files:
+  - {path: ".ai-review.yaml", purpose: Basic configuration from the README with placeholder tokens; replace them to run real reviews.}
+structure:
+  - {path: ai_review/cli/main.py, role: CLI commands}
+  - {path: ai_review/services/review, role: 'Review runners, comment gateways and filters'}
+  - {path: ai_review/services/vcs, role: Git platform adapters}
+  - {path: ai_review/services/llm, role: Model provider services}
+  - {path: ai_review/clients, role: HTTP clients for Git and model APIs}
+  - {path: ai_review/services/agent, role: Agent loop and command execution}
+  - {path: ai_review/services/hook, role: Lifecycle event hooks}
+  - {path: ai_review/libs/config, role: Settings models and defaults}
+  - {path: ai_review/tests, role: Pytest suites and fixtures}
+  - {path: docs/ci, role: CI pipeline examples}
+customize:
+  - {what: Default review prompts, where: ai_review/prompts}
+  - {what: Model and Git settings (copy to .ai-review.yaml), where: docs/configs/.ai-review.yaml}
+  - {what: 'Comment tags, review mode and limit defaults', where: ai_review/libs/config/review.py}
+  - {what: Commands that agent mode may run, where: ai_review/libs/config/agent.py}
+  - {what: Model prices for cost reports, where: ai_review/resources/pricing.yaml}
+  - {what: Package name and version, where: pyproject.toml}
+known_issues: ['Agent mode: cat and grep can read files outside the repo', YAML/JSON config overrides env variables, New reviews are skipped while earlier AI comments exist, Needs a git clone with the PR's commits]
+source: https://github.com/Nikita-Filonov/ai-review
+commit: "1cb14ec7d1e9cce953c2b8c92cd158e00894451b"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: a7ebfc9bb2a6cf828a73b3dcbec1a2184982c3d022497638ff294e3f2feefbe6}
+copyright: Copyright 2025 Nikita Filonov
+stars: 623
+last_upstream_commit: "2026-11-21"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

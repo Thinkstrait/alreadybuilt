@@ -1,0 +1,68 @@
+schema_version: 1
+id: eddmann--garmin-connect-mcp
+name: Garmin Connect MCP Server
+description: Lets an AI assistant query a Garmin Connect user's activity and health data.
+category: fitness
+keywords: [garmin, fitness, running, cycling, sleep, training, smartwatch, health, ai assistant]
+stack: [python, fastmcp]
+app_type: other
+features:
+  - text: Lists activities and shows splits, weather and HR zones
+    evidence: [src/garmin_connect_mcp/tools/activities.py]
+  - text: Compares activities and finds similar ones
+    evidence: [src/garmin_connect_mcp/tools/analysis.py]
+  - text: Reads sleep, heart rate and daily health data
+    evidence: [src/garmin_connect_mcp/tools/health_wellness.py]
+  - text: Analyzes training periods and performance metrics
+    evidence: [src/garmin_connect_mcp/tools/training.py]
+  - text: Reads goals, records, challenges and badges
+    evidence: [src/garmin_connect_mcp/tools/challenges.py]
+  - text: Lists and uploads workouts
+    evidence: [src/garmin_connect_mcp/tools/workouts.py]
+not_included: [Web or graphical interface, HTTP transport, Database of activity history, Multiple user accounts]
+good_for: Asking an AI client about your own Garmin data
+not_for: Hosted multi-user services or a visual dashboard
+data_model: []
+auth: [none]
+external_services: [Garmin Connect]
+backing_services: []
+ui_languages: [en]
+size: {files: 34, loc: 5306, tokens: 81770}
+requires: [python 3.12]
+setup: [pip install --user uv, python -m uv sync --frozen]
+build: null
+run: ".venv/bin/garmin-connect-mcp --help"
+test: ".venv/bin/python -m pytest"
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/garmin_connect_mcp/server.py, role: 'Registers tools, resources and prompts'}
+  - {path: src/garmin_connect_mcp/tools, role: Tool implementations grouped by topic}
+  - {path: src/garmin_connect_mcp/client.py, role: Garmin login and API error handling}
+  - {path: src/garmin_connect_mcp/middleware.py, role: Creates the Garmin client before each tool call}
+  - {path: src/garmin_connect_mcp/response_builder.py, role: Formats JSON responses}
+  - {path: src/garmin_connect_mcp/auth.py, role: Credentials and token paths}
+  - {path: src/garmin_connect_mcp/cli.py, role: Command entry point}
+  - {path: tests, role: pytest tests}
+customize:
+  - {what: 'Add or remove tools, resources and prompts', where: src/garmin_connect_mcp/server.py}
+  - {what: Response formatting and units, where: src/garmin_connect_mcp/response_builder.py}
+  - {what: Login flow and error messages, where: src/garmin_connect_mcp/client.py}
+  - {what: Credential and token file locations, where: src/garmin_connect_mcp/auth.py}
+  - {what: Interactive setup texts, where: src/garmin_connect_mcp/scripts/setup_auth.py}
+known_issues: [Logs in to Garmin on each tool call, Setup shows the typed password and saves it in plain text, "2 locked packages have critical vulnerabilities"]
+source: https://github.com/eddmann/garmin-connect-mcp
+commit: abb526eb138272025f93c06a1f865ebd0cb6a930
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4bc37c59e4bb7de27bbfdbfbab5dc532456970d4a59e9147c3ee3dbadbf5eb57"}
+copyright: Copyright (c) 2025 Edd Mann
+stars: 73
+last_upstream_commit: "2026-05-20"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 6, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

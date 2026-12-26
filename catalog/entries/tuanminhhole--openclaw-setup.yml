@@ -1,0 +1,71 @@
+schema_version: 1
+id: tuanminhhole--openclaw-setup
+name: OpenClaw Setup
+description: Local dashboard for installing OpenClaw and running AI bots on Telegram, Zalo or Messenger.
+category: admin-panel
+keywords: [chatbot, ai assistant, telegram bot, customer support, bot manager]
+stack: [javascript, nodejs, react, typescript]
+app_type: web
+features:
+  - text: Installs OpenClaw and 9Router to run natively
+    evidence: [src/server/local-server.js]
+  - text: Creates and edits Telegram, Zalo and Facebook Page bots
+    evidence: [src/ui/src/features/bots/bot-sheet.tsx]
+  - text: Zalo login by QR code
+    evidence: [src/ui/src/features/bots/zalo-login-dialog.tsx]
+  - text: Toggles skills and plugins for bots
+    evidence: [src/ui/src/features/bots/features-panel.tsx]
+  - text: Edits bot workspace files
+    evidence: [src/ui/src/features/bots/files-panel.tsx]
+  - text: Shows runtime status, versions and live logs
+    evidence: [src/ui/src/features/dashboard/dashboard-page.tsx]
+  - text: Connects, deletes and moves Docker projects to native
+    evidence: [src/ui/src/features/setup/setup-page.tsx]
+not_included: [Login for the dashboard, Discord and Lark channels, Inbox to read customer chats]
+good_for: Owners running their own chat bots on a computer or VPS who prefer a web UI to commands
+not_for: A hosted service for many customers, or teams needing user roles
+data_model: [Bot, ProjectMeta, KnowledgeItem]
+auth: [none]
+external_services: [AI model provider, 'Telegram, Zalo or Facebook', MonkeyTech Connect (Facebook relay only)]
+backing_services: []
+ui_languages: [vi, en]
+size: {files: 91, loc: 25149, tokens: 542989}
+requires: [node 22]
+setup: [npm ci]
+build: npx vite build --config src/ui/vite.config.ts
+run: node src/cli/cli.src.js
+test: null
+port: 51789
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/server/local-server.js, role: 'HTTP API, installer and runtime control'}
+  - {path: src/cli/cli.src.js, role: CLI script that calls startLocalInstaller in the server}
+  - {path: src/ui/src/features, role: Dashboard pages and panels in React}
+  - {path: src/ui/src/lib/api.ts, role: API client and data types}
+  - {path: src/setup/shared, role: 'Generators for bot config, workspace and Docker files'}
+  - {path: src/setup/data, role: 'Channel, provider, role and plugin definitions'}
+  - {path: src/web-legacy, role: 'Previous interface, served at /legacy'}
+customize:
+  - {what: Channels shown in the interface, where: src/ui/src/lib/channels.ts}
+  - {what: Menu items and their short descriptions, where: src/ui/src/features/layout/nav.ts}
+  - {what: Color variables for light and dark themes, where: src/ui/src/index.css}
+  - {what: Bot roles, where: src/setup/data/roles.js}
+  - {what: Instructions written into bot workspaces, where: src/setup/shared/workspace-gen.js}
+  - {what: Skill and plugin cards, where: src/ui/src/features/bots/features-panel.tsx}
+  - {what: Author donation dialog, where: src/ui/src/features/common/donate-dialog.tsx}
+known_issues: [Dashboard has no login; the server's default host is 127.0.0.1, 'npm run build and npm test need docs_dev/, which is missing', Generated Docker setup uses 9Router password 123456, Installing bots and runtime needs internet, Personal Zalo is unofficial and risks account limits]
+source: https://github.com/tuanminhhole/openclaw-setup
+commit: "08182eadcc081f5196dd3028f13944c4232a1728"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c3a57a7f9f468ef2a2bd06892349c34f0ceeb1ffee9e1b934112810e3fd70869}
+copyright: Copyright (c) 2026 Tuan Minh Hole (Kent)
+stars: 217
+last_upstream_commit: "2026-11-20"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

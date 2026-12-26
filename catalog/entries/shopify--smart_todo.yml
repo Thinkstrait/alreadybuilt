@@ -1,0 +1,73 @@
+schema_version: 1
+id: shopify--smart_todo
+name: SmartTodo
+description: Command-line tool that reminds developers on Slack when a TODO comment in Ruby code becomes due.
+category: developer-tool
+keywords: [todo, reminder, code comments, tech debt, follow-up, deadline, notifications]
+stack: [ruby, rubocop, prism]
+app_type: cli
+features:
+  - text: Finds TODO, FIXME and OPTIMIZE comments with events and assignees in Ruby code
+    evidence: [lib/smart_todo/comment_parser.rb, lib/smart_todo/todo.rb]
+  - text: Triggers on a date, Ruby version, gem release or gem version bump
+    evidence: [lib/smart_todo/events.rb]
+  - text: Triggers when a GitHub issue or pull request is closed
+    evidence: [lib/smart_todo/events.rb]
+  - text: Sends Slack messages to emails or channels, with a fallback channel
+    evidence: [lib/smart_todo/dispatchers/slack.rb]
+  - text: Can print due reminders to the terminal instead
+    evidence: [lib/smart_todo/dispatchers/output.rb]
+  - text: Adds a linked GitHub issue's title and state to a reminder
+    evidence: [lib/smart_todo/cli.rb, lib/smart_todo/events.rb]
+  - text: RuboCop rules check TODO syntax and layout
+    evidence: [lib/smart_todo_cop.rb, lib/smart_todo_comment_format_cop.rb]
+not_included: [Folder scanning of non-Ruby files, 'Email, Teams or Discord delivery', GitLab or Jira events, Config file or path exclusion, Record of reminders already sent, Built-in scheduler]
+good_for: Ruby teams that run it on a schedule or in CI to be reminded of due TODOs.
+not_for: Codebases in other languages, or teams wanting a task tracker with a web page.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 30, loc: 3018, tokens: 42692}
+requires: [ruby 3.3]
+setup: [bundle install]
+build: null
+run: bundle exec exe/smart_todo --help
+test: bundle exec rake test
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: examples/todo_sample.rb, purpose: Sample source file with an overdue TODO for the example command.}
+structure:
+  - {path: exe/smart_todo, role: Entry point; defaults to Slack if ENABLE_SMART_TODO is set}
+  - {path: lib/smart_todo/cli.rb, role: 'Options, file scan, event checks and dispatch'}
+  - {path: lib/smart_todo/comment_parser.rb, role: Collects tagged comments}
+  - {path: lib/smart_todo/todo.rb, role: 'Parses the on, to and context attributes'}
+  - {path: lib/smart_todo/events.rb, role: Event conditions and GitHub and RubyGems calls}
+  - {path: lib/smart_todo/dispatchers, role: Slack and terminal delivery}
+  - {path: lib/smart_todo/slack_client.rb, role: Slack API client with rate limit retries}
+  - {path: lib/smart_todo_cop.rb, role: RuboCop rule for TODO syntax}
+  - {path: test, role: Minitest tests}
+customize:
+  - {what: Reminder message wording, where: lib/smart_todo/dispatchers/base.rb}
+  - {what: Add or change trigger events, where: lib/smart_todo/events.rb}
+  - {what: Recognised comment tags, where: lib/smart_todo/comment_parser.rb}
+  - {what: Command-line options, where: lib/smart_todo/cli.rb}
+  - {what: Slack fallback and error handling, where: lib/smart_todo/dispatchers/slack.rb}
+  - {what: 'Package name, authors and dependencies', where: smart_todo.gemspec}
+known_issues: [Some Slack errors when posting crash the run, SmartTodoCop raises on custom events that lack a validator, No command option loads custom events]
+source: https://github.com/Shopify/smart_todo
+commit: "914b6186b8abc9574320a6784ab0b078c5b7a461"
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: "35a4f8a808c98a86cc2abc5e455ebab42c93a0ee4faa92b4fcc03cfe1bbfb381"}
+copyright: Copyright (c) 2019-present Shopify
+stars: 172
+last_upstream_commit: "2026-01-19"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

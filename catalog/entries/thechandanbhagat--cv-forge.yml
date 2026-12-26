@@ -1,0 +1,70 @@
+schema_version: 1
+id: thechandanbhagat--cv-forge
+name: CV Forge
+description: MCP server that makes tailored CVs, cover letters and application emails for job seekers from a profile and a job post.
+category: portfolio
+keywords: [resume, cv, cover letter, job application, job search]
+stack: [typescript, nodejs, mcp]
+app_type: other
+features:
+  - text: Pulls known tech skills, contact email and manager name from a job post
+    evidence: [src/lib/job-parser.ts]
+  - text: 'Tailors a CV: matching skills first, up to 3 matching projects'
+    evidence: [src/lib/cv-generator.ts]
+  - text: Saves the CV as PDF, HTML, Markdown or plain text
+    evidence: [src/lib/document-generator.ts, src/index.ts]
+  - text: Writes a template-based cover letter as text, HTML or PDF
+    evidence: [src/lib/cover-letter-generator.ts]
+  - text: Drafts application, follow-up, inquiry and thank-you emails
+    evidence: [src/lib/email-template-generator.ts]
+  - text: One tool makes CV, cover letter and, if the post has an address, an email
+    evidence: [src/index.ts]
+not_included: [Graphical interface, Sending email, Word (DOCX) export, AI model calls for writing, Saved profiles or history, Job post import from a URL]
+good_for: Job seekers who work through an MCP client such as Claude Desktop
+not_for: Recruiters, or people who want a web-based resume builder
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 16, loc: 2805, tokens: 38396}
+requires: [node 22, apt chromium]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: npm test
+port: null
+open: null
+env_required: [PUPPETEER_SKIP_DOWNLOAD, PUPPETEER_EXECUTABLE_PATH]
+config_files: []
+structure:
+  - {path: src/index.ts, role: 'MCP server, tool definitions and plain-text CV format'}
+  - {path: src/lib/job-parser.ts, role: Input schemas and job post parsing}
+  - {path: src/lib/cv-generator.ts, role: CV tailoring rules}
+  - {path: src/lib/document-generator.ts, role: 'Markdown, HTML and PDF output'}
+  - {path: src/lib/cover-letter-generator.ts, role: Cover letter text and formats}
+  - {path: src/lib/email-template-generator.ts, role: Email drafts}
+  - {path: src/lib/output-path.ts, role: Default output folder}
+  - {path: tests, role: Node test files}
+customize:
+  - {what: 'CV sections, HTML and PDF styling', where: src/lib/document-generator.ts}
+  - {what: Cover letter wording, where: src/lib/cover-letter-generator.ts}
+  - {what: Email subjects and bodies, where: src/lib/email-template-generator.ts}
+  - {what: Recognized skill list and parsing patterns, where: src/lib/job-parser.ts}
+  - {what: Tailoring rules and summary text, where: src/lib/cv-generator.ts}
+  - {what: 'Tool names, descriptions and server name', where: src/index.ts}
+  - {what: 'Output folder and PDF settings, in a copy of the example', where: claude_desktop_config.example.json}
+known_issues: [CV summary adds 'Experienced with' claims for job-post skills the user never listed, 'Skill detection matches substrings: ''digital'' counts as git, ''interest'' as rest', Cover letter PDF runs header and signature lines together, HTML output does not escape user text, ".env files are not loaded; set variables in the MCP client config", PDF output needs Chromium, "4 packages have critical vulnerabilities"]
+source: https://github.com/thechandanbhagat/cv-forge
+commit: "87a5be395bfbe4fbbf9ef6fb56bf7795a53f6435"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2f3cb207c3e429a8ba1a227e7cf31fd82da2274017a48ec7d5e070907f6a5118"}
+copyright: Copyright (c) 2025 CV Forge Contributors
+stars: 30
+last_upstream_commit: "2026-12-03"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 4, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,72 @@
+schema_version: 1
+id: jeessy2--backup-x
+name: backup-x
+description: Web tool for server admins that runs scheduled shell backup commands and can copy the files to S3 storage.
+category: backup-sync
+keywords: [backup, database backup, scheduled backup, file sync, cloud storage, server admin]
+stack: [go, jquery, bootstrap]
+app_type: web
+features:
+  - text: Runs a user-written shell command per project to create backups
+    evidence: [client/backup.go]
+  - text: Repeats from a set start hour every N minutes
+    evidence: [client/backup.go]
+  - text: Runs the selected project or all of them on demand
+    evidence: [web/save.go]
+  - text: Deletes local and S3 backups older than set days
+    evidence: [client/delete_old_file.go]
+  - text: Uploads backup files to S3-compatible storage
+    evidence: [entity/s3_config.go]
+  - text: Calls a webhook on success or failure, with a test button
+    evidence: [entity/webhook.go]
+  - text: Shows recent logs in the browser
+    evidence: [web/logs.go]
+not_included: [Restoring backups, Browsing or downloading backup files, Email notifications, English interface, Multiple user accounts, Built-in HTTPS]
+good_for: Admins who script database dumps or file copies and want scheduling in a web page
+not_for: Users who want backups without writing shell commands, or one-click restore
+data_model: [Config, BackupConfig, User, Webhook, S3Config]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 27, loc: 1890, tokens: 22435}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o backup-x .
+run: "./backup-x -l :9977"
+test: go test ./...
+port: 9977
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: 'Flags, routes and service install'}
+  - {path: client/backup.go, role: Scheduler and backup execution}
+  - {path: client/delete_old_file.go, role: Daily cleanup of old backups}
+  - {path: entity, role: 'Settings types, YAML storage, S3 and webhook'}
+  - {path: web, role: 'HTTP handlers, login and log buffer'}
+  - {path: web/writing.html, role: The single settings and log page}
+  - {path: util, role: 'Encryption, time and file name helpers'}
+  - {path: Dockerfile, role: Image with database client and copy tools}
+customize:
+  - {what: 'Page texts, branding and interface language', where: web/writing.html}
+  - {what: Number of project slots and default values, where: web/writing.go}
+  - {what: Minimum size of a valid backup, where: client/backup.go}
+  - {what: Hour of the daily cleanup, where: client/delete_old_file.go}
+  - {what: Data folder name and settings file, where: entity/config.go}
+  - {what: Login check and failed-attempt delay, where: web/basic_auth.go}
+  - {what: Backup tools in the container image, where: Dockerfile}
+known_issues: [No login until a password is saved; the first save must be within 30 minutes of start, 'S3 cleanup for project db also matches db2, as the prefix has no slash', Success is reported even if the S3 upload fails, The encryption key is in the same file as the encrypted passwords, Failed logins from all clients count together and can stall others]
+source: https://github.com/jeessy2/backup-x
+commit: "5cf544f99ad45ca23e9b2db2322833ee0351d6b1"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "3ef2066cf37996a75cdeef1d8aec11984f6e2dde1d9efcdb6fe05d63e07337e8"}
+copyright: Copyright (c) 2020 jeessy
+stars: 480
+last_upstream_commit: "2025-10-23"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

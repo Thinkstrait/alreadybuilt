@@ -1,0 +1,71 @@
+schema_version: 1
+id: tomgroenwoldt--helix-shortcut-quiz
+name: Helix Shortcut Quiz
+description: Browser quiz where Helix editor users type the keys for an action shown in a GIF.
+category: quiz
+keywords: [quiz, keyboard shortcuts, hotkeys, key bindings, text editor, practice, learning]
+stack: [rust, yew, webassembly]
+app_type: web
+features:
+  - text: Shows a GIF and description of an editor action; the user types the matching keys
+    evidence: [src/app.rs, src/constants.rs]
+  - text: Marks each typed key as right or wrong; Enter advances when correct
+    evidence: [src/shortcut.rs, src/app.rs]
+  - text: Question categories by editor mode, plus a random set of up to 10 unsolved ones
+    evidence: [src/categories.rs, src/app.rs]
+  - text: Show solution button and arrow keys to skip between unsolved questions
+    evidence: [src/shortcut.rs, src/app.rs]
+  - text: Saves solved questions in browser local storage, with a reset per category
+    evidence: [src/app.rs]
+  - text: Row of progress boxes for the questions in the chosen category
+    evidence: [src/progress.rs]
+not_included: ['Score, timer or streaks', User accounts or sync between devices, Touch or on-screen keyboard input, Interface for adding or editing questions, 'Questions for Space, Insert, Select and Prompt modes']
+good_for: Practicing Helix shortcuts, or as a base for a key-press quiz about another editor or program.
+not_for: Phones without a keyboard, or multiple-choice and written-answer quizzes.
+data_model: [played_gifs]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 19, loc: 2075, tokens: 23467}
+requires: [rust 1]
+setup: [rustup set profile minimal, rustup default stable, rustup target add wasm32-unknown-unknown, cargo install --locked trunk]
+build: target/cargo/bin/trunk build
+run: target/cargo/bin/trunk serve --offline
+test: null
+port: 8080
+open: /
+env_required: [RUSTUP_HOME, CARGO_HOME]
+config_files: []
+structure:
+  - {path: src/app.rs, role: 'App state, key handling and local storage'}
+  - {path: src/constants.rs, role: 'Question lists: GIF path, keys, description, modifiers'}
+  - {path: src/categories.rs, role: 'Category list, sidebar and reset button'}
+  - {path: src/shortcut.rs, role: Key input boxes and solution button}
+  - {path: src/help.rs, role: Control key help and outside links}
+  - {path: src/gif.rs, role: Question type and GIF display}
+  - {path: index.scss, role: Styles}
+  - {path: index.html, role: Page shell built by Trunk}
+  - {path: gifs, role: Question animations}
+  - {path: gif_generation/tapes, role: vhs scripts that record the GIFs}
+customize:
+  - {what: 'Questions, answers and descriptions', where: src/constants.rs}
+  - {what: Categories and which ones are disabled, where: src/categories.rs}
+  - {what: Heading and random set size, where: src/app.rs}
+  - {what: 'Colors, fonts and layout', where: index.scss}
+  - {what: Source and playground links, where: src/help.rs}
+  - {what: Question animations, where: gifs}
+known_issues: ['The font link in index.html uses rel=inline, so the Hack font is not loaded from it.', Typed keys are not cleared when the category changes.]
+source: https://github.com/tomgroenwoldt/helix-shortcut-quiz
+commit: "30eaf358d555e7bbc5d718d193f94913bba3ace2"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0b3e7ceb70f204871f4447f86e737b06412d830d414a01a020650941ecfbd72d"}
+copyright: Copyright (c) 2026 Tom Groenwoldt
+stars: 45
+last_upstream_commit: "2026-01-21"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

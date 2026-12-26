@@ -1,0 +1,74 @@
+schema_version: 1
+id: dannyvankooten--gozer
+name: Gozer
+description: Command-line tool that builds a static website or blog from Markdown and djot files.
+category: blog-cms
+keywords: [blog, website builder, static site, personal site, publishing, rss feed]
+stack: [go, goldmark]
+app_type: cli
+features:
+  - text: Converts Markdown (GitHub style, footnotes) and djot files to HTML pages
+    evidence: [markdown.go, djot.go]
+  - text: TOML front matter sets title, template, date and custom fields
+    evidence: [gozer.go]
+  - text: Go HTML templates, selectable per page
+    evidence: [gozer.go]
+  - text: Writes an XML sitemap with a stylesheet
+    evidence: [gozer.go, sitemap.xsl]
+  - text: RSS feeds of dated posts, defined in the config file
+    evidence: [gozer.go]
+  - text: serve and watch rebuild on file changes; serve also hosts the site over HTTP
+    evidence: [gozer.go, fs.go]
+  - text: new command creates a starter site
+    evidence: [gozer.go]
+  - text: Copies static files from public/ into the output
+    evidence: [fs.go]
+not_included: [Admin panel or web editor, Ready-made themes, Tag or category pages, Pagination, Browser live reload, Excluding draft pages]
+good_for: Developers who want a small generator for a blog or simple site and write their own HTML templates.
+not_for: People who want to edit content in a browser or start from a finished design.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 7, loc: 953, tokens: 11367}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o gozer .
+run: "./gozer --help"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: gozer.go, role: 'Commands, config, page building, sitemap and RSS'}
+  - {path: markdown.go, role: Markdown converter setup}
+  - {path: djot.go, role: djot to HTML conversion}
+  - {path: fs.go, role: File watching and static file copying}
+  - {path: log.go, role: Log output helpers}
+  - {path: sitemap.xsl, role: 'Sitemap stylesheet, embedded in the binary'}
+  - {path: gozer_test.go, role: Tests that build and check the example site}
+  - {path: example, role: 'Sample site with config, content and template'}
+customize:
+  - {what: Starter files written by the new command, where: gozer.go}
+  - {what: Template helper functions, where: gozer.go}
+  - {what: RSS and sitemap output fields, where: gozer.go}
+  - {what: Markdown extensions and HTML rendering, where: markdown.go}
+  - {what: Sitemap appearance in a browser, where: sitemap.xsl}
+  - {what: Example page layout, where: example/templates/default.html}
+  - {what: 'Example site title, URL and feeds', where: example/config.toml}
+known_issues: ['build does not delete old output, despite the help text', 'Output goes to build/ in the current directory, even with --root', "--root without a trailing slash gives wrong page URLs", Prev and Next template variables are always empty, 'GroupByDate groups by file modification time, not publish date', 'new creates index.md and index.dj, which write the same page']
+source: https://github.com/dannyvankooten/gozer
+commit: "7711ebef1ac5c50231946bafb00b05d14baf2372"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ffd5fb7f52ac6a199c0158dd91555d6c967b15cffde14b84d5992edc81ff5e7b}
+copyright: Copyright © 2023 Danny van Kooten
+stars: 81
+last_upstream_commit: "2026-08-14"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

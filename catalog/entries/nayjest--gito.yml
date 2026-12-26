@@ -1,0 +1,76 @@
+schema_version: 1
+id: nayjest--gito
+name: Gito
+description: Command-line AI reviewer of git changes for developers, with GitHub and GitLab comment posting.
+category: code-review
+keywords: [code review, pull request, merge request, ai reviewer, bug finder, code quality]
+stack: [python, ai-microcore, typer, gitpython]
+app_type: cli
+features:
+  - text: Reviews git diffs file by file with an LLM and reports issues
+    evidence: [gito/core.py]
+  - text: Can review the whole codebase or a remote repository URL
+    evidence: [gito/cli.py]
+  - text: Answers questions about code changes
+    evidence: [gito/core.py]
+  - text: Posts reviews to GitHub PRs or GitLab MRs
+    evidence: [gito/commands/gh_post_review_comment.py, gito/commands/gitlab_post_review_comment.py]
+  - text: Applies proposed fixes, with optional commit and push
+    evidence: [gito/commands/fix.py]
+  - text: Handles fix, review and question requests in GitHub PR comments
+    evidence: [gito/commands/gh_react_to_comment.py]
+  - text: Generates GitHub Actions or GitLab CI workflows
+    evidence: [gito/commands/deploy.py]
+  - text: Uses linked Jira or Linear issues in review summaries and answers
+    evidence: [gito/pipeline_steps/jira.py, gito/pipeline_steps/linear.py, gito/core.py]
+not_included: [Web interface or dashboard, Hosted webhook server, Bitbucket comment posting, Replies to GitLab MR comments]
+good_for: Developers and teams who want LLM code review locally or in CI with a model they choose
+not_for: Teams wanting a hosted service with a web UI
+data_model: [Report, Issue, ReviewTarget]
+auth: [none]
+external_services: [LLM provider API or local model]
+backing_services: []
+ui_languages: [en]
+size: {files: 93, loc: 7342, tokens: 105913}
+requires: [python 3.13, apt git]
+setup: [python -m venv .venv, ".venv/bin/pip install -e . pytest pytest-asyncio pytest-mock"]
+build: null
+run: ".venv/bin/gito --help"
+test: null
+port: null
+open: null
+env_required: [LLM_API_TYPE, PIP_USER]
+config_files: []
+structure:
+  - {path: gito/cli.py, role: 'CLI entry point; review, ask, files and setup commands'}
+  - {path: gito/core.py, role: 'Diff collection, review and answer logic'}
+  - {path: gito/commands, role: 'Deploy, fix and comment commands'}
+  - {path: gito/config.toml, role: 'Default prompts, issue filter and report templates'}
+  - {path: gito/project_config.py, role: Loads and merges project settings}
+  - {path: gito/report_struct.py, role: 'Report and issue models, rendering'}
+  - {path: gito/pipeline_steps, role: Jira and Linear context steps}
+  - {path: gito/tpl, role: Question prompts and CI workflow templates}
+  - {path: gito/utils/git_platform, role: GitHub and GitLab helpers}
+  - {path: tests, role: Pytest tests}
+customize:
+  - {what: 'Review prompt, severity filter and report layout', where: gito/config.toml}
+  - {what: Per-repository setting overrides, where: ".gito/config.toml"}
+  - {what: Prompt for answering questions, where: gito/tpl/answer.j2}
+  - {what: Generated CI workflows, where: gito/tpl/workflows}
+  - {what: 'Comment icon, markers and concurrency default', where: gito/constants.py}
+  - {what: Package name and dependencies, where: pyproject.toml}
+  - {what: Git platform link adapters, where: gito/utils/git_platform/adapters}
+known_issues: ['Runs Python from the reviewed repo''s .gito/config.toml, so untrusted repos are unsafe', The review --path option is not implemented, Review and ask need an LLM configured via gito setup or env]
+source: https://github.com/Nayjest/Gito
+commit: c1a11d8e6e8c30e8f9f680cb9842720f275bf091
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6af83a4d4428bb6a7e73e6b0443b3f0512ef36dc5ade5f798cfd3e8b439fcc4f"}
+copyright: Copyright (c) 2025–2026 Vitalii Stepanenko
+stars: 494
+last_upstream_commit: "2026-12-08"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

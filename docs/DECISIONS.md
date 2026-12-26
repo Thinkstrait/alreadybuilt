@@ -466,6 +466,8 @@ Of the 85 development requests of the retrieval test, 2 got a slightly different
 Most of the remaining tokens went to audits that were repeated with all code. So afterwards `light` was changed again: a repeated audit gets a third of the code, the auditor gets no
 README and looks for more code only once. What it still cannot confirm is corrected or deleted as before. A sample audit of 30 of the then 233 cards, old and new ones, confirmed
 1,280 of 1,284 statements (99.7%) and noticed all 90 false ones ([report](../catalog/audits/seed-3.json)).
+The next one, 30 of 390 cards, confirmed 1,286 of 1,292 (99.5%) and noticed all 90 false ones ([report](../catalog/audits/seed-4.json)).
+What a sample audit does not confirm is corrected in the card.
 
 `light` allows three corrections instead of two, and a card may break a formal rule five times. Before, about one in ten applications was lost although it worked, mostly because a single field
 such as the languages of the interface was not confirmed.

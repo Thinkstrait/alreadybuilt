@@ -1,0 +1,67 @@
+schema_version: 1
+id: redditapis--reddit-rss
+name: reddit-rss
+description: Self-hosted server that turns Reddit subreddits, searches, users and threads into feeds.
+category: rss-reader
+keywords: [reddit, rss, atom, feed, subreddit, subscribe, news reader, follow posts]
+stack: [javascript, nodejs]
+app_type: api
+features:
+  - text: Feeds for subreddit posts by sort order and newest subreddit comments
+    evidence: [src/routes.js]
+  - text: Feeds for searches, user posts, user comments and single post threads
+    evidence: [src/routes.js, src/feed.js]
+  - text: Output as RSS 2.0, Atom 1.0 or JSON Feed 1.1
+    evidence: [src/feed.js]
+  - text: In-memory cache with ETag 304 replies; old copy served if a refresh fails
+    evidence: [src/server.js]
+  - text: Per-minute and 24-hour caps on upstream API calls
+    evidence: [src/server.js]
+  - text: Optional shared token for feed URLs, required by default on non-local addresses
+    evidence: [src/server.js]
+not_included: [Web interface for reading or managing feeds, 'Front page, multireddit and domain feeds', Private feeds using a Reddit login, Database or cache kept across restarts, Separate accounts or tokens per user]
+good_for: Keeping Reddit subscriptions in an existing feed reader, using your own server and API key.
+not_for: People wanting a feed reader with a screen, or Reddit data without a paid third-party API.
+data_model: []
+auth: [api-key]
+external_services: [RedditAPIs]
+backing_services: []
+ui_languages: [en]
+size: {files: 7, loc: 978, tokens: 18252}
+requires: [node 22]
+setup: [npm install]
+build: null
+run: npm start
+test: npm test
+port: 8080
+open: /healthz
+env_required: [REDDITAPIS_API_KEY]
+config_files: []
+structure:
+  - {path: src/index.js, role: Entry point that reads settings and starts the server}
+  - {path: src/server.js, role: 'HTTP handling, settings, API calls, cache, budgets and token check'}
+  - {path: src/routes.js, role: Maps Reddit-style paths to API requests and feed titles}
+  - {path: src/feed.js, role: 'Builds feed items and renders RSS, Atom and JSON Feed'}
+  - {path: test, role: Node test runner tests using a fake API}
+  - {path: Dockerfile, role: Container image with health check}
+  - {path: docker-compose.yml, role: Local container setup reading .env}
+customize:
+  - {what: 'API key, token, public URL and limits, set in a .env copy', where: ".env.example"}
+  - {what: 'Feed paths, sort options, item limits and feed titles', where: src/routes.js}
+  - {what: 'Item text, metadata line and feed descriptions', where: src/feed.js}
+  - {what: 'Signup link, error messages and upstream API requests', where: src/server.js}
+  - {what: Published port and bind address under Docker Compose, where: docker-compose.yml}
+known_issues: [Needs internet; Reddit data comes from the paid RedditAPIs service, Feed descriptions include a RedditAPIs signup link with a referral tag, 'Docker image sets ALLOW_PUBLIC=1, so a widely published port is open unless FEED_TOKEN is set', npm start does not load a .env file]
+source: https://github.com/redditapis/reddit-rss
+commit: "8aa62feae698568ddfe41c630b8396e11d36e232"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "153575c5b06bba58f4bfdf8a406cd6dc34c43442fa85f2cfeb25dfb6889c893d"}
+copyright: Copyright (c) 2026 RedditAPIs
+stars: 565
+last_upstream_commit: "2026-10-20"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

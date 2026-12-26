@@ -1,0 +1,72 @@
+schema_version: 1
+id: zxc7563598--fintrack-backend
+name: FinBoard
+description: Personal bookkeeping desktop app and API that imports Alipay and WeChat bills and reports spending.
+category: personal-finance
+keywords: [bookkeeping, expenses, spending, money tracker, alipay, wechat]
+stack: [go, gin, wails, sqlite]
+app_type: desktop
+features:
+  - text: Imports Alipay and WeChat exports, including ZIPs, and custom CSV
+    evidence: [internal/service/file.go]
+  - text: Add, edit, delete, search and filter bills
+    evidence: [internal/repository/bill.go]
+  - text: CSV export and daily calendar totals
+    evidence: [internal/service/bill.go]
+  - text: Income and expense overview by period
+    evidence: [internal/service/asset.go]
+  - text: Category and payment method totals and trends
+    evidence: [internal/service/statistics.go]
+  - text: DeepSeek spending report and account grouping
+    evidence: [internal/service/bill.go, internal/service/user.go]
+  - text: Email and password accounts
+    evidence: [internal/service/user.go]
+not_included: [Budgets, Multiple currencies, Reading bills from email, Password reset]
+good_for: Chinese users tracking Alipay and WeChat spending
+not_for: Business accounting
+data_model: [User, BillRecord, UserMailbox, Token]
+auth: [email-password]
+external_services: [DeepSeek API (AI only)]
+backing_services: []
+ui_languages: [zh, en]
+size: {files: 39, loc: 5187, tokens: 56088}
+requires: [go 1.25, node 20, apt libgtk-3-dev libwebkit2gtk-4.0-dev, apt pkg-config]
+setup: ['git clone --depth 1 https://github.com/zxc7563598/fintrack-frontend.git frontend', cp config.yaml.example config.yaml, mkdir -p configs && cp config.yaml.example configs/config.yaml, 'openssl genpkey -algorithm RSA -out private.pem -pkeyopt rsa_keygen_bits:2048', mkdir -p frontend/public && openssl pkey -in private.pem -pubout -out frontend/public/public_key.pem, npx -y pnpm@9 --dir frontend install, go mod download]
+build: npm --prefix frontend run build:wails && go build -tags desktop,production -o build/bin/FinBoard .
+run: "./build/bin/FinBoard"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: Entry point; desktop or -server mode}
+  - {path: app.go, role: 'Wails app, API startup, CSV save dialog'}
+  - {path: internal/router/router.go, role: API routes}
+  - {path: internal/handler, role: Request handlers}
+  - {path: internal/service, role: Business logic and AI prompts}
+  - {path: internal/repository, role: Database queries and upload saving}
+  - {path: internal/model, role: Database tables}
+  - {path: pkg/utils/helpers/helpers.go, role: Bill file parsing and ZIP handling}
+  - {path: pkg/middleware, role: 'Auth, CORS and request decryption'}
+customize:
+  - {what: 'JWT secret, in your copy of config.yaml.example', where: config.yaml.example}
+  - {what: AI report tone and prompts, where: internal/service/prompt.go}
+  - {what: Bill import column mapping, where: internal/service/file.go}
+  - {what: Window title and size, where: main.go}
+  - {what: Product name and version info, where: wails.json}
+  - {what: API message texts, where: pkg/i18n}
+known_issues: ['UI is in another repo, fintrack-frontend; build needs it, configs/config.yaml and RSA keys', A DeepSeek error during a report exits the app, Import save calls read any file path sent, Bill sort column goes into SQL unchecked, Refresh tokens also work as access tokens, Registration is open; port 9090 listens on all interfaces, Overview period totals count neutral records as expense, "3 packages have critical vulnerabilities"]
+source: https://github.com/zxc7563598/fintrack-backend
+commit: "0893e85b39c57c8395dc30f37f2842b11b0606df"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "68a88049fb595ecdc4fac8b6244ad8ed6143af2cf937a48abec585f7a2a3227d"}
+copyright: Copyright (c) 2025 何俊杰
+stars: 25
+last_upstream_commit: "2025-12-01"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 10, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

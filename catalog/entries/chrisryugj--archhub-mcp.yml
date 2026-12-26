@@ -1,0 +1,74 @@
+schema_version: 1
+id: chrisryugj--archhub-mcp
+name: ArchHub MCP
+description: MCP server for AI assistants to look up Korean building registers and permits.
+category: real-estate
+keywords: [building register, property, permits, real estate, architect, zoning, demolition, korea]
+stack: [python, fastmcp, pandas]
+app_type: api
+features:
+  - text: Finds district codes from Korean addresses
+    evidence: [archhub/client.py]
+  - text: Parcel summary with zoning, size and parking
+    evidence: [archhub/formatting.py]
+  - text: Parcel timeline of permits and demolitions
+    evidence: [archhub/formatting.py]
+  - text: Floor uses and official housing price history
+    evidence: [archhub/formatting.py]
+  - text: Area statistics, old buildings, estimated seismic risk
+    evidence: [archhub/server.py, archhub/formatting.py]
+  - text: Lists pending permits and temporary building expiry
+    evidence: [archhub/formatting.py]
+  - text: Raw register and permit queries
+    evidence: [archhub/client.py]
+  - text: Runs over stdio or HTTP, optional token
+    evidence: [archhub/server.py]
+not_included: [Web or graphical interface, Sale or rent transaction prices, Building owner information, Illegal-building violation status]
+good_for: Korean architects, brokers, appraisers and officials using AI assistants
+not_for: Buildings outside Korea, or people wanting a web app
+data_model: []
+auth: [api-key]
+external_services: [data.go.kr service key]
+backing_services: []
+ui_languages: [ko]
+size: {files: 12, loc: 3455, tokens: 57036}
+requires: [python 3.11]
+setup: [pip install -r requirements-dev.txt, pip install --no-deps PublicDataReader==1.1.1.post2]
+build: null
+run: python -m archhub --transport http --host 0.0.0.0 --port 8000
+test: python -m pytest
+port: 8000
+open: /health
+env_required: [ARCHHUB_SERVICE_KEY]
+config_files: []
+structure:
+  - {path: archhub/server.py, role: 'MCP tools, HTTP routes, token auth and startup'}
+  - {path: archhub/client.py, role: 'API calls, cache, call limits and district codes'}
+  - {path: archhub/formatting.py, role: 'Korean text reports, statistics and seismic estimates'}
+  - {path: archhub/errors.py, role: Error message formats and key masking}
+  - {path: tests, role: Pytest suite}
+  - {path: Dockerfile, role: Container image running HTTP mode}
+  - {path: fly.toml, role: Fly.io deployment settings}
+  - {path: requirements.txt, role: Pinned dependencies}
+customize:
+  - {what: 'Server name, AI instructions and tools', where: archhub/server.py}
+  - {what: Report wording and source line, where: archhub/formatting.py}
+  - {what: Seismic rules and expiry warning window, where: archhub/formatting.py}
+  - {what: 'Cache size, paging limits and district code remaps', where: archhub/client.py}
+  - {what: 'API key and token, set in a .env.local copy', where: ".env.example"}
+  - {what: 'Region, daily call cap and key expiry date', where: fly.toml}
+  - {what: Remove the push to the author's GitLab mirror, where: ".github/workflows/mirror-gitlab.yml"}
+known_issues: [HTTP mode is open unless ARCHHUB_MCP_TOKEN is set, Daily call cap and cache folder in .env.local are ignored, Some new Incheon and Hwaseong district codes are missing, Pinned requirements.txt omits PublicDataReader; add it with --no-deps, Needs internet for data.go.kr and GitHub]
+source: https://github.com/chrisryugj/archhub-mcp
+commit: d4885f3a2ccd34adbb5d2a85099e3c8c74ce356f
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "07b464885d4c85af3c1d89aa23ea07ca0c3109503d57628978e41a104fdafff1"}
+copyright: Copyright (c) 2026 Chris (chrisryugj)
+stars: 83
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

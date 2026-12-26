@@ -1,0 +1,77 @@
+schema_version: 1
+id: qiniu--reviewbot
+name: Reviewbot
+description: Self-hosted bot that runs linters on GitHub pull requests and GitLab merge requests and comments findings.
+category: code-review
+keywords: [code review, lint, pull request, merge request, code quality, static analysis]
+stack: [go, docker, kubernetes]
+app_type: bot
+features:
+  - text: Lints GitHub PRs and GitLab MRs from webhooks
+    evidence: [server.go]
+  - text: Reports findings tied to changed lines
+    evidence: [internal/lint/filters.go, internal/lint/providergithub.go]
+  - text: Linters for Go, Java, C/C++, Lua, shell and commit messages
+    evidence: [main.go]
+  - text: Custom linter commands and per-repo settings in YAML
+    evidence: [config/config.go]
+  - text: Runs linters locally, in Docker or in Kubernetes
+    evidence: [server.go]
+  - text: LLM explanations of findings and replies to @reviewbot on GitHub
+    evidence: [internal/lint/agent.go, server.go]
+  - text: Web page with a linter run's script and output
+    evidence: [main.go]
+  - text: Prometheus metrics and WeWork alerts
+    evidence: [internal/metric/metrics.go]
+not_included: [Dashboard for settings, User accounts, Database of past findings, Bitbucket or Gitea support]
+good_for: Teams that self-host automated lint comments on GitHub or GitLab
+not_for: Those wanting AI-only code review
+data_model: []
+auth: [api-key]
+external_services: [GitHub or GitLab]
+backing_services: []
+ui_languages: [en]
+size: {files: 63, loc: 11211, tokens: 135294}
+requires: [go 1.23]
+setup: [go mod download]
+build: go build -o reviewbot .
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: 'Flags, startup, routes and log view page'}
+  - {path: server.go, role: Webhook handling and linter dispatch}
+  - {path: clone.go, role: Repository cloning}
+  - {path: config/config.go, role: YAML configuration schema and merging}
+  - {path: internal/lint, role: Filtering and GitHub/GitLab reporting}
+  - {path: internal/linters, role: Built-in linters}
+  - {path: internal/runner, role: 'Local, Docker and Kubernetes runners'}
+  - {path: internal/llm, role: OpenAI and Ollama clients and prompts}
+  - {path: internal/storage, role: 'Run log storage, local or S3'}
+  - {path: deploy/reviewbot.yaml, role: Kubernetes deployment}
+customize:
+  - {what: 'Linter and repo settings, in a copy of this example', where: config/config.example.yaml}
+  - {what: LLM prompts and reply language, where: internal/llm/llm.go}
+  - {what: Footer text under AI explanations, where: internal/lint/agent.go}
+  - {what: Footer link on comments, where: internal/lint/lint.go}
+  - {what: Built-in linters; new ones also need an import in main.go, where: internal/linters}
+  - {what: Log view page design, where: main.go}
+  - {what: Allowed issue reference URL prefix, where: config/config.go}
+  - {what: Linter tools in the image, where: Dockerfile}
+known_issues: [GitLab webhooks are accepted without a secret check, Log pages and /metrics have no sign-in, '@reviewbot replies have no permission check', GitHub API client in server.go drops the personal access token, LLM explanations of findings are requested in Chinese, Linter tools must be installed or supplied as images, "4 npm packages in docs/website have critical flaws"]
+source: https://github.com/qiniu/reviewbot
+commit: "7cfd8da8f29eb8c78649f62e9f839180a9f49efa"
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "2a6413929b4b0a9d8fd643e401e3b27809649ad7ea11946d32f80c11542dacd4"}
+copyright: Copyright 2023 Qiniu Cloud (qiniu.com)
+stars: 107
+last_upstream_commit: "2025-06-30"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 5, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

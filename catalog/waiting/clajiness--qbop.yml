@@ -1,0 +1,77 @@
+schema_version: 1
+id: clajiness--qbop
+name: qbop
+description: Syncs a VPN forwarded port to an OPNsense firewall and qBittorrent for self-hosters.
+category: cli-utility
+keywords: [vpn, port forwarding, torrent, seeding, firewall, homelab, home server]
+stack: [ruby, sinatra, grape, sequel, sqlite, htmx]
+app_type: web
+features:
+  - text: Reads the forwarded port from ProtonVPN or Gluetun
+    evidence: [service/port_source.rb]
+  - text: Updates an OPNsense firewall alias with the port
+    evidence: [service/opnsense.rb]
+  - text: Sets the qBittorrent listening port
+    evidence: [service/qbit.rb]
+  - text: Shows live status and a 500-entry port change history
+    evidence: [framework/web.rb]
+  - text: Settings page with encrypted saved credentials
+    evidence: [service/settings.rb]
+  - text: Imports a ProtonVPN WireGuard config into OPNsense
+    evidence: [service/proton_wireguard_rotation.rb]
+  - text: Admin login by password or OpenID Connect
+    evidence: [framework/authentication.rb]
+  - text: JSON API with API keys for stats, health, history and logs
+    evidence: [framework/api.rb]
+not_included: [Multiple user accounts, Transmission or Deluge support, pfSense or OpenWrt support, Email or chat notifications]
+good_for: Self-hosters using OPNsense or qBittorrent behind a VPN with port forwarding
+not_for: Those needing other firewalls, torrent clients or multiple users
+data_model: [Source, Stat, PortTransition, Setting, ApiKey, accounts]
+auth: [email-password, sso, api-key]
+external_services: ['ProtonVPN, or a VPN behind Gluetun']
+backing_services: []
+ui_languages: [en]
+size: {files: 143, loc: 16256, tokens: 282664}
+requires: [ruby 4.0.10, apt dnsutils natpmpc wireguard-tools]
+setup: ['bundle config set --local mirror.https://gem.coop https://rubygems.org', bundle install]
+build: null
+run: bundle exec puma -p 4567 -e production
+test: bundle exec rspec
+port: 4567
+open: /
+env_required: [BUNDLE_PATH]
+config_files: []
+structure:
+  - {path: config.ru, role: 'Boot: migrations, app and background jobs'}
+  - {path: jobs/qbop.rb, role: Port synchronization loop}
+  - {path: service, role: 'Port sources, OPNsense and qBittorrent clients, settings'}
+  - {path: framework/web.rb, role: Web UI routes}
+  - {path: framework/api.rb, role: JSON API}
+  - {path: framework/authentication.rb, role: Browser login setup}
+  - {path: models, role: Sequel models}
+  - {path: db/migrate, role: SQLite schema migrations}
+  - {path: views, role: ERB pages and partials}
+  - {path: spec, role: RSpec tests}
+customize:
+  - {what: Add or change a port source, where: service/port_source.rb}
+  - {what: Sync rules and target apps, where: jobs/qbop.rb}
+  - {what: Setting defaults and limits, where: service/settings.rb}
+  - {what: Page layout and branding, where: views/layout.erb}
+  - {what: Dark theme colors, where: public/css/dark.css}
+  - {what: Sign-in labels and messages, where: framework/rodauth_configuration.rb}
+  - {what: Number of history entries kept, where: models/port_transition.rb}
+  - {what: 'Container ports, volumes and environment', where: docker-compose/docker-compose.yml}
+known_issues: ['TLS certificate checks for OPNsense, qBittorrent and Gluetun are off by default', Web pages load files from the unpkg CDN, Deprecated GET /api/tools/pubkey takes a private key in the URL, Sync settings changed in the UI need a restart]
+source: https://github.com/clajiness/qbop
+commit: "752e8891ec51dc6e8ad09d29baaeccb1306577d1"
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7f3690f07a5c9ac3d295e0fdcaefcd207b5ad827410eec440353a4c0fbf2b4e7"}
+copyright: Copyright (c) 2026 Chad Lajiness
+stars: 41
+last_upstream_commit: "2026-11-23"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

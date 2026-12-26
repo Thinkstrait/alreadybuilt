@@ -1,0 +1,117 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "demokratie-live--democracy-development",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 430,
+   "loc": 24595,
+   "tokens": 333326
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx --yes pnpm@10.26.0 install --frozen-lockfile --filter \"bundestag.io...\""
+  ],
+  "build": "npx --yes pnpm@10.26.0 --filter \"bundestag.io...\" run build",
+  "run": "npx --yes pnpm@10.26.0 --filter bundestag.io run dev",
+  "test": "npx --yes pnpm@10.26.0 --filter bundestag.io run test",
+  "port": 3100,
+  "open": "POST /",
+  "env_required": [
+   "DB_URL",
+   "PORT",
+   "GRAPHQL_PATH",
+   "BIO_EDIT_TOKEN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/demokratie-live/democracy-development",
+  "commit": "cc2aa3c4910122601e14b2eef2dd905a33d09638",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "445733c6dace8a6eed186302bd5d0c41e183d9c3e53775b5302071b355a12e6d"
+   }
+  ],
+  "copyright": null,
+  "stars": 70,
+  "last_upstream_commit": "2026-12-12",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 18,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/fast-xml-parser GHSA-m7jm-9gc2-mpf2, npm/form-data GHSA-fjxv-7rqg-78g4, npm/mongodb GHSA-qmhq-mh7j-xr7c",
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a monorepo of the DEMOCRACY app services, and its bundestag.io GraphQL API runs locally with only MongoDB.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "DB_URL",
+    "value": "mongodb://localhost:27017/bundestagio"
+   },
+   {
+    "name": "PORT",
+    "value": "3100"
+   },
+   {
+    "name": "GRAPHQL_PATH",
+    "value": "/"
+   },
+   {
+    "name": "BIO_EDIT_TOKEN",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@10.26.0 install --frozen-lockfile --filter \"bundestag.io...\""
+  ],
+  "build": "npx --yes pnpm@10.26.0 --filter \"bundestag.io...\" run build",
+  "run": "npx --yes pnpm@10.26.0 --filter bundestag.io run dev",
+  "test": "npx --yes pnpm@10.26.0 --filter bundestag.io run test",
+  "example": null,
+  "port": 3100,
+  "open": "POST /",
+  "request_body": "{\"query\":\"{ __typename }\"}",
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3100",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\"data\":{\"__typename\":\"Query\"}}\n",
+ "attempts": 3,
+ "usage": {
+  "input": 105512,
+  "output": 6420,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.27522
+ }
+}

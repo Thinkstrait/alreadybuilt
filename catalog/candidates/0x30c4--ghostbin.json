@@ -1,0 +1,137 @@
+{
+ "category": "snippet-pastebin",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "0x30c4--ghostbin",
+  "backing_services": [
+   "redis"
+  ],
+  "size": {
+   "files": 26,
+   "loc": 1145,
+   "tokens": 13014
+  },
+  "requires": [
+   "go 1.23"
+  ],
+  "setup": [
+   "cp env-example .env",
+   "cp env-example .env.dev",
+   "mkdir -p data/pasteData data/paste_data_dev logs",
+   "go mod download"
+  ],
+  "build": "go build -o bin/ghostbin ./cmd/webapp",
+  "run": "./bin/ghostbin",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "HOST",
+   "PORT",
+   "REDIS_ADDRESS",
+   "REDIS_PASSWORD",
+   "REDIS_DB_NUMBER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/0x30c4/GhostBin",
+  "commit": "41766ece6c9e7958003ac03126ca65432587aef9",
+  "main_language": "go",
+  "license": "BSD-3-Clause",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ed2675031ff477c2867cba3b644826bdf5fe5e5855a2d3ce51e1ed85983bae5f"
+   }
+  ],
+  "copyright": "Copyright (c) 2018, the respective contributors, as shown by the AUTHORS file.",
+  "stars": 60,
+  "last_upstream_commit": "2026-05-03",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from img.shields.io"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "GhostBin is a complete self-hosted pastebin web server in Go that needs only a Redis server, which the container can provide.",
+  "category": "snippet-pastebin",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.23-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "HOST",
+    "value": "0.0.0.0"
+   },
+   {
+    "name": "PORT",
+    "value": "8080"
+   },
+   {
+    "name": "REDIS_ADDRESS",
+    "value": "localhost:6379"
+   },
+   {
+    "name": "REDIS_PASSWORD",
+    "value": ""
+   },
+   {
+    "name": "REDIS_DB_NUMBER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp env-example .env",
+   "cp env-example .env.dev",
+   "mkdir -p data/pasteData data/paste_data_dev logs",
+   "go mod download"
+  ],
+  "build": "go build -o bin/ghostbin ./cmd/webapp",
+  "run": "./bin/ghostbin",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "img.shields.io"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "",
+  "elements": 3
+ },
+ "page_text": "How To Use GhostBin\n-------------------\n  * Basic usage.\n  -------------\n  $ curl -F \"f=@filename.ext\" gbin.me\n\n  * Pipe output of a command.\n  --------------------------\n  $ cat file | curl -F \"f=@-\" gbin.me\n  $ find /var/log/nginx -name \"*.log\" | curl -F \"f=@-\" gbin.me\n\n  * Burn And Expire.\n\n  * This paste will expire after 69 seconds. Max Value: 18446744073709551615\n  --------------------------------------------------------------------------\n  $ curl -F \"f=@filename.ext\" -F \"expire=69\" gbin.me\n\n  * This paste will expire after 3 reads.\n  --------------------------------------\n  $ curl -F \"f=@filename.ext\" -F \"read=3\" gbin.me\n\n  * If you don't want the resulting URL to be easy to guess.\n    You can chose a URL length between 8 to 255.\n  ---------------------------------------------------------\n  $ curl -F \"f=@filename.ext\" -F \"deepurl=3\" gbin.me\n\n  * You can delete a paste only if a secret value was set.\n    If you haven't provided any secret while creating the\n    paste, it will be ",
+ "attempts": 3,
+ "usage": {
+  "input": 50282,
+  "output": 5907,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15963
+ }
+}

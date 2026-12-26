@@ -1,0 +1,75 @@
+schema_version: 1
+id: xkintaro--kintarowwwards
+name: Kintarowwwards
+description: Animated one-page portfolio website in English and Turkish for a developer.
+category: portfolio
+keywords: [portfolio, personal site, resume, cv, developer, freelancer, showcase]
+stack: [nextjs, typescript, react, tailwindcss, framer-motion]
+app_type: web
+features:
+  - text: One page with about, tech stack, projects, roadmap and contact sections
+    evidence: ['app/[lang]/page.tsx']
+  - text: Project cards open a detail dialog with tech list and demo or code links
+    evidence: [components/modals/project-modal.tsx]
+  - text: English and Turkish versions with a language switcher
+    evidence: [components/widgets/language-switcher.tsx]
+  - text: Light and dark theme switch, dark by default
+    evidence: [components/widgets/theme-switcher.tsx]
+  - text: Contact section with email, phone and social links
+    evidence: [components/sections/contact.tsx]
+  - text: Animated hero with image columns and a particle effect
+    evidence: [components/sections/hero.tsx]
+  - text: Smooth scrolling and a custom cursor
+    evidence: [providers/smooth-scroll-provider.tsx, components/layout/custom-cursor.tsx]
+not_included: [Admin panel or content editor, Contact form that sends messages, Blog, Database, Analytics, Sitemap and Open Graph tags]
+good_for: A developer who wants an animated portfolio edited through JSON files
+not_for: Owners who want to edit content in a browser
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, tr]
+size: {files: 50, loc: 2949, tokens: 49472}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: null
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: contents, role: 'Portfolio texts, projects, roadmap, contact and stack data'}
+  - {path: dictionaries, role: Interface labels per language}
+  - {path: 'app/[lang]', role: 'Localized page, layout and not-found page'}
+  - {path: components/sections, role: Page sections}
+  - {path: components/modals, role: 'About, contact and project dialogs'}
+  - {path: components/effects, role: 'Particle, reveal and text band animations'}
+  - {path: components/layout, role: 'Navbar, preloader, cursor and scroll progress'}
+  - {path: providers, role: 'Language, theme, motion and scroll providers'}
+  - {path: lib, role: 'Locale list, content loaders and text formatting'}
+  - {path: public, role: 'Logo, hero, project and stack images'}
+customize:
+  - {what: 'Contact details, social links and tech stack', where: contents/shared.json}
+  - {what: 'Bio, projects, roadmap (Turkish copy in tr.json)', where: contents/en.json}
+  - {what: Browser title and description, where: 'app/[lang]/layout.tsx'}
+  - {what: Hero title and slider images, where: components/sections/hero.tsx}
+  - {what: Brand name in the navbar, where: components/layout/navbar.tsx}
+  - {what: Footer copyright name and year, where: components/sections/contact.tsx}
+  - {what: Profile card in the About section, where: components/widgets/hanging-profile.tsx}
+  - {what: Colors and global styles, where: app/globals.css}
+known_issues: ['Ships the author''s name, email, links, texts and images, to be replaced', 'Phone is the placeholder ''Not added yet.'', still shown as a phone link', Contact dialog says to send a message but only offers links, Theme menu labels and the hero title are English only]
+source: https://github.com/xkintaro/kintarowwwards
+commit: f075bc5ce93df8f3474d925d7ef4f8277abebabd
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8327a4783d1df9f8ba691f399805e030f4899e789b65804362d0e23ce4b46bbc"}
+copyright: Copyright (c) 2026 Mustafa TAŞAL (kintaro)
+stars: 80
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

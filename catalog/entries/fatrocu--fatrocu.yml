@@ -1,0 +1,77 @@
+schema_version: 1
+id: fatrocu--fatrocu
+name: Fatrocu
+description: Desktop app for reviewing Turkish invoices, receipts and Z reports beside originals and exporting them.
+category: accounting
+keywords: [invoice, receipt, bookkeeping, accountant, vat, fatura, muhasebe, scanning]
+stack: [rust, egui, sqlite]
+app_type: desktop
+features:
+  - text: Drafts fields from PDF, XML, HTML or image files by local OCR or parsing
+    evidence: [src/recovery.rs]
+  - text: Shows originals beside editable fields and tax rows for approval
+    evidence: [src/main.rs]
+  - text: Exports selected approved records to Excel, CSV or JSON
+    evidence: [src/worker.rs]
+  - text: Watches a local folder and previews file text
+    evidence: [src/inbox.rs]
+  - text: Compares a month of records with a ledger CSV
+    evidence: [src/matching.rs]
+  - text: Assistant checks Z report gaps, duplicates and unreadable receipts
+    evidence: [src/assistant.rs]
+  - text: Optional ChatGPT or custom model endpoint, with consent prompts
+    evidence: [src/assistant.rs]
+  - text: Resumes or discards interrupted local imports
+    evidence: [src/recovery.rs]
+  - text: Taxpayer profiles, custom templates and data backup
+    evidence: [src/main.rs]
+not_included: [Posting to accounting software, User accounts or multi-user access, Cloud sync, Sending messages to clients, Creating or issuing invoices]
+good_for: Accountants in Turkey checking client receipts and Z reports on their own computer
+not_for: Teams needing a shared web system or direct bookkeeping entry
+data_model: [Profile, Document, TaxRow, Template, Settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [tr, en]
+size: {files: 15, loc: 4550, tokens: 66333}
+requires: [rust 1.98.0, apt libegl1 libgl1-mesa-dri libvulkan1, apt libwayland-client0 libx11-xcb1, apt libxcursor1 libxi6, apt libxkbcommon-x11-0 libxkbcommon0, apt libxrandr2 mesa-vulkan-drivers, apt poppler-utils tesseract-ocr, apt tesseract-ocr-tur]
+setup: ['git clone https://github.com/Fatrocu/fatrocu-cli ../fatrocu-cli', git -C ../fatrocu-cli checkout $(cat core-revision.txt), cargo fetch --locked]
+build: cargo build --locked
+run: cargo run --locked
+test: cargo test --locked --all-targets
+port: null
+open: null
+env_required: [RUSTUP_TOOLCHAIN, CARGO_HOME]
+config_files: []
+structure:
+  - {path: src/main.rs, role: App state and main screens}
+  - {path: src/worker.rs, role: 'Background jobs: storage, preview, export, backup'}
+  - {path: src/assistant.rs, role: 'Assistant screen, saved skills and checks'}
+  - {path: src/inbox.rs, role: Local folder watching and text preview}
+  - {path: src/matching.rs, role: Monthly reconciliation screen}
+  - {path: src/recovery.rs, role: Queue for local imports and resume}
+  - {path: src/account.rs, role: Optional ChatGPT sign-in}
+  - {path: src/language.rs, role: Turkish and English texts}
+  - {path: Cargo.toml, role: 'Dependencies, including the sibling core library'}
+customize:
+  - {what: Interface texts and translations, where: src/language.rs}
+  - {what: Theme and navigation, where: src/design.rs}
+  - {what: Logo image, where: src/mark.png}
+  - {what: 'Import, review, export and settings screens', where: src/main.rs}
+  - {what: Assistant preset tasks and modes, where: src/assistant.rs}
+  - {what: Reconciliation view, where: src/matching.rs}
+  - {what: 'Core library path (extraction, storage, export)', where: Cargo.toml}
+known_issues: ['Build needs the fatrocu-cli repository beside it, at the commit in core-revision.txt', Image OCR needs Tesseract with Turkish data; PDF preview needs Poppler]
+source: https://github.com/Fatrocu/Fatrocu
+commit: f21501aaef75780d6ca29f3a6d4dad048ac07582
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "674557ba753abd50d5fcee788d4c70f77949fff0be1763eb1a4a0dbf03b5ecc7"}
+copyright: Copyright (c) 2026 Nec0ti
+stars: 20
+last_upstream_commit: "2026-12-17"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

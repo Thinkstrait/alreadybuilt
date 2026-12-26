@@ -1,0 +1,66 @@
+schema_version: 1
+id: lfaoro--flares
+name: Flares
+description: Command-line tool that backs up Cloudflare DNS records as BIND zone files, for people who manage domains.
+category: backup-sync
+keywords: [dns backup, domain records, zone file, export dns, cloudflare, website domains, sysadmin, disaster recovery]
+stack: [go]
+app_type: cli
+features:
+  - text: Prints DNS records of named domains in BIND format
+    evidence: [cmd/flares/main.go, internal/cloudflare/cloudflare.go]
+  - text: Saves one zone file per domain, named after it, in the current folder
+    evidence: [cmd/flares/main.go]
+  - text: An --all flag covers the account's zones for show and export
+    evidence: [cmd/flares/main.go]
+  - text: The show command can output JSON mapping each domain to its records
+    evidence: [cmd/flares/main.go]
+  - text: Lists zone IDs and names
+    evidence: [cmd/flares/main.go, internal/cloudflare/cloudflare.go]
+  - text: Runs exports in parallel with an adjustable limit
+    evidence: [cmd/flares/main.go]
+not_included: [Restoring or importing records into Cloudflare, 'Creating, editing or deleting DNS records', Built-in scheduling, Backup history or comparison, DNS providers other than Cloudflare, Option to choose the export folder]
+good_for: Backing up Cloudflare DNS zones from a terminal or script.
+not_for: Editing or restoring DNS records, or users who want a graphical interface.
+data_model: []
+auth: [api-key]
+external_services: [Cloudflare]
+backing_services: []
+ui_languages: [en]
+size: {files: 6, loc: 1264, tokens: 13713}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o flares ./cmd/flares
+run: "./flares --help"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/flares/main.go, role: 'Commands, flags, output and file writing'}
+  - {path: internal/cloudflare/cloudflare.go, role: 'Cloudflare API client: zone list and record export'}
+  - {path: cmd/flares/main_test.go, role: Command tests against a mock server}
+  - {path: internal/cloudflare/cloudflare_test.go, role: API client tests}
+  - {path: install.sh, role: Downloads and installs a release binary}
+  - {path: ".goreleaser.yml", role: Release builds and packaging}
+  - {path: Makefile, role: 'Build, test and lint tasks'}
+customize:
+  - {what: 'Commands, flags, help text and output format', where: cmd/flares/main.go}
+  - {what: Export file name and location (writeFile), where: cmd/flares/main.go}
+  - {what: 'API calls, request timeout and page size', where: internal/cloudflare/cloudflare.go}
+  - {what: Repository the install script downloads from, where: install.sh}
+known_issues: [Needs a Cloudflare API token with DNS read permission in CLOUDFLARE_API_TOKEN or --token, export hangs with --threads 0 and crashes with a negative value, "--debug skips fetching records and only prints domain names", export overwrites an existing file with the domain's name, README gives -c as the short form of --threads; the code uses -T]
+source: https://github.com/lfaoro/flares
+commit: "009095d5babf0a3c69b9abcdb21e74bf0b3a79b9"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "17218532bca93d0f2f8911660ab46e8d9a38636fc32ecbddfdf947b9a0ca5c22"}
+copyright: Copyright (c) 2019 Leonardo Faoro
+stars: 195
+last_upstream_commit: "2026-08-27"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

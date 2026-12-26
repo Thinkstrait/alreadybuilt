@@ -1,0 +1,75 @@
+schema_version: 1
+id: smaildot--freekeep-for-steam
+name: FreeKeep for Steam
+description: Browser extension for PC gamers that claims free Steam promotions and reminds of Epic and GOG giveaways.
+category: browser-extension
+keywords: [free games, giveaway, auto claim, pc gaming, dlc, epic games]
+stack: [typescript, wxt]
+app_type: extension
+features:
+  - text: Claims limited-time free Steam packages using the browser's Steam login
+    evidence: [src/core/steam.ts, src/core/engine.ts]
+  - text: Skips owned games; DLC needs the base game
+    evidence: [src/core/policy.ts]
+  - text: Checks every 1 to 24 hours and after browser start
+    evidence: [src/entrypoints/background.ts]
+  - text: Claims automatically, or lets the user claim or skip
+    evidence: [src/core/engine.ts]
+  - text: Renews an expired Steam login on click or automatically, or only reminds
+    evidence: [src/entrypoints/background.ts, src/core/engine.ts]
+  - text: Reminds about Epic giveaways, if turned on
+    evidence: [src/core/epic.ts]
+  - text: Reminds about GOG giveaways and 100%-off games, if turned on
+    evidence: [src/core/gog.ts]
+  - text: Custom colors for the chest toolbar icon
+    evidence: [src/lib/chest.ts]
+not_included: [Automatic claiming on Epic or GOG, 'Giveaways from Humble, Prime Gaming or itch.io', Settings sync across devices]
+good_for: PC gamers who want free Steam games added without giving out a password
+not_for: Unattended claiming on a server; it runs inside the user's browser
+data_model: [Settings, PromoState, OfferState, RunInfo, Meta]
+auth: [none]
+external_services: [Steam account]
+backing_services: []
+ui_languages: [en, de, es, fr, ja, ko, pl, pt-BR, ru, tr, zh-CN, zh-TW]
+size: {files: 45, loc: 5989, tokens: 88405}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: null
+test: npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/core, role: 'Steam, Epic and GOG clients, claim rules and engine'}
+  - {path: src/core/engine.ts, role: 'Check, decide, claim and notify flow'}
+  - {path: src/entrypoints/background.ts, role: 'Alarms, notifications and popup commands'}
+  - {path: src/entrypoints/popup, role: Toolbar popup with status and offer lists}
+  - {path: src/entrypoints/options, role: Settings page}
+  - {path: src/lib, role: 'Storage, translation, icon drawing and diagnostics'}
+  - {path: public/_locales, role: Interface texts per language}
+  - {path: wxt.config.ts, role: 'Manifest, permissions and content security policy'}
+  - {path: tests, role: Vitest tests with saved store responses}
+customize:
+  - {what: Extension name and interface texts, where: public/_locales}
+  - {what: 'Permissions, Firefox add-on id and homepage', where: wxt.config.ts}
+  - {what: 'Default interval, claim mode and icon colors', where: src/core/types.ts}
+  - {what: Rules for which offers are claimed, where: src/core/policy.ts}
+  - {what: Theme colors and styling, where: src/assets/theme.css}
+  - {what: Chest icon drawing and color presets, where: src/lib/chest.ts}
+  - {what: Popup brand name and source code link, where: src/entrypoints/popup/index.html}
+known_issues: [Depends on Steam web pages and endpoints that can change, GOG giveaway parsing was not tested on a live giveaway, 'Bundled pixel fonts are under OFL 1.1, not MIT']
+source: https://github.com/SmailDot/FreeKeep-for-Steam
+commit: "775bdaaf5ffaa96129a1f32d351bac1970fbc7e9"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: deac64d32a6a4e316b30db3bcff12034ecfa026e4681d7e106332e79bbccddb7}
+copyright: Copyright (c) 2026 SmailDot
+stars: 41
+last_upstream_commit: "2026-11-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

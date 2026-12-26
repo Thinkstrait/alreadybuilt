@@ -1,0 +1,119 @@
+{
+ "category": "time-tracking",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "yetanotherpomodoroapp--yapa-2",
+  "backing_services": [],
+  "size": {
+   "files": 236,
+   "loc": 22831,
+   "tokens": 386439
+  },
+  "requires": [
+   "dotnet sdk 9.0",
+   "apt fonts-dejavu-core libegl1",
+   "apt libfontconfig1 libgl1 libice6 libsm6",
+   "apt libx11-6 libx11-xcb1 libxcursor1",
+   "apt libxext6 libxi6 libxrandr2"
+  ],
+  "setup": [
+   "dotnet restore YAPA.Avalonia --source https://api.nuget.org/v3/index.json",
+   "dotnet restore YAPA.Avalonia.Tests --source https://api.nuget.org/v3/index.json"
+  ],
+  "build": "dotnet build YAPA.Avalonia --no-restore",
+  "run": "dotnet run --project YAPA.Avalonia --no-build -- /settings",
+  "test": "dotnet test YAPA.Avalonia.Tests --no-restore",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "AVALONIA_TELEMETRY_OPTOUT",
+   "YAPA_HOME"
+  ],
+  "config_files": [],
+  "source": "https://github.com/YetAnotherPomodoroApp/YAPA-2",
+  "commit": "3a5314133c31b4b3bb2cddc92593d4f6e24412ac",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.TXT",
+    "sha256": "78adcb078d0b905c03f71cd6765f13264384fab299f3f2598e6e1e1272fa00b8"
+   }
+  ],
+  "copyright": null,
+  "stars": 575,
+  "last_upstream_commit": "2026-12-13",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Pomodoro timer whose Avalonia version runs on Linux without accounts or special hardware.",
+  "category": "time-tracking",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "mcr.microsoft.com/dotnet/sdk:9.0",
+  "packages": [
+   "libx11-6",
+   "libx11-xcb1",
+   "libice6",
+   "libsm6",
+   "libxext6",
+   "libxrandr2",
+   "libxi6",
+   "libxcursor1",
+   "libfontconfig1",
+   "libgl1",
+   "libegl1",
+   "fonts-dejavu-core"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "AVALONIA_TELEMETRY_OPTOUT",
+    "value": "1"
+   },
+   {
+    "name": "YAPA_HOME",
+    "value": ".yapa-data"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore YAPA.Avalonia --source https://api.nuget.org/v3/index.json",
+   "dotnet restore YAPA.Avalonia.Tests --source https://api.nuget.org/v3/index.json"
+  ],
+  "build": "dotnet build YAPA.Avalonia --no-restore",
+  "run": "dotnet run --project YAPA.Avalonia --no-build -- /settings",
+  "test": "dotnet test YAPA.Avalonia.Tests --no-restore",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"Settings\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 76235,
+  "output": 4897,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.20144
+ }
+}

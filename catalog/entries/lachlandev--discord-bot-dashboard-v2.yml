@@ -1,0 +1,73 @@
+schema_version: 1
+id: lachlandev--discord-bot-dashboard-v2
+name: Discord BOT Dashboard V2
+description: Discord bot with a web dashboard where its owner manages servers and commands.
+category: discord-telegram-bot
+keywords: [discord, bot, dashboard, moderation, community]
+stack: [javascript, nodejs, discord.js, express]
+app_type: bot
+features:
+  - text: Discord sign-in limited to listed admin IDs
+    evidence: [src/auth/passport.js]
+  - text: Shows server and member counts, latency and uptime
+    evidence: [src/views/home/home.ejs, src/index.js]
+  - text: Lists the bot's servers and can leave one
+    evidence: [src/routes/guilds.js]
+  - text: Toggles, uploads and deletes command files
+    evidence: [src/routes/plugins.js]
+  - text: Edits bot config; uploads and selects CSS themes
+    evidence: [src/routes/settings.js]
+  - text: Chat commands to kick and bulk-delete messages
+    evidence: [src/commands/kick.js, src/commands/clear.js]
+  - text: Info and fun commands such as user info and dice
+    evidence: [src/commands/userinfo.js, src/commands/roll.js]
+not_included: [Slash commands, Database or per-server settings, Welcome messages or auto-moderation, Creating commands without code]
+good_for: An owner wanting a small Discord bot with a web panel, extended in JavaScript
+not_for: Public bots where each server's admins set their own options
+data_model: [config, settings, theme]
+auth: [oauth]
+external_services: [Discord]
+backing_services: []
+ui_languages: [en]
+size: {files: 41, loc: 5046, tokens: 83881}
+requires: [node 20]
+setup: [cd src && npm ci]
+build: cd src && find . -name '*.js' -not -path './node_modules/*' -not -path './public/*' -exec node --check {} \;
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: src/config/config.json, purpose: Bot credentials and dashboard port; replace the test values with your own Discord application values.}
+structure:
+  - {path: src/index.js, role: 'Express server, sessions, uptime socket'}
+  - {path: src/bot.js, role: 'Discord client, command loading and handling'}
+  - {path: src/commands, role: One file per chat command}
+  - {path: src/routes, role: Dashboard pages and form actions}
+  - {path: src/views, role: EJS page templates}
+  - {path: src/auth, role: Discord OAuth and route guards}
+  - {path: src/config, role: 'JSON config, theme and disabled commands'}
+  - {path: src/themes, role: Dashboard CSS themes}
+customize:
+  - {what: 'Token, admins, prefix, port: copy to config.json', where: src/config/config.default.json}
+  - {what: Add or change chat commands, where: src/commands}
+  - {what: Bot activity status text, where: src/bot.js}
+  - {what: Page texts and branding, where: src/views}
+  - {what: Default dashboard styling, where: src/themes/default.css}
+  - {what: Update check against the original GitHub repo, where: src/routes/home.js}
+  - {what: Who may sign in, where: src/auth/passport.js}
+known_issues: ['Ban command always refuses: guild.me is gone in discord.js 14', 'Logout fails: req.logout() lacks a callback', 'A failed GitHub version check crashes: chalk is not imported', Dockerfile uses Node 14; its variables are not read, No CSRF protection on dashboard forms, 'Needs Members, Presence and Message Content intents', "2 packages have critical vulnerabilities"]
+source: https://github.com/LachlanDev/Discord-BOT-Dashboard-V2
+commit: "590ce9abc9b2ea57f277066eb9bae2c32574d1f7"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8169775abedb41b38ac90a5d0ef0003336100db320696f84f82a85b2a737d75c"}
+copyright: Copyright (c) 2021 LachlanDev
+stars: 235
+last_upstream_commit: "2026-03-21"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

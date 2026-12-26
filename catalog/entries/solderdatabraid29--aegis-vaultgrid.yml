@@ -1,0 +1,69 @@
+schema_version: 1
+id: solderdatabraid29--aegis-vaultgrid
+name: Aegis VaultGrid
+description: Shows CS2 skin traders fee-adjusted spreads on sample prices and makes Steam Guard codes.
+category: analytics-dashboard
+keywords: [cs2, skins, arbitrage, counter-strike, steam guard]
+stack: [typescript, react, tauri, rust]
+app_type: desktop
+features:
+  - text: Ranks sample skin spreads by net return after sell fees
+    evidence: [src/App.tsx, src/model.ts]
+  - text: Search and filters by venue, return, price, liquidity and hold
+    evidence: [src/App.tsx]
+  - text: Recalculates profit for edited buy and sell prices
+    evidence: [src/App.tsx]
+  - text: Edit and save seller fees per venue
+    evidence: [src/Workspaces.tsx]
+  - text: CSV export of spreads and accounts
+    evidence: [src/model.ts]
+  - text: Buy order plans with price limits, not saved
+    evidence: [src/Workspaces.tsx]
+not_included: [Live prices in the spread table, Placing orders on marketplaces, Steam login or inventory import, Price alerts, Saving accounts or order plans]
+good_for: A prototype of a skin trading calculator
+not_for: Real trading that needs live market data
+data_model: [Fees, profiles]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 15, loc: 904, tokens: 33536}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: null
+port: 1420
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/App.tsx, role: 'App shell, spread scanner and detail panel'}
+  - {path: src/Workspaces.tsx, role: 'Vaults, buy orders, fees and connection screens'}
+  - {path: src/model.ts, role: 'Types, sample market data, fee math, CSV export'}
+  - {path: src/styles.css, role: Styles}
+  - {path: src-tauri/src/lib.rs, role: Command registration and Steam price request}
+  - {path: src-tauri/src/totp.rs, role: Steam Guard code generation}
+  - {path: src-tauri/src/state.rs, role: 'JSON state file commands, unused by the UI'}
+  - {path: src-tauri/tauri.conf.json, role: Desktop app configuration}
+customize:
+  - {what: 'Sample skins, prices and default fees', where: src/model.ts}
+  - {what: Sample accounts and buy orders, where: src/Workspaces.tsx}
+  - {what: 'Brand mark, navigation and header texts', where: src/App.tsx}
+  - {what: Colors and layout, where: src/styles.css}
+  - {what: Steam price request, where: src-tauri/src/lib.rs}
+  - {what: Fix Steam Guard secret decoding, where: src-tauri/src/totp.rs}
+known_issues: ['Native app uppercases the base64 secret, so codes for real Steam secrets come out wrong', Leaving the vaults or orders screen discards imported accounts and new plans, 'Live feed label, price tape, history chart, order depth and latency are simulated', The fetched Steam price is never shown; it only changes a label, 'UI never calls the Rust state, sync or net return commands', Watch queue has no screen listing it]
+source: https://github.com/solderdatabraid29/aegis-vaultgrid
+commit: f39bf018dfbbb2f18f29dc616e74088d59f6efb2
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "666b1364835cf0feb464b48e047980969f1f35795c9c505da97fec83cbc0bb5a"}
+copyright: Copyright (c) 2026 solderdatabraid29
+stars: 31
+last_upstream_commit: "2026-10-30"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

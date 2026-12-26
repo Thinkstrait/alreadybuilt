@@ -1,0 +1,71 @@
+schema_version: 1
+id: nianshu2022--uptime-monitor
+name: Uptime Monitor
+description: Checks websites, sends outage alerts and shows a status page for small teams.
+category: uptime-monitoring
+keywords: [uptime, website monitor, status page, downtime alert, ssl expiry]
+stack: [vuejs, cloudflare-workers, cloudflare-d1]
+app_type: web
+features:
+  - text: HTTP checks with keyword and status code rules
+    evidence: [worker/src/services/checker.ts]
+  - text: Alerts via DingTalk, WeCom, Feishu, Telegram, webhook, email
+    evidence: [worker/src/services/notifier.ts]
+  - text: SSL and domain expiry reminders
+    evidence: [worker/src/services/expiry.ts]
+  - text: Public status page with uptime history
+    evidence: [frontend/src/views/StatusPage.vue]
+  - text: Incidents and maintenance windows
+    evidence: [worker/src/routes/incidents.ts]
+  - text: JSON import and export of monitors
+    evidence: [frontend/src/views/AdminPage.vue]
+not_included: ['TCP, ping or DNS checks', User accounts and roles, Multi-region checks, Status page subscriptions]
+good_for: Individuals or small teams on Cloudflare watching websites and APIs
+not_for: Multi-user teams, on-call rotas or non-HTTP checks
+data_model: [monitors, logs, notification_channels, incidents, settings, daily_uptime]
+auth: [api-key]
+external_services: [Cloudflare]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 53, loc: 5154, tokens: 103001}
+requires: [node 22, apt sqlite3]
+setup: [npm ci --prefix worker, npm ci --prefix frontend, cp frontend/.env.example frontend/.env, cd worker && npx wrangler d1 execute uptime-db --local --command "SELECT 1", cat worker/schema.sql, cd worker && for db in .wrangler/state/v3/d1/*/*.sqlite; do sqlite3 "$db" < schema.sql || true; sqlite3 "$db" .tables; done]
+build: null
+run: npm --prefix worker run dev & npm --prefix frontend run dev
+test: null
+port: 5173
+open: /
+env_required: [WRANGLER_SEND_METRICS]
+config_files:
+  - {path: worker/wrangler.toml, purpose: Local Worker configuration with the D1 binding and a test admin password.}
+structure:
+  - {path: worker/src/index.ts, role: 'API entry, auth middleware and scheduled tasks'}
+  - {path: worker/src/routes, role: API endpoints}
+  - {path: worker/src/services, role: 'Checks, alerts, expiry, cleanup and daily totals'}
+  - {path: worker/schema.sql, role: D1 tables and default settings}
+  - {path: frontend/src/views, role: Status and admin pages}
+  - {path: frontend/src/components, role: Status page parts and admin dialogs}
+  - {path: frontend/public/_worker.js, role: Pages proxy from /api to the Worker}
+  - {path: ".github/workflows/deploy.yml", role: Deploys the Worker and Pages}
+customize:
+  - {what: 'Footer author and link, in .env copied from this', where: frontend/.env.example}
+  - {what: 'D1 ID and admin key, in wrangler.toml copied from this', where: worker/wrangler.example.toml}
+  - {what: Alert message wording and time zone, where: worker/src/services/notifier.ts}
+  - {what: Default site title and alert templates, where: worker/schema.sql}
+  - {what: Retry and down detection rules, where: worker/src/services/checker.ts}
+  - {what: Log retention limits, where: worker/src/services/cleanup.ts}
+  - {what: Global styles, where: frontend/src/styles/base.css}
+known_issues: ['Error-rate alerts rarely fire: log and query time formats differ', Public API shows monitor URLs to anyone, Login has no attempt limit, 'Most UI text is fixed Chinese, despite the language toggle', 'Certificate expiry comes from crt.sh, not the live certificate']
+source: https://github.com/nianshu2022/Uptime-Monitor
+commit: b71b830f4d5fe523a67d1d6fc12af05a78d52434
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5013423e52a7bd779d87de06c857b19ee5ac4190847cbe4e92d13bb8de6a96f1"}
+copyright: Copyright (c) 2026 NianShu
+stars: 27
+last_upstream_commit: "2026-08-23"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

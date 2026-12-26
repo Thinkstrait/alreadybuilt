@@ -1,0 +1,72 @@
+schema_version: 1
+id: frikishaan--tiny-crm
+name: Tiny CRM
+description: A small CRM for sales teams to track accounts, contacts, leads, deals and products.
+category: crm
+keywords: [crm, sales, leads, deals, customers, clients, contacts, pipeline]
+stack: [php, laravel, filament, sqlite]
+app_type: web
+features:
+  - text: Accounts with their related contacts, leads and deals
+    evidence: [app/Filament/Resources/AccountResource.php]
+  - text: Contact records that can be linked to an account
+    evidence: [app/Filament/Resources/ContactResource.php]
+  - text: Leads that can be qualified into a deal or disqualified
+    evidence: [app/Models/Lead.php]
+  - text: Deals that can be closed as won or lost
+    evidence: [app/Models/Deal.php]
+  - text: Product catalog with prices and types
+    evidence: [app/Filament/Resources/ProductResource.php]
+  - text: User management with password change
+    evidence: [app/Filament/Resources/UserResource.php]
+not_included: [Roles and permissions, Tasks and reminders, Email sending, Data import or export, Drag-and-drop pipeline board]
+good_for: A starting point for a simple internal sales CRM.
+not_for: Teams that need per-user access rights.
+data_model: [Account, Contact, Lead, Deal, Product, DealProduct, User]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 134, loc: 6528, tokens: 88569}
+requires: [php 8.4, composer, 'php extensions bcmath, intl, zip', node 22]
+setup: [composer install --no-scripts, 'php artisan package:discover', npm ci, cp .env.example .env, 'php artisan key:generate', php artisan migrate --force, 'php artisan db:seed --force']
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: vendor/bin/pest
+port: 8000
+open: /app/login
+env_required: []
+config_files: []
+structure:
+  - {path: app/Filament/Resources, role: 'Screens, forms, tables and stat widgets per record type'}
+  - {path: app/Models, role: Records and lead and deal state changes}
+  - {path: app/Enums, role: 'Status, source and product type values'}
+  - {path: app/Providers/Filament/AppPanelProvider.php, role: 'Panel path, login and colors'}
+  - {path: app/Observers/DealProductObserver.php, role: Sums product lines into deal actual revenue}
+  - {path: app/Listeners/RollupTotalSalesForCustomer.php, role: Updates account total sales when a deal is won}
+  - {path: database/migrations, role: Table definitions}
+  - {path: database/seeders/DatabaseSeeder.php, role: Demo data}
+  - {path: tests/Feature, role: Pest tests}
+customize:
+  - {what: Primary color and panel path, where: app/Providers/Filament/AppPanelProvider.php}
+  - {what: App name (APP_NAME in .env copied from this file), where: ".env.example"}
+  - {what: Which users may open the panel, where: app/Models/User.php}
+  - {what: Lead fields and list columns, where: app/Filament/Resources/LeadResource.php}
+  - {what: Deal fields and list columns, where: app/Filament/Resources/DealResource.php}
+  - {what: Dashboard widgets, where: app/Filament/Pages/Dashboard.php}
+  - {what: Menu groups, where: app/Providers/AppServiceProvider.php}
+  - {what: Demo products and admin account, where: database/seeders/DatabaseSeeder.php}
+known_issues: [Closed leads and deals stay editable, Account total sales needs a database queue worker, 'Adding a deal product likely fails: total_amount is not saved', Seeder creates admin@tinycrm.com with password 'password', "1 package has a critical vulnerability"]
+source: https://github.com/frikishaan/tiny-crm
+commit: "4d78908065cead042427322e53449c56f4bbc0b3"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "0ef59a5d09f937f5fef71b3ab1f2cc8c46b434df47b71f5b901ccd081de01aa1"}
+copyright: null
+stars: 179
+last_upstream_commit: "2026-04-16"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

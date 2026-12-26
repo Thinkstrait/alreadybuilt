@@ -1,0 +1,78 @@
+schema_version: 1
+id: tenox7--wfm
+name: WFM
+description: Web file manager for browsing, uploading, editing and organizing files on your own server.
+category: file-sharing
+keywords: [file manager, file browser, file server, upload, download, nas, personal cloud, documents, shared drive]
+stack: [go]
+app_type: web
+features:
+  - text: Upload, download, rename, move and delete files
+    evidence: [fileio.go, handlers.go]
+  - text: Create folders and links, edit text files
+    evidence: [fileio.go, dialogs.go]
+  - text: Sort and filter folder listings
+    evidence: [dir.go]
+  - text: Users with read-only or read-write access and home folders
+    evidence: [users.go, auth.go]
+  - text: WebDAV access to served folders
+    evidence: [webdav.go]
+  - text: Static web server mode with .htaccess rules
+    evidence: [webserver.go, htaccess.go]
+  - text: HTTPS with own or Let's Encrypt certificate
+    evidence: [wfm.go]
+  - text: Temporary IP ban after failed logins
+    evidence: [f2b.go]
+  - text: Pages for old browsers and plain listings for command-line clients
+    evidence: [web.go, dir.go]
+not_included: [Share links, Search across subfolders, Zip download or extraction, Copy action in the web interface, Multi-file upload in the web interface, Trash or undo, User management in the web interface]
+good_for: Self-hosted browser access to files on a NAS or server, including from old browsers.
+not_for: Teams that need share links, file versions or single sign-on.
+data_model: [userDB]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 52, loc: 4739, tokens: 56811}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o wfm .
+run: "./wfm -addr=:8080 -prefix=\"$PWD:/\" -nopass_rw"
+test: go test ./...
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: wfm.go, role: 'Command-line flags, startup and routing'}
+  - {path: handlers.go, role: File manager request dispatch}
+  - {path: fileio.go, role: 'File view, upload, save, move and delete'}
+  - {path: dir.go, role: 'Folder listing, sorting, filtering and icons'}
+  - {path: html, role: 'HTML page templates, including versions for legacy browsers'}
+  - {path: auth.go, role: HTTP Basic login check}
+  - {path: users.go, role: Password file and user commands}
+  - {path: webdav.go, role: WebDAV handling}
+  - {path: webserver.go, role: Static web server mode}
+  - {path: htaccess.go, role: ".htaccess rules"}
+  - {path: service, role: 'systemd, launchd and FreeBSD service files'}
+customize:
+  - {what: 'Default site name, description and other flags', where: wfm.go}
+  - {what: 'Page layout, toolbar and texts', where: html}
+  - {what: File and toolbar icons, where: dir.go}
+  - {what: Login and anonymous access rules, where: auth.go}
+  - {what: Text editor add-ons and line ending choices, where: dialogs.go}
+  - {what: Favicon, where: favicon.ico}
+known_issues: [Uploading over a larger file keeps the old file's tail, With no -prefix or -chroot it serves the whole filesystem, users.json holds a sample read-write guest account, Dockerfile only copies a prebuilt binary]
+source: https://github.com/tenox7/wfm
+commit: df7e57b1a9d961f1ced8bbdae2b51ffd7b9c79d9
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 80
+last_upstream_commit: "2026-11-20"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

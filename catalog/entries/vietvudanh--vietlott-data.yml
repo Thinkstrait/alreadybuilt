@@ -1,0 +1,73 @@
+schema_version: 1
+id: vietvudanh--vietlott-data
+name: Vietlott Data
+description: Collects Vietlott lottery results into data files and builds a static statistics site.
+category: analytics-dashboard
+keywords: [lottery, xo so, vietlott, draw results, jackpot games, keno, statistics, open data]
+stack: [go, python]
+app_type: web
+features:
+  - text: Crawls results of seven Vietlott games
+    evidence: [crawler/internal/client/products.go]
+  - text: Finds and fetches missing recent draws
+    evidence: [crawler/internal/crawler/crawler.go]
+  - text: Stores draws as NDJSON, one record per draw ID
+    evidence: [crawler/internal/storage/jsonl.go]
+  - text: Generates a static statistics site with per-game pages
+    evidence: [crawler/internal/render/docs.go, crawler/internal/render/pages.go]
+  - text: Writes number frequency tables into the readme
+    evidence: [crawler/internal/render/stats.go]
+  - text: Python backtesting of number prediction strategies
+    evidence: [src/machine_learning/strategies/base.py, src/machine_learning/backtest.py]
+not_included: [Ticket sales or online payments, Checking a user's ticket, New result notifications, HTTP API or backend server, Jackpot and prize amounts in draw data, User accounts]
+good_for: Publishing lottery result history and statistics as data files and a static site
+not_for: Selling tickets, live result apps or sites that need a server backend
+data_model: [NumberDraw, KenoDraw, Bingo18Draw, ThreeDDraw]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [vi, en]
+size: {files: 83, loc: 16565, tokens: 306162}
+requires: [go 1.27, apt python3]
+setup: [go -C crawler mod download]
+build: go -C crawler build -o ../bin/vietlott-crawler ./cmd/vietlott
+run: python3 -m http.server 8000 --directory docs
+test: go -C crawler test ./...
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: crawler/cmd/vietlott/main.go, role: 'CLI: status, missing, sync and render commands'}
+  - {path: crawler/internal/client, role: HTTP client and Vietlott page parsers}
+  - {path: crawler/internal/crawler/crawler.go, role: Sync and gap filling}
+  - {path: crawler/internal/storage/jsonl.go, role: Reads and writes draw files}
+  - {path: crawler/internal/model, role: Game settings and draw types}
+  - {path: crawler/internal/render, role: Site and readme generators}
+  - {path: data, role: 'Stored draws, one JSONL file per game'}
+  - {path: docs, role: Published static site}
+  - {path: src/vietlott, role: Deprecated Python crawler and renderers}
+  - {path: src/machine_learning, role: Prediction strategies and backtests}
+customize:
+  - {what: 'Games, source URLs, file names and ID ranges', where: crawler/internal/model/product.go}
+  - {what: Parsing of the source pages, where: crawler/internal/client/products.go}
+  - {what: 'Request headers, timeout, retries and rate limit', where: crawler/internal/client/client.go}
+  - {what: Per-game page texts and draw schedules, where: crawler/internal/render/pages.go}
+  - {what: Generated parts of the home page, where: crawler/internal/render/docs.go}
+  - {what: Analytics ID and hand-written home page parts, where: docs/index.html}
+  - {what: Generated readme content, where: crawler/internal/render/readme.go}
+  - {what: Scheduled update and publish script, where: bin/github_data.sh}
+known_issues: [Project docs say vietlott.vn blocks IP addresses outside Vietnam, Keno field big_small holds even/odd and odd_even holds big/small, 'Sync reaches back only about 2,000 to 5,000 draws per game', docs/index.html carries the author's Google Analytics ID, The Python crawler package is marked deprecated]
+source: https://github.com/vietvudanh/vietlott-data
+commit: a06fb13d11eff1f92c97ebbb9ef6f29c3af2b46f
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d9b9bdb8569b419dd891bfd269253fb946c08f6fa1b5ce96250992ffae6a0f4d}
+copyright: Copyright (c) 2018 The Python Packaging Authority
+stars: 101
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
