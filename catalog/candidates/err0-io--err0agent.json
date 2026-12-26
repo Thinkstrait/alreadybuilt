@@ -1,0 +1,102 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "err0-io--err0agent",
+  "backing_services": [],
+  "size": {
+   "files": 319,
+   "loc": 23000,
+   "tokens": 413765
+  },
+  "requires": [
+   "gradle 7",
+   "java 17",
+   "apt git"
+  ],
+  "setup": [
+   "git init -q && git -c user.name=build -c user.email=build@example.com commit -q --allow-empty -m init",
+   "mkdir -p demo && cp src/test/testdata/0001/01/A.java demo/",
+   "git init -q demo && git -C demo remote add origin https://github.com/example/demo.git",
+   "git -C demo add A.java && git -C demo -c user.name=demo -c user.email=demo@example.com commit -qm demo",
+   "gradle --no-daemon testClasses"
+  ],
+  "build": "gradle --no-daemon shadowJar",
+  "run": "java -jar build/libs/err0agent-java_1_8-fat.jar --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Err0-io/err0agent",
+  "commit": "da28b2ed446e1687e7067a680e761b4c1b5f2c38",
+  "main_language": "java",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE.adoc",
+    "sha256": "89f2b7374c725d39329bc5fda723a723904f0f6dfdfdc9dfdb134624de70d558"
+   }
+  ],
+  "copyright": "Copyright 2023 ERR0 LLC",
+  "stars": 22,
+  "last_upstream_commit": "2026-01-24",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "src/test/testdata/0006/01-assert/a.go is under CC-BY-3.0",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line agent that inserts error codes into source code, and its stand-alone mode needs no account.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "gradle:7-jdk17",
+  "packages": [
+   "git"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "git init -q && git -c user.name=build -c user.email=build@example.com commit -q --allow-empty -m init",
+   "mkdir -p demo && cp src/test/testdata/0001/01/A.java demo/",
+   "git init -q demo && git -C demo remote add origin https://github.com/example/demo.git",
+   "git -C demo add A.java && git -C demo -c user.name=demo -c user.email=demo@example.com commit -qm demo",
+   "gradle --no-daemon testClasses"
+  ],
+  "build": "gradle --no-daemon shadowJar",
+  "run": "java -jar build/libs/err0agent-java_1_8-fat.jar --help",
+  "test": "gradle --no-daemon --offline test",
+  "example": "java -jar build/libs/err0agent-java_1_8-fat.jar --stand-alone --insert --dirty --git-dir demo && cat demo/A.java",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: err0agent\n -b,--branch <arg>       Can be used to provide a branch name e.g. in a\n                         CI/CD pipeline.\n -c,--check              Use err0agent to check for canonical codes in\n                         your project.\n -d,--dirty              Can be used to run err0agent with a dirty\n                         checkout.\n -e,--error-codes        Can be used to output error code data in json\n                         format.\n -g,--git-dir <arg>      Use with this git project.\n -h,--help               Print this help message.\n -i,--insert             Use err0agent to insert codes in your project.\n -m,--metrics            Can be used to output source code metrics in json\n                         format.\n -r,--renumber           When used with insert, will renumber the project.\n -s,--stand-alone        Run err0agent stand alone, no account required!\n -t,--token-file <arg>   Run err0agent with a project token (json) from\n                         err0.io.\n -v,--version            Show the current version of err0agent.\n\nYou must specify:\n1 of --stand-alone, or --token-file\n1 of --insert, or --check\n--git-dir\n\nCopyright 2023 ERR0 LLC.\nLicense: Apache 2.0\t\tWeb: https://www.err0.io/\n",
+  "example_output": "[AGENT-000046] Scanning /work/app/demo\n[AGENT-000048] Parsed: /work/app/demo/A.java\n[AGENT-000059]\tA.java:\t26\tERR-1\tLOG_OUTPUT\n9:       public class A\n16:       void method1()\n23:        if (foo)\n\n[AGENT-000059]\tA.java:\t27\tERR-2\tLOG_OUTPUT\n9:       public class A\n16:       void method1()\n23:        if (foo)\n\n[AGENT-000059]\tA.java:\t28\tERR-3\tLOG_OUTPUT\n9:       public class A\n16:       void method1()\n23:        if (foo)\n\n[AGENT-000059]\tA.java:\t30\tERR-4\tLOG_OUTPUT\n9:       public class A\n16:       void method1()\n23:        if (foo)\n\n[AGENT-000059]\tA.java:\t36\tERR-5\tLOG_OUTPUT\n9:       public class A\n16:       void method1()\n23:        if (foo)\n\n[AGENT-000059]\tA.java:\t38\tERR-6\tEXCEPTION_THROW\n9:       public class A\n16:       void method1()\n23:        if (foo)\n\n[AGENT-000059]\tA.java:\t47\tERR-7\tLOG_OUTPUT\n9:       public class A\n46:       void method2( String parameter )\n\n[AGENT-000059]\tA.java:\t54\tERR-8\tEXCEPTION_THROW\n9:       public class A\n50:       protected void checkParameter(String param)\n52:        if (\"const\".equals(param))\n53:         if (a == null && b == null)\n\n[AGENT-000060] Written: /work/app/demo/A.java\npackage io.err0.testdata;\n\nimport org.apache.logging.log4j.Logger;\nimport org.apache.logging.log4j.LogManager;\n\n/**\n * A class to test the log4j api, java parser.\n */\npublic class A {\n\n    private static final Logger logger = LogManager.getLogger(A.class);\n\n    /**\n     * Method comment\n     */\n    void method1() {\n\n        logger.trace(\"Starting...\");\n\n        object.method(\"Don't add error code\");\n\n        var foo = false;\n        if (foo) {\n            logger.debug(\"foo is true.\");\n\n            logger.info(\"[ERR-1] info level\");\n            logger.warn(\"[ERR-2] warn level\");\n            logger.error(\"[ERR-3] error level\");\n\n            logger.error(\"\"\"\n                         [ERR-4] Multi-line string.\n                         Line 2.\n                         \"\"\");\n\n            // this is always fatal\n            logger.fatal(\"[ERR-5] fatal level\");\n\n            throw new RuntimeException(\"[ERR-6] This is an exception\");\n        }\n\n        logger.trace(\"Finishing...\");\n    }\n\n    void method2(\n            String parameter\n    ) {\n        logger.info(\"[ERR-7] A log\")\n    }\n\n    protected void checkParameter(String param) {\n        String a = null, b = null;\n        if (\"const\".equals(param)) {\n            if (a == null && b == null) {\n                throw new RuntimeException(\"[ERR-8] Example call stack issue.\");\n            }\n        }\n    }\n}"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 46213,
+  "output": 3616,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.12859
+ }
+}

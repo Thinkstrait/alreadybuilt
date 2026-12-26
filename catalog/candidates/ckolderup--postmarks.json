@@ -1,0 +1,117 @@
+{
+ "category": "bookmark-manager",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ckolderup--postmarks",
+  "backing_services": [],
+  "size": {
+   "files": 46,
+   "loc": 3709,
+   "tokens": 43967
+  },
+  "requires": [
+   "node 20"
+  ],
+  "setup": [
+   "npm ci",
+   "cp account.json.example account.json"
+  ],
+  "build": null,
+  "run": "npm run start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "PUBLIC_BASE_URL",
+   "ADMIN_KEY",
+   "SESSION_SECRET"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ckolderup/postmarks",
+  "commit": "3437b8ee99cccd5f508f444d454540272efb368d",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "4cdb9c528aa87d6f69488361d32be10cbf750e77b85f9a4ef39a993c90aaa68c"
+   }
+  ],
+  "copyright": "Copyright (c) 2023, Casey Kolderup",
+  "stars": 548,
+  "last_upstream_commit": "2026-05-15",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 5,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/handlebars GHSA-2w6w-674q-4c4q, npm/handlebars GHSA-8r5x-fm3f-whwj, npm/handlebars GHSA-p8wg-vrv2-v86f, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Postmarks is a complete self-hosted bookmarking web app that uses embedded SQLite and needs no external account.",
+  "category": "bookmark-manager",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:20-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PUBLIC_BASE_URL",
+    "value": "localhost:3000"
+   },
+   {
+    "name": "ADMIN_KEY",
+    "value": "test"
+   },
+   {
+    "name": "SESSION_SECRET",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "cp account.json.example account.json"
+  ],
+  "build": null,
+  "run": "npm run start",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Latest bookmarks | Postmarks",
+  "elements": 27
+ },
+ "page_text": " Postmarks\nAbout\nSearch\nLogin\nLatest bookmarks\nPostmarks - Getting Started\n1s ago casey.kolderup.org\nSome notes on setup and acknowledgements\n#default #postmarks\nPostmarks - Ethos\n1s ago casey.kolderup.org\nA short writeup about the influences and goals that led to the creation of Postmarks\n#default #postmarks\nPostmarks - Future Ideas\n1s ago casey.kolderup.org\nSome places I hope to take the platform in the future\n#default #postmarks\nPrevious Page 1 of 1 Next\n#default\n#postmarks\nHome\nAbout\nSearch\nLogin",
+ "attempts": 1,
+ "usage": {
+  "input": 9852,
+  "output": 955,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02925
+ }
+}

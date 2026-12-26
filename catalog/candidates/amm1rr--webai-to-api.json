@@ -1,0 +1,119 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "amm1rr--webai-to-api",
+  "backing_services": [],
+  "size": {
+   "files": 169,
+   "loc": 43371,
+   "tokens": 709490
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "cp config.conf.example config.conf",
+   "cp .env.example .env",
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt",
+   ".venv/bin/pip install \"pytest<9\" \"pytest-asyncio<0.27\" pytest-mock pytest-timeout"
+  ],
+  "build": null,
+  "run": ".venv/bin/python src/run.py --host 0.0.0.0 --port 6969",
+  "test": null,
+  "port": 6969,
+  "open": "/ui",
+  "env_required": [
+   "PYTHONPATH",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Amm1rr/WebAI-to-API",
+  "commit": "971f4cca753a3c0b517f9f538cf7da5e584ba267",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "de29b9a1b13e512c470b678653c4060302c4e6ab848057ec821c7ed67f1ced2a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Mohammad",
+  "stars": 1426,
+  "last_upstream_commit": "2026-11-01",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: PyPI/certifi GHSA-6q48-6c7w-9gw2, PyPI/orjson GHSA-x24x-6cph-g679"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete API server with a web dashboard that starts without a Google account, which only chat requests need.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PYTHONPATH",
+    "value": "src"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp config.conf.example config.conf",
+   "cp .env.example .env",
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt",
+   ".venv/bin/pip install \"pytest<9\" \"pytest-asyncio<0.27\" pytest-mock pytest-timeout"
+  ],
+  "build": null,
+  "run": ".venv/bin/python src/run.py --host 0.0.0.0 --port 6969",
+  "test": ".venv/bin/python -m pytest -q",
+  "example": null,
+  "port": 6969,
+  "open": "/ui",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:6969",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:6969/ui",
+  "title": "Dashboard - WebAI-to-API",
+  "elements": 14
+ },
+ "page_text": "WebAI-to-API\nOverview\nStatus\nAuth\nModels\nAPIs\nPlayground\nConversations\n\nDASHBOARD\n\nRuntime Overview\nStatus\nRuntime health, browser generation, and provider sessions.\nAuth\nCached provider authentication state and login status.\nModels\nRegistered provider model discovery.\nAPIs\nDiscovery and catalog of available API endpoints and feature support.\nPlayground\nSend a prompt through the OpenAI-compatible chat API.\nConversations\nBrowse local Gemini WebAPI conversation snapshots.",
+ "attempts": 2,
+ "usage": {
+  "input": 43538,
+  "output": 2510,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11217
+ }
+}

@@ -1,0 +1,70 @@
+schema_version: 1
+id: herobot-id--herobot
+name: Herobot
+description: Lets businesses build AI bots that answer WhatsApp customers using their own text knowledge.
+category: chatbot-rag
+keywords: [chatbot, whatsapp, auto reply, customer service, support, ai assistant]
+stack: [laravel, php, vuejs, mariadb, nodejs]
+app_type: web
+features:
+  - text: AI replies to incoming WhatsApp messages
+    evidence: [app/Services/AIResponseService.php]
+  - text: Links WhatsApp numbers by QR code
+    evidence: [whatsapp-server/src/services/whatsapp.service.js]
+  - text: Answers using pasted text knowledge
+    evidence: [app/Services/KnowledgeService.php]
+  - text: Bots call user-defined HTTP APIs
+    evidence: [app/Services/Tools/HttpTool.php]
+  - text: Browser test chat for a bot
+    evidence: [app/Http/Controllers/BotController.php]
+  - text: Teams with member invitations
+    evidence: [app/Actions/Jetstream/InviteTeamMember.php]
+  - text: Xendit credit top-ups in cloud edition
+    evidence: [app/Http/Controllers/BillingController.php]
+not_included: ['Instagram, Messenger or TikTok channels', Inbox for staff to take over chats, PDF or file upload as knowledge]
+good_for: A self-hosted WhatsApp support bot for a small business
+not_for: Teams needing live agents or the official WhatsApp API
+data_model: [User, Team, Bot, Channel, Knowledge, Tool, ChatHistory]
+auth: [email-password]
+external_services: [OpenAI or Gemini API, WhatsApp account]
+backing_services: [mariadb]
+ui_languages: [en]
+size: {files: 315, loc: 21899, tokens: 335494}
+requires: [php 8.4, composer, php extensions in composer.json, node 22]
+setup: [cp .env.example .env, composer install --no-interaction, 'php artisan key:generate', npm ci, php artisan migrate --seed --force]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /login
+env_required: [DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD, OPENAI_API_KEY, GEMINI_API_KEY]
+config_files: []
+structure:
+  - {path: app/Services, role: 'AI replies, knowledge, tools, payments'}
+  - {path: app/Http/Controllers, role: Web and WhatsApp request handling}
+  - {path: app/Models, role: Database models}
+  - {path: resources/js/Pages, role: Vue pages}
+  - {path: whatsapp-server, role: Node service that connects to WhatsApp}
+  - {path: routes, role: Web and API routes}
+  - {path: database/migrations, role: Database schema}
+customize:
+  - {what: 'AI provider, models and keys (copy to .env)', where: ".env.example"}
+  - {what: AI models offered for bots, where: config/ai-models.php}
+  - {what: How the system prompt is built, where: app/Services/Traits/AIServiceHelperTrait.php}
+  - {what: Add new tool types, where: app/Services/ToolService.php}
+  - {what: Payment currency (IDR), where: app/Services/XenditService.php}
+  - {what: Landing page headline, where: resources/js/Components/HeroSection.vue}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', Top-up failure URL lets a signed-in user fail another team's payment, "4 dependencies have critical vulnerabilities", 'Uses Baileys, an unofficial WhatsApp library', Seeder adds user@example.com / password]
+source: https://github.com/herobot-id/herobot
+commit: "626cea484d373ea9af5ed32d3b78aadcbd7355d9"
+main_language: php
+license: BSD-3-Clause
+license_files:
+  - {path: LICENSE, sha256: "8ec708fa65cfb0f68845b3a439d55dae45a710d80bb316c6866b4865bde7eb8a"}
+copyright: Copyright (c) 2025, Herobot (https://herobot.id)
+stars: 83
+last_upstream_commit: "2025-10-19"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 6, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

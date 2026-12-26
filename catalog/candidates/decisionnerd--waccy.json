@@ -1,0 +1,89 @@
+{
+ "category": "accounting",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "decisionnerd--waccy",
+  "backing_services": [],
+  "size": {
+   "files": 78,
+   "loc": 8219,
+   "tokens": 130957
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch"
+  ],
+  "build": "cargo build --release --bin waccy --bin waccy-mcp",
+  "run": "./target/release/waccy --help",
+  "test": "cargo test",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/DecisionNerd/waccy",
+  "commit": "19e8164caac8184385782b8f5b7ea4258b769ff8",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "154886d0f96a06396a5b6aec29cb685c905d73ab53d09132b784e625ded2aa1d"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 David Spencer",
+  "stars": 25,
+  "last_upstream_commit": "2026-05-30",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/certifi GHSA-6q48-6c7w-9gw2, PyPI/pyjwt GHSA-ffc3-869f-jxw9"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete financial modelling command line tool that builds and starts locally; only extraction from QuickBooks or EDGAR needs an account or network.",
+  "category": "accounting",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch"
+  ],
+  "build": "cargo build --release --bin waccy --bin waccy-mcp",
+  "run": "./target/release/waccy --help",
+  "test": "cargo test",
+  "example": "./target/release/waccy status",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Intelligent financial modelling for small businesses\n\nUsage: waccy [OPTIONS] <COMMAND>\n\nCommands:\n  extract      Extract financial data from a source (quickbooks, edgar)\n  model        Build a three-statement financial model from extracted data\n  status       Show dataset status\n  query        Execute arbitrary SQL against the financial dataset\n  completions  Generate shell completions\n  help         Print this message or the help of the given subcommand(s)\n\nOptions:\n      --format <FORMAT>  Output format: table, json, csv [default: table]\n  -q, --quiet            Suppress progress indicators\n  -h, --help             Print help\n  -V, --version          Print version\n",
+  "example_output": "No dataset found. Run `waccy extract <source>` first.\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 18345,
+  "output": 1170,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04839
+ }
+}

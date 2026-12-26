@@ -1,0 +1,107 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "projectdiscovery--cloudlist",
+  "backing_services": [],
+  "size": {
+   "files": 160,
+   "loc": 25262,
+   "tokens": 333739
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o cloudlist cmd/cloudlist/main.go",
+  "run": "./cloudlist -h",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "example-provider-config.yaml",
+    "purpose": "Provider configuration that lists assets from a local Terraform state file"
+   },
+   {
+    "path": "example.tfstate",
+    "purpose": "Sample Terraform state with documentation IP addresses"
+   }
+  ],
+  "source": "https://github.com/projectdiscovery/cloudlist",
+  "commit": "eb0aa17abc5d68de0a8f334c1e31e3ee90359e77",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "cbcdaab87df3175107aa28915bd253cebdd618a49c9ac5d6c669c0b1cbebcacb"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 ProjectDiscovery, Inc.",
+  "stars": 1065,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Cloudlist is a complete command line tool that starts without cloud accounts and can read a local Terraform state file, while the cloud providers need credentials.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "example-provider-config.yaml",
+    "content": "- provider: terraform\n  id: example\n  tf_state_file: example.tfstate\n",
+    "purpose": "Provider configuration that lists assets from a local Terraform state file"
+   },
+   {
+    "path": "example.tfstate",
+    "content": "{\n  \"version\": 4,\n  \"terraform_version\": \"1.5.0\",\n  \"serial\": 1,\n  \"lineage\": \"test\",\n  \"outputs\": {},\n  \"resources\": [\n    {\n      \"mode\": \"managed\",\n      \"type\": \"aws_instance\",\n      \"name\": \"web\",\n      \"provider\": \"provider[\\\"registry.terraform.io/hashicorp/aws\\\"]\",\n      \"instances\": [\n        {\n          \"schema_version\": 1,\n          \"attributes\": {\n            \"id\": \"i-test\",\n            \"public_ip\": \"203.0.113.10\",\n            \"private_ip\": \"10.0.0.10\",\n            \"public_dns\": \"web.example.com\"\n          }\n        }\n      ]\n    }\n  ]\n}\n",
+    "purpose": "Sample Terraform state with documentation IP addresses"
+   }
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o cloudlist cmd/cloudlist/main.go",
+  "run": "./cloudlist -h",
+  "test": "go test ./...",
+  "example": "./cloudlist -pc example-provider-config.yaml -duc",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Cloudlist is a tool for listing Assets from multiple cloud providers.\n\nUsage:\n  ./cloudlist [flags]\n\nFlags:\nCONFIGURATION:\n   -config string                cloudlist flag config file (default \"/work/home/.config/cloudlist/config.yaml\")\n   -pc, -provider-config string  provider config file (default \"/work/home/.config/cloudlist/provider-config.yaml\")\n   -ad, -auto-discovery          discover providers from environment credentials (aws, gcp, azure, kubernetes) instead of the provider config\n\nFILTERS:\n   -p, -provider string[]          display results for given providers (comma-separated) (default custom,r1c,arvancloud,aws,linode,namecheap,terraform,consul,do,digitalocean,gcp,heroku,nomad,vercel,dnssimple,cloudflare,fastly,hetzner,openstack,scw,scaleway,azure,alibaba,ovh,kubernetes)\n   -id string[]                    display results for given ids (comma-separated)\n   -host                           display only hostnames in results\n   -ip                             display only ips in results\n   -extended-metadata              enable extended metadata for providers\n   -s, -service string[]           query and display results from given service (comma-separated) (default gke,ecs,compute,ec2,eks,functions,route53,loadbalancer,vm,eip,containerapps,instance,lambda,apigatewayv2,lke,droplet,nomad,slb,containerinstances,dns,apigateway,cloudfront,domain,cloud-function,function,cdn,applicationgateway,appservice,postgresql,sql,s3,redis,mysql,rds,ip,deployments,domains,floatingip,ack,alb,lightsail,app,trafficmanager,apimanagement,servicefabric,service,elasticache,fastly,storage,frontdoor,kubernetes,cloud-run,primaryip,ingress,custom,kapsule,nodebalancer,reservedip,elb,aks,staticwebapps,cosmosdb,consul,flexibleip,lb,container,publicip)\n   -es, -exclude-service string[]  services to skip for a provider (comma-separated)\n   -ep, -exclude-private           exclude private ips in cli output\n\nUPDATE:\n   -up, -update                 update cloudlist to latest version\n   -duc, -disable-update-check  disable automatic cloudlist update check\n\nOUTPUT:\n   -o, -output string  output file to write results\n   -json               write output in json format\n   -version            display version of cloudlist\n   -v                  display verbose output\n   -silent             display only results in output\n\n",
+  "example_output": "\n  _______             _____     __ \n / ___/ /__  __ _____/ / (_)__ / /_\n/ /__/ / _ \\/ // / _  / / (_-</ __/\n\\___/_/\\___/\\_,_/\\_,_/_/_/___/\\__/ \n\n\t\tprojectdiscovery.io\n\n[INF] Listing assets from provider: terraform services: instance id: example\n203.0.113.10\n10.0.0.10\n[INF] Found 2 IP Addresses for terraform (example)\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 14673,
+  "output": 1748,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04683
+ }
+}

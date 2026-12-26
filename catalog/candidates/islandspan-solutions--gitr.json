@@ -1,0 +1,118 @@
+{
+ "category": "developer-tool",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "islandspan-solutions--gitr",
+  "backing_services": [],
+  "size": {
+   "files": 5,
+   "loc": 2211,
+   "tokens": 39065
+  },
+  "requires": [
+   "rust 1",
+   "apt libegl1 libfontconfig1-dev libgl1",
+   "apt libgl1-mesa-dri libgtk-3-dev",
+   "apt libssl-dev libx11-xcb1",
+   "apt libxcb-render0-dev libxcb-shape0-dev",
+   "apt libxcb-xfixes0-dev libxcursor1",
+   "apt libxi6 libxkbcommon-dev",
+   "apt libxkbcommon-x11-0 libxrandr2"
+  ],
+  "setup": [
+   "git init",
+   "git add -A",
+   "git -c user.name=test -c user.email=test@example.com commit -m \"Initial commit\"",
+   "cargo fetch"
+  ],
+  "build": "cargo build --release",
+  "run": "cargo run --release && sleep infinity",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/islandspan-solutions/gitr",
+  "commit": "f5f56b6edc478a084a51f063200b2de5e7a4d65a",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1e04f95c77a24c83f64db09ff0ceec2cfe2eada73bd65bf5f205df013c79d99c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Samishka",
+  "stars": 23,
+  "last_upstream_commit": "2026-09-22",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "gitr is a complete local git graph viewer needing no account or special hardware; it likely detaches its window into a background process (inferred from the silent exit code 0, as the source was not shown), so the run command stays alive.",
+  "category": "developer-tool",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "rust:1-bookworm",
+  "packages": [
+   "libgtk-3-dev",
+   "libssl-dev",
+   "pkg-config",
+   "libxcb-render0-dev",
+   "libxcb-shape0-dev",
+   "libxcb-xfixes0-dev",
+   "libxkbcommon-dev",
+   "libxkbcommon-x11-0",
+   "libfontconfig1-dev",
+   "libgl1",
+   "libegl1",
+   "libgl1-mesa-dri",
+   "libx11-xcb1",
+   "libxcursor1",
+   "libxrandr2",
+   "libxi6"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "git init",
+   "git add -A",
+   "git -c user.name=test -c user.email=test@example.com commit -m \"Initial commit\"",
+   "cargo fetch"
+  ],
+  "build": "cargo build --release",
+  "run": "cargo run --release && sleep infinity",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"gitr\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 19353,
+  "output": 2744,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06614
+ }
+}

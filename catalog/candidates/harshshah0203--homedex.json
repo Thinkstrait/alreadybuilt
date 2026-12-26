@@ -1,0 +1,117 @@
+{
+ "category": "asset-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "harshshah0203--homedex",
+  "backing_services": [],
+  "size": {
+   "files": 187,
+   "loc": 30793,
+   "tokens": 477673
+  },
+  "requires": [
+   "go 1.23"
+  ],
+  "setup": [
+   "go mod download",
+   "go run ./demo/seed --data-dir data --reset"
+  ],
+  "build": "go build -o homedex ./cmd/homedex",
+  "run": "./homedex",
+  "test": "go test ./...",
+  "port": 7377,
+  "open": "/",
+  "env_required": [
+   "HOMEDEX_DATA_DIR",
+   "HOMEDEX_LISTEN",
+   "HOMEDEX_NO_AUTH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/HarshShah0203/homedex",
+  "commit": "9e537da1835f8d490e653dc6c7933d3dae5659ad",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5c4e0ba204b6099ac499d3498734092bfff366b86f859b6b7d272610253ee186"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Harsh Shah",
+  "stars": 79,
+  "last_upstream_commit": "2026-09-27",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 7,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc, Go/golang.org/x/crypto GHSA-jppx-rxg9-jmrx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Homedex is a complete self-hosted inventory web app that starts with SQLite, and Docker or other sources are only needed for discovery.",
+  "category": "asset-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.23-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "HOMEDEX_DATA_DIR",
+    "value": "data"
+   },
+   {
+    "name": "HOMEDEX_LISTEN",
+    "value": ":7377"
+   },
+   {
+    "name": "HOMEDEX_NO_AUTH",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "go run ./demo/seed --data-dir data --reset"
+  ],
+  "build": "go build -o homedex ./cmd/homedex",
+  "run": "./homedex",
+  "test": "go test ./...",
+  "example": null,
+  "port": 7377,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:7377",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:7377/",
+  "title": "Homedex · What runs where",
+  "elements": 20
+ },
+ "page_text": "homedex\nIndex\nRoutes\nPorts\nChanges\nExpiry\nCopy my lab\nSources\nSearch records\n⌘ K\nScanned just now\nServices\n12 records · 3 hosts\nView hosts\nCopy my lab\n1\nunresolved route\nold.lab.example\n4\nexpiring soon\nnext -149d\n46\nunreviewed changes\n7\npublished ports\n16 total\n12 VISIBLE · 12 TOTAL\nSERVICE\nIMAGE\nROUTE\nHOST\nPORTS\nSEEN\ngrafana\nobservability · SRV-011\ngrafana/grafana:12.0.2\nmetrics.lab.example\ncore-01\n3000/tcp\njust now\nhome-assistant\nautomation · SRV-010\nghcr.io/home-assistant/home-assistant:2026.7.1\nhome.lab.example\ncore-01\n8123 → 8123/tcp\njust now\npihole\nnetwork · SRV-009\npihole/pihole:2026.05\n—\ncore-01\n53 → 53/tcp+1\njust now\nuptime-kuma\nobservability · SRV-012\nlouislam/uptime-kuma:1.23.16\n—\ncore-01\n3001/tcp\njust now\nauthelia\nidentity · SRV-002\nauthelia/authelia:4.39.4\nauth.lab.example\ngateway\n9091/tcp\njust now\ntraefik\nproxy · SRV-001\ntraefik:v3.4.1\n—\ngateway\n80 → 80/tcp+2\njust now\nvaultwarden\nidentity · SRV-003\nvaultwarden/server:1.34.1\nvault.lab.example\ngateway\n80/tcp\njust now\ngitea\n",
+ "attempts": 1,
+ "usage": {
+  "input": 25487,
+  "output": 1178,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06275
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "category": "hr-recruiting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "anuragtimilsina--deutsch-cv-tailor",
+  "backing_services": [],
+  "size": {
+   "files": 69,
+   "loc": 17700,
+   "tokens": 240954
+  },
+  "requires": [
+   "python 3.12",
+   "node 22",
+   "apt texlive-fonts-recommended",
+   "apt texlive-lang-german",
+   "apt texlive-latex-extra",
+   "apt texlive-latex-recommended",
+   "apt texlive-xetex"
+  ],
+  "setup": [
+   "pip install -r requirements.txt",
+   "cd frontend && npm ci",
+   "cp backend/.env.example backend/.env"
+  ],
+  "build": "cd frontend && npm run build",
+  "run": "python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/AnuragTimilsina/deutsch-cv-tailor",
+  "commit": "da97ffbeecb15b84cfb8d9414892d6825dad3b3d",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4472ae7c795ce0dcb593ba422c30df5c2e7dbc0e62208ce60a2460c4dd35e811"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Anurag Timilsina",
+  "stars": 26,
+  "last_upstream_commit": "2026-12-09",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete CV tailoring web app (FastAPI and React) that starts without any API key; only the AI features need a provider.",
+  "category": "hr-recruiting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "texlive-xetex",
+   "texlive-latex-recommended",
+   "texlive-latex-extra",
+   "texlive-fonts-recommended",
+   "texlive-lang-german"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt",
+   "cd frontend && npm ci",
+   "cp backend/.env.example backend/.env"
+  ],
+  "build": "cd frontend && npm run build",
+  "run": "python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000",
+  "test": "cd backend && python -m pytest app/tests/",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Deutsch CV Tailor — AI German & English ATS LaTeX CV Studio",
+  "elements": 59
+ },
+ "page_text": "Deutsch CV Tailor\nAI German & English ATS Studio\nNew Application\nHISTORY (0)\n\nYour tailored applications will appear here.\n\nLaTeX: xelatex\nGemini: Set API Key\nAI Provider & Keys\n1\nMaster & Side CVs\n2\nJob & Language\n3\nGap Q&A\n4\nCV & ATS\nDiagnostics Log\n1. Master CV Extraction Workbench\nDrop any PDF or .tex file — Gemini extracts it into editable structured cards.\nUpload Photo\nSave Master CV\nWhat is a Master CV? Your complete source of truth (all roles, degrees, projects, publications, and skills). For every job you paste, Deutsch CV Tailor selects and adapts only the most relevant verified facts from here — never inventing experience.\nDrop your Master CV here, or click to browse\nSupports every PDF (text, multi-column, Canva, scanned) as well as .tex, .md, and .txt up to 15 MB\nChoose PDF or .tex File\n0 Experience\n0 Education\n0 Projects\n0 Publications\n0 Skill Groups\n0 Hobbies\nExtracted Cards\nContact & Notes\nJSON Schema\nFull Name\nHeadline\nEmail\nLocation\nPhone\nGitHub\nLinkedIn\nWebsite / Port",
+ "attempts": 2,
+ "usage": {
+  "input": 31706,
+  "output": 2416,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08757
+ }
+}

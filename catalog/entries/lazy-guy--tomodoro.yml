@@ -1,0 +1,77 @@
+schema_version: 1
+id: lazy-guy--tomodoro
+name: Tomodoro
+description: Pomodoro focus timer in the browser with tasks and time statistics for individuals.
+category: time-tracking
+keywords: [pomodoro, focus timer, study, productivity, countdown, time tracker, white noise, work breaks]
+stack: [javascript, html, css]
+app_type: web
+features:
+  - text: Focus, short and long break timer with adjustable lengths and rounds
+    evidence: [index.js]
+  - text: Pause, reset, skip and optional auto-start of the next round
+    evidence: [index.js]
+  - text: Browser notifications between rounds, with silent and off options
+    evidence: [index.js]
+  - text: White noise during focus rounds with a volume slider
+    evidence: [index.js]
+  - text: Add and delete tasks and log focus time to the selected one
+    evidence: [index.js]
+  - text: Statistics by task and period with pie and bar charts and deletable records
+    evidence: [index.js]
+  - text: Backup and restore of focus records as a JSON file
+    evidence: [index.js]
+  - text: Four themes with selectable accent colors
+    evidence: [index.js]
+  - text: Floating Picture-in-Picture timer
+    evidence: [index.js]
+  - text: Service worker cache for offline use
+    evidence: [sw.js]
+not_included: [User accounts, Sync between devices, Renaming or completing tasks, Manual time entry, CSV export]
+good_for: A personal Pomodoro timer with per-task focus statistics, hosted as static files.
+not_for: Teams or client billing, since data stays in one browser and there is no server.
+data_model: [records, tasks, config]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 5, loc: 3333, tokens: 33890}
+requires: [python 3.12]
+setup: []
+build: null
+run: python -m http.server 8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Markup for timer, settings, statistics, tasks and welcome screen'}
+  - {path: index.js, role: 'Timer, tasks, storage, statistics, themes, sound and PIP logic'}
+  - {path: index.css, role: Layout and styling}
+  - {path: worker.js, role: Web worker that counts the seconds}
+  - {path: sw.js, role: Service worker that caches files for offline use}
+  - {path: site.webmanifest, role: Manifest for installing the app}
+  - {path: icons, role: App icons and favicon}
+customize:
+  - {what: Default durations and rounds between long breaks, where: index.js}
+  - {what: Themes and accent colors, where: index.js}
+  - {what: 'Welcome screen, About text, GitHub and donation links', where: index.html}
+  - {what: Layout and fonts, where: index.css}
+  - {what: Installed app name and colors, where: site.webmanifest}
+  - {what: App icons, where: icons}
+  - {what: List of files cached for offline use, where: sw.js}
+known_issues: [Restoring a backup that contains an already stored record adds no records and shows no success or error message, Backup leaves out settings and tasks without records, 'The summary labels the first 6-hour period as 00:00 - 00:06']
+source: https://github.com/lazy-guy/tomodoro
+commit: "17a5091ae123a4ded92519c6c30e11fe4fb618c7"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "8de3d684dbcc92cc1e5e402549675453eeac99ac9a0283cabd314d95846c0ad0"}
+copyright: Copyright (c) 2022 lazy-guy
+stars: 308
+last_upstream_commit: "2026-04-13"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

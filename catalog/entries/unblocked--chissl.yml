@@ -1,0 +1,73 @@
+schema_version: 1
+id: unblocked--chissl
+name: chiSSL
+description: Self-hosted HTTPS reverse tunnel server and client for developers.
+category: developer-tool
+keywords: [tunnel, expose localhost, webhook testing, mock api, port forwarding]
+stack: [go, sqlite, postgresql, javascript]
+app_type: web
+features:
+  - text: Reverse tunnels from a client to server ports
+    evidence: [server/server_handler.go, client/client.go]
+  - text: Live capture of tunnel traffic
+    evidence: [server/capture/capture.go]
+  - text: Mock and proxy HTTP listeners
+    evidence: [server/listener_manager.go]
+  - text: Multicast of one request to several clients
+    evidence: [server/multicast_manager.go]
+  - text: AI-generated mock APIs (OpenAI, Claude)
+    evidence: [server/server_api_ai.go]
+  - text: Users, admin role and API tokens
+    evidence: [server/server_api_user.go]
+  - text: Sends security events to Slack or JSON webhooks
+    evidence: [server/server.go]
+  - text: Optional Auth0 integration
+    evidence: [share/auth/auth0.go, server/server.go]
+not_included: [UDP tunnels, Subdomain URL per tunnel, Two-factor sign-in]
+good_for: Developers who run their own server to expose and inspect local services
+not_for: People wanting a hosted tunnel service or UDP forwarding
+data_model: [User, Tunnel, Listener, MulticastTunnel, PortReservation, UserToken, SSOConfig, AIProvider]
+auth: [email-password, api-key, sso]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 120, loc: 27952, tokens: 392180}
+requires: [go 1.27]
+setup: [go mod download]
+build: go build -tags server -o chissl .
+run: "./chissl server --port 8080 --auth admin:admin123 --dashboard"
+test: null
+port: 8080
+open: /dashboard
+env_required: [CGO_ENABLED]
+config_files: []
+structure:
+  - {path: main.go, role: Command entry point and client options}
+  - {path: main_server_enabled.go, role: 'Server command and flags, built with the server tag'}
+  - {path: client, role: Tunnel client and YAML profile}
+  - {path: server, role: 'HTTP server, API, listeners and multicast'}
+  - {path: server/dashboard, role: Web dashboard templates and scripts}
+  - {path: server/capture, role: Traffic capture}
+  - {path: share/tunnel, role: Tunnel transport}
+  - {path: share/database, role: Storage and migrations}
+  - {path: share/auth, role: Auth0 and SCIM sign-in}
+customize:
+  - {what: Logo images, where: server/dashboard/static/images}
+  - {what: API routes, where: server/server_handler.go}
+  - {what: 'Fallback login backoff, IP limit and session values', where: server/server.go}
+  - {what: Database schema, where: share/database/migrations.go}
+  - {what: Server flags and default port, where: main_server_enabled.go}
+known_issues: ['Server build needs -tags server, and CGO for SQLite', Dashboard loads scripts and styles from public CDNs, 'Saved security settings are read at startup before the database is opened, so they are not applied', 'Without TLS, saved listeners are not restarted after a server restart', AI mocks need an OpenAI or Anthropic API key]
+source: https://github.com/unblocked/chissl
+commit: dc7eb025752d85de82a611672bb061b8fe21948b
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1edfe3540212ff667e460e212b31178e405139fdff18d643bdd49b05623ac3ac"}
+copyright: Copyright (c) 2020 Jaime Pillora
+stars: 198
+last_upstream_commit: "2026-12-11"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

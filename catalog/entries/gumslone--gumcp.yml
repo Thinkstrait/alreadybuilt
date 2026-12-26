@@ -1,0 +1,81 @@
+schema_version: 1
+id: gumslone--gumcp
+name: GumCP
+description: Web control panel for monitoring and managing a Raspberry Pi from a browser.
+category: admin-panel
+keywords: [raspberry pi, server monitoring, control panel, dashboard, gpio, homelab, home automation]
+stack: [php, javascript, bash, bootstrap]
+app_type: web
+features:
+  - text: Dashboard of CPU, memory, temperature, disk
+    evidence: [index.php]
+  - text: Widgets fed by scripts, URLs or JSON files
+    evidence: [include/widgets.php]
+  - text: Start/stop services, view processes
+    evidence: [services.php, processes.php]
+  - text: View and toggle GPIO pins
+    evidence: [gpio.php]
+  - text: Command buttons with optional HTTP API
+    evidence: [buttons.php, api.php]
+  - text: Run shell commands over SSH
+    evidence: [actions.php]
+  - text: Edit and run shell or Python scripts
+    evidence: [scripts.php]
+  - text: E-paper display layout designer
+    evidence: [epaper.php]
+  - text: Pages are gated by a login check
+    evidence: [include/init.php, include/auth.php]
+  - text: Download config, buttons and scripts as a JSON backup and restore it
+    evidence: [backup.php]
+not_included: [Managing several machines from one panel, Interactive web terminal, Email alerts]
+good_for: One Raspberry Pi in a homelab or home automation setup
+not_for: Server fleets, teams needing roles, or public internet exposure
+data_model: [buttons, widgets, tehybugs, tehybug_data]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, de, uk, es, fr]
+size: {files: 104, loc: 34667, tokens: 485140}
+requires: [php 8.3, composer, 'php extensions ssh2, zip']
+setup: [cp include/config.example.php include/config.php, mkdir -p buttons command_logs]
+build: null
+run: php -S 0.0.0.0:8080
+test: bash scripts/selftest.sh
+port: 8080
+open: /login.php
+env_required: []
+config_files: []
+structure:
+  - {path: index.php, role: Dashboard page}
+  - {path: ajax.php, role: Handler for the pages' background actions}
+  - {path: include/init.php, role: 'Shared startup: loads config, sets CSRF token, runs the access check'}
+  - {path: include/auth.php, role: Login processing and access check functions}
+  - {path: include/ssh.php, role: Helper that runs commands over SSH}
+  - {path: api.php, role: Button API authenticated by per-button key}
+  - {path: static/js/gumcp.js, role: Front-end logic}
+  - {path: include/lang, role: Interface translations}
+  - {path: scripts, role: 'Alert and e-paper runners, script examples, tests'}
+  - {path: modules/tehybug, role: Optional sensor module with SQLite storage}
+  - {path: deploy/gumcp-apache.conf, role: Apache config the installer enables to keep runtime data unserved}
+customize:
+  - {what: SSH_USER and SSH_PASS (in copy named config.php), where: include/config.example.php}
+  - {what: $gumcp_modules page switches (in copy config.php), where: include/config.example.php}
+  - {what: English translation strings, where: include/lang/en.php}
+  - {what: Page header markup, where: include/header.php}
+  - {what: Colors and styling, where: static/css/style.css}
+  - {what: Example scripts offered in the editor, where: scripts/examples}
+  - {what: Packages and install directory used by the installer, where: installer.sh}
+known_issues: [Default password is published and shown on login page, 'SSH_PASS in config.php must be the SSH account''s real password, or commands fail', Icon font files are under OFL-1.1]
+source: https://github.com/gumslone/GumCP
+commit: a057678a7e11fc8eecaaefee423ff1715987d614
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: aaa7119f56959c430a5d3265662120f0ba0dd8ce29a2f7a0f045a05957615323}
+copyright: Copyright (c) 2016-2026 gumslone
+stars: 173
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

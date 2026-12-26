@@ -1,0 +1,73 @@
+schema_version: 1
+id: sboehler--knut
+name: knut
+description: Command-line double-entry accounting on plain-text journals, for personal finances and investments.
+category: personal-finance
+keywords: [bookkeeping, accounting, ledger, net worth, investments, bank import]
+stack: [go, cobra]
+app_type: cli
+features:
+  - text: Balance reports by period, with filters, account grouping and CSV output
+    evidence: [cmd/commands/balance.go]
+  - text: Values holdings in a chosen currency or security from price entries
+    evidence: [lib/journal/process.go]
+  - text: Checks that accounts are open and balance assertions hold
+    evidence: [lib/journal/check/check.go]
+  - text: Spreads income and expenses over time (accruals)
+    evidence: [lib/model/transaction/transaction.go]
+  - text: Imports statement files, e.g. Revolut, Wise, Interactive Brokers
+    evidence: [cmd/importer/wise/wise.go]
+  - text: Fetches prices from Yahoo Finance
+    evidence: [cmd/commands/fetch.go]
+  - text: Guesses TBD accounts from past transactions
+    evidence: [cmd/commands/infer.go]
+  - text: Converts journals to beancount format
+    evidence: [cmd/commands/transcode.go]
+not_included: [Graphical or web interface, Budgets, Direct bank connections]
+good_for: People who keep personal books and investments in text files and work in a terminal.
+not_for: Users who want a graphical app or multi-user business accounting.
+data_model: [Transaction, Posting, Account, Commodity, Price]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 101, loc: 13676, tokens: 138779}
+requires: [go 1.21]
+setup: [go mod download]
+build: go build -o knut .
+run: "./knut --help"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: Entry point; enables the importers}
+  - {path: cmd/commands, role: CLI commands}
+  - {path: cmd/importer, role: 'Statement importers, one folder per source'}
+  - {path: lib/journal, role: 'Journal building, processing, checks and printing'}
+  - {path: lib/model, role: 'Accounts, commodities, prices and transactions'}
+  - {path: lib/syntax, role: 'Journal parser, formatter and account guessing'}
+  - {path: lib/reports, role: 'Balance, register and weight reports'}
+  - {path: lib/quotes/yahoo2, role: Yahoo Finance price client}
+customize:
+  - {what: 'Program name, description and command list', where: cmd/root.go}
+  - {what: Enable a new or removed importer, where: main.go}
+  - {what: Price source, where: lib/quotes/yahoo2/yahoo2.go}
+  - {what: Symbols to fetch (example config), where: doc/prices.yaml}
+  - {what: Journal file syntax parsing, where: lib/syntax/parser/parser.go}
+  - {what: Table and CSV output, where: lib/common/table}
+known_issues: [README marks the project deprecated in favor of a successor, Price fetch needs internet and can crash on an empty Yahoo result]
+source: https://github.com/sboehler/knut
+commit: "62e516d3e46b6a4b4ea9a78229b4c6c620b14ffa"
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: null
+stars: 59
+last_upstream_commit: "2026-09-27"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

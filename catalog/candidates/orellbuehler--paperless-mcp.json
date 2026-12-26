@@ -1,0 +1,98 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "orellbuehler--paperless-mcp",
+  "backing_services": [],
+  "size": {
+   "files": 81,
+   "loc": 24703,
+   "tokens": 333097
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "cargo run --release --locked",
+  "test": "cargo test --locked",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PAPERLESS_URL",
+   "PAPERLESS_TOKEN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/OrellBuehler/paperless-mcp",
+  "commit": "3bb5dfcadfcef90d89ed9457eef71137afbe8c0d",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d2f4c41f1cce7e641780d1e3a4885dba621a45d9b94192af969c7848726db76f"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Orell Bühler",
+  "stars": 40,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server for Paperless-ngx that starts over stdio with a test URL and token; only the tool calls need a real Paperless instance.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PAPERLESS_URL",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "PAPERLESS_TOKEN",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "cargo run --release --locked",
+  "test": "cargo test --locked",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "    Finished `release` profile [optimized] target(s) in 0.14s\n\n     Running `target/release/paperless-mcp`\n\n"
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 64973,
+  "output": 4625,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1762
+ }
+}

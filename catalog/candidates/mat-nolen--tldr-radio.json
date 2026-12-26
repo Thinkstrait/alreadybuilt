@@ -1,0 +1,103 @@
+{
+ "category": "media-library",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mat-nolen--tldr-radio",
+  "backing_services": [],
+  "size": {
+   "files": 39,
+   "loc": 6244,
+   "tokens": 114561
+  },
+  "requires": [
+   "python 3.13"
+  ],
+  "setup": [
+   "pip install -r requirements-dev.txt"
+  ],
+  "build": null,
+  "run": "python -m uvicorn app.main:app --host 0.0.0.0 --port 7777",
+  "test": "python -m pytest",
+  "port": 7777,
+  "open": "/",
+  "env_required": [
+   "DATA_DIR"
+  ],
+  "config_files": [],
+  "source": "https://github.com/mat-nolen/tldr-radio",
+  "commit": "bd9163de236a15c5acaaded1b631f23e6d94530b",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f348d22caf9b0b4728d096e5b2978216c962aeffc9b639a1d1d84f8be1dc8cc0"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Mat Nolen",
+  "stars": 115,
+  "last_upstream_commit": "2026-08-29",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete web app that turns newsletters into podcasts; its UI starts on its own, and only building audio needs internet access and the separate Kokoro TTS server.",
+  "category": "media-library",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.13-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DATA_DIR",
+    "value": "data"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements-dev.txt"
+  ],
+  "build": null,
+  "run": "python -m uvicorn app.main:app --host 0.0.0.0 --port 7777",
+  "test": "python -m pytest",
+  "example": null,
+  "port": 7777,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:7777",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:7777/",
+  "title": "TLDR Radio — The Desk",
+  "elements": 12
+ },
+ "page_text": "TLDR\nRADIO\nThe Desk\nLibrary\nSettings\nDaytime\n\nLOCAL BROADCAST · LOCALHOST:7777\n\nTune in.\nHit broadcast.\n\nPick a day and the stations you want. TLDR Radio fetches the archive, writes the read, and cues up an episode per edition — no screen required.\n\nSIGNAL SOURCE\nWed · Jul 22 2026\nISSUE DATE\nTLDR TECH\nBIG TECH · SCIENCE · PROGRAMMING\nTLDR AI\nHEADLINES · DEEP DIVES · RESEARCH\nTLDR INFOSEC\nATTACKS · TACTICS · TOOLS\nBROADCAST 3 EDITIONS\none job per station\nSignal / Queue\n\nNo jobs yet — pick a date and hit Broadcast.\n\nKEYBOARD\n\nSpace play · ← → ±15s · [ ] chapter",
+ "attempts": 2,
+ "usage": {
+  "input": 31694,
+  "output": 1901,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0824
+ }
+}

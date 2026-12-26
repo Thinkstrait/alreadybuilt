@@ -1,0 +1,75 @@
+schema_version: 1
+id: avinash905--healthbooker
+name: HealthBooker
+description: Doctor appointment booking app for patients, doctors and admins.
+category: scheduling
+keywords: [doctor, appointment, booking, clinic, patient, healthcare, telehealth]
+stack: [typescript, react, express, mongodb, nodejs]
+app_type: web
+features:
+  - text: Doctor search with filters
+    evidence: [server/src/routes/public.ts]
+  - text: Slot booking that blocks double-booking
+    evidence: [server/src/models.ts]
+  - text: Reschedule, cancel, accept or decline visits
+    evidence: [server/src/routes/appointments.ts]
+  - text: Doctor weekly hours and days off
+    evidence: [server/src/routes/doctor.ts]
+  - text: Visit notes with prescription PDF
+    evidence: [client/src/components/prescription-pdf.tsx]
+  - text: Admin approval of doctors and audit log
+    evidence: [server/src/routes/admin.ts]
+  - text: Reviews and in-app notifications
+    evidence: [server/src/routes/appointments.ts]
+  - text: Symptom picker that suggests specialties
+    evidence: [shared/src/symptoms.ts]
+not_included: [Real payment processing, Email or SMS notifications, Built-in video calls (uses Jitsi links), Walk-in queue or token numbers, Multiple time zones, Interface translations]
+good_for: Booking clinic or video visits, with patient, doctor and admin roles
+not_for: Use outside Indian time without reworking time handling
+data_model: [User, Specialty, DoctorProfile, Appointment, Review, Notification, ContactMessage, AuditLog]
+auth: [oauth, other]
+external_services: [Google OAuth for real accounts]
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 137, loc: 17812, tokens: 263099}
+requires: [node 26]
+setup: [npm ci, npm run seed]
+build: null
+run: npm run dev
+test: null
+port: 5173
+open: /
+env_required: [MONGO_URI, SESSION_SECRET, MONGOMS_DISABLE_POSTINSTALL]
+config_files: []
+structure:
+  - {path: client/src/pages, role: 'Public, patient, doctor and admin screens'}
+  - {path: client/src/router.tsx, role: Page routes and role guards}
+  - {path: server/src/app.ts, role: 'Express app setup, security headers, sitemap, cron'}
+  - {path: server/src/routes, role: API endpoints by area}
+  - {path: server/src/models.ts, role: Mongoose schemas and indexes}
+  - {path: server/src/services, role: 'Booking, slot, access and cleanup logic'}
+  - {path: server/src/seed, role: Demo data and reset}
+  - {path: shared/src, role: 'Validation schemas, types, constants, time helpers'}
+  - {path: e2e, role: Playwright tests}
+customize:
+  - {what: Logo and brand mark, where: client/src/components/brand.tsx}
+  - {what: Colors and theme, where: client/src/index.css}
+  - {what: Home page content, where: client/src/pages/public/home.tsx}
+  - {what: 'About, privacy and terms text', where: client/src/pages/public/info.tsx}
+  - {what: Booking rules and shared constants, where: shared/src/constants.ts}
+  - {what: 'Database, Google and admin emails (copy to .env)', where: server/.env.example}
+  - {what: Remove or restrict demo sign-in, where: server/src/routes/auth.ts}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., 'Anyone can sign in to the seeded demo admin, doctor or patient', Times are fixed to Indian Standard Time, Needs Node 26 or newer, Rate limits are kept in memory per instance]
+source: https://github.com/Avinash905/HealthBooker
+commit: "28db02fd995692d5f62d23727cb0b8b5b11c83dd"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8d1ed0f9e0f7ef5b63f0ed40b1eae4d238ea1ad2d4198bc83ba5e844ffaae67e"}
+copyright: Copyright (c) 2023 Dunna Avinash
+stars: 143
+last_upstream_commit: "2026-12-19"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

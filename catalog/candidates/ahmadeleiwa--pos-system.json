@@ -1,0 +1,109 @@
+{
+ "category": "pos",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ahmadeleiwa--pos-system",
+  "backing_services": [],
+  "size": {
+   "files": 87,
+   "loc": 4496,
+   "tokens": 47943
+  },
+  "requires": [
+   "node 20"
+  ],
+  "setup": [
+   "npm install"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "BROWSER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/AhmadEleiwa/POS-System",
+  "commit": "b5dbf21a6d95823be2bffc7daf3880cfb6cef2ec",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9c6e6c6bed6d4af48e58d8430703de8ec8ac42d696839160ab0eb2d57cd9807a"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Ahmad Ilawa",
+  "stars": 44,
+  "last_upstream_commit": "2025-12-06",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 6,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/jsonpath GHSA-87r5-mp6g-5w5j, npm/proxy-addr GHSA-jqcg-44mw-7w3h, npm/shell-quote GHSA-w7jw-789q-3m8p"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete point-of-sale web frontend that starts and shows its login page, though data features need the separate backend repository.",
+  "category": "pos",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:20-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "BROWSER",
+    "value": "none"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm install"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": "npm test -- --watchAll=false",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/auth",
+  "title": "React App",
+  "elements": 17
+ },
+ "page_text": "LOGIN\nUsername\nPassword\nLogin",
+ "attempts": 1,
+ "usage": {
+  "input": 11437,
+  "output": 1166,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03453
+ }
+}

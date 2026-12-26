@@ -1,0 +1,80 @@
+schema_version: 1
+id: yuseferi--drawchi
+name: drawchi
+description: Excalidraw workspace that saves drawings in the browser, GitHub or Google Drive.
+category: whiteboard-diagrams
+keywords: [diagram, whiteboard, sketch, flowchart, architecture, drawing, offline]
+stack: [go, typescript, react, webassembly, excalidraw]
+app_type: web
+features:
+  - text: Excalidraw canvas with multiple drawings autosaved in the browser
+    evidence: [web/src/App.tsx]
+  - text: Tags and search over titles, tags and drawing text
+    evidence: [internal/session/search.go]
+  - text: Sync to a GitHub repo or Drive folder, with conflict choices
+    evidence: [internal/workspace/workspace.go]
+  - text: Version history with compare and restore
+    evidence: [web/src/components/HistoryDrawer.tsx]
+  - text: Optional passphrase encryption of remote drawings
+    evidence: [internal/vault/vault.go]
+  - text: Read-only share links that hold the drawing in the URL
+    evidence: [web/src/share.ts]
+  - text: Live editing rooms through an optional encrypted relay
+    evidence: [web/src/liveCollaboration.ts]
+  - text: Command-line tool with pull, push and status commands
+    evidence: [internal/cli/cli.go, internal/cli/sync.go]
+  - text: MCP server for AI agents to create and edit diagrams
+    evidence: [internal/mcpserver/server.go]
+not_included: [GitLab or Bitbucket storage, PDF export, Interface translations]
+good_for: Developers keeping diagrams next to code in GitHub
+not_for: Teams needing central user accounts and permissions
+data_model: [Session, Location, Account, Settings]
+auth: [none]
+external_services: [GitHub (optional), Google Drive (optional)]
+backing_services: []
+ui_languages: [en]
+size: {files: 133, loc: 21981, tokens: 377648}
+requires: [go 1.27, node 24]
+setup: [go mod download, npm --prefix web ci]
+build: make build
+run: npm --prefix web run preview -- --host 0.0.0.0 --port 4173
+test: go test ./...
+port: 4173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: web/src/App.tsx, role: 'Main UI state, debounced saves and actions'}
+  - {path: web/src/components, role: 'Sidebar, top bar, storage wizard, history, live room'}
+  - {path: cmd/wasm/main.go, role: Bridge that exposes the Go engine to the browser}
+  - {path: internal/workspace, role: 'Sync, conflicts, settings, history, backup'}
+  - {path: internal/session, role: 'Drawing storage, tags, search'}
+  - {path: internal/github, role: GitHub storage provider}
+  - {path: internal/gdrive, role: Google Drive storage provider}
+  - {path: internal/diagram, role: 'Diagram build from a spec, edit operations and summaries'}
+  - {path: internal/mcpserver, role: MCP server}
+  - {path: internal/cli, role: Command-line sync}
+  - {path: collaboration-relay/server.mjs, role: Node WebSocket relay for live rooms}
+customize:
+  - {what: 'Installed app name, description and theme color', where: web/vite.config.ts}
+  - {what: Page title and meta tags, where: web/index.html}
+  - {what: Colors and styling, where: web/src/style.css}
+  - {what: Welcome screen text, where: web/src/components/Welcome.tsx}
+  - {what: Sample drawing, where: web/src/sampleScene.ts}
+  - {what: Interface a new storage backend implements, where: internal/provider/provider.go}
+  - {what: appURL constant in MCP create and update replies, where: internal/mcpserver/server.go}
+  - {what: Live room size and traffic limits, where: collaboration-relay/server.mjs}
+known_issues: [Drive needs VITE_GOOGLE_ values at build, Live rooms need the separate relay and its URL at build]
+source: https://github.com/yuseferi/drawchi
+commit: "44805ec08c2096ac413fc228facaeaeacbd79667"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "116cc9759bb8bbff0c38359b275c02ba26020bb7114cb0d10b103af90a16100f"}
+copyright: Copyright (c) 2026 Yusef Mohamadi
+stars: 62
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

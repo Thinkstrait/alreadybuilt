@@ -1,0 +1,72 @@
+schema_version: 1
+id: together-100devs--together
+name: Together
+description: Shared event calendar for a Discord community, where members post events.
+category: calendar
+keywords: [events, group calendar, community, schedule, meetups, study group, club]
+stack: [javascript, react, express, mongodb]
+app_type: web
+features:
+  - text: Month view of events
+    evidence: [client/src/features/calendar/Calendar.jsx]
+  - text: Create one-time or weekly repeating events
+    evidence: [server/utilities/createEventsArray.js]
+  - text: Discord sign-in limited to one server's members
+    evidence: [server/config/passport.js]
+  - text: Authors delete events or series; moderators delete single events
+    evidence: [server/controllers/events.js]
+  - text: Author names hidden from signed-out visitors
+    evidence: [server/controllers/events.js]
+  - text: Event times shown in the viewer's local time
+    evidence: [client/src/features/modal/EventModal.jsx]
+not_included: [Editing events, RSVP or attendance, Reminders or notifications, Calendar export or sync, Week or day views, Event search or categories]
+good_for: A Discord community that wants a shared calendar of public events.
+not_for: Private or personal calendars, or groups without Discord.
+data_model: [Event, User]
+auth: [oauth]
+external_services: [Discord]
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 104, loc: 6058, tokens: 81196}
+requires: [node 22]
+setup: [npm ci, cp server/.env.example server/.env]
+build: npm run client:build
+run: npm run server:start
+test: npx jest server/test/unit
+port: 2121
+open: /
+env_required: [CYPRESS_INSTALL_BINARY, MONGOMS_DISABLE_POSTINSTALL]
+config_files: []
+structure:
+  - {path: server/app.js, role: 'Express setup, sessions, serves the built client'}
+  - {path: server/routes, role: Event API and Discord sign-in routes}
+  - {path: server/controllers/events.js, role: 'Create, list and delete events'}
+  - {path: server/models, role: 'Event and User schemas, event input validation'}
+  - {path: server/config, role: Database connection and Discord sign-in}
+  - {path: client/src/App.jsx, role: Page routes and popups}
+  - {path: client/src/features, role: 'Calendar, event form, popups, landing page parts'}
+  - {path: client/src/contexts, role: Shared React state}
+  - {path: client/src/services/dataService.js, role: API calls}
+  - {path: cypress/e2e, role: Browser tests}
+customize:
+  - {what: Allowed Discord server ID, where: server/config/passport.js}
+  - {what: 'Discord keys and database, in .env copied from this', where: server/.env.example}
+  - {what: Landing page texts and links, where: client/src/pages/LandingPage.jsx}
+  - {what: Header links to Discord thread and GitHub, where: client/src/features/calendarHeader/CalendarHeader.jsx}
+  - {what: 'Event fields, validation and latest date', where: server/models/Event.js}
+  - {what: Longest span of a repeating event, where: server/constants/constants.js}
+  - {what: How repeating events are generated, where: server/utilities/createEventsArray.js}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., /adminDashboard event list is open to anyone, Set SESSION_SECRET; the fallback is a fixed string, MOCK_USER=true in .env.example signs visitors in as a test user, Events cannot be dated past 2030-01-01, Moderators cannot delete another user's whole series, "3 packages have critical vulnerabilities"]
+source: https://github.com/Together-100Devs/Together
+commit: c1a55219add22dadfd1f7d57eaa573cdbef40da7
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ce0274031bffbbb50c90ea44781351105f6146f37035ec3668881b6376055874}
+copyright: Copyright (c) 2023 Together
+stars: 197
+last_upstream_commit: "2025-10-15"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 4, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

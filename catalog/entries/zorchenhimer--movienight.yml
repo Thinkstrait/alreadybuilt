@@ -1,0 +1,75 @@
+schema_version: 1
+id: zorchenhimer--movienight
+name: MovieNight
+description: Self-hosted server showing a live OBS stream with chat in the browser, for groups.
+category: video-streaming
+keywords: [watch party, movie night, live stream, chat, watch together, film club]
+stack: [go, javascript, rtmp, hls]
+app_type: web
+features:
+  - text: Takes an RTMP stream from OBS, checked by a stream key
+    evidence: [handlers.go]
+  - text: Live chat with a chosen name and color
+    evidence: [chatroom.go]
+  - text: Chat commands to kick, ban by IP and purge chat
+    evidence: [chatcommands.go]
+  - text: Admin password and single-use moderator passwords
+    evidence: [chatcommands.go]
+  - text: Optional PIN to enter the room
+    evidence: [handlers.go]
+  - text: Custom PNG or GIF emotes from a server folder
+    evidence: [emotes.go]
+  - text: Moderators set the playing title and info link
+    evidence: [chatcommands.go]
+  - text: Video-only and chat-only pages
+    evidence: [handlers.go, static/main.html]
+not_included: [User accounts, Video upload or on-demand library, Stream recording, Transcoding to several qualities, Multiple chat rooms, Built-in HTTPS]
+good_for: Friends or small communities watching a stream together on their own server
+not_for: Public video platforms or on-demand catalogs
+data_model: [Settings, BanInfo]
+auth: [other, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 42, loc: 7512, tokens: 88052}
+requires: [go 1.24]
+setup: [cp settings_example.json settings.json, go mod download]
+build: go build -o MovieNight
+run: "./MovieNight"
+test: go test ./...
+port: 8089
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: 'Command flags, HTTP routes, RTMP server start'}
+  - {path: handlers.go, role: 'Stream ingest, playback, PIN check, page handlers'}
+  - {path: hls.go, role: HLS segments and playlist from the live stream}
+  - {path: chatroom.go, role: 'Chat room: joins, kicks, bans, broadcast'}
+  - {path: chatclient.go, role: Message handling and rate limits}
+  - {path: chatcommands.go, role: 'Slash commands for users, moderators, admin'}
+  - {path: settings.go, role: Loads and saves settings and bans as JSON}
+  - {path: common, role: 'Chat data types, emotes, templates, logging'}
+  - {path: static, role: 'Pages, styles, browser chat and player scripts'}
+customize:
+  - {what: 'Title, ports, stream key, limits (copy to settings.json)', where: settings_example.json}
+  - {what: 'Join box, chat controls and page layout', where: static/main.html}
+  - {what: Colors and styling, where: static/css/site.css}
+  - {what: Chat commands and their permissions, where: chatcommands.go}
+  - {what: HTML and wording of chat messages and events, where: common/chatdata.go}
+  - {what: Browser video player behavior, where: static/js/video.js}
+  - {what: Room access and PIN rules, where: handlers.go}
+known_issues: [Room access mode 'request' is not implemented, PIN entry has no attempt limit, Chat socket accepts any origin, Stream key and admin password are written to the log]
+source: https://github.com/zorchenhimer/MovieNight
+commit: a9b1fbd3be3989959c3128fb0232490fd5af7fe2
+main_language: go
+license: MIT
+license_files:
+  - {path: license.md, sha256: ec824b5776ab7e6a089f654acef913a0ccd3bfc902e8a0a03c9c78778f115567}
+copyright: Copyright 2020 Zorchenhimer
+stars: 727
+last_upstream_commit: "2026-04-21"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

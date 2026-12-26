@@ -1,0 +1,68 @@
+schema_version: 1
+id: stellar-soroban--lumenraise
+name: LumenRaise
+description: Crowdfunding demo on the Stellar testnet where wallet users start campaigns and send XLM to them.
+category: petitions-fundraising
+keywords: [crowdfunding, fundraising, donations, campaigns, crypto]
+stack: [typescript, nextjs, rust, soroban]
+app_type: web
+features:
+  - text: Connect a Freighter wallet on testnet and show its XLM balance
+    evidence: [frontend/app/dashboard/page.tsx]
+  - text: Send XLM from the wallet to a campaign owner on testnet
+    evidence: [frontend/app/dashboard/page.tsx]
+  - text: Add a campaign after a signed testnet transaction; kept in page memory
+    evidence: [frontend/app/dashboard/page.tsx]
+  - text: Campaign cards with goal, amount raised and progress bar
+    evidence: [frontend/app/dashboard/page.tsx]
+  - text: Contract creates and reads campaigns with a title and goal
+    evidence: [contract/src/lib.rs]
+  - text: Contract records signed contributions without moving funds
+    evidence: [contract/src/lib.rs]
+not_included: [Frontend calls to the smart contract, Withdrawals and refunds, Campaign deadlines, Campaign descriptions and images, Contribution history, Mainnet support]
+good_for: A starting point for Stellar crowdfunding where the developer will connect the page to the contract.
+not_for: Raising real money as it is, or fundraisers whose donors pay by card or bank.
+data_model: [Campaign]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 44, loc: 3989, tokens: 56262}
+requires: [node 22]
+setup: [npm --prefix frontend ci]
+build: null
+run: npm --prefix frontend run dev
+test: null
+port: 3000
+open: /
+env_required: [NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: frontend/app/dashboard/page.tsx, role: 'Dashboard: wallet, campaign list, forms and transactions'}
+  - {path: contract/src/lib.rs, role: Soroban campaign contract and its tests}
+  - {path: frontend/app/page.tsx, role: Landing page and its sections}
+  - {path: frontend/app/layout.tsx, role: Root layout with navbar and theme provider}
+  - {path: frontend/components/layout, role: 'Navbar, theme toggle and page sections'}
+  - {path: frontend/components/ui, role: Base interface components}
+  - {path: deploy.sh, role: Builds the contract and prints deployment steps}
+customize:
+  - {what: Sample campaigns and saving through the contract, where: frontend/app/dashboard/page.tsx}
+  - {what: 'Network, Horizon address and passphrase', where: frontend/app/dashboard/page.tsx}
+  - {what: Landing headline and intro text, where: frontend/components/layout/sections/hero.tsx}
+  - {what: 'Header name, logo and menu links', where: frontend/components/layout/navbar.tsx}
+  - {what: Theme colors, where: frontend/app/globals.css}
+  - {what: Repository link, where: frontend/lib/site.ts}
+known_issues: [Dashboard starts with two hardcoded sample campaigns; Refresh or reload drops new ones, Landing page still has lorem ipsum filler text, Needs the Freighter extension and internet; wallet and Stellar scripts load from CDNs, 'deploy.sh says to set a contract address in the dashboard, but no such setting exists']
+source: https://github.com/Stellar-Soroban/lumenraise
+commit: "6184a0e3df715f4ca6dc5fda183acff77d81efdd"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "14d6d3cb64d88e9c8b5153c82762595020f92d0b379a325bf502b1bedcff1dd6"}
+copyright: Copyright (c) 2025 Stellar Crowdfunding DApp
+stars: 21
+last_upstream_commit: "2026-12-02"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

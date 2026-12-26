@@ -1,0 +1,69 @@
+schema_version: 1
+id: hugo-dz--spritefusion-sprite-normals
+name: Sprite Normals
+description: Command-line tool that makes normal maps from pixel art sprites and animations for 2D games.
+category: image-editor
+keywords: [normal map, pixel art, sprite lighting, game assets, game dev, sprite sheet]
+stack: [rust, webassembly]
+app_type: cli
+features:
+  - text: Builds normal maps from sprite silhouette and shading, keeping size and alpha
+    evidence: [src/relief.rs, src/lib.rs]
+  - text: Reads PNG, GIF and APNG; animations give color and normal atlases plus timing JSON
+    evidence: [src/media.rs, src/main.rs]
+  - text: Processes sprite sheet cells separately when a frame size is given
+    evidence: [src/lib.rs]
+  - text: Batch runs that protect input files and need --force to replace outputs
+    evidence: [src/main.rs]
+  - text: Settings for strength, detail, shape, OpenGL or DirectX and axis inversion
+    evidence: [src/main.rs, src/settings.rs]
+  - text: WebAssembly function that returns PNG bytes and frame metadata
+    evidence: [src/wasm.rs]
+not_included: [Graphical interface or web page, Hand editing of normal maps, Lighting preview, JPEG or WebP input, Specular or occlusion maps, Game engine plugins]
+good_for: Game developers who want dynamic lighting on pixel art, run by hand or in an asset pipeline.
+not_for: Artists who want a visual editor to paint or preview normal maps.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 14, loc: 1538, tokens: 20312}
+requires: [rust 1, apt imagemagick]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked
+run: "./target/release/spritefusion-sprite-normals --help"
+test: cargo test --locked
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'CLI arguments, output path checks and batch loop'}
+  - {path: src/lib.rs, role: Processing pipeline for frames and separate shapes}
+  - {path: src/relief.rs, role: Height field and normal calculation}
+  - {path: src/settings.rs, role: 'Settings, defaults and allowed ranges'}
+  - {path: src/media.rs, role: 'PNG, GIF and APNG decoding and atlas packing'}
+  - {path: src/output.rs, role: Writes PNG and JSON through temporary files}
+  - {path: src/wasm.rs, role: WebAssembly binding and its options}
+  - {path: tests, role: 'CLI, generation and media tests'}
+customize:
+  - {what: Default strengths and allowed ranges, where: src/settings.rs}
+  - {what: How relief is computed from shape and shading, where: src/relief.rs}
+  - {what: Command-line options and output file names, where: src/main.rs}
+  - {what: Options offered to browser callers, where: src/wasm.rs}
+  - {what: 'Animation decoding, frame limit and atlas layout', where: src/media.rs}
+  - {what: Maximum pixels per image, where: src/lib.rs}
+known_issues: [Inputs are capped at 64 MiB and about 4.19 million pixels; animations at 256 frames., 'WebAssembly options lack shape radius, softness, alpha threshold and axis inversion.', Animation loop counts are not exported., 'Relief is estimated, so painted highlights can show up as surface detail.']
+source: https://github.com/Hugo-Dz/spritefusion-sprite-normals
+commit: d14b06726cabab09c68a403ce2e684a52efbfe4c
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e2db8ff77f3f70e8489efc6f572b8c16f31520c4e794328231b50772abab8892}
+copyright: Copyright (c) 2026 Hugo Duprez
+stars: 916
+last_upstream_commit: "2026-10-20"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

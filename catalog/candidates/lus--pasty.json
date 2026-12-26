@@ -1,0 +1,101 @@
+{
+ "category": "snippet-pastebin",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "lus--pasty",
+  "backing_services": [],
+  "size": {
+   "files": 40,
+   "loc": 2937,
+   "tokens": 34994
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o pasty ./cmd/pasty/main.go",
+  "run": "./pasty",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/lus/pasty",
+  "commit": "5af5aa2d85b06d2e64cf563d172b338d9c7c5f8a",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "7c74c837eb3056787aa6251ccfa2bc801f8081eaf5f3d94233f91e06271df243"
+   }
+  ],
+  "copyright": "Copyright (c) 2020 Lukas SP",
+  "stars": 224,
+  "last_upstream_commit": "2026-02-09",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 12,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: Go/github.com/jackc/pgproto3 GHSA-7jwh-3vrq-q3m8, Go/github.com/jackc/pgproto3/v2 GHSA-7jwh-3vrq-q3m8, Go/github.com/jackc/pgx/v4 GHSA-mrww-27vc-gghv, Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Pasty is a complete code pasting web server that runs with its default local file storage and needs no external account.",
+  "category": "snippet-pastebin",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o pasty ./cmd/pasty/main.go",
+  "run": "./pasty",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "pasty",
+  "elements": 15
+ },
+ "page_text": "    \nLifetime: forever\n0 characters, 0 lines\n>\nGitHub Discord Credits\nVersion: dev",
+ "attempts": 1,
+ "usage": {
+  "input": 10777,
+  "output": 859,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03014
+ }
+}

@@ -1,0 +1,69 @@
+schema_version: 1
+id: saseq--discord-mcp
+name: Discord MCP
+description: MCP server that lets AI assistants manage Discord servers through a bot.
+category: discord-telegram-bot
+keywords: [discord, bot, ai assistant, moderation, community, automation]
+stack: [java, spring-boot, spring-ai, jda]
+app_type: bot
+features:
+  - text: Reads, searches, sends and edits channel messages
+    evidence: [src/main/java/dev/saseq/services/MessageService.java]
+  - text: Sends and reads direct messages
+    evidence: [src/main/java/dev/saseq/services/UserService.java]
+  - text: Creates, edits and deletes channels and roles
+    evidence: [src/main/java/dev/saseq/services/ChannelService.java, src/main/java/dev/saseq/services/RoleService.java]
+  - text: Kicks, bans and times out members
+    evidence: [src/main/java/dev/saseq/services/ModerationService.java]
+  - text: Manages forum posts and scheduled events
+    evidence: [src/main/java/dev/saseq/services/ForumService.java, src/main/java/dev/saseq/services/ScheduledEventService.java]
+  - text: Creates and revokes invite links
+    evidence: [src/main/java/dev/saseq/services/InviteService.java]
+not_included: [Slash commands or event listeners, Rich embeds]
+good_for: Letting an AI assistant run a Discord server through your own bot
+not_for: Bots that reply to users on their own; public hosting
+data_model: []
+auth: [none]
+external_services: [Discord]
+backing_services: []
+ui_languages: [en]
+size: {files: 18, loc: 3690, tokens: 76282}
+requires: [maven 3, java 17]
+setup: []
+build: mvn clean package -DskipTests
+run: null
+test: null
+port: null
+open: null
+env_required: [SPRING_PROFILES_ACTIVE, DISCORD_TOKEN]
+config_files: []
+structure:
+  - {path: src/main/java/dev/saseq/services, role: 'Discord tools, grouped into one service per area'}
+  - {path: src/main/java/dev/saseq/configs/DiscordMcpConfig.java, role: Tool registration and Discord connection}
+  - {path: src/main/resources/application.properties, role: 'Server name, port and default stdio mode'}
+  - {path: src/main/resources/application-http.properties, role: HTTP transport and health endpoint settings}
+  - {path: pom.xml, role: Maven build and dependencies}
+  - {path: Dockerfile, role: Container image}
+  - {path: docker-compose.yml, role: HTTP mode deployment with health check}
+customize:
+  - {what: Which tool groups are exposed, where: src/main/java/dev/saseq/configs/DiscordMcpConfig.java}
+  - {what: MCP server name and version, where: src/main/resources/application.properties}
+  - {what: MCP endpoint path, where: src/main/resources/application-http.properties}
+  - {what: Message tools and their output format, where: src/main/java/dev/saseq/services/MessageService.java}
+  - {what: Moderation actions and limits, where: src/main/java/dev/saseq/services/ModerationService.java}
+  - {what: 'Bot token and default server, in a .env copy of this file', where: ".env.example"}
+  - {what: Published port and container settings, where: docker-compose.yml}
+known_issues: ['HTTP /mcp has no authentication: anyone reaching port 8085 controls the bot', Embedded Tomcat package has 4 critical advisories, 'DISCORD_GUILD_ID is a default, not a limit']
+source: https://github.com/SaseQ/discord-mcp
+commit: e134c03714cfadf786b686e3045b92537042a240
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9e6c7c5f1b8c3b2cc63863bf2829d3043c0bda28ce6a0417516d08ede0241d58"}
+copyright: Copyright (c) 2025 SaseQ
+stars: 666
+last_upstream_commit: "2026-10-23"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 12, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

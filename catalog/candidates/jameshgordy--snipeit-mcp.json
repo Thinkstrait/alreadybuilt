@@ -1,0 +1,119 @@
+{
+ "category": "asset-management",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "jameshgordy--snipeit-mcp",
+  "backing_services": [],
+  "size": {
+   "files": 49,
+   "loc": 12482,
+   "tokens": 232401
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m pip install --user uv",
+   "python -m uv sync --extra test"
+  ],
+  "build": null,
+  "run": ".venv/bin/snipeit-mcp",
+  "test": "env -u MCP_TRANSPORT -u MCP_PORT -u SNIPEIT_IDENTITY_DEMO_MCP_TOKEN -u SNIPEIT_IDENTITY_DEMO_SNIPEIT_TOKEN .venv/bin/python -m pytest",
+  "port": 8000,
+  "open": "/healthz",
+  "env_required": [
+   "SNIPEIT_URL",
+   "MCP_TRANSPORT",
+   "MCP_PORT",
+   "SNIPEIT_IDENTITY_DEMO_MCP_TOKEN",
+   "SNIPEIT_IDENTITY_DEMO_SNIPEIT_TOKEN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/jameshgordy/snipeit-mcp",
+  "commit": "584edb002cb3ca1f952d31b376200a3da64b3ac0",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cc0d98de03b1e61c8ec89285ff7589a2d92d8ebe70048c417caa3f2990874b07"
+   }
+  ],
+  "copyright": "Copyright (c) 2025-2026 James H. Gordy and snipeit-mcp contributors",
+  "stars": 43,
+  "last_upstream_commit": "2026-12-11",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 7,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/anyio GHSA-82r6-8w77-94w6, PyPI/authlib GHSA-6v38-4h7w-rj9h, PyPI/authlib GHSA-7vr2-2fgp-9w7p, PyPI/authlib GHSA-8m4g-j4wp-wgcg"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server that clients use, and it starts in HTTP mode with placeholder Snipe-IT credentials; only tool calls need a real Snipe-IT instance.",
+  "category": "asset-management",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SNIPEIT_URL",
+    "value": "http://localhost:8080"
+   },
+   {
+    "name": "MCP_TRANSPORT",
+    "value": "http"
+   },
+   {
+    "name": "MCP_PORT",
+    "value": "8000"
+   },
+   {
+    "name": "SNIPEIT_IDENTITY_DEMO_MCP_TOKEN",
+    "value": "test-mcp-token-test-mcp-token-test-mcp-token"
+   },
+   {
+    "name": "SNIPEIT_IDENTITY_DEMO_SNIPEIT_TOKEN",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m pip install --user uv",
+   "python -m uv sync --extra test"
+  ],
+  "build": null,
+  "run": ".venv/bin/snipeit-mcp",
+  "test": "env -u MCP_TRANSPORT -u MCP_PORT -u SNIPEIT_IDENTITY_DEMO_MCP_TOKEN -u SNIPEIT_IDENTITY_DEMO_SNIPEIT_TOKEN .venv/bin/python -m pytest",
+  "example": null,
+  "port": 8000,
+  "open": "/healthz",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"status\": \"ok\", \"identities\": 1}",
+ "attempts": 1,
+ "usage": {
+  "input": 15089,
+  "output": 1603,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04621
+ }
+}

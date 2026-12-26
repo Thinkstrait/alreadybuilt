@@ -1,0 +1,79 @@
+schema_version: 1
+id: noskillish--bankmcp
+name: BankMCP
+description: Read-only server that lets an AI assistant answer questions on its owner's bank accounts.
+category: personal-finance
+keywords: [bank, banking, spending, budget, transactions, balance alerts, ai assistant]
+stack: [typescript, nodejs, express, mcp-sdk]
+app_type: api
+features:
+  - text: Links banks by read-only consent through Enable Banking
+    evidence: [src/tools.ts]
+  - text: Reads balances and transactions; accounts can be labelled
+    evidence: [src/tools.ts]
+  - text: Searches transactions across accounts
+    evidence: [src/tools.ts]
+  - text: Monthly in/out totals without own-account transfers
+    evidence: [src/data.ts]
+  - text: Watches balances or payments and posts alerts to a webhook
+    evidence: [src/watcher.ts]
+  - text: Single-owner OAuth sign-in with an admin password
+    evidence: [src/auth.ts]
+  - text: Setup page can register the Enable Banking application
+    evidence: [src/register.ts]
+  - text: Local stdio mode for desktop AI clients
+    evidence: [src/stdio.ts]
+  - text: Optional signed proof that an IBAN is the owner's
+    evidence: [src/attestation.ts]
+not_included: [Payments or transfers, Charts or dashboard pages, Multiple users, Stored transaction history, CSV import or export, Saved budgets]
+good_for: One person querying their own European bank accounts from an AI assistant
+not_for: Services for many customers, making payments or needing a visual dashboard
+data_model: [StoredSession, StoredAccount, Watch, PendingAuth, OAuthClient, Token]
+auth: [oauth]
+external_services: [Enable Banking]
+backing_services: []
+ui_languages: [en]
+size: {files: 75, loc: 33676, tokens: 633411}
+requires: [node 24]
+setup: [npm ci]
+build: null
+run: npm start
+test: npm test
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/server.ts, role: Entry point for the hosted HTTP server}
+  - {path: src/stdio.ts, role: Entry point for local desktop clients}
+  - {path: src/app.ts, role: 'HTTP routes: setup, sign-in, MCP endpoint, bank callback'}
+  - {path: src/tools.ts, role: 'MCP tools for banks, accounts, transactions and watches'}
+  - {path: src/enablebanking.ts, role: Client for the Enable Banking API}
+  - {path: src/store.ts, role: 'JSON file storage for sessions, accounts, watches and tokens'}
+  - {path: src/auth.ts, role: Single-user OAuth provider and password check}
+  - {path: src/watcher.ts, role: Background watch checks and webhook alerts}
+  - {path: src/config.ts, role: Environment variables and stored settings}
+  - {path: src/pages.ts, role: 'HTML for setup, status and sign-in pages'}
+  - {path: test, role: Tests run with node --test}
+customize:
+  - {what: Web page texts and styling, where: src/pages.ts}
+  - {what: 'Default app name, country and redirect hosts', where: src/config.ts}
+  - {what: 'Alert webhook and allowed client hosts, in a copy', where: ".env.example"}
+  - {what: Bank data tools and their descriptions, where: src/tools.ts}
+  - {what: Prompt wording, where: src/prompts.ts}
+  - {what: When watches fire and how alerts are sent, where: src/watcher.ts}
+  - {what: Spending categories the assistant skill uses, where: plugin/skills/bank/SKILL.md}
+known_issues: [A fresh server's setup page is open to whoever reaches it first, State and bank key are stored unencrypted]
+source: https://github.com/noskillish/bankmcp
+commit: "75baff5b859b3217945d744a01ab6681ba25aa1c"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5ce3ec5ea925e606113161cf03a124df1cdde838efc3994aa6d4e1547cf8f6e3"}
+copyright: Copyright (c) 2026 Nils Smed
+stars: 357
+last_upstream_commit: "2026-12-02"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

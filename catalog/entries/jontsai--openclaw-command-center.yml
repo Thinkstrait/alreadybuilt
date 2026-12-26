@@ -1,0 +1,73 @@
+schema_version: 1
+id: jontsai--openclaw-command-center
+name: OpenClaw Command Center
+description: Dashboard for OpenClaw users to monitor AI agent sessions, costs and server health.
+category: analytics-dashboard
+keywords: [ai agents, monitoring, token costs, usage, sessions, server health]
+stack: [javascript, nodejs]
+app_type: web
+features:
+  - text: Session list with detail view
+    evidence: [src/sessions.js]
+  - text: CPU, memory, disk and temperature readings
+    evidence: [src/vitals.js]
+  - text: Read-only list of OpenClaw cron jobs
+    evidence: [src/cron.js]
+  - text: Conversation topics marked active, resolved or parked
+    evidence: [src/cerebro.js]
+  - text: Privacy settings to hide topics, sessions, cron jobs and hostname
+    evidence: [src/privacy.js]
+  - text: Lists people who message the agents
+    evidence: [src/operators.js]
+  - text: Run and pause AI jobs via a separate jobs module
+    evidence: [src/jobs.js]
+not_included: [Chat with agents, Creating or editing cron jobs, 'Email, Slack or webhook alerts', Password login]
+good_for: One OpenClaw user watching their own instance
+not_for: Monitoring agents not run on OpenClaw
+data_model: [operators, topics, privacy-settings]
+auth: [api-key, sso]
+external_services: []
+backing_services: []
+ui_languages: [en, zh-CN]
+size: {files: 106, loc: 29929, tokens: 404934}
+requires: [node 22, apt sysstat]
+setup: [npm ci]
+build: null
+run: npm start
+test: npm test
+port: 3333
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/index.js, role: 'HTTP server, API routes and live event stream'}
+  - {path: src, role: Backend modules}
+  - {path: lib/server.js, role: Built server bundle that npm start runs}
+  - {path: public/index.html, role: Main dashboard page}
+  - {path: public/js, role: 'Browser scripts for sidebar, projects and operations map'}
+  - {path: public/locales, role: English and Chinese interface texts}
+  - {path: config/dashboard.example.json, role: Example settings file}
+  - {path: scripts, role: 'Setup, checks and a Linear sync script'}
+  - {path: tests, role: Node test files}
+customize:
+  - {what: 'Port, auth and workspace path settings', where: src/config.js}
+  - {what: API routes, where: src/index.js}
+  - {what: Sign-in and access rules, where: src/auth.js}
+  - {what: Dashboard panels, where: public/index.html}
+  - {what: Sidebar navigation, where: public/partials/sidebar.html}
+  - {what: Colors and layout, where: public/css/dashboard.css}
+  - {what: English interface texts, where: public/locales/en.json}
+known_issues: ['Localhost requests skip auth, even via a same-host proxy', Listens on all interfaces with auth off by default, allowlist mode trusts X-Forwarded-For, CORS allows any origin, Token mode does not work from a remote browser, 'Edit src/, then npm run build; lib/server.js is generated', Needs a local OpenClaw install for data]
+source: https://github.com/jontsai/openclaw-command-center
+commit: "9045014f9357602dfe9355bf297426f3e070baaa"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2f1e57d78f144b3b3a484a0b623b0acda8487553f4fd585ab8172691e5611e5e"}
+copyright: Copyright (c) 2025 Jonathan Tsai
+stars: 251
+last_upstream_commit: "2026-10-06"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,125 @@
+{
+ "category": "polls-voting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "apache--steve",
+  "backing_services": [],
+  "size": {
+   "files": 46,
+   "loc": 7913,
+   "tokens": 124680
+  },
+  "requires": [
+   "python 3.13",
+   "apt libldap2-dev libsasl2-dev sqlite3"
+  ],
+  "setup": [
+   "pip install uv",
+   "cd v3 && python -m uv sync",
+   "cd v3/server && sqlite3 steve.db < ../schema.sql"
+  ],
+  "build": null,
+  "run": "cd v3/server && ../.venv/bin/python main.py",
+  "test": "cd v3 && .venv/bin/python -m unittest discover -s tests -p 'test_*.py'",
+  "port": 58383,
+  "open": "/about",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "v3/server/config.yaml",
+    "purpose": "Local server settings: port, no TLS, and the SQLite database file."
+   }
+  ],
+  "source": "https://github.com/apache/steve",
+  "commit": "f90d9294cf4d91d0537dc46d591a9dd4602dc536",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "0458630dd337a8222fb6284aa85b688062605f795abe4eeae3cf1e7247e73702"
+   }
+  ],
+  "copyright": "Copyright 2012-2026 The Apache Software Foundation",
+  "stars": 28,
+  "last_upstream_commit": "2026-12-25",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 6,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from www.apache.org",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/proxy-addr GHSA-jqcg-44mw-7w3h, npm/shell-quote GHSA-pqg4-j6r4-53mv, npm/tinypool GHSA-5gmw-xhrv-c9v3"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Apache STeVe v3 is a complete voting web application backed by SQLite, and it starts locally, with only sign-in depending on ASF authentication.",
+  "category": "polls-voting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.13-bookworm",
+  "packages": [
+   "libldap2-dev",
+   "libsasl2-dev",
+   "sqlite3"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "v3/server/config.yaml",
+    "content": "server:\n  port: 58383\n  # Empty certificate settings serve plain HTTP for local development\n  certfile: ''\n  keyfile: ''\ndb: steve.db\n",
+    "purpose": "Local server settings: port, no TLS, and the SQLite database file."
+   }
+  ],
+  "setup": [
+   "pip install uv",
+   "cd v3 && python -m uv sync",
+   "cd v3/server && sqlite3 steve.db < ../schema.sql"
+  ],
+  "build": null,
+  "run": "cd v3/server && ../.venv/bin/python main.py",
+  "test": "cd v3 && .venv/bin/python -m unittest discover -s tests -p 'test_*.py'",
+  "example": null,
+  "port": 58383,
+  "open": "/about",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:58383",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "www.apache.org"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:58383/about",
+  "title": "Apache STeVe: About",
+  "elements": 7
+ },
+ "page_text": " Apache STeVe\nSign In\nAbout\n\nFor more information, please see the Apache STeVe website\n\n© 2026 Apache Software Foundation. All rights reserved. License | Privacy Policy | Apache STeVe v3.0.0",
+ "attempts": 1,
+ "usage": {
+  "input": 26056,
+  "output": 2948,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08159
+ }
+}

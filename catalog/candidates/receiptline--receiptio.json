@@ -1,0 +1,89 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "receiptline--receiptio",
+  "backing_services": [],
+  "size": {
+   "files": 4,
+   "loc": 1969,
+   "tokens": 34090
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm install",
+   "ln -sfn .. node_modules/receiptio"
+  ],
+  "build": null,
+  "run": "node bin/cli.js -h || true",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/receiptline/receiptio",
+  "commit": "958c53e5ac02d20343f3273fbceb2f27a0cba4f0",
+  "main_language": "javascript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 109,
+  "last_upstream_commit": "2026-07-29",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line receipt printing tool that can also convert receipt markdown to text or SVG without a printer.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm install",
+   "ln -sfn .. node_modules/receiptio"
+  ],
+  "build": null,
+  "run": "node bin/cli.js -h || true",
+  "test": null,
+  "example": "node bin/cli.js example/example.receipt -p txt -c 42",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "\nusage: receiptio [options] [source]\nsource:\n  receipt markdown text file\n  https://receiptline.github.io/receiptjs-designer/\n  if source is not present, standard input\noptions:\n  -h                show help\n  -d <destination>  ip address or serial/usb port of target printer\n  -o <outfile>      file to output (if -d option is not present)\n                    if -d and -o are not present, standard output\n  -q [<device>]     inquire status (printer/drawer/drawer2) (default: printer)\n  -c <chars>        characters per line (24-96) (default: 48)\n  -u                upside down\n  -v                landscape orientation (for escpos/epson/sii/citizen/star)\n  -r <dpi>          print resolution for -v (180/203) (default: 203)\n  -s                paper saving (reduce line spacing)\n  -n                no paper cut\n  -m [<l>][,<r>]    print margin (left: 0-24, right: 0-24) (default: 0,0)\n  -i                print as image (requires puppeteer or sharp)\n  -b <threshold>    image thresholding (0-255)\n  -g <gamma>        image gamma correction (0.1-10.0) (default: 1.0)\n  -t <timeout>      print timeout (0-3600 sec) (default: 300)\n  -l <language>     language of source file (default: system locale)\n                    (en/fr/de/es/po/it/ru/ja/ko/zh-hans/zh-hant/th/...)\n  -p <printer>      printer control language (default: auto detection)\n                    (escpos/epson/sii/citizen/fit/impact/impactb/generic/\n                     star/starline/emustarline/stargraphic/\n                     starimpact/starimpact2/starimpact3/svg/png/txt/text)\n                    (png requires puppeteer or sharp)\nprint results:\n  success(0), online(100), coveropen(101), paperempty(102),\n  error(103), offline(104), disconnect(105), timeout(106),\n  drawerclosed(200), draweropen(201)\nexamples:\n  receiptio -d com9 -q\n  receiptio -d COM1 example.receipt\n  receiptio -d /dev/usb/lp0 example.receipt\n  receiptio -d /dev/ttyS0 -u -b 160 example.receipt\n  receiptio -d 192.168.192.168 -c 42 example.receipt\n  receiptio example.receipt -o receipt.png\n  receiptio example.receipt -o receipt.txt\n  receiptio example.receipt -p escpos -i -b 128 -g 1.8 -o receipt.prn\n  receiptio < example.receipt > receipt.svg\n  echo {c:1234567890} | receiptio | more\n",
+  "example_output": "              R E C E I P T \n \n          12/18/2021, 11:22:33 AM\nAsparagus                 1           1.00\nBroccoli                  2           2.00\nCarrot                    3           3.00\n------------------------------------------\nT O T A L                         6 . 0 0 \n"
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 33386,
+  "output": 3259,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09936
+ }
+}

@@ -1,0 +1,81 @@
+schema_version: 1
+id: ellshep--milaclone
+name: Milaclone
+description: Visual board of notes, to-dos, links and images on a canvas, for personal use.
+category: notes
+keywords: [moodboard, milanote, whiteboard, task list, pinboard, organizer]
+stack: [javascript, nodejs, express, sqlite]
+app_type: web
+features:
+  - text: Canvas with pan, zoom, drag and multi-select of cards
+    evidence: [public/js/viewport.js, public/js/drag.js]
+  - text: Note, document, to-do, table and sketch cards
+    evidence: [public/js/cards.js]
+  - text: Nested boards and lines between cards
+    evidence: [canvas-routes.js, public/js/lines.js]
+  - text: Image and file uploads up to 25 MB
+    evidence: [file-routes.js]
+  - text: Task view of to-do lists with due dates, stars and tags
+    evidence: [public/js/quicknotes.js]
+  - text: Focus page that ranks open tasks
+    evidence: [focus.js]
+  - text: Search of board titles and card text
+    evidence: [canvas-routes.js]
+  - text: Trash with restore
+    evidence: [trash-routes.js]
+  - text: Markdown export and database backup
+    evidence: [export-md.js, file-routes.js]
+  - text: Task API protected by a bearer token
+    evidence: [tasks-api.js]
+not_included: [User accounts or login, Real-time collaboration, Public share links for boards, Reminder notifications, Recurring tasks]
+good_for: One person's visual notes and tasks on a trusted private network
+not_for: Teams needing accounts or a server open to the internet
+data_model: [canvases, items, meta]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 185, loc: 35555, tokens: 548656}
+requires: [node 22, apt procps]
+setup: [npm ci]
+build: null
+run: npm start
+test: npm test
+port: 4321
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server.js, role: Starts Express and bundles the text editor}
+  - {path: canvas-routes.js, role: 'Board, card and search routes'}
+  - {path: tasks-api.js, role: Token-protected task API}
+  - {path: focus.js, role: Task ranking rules}
+  - {path: tasklist.js, role: Task merge and status logic}
+  - {path: public/index.html, role: Main page}
+  - {path: public/js, role: Frontend modules without a framework}
+  - {path: public/style.css, role: Board and task view styles}
+  - {path: addons, role: 'Optional voice, agent and MCP services'}
+  - {path: test, role: Backend and frontend unit tests}
+  - {path: e2e, role: Playwright browser tests}
+customize:
+  - {what: Colours and visual style, where: public/style.css}
+  - {what: Toolbar and main page texts, where: public/index.html}
+  - {what: Home-screen app name and install settings, where: public/manifest.webmanifest}
+  - {what: Card types and how they render, where: public/js/cards.js}
+  - {what: Allowed upload types and size limit, where: file-routes.js}
+  - {what: Task ranking rules, where: focus.js}
+  - {what: Database tables and columns, where: db.js}
+known_issues: ['The board has no login: anyone who can reach it can read and edit', Needs internet to load a script and fonts from other sites, npm start does not read .env; set variables in the shell, "1 npm package has a critical vulnerability"]
+source: https://github.com/ellshep/milaclone
+commit: fa1a4bd1fffa98cf30d941324218114f46322796
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ee199f3760f94a530e10b55b619f58aa62d97f7970bc4e36c1c73e7c05a1d5f1}
+copyright: Copyright (c) 2026 ellshep
+stars: 24
+last_upstream_commit: "2026-12-14"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,122 @@
+{
+ "category": "expense-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "madalinpopa--gocost-web",
+  "backing_services": [],
+  "size": {
+   "files": 164,
+   "loc": 17737,
+   "tokens": 228579
+  },
+  "requires": [
+   "go 1.26",
+   "node 22"
+  ],
+  "setup": [
+   "go mod download",
+   "go tool templ generate",
+   "npm install",
+   "npx @tailwindcss/cli -i ./ui/static/css/input.css -o ./ui/static/css/output.css --minify",
+   "go run github.com/pressly/goose/v3/cmd/goose@v3.26.0 -dir migrations sqlite3 data.sqlite up"
+  ],
+  "build": "go build -o bin/server ./cmd/web",
+  "run": "./bin/server",
+  "test": "go test ./internal/...",
+  "port": 4000,
+  "open": "/",
+  "env_required": [
+   "ALLOWED_HOSTS",
+   "DOMAIN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/madalinpopa/gocost-web",
+  "commit": "0bb17eb9832e2cbfa830d82f49574fbde130f2cd",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "e9ac9f342847498d89085cbb7f71ccc4181bd9b8411d42b6eae2e6cbfc59cb91"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Madalin Popa",
+  "stars": 67,
+  "last_upstream_commit": "2026-03-08",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 10,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net",
+  "Packages with a critical vulnerability: Go/github.com/jackc/pgx/v5 GHSA-9jj7-4m8r-rfcm, Go/github.com/jackc/pgx/v5 GHSA-xgrm-4fwx-7qm8, Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete personal expense tracking web app that runs locally with SQLite and needs no external accounts.",
+  "category": "expense-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "ALLOWED_HOSTS",
+    "value": "localhost"
+   },
+   {
+    "name": "DOMAIN",
+    "value": "localhost"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "go tool templ generate",
+   "npm install",
+   "npx @tailwindcss/cli -i ./ui/static/css/input.css -o ./ui/static/css/output.css --minify",
+   "go run github.com/pressly/goose/v3/cmd/goose@v3.26.0 -dir migrations sqlite3 data.sqlite up"
+  ],
+  "build": "go build -o bin/server ./cmd/web",
+  "run": "./bin/server",
+  "test": "go test ./internal/...",
+  "example": null,
+  "port": 4000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 2,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4000/",
+  "title": "Go Cost - Expense Tracker",
+  "elements": 16
+ },
+ "page_text": "G\nGOCOST\nLOGIN\nOWN\nYOUR\nCOST.\n\nThe anti-subscription expense tracker. Self-hosted. Open source. Brutally simple.\n\nSTART TRACKING →\nLOGIN\n\nDEV • OPEN SOURCE\n\nRENT PAID\nWHY GOCOST?\n\nBuilt for those who want total ownership of their financial data.\n\nPRIVACY FIRST\n\nYour data stays on your server. No third-party tracking, no selling of your financial habits. Complete isolation.\n\nCRYSTAL CLARITY\n\nMonthly-based tracking designed to answer one question: \"Where did my money go this month?\" instantly.\n\nTOTAL CONTROL\n\nManage recurring expenses, categorize with flexibility, and export your data whenever you want.\n\nHOW IT WORKS\n\nSimple steps to financial awareness.\n\n01. ORGANIZE\n\nCreate groups and categories to structure your finances. Set monthly budgets for what matters most.\n\n02. LOG & TRACK\n\nRecord expenses with one click. Toggle payment status to know exactly what's paid and what's pending.\n\n03. REVIEW\n\nNavigate months to review past spending or plan ahead. Let recurring costs handle themselve",
+ "attempts": 1,
+ "usage": {
+  "input": 18019,
+  "output": 1532,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05136
+ }
+}

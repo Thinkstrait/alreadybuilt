@@ -1,0 +1,74 @@
+schema_version: 1
+id: "256cub--amf"
+name: AMF Bot
+description: Chrome extension that does AddMeFast point tasks by liking and following.
+category: browser-extension
+keywords: [auto like, auto follow, social media bot, free points, followers, subscribers]
+stack: [javascript, chrome-extension]
+app_type: extension
+features:
+  - text: Popup to pick actions per network and start or stop a run
+    evidence: [popup/popup.js]
+  - text: Visits AddMeFast task pages in turn and presses the task button
+    evidence: [content/controller.js]
+  - text: Clicks like, follow, join or share controls on social sites
+    evidence: [content/task.js, content/dom.js]
+  - text: Checks like and follow state first to avoid undoing it
+    evidence: [networks/youtube.js]
+  - text: Acts only in its AddMeFast tab and task windows it opens
+    evidence: [background.js]
+  - text: Pauses on security checks or login; slows down when no tasks
+    evidence: [content/controller.js]
+  - text: Shows status, activity log and totals per action
+    evidence: [popup/popup.js]
+not_included: [Captcha solving, 'YouTube views, SoundCloud plays, Telegram joins, website hits', Scheduled runs, Delay settings in the popup, Firefox build]
+good_for: AddMeFast users who want point tasks clicked for them in Chrome
+not_for: People who cannot risk bans on their accounts
+data_model: [settings, runtime, stats, log, discovered]
+auth: [none]
+external_services: [AddMeFast, Social network accounts]
+backing_services: []
+ui_languages: [en]
+size: {files: 25, loc: 2102, tokens: 34238}
+requires: [node 22]
+setup: []
+build: null
+run: null
+test: npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: manifest.json, role: 'Permissions, popup, service worker and content script sites'}
+  - {path: background.js, role: 'Service worker: run state, tab control, messages, storage'}
+  - {path: shared/actions.js, role: 'List of networks, actions, task page paths and settings'}
+  - {path: content/controller.js, role: Task loop on addmefast.com}
+  - {path: content/task.js, role: Runs the matching handler in a task tab}
+  - {path: content/dom.js, role: Shared DOM helpers and click-once logic}
+  - {path: networks, role: One click handler file per social network}
+  - {path: popup, role: 'Control panel HTML, CSS and script'}
+  - {path: tests, role: 'Unit tests, mock-page browser test and live selector check'}
+customize:
+  - {what: 'Add or change networks, actions and task page paths', where: shared/actions.js}
+  - {what: 'Extension name, description and matched sites', where: manifest.json}
+  - {what: Fix or add click selectors for a network, where: networks}
+  - {what: 'Waits, back-off and pause rules', where: content/controller.js}
+  - {what: Task timeout and activity log length, where: background.js}
+  - {what: 'Title, AddMeFast referral link and project links', where: popup/popup.html}
+  - {what: Popup colors and layout, where: popup/popup.css}
+  - {what: Icons, where: icons}
+known_issues: [README warns AddMeFast forbids automation and may suspend accounts, 'Pinterest, VK and OK.ru actions are experimental', Success is not verified after a click, Page selectors break if sites change layout]
+source: https://github.com/256cub/AMF
+commit: ed704f6066df6a875a4d365d077539f22ca55a01
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d95330b47b13b95d6511400384ad4979c822057a4828822a778d9bbb6416b5d4}
+copyright: Copyright (c) 2023 @256cub
+stars: 36
+last_upstream_commit: "2026-11-10"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

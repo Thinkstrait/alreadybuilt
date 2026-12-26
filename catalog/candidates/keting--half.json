@@ -1,0 +1,119 @@
+{
+ "category": "project-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "keting--half",
+  "backing_services": [],
+  "size": {
+   "files": 116,
+   "loc": 24449,
+   "tokens": 367714
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "pip install uv",
+   "cd src/backend && python -m uv sync --frozen",
+   "cd src/frontend && npm ci"
+  ],
+  "build": null,
+  "run": "(cd src/backend && .venv/bin/python -m uvicorn main:app --port 8000) & cd src/frontend && npm run dev -- --host 0.0.0.0",
+  "test": "cd src/backend && .venv/bin/python -m pytest tests/ && cd ../frontend && npm test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "HALF_SECRET_KEY",
+   "HALF_ADMIN_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/keting/half",
+  "commit": "f041e60713f3acc55cf6ab9194437a1964a7f8ac",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8ce4fc9c7c2b803e5aaf9968229a88441e1ad571b77564c421b6ded4eeaa97af"
+   }
+  ],
+  "copyright": "Copyright 2026 Keting Yin",
+  "stars": 30,
+  "last_upstream_commit": "2026-09-17",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /api/auth/config 502, /api/auth/config 502",
+  "Packages with a critical vulnerability: PyPI/anyio GHSA-82r6-8w77-94w6, PyPI/certifi GHSA-6q48-6c7w-9gw2, PyPI/pyjwt GHSA-ffc3-869f-jxw9"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete task management web app (FastAPI and React) that runs with SQLite and needs no external accounts to start.",
+  "category": "project-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "HALF_SECRET_KEY",
+    "value": "test-only-secret-key-0123456789-abcdefghijklmnopqrstuvwxyz"
+   },
+   {
+    "name": "HALF_ADMIN_PASSWORD",
+    "value": "TestAdmin12345"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install uv",
+   "cd src/backend && python -m uv sync --frozen",
+   "cd src/frontend && npm ci"
+  ],
+  "build": null,
+  "run": "(cd src/backend && .venv/bin/python -m uvicorn main:app --port 8000) & cd src/frontend && npm run dev -- --host 0.0.0.0",
+  "test": "cd src/backend && .venv/bin/python -m pytest tests/ && cd ../frontend && npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/auth/config 502",
+   "/api/auth/config 502"
+  ],
+  "url": "http://localhost:3000/login",
+  "title": "HALF - Human-AI Loop Framework",
+  "elements": 3
+ },
+ "page_text": "HALF\n\nHuman-AI Loop Framework\n\n用户名\n密码\n登录\n当前环境未开放自助注册",
+ "attempts": 2,
+ "usage": {
+  "input": 38621,
+  "output": 2468,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10192
+ }
+}

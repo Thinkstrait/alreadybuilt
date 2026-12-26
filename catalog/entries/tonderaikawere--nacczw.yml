@@ -1,0 +1,70 @@
+schema_version: 1
+id: tonderaikawere--nacczw
+name: NACC Church Website
+description: Website for a Zimbabwean association of churches, with news, gallery, contact and donation pages.
+category: blog-cms
+keywords: [church, ministry, christian, nonprofit, donations, association, fellowship]
+stack: [typescript, react, vite, mui]
+app_type: web
+features:
+  - text: Contact form emailed through FormSubmit, WhatsApp link and map
+    evidence: [src/components/ContactSection.tsx]
+  - text: Donation page with mobile money and bank transfer details
+    evidence: [src/pages/Donate/Donate.tsx]
+  - text: News page with a fixed list of posts
+    evidence: [src/pages/Blog/Blog.tsx]
+  - text: Photo gallery grid with hover captions
+    evidence: [src/pages/Gallery/OurGallery.tsx]
+  - text: About page with history, beliefs and board members
+    evidence: [src/pages/About/About.tsx]
+  - text: FAQ accordion and testimonial carousel
+    evidence: [src/components/FAQSection.tsx, src/components/TestimonialSection.tsx]
+  - text: Branch office addresses, phones and emails
+    evidence: [src/components/InformationSection.tsx]
+not_included: [Admin panel or content editing, Online payments, Sermon audio or video playback, Member accounts or registration]
+good_for: Brochure website for a church, ministry or association
+not_for: Sites whose staff must publish posts without editing code
+data_model: []
+auth: [none]
+external_services: [FormSubmit]
+backing_services: []
+ui_languages: [en]
+size: {files: 33, loc: 1887, tokens: 34622}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: null
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/App.tsx, role: Routes and page titles}
+  - {path: src/pages, role: One folder per page}
+  - {path: src/components, role: 'Header, footer and page sections'}
+  - {path: src/theme.ts, role: 'Colors, fonts and component styles'}
+  - {path: public/images, role: Logo and photos}
+customize:
+  - {what: Theme colors (some are also hard-coded in components), where: src/theme.ts}
+  - {what: Logo, where: public/images/logo.png}
+  - {what: Menu links, where: src/components/Header.tsx}
+  - {what: 'Form recipient email, WhatsApp number and map', where: src/components/ContactSection.tsx}
+  - {what: Payment details and donation text, where: src/pages/Donate/Donate.tsx}
+  - {what: News posts, where: src/pages/Blog/Blog.tsx}
+  - {what: Gallery photos and captions, where: src/pages/Gallery/OurGallery.tsx}
+  - {what: Branch offices, where: src/components/InformationSection.tsx}
+known_issues: ['News and gallery filters, Read Full Report and donation amounts do nothing', Video play and app store buttons only show alerts, 'Original contacts, bank details and form email are hard-coded', Hero video is loaded from a theme maker's demo site, Favicon and app icons are missing, Some text shows raw markdown symbols, Footer quick links are not clickable, swiper has a critical vulnerability]
+source: https://github.com/tonderaikawere/nacczw
+commit: "7ac1eba96872614b4d715db8d1ec9ecad9633be0"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "691df32b4376beec924df109d79357ca385be50bd04acc35eb6cc85cea8a5849"}
+copyright: Copyright (c) 2026 Kawerify Tech (https://kawerifytech.com)
+stars: 23
+last_upstream_commit: "2026-07-18"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

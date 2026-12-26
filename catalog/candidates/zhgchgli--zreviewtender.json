@@ -1,0 +1,94 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "zhgchgli--zreviewtender",
+  "backing_services": [],
+  "size": {
+   "files": 18,
+   "loc": 1223,
+   "tokens": 20594
+  },
+  "requires": [
+   "ruby 3.4"
+  ],
+  "setup": [
+   "bundle install"
+  ],
+  "build": null,
+  "run": "bundle exec ruby bin/ZReviewTender -h",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "BUNDLE_PATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ZhgChgLi/ZReviewTender",
+  "commit": "dd0750b6c8bc5ace20a3f879eb2fdf3dac9fb763",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4b1df412a5febcbe751d7cfe8387fd94ee4a56a230463dcf84472af666fc4187"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 ZhgChgLi",
+  "stars": 63,
+  "last_upstream_commit": "2025-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "ZReviewTender is a complete command-line bot for app store reviews; its help runs without accounts, though fetching reviews needs Apple or Google credentials.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "ruby:3.4-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "BUNDLE_PATH",
+    "value": "vendor/bundle"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle install"
+  ],
+  "build": null,
+  "run": "bundle exec ruby bin/ZReviewTender -h",
+  "test": null,
+  "example": "bundle exec ruby bin/ZReviewTender -h",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "#https://github.com/ZhgChgLi/ZReviewTender\nYou have read and agree with the Disclaimer.\n============================================\nUsage: ZReviewTender [options]\n    -a, --apple[=CONFIGYMLFILEPATH]  execute apple platform, default config yml file path: /config/apple.yml, use --apple=CONFIG_YML_FILE_PATH specify config yml file path\n    -g[CONFIGYMLFILEPATH],           execute android platform, default config yml file path: /config/android.yml, use --googleAndroid=CONFIG_YML_FILE_PATH specify config yml file path\n        --googleAndroid\n    -r, --run=[=CONFIGFOLDERNAME]    execute both android and apple, specify a /config folder path\n    -i, --init                       init config yml file from template.\n    -n, --new                        update to latest version of ZReviewTender by RubyGem\n    -d, --delete                     delete latest check timestamp log file.(factory reset)\n    -v, --version                    show current version of ZReivewTender\n",
+  "example_output": "#https://github.com/ZhgChgLi/ZReviewTender\nYou have read and agree with the Disclaimer.\n============================================\nUsage: ZReviewTender [options]\n    -a, --apple[=CONFIGYMLFILEPATH]  execute apple platform, default config yml file path: /config/apple.yml, use --apple=CONFIG_YML_FILE_PATH specify config yml file path\n    -g[CONFIGYMLFILEPATH],           execute android platform, default config yml file path: /config/android.yml, use --googleAndroid=CONFIG_YML_FILE_PATH specify config yml file path\n        --googleAndroid\n    -r, --run=[=CONFIGFOLDERNAME]    execute both android and apple, specify a /config folder path\n    -i, --init                       init config yml file from template.\n    -n, --new                        update to latest version of ZReviewTender by RubyGem\n    -d, --delete                     delete latest check timestamp log file.(factory reset)\n    -v, --version                    show current version of ZReivewTender\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 13450,
+  "output": 658,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03348
+ }
+}

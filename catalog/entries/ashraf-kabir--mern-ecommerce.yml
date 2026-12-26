@@ -1,0 +1,76 @@
+schema_version: 1
+id: ashraf-kabir--mern-ecommerce
+name: MERN E-commerce
+description: Online shop where shoppers browse and buy products and an admin handles categories and orders.
+category: ecommerce
+keywords: [online shop, store, shopping cart, checkout, retail]
+stack: [javascript, react, express, nodejs, mongodb]
+app_type: web
+features:
+  - text: Filter products by category and price
+    evidence: [frontend/src/core/Shop.jsx]
+  - text: Search products by name
+    evidence: [controllers/product.js]
+  - text: Product page with related products
+    evidence: [frontend/src/core/Product.jsx]
+  - text: Cart stored in the browser
+    evidence: [frontend/src/core/cartHelpers.js]
+  - text: Braintree checkout with delivery address
+    evidence: [frontend/src/core/Checkout.jsx]
+  - text: Admin adds categories
+    evidence: [frontend/src/admin/AddCategory.jsx]
+  - text: Admin views orders and sets status
+    evidence: [frontend/src/admin/Orders.jsx]
+  - text: User purchase history
+    evidence: [frontend/src/user/UserDashboard.jsx]
+not_included: [Password reset, Product reviews, Discount codes, Order emails]
+good_for: Learning, or a base for a small shop
+not_for: A live store without security and admin fixes
+data_model: [User, Product, Category, Order]
+auth: [email-password]
+external_services: [Braintree]
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 65, loc: 5377, tokens: 57024}
+requires: [node 22]
+setup: [npm install, npm install --prefix frontend]
+build: null
+run: npm run dev
+test: null
+port: 5173
+open: /
+env_required: [MONGODB_URI, JWT_SECRET, BRAINTREE_MERCHANT_ID, BRAINTREE_PUBLIC_KEY, BRAINTREE_PRIVATE_KEY]
+config_files: []
+structure:
+  - {path: server.js, role: 'API entry, database connection, middleware'}
+  - {path: routes, role: API routes and access checks}
+  - {path: controllers, role: 'Request logic, including payment'}
+  - {path: models, role: Mongoose schemas}
+  - {path: validator/index.js, role: Signup validation}
+  - {path: frontend/src/Routes.jsx, role: Page routes}
+  - {path: frontend/src/core, role: 'Shop, product, cart and checkout pages'}
+  - {path: frontend/src/admin, role: Admin pages and their API calls}
+  - {path: frontend/src/user, role: 'Sign in, sign up, profile, dashboards'}
+  - {path: frontend/src/auth, role: Token storage and route guards}
+customize:
+  - {what: Brand name and navigation, where: frontend/src/core/Menu.jsx}
+  - {what: Home page title and sections, where: frontend/src/core/Home.jsx}
+  - {what: Price filter ranges, where: frontend/src/core/fixedPrices.js}
+  - {what: Backend API address, where: frontend/src/config.js}
+  - {what: Braintree sandbox or production, where: controllers/braintree.js}
+  - {what: Product fields, where: models/product.js}
+  - {what: Order status values, where: models/order.js}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., Public GET /api/users returns password hashes and salts, 'Anyone can be admin: signup and profile update accept role', 'Adding and editing products fails: formidable 1 code runs on version 3', 'Deleting products and categories fails: Mongoose 8 has no remove()', The server charges the amount sent by the browser, With NODE_ENV=production the server crashes on the '*' route, Forgot password link and Remember me do nothing]
+source: https://github.com/ashraf-kabir/mern-ecommerce
+commit: "73a197de4315c3943154c4b693ccc39df8813a1b"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "58dae51a0e831689c1f1f4fa7cdab73e9546a9d926aa01949da180322ac9bc4d"}
+copyright: Copyright (c) 2020 Ashraf Kabir
+stars: 288
+last_upstream_commit: "2025-08-18"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

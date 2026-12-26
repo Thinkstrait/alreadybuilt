@@ -1,0 +1,199 @@
+{
+ "category": "accounting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "abdullokhonz--bookkeeping",
+  "backing_services": [
+   "postgresql",
+   "smtp"
+  ],
+  "size": {
+   "files": 391,
+   "loc": 17278,
+   "tokens": 297951
+  },
+  "requires": [
+   "dotnet sdk 10.0"
+  ],
+  "setup": [
+   "dotnet restore Bookkeeping/Bookkeeping/Bookkeeping.csproj",
+   "dotnet tool install dotnet-ef --version 10.0.5 --tool-path .tools",
+   "dotnet build Bookkeeping/Bookkeeping/Bookkeeping.csproj",
+   "./.tools/dotnet-ef database update --project Bookkeeping/Bookkeeping --no-build --connection \"Host=localhost;Database=app;Username=app;Password=app\""
+  ],
+  "build": "dotnet build Bookkeeping/Bookkeeping/Bookkeeping.csproj",
+  "run": "dotnet run --project Bookkeeping/Bookkeeping --no-build --no-launch-profile",
+  "test": null,
+  "port": 5000,
+  "open": "/",
+  "env_required": [
+   "ASPNETCORE_ENVIRONMENT",
+   "ASPNETCORE_URLS",
+   "ConnectionStrings__DefaultConnection",
+   "ConnectionStrings__PostgreSQL",
+   "ConnectionStrings__PostgreSQLConnection",
+   "ConnectionStrings__PostgreSQLConnectionString",
+   "ConnectionStrings__PostgreSQLDbContext",
+   "ConnectionStrings__PostgreSQLDb",
+   "ConnectionStrings__Postgres",
+   "ConnectionStrings__PostgresConnection",
+   "ConnectionStrings__BookkeepingDb",
+   "ConnectionStrings__BookkeepingConnection",
+   "ConnectionStrings__DbConnection",
+   "ConnectionStrings__Default",
+   "AuthOptions__Issuer",
+   "AuthOptions__Audience",
+   "AuthOptions__Key"
+  ],
+  "config_files": [],
+  "source": "https://github.com/abdullokhonz/Bookkeeping",
+  "commit": "82fb2b93facfed093032c7d8b49ba0e140c3f1c7",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.txt",
+    "sha256": "bc4ca7dc797cf4ecc9f79dfd9d39c12d6f8b55967c49cf7c01af373c41e44298"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Abdullokhon Ghaibulloev",
+  "stars": 83,
+  "last_upstream_commit": "2026-07-31",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Blazor accounting web app that needs only PostgreSQL, and email and SMS are used only by some features.",
+  "category": "accounting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   },
+   {
+    "name": "ASPNETCORE_URLS",
+    "value": "http://localhost:5000"
+   },
+   {
+    "name": "ConnectionStrings__DefaultConnection",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__PostgreSQL",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__PostgreSQLConnection",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__PostgreSQLConnectionString",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__PostgreSQLDbContext",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__PostgreSQLDb",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__Postgres",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__PostgresConnection",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__BookkeepingDb",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__BookkeepingConnection",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__DbConnection",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__Default",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "AuthOptions__Issuer",
+    "value": "test"
+   },
+   {
+    "name": "AuthOptions__Audience",
+    "value": "test"
+   },
+   {
+    "name": "AuthOptions__Key",
+    "value": "test-test-test-test-test-test-test-test-test-test-test-test-test-test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore Bookkeeping/Bookkeeping/Bookkeeping.csproj",
+   "dotnet tool install dotnet-ef --version 10.0.5 --tool-path .tools",
+   "dotnet build Bookkeeping/Bookkeeping/Bookkeeping.csproj",
+   "./.tools/dotnet-ef database update --project Bookkeeping/Bookkeeping --no-build --connection \"Host=localhost;Database=app;Username=app;Password=app\""
+  ],
+  "build": "dotnet build Bookkeeping/Bookkeeping/Bookkeeping.csproj",
+  "run": "dotnet run --project Bookkeeping/Bookkeeping --no-build --no-launch-profile",
+  "test": null,
+  "example": null,
+  "port": 5000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5000/",
+  "title": "Bookkeeping",
+  "elements": 42
+ },
+ "page_text": "Bookkeeping\n\nНавигация\n\nГлавная\nПлан счетов (МСФО)\nСтатьи доходов\nСправочники\nЖурнал ПКО\nНастройки НДС\nСистема финансового учета\nВаш центр управления операциями. Отслеживайте динамику поступлений, управляйте Журналом ПКО и актуализируйте справочники.\n25 декабря 2026\nФинансовый контролер\n\nПоступления (TJS)\n\n1,939,100\nФакт\n\nУспешных ПКО\n\n117\nПроведено\n\nЧерновики\n\n18\nТребуют внимания\n\nСправочники\n\n4 Активны\nМастер-данные\nДинамика и структура\n\nАнализ поступлений ПКО\n\n30 дней\nВсе статьи\n0\n10240\n20480\n30720\n40960\n51200\n61440\n71680\n81920\n92160\n102400\n112640\n122880\n133120\n143360\n153600\n25.11\n26.11\n27.11\n28.11\n29.11\n30.11\n01.12\n02.12\n03.12\n04.12\n05.12\n06.12\n07.12\n08.12\n09.12\n10.12\n11.12\n12.12\n13.12\n14.12\n15.12\n16.12\n17.12\n18.12\n19.12\n20.12\n22.12\n23.12\n24.12\n25.12\n Объем\nБыстрый доступ\n\nЖурнал ПКО\n\nРеестр кассовых ордеров\n\nПлан счетов\n\nНастройка счетов МСФО\n\nСтатьи доходов\n\nКлассификатор поступлений\n\nСправочники\n\nУправление мастер-данными\nПоследние операции ПКО\n149 найдено\nВЕСЬ ЖУРНАЛ\nДата\tНаиме",
+ "attempts": 3,
+ "usage": {
+  "input": 90447,
+  "output": 7208,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.25298
+ }
+}

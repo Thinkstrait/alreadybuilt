@@ -1,0 +1,166 @@
+{
+ "category": "chatbot-rag",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "herobot-id--herobot",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 315,
+   "loc": 21899,
+   "tokens": 335494
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 22"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install --no-interaction",
+   "php artisan key:generate",
+   "npm ci",
+   "php artisan migrate --seed --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "port": 8000,
+  "open": "/login",
+  "env_required": [
+   "DB_CONNECTION",
+   "DB_HOST",
+   "DB_PORT",
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "OPENAI_API_KEY",
+   "GEMINI_API_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/herobot-id/herobot",
+  "commit": "626cea484d373ea9af5ed32d3b78aadcbd7355d9",
+  "main_language": "php",
+  "license": "BSD-3-Clause",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8ec708fa65cfb0f68845b3a439d55dae45a710d80bb316c6866b4865bde7eb8a"
+   }
+  ],
+  "copyright": "Copyright (c) 2025, Herobot (https://herobot.id)",
+  "stars": 83,
+  "last_upstream_commit": "2025-10-19",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 6,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from rsms.me, www.googletagmanager.com",
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: Packagist/laravel/framework GHSA-f9x3-7vq9-cph6, Packagist/laravel/reverb GHSA-m27r-m6rx-mhm4, npm/@whiskeysockets/baileys GHSA-qvv5-jq5g-4cgg, npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete customer service chatbot platform whose web interface starts with a local database; only the AI and messaging features need external accounts.",
+  "category": "chatbot-rag",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "pdo_mysql",
+   "bcmath",
+   "pcntl",
+   "zip",
+   "intl"
+  ],
+  "node": "22",
+  "services": [
+   "mariadb"
+  ],
+  "env": [
+   {
+    "name": "DB_CONNECTION",
+    "value": "mysql"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "3306"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "OPENAI_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "GEMINI_API_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "composer install --no-interaction",
+   "php artisan key:generate",
+   "npm ci",
+   "php artisan migrate --seed --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "php artisan test",
+  "example": null,
+  "port": 8000,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "rsms.me",
+   "www.googletagmanager.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login",
+  "title": "Herobot - Log in",
+  "elements": 11
+ },
+ "page_text": "Log in to your Herobot account\nEmail\nPassword\nLog in\n\nForgot your password?\n\nDon't have an account?\n\nRegister →\nBy continuing, you agree to our Terms of Service and Privacy Policy",
+ "attempts": 1,
+ "usage": {
+  "input": 22660,
+  "output": 1877,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06409
+ }
+}

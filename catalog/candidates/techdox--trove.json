@@ -1,0 +1,96 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "techdox--trove",
+  "backing_services": [],
+  "size": {
+   "files": 103,
+   "loc": 18673,
+   "tokens": 251349
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/trove-server ./cmd/trove-server",
+  "run": "TROVE_DB=\"$PWD/trove.db\" ./bin/trove-server",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Techdox/trove",
+  "commit": "00afae3166a8ecdd0482477aa3b24fcedd1ae991",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f238eac6ba245ec4fd9815ae6711160d5fb6c11f8c46543718993cc99439c422"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Techdox",
+  "stars": 68,
+  "last_upstream_commit": "2026-09-10",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Trove is a complete service catalogue whose server and web dashboard start on their own with embedded SQLite, without any agents or accounts.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/trove-server ./cmd/trove-server",
+  "run": "TROVE_DB=\"$PWD/trove.db\" ./bin/trove-server",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Trove Homelab | Read-only Service Catalogue",
+  "elements": 13
+ },
+ "page_text": "Skip to service catalogue\nread-only homelab service catalogue\nupdated 8:15:05 PM\nOPERATIONAL OVERVIEW\nNeeds attention\n\nInvestigate first. Trove does not change a workload.\n\n✓\nNothing needs attention right now.\nAll reporting agents and hosts are online, and discovered services have no current health, state, or image-freshness warnings.\nDISCOVERED INFRASTRUCTURE\nInfrastructure summary\nAdd agent\nCurrent state looks healthy\n0 agents · 0 hosts · 0 services\nNo agents registered. Use Add agent or trove-server agent create <name>.\nEVERYTHING REPORTED\nService catalogue\n\nFilter the discovered inventory. Trove never changes a workload.\n\nrunning\n0\nunhealthy\n0\nstopped\n0\noutdated\n0\nstale\n0\nremoved\n0\nNo services reported yet.\nHISTORY\nRecent changes\n\nState, health, and heartbeat transitions. Same-host flaps are grouped.\n\nNo recent state changes.\nTrove by Techdox · read-only by design · auto-refresh 10s · click a row (or enter) for details · / filter · j/k move · esc close",
+ "attempts": 2,
+ "usage": {
+  "input": 57805,
+  "output": 1788,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13349
+ }
+}

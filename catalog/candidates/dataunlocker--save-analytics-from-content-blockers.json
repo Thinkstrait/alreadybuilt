@@ -1,0 +1,90 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "dataunlocker--save-analytics-from-content-blockers",
+  "backing_services": [],
+  "size": {
+   "files": 9,
+   "loc": 398,
+   "tokens": 6416
+  },
+  "requires": [
+   "node 16"
+  ],
+  "setup": [
+   "npm install"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "port": 80,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/dataunlocker/save-analytics-from-content-blockers",
+  "commit": "b1dee7b950de349d05d487d48334261a620bd655",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6faa0b0c6bca77e7516cbba8f7b8b158aa79ea332121c3b5551448c9259f7cad"
+   }
+  ],
+  "copyright": "Copyright (c) 2017-2019 Nikita Savchenko (https://nikita.tk)",
+  "stars": 259,
+  "last_upstream_commit": "2025-04-17",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a standalone analytics proxy server that starts without any account; only the proxying itself needs internet access.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:16-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm install"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": null,
+  "example": null,
+  "port": 80,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:80",
+  "status": 200,
+  "type": "text/html; charset=UTF-8"
+ },
+ "page_text": "<html>\n\n<head>\n    <title>Test</title>\n    <meta charset=\"UTF-8\"/>\n\n    <!-- Google Tag Manager Setup (a script which loads other analytics tools) -->\n    <!-- Global site tag (gtag.js) - Google Analytics -->\n    <script async src=\"/*(d3d3Lmdvb2dsZXRhZ21hbmFnZXIuY29t)*/*(Z3RhZw)*/*(anM)*?id=UA-XXXXXXXX-X\"></script>\n    <script>\n    window.dataLayer = window.dataLayer || [];\n    function gtag(){dataLayer.push(arguments);}\n    gtag('js', new Date());\n\n    gtag('config', 'UA-XXXXXXXX-X');\n    </script>\n    <!-- End Google Tag Manager Setup -->\n\n    <!-- OR: Plain Google Analytics Setup (just Google Analytics) -->\n    <script>\n        (function(i,s,o,r){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){\n        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date()})(window,document,'script','ga');\n        ga('create', 'UA-98253329-1', 'auto'); // Replace UA-98253329-1 with your tag\n        ga('send', 'pageview');\n    </script>\n    <!-- Masked www.google-analytics.com/analytics.js is be",
+ "attempts": 2,
+ "usage": {
+  "input": 20199,
+  "output": 2323,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06362
+ }
+}

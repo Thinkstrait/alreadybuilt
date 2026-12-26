@@ -1,0 +1,134 @@
+{
+ "category": "helpdesk",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "diendh--zca-bridge",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 181,
+   "loc": 11112,
+   "tokens": 209059
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": null,
+  "port": 4000,
+  "open": "/admin/",
+  "env_required": [
+   "DATABASE_URL",
+   "CHATWOOT_BASE_URL",
+   "CREDENTIALS_KEY",
+   "PUBLIC_BASE_URL",
+   "PORT",
+   "MEDIA_ARCHIVE_ROOT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/diendh/zca-bridge",
+  "commit": "1d7fd5946711ab44ef4427561c872ae0ae7e2248",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": null,
+  "stars": 133,
+  "last_upstream_commit": "2026-09-23",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a self-hosted Zalo-Chatwoot bridge server with an admin dashboard that needs only PostgreSQL to start; Chatwoot and Zalo accounts are needed only for message syncing.",
+  "category": "helpdesk",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "CHATWOOT_BASE_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "CREDENTIALS_KEY",
+    "value": "0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   {
+    "name": "PUBLIC_BASE_URL",
+    "value": "http://localhost:4000"
+   },
+   {
+    "name": "PORT",
+    "value": "4000"
+   },
+   {
+    "name": "MEDIA_ARCHIVE_ROOT",
+    "value": "archive"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "example": null,
+  "port": 4000,
+  "open": "/admin/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4000/admin/",
+  "title": "ZaloCRM Bridge — Admin",
+  "elements": 3
+ },
+ "page_text": "ZALOCRM BRIDGE\n\nAdmin Console\nTạo tài khoản admin\n\nChưa có admin nào. Đặt tài khoản đầu tiên để quản trị bridge.\n\nTên đăng nhập\nMật khẩu\n Tạo & đăng nhập",
+ "attempts": 1,
+ "usage": {
+  "input": 18914,
+  "output": 1256,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05039
+ }
+}

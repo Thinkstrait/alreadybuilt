@@ -1,0 +1,67 @@
+schema_version: 1
+id: shreyashp47--dotrack
+name: DoTrack
+description: Android to-do app that can draw pending tasks on the phone's wallpaper.
+category: todo-list
+keywords: [to-do, tasks, reminders, wallpaper, planner, checklist]
+stack: [kotlin, jetpack-compose, room]
+app_type: mobile
+features:
+  - text: Add and edit tasks with priority and due date
+    evidence: [app/src/main/java/com/shreyash/dotrack/ui/tasks/addedit/AddEditTaskViewModel.kt]
+  - text: Sort, filter, complete and bulk delete tasks
+    evidence: [app/src/main/java/com/shreyash/dotrack/ui/tasks/TasksViewModel.kt]
+  - text: Reminder notification before the due time
+    evidence: [app/src/main/java/com/shreyash/dotrack/workmanager/ReminderSchedulerImpl.kt]
+  - text: Draws pending tasks on the home screen wallpaper
+    evidence: [app/src/main/java/com/shreyash/dotrack/core/util/WallpaperGenerator.kt]
+  - text: Home screen widget listing pending tasks
+    evidence: [app/src/main/java/com/shreyash/dotrack/widget/TaskWidgetService.kt]
+  - text: Custom colors, dark mode and language choice
+    evidence: [app/src/main/java/com/shreyash/dotrack/ui/settings/SettingsViewModel.kt]
+not_included: [Cloud sync or user accounts, Recurring tasks, Subtasks, Task search]
+good_for: A personal offline to-do list on Android
+not_for: Teams or iOS users
+data_model: [Task]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, de, hi, ja]
+size: {files: 121, loc: 9118, tokens: 134576}
+requires: [android sdk 35]
+setup: []
+build: "./gradlew assembleDebug assembleDebugUnitTest"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/main/java/com/shreyash/dotrack/ui, role: Screens and view models}
+  - {path: app/src/main/java/com/shreyash/dotrack/widget, role: Home screen widget}
+  - {path: app/src/main/java/com/shreyash/dotrack/workmanager, role: Reminder scheduling}
+  - {path: app/src/main/java/com/shreyash/dotrack/core/util, role: Wallpaper drawing and task sorting}
+  - {path: domain/src/main/java/com/shreyash/dotrack/domain, role: 'Models, repository interfaces and use cases'}
+  - {path: data/src/main/java/com/shreyash/dotrack/data, role: Room database and preference storage}
+  - {path: core/src/main/java/com/shreyash/dotrack/core, role: Theme and shared code}
+customize:
+  - {what: App name and English texts, where: app/src/main/res/values/strings.xml}
+  - {what: Wallpaper layout and drawn text, where: app/src/main/java/com/shreyash/dotrack/core/util/WallpaperGenerator.kt}
+  - {what: Reminder lead time, where: app/src/main/java/com/shreyash/dotrack/TrackConstants.kt}
+  - {what: Bottom navigation tabs, where: app/src/main/java/com/shreyash/dotrack/navigation/DoTrackDestinations.kt}
+  - {what: 'App ID, version and signing', where: app/build.gradle.kts}
+known_issues: [A signing keystore and its password are committed, Turning off a reminder while editing does not cancel it, Category screens are unreachable from the navigation, Text drawn on the wallpaper is English only, A schema change without a migration erases data]
+source: https://github.com/shreyashp47/DoTrack
+commit: "483ce7ec00c2b11cbbc4735101726ccd128603d7"
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "48220d9fffb9e8626c148ed714695048b52b56b147201898d5900af8f75641cf"}
+copyright: Copyright (c) 2025 Shreyash
+stars: 23
+last_upstream_commit: "2026-08-19"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

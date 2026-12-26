@@ -1,0 +1,70 @@
+schema_version: 1
+id: alaesic--e-store-reactjs
+name: E-Store
+description: Front end to record a shop's products, stock intake and sales; needs a REST API that is not included.
+category: inventory
+keywords: [inventory, stock, sales, shop, store, retail, warehouse]
+stack: [javascript, react, vite, bootstrap, echarts]
+app_type: web
+features:
+  - text: Add, rename, delete and search products
+    evidence: [src/features/products/index.jsx]
+  - text: Record, edit, delete and search stock intake with product lines
+    evidence: [src/features/stock/index.jsx]
+  - text: Record, edit and delete sales, checking quantities against stock
+    evidence: [src/features/sales/index.jsx, src/shared/utils/validators.js]
+  - text: Dashboard with counts, weekday charts and the five latest operations
+    evidence: [src/features/dashboard/index.jsx]
+  - text: Switch between English and French
+    evidence: [src/shared/components/Header/Header.jsx]
+not_included: [Backend API and database, User login and roles, Product prices and revenue totals, 'Online storefront, cart or payments', Low-stock alerts]
+good_for: A shop stock admin screen when you supply the API.
+not_for: A ready-to-run system or online shop.
+data_model: [products, stock-operations, sell-operations]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, fr]
+size: {files: 64, loc: 2636, tokens: 34674}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev -- --host 0.0.0.0
+test: null
+port: 1337
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/routes/index.jsx, role: 'Routes for the dashboard, products, stock and sales pages'}
+  - {path: src/features/products, role: 'Product page, hooks and API calls'}
+  - {path: src/features/stock, role: 'Stock operations page, hooks and API calls'}
+  - {path: src/features/sales, role: 'Sales page, hooks and API calls'}
+  - {path: src/features/dashboard, role: 'Counts, charts and recent activity'}
+  - {path: src/shared/components/common/EntityModal.jsx, role: 'Dialog to add, edit, view and delete records'}
+  - {path: src/shared/hooks/modalStates, role: 'Form state, product lines and submit logic'}
+  - {path: src/api, role: HTTP client and endpoint paths}
+  - {path: public/locales, role: English and French texts}
+customize:
+  - {what: API server address, where: src/api/Client.js}
+  - {what: API endpoint paths, where: src/api/Endpoints.js}
+  - {what: App name and interface texts, where: public/locales}
+  - {what: Main theme color of buttons and links, where: src/assets/styles/index.css}
+  - {what: Form validation rules and messages, where: src/shared/utils/validators.js}
+  - {what: Table columns, where: src/shared/components/common/TableDefault.jsx}
+  - {what: Fields shown in the record dialog, where: src/shared/components/common/EntityModal.jsx}
+  - {what: Sidebar navigation links, where: src/shared/components/SideBar/SideBar.jsx}
+known_issues: [The API on port 3000 is not included; nothing loads or saves without it., The server must update product stock and sales counts and return product id and title in lines., Validation messages and activity times are in French only., 'Names allow only 3-28 unaccented letters, digits or spaces.', Pie chart totals can be overcounted after product reloads., Adding a product twice to a sale can exceed available stock., One package has a critical vulnerability.]
+source: https://github.com/alaesic/E-Store-reactjs
+commit: d2fe2caf3dae66380e4c89af357d30112df25e64
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ef545f51f3fa7450a3e6dabc7a5838046f31b03ad5b3f8c740f5068efaa7021f}
+copyright: Copyright (c) 2025 ! ๛༢
+stars: 32
+last_upstream_commit: "2025-12-10"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

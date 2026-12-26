@@ -1,0 +1,100 @@
+{
+ "category": "crm",
+ "app_type": "other",
+ "fields": {
+  "schema_version": 1,
+  "id": "baryhuang--mcp-hubspot",
+  "backing_services": [],
+  "size": {
+   "files": 23,
+   "loc": 3773,
+   "tokens": 63022
+  },
+  "requires": [
+   "python 3.10"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e ."
+  ],
+  "build": ".venv/bin/python -m compileall -q src && .venv/bin/python -c \"import mcp_server_hubspot.server\"",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "HUBSPOT_ACCESS_TOKEN",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/baryhuang/mcp-hubspot",
+  "commit": "4a8345f2507b4159fc84eb500c74669329076f53",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d000f075fb2492a107d4d4ec79c628bfbb3e9ef2c66ed9453e9201d7ee3dfd22"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 peakmojo",
+  "stars": 129,
+  "last_upstream_commit": "2025-11-11",
+  "verification": "build",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 17,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/anyio GHSA-82r6-8w77-94w6, PyPI/certifi GHSA-6q48-6c7w-9gw2, PyPI/h11 GHSA-vqfr-h8mv-ghfj, PyPI/nltk GHSA-7p94-766c-hgjp"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server for HubSpot that runs with a dummy token, but real data needs a HubSpot account and it fetches an embedding model at startup, so it is only checked by build.",
+  "category": "crm",
+  "app_type": "other",
+  "verify": "build",
+  "image": "python:3.10-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "HUBSPOT_ACCESS_TOKEN",
+    "value": "test"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e ."
+  ],
+  "build": ".venv/bin/python -m compileall -q src && .venv/bin/python -c \"import mcp_server_hubspot.server\"",
+  "run": ".venv/bin/mcp-server-hubspot",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 14519,
+  "output": 2532,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05436
+ }
+}

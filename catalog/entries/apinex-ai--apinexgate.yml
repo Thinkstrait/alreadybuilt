@@ -1,0 +1,66 @@
+schema_version: 1
+id: apinex-ai--apinexgate
+name: APInexGate
+description: Self-hosted storefront for reselling AI model API access to customers.
+category: developer-tool
+keywords: [ai api, reseller, api keys, llm proxy, credits, token billing]
+stack: [typescript, fastify, react, sqlite]
+app_type: web
+features:
+  - text: Proxies OpenAI and Anthropic style API calls
+    evidence: [server/gateway.ts]
+  - text: Customers create API keys
+    evidence: [src/pages/ApiKeys.tsx]
+  - text: Charges token usage to a USD wallet
+    evidence: [server/tokenReservations.ts]
+  - text: Stores requests-per-minute (RPM) plans with prices and expiry dates
+    evidence: [server/rpmPlans.ts]
+  - text: Chat playground
+    evidence: [src/pages/Playground.tsx]
+not_included: [Working crypto checkout for RPM plans, Interface translations]
+good_for: Operators reselling APInex model access under their own brand.
+not_for: Running AI models on your own hardware; requests are forwarded upstream.
+data_model: [users, api_keys, usage_events, model_catalog, promo_codes]
+auth: [oauth, api-key]
+external_services: [APInex, Google OAuth]
+backing_services: []
+ui_languages: [en]
+size: {files: 205, loc: 61950, tokens: 789023}
+requires: [node 22]
+setup: [cp .env.example .env, npm ci]
+build: null
+run: npm run dev:full
+test: null
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server/index.ts, role: 'Server entry: sets up Fastify and CORS, then starts background jobs'}
+  - {path: server/gateway.ts, role: Public /v1 proxy endpoints}
+  - {path: server/routes.ts, role: Customer and admin dashboard API}
+  - {path: server/db.ts, role: SQLite schema and migrations}
+  - {path: src/pages, role: Public and customer pages}
+  - {path: src/admin, role: Admin console}
+  - {path: src/developers, role: API documentation pages}
+  - {path: shared, role: 'Billing, brand and limit rules used by the app'}
+  - {path: tests, role: Automated tests}
+customize:
+  - {what: 'Site name, URL and contact, set in .env copy', where: ".env.example"}
+  - {what: Upstream address for proxied requests (baseUrlsForUpstream), where: server/gateway.ts}
+  - {what: Gmail-only rule for Google login, where: server/googleAuth.ts}
+  - {what: Database tables, where: server/db.ts}
+known_issues: [The function for buying RPM plans with crypto only returns an error, Google login accepts only gmail.com accounts, Startup resets model routes to the APInex upstream]
+source: https://github.com/Apinex-AI/APInexGate
+commit: "9821e7696432c507066d8d00d2da0ceaf862b70a"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a81b86648d3a08662e1c6fd551de5768a4e013ca6f56ed7868376edd21f86fef}
+copyright: Copyright (c) 2026 APInex (https://apinex.bond)
+stars: 59
+last_upstream_commit: "2026-11-29"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

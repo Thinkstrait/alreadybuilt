@@ -1,0 +1,73 @@
+schema_version: 1
+id: marselsel--lexware-mcp-server
+name: Lexware Office MCP Server
+description: MCP server that lets an AI assistant read and draft records in Lexware Office.
+category: accounting
+keywords: [accounting, bookkeeping, invoices, receipts, ai assistant, buchhaltung]
+stack: [typescript, nodejs, skybridge]
+app_type: api
+features:
+  - text: Reads contacts and articles
+    evidence: [src/tools/contacts.ts, src/tools/articles.ts]
+  - text: Totals the voucher list by type, status, month or contact
+    evidence: [src/tools/documents.ts]
+  - text: Creates draft invoices, quotations and other sales documents
+    evidence: [src/tools/documents.ts]
+  - text: Creates and updates contacts and bookkeeping vouchers
+    evidence: [src/tools/contacts.ts, src/tools/vouchers.ts]
+  - text: Uploads receipts via a single-use link or curl command
+    evidence: [src/uploads/routes.ts, src/tools/uploads.ts]
+  - text: Issuing final documents, off by default
+    evidence: [src/tools/documents.ts, src/config.ts]
+  - text: Optional file fetch from share links on allowed hosts
+    evidence: [src/uploads/fetch-url.ts, src/tools/url-upload.ts]
+not_included: [Sending documents to customers by email, Web dashboard, Separate Lexware API keys per user, Receiving webhook events, Local stdio transport]
+good_for: Self-hosting a link between an MCP client and one Lexware Office account.
+not_for: Users of other accounting software or wanting a standalone app.
+data_model: []
+auth: [oauth, api-key]
+external_services: [Lexware Office]
+backing_services: []
+ui_languages: [en]
+size: {files: 76, loc: 14992, tokens: 268812}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: npm test
+port: 3000
+open: /status
+env_required: [LEXWARE_API_KEY, MCP_AUTH_TOKEN, PORT]
+config_files: []
+structure:
+  - {path: src/server.ts, role: 'Entry point, auth gate, health check and upload route mounting'}
+  - {path: src/config.ts, role: Environment variable parsing and capability tiers}
+  - {path: src/tools, role: 'MCP tool definitions, registered by tier in index.ts'}
+  - {path: src/lexware, role: 'Lexware API client, rate limiter, errors and types'}
+  - {path: src/uploads, role: 'Upload tickets, upload page and routes, URL fetching'}
+  - {path: src/oauth.ts, role: OAuth token checks and metadata}
+  - {path: src/auth.ts, role: Static bearer token check}
+  - {path: tests, role: Test suite}
+  - {path: Dockerfile, role: Container build}
+customize:
+  - {what: 'API key, sign-in and tool tiers, set in a copy of this file', where: ".env.example"}
+  - {what: Instructions sent to connecting clients, where: src/instructions.ts}
+  - {what: 'Server name, title and description', where: src/server.ts}
+  - {what: Which tools are registered in each tier, where: src/tools/index.ts}
+  - {what: Sales document tools, where: src/tools/documents.ts}
+  - {what: Upload page texts and look, where: src/uploads/page.ts}
+  - {what: API retries and request rate limit, where: src/lexware/client.ts}
+known_issues: [Needs internet access to the Lexware API., 'Upload tickets are in memory: run one instance; restarts void them.', OAuth without OAUTH_ALLOWED_EMAIL_DOMAINS admits any user of the issuer.]
+source: https://github.com/marselsel/Lexware-MCP-Server
+commit: "4c49fda01e891dc0541ffd8ac49378d2cf34dc04"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "30fb09df0353572db11f3d62414e00d1a671d917555e42cb270f4637a879e210"}
+copyright: Copyright (c) 2026 marselsel
+stars: 46
+last_upstream_commit: "2026-12-15"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

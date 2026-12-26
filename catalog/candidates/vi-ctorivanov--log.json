@@ -1,0 +1,101 @@
+{
+ "category": "time-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "vi-ctorivanov--log",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 12,
+   "loc": 8137,
+   "tokens": 687196
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions mysqli, pdo_mysql"
+  ],
+  "setup": [],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000",
+  "test": null,
+  "port": 8000,
+  "open": "/log.php",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/vi-ctorivanov/Log",
+  "commit": "0993bb6d4ec06e19d2dcd2b375834c35dfa75a91",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0ca2f2082c16a494307c2a90a553d99c5b0bf529bcad4029c1229e5a1a463d20"
+   }
+  ],
+  "copyright": "Copyright (c) 2018 victor ivanov",
+  "stars": 34,
+  "last_upstream_commit": "2025-01-18",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A PHP and MySQL web interface that visualizes personal time logs; it needs only a local database.",
+  "category": "time-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "mysqli",
+   "pdo_mysql"
+  ],
+  "node": null,
+  "services": [
+   "mysql"
+  ],
+  "env": [],
+  "config_files": [],
+  "setup": [],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/log.php",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/log.php",
+  "title": "",
+  "elements": 0
+ },
+ "page_text": "\nWarning: include(assets/credentials.php): Failed to open stream: No such file or directory in /work/app/assets/construct.php on line 3\n\nWarning: include(): Failed opening 'assets/credentials.php' for inclusion (include_path='.:/usr/local/lib/php') in /work/app/assets/construct.php on line 3\n\nFatal error: Uncaught mysqli_sql_exception: No such file or directory in /work/app/assets/helpers.php:7 Stack trace: #0 /work/app/assets/helpers.php(7): mysqli->__construct(NULL, NULL, Object(SensitiveParameterValue), NULL) #1 /work/app/assets/helpers.php(26): connect() #2 /work/app/assets/construct.php(10): checkType('home') #3 /work/app/log.php(18): include('/work/app/asset...') #4 {main} thrown in /work/app/assets/helpers.php on line 7\n",
+ "attempts": 1,
+ "usage": {
+  "input": 4715,
+  "output": 600,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.01543
+ }
+}

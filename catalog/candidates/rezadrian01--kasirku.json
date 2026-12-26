@@ -1,0 +1,123 @@
+{
+ "category": "pos",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "rezadrian01--kasirku",
+  "backing_services": [],
+  "size": {
+   "files": 190,
+   "loc": 13517,
+   "tokens": 211557
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions gd, intl, zip",
+   "node 22",
+   "apt unzip"
+  ],
+  "setup": [
+   "composer install --no-interaction",
+   "npm ci",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "touch database/database.sqlite",
+   "php artisan migrate --seed --force",
+   "php artisan storage:link"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "php artisan test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/rezadrian01/Kasirku",
+  "commit": "48e3035536383ec6ba0219a42a8204c817af7fa5",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "ed5829dbcbac80794328c8a6cedaf607650cb48709f8505d3ca6466ff9b9336f"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Ahmad Reza Adrian",
+  "stars": 68,
+  "last_upstream_commit": "2026-12-14",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.bunny.net, picsum.photos"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete restaurant point-of-sale web app that starts with SQLite; only online payment needs a Midtrans account.",
+  "category": "pos",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [
+   "unzip"
+  ],
+  "php_extensions": [
+   "intl",
+   "gd",
+   "zip"
+  ],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "composer install --no-interaction",
+   "npm ci",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "touch database/database.sqlite",
+   "php artisan migrate --seed --force",
+   "php artisan storage:link"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "php artisan test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.bunny.net",
+   "picsum.photos"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Kasirku - Menu - Laravel",
+  "elements": 36
+ },
+ "page_text": "Kasirku\n\nPilih menu favorit Anda\n\nKeranjang\nSemua Kategori\nNasi Goreng Spesial\nMakanan\nRp 25.000,00\nTambah ke Keranjang\nMie Ayam Bakso\nMakanan\nRp 20.000,00\nTambah ke Keranjang\nAyam Geprek\nMakanan\nRp 22.000,00\nTambah ke Keranjang\nEs Teh Manis\nMinuman\nRp 5.000,00\nTambah ke Keranjang\nEs Jeruk\nMinuman\nRp 7.000,00\nTambah ke Keranjang\nKopi Susu\nMinuman\nRp 12.000,00\nTambah ke Keranjang\nKentang Goreng\nSnack\nRp 15.000,00\nTambah ke Keranjang\nTahu Crispy\nSnack\nRp 10.000,00\nTambah ke Keranjang\nEs Krim Coklat\nDessert\nRp 13.000,00\nTambah ke Keranjang\nPudding Karamel\nDessert\nRp 11.000,00\nTambah ke Keranjang\n\nAnda telah melihat semua produk\n\nMenampilkan 10 produk",
+ "attempts": 1,
+ "usage": {
+  "input": 16257,
+  "output": 1126,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04377
+ }
+}

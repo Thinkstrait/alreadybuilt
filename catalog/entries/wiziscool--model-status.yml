@@ -1,0 +1,70 @@
+schema_version: 1
+id: wiziscool--model-status
+name: Model Status
+description: Monitors models on OpenAI-compatible APIs and shows their status publicly.
+category: uptime-monitoring
+keywords: [uptime, status page, ai models, llm, latency, monitoring]
+stack: [typescript, nodejs, react, sqlite, tailwindcss]
+app_type: web
+features:
+  - text: Scheduled sync of model lists from multiple upstream APIs
+    evidence: [apps/api/src/services/catalog.ts]
+  - text: Scheduled streaming chat probes with retries
+    evidence: [apps/api/src/services/probe.ts]
+  - text: Public status page with latency and history, 90m to 30d
+    evidence: [apps/web/src/pages/PublicDashboard.tsx]
+  - text: Admin settings for upstreams, intervals and thresholds
+    evidence: [apps/api/src/services/settings.ts]
+  - text: Rename, hide, reorder models; clear probe history
+    evidence: [apps/api/src/services/models.ts]
+  - text: Admin login and password change
+    evidence: [apps/api/src/services/auth.ts]
+  - text: English and Chinese UI
+    evidence: [apps/web/src/i18n.ts]
+not_included: ['Alerts by email, webhook or chat', 'Website, ping or TCP checks', Incident or maintenance notices, Multiple users or roles, Automatic deletion of old probe records]
+good_for: AI API or relay operators who want a public page showing which models work
+not_for: Monitoring general websites or servers, or teams that need failure alerts
+data_model: [upstreams, models, probes, app_settings, admin_users, admin_sessions]
+auth: [email-password]
+external_services: [OpenAI-compatible model API]
+backing_services: []
+ui_languages: [en, zh-CN]
+size: {files: 47, loc: 8384, tokens: 123108}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: npm run start
+test: npm test
+port: 3000
+open: /
+env_required: [ADMIN_BOOTSTRAP_PASSWORD, SESSION_SECRET, WEB_ORIGIN]
+config_files: []
+structure:
+  - {path: apps/api/src/server.ts, role: HTTP routes and serving of the built web app}
+  - {path: apps/api/src/db.ts, role: 'SQLite schema, migrations and queries'}
+  - {path: apps/api/src/services/probe.ts, role: 'Probe requests, retries and scoring'}
+  - {path: apps/api/src/services/scheduler.ts, role: Timers for catalog sync and probe cycles}
+  - {path: apps/api/src/services/dashboard.ts, role: Status and latency summaries for the dashboards}
+  - {path: apps/api/src/services/settings.ts, role: 'Runtime settings, defaults and upstreams'}
+  - {path: apps/web/src/pages/PublicDashboard.tsx, role: Public status page}
+  - {path: apps/web/src/pages/AdminPanel.tsx, role: Admin console}
+  - {path: packages/shared/src/index.ts, role: Types and time ranges shared by API and web}
+customize:
+  - {what: 'Default site title, timings, thresholds and first upstream', where: apps/api/src/services/settings.ts}
+  - {what: Public page texts, where: apps/web/src/i18n.ts}
+  - {what: Admin panel texts, where: apps/web/src/adminCopy.ts}
+  - {what: Project repository link, where: packages/shared/src/index.ts}
+known_issues: ['First upstream is preset to the author''s API address, without a key', Admin login needs ADMIN_BOOTSTRAP_PASSWORD and SESSION_SECRET set, WEB_ORIGIN must match the browser address or admin changes fail, Login has no rate limit]
+source: https://github.com/WizisCool/model-status
+commit: "9dab02894a6aebdc26b988bcfc87e7c96813dfd7"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "15dd0e9177ec6d0096ef04206573d9c4164131f429b577a57a6f255e205bd280"}
+copyright: Copyright (c) 2026 WizisCool
+stars: 43
+last_upstream_commit: "2026-04-07"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

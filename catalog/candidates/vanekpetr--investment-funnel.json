@@ -1,0 +1,103 @@
+{
+ "category": "personal-finance",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "vanekpetr--investment-funnel",
+  "backing_services": [],
+  "size": {
+   "files": 24,
+   "loc": 2845,
+   "tokens": 45376
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --frozen"
+  ],
+  "build": null,
+  "run": ".venv/bin/funnel",
+  "test": ".venv/bin/pytest",
+  "port": 8222,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/VanekPetr/investment-funnel",
+  "commit": "96dca2e527a051aedd01a3a96f750ca6779f1883",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cef097345bf3222ea9adfbeeeaeb6eb532f3549624eff44712dcecbd34fa89b9"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Petr Vanek",
+  "stars": 77,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 7,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net",
+  "Packages with a critical vulnerability: PyPI/certifi GHSA-6q48-6c7w-9gw2, PyPI/pillow GHSA-332p-7hrc-92wf, PyPI/pillow GHSA-5x8w-8jj5-q52h, PyPI/pillow GHSA-8g5g-8vmr-9782"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Dash web dashboard for backtesting investment strategies that runs locally without any account or special hardware.",
+  "category": "personal-finance",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --frozen"
+  ],
+  "build": null,
+  "run": ".venv/bin/funnel",
+  "test": ".venv/bin/pytest",
+  "example": null,
+  "port": 8222,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8222",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8222/overview",
+  "title": "Overview",
+  "elements": 15
+ },
+ "page_text": "OverviewLifecycleBacktestAI Feature Selection\nInvestment Funnel\n\nSelected dates for market overview\n\nFind your fund\n\nSelect here\n\nShow top performers for each asset class\n\nyes\nno\nShow Plot",
+ "attempts": 2,
+ "usage": {
+  "input": 32966,
+  "output": 1939,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08532
+ }
+}

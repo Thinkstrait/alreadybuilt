@@ -1,0 +1,87 @@
+{
+ "category": "accounting",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "sboehler--knut",
+  "backing_services": [],
+  "size": {
+   "files": 101,
+   "loc": 13676,
+   "tokens": 138779
+  },
+  "requires": [
+   "go 1.21"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o knut .",
+  "run": "./knut --help",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/sboehler/knut",
+  "commit": "62e516d3e46b6a4b4ea9a78229b4c6c620b14ffa",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": null,
+  "stars": 59,
+  "last_upstream_commit": "2026-09-27",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "knut is a complete command-line plain-text accounting tool that runs offline on local journal files.",
+  "category": "accounting",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.21-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o knut .",
+  "run": "./knut --help",
+  "test": "go test ./...",
+  "example": "./knut balance -v CHF --months --to 2020-04-01 doc/example.knut",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "knut is a plain text accounting tool for tracking personal finances and investments.\n\nUsage:\n  knut [command]\n\nAvailable Commands:\n  balance     create a balance sheet\n  check       check the journal\n  completion  output shell completion code [bash|zsh]\n  fetch       Fetch quotes from Yahoo! Finance\n  format      Format the given journal\n  help        Help about any command\n  import      Import financial account statements\n  infer       Auto-assign accounts in a journal\n  portfolio   Portfolio management commands\n  print       print the journal\n  transcode   transcode to beancount\n\nFlags:\n  -h, --help      help for knut\n  -v, --version   version for knut\n\nUse \"knut [command] --help\" for more information about a command.\n",
+  "example_output": "+---------------+------------+------------+------------+------------+------------+\n|    Account    | 2019-12-31 | 2020-01-31 | 2020-02-29 | 2020-03-31 | 2020-04-01 |\n+---------------+------------+------------+------------+------------+------------+\n| Assets        |            |            |            |            |            |\n|   BankAccount |     10,000 |     11,800 |     14,127 |     14,127 |     14,127 |\n|   Portfolio   |            |      1,025 |        919 |        856 |        819 |\n|               |            |            |            |            |            |\n| Total (A+L)   |     10,000 |     12,825 |     15,046 |     14,983 |     14,946 |\n+---------------+------------+------------+------------+------------+------------+\n| Equity        |            |            |            |            |            |\n|   Equity      |     10,000 |     10,003 |     12,825 |     15,046 |     14,983 |\n|               |            |            |            |            |            |\n| Income        |            |            |            |            |            |\n|   Portfolio   |            |         26 |       -106 |        -63 |        -37 |\n|   Salary      |            |      5,000 |      5,000 |            |            |\n|               |            |            |            |            |            |\n| Expenses      |            |            |            |            |            |\n|   Fees        |            |         -4 |            |            |            |\n|   Groceries   |            |       -200 |       -673 |            |            |\n|   Rent        |            |     -2,000 |     -2,000 |            |            |\n|               |            |            |            |            |            |\n| Total (E+I+E) |     10,000 |     12,825 |     15,046 |     14,983 |     14,946 |\n+---------------+------------+------------+------------+------------+------------+\n| Delta         |            |            |            |            |            |\n+---------------+------------+------------+------------+------------+------------+\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 7793,
+  "output": 609,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02168
+ }
+}

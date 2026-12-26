@@ -1,0 +1,105 @@
+{
+ "category": "accounting",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "marselsel--lexware-mcp-server",
+  "backing_services": [],
+  "size": {
+   "files": 76,
+   "loc": 14992,
+   "tokens": 268812
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "port": 3000,
+  "open": "/status",
+  "env_required": [
+   "LEXWARE_API_KEY",
+   "MCP_AUTH_TOKEN",
+   "PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/marselsel/Lexware-MCP-Server",
+  "commit": "4c49fda01e891dc0541ffd8ac49378d2cf34dc04",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "30fb09df0353572db11f3d62414e00d1a671d917555e42cb270f4637a879e210"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 marselsel",
+  "stars": 46,
+  "last_upstream_commit": "2026-12-15",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hostable MCP server that starts with a dummy API key; only the actual Lexware calls need a real account.",
+  "category": "accounting",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "LEXWARE_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "MCP_AUTH_TOKEN",
+    "value": "test-token-for-local-checks-only-0000"
+   },
+   {
+    "name": "PORT",
+    "value": "3000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/status",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\"status\":\"ok\"}",
+ "attempts": 1,
+ "usage": {
+  "input": 15306,
+  "output": 885,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03946
+ }
+}

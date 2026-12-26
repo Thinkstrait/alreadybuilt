@@ -1,0 +1,120 @@
+{
+ "category": "project-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "spranab--saga-mcp",
+  "backing_services": [],
+  "size": {
+   "files": 55,
+   "loc": 9502,
+   "tokens": 167556
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npm run build",
+   "node init-db.mjs"
+  ],
+  "build": null,
+  "run": "node dist/web/index.js --port 3000",
+  "test": "node --test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DB_PATH"
+  ],
+  "config_files": [
+   {
+    "path": "init-db.mjs",
+    "purpose": "Creates the SQLite database through the MCP server, because saga-web only opens an existing one."
+   }
+  ],
+  "source": "https://github.com/spranab/saga-mcp",
+  "commit": "1dc726f8e6c5083a99d4c0049968b8757ebd1568",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8602c373fa829dfea2eab9442420b2b579ea1512aac1fdcd138858c06ef110bb"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Pranab Sarkar",
+  "stars": 45,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete project tracker (MCP server with a web UI) that stores data in a local SQLite file and needs no external accounts.",
+  "category": "project-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DB_PATH",
+    "value": ".tracker.db"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "init-db.mjs",
+    "content": "import { Client } from '@modelcontextprotocol/sdk/client/index.js';\nimport { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';\n\nconst client = new Client({ name: 'init-db', version: '1.0.0' });\nawait client.connect(new StdioClientTransport({ command: 'node', args: ['dist/index.js'], env: process.env }));\n\nasync function call(name, args) {\n  const result = await client.callTool({ name, arguments: args });\n  if (result.isError) throw new Error(JSON.stringify(result.content));\n}\n\nawait call('tracker_init', { project_name: 'Demo Project' });\nawait call('epic_create', { project_id: 1, name: 'Getting started' });\nawait call('task_create', { epic_id: 1, title: 'Try the web UI' });\nawait client.close();\n",
+    "purpose": "Creates the SQLite database through the MCP server, because saga-web only opens an existing one."
+   }
+  ],
+  "setup": [
+   "npm ci",
+   "npm run build",
+   "node init-db.mjs"
+  ],
+  "build": null,
+  "run": "node dist/web/index.js --port 3000",
+  "test": "node --test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/#p=1",
+  "title": "Saga",
+  "elements": 12
+ },
+ "page_text": "saga.\nDemo Project · 1 tasks\n+ Project\n⟳\n/work/app/.tracker.db\nOverview\nBoard\nEpics\nNotes\nTemplates\nActivity\n1\nTASKS\n0\nDONE\n0\nIN PROGRESS\n0\nIN REVIEW\n0\nBLOCKED\n0\nOVERDUE\nDemo Project\nactive\n0% complete\nEdit\nEpics (1) + Epic\nGetting started\nmedium\nplanned\nArchive\n0/1",
+ "attempts": 2,
+ "usage": {
+  "input": 32807,
+  "output": 2752,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09313
+ }
+}

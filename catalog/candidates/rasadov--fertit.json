@@ -1,0 +1,220 @@
+{
+ "category": "newsletter",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "rasadov--fertit",
+  "backing_services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "size": {
+   "files": 25,
+   "loc": 1159,
+   "tokens": 12637
+  },
+  "requires": [
+   "go 1.23",
+   "apt postgresql-client"
+  ],
+  "setup": [
+   "go mod download",
+   "psql -f internal/database/postgres/migrations/001_initial_migration.sql",
+   "psql -f internal/database/postgres/migrations/002_initial_tables.sql",
+   "psql -f internal/database/postgres/migrations/003_initial_triggers.sql"
+  ],
+  "build": "go build -o fertit ./cmd/server",
+  "run": "./fertit",
+  "test": null,
+  "port": 8080,
+  "open": "/admin/xxxloginyyy",
+  "env_required": [
+   "JWT_SECRET",
+   "JWT_ISSUER",
+   "ADMIN_USER",
+   "ADMIN_USERNAME",
+   "ADMIN_PASSWORD",
+   "SMTP_HOST",
+   "SMTP_PORT",
+   "SMTP_USER",
+   "SMTP_PASSWORD",
+   "REDIS_HOST",
+   "REDIS_PORT",
+   "POSTGRES_HOST",
+   "POSTGRES_PORT",
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "POSTGRES_DB",
+   "PGHOST",
+   "PGUSER",
+   "PGPASSWORD",
+   "PGDATABASE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/rasadov/Fertit",
+  "commit": "3fc96c5c4f69a6da0708da5b614b0c8e50db51e5",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "36d03ec191f33125748f2e3a51bf5d406fa817f5a1ca0fcdd39d3a5d9a22d674"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Rauf Asadov",
+  "stars": 23,
+  "last_upstream_commit": "2025-07-23",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 9,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from cdnjs.cloudflare.com",
+  "Packages with a critical vulnerability: Go/github.com/jackc/pgx/v5 GHSA-9jj7-4m8r-rfcm, Go/github.com/jackc/pgx/v5 GHSA-xgrm-4fwx-7qm8, Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete newsletter web application that needs only PostgreSQL, Redis and an SMTP server, all of which are available locally.",
+  "category": "newsletter",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.23-bookworm",
+  "packages": [
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "JWT_SECRET",
+    "value": "test-jwt-secret"
+   },
+   {
+    "name": "JWT_ISSUER",
+    "value": "mailmanager"
+   },
+   {
+    "name": "ADMIN_USER",
+    "value": "admin"
+   },
+   {
+    "name": "ADMIN_USERNAME",
+    "value": "admin"
+   },
+   {
+    "name": "ADMIN_PASSWORD",
+    "value": "test-password"
+   },
+   {
+    "name": "SMTP_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "SMTP_PORT",
+    "value": "1025"
+   },
+   {
+    "name": "SMTP_USER",
+    "value": "test@example.com"
+   },
+   {
+    "name": "SMTP_PASSWORD",
+    "value": "test"
+   },
+   {
+    "name": "REDIS_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "REDIS_PORT",
+    "value": "6379"
+   },
+   {
+    "name": "POSTGRES_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "POSTGRES_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_DB",
+    "value": "app"
+   },
+   {
+    "name": "PGHOST",
+    "value": "localhost"
+   },
+   {
+    "name": "PGUSER",
+    "value": "app"
+   },
+   {
+    "name": "PGPASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "PGDATABASE",
+    "value": "app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "psql -f internal/database/postgres/migrations/001_initial_migration.sql",
+   "psql -f internal/database/postgres/migrations/002_initial_tables.sql",
+   "psql -f internal/database/postgres/migrations/003_initial_triggers.sql"
+  ],
+  "build": "go build -o fertit ./cmd/server",
+  "run": "./fertit",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/admin/xxxloginyyy",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdnjs.cloudflare.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/admin/xxxloginyyy",
+  "title": "Admin Login",
+  "elements": 4
+ },
+ "page_text": "Admin Access\n\nSecure login to your dashboard\n\nUsername\nPassword\nSign In\n\nYour connection is secured with end-to-end encryption\n\n© 2025 rasadov - Secure Admin Portal",
+ "attempts": 3,
+ "usage": {
+  "input": 61243,
+  "output": 10873,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.23122
+ }
+}

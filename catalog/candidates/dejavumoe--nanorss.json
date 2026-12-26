@@ -1,0 +1,116 @@
+{
+ "category": "rss-reader",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "dejavumoe--nanorss",
+  "backing_services": [],
+  "size": {
+   "files": 221,
+   "loc": 41965,
+   "tokens": 726594
+  },
+  "requires": [
+   "rust 1",
+   "node 24"
+  ],
+  "setup": [
+   "npx --yes pnpm@11 -C web install --frozen-lockfile",
+   "cargo fetch --locked"
+  ],
+  "build": "npx --yes pnpm@11 -C web build && cargo build --release --locked",
+  "run": "./target/release/nanorss serve",
+  "test": "cargo test --locked",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "NANORSS_DATA_DIR",
+   "NANORSS_LISTEN",
+   "NANORSS_BASE_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/DejavuMoe/NanoRSS",
+  "commit": "a148b17bd58271313c92a30337edbd72e5f399a8",
+  "main_language": "rust",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": null,
+  "stars": 21,
+  "last_upstream_commit": "2026-12-25",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted RSS reader using embedded SQLite, and it starts without any account or external service.",
+  "category": "rss-reader",
+  "app_type": "web",
+  "verify": "web",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "NANORSS_DATA_DIR",
+    "value": "data"
+   },
+   {
+    "name": "NANORSS_LISTEN",
+    "value": "0.0.0.0:8080"
+   },
+   {
+    "name": "NANORSS_BASE_URL",
+    "value": "http://localhost:8080"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@11 -C web install --frozen-lockfile",
+   "cargo fetch --locked"
+  ],
+  "build": "npx --yes pnpm@11 -C web build && cargo build --release --locked",
+  "run": "./target/release/nanorss serve",
+  "test": "cargo test --locked",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Setup · NanoRSS",
+  "elements": 9
+ },
+ "page_text": "Set up NanoRSS\n\nThe one-time setup token is in the server’s startup log, right after setup_token=\n\nSetup token\nUsername\nPassword\nAt least 12 characters, different from the username\nCreate account\n\nPowered by\nNanoRSS",
+ "attempts": 2,
+ "usage": {
+  "input": 49488,
+  "output": 3166,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13064
+ }
+}

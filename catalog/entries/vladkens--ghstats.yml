@@ -1,0 +1,74 @@
+schema_version: 1
+id: vladkens--ghstats
+name: ghstats
+description: Self-hosted dashboard keeping GitHub repository traffic and star history for maintainers.
+category: analytics-dashboard
+keywords: [github stats, repo traffic, visitors, star history, open source, downloads, badges]
+stack: [rust, axum, sqlite, htmx, chartjs]
+app_type: web
+features:
+  - text: Scheduled sync of repo views, clones, referrers and popular paths
+    evidence: [src/helpers.rs, src/main.rs]
+  - text: Star history and daily release download snapshots
+    evidence: [src/helpers.rs]
+  - text: Repo table and per-repo pages with charts by period
+    evidence: [src/routes/html.rs, assets/app.js]
+  - text: Embeddable SVG badges and stat cards, with a card builder page
+    evidence: [src/routes/badge.rs, src/routes/card.rs]
+  - text: JSON repo list API protected by a shared token
+    evidence: [src/routes/api.rs, src/routes/mod.rs]
+  - text: Query filters for which repos are collected or shown
+    evidence: [src/filter.rs, src/state.rs]
+  - text: Health endpoint reporting database and sync status
+    evidence: [src/main.rs]
+not_included: [Login or user accounts for the web pages, Email or webhook alerts, CSV export, Settings or repository management in the web UI, GitLab or other non-GitHub sources]
+good_for: Maintainers and organizations wanting their own long-term GitHub repo statistics
+not_for: Website visitor analytics, or a service where many users connect their own GitHub
+data_model: [repos, repo_stats, repo_referrers, repo_release_assets, RepoPopularPath]
+auth: [api-key]
+external_services: [GitHub]
+backing_services: []
+ui_languages: [en]
+size: {files: 18, loc: 9546, tokens: 140602}
+requires: [rust 1]
+setup: [mkdir -p data, cargo fetch --locked]
+build: cargo build --release --locked
+run: cargo run --release --locked
+test: cargo test --locked
+port: 8080
+open: /
+env_required: [GITHUB_TOKEN, DB_PATH, GHS_DISABLE_VERSION_CHECK]
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'Startup, router, sync schedule, health endpoint'}
+  - {path: src/state.rs, role: Settings from environment variables and repo filtering}
+  - {path: src/helpers.rs, role: Sync of repository data from GitHub}
+  - {path: src/gh_client.rs, role: GitHub API client}
+  - {path: src/db_client.rs, role: 'SQLite schema, migrations and queries'}
+  - {path: src/routes/mod.rs, role: Route list and API token check}
+  - {path: src/routes/html.rs, role: HTML pages}
+  - {path: src/routes/card.rs, role: SVG cards}
+  - {path: src/routes/badge.rs, role: SVG badges}
+  - {path: assets, role: 'Stylesheet, browser script, icon and vendored libraries'}
+customize:
+  - {what: Colors and layout of web pages, where: assets/app.css}
+  - {what: Page texts and header, where: src/routes/html.rs}
+  - {what: Site icon, where: assets/favicon.svg}
+  - {what: Card design and colors, where: src/routes/card.rs}
+  - {what: Data collected on each sync, where: src/helpers.rs}
+  - {what: Database schema and queries, where: src/db_client.rs}
+  - {what: Default sync schedule, where: src/main.rs}
+known_issues: [Needs internet access to the GitHub API to collect data]
+source: https://github.com/vladkens/ghstats
+commit: ff5987c908cb9a9cf0e7bfd129cadbbd667f27b9
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "65f575b0127a4383e4710c5ffefe2c5a9ab906231013f42ba899f3fa9b9fdaaf"}
+copyright: Copyright (c) 2024 vladkens
+stars: 220
+last_upstream_commit: "2026-12-17"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,79 @@
+schema_version: 1
+id: shaikhspeare--wanderlog-mcp
+name: wanderlog-mcp
+description: MCP server that lets AI agents view and edit Wanderlog trip itineraries.
+category: travel-planning
+keywords: [trip planner, itinerary, vacation, holiday, travel agent, ai assistant, budget]
+stack: [typescript, nodejs, mcp]
+app_type: api
+features:
+  - text: List, read, create and delete trips
+    evidence: [src/tools/list-trips.ts, src/tools/create-trip.ts]
+  - text: Add, move and remove places
+    evidence: [src/tools/add-place.ts, src/tools/move-place.ts]
+  - text: Add hotels, flights, transit and car rentals
+    evidence: [src/tools/add-flight.ts]
+  - text: Add notes and checklists
+    evidence: [src/tools/add-checklist.ts]
+  - text: Track budget expenses
+    evidence: [src/tools/add-expense.ts]
+  - text: Keep a trip journal
+    evidence: [src/tools/add-journal.ts]
+  - text: Search places and hotel prices
+    evidence: [src/tools/search-places.ts, src/tools/search-hotels.ts]
+  - text: Read public travel guides
+    evidence: [src/tools/get-guide.ts]
+  - text: Get share links
+    evidence: [src/tools/get-trip-url.ts]
+  - text: Runs over stdio or HTTP
+    evidence: [src/index.ts, src/http.ts]
+not_included: [Web or mobile interface, Own database for trips, Online booking or payments, Flight search, Route optimization]
+good_for: Wanderlog users who want an AI agent to plan trips
+not_for: Planning trips without a Wanderlog account
+data_model: []
+auth: [api-key]
+external_services: [Wanderlog]
+backing_services: []
+ui_languages: [en]
+size: {files: 135, loc: 22241, tokens: 309748}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: node dist/http.js
+test: npm test
+port: 3000
+open: /health
+env_required: [WANDERLOG_COOKIE]
+config_files: []
+structure:
+  - {path: src/index.ts, role: Entry point for stdio mode}
+  - {path: src/http.ts, role: HTTP entry point with /mcp and /health}
+  - {path: src/server.ts, role: Tool registration and instructions for the agent}
+  - {path: src/tools, role: Tool implementations and shared helpers}
+  - {path: src/transport, role: Wanderlog REST and WebSocket clients}
+  - {path: src/cache/trip-cache.ts, role: In-memory cache of subscribed trips}
+  - {path: src/ot/apply.ts, role: Applies edit operations to cached trips}
+  - {path: src/resolvers, role: 'Resolve day, place and flight references'}
+  - {path: tests, role: Unit and integration tests}
+customize:
+  - {what: Instructions given to the agent, where: src/server.ts}
+  - {what: Which tools are registered, where: src/server.ts}
+  - {what: Wanderlog REST calls, where: src/transport/rest.ts}
+  - {what: Settings and defaults for stdio mode, where: src/config.ts}
+  - {what: HTTP sign-in and per-user context, where: src/http.ts}
+  - {what: Error messages and hints, where: src/errors.ts}
+  - {what: Deployment app name and region, where: fly.toml}
+known_issues: ["2 packages have critical vulnerabilities", HTTP mode ignores WANDERLOG_COOKIE; clients send the cookie as a Bearer token, 'HTTP mode also accepts the cookie in a ?token= URL, which may be logged', Uses Wanderlog web endpoints with a session cookie; site changes may break it]
+source: https://github.com/shaikhspeare/wanderlog-mcp
+commit: "041ae7cc0eb69dce29b63268cb22972135e6eb81"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "3aa8cbd5d3eb282ac4d94f09c6e560b7cda4b202f298a06139631c5d4190ac21"}
+copyright: Copyright (c) 2026 shaikhspeare
+stars: 204
+last_upstream_commit: "2026-12-19"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

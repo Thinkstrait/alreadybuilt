@@ -1,0 +1,72 @@
+schema_version: 1
+id: jksalcedo--passvault
+name: PassVault
+description: Offline Android password manager that keeps logins and secure notes on the device.
+category: password-manager
+keywords: [password vault, logins, autofill, secure notes, offline, credentials, fingerprint, backup]
+stack: [kotlin, android, room]
+app_type: mobile
+features:
+  - text: PIN and biometric unlock
+    evidence: [app/src/main/java/com/jksalcedo/passvault/presentation/auth/UnlockActivity.kt]
+  - text: Passwords and notes, custom fields
+    evidence: [app/src/main/java/com/jksalcedo/passvault/presentation/addedit/AddEditActivity.kt]
+  - text: Password generator
+    evidence: [app/src/main/java/com/jksalcedo/passvault/core/util/PasswordGenerator.kt]
+  - text: Android autofill
+    evidence: [app/src/main/java/com/jksalcedo/passvault/core/autofill/PassVaultAutofillService.kt]
+  - text: Bitwarden, KeePass, Chrome import; export
+    evidence: [app/src/main/java/com/jksalcedo/passvault/presentation/settings/SettingsViewModel.kt]
+  - text: Daily auto backups
+    evidence: [app/src/main/java/com/jksalcedo/passvault/core/worker/BackupWorker.kt]
+  - text: Password health audit
+    evidence: [app/src/main/java/com/jksalcedo/passvault/presentation/main/HealthAuditViewModel.kt]
+  - text: Search, categories, trash
+    evidence: [app/src/main/java/com/jksalcedo/passvault/presentation/main/MainActivity.kt]
+not_included: [TOTP codes, Cloud sync]
+good_for: Offline passwords on one Android phone
+not_for: Syncing across devices or teams
+data_model: [PasswordEntry, Category, CustomField]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en, nl, et, ru, zh]
+size: {files: 104, loc: 12465, tokens: 193406}
+requires: [android sdk 35]
+setup: []
+build: "./gradlew assembleDebug"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/main/java/com/jksalcedo/passvault/presentation, role: 'Screens, dialogs and view models'}
+  - {path: app/src/main/java/com/jksalcedo/passvault/data, role: 'Room database, repositories, importers, exporter'}
+  - {path: app/src/main/java/com/jksalcedo/passvault/core, role: 'Encryption, autofill, backups, base activity'}
+  - {path: app/src/main/res, role: 'Layouts, texts, themes and settings screens'}
+  - {path: app/src/main/AndroidManifest.xml, role: 'Activities, autofill service, removed permissions'}
+  - {path: app/src/test, role: Unit tests}
+customize:
+  - {what: App name and interface texts (English), where: app/src/main/res/values/strings.xml}
+  - {what: Colors, where: app/src/main/res/values/colors.xml}
+  - {what: 'Application ID, version and SDK levels', where: app/build.gradle.kts}
+  - {what: Default categories, where: app/src/main/java/com/jksalcedo/passvault/data/repository/CategoryRepository.kt}
+  - {what: Auto-lock and lockout choices, where: app/src/main/res/values/arrays.xml}
+  - {what: Encryption and key settings, where: app/src/main/java/com/jksalcedo/passvault/core/crypto/Encryption.kt}
+  - {what: Autofill matching and unlock rules, where: app/src/main/java/com/jksalcedo/passvault/core/autofill/PassVaultAutofillService.kt}
+known_issues: [Autofill can offer entries of unrelated sites, 'Titles, usernames, emails, URLs stored unencrypted']
+source: https://github.com/jksalcedo/PassVault
+commit: "5174e6009909c432a6a5f45a9098c88c6dcc3ddb"
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4470c0d9e4a656de96de8277179d75f1d8c7dcd9e4aa9e5078aff80bdc85679e"}
+copyright: Copyright (c) 2025 Jaressen Kyle Salcedo
+stars: 130
+last_upstream_commit: "2026-12-04"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

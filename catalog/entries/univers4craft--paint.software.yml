@@ -1,0 +1,80 @@
+schema_version: 1
+id: univers4craft--paint.software
+name: paint.software
+description: Layer-based raster image editor for Linux desktops, modelled on Paint.NET.
+category: image-editor
+keywords: [photo editor, paint program, drawing, retouching, picture editing, paint net, graphics]
+stack: [c++, qt6, cmake]
+app_type: desktop
+features:
+  - text: Layers with opacity and blend modes
+    evidence: [src/core/layer.cpp, src/panels/layerspanel.cpp]
+  - text: Saves layered .psw files and flat images
+    evidence: [src/core/document.cpp]
+  - text: Opens Paint.NET .pdn files with layers
+    evidence: [src/core/pdnformat.cpp]
+  - text: Brush, shape, gradient, text and clone tools
+    evidence: [src/tools/brushtool.cpp, src/tools/shapetool.cpp]
+  - text: Rectangle, ellipse, lasso and wand selections
+    evidence: [src/core/selection.cpp]
+  - text: Undo, redo and clickable history
+    evidence: [src/core/history.cpp]
+  - text: Loads native effect plugins
+    evidence: [src/plugins/pluginmanager.cpp]
+  - text: Autosave and crash recovery
+    evidence: [src/mainwindow.cpp]
+  - text: Several images open at once
+    evidence: [src/panels/imagelistbar.cpp]
+not_included: [Saving to .pdn, PSD files, Layer masks, Adjustment layers, ICC color management, "16-bit color channels"]
+good_for: Simple photo touch-ups and drawing on a Linux desktop
+not_for: Color-managed print work or editing in a web browser
+data_model: [Document, Layer]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, fr, it, pt-BR]
+size: {files: 210, loc: 24656, tokens: 430557}
+requires: [apt build-essential cmake, apt libgl1-mesa-dev qt6-base-dev, apt qt6-image-formats-plugins zlib1g-dev]
+setup: [cmake -B build]
+build: cmake --build build -j4
+run: "./build/paintdotnet"
+test: cmake --build build -j4 --target paintdotnet_tests paintdotnet_brush_tests paintdotnet_paste_tests paintdotnet_preview_tests && QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/mainwindow.cpp, role: 'Menus, actions, docks, file handling'}
+  - {path: src/core, role: 'Document, layers, selection, history, .pdn reader'}
+  - {path: src/canvas/canvaswidget.cpp, role: 'Canvas drawing, zoom, pan and input'}
+  - {path: src/tools, role: Drawing and selection tools}
+  - {path: src/panels, role: 'Layers, colors, history and tool option panels'}
+  - {path: src/effects, role: Image effects}
+  - {path: src/adjustments, role: Color adjustments}
+  - {path: src/dialogs, role: 'New, resize, settings and preview dialogs'}
+  - {path: src/plugins, role: Plugin C interface and loader}
+  - {path: tests, role: Headless tests}
+  - {path: packaging, role: 'Debian, Flatpak and AUR packaging files'}
+customize:
+  - {what: App name and window icon, where: src/main.cpp}
+  - {what: Logo image, where: src/resources/paintdali-logo.png}
+  - {what: Light and dark theme styling, where: src/theme.cpp}
+  - {what: Interface translations, where: translations}
+  - {what: Menus and shortcuts, where: src/mainwindow.cpp}
+  - {what: New image size presets, where: src/dialogs/newdocumentdialog.cpp}
+  - {what: Tool icons, where: src/toolicons.cpp}
+  - {what: 'Package name, vendor and version', where: CMakeLists.txt}
+known_issues: [New image dialog has untranslated French text, Plugins run as native code without a sandbox, README says Qt 6.4 or newer is required]
+source: https://github.com/Univers4craft/paint.software
+commit: "23f86cd7390fa4dfd0b4eb1e2b28dd9edd3d3a75"
+main_language: c++
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d766fc1ab5a2e3a58f914aee4155e21a7f5e90c5da6164a5c3f38daaadbcfc72}
+copyright: Copyright (c) 2026 Univers4craft and the paint.software contributors
+stars: 48
+last_upstream_commit: "2026-12-11"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

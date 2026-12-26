@@ -1,0 +1,72 @@
+schema_version: 1
+id: zhgchgli--zreviewtender
+name: ZReviewTender
+description: Command line tool that sends new App Store and Google Play reviews to Slack for app developers.
+category: developer-tool
+keywords: [app reviews, app store, google play, ratings, user feedback, slack alerts]
+stack: [ruby]
+app_type: cli
+features:
+  - text: Fetches new App Store reviews
+    evidence: [lib/AppleFetcher.rb]
+  - text: Fetches new Google Play reviews
+    evidence: [lib/AndroidFetcher.rb]
+  - text: Posts reviews to Slack
+    evidence: [lib/Processors/SlackProcessor.rb]
+  - text: Translates reviews with Google Translate
+    evidence: [lib/Processors/GoogleTranslateProcessor.rb]
+  - text: Filters reviews by keyword, rating or territory
+    evidence: [lib/Processors/FilterProcessor.rb]
+  - text: Writes reviews to Google Sheets
+    evidence: [lib/Processors/GoogleSheetProcessor.rb]
+  - text: Creates Asana tasks from reviews
+    evidence: [lib/Processors/AsanaProcessor.rb]
+not_included: [Replying to reviews, Web dashboard, Rating analytics or reports, Stored review history]
+good_for: App teams that want new store reviews pushed to Slack on a schedule
+not_for: Teams that need to reply to reviews or analyze rating trends
+data_model: [latestCheckTimestamp]
+auth: [none]
+external_services: [App Store Connect (Apple reviews only), Google Play Console (Android only), Google Cloud (Android/Translate/Sheets), Slack (optional), Asana (optional)]
+backing_services: []
+ui_languages: [en]
+size: {files: 18, loc: 1223, tokens: 20594}
+requires: [ruby 3.4]
+setup: [bundle install]
+build: null
+run: bundle exec ruby bin/ZReviewTender -h
+test: null
+port: null
+open: null
+env_required: [BUNDLE_PATH]
+config_files: []
+structure:
+  - {path: bin/ZReviewTender, role: Command line entry point}
+  - {path: lib/AppleFetcher.rb, role: App Store review fetching}
+  - {path: lib/AndroidFetcher.rb, role: Google Play review fetching}
+  - {path: lib/GoogleAPI.rb, role: Google service account sign-in and requests}
+  - {path: lib/Processors, role: 'Steps that filter, translate and deliver reviews'}
+  - {path: lib/Models, role: 'Review, config and base classes'}
+  - {path: config, role: Example Apple and Android YAML configs}
+  - {path: Dockerfile, role: Container with cron schedule}
+  - {path: action.yml, role: GitHub Action definition}
+customize:
+  - {what: 'Apple keys and processors, in a copy named apple.yml', where: config/apple.example.yml}
+  - {what: 'Android keys and processors, in a copy named android.yml', where: config/android.example.yml}
+  - {what: Slack message layout and welcome text, where: lib/Processors/SlackProcessor.rb}
+  - {what: Starting point for a new destination, where: lib/Processors/ProcessorTemplate.rb}
+  - {what: Placeholders for Sheets and Asana templates, where: lib/Models/Processor.rb}
+  - {what: Run schedule in Docker, where: Dockerfile}
+known_issues: ['Google Play paging uses the next page token as a URL, so fetching a second page fails', 'The documented Docker volume mount hides cron.sh, so scheduled runs would fail', 'The first run sends no reviews, only a Slack welcome message', Google Play's API returns only reviews from the past week]
+source: https://github.com/ZhgChgLi/ZReviewTender
+commit: dd0750b6c8bc5ace20a3f879eb2fdf3dac9fb763
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4b1df412a5febcbe751d7cfe8387fd94ee4a56a230463dcf84472af666fc4187"}
+copyright: Copyright (c) 2023 ZhgChgLi
+stars: 63
+last_upstream_commit: "2025-12-22"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

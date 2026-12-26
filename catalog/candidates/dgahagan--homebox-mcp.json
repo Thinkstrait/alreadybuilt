@@ -1,0 +1,110 @@
+{
+ "category": "inventory",
+ "app_type": "other",
+ "fields": {
+  "schema_version": 1,
+  "id": "dgahagan--homebox-mcp",
+  "backing_services": [],
+  "size": {
+   "files": 23,
+   "loc": 4018,
+   "tokens": 70165
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install . pytest respx"
+  ],
+  "build": null,
+  "run": "(cat mcp-requests.jsonl; sleep 5) | python -m homebox_mcp",
+  "test": "python -m pytest -q",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "HOMEBOX_URL",
+   "HOMEBOX_TOKEN"
+  ],
+  "config_files": [
+   {
+    "path": "mcp-requests.jsonl",
+    "purpose": "MCP client messages that initialize the server and ask for its list of tools over stdin."
+   }
+  ],
+  "source": "https://github.com/dgahagan/homebox-mcp",
+  "commit": "cf9a1ae0e60e6c39e5a53e183d9c4756fccfc28a",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f5fa53c4b244edf4a3b077657f5928697904aa2e3069482da2e1bc87181c6309"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Dan Gahagan",
+  "stars": 26,
+  "last_upstream_commit": "2026-12-10",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server for MCP clients, and it starts and lists its tools without a Homebox instance, which only the tool calls need.",
+  "category": "inventory",
+  "app_type": "other",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "HOMEBOX_URL",
+    "value": "http://localhost:7745"
+   },
+   {
+    "name": "HOMEBOX_TOKEN",
+    "value": "test"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "mcp-requests.jsonl",
+    "content": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"demo\",\"version\":\"1.0\"}}}\n{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}\n{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}\n",
+    "purpose": "MCP client messages that initialize the server and ask for its list of tools over stdin."
+   }
+  ],
+  "setup": [
+   "pip install . pytest respx"
+  ],
+  "build": null,
+  "run": "(cat mcp-requests.jsonl; sleep 5) | python -m homebox_mcp",
+  "test": "python -m pytest -q",
+  "example": "(cat mcp-requests.jsonl; sleep 5) | python -m homebox_mcp",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "\"list_maintenance\",\"outputSchema\":{\"properties\":{\"result\":{\"items\":{\"additionalProperties\":true,\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"result\"],\"type\":\"object\"}},{\"annotations\":{\"idempotentHint\":true},\"description\":\"Edit a maintenance entry (see list_maintenance for ids) — e.g. mark a\\n    scheduled entry completed by setting completed_date. Only the args you\\n    pass change; the rest of the entry is re-sent as-is (the update is a full\\n    PUT).\",\"inputSchema\":{\"properties\":{\"entry_id\":{\"type\":\"string\"},\"name\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null},\"description\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null},\"completed_date\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null},\"scheduled_date\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null},\"cost\":{\"anyOf\":[{\"type\":\"number\"},{\"type\":\"null\"}],\"default\":null}},\"required\":[\"entry_id\"],\"type\":\"object\"},\"name\":\"set_maintenance\"},{\"annotations\":{\"destructiveHint\":true},\"description\":\"PERMANENTLY delete one maintenance entry (see list_maintenance for\\n    ids). `confirm` must equal the entry's exact name.\",\"inputSchema\":{\"properties\":{\"entry_id\":{\"type\":\"string\"},\"confirm\":{\"type\":\"string\"}},\"required\":[\"entry_id\",\"confirm\"],\"type\":\"object\"},\"name\":\"delete_maintenance\"},{\"annotations\":{\"readOnlyHint\":true},\"description\":\"Inventory statistics — the cheap way to answer \\\"what's my inventory\\n    worth?\\\" without scanning items. `by` is:\\n      totals          — counts (items/locations/tags/users), total purchase\\n                        price, items with warranty;\\n      locations       — total value per location;\\n      tags            — total value per tag;\\n      purchase-price  — value over time (optional YYYY-MM-DD start/end).\",\"inputSchema\":{\"properties\":{\"by\":{\"default\":\"totals\",\"enum\":[\"totals\",\"locations\",\"tags\",\"purchase-price\"],\"type\":\"string\"},\"start\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null},\"end\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null}},\"type\":\"object\"},\"name\":\"inventory_stats\"},{\"description\":\"Export the whole inventory as a Homebox CSV (the complement of\\n    import_csv; also a quick backup). Saves to `save_to` (file path or\\n    directory; default: homebox-export.csv in the current directory) and\\n    returns the path and row count.\",\"inputSchema\":{\"properties\":{\"save_to\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null}},\"type\":\"object\"},\"name\":\"export_csv\"},{\"annotations\":{\"readOnlyHint\":true},\"description\":\"Discover the custom-field schema actually in use: with no arg, all\\n    custom-field NAMES across the inventory; with `field`, the distinct\\n    VALUES of that field ({\\\"total\\\", \\\"values\\\"}, capped at `limit`). Useful\\n    before set_fields/field_index on an unfamiliar instance.\",\"inputSchema\":{\"properties\":{\"field\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null},\"limit\":{\"default\":200,\"type\":\"integer\"}},\"type\":\"object\"},\"name\":\"list_custom_fields\"}]}}\n",
+  "example_output": "\"list_maintenance\",\"outputSchema\":{\"properties\":{\"result\":{\"items\":{\"additionalProperties\":true,\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"result\"],\"type\":\"object\"}},{\"annotations\":{\"idempotentHint\":true},\"description\":\"Edit a maintenance entry (see list_maintenance for ids) — e.g. mark a\\n    scheduled entry completed by setting completed_date. Only the args you\\n    pass change; the rest of the entry is re-sent as-is (the update is a full\\n    PUT).\",\"inputSchema\":{\"properties\":{\"entry_id\":{\"type\":\"string\"},\"name\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null},\"description\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null},\"completed_date\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null},\"scheduled_date\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null},\"cost\":{\"anyOf\":[{\"type\":\"number\"},{\"type\":\"null\"}],\"default\":null}},\"required\":[\"entry_id\"],\"type\":\"object\"},\"name\":\"set_maintenance\"},{\"annotations\":{\"destructiveHint\":true},\"description\":\"PERMANENTLY delete one maintenance entry (see list_maintenance for\\n    ids). `confirm` must equal the entry's exact name.\",\"inputSchema\":{\"properties\":{\"entry_id\":{\"type\":\"string\"},\"confirm\":{\"type\":\"string\"}},\"required\":[\"entry_id\",\"confirm\"],\"type\":\"object\"},\"name\":\"delete_maintenance\"},{\"annotations\":{\"readOnlyHint\":true},\"description\":\"Inventory statistics — the cheap way to answer \\\"what's my inventory\\n    worth?\\\" without scanning items. `by` is:\\n      totals          — counts (items/locations/tags/users), total purchase\\n                        price, items with warranty;\\n      locations       — total value per location;\\n      tags            — total value per tag;\\n      purchase-price  — value over time (optional YYYY-MM-DD start/end).\",\"inputSchema\":{\"properties\":{\"by\":{\"default\":\"totals\",\"enum\":[\"totals\",\"locations\",\"tags\",\"purchase-price\"],\"type\":\"string\"},\"start\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null},\"end\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null}},\"type\":\"object\"},\"name\":\"inventory_stats\"},{\"description\":\"Export the whole inventory as a Homebox CSV (the complement of\\n    import_csv; also a quick backup). Saves to `save_to` (file path or\\n    directory; default: homebox-export.csv in the current directory) and\\n    returns the path and row count.\",\"inputSchema\":{\"properties\":{\"save_to\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null}},\"type\":\"object\"},\"name\":\"export_csv\"},{\"annotations\":{\"readOnlyHint\":true},\"description\":\"Discover the custom-field schema actually in use: with no arg, all\\n    custom-field NAMES across the inventory; with `field`, the distinct\\n    VALUES of that field ({\\\"total\\\", \\\"values\\\"}, capped at `limit`). Useful\\n    before set_fields/field_index on an unfamiliar instance.\",\"inputSchema\":{\"properties\":{\"field\":{\"anyOf\":[{\"type\":\"string\"},{\"type\":\"null\"}],\"default\":null},\"limit\":{\"default\":200,\"type\":\"integer\"}},\"type\":\"object\"},\"name\":\"list_custom_fields\"}]}}\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 44398,
+  "output": 5207,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14087
+ }
+}

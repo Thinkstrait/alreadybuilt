@@ -1,0 +1,76 @@
+schema_version: 1
+id: adi805--compositor-windows
+name: Compositor
+description: Desktop layered image editor for people who paint on and retouch pictures.
+category: image-editor
+keywords: [photo editor, paint, layers, retouch, drawing, graphics, image editing]
+stack: [c#, avalonia, dotnet, skiasharp]
+app_type: desktop
+features:
+  - text: Layers, groups, blend modes, opacity, merge
+    evidence: [src/Compositor.Core/Commands/LayerCommands.cs]
+  - text: Brush and eraser with undo/redo
+    evidence: [src/Compositor.Core/BrushEngine.cs]
+  - text: Rectangle, ellipse, polygon selections; invert
+    evidence: [src/Compositor.Core/Selection/DocumentSelection.cs]
+  - text: Levels, curves, hue, exposure, grain
+    evidence: [src/Compositor.Core/Adjustments/AdjustmentRunner.cs]
+  - text: Blur, noise, lens, content-aware fill
+    evidence: [src/Compositor.Core/Filters/FilterRunner.cs]
+  - text: Gradient, shape and smudge tools
+    evidence: [src/Compositor.Core/Tools/GradientFill.cs, src/Compositor.Core/Tools/ShapeRasterizer.cs, src/Compositor.Core/Tools/SmudgeStroke.cs]
+  - text: Image/canvas resize and crop
+    evidence: [src/Compositor.Core/Commands/GeometryCommands.cs]
+  - text: Saves and opens .comp files
+    evidence: [src/Compositor.Core/Project/ProjectStore.cs]
+  - text: Reads PNG, JPEG, GIF, BMP, ICO, WebP; writes PNG, JPEG
+    evidence: [src/Compositor.App/Imaging/SkiaCodec.cs, src/Compositor.Core/Imaging/Png.cs]
+not_included: [Text tool, Layer masks, PSD files, TIFF/HEIC import, Background removal, Brush color picker]
+good_for: Basic offline photo edits and painting
+not_for: PSD or text-based design work
+data_model: [Document, Layer]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 134, loc: 24955, tokens: 399966}
+requires: [dotnet sdk 8.0, apt fonts-dejavu-core libfontconfig1, apt libgl1 libice6 libsm6 libx11-6, apt libxcursor1 libxext6 libxi6, apt libxrandr2]
+setup: [dotnet restore Compositor.Windows.sln]
+build: dotnet build Compositor.Windows.sln --no-restore
+run: dotnet run --project src/Compositor.App --no-build
+test: dotnet test Compositor.Windows.sln --no-build
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/Compositor.App, role: Avalonia user interface}
+  - {path: src/Compositor.App/EditorViewModel.cs, role: Editor state and actions}
+  - {path: src/Compositor.App/CanvasView.cs, role: Canvas drawing and pointer input}
+  - {path: src/Compositor.Core, role: 'Document model and image processing, no UI'}
+  - {path: src/Compositor.Core/Project, role: ".comp project file format"}
+  - {path: src/Compositor.App/Update, role: 'Update check, staging and install'}
+  - {path: tests, role: Core and headless UI tests}
+customize:
+  - {what: 'Menus, toolbar, panels and brush swatches', where: src/Compositor.App/MainWindow.axaml}
+  - {what: Keyboard shortcuts and dialog handlers, where: src/Compositor.App/MainWindow.axaml.cs}
+  - {what: New document setup and editing actions, where: src/Compositor.App/EditorViewModel.cs}
+  - {what: Which image formats import accepts, where: src/Compositor.Core/Imaging/ImageFormat.cs}
+  - {what: Update source, where: src/Compositor.App/Update/UpdateChecker.cs}
+  - {what: Version and target framework, where: Directory.Build.props}
+known_issues: [Content-aware fill shortcut is not wired, 'Targets .NET 8, now out of support']
+source: https://github.com/adi805/Compositor-Windows
+commit: "3f7ea7741347888e00a03bd6cbc53f98ccd3eea5"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "86dd8b6ebd7be5689a56731cdf57e489fb3022e7f9669d994ac5ea94867dfc8d"}
+  - {path: LICENSE-MIT, sha256: dd4ed477fc9654db5aca736b822c1a61ae75c325b38742905d010d070b2f9a19}
+  - {path: LICENSE-MAC-UPSTREAM, sha256: dd4ed477fc9654db5aca736b822c1a61ae75c325b38742905d010d070b2f9a19}
+copyright: Copyright (c) 2026 adi805
+stars: 27
+last_upstream_commit: "2026-12-19"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

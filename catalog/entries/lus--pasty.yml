@@ -1,0 +1,76 @@
+schema_version: 1
+id: lus--pasty
+name: pasty
+description: Self-hosted pastebin for sharing code and text by link, with optional encryption.
+category: snippet-pastebin
+keywords: [pastebin, code sharing, text sharing, snippets, hastebin]
+stack: [go, javascript, fasthttp, postgresql]
+app_type: web
+features:
+  - text: Create pastes in the browser and share them by short link
+    evidence: [web/assets/js/modules/state.js]
+  - text: Syntax highlighting
+    evidence: [web/assets/js/modules/state.js]
+  - text: Optional in-browser AES encryption, key in the link
+    evidence: [web/assets/js/modules/encryption.js]
+  - text: Edit or delete with a per-paste or master token
+    evidence: [internal/web/controllers/v2/pastes.go]
+  - text: Optional auto-delete after a set lifetime
+    evidence: [cmd/pasty/main.go]
+  - text: File, PostgreSQL, MongoDB or S3 storage
+    evidence: [internal/storage/driver.go]
+  - text: Optional paste reports sent to a webhook
+    evidence: [internal/report/report.go]
+  - text: Raw text view and rate-limited paste API
+    evidence: [internal/web/web.go]
+  - text: Optional hastebin-style upload endpoint
+    evidence: [internal/web/controllers/v1/hastebin_support.go]
+not_included: [User accounts, Admin interface or paste list, Expiry chosen per paste, File or image uploads, Search]
+good_for: Self-hosting an anonymous service for sharing code or logs
+not_for: Needs for accounts or a moderation interface
+data_model: [Paste]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 40, loc: 2937, tokens: 34994}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o pasty ./cmd/pasty/main.go
+run: "./pasty"
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/pasty/main.go, role: Server entry point and auto-delete loop}
+  - {path: cmd/transfer/main.go, role: Command that copies pastes between storage types}
+  - {path: internal/config/config.go, role: Settings read from PASTY_ environment variables}
+  - {path: internal/web/web.go, role: 'Routes, rate limit, static files and raw view'}
+  - {path: internal/web/controllers, role: v1 and v2 paste API handlers}
+  - {path: internal/storage, role: 'Storage drivers, SQL migrations and ID generation'}
+  - {path: internal/shared/paste.go, role: Paste model and token hashing}
+  - {path: web/index.html, role: The single page of the interface}
+  - {path: web/assets/js/modules, role: 'Browser logic, API calls and encryption'}
+customize:
+  - {what: 'Title, buttons and footer links', where: web/index.html}
+  - {what: Colors and font (compile to style.css), where: web/assets/css/style.scss}
+  - {what: 'Default size cap, rate limit, lifetime and ID length', where: internal/config/config.go}
+  - {what: Paste validation and v2 API rules, where: internal/web/controllers/v2/pastes.go}
+  - {what: 'Editor actions, prompts and shortcuts', where: web/assets/js/modules/state.js}
+  - {what: Report webhook request format, where: internal/report/report.go}
+known_issues: [Tab key in the editor fails on an undefined variable, 'IDs and tokens use math/rand, not a secure generator', Editing an encrypted paste reuses its IV, Hastebin endpoint saves multipart uploads as the raw body, "4 dependencies have critical vulnerabilities", UI loads from relative ./web]
+source: https://github.com/lus/pasty
+commit: "5af5aa2d85b06d2e64cf563d172b338d9c7c5f8a"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7c74c837eb3056787aa6251ccfa2bc801f8081eaf5f3d94233f91e06271df243"}
+copyright: Copyright (c) 2020 Lukas SP
+stars: 224
+last_upstream_commit: "2026-02-09"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 12, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

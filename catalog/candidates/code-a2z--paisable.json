@@ -1,0 +1,140 @@
+{
+ "category": "personal-finance",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "code-a2z--paisable",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 82,
+   "loc": 5798,
+   "tokens": 84684
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm --prefix backend ci",
+   "npm --prefix frontend ci"
+  ],
+  "build": null,
+  "run": "npm --prefix backend start & npm --prefix frontend run dev -- --host",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "PORT",
+   "MONGO_URI",
+   "JWT_SECRET",
+   "GEMINI_API_KEY",
+   "KEEP_ALIVE_URL",
+   "VITE_API_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/code-a2z/paisable",
+  "commit": "6d95df75ff37274fe6cc06e26c1ec69c3624438c",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ed636099a37cae35c7e9267bd9ed076a1337472652766f4838db9ebd942cbad5"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Archa",
+  "stars": 35,
+  "last_upstream_commit": "2025-11-13",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: npm/mongodb GHSA-qmhq-mh7j-xr7c, npm/mongoose GHSA-pcrw-h46h-c93h, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A full-stack personal finance app (React and Express with MongoDB) that starts without a real Gemini key, which only receipt scanning needs.",
+  "category": "personal-finance",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "PORT",
+    "value": "5000"
+   },
+   {
+    "name": "MONGO_URI",
+    "value": "mongodb://localhost:27017/paisable"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-secret"
+   },
+   {
+    "name": "GEMINI_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "KEEP_ALIVE_URL",
+    "value": "http://localhost:5000"
+   },
+   {
+    "name": "VITE_API_URL",
+    "value": "http://localhost:5000/api"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm --prefix backend ci",
+   "npm --prefix frontend ci"
+  ],
+  "build": null,
+  "run": "npm --prefix backend start & npm --prefix frontend run dev -- --host",
+  "test": "npm --prefix frontend test -- --run",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/",
+  "title": "Paisable",
+  "elements": 9
+ },
+ "page_text": "Paisable\nLogin\nSign Up\nTake Control of Your Finances\n\nThe simple, smart, and secure way to manage your income and expenses, visualize your spending, and achieve your financial goals.\n\nGet Started for Free\nAll The Tools You Need\nVisualize Your Spending\n\nSee where your money goes with intuitive charts and graphs. Understand your habits and make smarter financial decisions.\n\nEffortless Receipt Scanning\n\nSimply upload a photo of your receipt, and let our smart OCR technology extract the details for you.\n\nSmart Categorization\n\nOrganize your transactions with customizable categories to track spending across different areas of your life.\n\n© 2026 Paisable. All Rights Reserved.",
+ "attempts": 1,
+ "usage": {
+  "input": 12272,
+  "output": 1163,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03617
+ }
+}

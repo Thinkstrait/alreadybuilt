@@ -1,0 +1,95 @@
+{
+ "category": "crm",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "mhenry3164--twenty-crm-mcp-server",
+  "backing_services": [],
+  "size": {
+   "files": 2,
+   "loc": 1034,
+   "tokens": 16468
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": "npm test",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "TWENTY_API_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/mhenry3164/twenty-crm-mcp-server",
+  "commit": "47a2e77f1c57f1c15748a640c6fddffd02dbbce2",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ae4d54b288cfae26d859887c0f224600546de2bada746f22784d3a0c79f6569c"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Matthew Henry (mhenry3164)",
+  "stars": 109,
+  "last_upstream_commit": "2026-07-30",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete MCP server that AI clients use over stdio, and it starts with a test API key; only real CRM calls need a Twenty instance.",
+  "category": "crm",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "TWENTY_API_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "\n\n> twenty-crm-mcp-server@2.0.0 start\n\n> node index.js\n\n\n\nTwenty CRM MCP server v2.0.0 running on stdio\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 11284,
+  "output": 847,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03104
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "category": "ecommerce",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "openclassify--openclassify",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 434,
+   "loc": 24531,
+   "tokens": 361482
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 22",
+   "apt ffmpeg"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install",
+   "npm install",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "php artisan db:seed --force",
+   "php artisan storage:link"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "COMPOSER_NO_SECURITY_BLOCKING",
+   "COMPOSER_NO_BLOCKING",
+   "DB_CONNECTION",
+   "DB_HOST",
+   "DB_PORT",
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "FILESYSTEM_DISK",
+   "MEDIA_DISK",
+   "CLOUD_MEDIA_DISK",
+   "BROADCAST_CONNECTION",
+   "APP_LOCALE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/openclassify/openclassify",
+  "commit": "5aa966254a6360171428d2d48bcf877c0e3dbaa0",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "7376f6cef78862d6271f0c35f869b3c226a48e1261d812c02bae09f930f24fe0"
+   }
+  ],
+  "copyright": "Copyright (c) 2019-2026 OpenClassify",
+  "stars": 344,
+  "last_upstream_commit": "2026-11-04",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel classifieds marketplace that runs with PostgreSQL and local storage, and its S3 and AI services are not needed to start.",
+  "category": "ecommerce",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [
+   "ffmpeg"
+  ],
+  "php_extensions": [
+   "pdo_pgsql",
+   "pgsql",
+   "intl",
+   "gd",
+   "zip",
+   "exif",
+   "pcntl",
+   "bcmath"
+  ],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "COMPOSER_NO_SECURITY_BLOCKING",
+    "value": "1"
+   },
+   {
+    "name": "COMPOSER_NO_BLOCKING",
+    "value": "1"
+   },
+   {
+    "name": "DB_CONNECTION",
+    "value": "pgsql"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "FILESYSTEM_DISK",
+    "value": "public"
+   },
+   {
+    "name": "MEDIA_DISK",
+    "value": "public"
+   },
+   {
+    "name": "CLOUD_MEDIA_DISK",
+    "value": "public"
+   },
+   {
+    "name": "BROADCAST_CONNECTION",
+    "value": "log"
+   },
+   {
+    "name": "APP_LOCALE",
+    "value": "en"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "composer install",
+   "npm install",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "php artisan db:seed --force",
+   "php artisan storage:link"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Find what you need, close to home. — OpenClassify",
+  "elements": 151
+ },
+ "page_text": "O\nOpenClassify\nSearch\nAll locations\nLogin\nSell\nAll categories\nElectronics\nVehicles\nReal Estate\nFashion\nHome\nSports\nJobs\nServices\nFind what you need, close to home.\n\nThousands of listings from people in your area. Post yours in under a minute.\n\nSearch\nSearch\n75 active listings\n35 Categories\n5 members\nPopular categories\nExplore all\nElectronics\nVehicles\nReal Estate\nFashion\nHome\nSports\nJobs\nServices\nFeatured\nView all\nFEATURED\n\n3.250,00 TRY\n\nLightly used Cars for Member\nAdiyaman\n·\n7h ago\nFEATURED\n\n6.490,00 TRY\n\nSpecial offer Cars for Ava\nAfyonkarahisar\n·\n8h ago\nFEATURED\n\n28.000,00 TRY\n\nWell kept Furniture for Admin\nBelize\n·\n1d ago\nFEATURED\n\n46.490,00 TRY\n\nClean Furniture for Member\nCanakkale\n·\n1d ago\nRecent Listings\nView all\n\n1.499,00 TRY\n\nClean Cars for Admin\nAfghanistan\n·\n6h ago\nFEATURED\n\n3.250,00 TRY\n\nLightly used Cars for Member\nAdiyaman\n·\n7h ago\nFEATURED\n\n6.490,00 TRY\n\nSpecial offer Cars for Ava\nAfyonkarahisar\n·\n8h ago\n\n11.800,00 TRY\n\nWell priced Cars for Liam\nAgri\n·\n9h ago\n\n26.500,00 ",
+ "attempts": 2,
+ "usage": {
+  "input": 38936,
+  "output": 3713,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.115
+ }
+}

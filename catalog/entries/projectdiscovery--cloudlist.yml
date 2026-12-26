@@ -1,0 +1,76 @@
+schema_version: 1
+id: projectdiscovery--cloudlist
+name: Cloudlist
+description: Command-line tool that lists IPs and hostnames of cloud assets for security teams.
+category: security-tool
+keywords: [cloud, multi-cloud, asset inventory, attack surface, ip addresses, hostnames, blue team, security, discovery]
+stack: [go]
+app_type: cli
+features:
+  - text: Lists IPs and hostnames from providers set in a YAML config
+    evidence: [internal/runner/runner.go]
+  - text: Supports AWS, GCP, Azure, Cloudflare, Kubernetes and other providers
+    evidence: [pkg/inventory/inventory.go]
+  - text: Filters by provider, id or service, and can drop private IPs
+    evidence: [internal/runner/runner.go]
+  - text: Prints plain text or JSON, optionally also to a file
+    evidence: [internal/runner/runner.go]
+  - text: Auto-discovers AWS, GCP, Azure and Kubernetes from environment credentials
+    evidence: [internal/runner/autodiscovery.go]
+  - text: Lists several AWS accounts via assumed roles or AWS Organizations
+    evidence: [pkg/providers/aws/aws.go]
+  - text: Reads assets from a Terraform state file
+    evidence: [pkg/providers/terraform/state_file.go]
+  - text: Removes duplicate addresses from results
+    evidence: [pkg/schema/schema.go]
+not_included: [Web interface or API server, Stored history or database, Change alerts or notifications, Scheduled runs, Port or vulnerability scanning, CSV output]
+good_for: Security teams that need a list of cloud hosts and IPs to feed into other tools.
+not_for: Anyone wanting a dashboard, stored history or a vulnerability scanner.
+data_model: []
+auth: [none]
+external_services: ['Cloud accounts, only if configured']
+backing_services: []
+ui_languages: [en]
+size: {files: 160, loc: 25262, tokens: 333739}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o cloudlist cmd/cloudlist/main.go
+run: "./cloudlist -h"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: example-provider-config.yaml, purpose: Provider configuration that lists assets from a local Terraform state file}
+  - {path: example.tfstate, purpose: Sample Terraform state with documentation IP addresses}
+structure:
+  - {path: cmd/cloudlist/main.go, role: Entry point}
+  - {path: internal/runner/options.go, role: Command-line flags and default provider config}
+  - {path: internal/runner/runner.go, role: 'Listing loop, filtering and output'}
+  - {path: pkg/inventory/inventory.go, role: Registry that maps provider names to code}
+  - {path: pkg/providers, role: One folder per provider}
+  - {path: pkg/schema/schema.go, role: 'Provider interface, resource record, deduplication'}
+  - {path: pkg/schema/validate/validate.go, role: Classifies DNS names and public or private IPs}
+  - {path: docs, role: GCP setup guides}
+customize:
+  - {what: Register or remove providers, where: pkg/inventory/inventory.go}
+  - {what: Flags and sample provider config, where: internal/runner/options.go}
+  - {what: Output format, where: internal/runner/runner.go}
+  - {what: Startup banner, where: internal/runner/banner.go}
+  - {what: Providers used by auto-discovery, where: internal/runner/autodiscovery.go}
+  - {what: Private IP ranges, where: pkg/schema/validate/validate.go}
+  - {what: Fields in each output record, where: pkg/schema/schema.go}
+known_issues: ['AWS: selecting only lambda or only apigateway with -s lists neither; both are needed.', 'In the test run, a Terraform instance''s public_dns hostname was not listed.']
+source: https://github.com/projectdiscovery/cloudlist
+commit: eb0aa17abc5d68de0a8f334c1e31e3ee90359e77
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: cbcdaab87df3175107aa28915bd253cebdd618a49c9ac5d6c669c0b1cbebcacb}
+copyright: Copyright (c) 2021 ProjectDiscovery, Inc.
+stars: 1065
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

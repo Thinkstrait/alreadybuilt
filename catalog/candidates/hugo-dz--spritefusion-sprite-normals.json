@@ -1,0 +1,90 @@
+{
+ "category": "image-editor",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "hugo-dz--spritefusion-sprite-normals",
+  "backing_services": [],
+  "size": {
+   "files": 14,
+   "loc": 1538,
+   "tokens": 20312
+  },
+  "requires": [
+   "rust 1",
+   "apt imagemagick"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "./target/release/spritefusion-sprite-normals --help",
+  "test": "cargo test --locked",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Hugo-Dz/spritefusion-sprite-normals",
+  "commit": "d14b06726cabab09c68a403ce2e684a52efbfe4c",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "e2db8ff77f3f70e8489efc6f572b8c16f31520c4e794328231b50772abab8892"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Hugo Duprez",
+  "stars": 916,
+  "last_upstream_commit": "2026-10-20",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command line tool that generates normal maps from sprites, working locally with no external services.",
+  "category": "image-editor",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "rust:1-bookworm",
+  "packages": [
+   "imagemagick"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked",
+  "run": "./target/release/spritefusion-sprite-normals --help",
+  "test": "cargo test --locked",
+  "example": "convert -size 32x32 xc:none -fill red -draw 'circle 16,16 16,4' PNG32:target/s.png && ./target/release/spritefusion-sprite-normals target/s.png -o target/n.png --force && ls -l target/n.png",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Generate normal maps from PNG sprites, sprite sheets, and GIF/APNG animations\n\nUsage: spritefusion-sprite-normals [OPTIONS] <INPUTS>...\n\nArguments:\n  <INPUTS>...  Input PNG, GIF, or APNG files\n\nOptions:\n  -o, --output <OUTPUT>\n          Output normal PNG (single input only)\n      --output-dir <OUTPUT_DIR>\n          Write <input-stem>_n.png here. Defaults to beside each input\n      --force\n          Replace existing outputs\n      --frame-size <FRAME_SIZE>\n          Isolate PNG sprite-sheet cells, for example 32x32\n      --normal-strength <NORMAL_STRENGTH>\n          Final normal strength (0..8). Default: 1.5\n      --detail-strength <DETAIL_STRENGTH>\n          Painted-shading relief (0..8). Default: 6\n      --detail-scale <DETAIL_SCALE>\n          Shading smoothing in pixels (0.6..8). Default: 0.6\n      --shape-strength <SHAPE_STRENGTH>\n          Silhouette volume (0..8). Default: 1.15\n      --shape-radius <SHAPE_RADIUS>\n          Silhouette falloff reach in pixels (0.5..512). Default: 4\n      --shape-softness <SHAPE_SOFTNESS>\n          Silhouette smoothing in pixels (0..8). Default: 1.15\n      --alpha-threshold <ALPHA_THRESHOLD>\n          Opacity cutoff for geometry (0..0.99). Default: 0.03\n      --normal-format <NORMAL_FORMAT>\n          DirectX reverses the green channel [default: opengl] [possible values: opengl, directx]\n      --invert-x\n          Reverse the red channel direction\n      --invert-y\n          Reverse the green channel direction\n  -h, --help\n          Print help\n  -V, --version\n          Print version\n",
+  "example_output": "target/s.png -> target/n.png\n-rw-r--r-- 1 sandbox sandbox 1489 Dec 25 16:27 target/n.png\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 15580,
+  "output": 2306,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05422
+ }
+}

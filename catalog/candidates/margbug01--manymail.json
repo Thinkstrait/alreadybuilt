@@ -1,0 +1,127 @@
+{
+ "category": "email-client",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "margbug01--manymail",
+  "backing_services": [],
+  "size": {
+   "files": 80,
+   "loc": 19587,
+   "tokens": 295152
+  },
+  "requires": [
+   "go 1.27",
+   "node 22"
+  ],
+  "setup": [
+   "cd frontend && npm ci --replace-registry-host=always",
+   "go mod download"
+  ],
+  "build": "(cd frontend && npm run build) && go build -o manymail .",
+  "run": "./manymail",
+  "test": "go test ./...",
+  "port": 5000,
+  "open": "/",
+  "env_required": [
+   "DB_PATH",
+   "SMTP_PORT",
+   "DOMAINS",
+   "ACCESS_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/margbug01/ManyMail",
+  "commit": "3982609904e70cafb5912e8cee2e788450b2adc8",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "792e9e76898be7cf7e546b33543e59bc4572e43b5b0e5de1e3385911b5eec7d9"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 margbug01",
+  "stars": 46,
+  "last_upstream_commit": "2026-10-21",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com, cdn.jsdelivr.net",
+  "Packages with a critical vulnerability: npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted mail server with webmail in one Go binary using SQLite, and Resend and external IMAP accounts are only needed for optional features.",
+  "category": "email-client",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "DB_PATH",
+    "value": "./dev.db"
+   },
+   {
+    "name": "SMTP_PORT",
+    "value": "2525"
+   },
+   {
+    "name": "DOMAINS",
+    "value": "test.local"
+   },
+   {
+    "name": "ACCESS_PASSWORD",
+    "value": ""
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd frontend && npm ci --replace-registry-host=always",
+   "go mod download"
+  ],
+  "build": "(cd frontend && npm run build) && go build -o manymail .",
+  "run": "./manymail",
+  "test": "go test ./...",
+  "example": null,
+  "port": 5000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 2,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5000/",
+  "title": "ManyMail",
+  "elements": 40
+ },
+ "page_text": "ManyMail\nMailIMAP\nEN\n简体中文\nEnglish\n繁體中文\n日本語\n한국어\nEspañol\nFrançais\nDeutsch\nРусский\nCompose\nQuery Inbox\nQuery Inbox\nSelect Domain\ntest.local\nEmail Prefix\n@test.local\ne.g. openai001\nQuery\nEnter prefix to query. Mailbox auto-created if not exists.\nInboxSentTrash\nAuto\nEnter email prefix on the left to query\nMail Detail\n\nSelect an email to view details\n\nCompose Email\nFrom\n@\ntest.local\nTo\nPress Enter or comma to confirm; invalid addresses turn red\nSubject\nBody\nAdd attachment\nCancelSend\nSettings\nDomains\nRulesDNS check\ntest.local\nEnter prefix to query. Mailbox auto-created if not exists.\nResend keys for sending\nLoading...\nKeys set here win over .env; they are checked with Resend and stored encrypted.\nPlease confirm\n\nCancelDelete",
+ "attempts": 2,
+ "usage": {
+  "input": 39120,
+  "output": 2239,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10063
+ }
+}

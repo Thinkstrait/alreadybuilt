@@ -1,0 +1,69 @@
+schema_version: 1
+id: vincenzo-afk--calendrax
+name: CalendraX
+description: Browser calendar for one person to plan events, saved in the browser's local storage.
+category: calendar
+keywords: [calendar, planner, schedule, agenda, events, reminders, appointments, organizer]
+stack: [javascript, html, css]
+app_type: web
+features:
+  - text: Add, edit and delete timed or all-day events
+    evidence: [script.js]
+  - text: Month, week, day and agenda views
+    evidence: [script.js, index.html]
+  - text: Text search and filters by category, priority and date
+    evidence: [script.js]
+  - text: Custom colored categories that can be hidden
+    evidence: [script.js]
+  - text: Reminder alerts while the page is open
+    evidence: [script.js]
+  - text: Panel with event counts, streak and busiest day
+    evidence: [script.js]
+  - text: JSON export and import, CSV export
+    evidence: [script.js]
+  - text: Five color themes and keyboard shortcuts
+    evidence: [script.js]
+not_included: [User accounts, Server storage or sync between devices, Repeating event occurrences, Calendar sharing or guest invites, 'Google, Outlook or .ics sync', Saved file attachments, CSV import]
+good_for: One person wanting a simple calendar in the browser with no server
+not_for: Teams, shared booking or use across several devices
+data_model: [events, categories, settings, notifications]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 3, loc: 4368, tokens: 53647}
+requires: [python 3.12, node 22]
+setup: []
+build: null
+run: python3 -m http.server 8000
+test: node --check script.js
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Page layout, event form, dialogs and side panels'}
+  - {path: script.js, role: 'State, storage, views, reminders, analytics, import and export'}
+  - {path: style.css, role: 'Layout, components, animations and responsive rules'}
+  - {path: ".github/workflows/ci.yml", role: Syntax check and static server smoke test}
+customize:
+  - {what: 'Page title, header and footer text', where: index.html}
+  - {what: Theme colors in the THEMES object, where: script.js}
+  - {what: Sample events in seedSampleEvents, where: script.js}
+  - {what: 'Storage helpers, to replace local storage with a server', where: script.js}
+  - {what: Reminder timing and notification behavior, where: script.js}
+  - {what: Layout and component styling, where: style.css}
+known_issues: ['Dates are converted to UTC, so they can be off by a day in other time zones', 'Drag to move fails: month markers are not draggable and only month cells take drops', 'Event text is inserted as unescaped HTML, including from imported files', Week view omits all-day events, Recurrence is only stored; chosen attachments are not saved, Sample events are added when no events are stored, Icons and font load from public CDNs]
+source: https://github.com/vincenzo-afk/CalendraX
+commit: "65dab71d887efb33544be427d7ccdc987a9175b3"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ddf9725976f321a5011723ccbfba107f4fc5864154bbf85fb1b65e78d0a26837}
+copyright: Copyright (c) 2026 BHARANI KUMAR S
+stars: 37
+last_upstream_commit: "2026-08-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

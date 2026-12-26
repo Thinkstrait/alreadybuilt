@@ -1,0 +1,70 @@
+schema_version: 1
+id: pltnk--habr-observer
+name: Habr Observer
+description: Shows short AI summaries of top Habr articles by day, week, month, year and all time, in Russian.
+category: rss-reader
+keywords: [news digest, article summaries, feed reader, tech news, ai summary, habr]
+stack: [go, typescript, react, mongodb]
+app_type: web
+features:
+  - text: 'Tabs of Habr top articles: day, week, month, year, all time'
+    evidence: [backend/internal/infrastructure/habr/rss.go]
+  - text: Background worker fetches the feeds and summarizes new articles via 300.ya.ru
+    evidence: [backend/internal/application/usecases/update_feed.go]
+  - text: Bullet-point summaries, collapsed to three points or shown in full
+    evidence: [frontend/src/components/SummaryTheses.tsx]
+  - text: Links to the original article, its author and the summary page
+    evidence: [frontend/src/components/ArticleEntry.tsx]
+  - text: Light or dark theme, following the system until chosen
+    evidence: [frontend/src/hooks/useThemePreference.ts]
+  - text: JSON endpoint GET /feeds with in-memory caching
+    evidence: [backend/internal/application/usecases/get_feeds.go]
+not_included: [User accounts, Adding feeds from the interface, Search, Bookmarks or read marks, Topic or tag filters, Admin panel]
+good_for: A public digest page of popular Habr articles for Russian-speaking readers
+not_for: People who want to pick their own news sources or read in another language
+data_model: [Article, Feed, Summary]
+auth: [none]
+external_services: ["300.ya.ru (Yandex) API token"]
+backing_services: [mongodb]
+ui_languages: [ru]
+size: {files: 66, loc: 6781, tokens: 84848}
+requires: [go 1.26, node 24]
+setup: [cd backend && go mod download, cd backend && go run ./cmd/createuser, npm ci --prefix frontend]
+build: cd backend && go build -o ../bin/server ./cmd/server
+run: "./bin/server & npm --prefix frontend run dev -- --host 0.0.0.0"
+test: null
+port: 5173
+open: /
+env_required: [OBSERVER_MONGO_HOST, OBSERVER_MONGO_USER, OBSERVER_MONGO_PASS, OBSERVER_MONGO_DB, OBSERVER_MONGO_ARTICLES, OBSERVER_MONGO_FEEDS]
+config_files:
+  - {path: backend/cmd/createuser/main.go, purpose: Creates the database user that the Docker database image would otherwise create on first start.}
+structure:
+  - {path: backend/cmd/server/main.go, role: Read API server}
+  - {path: backend/cmd/updater/main.go, role: Feed refresh worker}
+  - {path: backend/internal/application, role: Feed updating and serving logic}
+  - {path: backend/internal/infrastructure, role: Habr RSS and 300.ya.ru clients}
+  - {path: backend/internal/repository, role: MongoDB storage}
+  - {path: frontend/src, role: React interface}
+  - {path: docker-compose.yml, role: 'Runs database, worker, API and web server'}
+customize:
+  - {what: Feed addresses and tab names, where: backend/internal/infrastructure/habr/rss.go}
+  - {what: Summary service client, where: backend/internal/infrastructure/yagpt}
+  - {what: 'Token and timings, in a .env copy of this file', where: ".env_example"}
+  - {what: Heading and tagline, where: frontend/src/components/Header.tsx}
+  - {what: 'Page title, meta tags and site address', where: frontend/index.html}
+  - {what: Author and repository links, where: frontend/src/components/Footer.tsx}
+  - {what: Styles, where: frontend/src/styles/global.css}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., The page stays empty until the separate updater runs with a real 300.ya.ru token, Needs internet access to habr.com and 300.ya.ru, Docker Compose falls back to default/default as database credentials]
+source: https://github.com/pltnk/habr-observer
+commit: bca946156b4fe31d841fed15bceb9850113248c2
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "265beb6f8f746f371f266a3dbbcf16beccee56644895cc5163de36a581213654"}
+copyright: Copyright (c) 2023 Kirill Plotnikov
+stars: 32
+last_upstream_commit: "2026-07-14"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

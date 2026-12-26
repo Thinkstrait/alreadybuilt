@@ -1,0 +1,78 @@
+schema_version: 1
+id: harshshah0203--homedex
+name: Homedex
+description: Inventory of services, hosts, ports, routes and certificates for people who run a homelab.
+category: asset-management
+keywords: [homelab, inventory, self-hosted, servers, what runs where, ports, cert expiry]
+stack: [go, svelte, sqlite, typescript]
+app_type: web
+features:
+  - text: Inventories Docker, SSH, Proxmox VE and Tailscale hosts
+    evidence: [internal/connectors/docker/docker.go]
+  - text: Maps Traefik, Caddy, NPM and nginx routes to services
+    evidence: [internal/resolve/resolve.go]
+  - text: Records changes between scans
+    evidence: [internal/engine/apply.go]
+  - text: Tracks certificate and domain expiry
+    evidence: [internal/connectors/tlsprobe/tlsprobe.go]
+  - text: Checks for newer container images
+    evidence: [internal/connectors/registry/registry.go]
+  - text: Sends expiry and change notifications after scans
+    evidence: [internal/notify/notify.go]
+  - text: Searches records from a command palette
+    evidence: [web/src/lib/CommandPalette.svelte]
+  - text: Exports Markdown, JSON and CSV
+    evidence: [internal/export/export.go]
+  - text: Creates and revokes expiring share tokens
+    evidence: [internal/auth/share.go]
+not_included: [Starting or stopping containers, Uptime monitoring, Topology diagrams, Multiple user accounts or roles]
+good_for: Homelab owners recording what runs where from Docker or Proxmox
+not_for: Managing containers, monitoring or multi-user teams
+data_model: [hosts, services, ports, routes, certs, domains, connectors, changes]
+auth: [other, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 187, loc: 30793, tokens: 477673}
+requires: [go 1.23]
+setup: [go mod download, go run ./demo/seed --data-dir data --reset]
+build: go build -o homedex ./cmd/homedex
+run: "./homedex"
+test: go test ./...
+port: 7377
+open: /
+env_required: [HOMEDEX_DATA_DIR, HOMEDEX_LISTEN, HOMEDEX_NO_AUTH]
+config_files: []
+structure:
+  - {path: cmd/homedex/main.go, role: 'Reads settings, registers connectors and starts the HTTP server'}
+  - {path: internal/server, role: 'HTTP API, login and embedded web interface'}
+  - {path: internal/connectors, role: Readers for each infrastructure source}
+  - {path: internal/engine, role: 'Scan runner, scheduler and saving of scan results'}
+  - {path: internal/resolve, role: Matching proxy routes to services}
+  - {path: internal/store, role: SQLite access and migrations}
+  - {path: internal/export, role: Inventory export formats}
+  - {path: web/src, role: Svelte interface source}
+  - {path: demo/seed/main.go, role: Loads fabricated demo data}
+customize:
+  - {what: Colors and theme, where: web/src/app.css}
+  - {what: Navigation and page frame, where: web/src/lib/Shell.svelte}
+  - {what: Pages (rebuild with make build to embed them), where: web/src/lib/pages}
+  - {what: Register a new source type, where: cmd/homedex/main.go}
+  - {what: HTTP API handlers, where: internal/server}
+  - {what: Database schema, where: internal/store/migrations}
+  - {what: Notification rule checks and message text, where: internal/notify/notify.go}
+  - {what: 'Port, bind address and deployment', where: docker-compose.yml}
+known_issues: [golang.org/x/crypto has critical vulnerabilities, Image and domain checks need internet]
+source: https://github.com/HarshShah0203/homedex
+commit: "9e537da1835f8d490e653dc6c7933d3dae5659ad"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5c4e0ba204b6099ac499d3498734092bfff366b86f859b6b7d272610253ee186"}
+copyright: Copyright (c) 2026 Harsh Shah
+stars: 79
+last_upstream_commit: "2026-09-27"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

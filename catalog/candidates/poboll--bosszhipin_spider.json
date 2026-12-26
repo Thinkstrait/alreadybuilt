@@ -1,0 +1,87 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "poboll--bosszhipin_spider",
+  "backing_services": [],
+  "size": {
+   "files": 4,
+   "loc": 572,
+   "tokens": 8530
+  },
+  "requires": [
+   "python 3.11"
+  ],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python p.py --help",
+  "test": "python -m unittest discover -s tests -v",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/poboll/bosszhipin_spider",
+  "commit": "3d70ae397a61b288c416ec7995d8e6f6216f6d31",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "39cf3708fc05d2062fc99bf8e19847c4a38afba2efc20a53f0b67437a35d28f1"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 在虎",
+  "stars": 78,
+  "last_upstream_commit": "2026-07-31",
+  "verification": "run",
+  "verified_at": "2026-12-25",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-25"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line tool for scraping job listings and merging Excel files; scraping needs internet access, but the help and Excel merging work offline.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python p.py --help",
+  "test": "python -m unittest discover -s tests -v",
+  "example": "python q.py --input-dir . --output output/merged.xlsx && ls -l output/merged.xlsx",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: p.py [-h] [--city CITY] [--city-code CITY_CODE] [--keyword KEYWORD]\n            [--output OUTPUT] [--max-pages MAX_PAGES] [--headful]\n            [--chrome CHROME] [--user-data-dir USER_DATA_DIR]\n            [--timeout TIMEOUT] [--wait-for-verification]\n\n抓取 BOSS直聘职位并导出 Excel\n\noptions:\n  -h, --help            show this help message and exit\n  --city CITY           城市 slug，例如 fuzhou\n  --city-code CITY_CODE\n                        城市编码\n  --keyword KEYWORD     职位关键词\n  --output OUTPUT       Excel 输出路径\n  --max-pages MAX_PAGES\n                        最多抓取页数\n  --headful             显示浏览器窗口\n  --chrome CHROME       Chrome/Chromium 可执行文件路径\n  --user-data-dir USER_DATA_DIR\n                        浏览器用户目录，用于保留人工验证后的会话\n  --timeout TIMEOUT     页面等待超时秒数\n  --wait-for-verification\n                        在可视浏览器中等待手动完成 BOSS 安全验证\n",
+  "example_output": "已合并 31794 行：output/merged.xlsx\n-rw-r--r-- 1 sandbox sandbox 4706663 Dec 25 20:18 output/merged.xlsx\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 14195,
+  "output": 1659,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04498
+ }
+}

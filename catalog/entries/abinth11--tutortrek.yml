@@ -1,0 +1,71 @@
+schema_version: 1
+id: abinth11--tutortrek
+name: TutorTrek
+description: Course marketplace where students take video lessons from approved tutors.
+category: learning-lms
+keywords: [e-learning, online courses, lms, tutoring, education]
+stack: [typescript, react, express, mongodb, redis]
+app_type: web
+features:
+  - text: Course search and filters
+    evidence: [server/src/app/usecases/course/search.ts]
+  - text: Instructors apply; admin approves
+    evidence: [server/src/app/usecases/management/instructorManagement.ts]
+  - text: Instructors add courses and video lessons
+    evidence: [server/src/app/usecases/lessons/addLesson.ts]
+  - text: Lesson quizzes and discussions
+    evidence: [server/src/adapters/controllers/courseController.ts]
+  - text: Free and Stripe-paid enrollment
+    evidence: [server/src/app/usecases/course/enroll.ts]
+  - text: Admin charts and student blocking
+    evidence: [server/src/app/usecases/admin/dashBoardData.ts, server/src/app/usecases/management/studentManagement.ts]
+not_included: [Password reset, Completion certificates, Progress tracking, Course reviews, Course approval, Course deletion]
+good_for: Free or paid video courses from vetted tutors
+not_for: Training that must track progress
+data_model: [Course, Lessons, Quiz, Discussions, Students, Instructor, Payment, Category]
+auth: [email-password, oauth]
+external_services: [AWS S3, AWS CloudFront, Stripe, Gmail, Google OAuth]
+backing_services: [mongodb, redis]
+ui_languages: [en]
+size: {files: 319, loc: 25481, tokens: 342219}
+requires: [node 20]
+setup: [cp server/.env.example server/.env, cp client/.env.example client/.env, yarn --cwd server install --frozen-lockfile, yarn --cwd client install --frozen-lockfile, npm --prefix server run seed]
+build: null
+run: npm --prefix server run dev & npm --prefix client start
+test: null
+port: 3000
+open: /
+env_required: [BROWSER, CI]
+config_files: []
+structure:
+  - {path: client/src/routes.tsx, role: 'Page routes for students, instructors, admin'}
+  - {path: client/src/components/pages, role: Screens}
+  - {path: client/src/api, role: API calls from the client}
+  - {path: server/src/frameworks/webserver/routes, role: API routes and their role checks}
+  - {path: server/src/app/usecases, role: Business rules}
+  - {path: server/src/frameworks/database/mongodb, role: Models and queries}
+  - {path: server/src/frameworks/services, role: 'Auth, S3, Stripe and email'}
+  - {path: server/seeds/seed.ts, role: Demo data loader}
+customize:
+  - {what: Payment currency (INR), where: server/src/frameworks/services/paymentService.ts}
+  - {what: 'Database, AWS, Stripe and email keys (copy to .env)', where: server/.env.example}
+  - {what: Logo and brand mark, where: client/src/components/common/brand-logo.tsx}
+  - {what: Home page headline and search area, where: client/src/components/pages/home/course-discovery-hero.tsx}
+  - {what: About page text, where: client/src/components/pages/about/about-us.tsx}
+  - {what: 'Named colors, fonts; components also hard-code colors', where: client/tailwind.config.js}
+  - {what: Demo categories and courses, where: server/seeds/data}
+  - {what: Nginx domain settings, where: conf.d/tutortrek.online.conf}
+known_issues: [The commands were tested with mongodb and redis at 127.0.0.1. Use your own values., 'Lesson, quiz and video APIs need no sign-in', Charges are in INR, Contact sender names must be unique, 'Seed wipes data, sets public passwords', "4 packages with critical flaws"]
+source: https://github.com/abinth11/TutorTrek
+commit: "6637de8bbbf2839bb763a39f720559c23b69be91"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6b527aefc3d3f1f87133e651157d0c1e1fb0367b25293e3eecd2728f67a17c0a"}
+copyright: Copyright (c) 2023-2026 Abin T H
+stars: 122
+last_upstream_commit: "2026-11-28"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 13, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

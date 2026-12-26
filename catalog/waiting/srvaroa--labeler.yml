@@ -1,0 +1,68 @@
+schema_version: 1
+id: srvaroa--labeler
+name: Labeler
+description: GitHub Action that adds and removes labels on pull requests and issues using YAML rules.
+category: developer-tool
+keywords: [auto labeling, tagging, pull requests, issues, triage, repository automation]
+stack: [go, docker]
+app_type: bot
+features:
+  - text: Matches titles and branch names against regular expressions
+    evidence: [pkg/condition_title.go, pkg/condition_branch.go]
+  - text: Labels by changed file paths or changed line count
+    evidence: [pkg/condition_files.go, pkg/condition_size.go]
+  - text: Rules on author team membership, draft or mergeable state
+    evidence: [pkg/condition_author_in_team.go, pkg/condition_ismergeable.go]
+  - text: Rules on age and last modification
+    evidence: [pkg/condition_age.go, pkg/condition_last_modified.go]
+  - text: AND within a rule, OR across rules, negation and append-only mode
+    evidence: [pkg/labeler.go]
+  - text: Handles pull request and opt-in issue events, or scheduled runs over open items
+    evidence: [pkg/labeler.go, cmd/action.go]
+not_included: [Web interface, Posting comments or assigning reviewers, GitLab or Bitbucket support]
+good_for: Teams wanting rule-based triage labels on GitHub or GitHub Enterprise repositories.
+not_for: GitLab users, or anyone wanting a dashboard.
+data_model: []
+auth: [none]
+external_services: [GitHub]
+backing_services: []
+ui_languages: [en]
+size: {files: 22, loc: 2785, tokens: 27625}
+requires: [go 1.26]
+setup: [go mod download]
+build: make build
+run: null
+test: make test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/action.go, role: 'Entry point, config loading and GitHub API client'}
+  - {path: pkg/labeler.go, role: 'Rule types, event handling and label updates'}
+  - {path: pkg, role: 'One file per rule condition, plus tests'}
+  - {path: action.yml, role: GitHub Action definition and inputs}
+  - {path: Dockerfile, role: Container image that fetches the released binary}
+  - {path: test_data, role: Sample event payloads and configs for tests}
+  - {path: Makefile, role: Build and test commands}
+customize:
+  - {what: Labeling rules for this repository, where: ".github/labeler.yml"}
+  - {what: 'Action name, description and inputs', where: action.yml}
+  - {what: Release download URL for your own binary, where: Dockerfile}
+  - {what: Register a new rule condition and its config field, where: pkg/labeler.go}
+  - {what: GitHub API calls and environment variables, where: cmd/action.go}
+  - {what: Duration syntax for age rules, where: pkg/util.go}
+known_issues: ['Dockerfile downloads the upstream v1.14.0 binary, so code edits do not reach the image.', Scheduled runs and label reads fetch only the first API page., Scheduled issue runs do not filter out pull requests., fail_on_error ignores errors from labeling itself., 'Config is read at the triggering commit, not always the default branch.', 'author-can-merge checks author association, not merge rights.']
+source: https://github.com/srvaroa/labeler
+commit: "075ed09ed89dbe3214feeb50731ff61f9ef75cf7"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0d93dfdd91f0795606d0a9c61c1d9c35f871d239fecee07cf7fec7de88714e1c"}
+copyright: Copyright (c) 2019 Galo Navarro
+stars: 108
+last_upstream_commit: "2026-09-16"
+verification: build
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

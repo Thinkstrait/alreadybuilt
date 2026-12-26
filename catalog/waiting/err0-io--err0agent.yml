@@ -1,0 +1,70 @@
+schema_version: 1
+id: err0-io--err0agent
+name: err0agent
+description: Command-line tool for developers that inserts error codes into log and exception messages in source code.
+category: developer-tool
+keywords: [error codes, error messages, logging, exceptions, code numbering]
+stack: [java, gradle]
+app_type: cli
+features:
+  - text: Inserts numbered codes into log and exception messages in a git checkout
+    evidence: [src/main/java/io/err0/client/Main.java]
+  - text: Checks a project for canonical error codes
+    evidence: [src/main/java/io/err0/client/Main.java]
+  - text: Parses Java, C#, JavaScript, Python, Go, PHP, Rust and other languages
+    evidence: [src/main/java/io/err0/client/languages/JavaSourceCodeParse.java]
+  - text: Stand-alone mode that needs no account
+    evidence: [src/main/java/io/err0/client/core/OfflineApiProvider.java]
+  - text: Gets policy and numbers from an err0.io server using a project token
+    evidence: [src/main/java/io/err0/client/core/RestApiProvider.java]
+  - text: Custom logger regex rules set by a code policy
+    evidence: [src/main/java/io/err0/client/core/LanguageCodePolicy.java]
+  - text: Outputs code metrics or error code data as JSON
+    evidence: [src/main/java/io/err0/client/Main.java]
+not_included: [Web or graphical interface, Server for storing error codes, Knowledge base pages]
+good_for: Teams that want traceable codes in logs and exceptions, run locally or in CI
+not_for: Runtime error tracking or log collection
+data_model: []
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 319, loc: 23000, tokens: 413765}
+requires: [gradle 7, java 17, apt git]
+setup: [git init -q && git -c user.name=build -c user.email=build@example.com commit -q --allow-empty -m init, mkdir -p demo && cp src/test/testdata/0001/01/A.java demo/, 'git init -q demo && git -C demo remote add origin https://github.com/example/demo.git', git -C demo add A.java && git -C demo -c user.name=demo -c user.email=demo@example.com commit -qm demo, gradle --no-daemon testClasses]
+build: gradle --no-daemon shadowJar
+run: java -jar build/libs/err0agent-java_1_8-fat.jar --help
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main/java/io/err0/client/Main.java, role: 'Entry point, options, file scanning'}
+  - {path: src/main/java/io/err0/client/languages, role: Source parsers per language}
+  - {path: src/main/java/io/err0/client/core, role: 'Policies, API providers, tokens, git'}
+  - {path: src/main/java/io/err0/client/rules, role: Exception rules}
+  - {path: src/test, role: JUnit tests and sample sources}
+  - {path: policies, role: Example policy JSON files}
+  - {path: docker/agent, role: Docker image for the agent}
+customize:
+  - {what: Easy mode default logger and method name patterns, where: src/main/java/io/err0/client/core/CodePolicy.java}
+  - {what: Error code format, where: src/main/java/io/err0/client/core/ErrorCodeFormatter.java}
+  - {what: Options and scanned file types, where: src/main/java/io/err0/client/Main.java}
+  - {what: Server API calls, where: src/main/java/io/err0/client/core/RestApiProvider.java}
+  - {what: Language parsing, where: src/main/java/io/err0/client/languages}
+  - {what: Version number and library dependencies, where: build.gradle.kts}
+known_issues: [Full mode needs an err0.io account and its token JSON file, 'Build runs git, so the source must be a git repository with a commit', 'build.gradle.kts gives Java run tasks arguments with paths in ../open-source-bundle, not included', Test file testdata/0006/01-assert/a.go is under CC-BY-3.0]
+source: https://github.com/Err0-io/err0agent
+commit: da28b2ed446e1687e7067a680e761b4c1b5f2c38
+main_language: java
+license: Apache-2.0
+license_files:
+  - {path: LICENSE.adoc, sha256: "89f2b7374c725d39329bc5fda723a723904f0f6dfdfdc9dfdb134624de70d558"}
+copyright: Copyright 2023 ERR0 LLC
+stars: 22
+last_upstream_commit: "2026-01-24"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

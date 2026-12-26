@@ -1,0 +1,66 @@
+schema_version: 1
+id: rudrabarad--peperoni-pizzeria
+name: Peperoni Pizzeria
+description: Desktop app for pizzeria staff to take orders, edit menu prices and read customer feedback.
+category: restaurant
+keywords: [pizza shop, restaurant, billing, food orders, point of sale, menu prices]
+stack: [java, swing, mysql]
+app_type: desktop
+features:
+  - text: Admin sign-in with one username and password fixed in code
+    evidence: [PEPERONI_PIZZERIA/src/Login.java]
+  - text: Add, rename, reprice and delete menu items
+    evidence: [PEPERONI_PIZZERIA/src/Stock_Management.java]
+  - text: Take orders with prices read from the menu table and save them
+    evidence: [PEPERONI_PIZZERIA/src/Order.java]
+  - text: Admin lists orders and feedback and deletes selected ones
+    evidence: [PEPERONI_PIZZERIA/src/Admin_Page.java]
+  - text: Customer feedback form saved to the database
+    evidence: [PEPERONI_PIZZERIA/src/Feedback_Form.java]
+not_included: [Stock quantity tracking, Online payments, Sales reports, Table reservations, Staff accounts and roles, Database schema script]
+good_for: Study project or base for a small pizzeria's counter ordering app
+not_for: Online ordering by customers, or live use without security work
+data_model: [menu, orders, ordered_items, feedback]
+auth: [other]
+external_services: [db4free.net]
+backing_services: []
+ui_languages: [en]
+size: {files: 10, loc: 4276, tokens: 91885}
+requires: [java 21, apt fontconfig fonts-dejavu-core, apt libfreetype6 libxext6 libxi6, apt libxrender1 libxtst6]
+setup: []
+build: javac -encoding windows-1252 -d PEPERONI_PIZZERIA/build/classes PEPERONI_PIZZERIA/src/*.java PEPERONI_PIZZERIA/src/peperoni_pezzeria/*.java
+run: java -cp PEPERONI_PIZZERIA/build/classes WELCOME
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: PEPERONI_PIZZERIA/src/WELCOME.java, role: Start screen and main class}
+  - {path: PEPERONI_PIZZERIA/src/Home.java, role: Home screen leading to login and feedback}
+  - {path: PEPERONI_PIZZERIA/src/Order.java, role: 'Order entry, charges and saving orders'}
+  - {path: PEPERONI_PIZZERIA/src/Admin_Page.java, role: 'Admin tables for menu, orders and feedback'}
+  - {path: PEPERONI_PIZZERIA/src/Stock_Management.java, role: Menu item editing}
+  - {path: PEPERONI_PIZZERIA/src/Feedback_Form.java, role: Feedback entry}
+  - {path: PEPERONI_PIZZERIA/src/Images, role: 'Logos, menu pictures and slides'}
+  - {path: PEPERONI_PIZZERIA/nbproject, role: NetBeans and Ant project settings}
+customize:
+  - {what: Admin username and password, where: PEPERONI_PIZZERIA/src/Login.java}
+  - {what: 'Tax, delivery charge and discount rules', where: PEPERONI_PIZZERIA/src/Order.java}
+  - {what: Logos and pictures, where: PEPERONI_PIZZERIA/src/Images}
+  - {what: Contact Us screen, where: PEPERONI_PIZZERIA/src/Contact_Us.java}
+  - {what: About Us screen, where: PEPERONI_PIZZERIA/src/About_Us.java}
+known_issues: [Remote database address and login are hard-coded in four screen files, The MySQL JDBC driver must be added to the classpath, 'SQL is built by joining input text, open to injection', Deleting one feedback removes all feedback with that name, Pressing a Show button again duplicates the table rows]
+source: https://github.com/rudrabarad/Peperoni-Pizzeria
+commit: f2d7f04e628aa7af8152c96150d685782a3044d4
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "854d20f5a93e0dbf0935857110677bb86f67fee124b6270971af46c2ea4651c6"}
+copyright: Copyright (c) 2020 Rudra Barad
+stars: 27
+last_upstream_commit: "2025-02-09"
+verification: run
+verified_at: "2026-12-25"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-25"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
