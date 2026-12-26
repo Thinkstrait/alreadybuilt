@@ -7,6 +7,7 @@ RESULTS_DIR is results/<plan> of the results branch, with one folder per run (ro
 LABELS.json maps every task of the test pool to its label and is used for the weights of the natural distribution.
 """
 import argparse
+import itertools
 import json
 import math
 import random
@@ -29,7 +30,10 @@ SEED = 20261225
 TOKEN_KEYS = ("input", "output", "cache_read", "cache_write")
 USAGE_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
 # List prices in dollars per million tokens, in the order of USAGE_KEYS. load() compares them with the costs that Claude Code reports.
-PRICES = {"claude-opus-5-6": (4, 20, 0.2, 8)}
+PRICES = {"claude-opus-5-6": (4, 20, 0.2, 8), "claude-haiku-5-5": (0.1, 0.5, 0.01, 0.125)}
+# Each request with a longer prompt costs this many times as much, in every kind of token: {model: (tokens, factor)}.
+LONG_PROMPT = {"claude-haiku-5-5": (100_000, 5)}
+WEB_SEARCH = 0.01
 PLUGIN_PREFIX = "mcp__alreadybuilt__"
 
 
@@ -68,7 +72,7 @@ def requests(events, main_loop=True):
             continue
         if main_loop and event.get("parent_tool_use_id"):
             continue
-        entry = found.setdefault(message.get("id"), {"usage": [0] * 4, "tools": [], "chars": 0})
+        entry = found.setdefault(message.get("id"), {"usage": [0] * 4, "tools": [], "chars": 0, "model": message.get("model")})
         entry["usage"] = [max(old, message["usage"].get(k) or 0) for old, k in zip(entry["usage"], USAGE_KEYS)]
         for block in message.get("content") or []:
             if isinstance(block, dict):
@@ -123,6 +127,31 @@ def usage_limits(events):
     return dict(seen)
 
 
+def request_cost(step, model=None, long_prompt=True):
+    """List price of one request in dollars, or None if the price of its model is not known."""
+    model = step["model"] or model
+    if model not in PRICES:
+        return None
+    limit, factor = LONG_PROMPT.get(model, (math.inf, 1))
+    cost = sum(u * p for u, p in zip(step["usage"], PRICES[model])) / 1e6
+    return cost * factor if long_prompt and step["prompt"] > limit else cost
+
+
+def long_prompt_extra(events, steps):
+    """What Claude Code's total leaves out if it prices long prompts like short ones. Zero if it does not."""
+    usage = next((e["modelUsage"] for e in reversed(events) if e.get("type") == "result" and e.get("modelUsage")), {})
+    extra = 0
+    for model in usage.keys() & LONG_PROMPT.keys():
+        u, price = usage[model], PRICES[model]
+        writes = u.get("cacheCreationInputTokens") or 0
+        hour = u.get("cacheCreationEphemeral1hInputTokens") or 0
+        short = ((u.get("inputTokens") or 0) * price[0] + (u.get("outputTokens") or 0) * price[1] + (u.get("cacheReadInputTokens") or 0) * price[2]
+                 + (writes - hour) * price[3] + hour * 2 * price[0]) / 1e6 + (u.get("webSearchRequests") or 0) * WEB_SEARCH
+        if math.isclose(short, u.get("costUSD") or 0, rel_tol=0.01):
+            extra += sum(request_cost(s) - request_cost(s, long_prompt=False) for s in steps if s["model"] == model)
+    return extra
+
+
 def load(results):
     runs, limits = [], defaultdict(list)
     folders = [(json.loads(f.read_text()), f) for f in sorted(Path(results).glob("*/row.json"))]
@@ -144,13 +173,18 @@ def load(results):
         row["first_prompt"] = row["steps"][0]["prompt"] if row["steps"] else None
         row["tokens_complete"] = row["total_tokens"] > 0
         if not row["tokens_complete"]:  # Killed or crashed, so without totals. The log still has every request.
-            used = [sum(s["usage"][k] for s in steps_of(events, main_loop=False)) for k in range(4)]
+            every = steps_of(events, main_loop=False)
+            used = [sum(s["usage"][k] for s in every) for k in range(4)]
             row.update(zip(TOKEN_KEYS, used), total_tokens=sum(used), cost_usd=None)
-            if row["model"] in PRICES:
-                row["cost_usd"] = sum(u * p for u, p in zip(used, PRICES[row["model"]])) / 1e6
+            costs = [request_cost(s, row["model"]) for s in every]
+            if None not in costs:
+                row["cost_usd"] = sum(costs)
         elif row["model"] in PRICES and row.get("models_used") == [row["model"]]:
             cost = sum(row[k] * p for k, p in zip(TOKEN_KEYS, PRICES[row["model"]])) / 1e6
             row["price_differs"] = not math.isclose(cost, row["cost_usd"], rel_tol=0.01)
+        else:
+            row["long_prompt_usd"] = long_prompt_extra(events, steps_of(events, main_loop=False))
+            row["cost_usd"] += row["long_prompt_usd"]
         judged = file.parent / "judge.json"
         row["judge_tokens"] = sum(j["total_tokens"] for j in json.loads(judged.read_text())) if judged.exists() else 0
         for name, values in usage_limits(events).items():
@@ -233,6 +267,26 @@ def ratio(runs, metric, arm, base="A"):
     if len(values) > 1:
         result["interval"] = [math.exp(v) for v in bootstrap([values], lambda g: statistics.fmean(g[0]))]
     return result
+
+
+def ranks(values):
+    return [sum(o < v for o in values) + (sum(o == v for o in values) + 1) / 2 for v in values]
+
+
+def size_trend(result, sizes):
+    """Whether arm/base changes with the size of a task, from the result of ratio(). Exact, so only for a few tasks."""
+    tasks = sorted((t for t in result["by_task"] if t in sizes), key=lambda t: sizes[t]) if result else []
+    if len(tasks) < 4 or len(tasks) > 8:
+        return None
+    logs = [math.log(result["by_task"][t]) for t in tasks]
+    x, y = ranks([sizes[t] for t in tasks]), ranks(logs)
+    if len(set(x)) < 2 or len(set(y)) < 2:
+        return None
+    observed = statistics.correlation(x, y)
+    all_orders = [statistics.correlation(x, order) for order in itertools.permutations(y)]
+    half = len(tasks) // 2
+    return {"smaller": math.exp(statistics.fmean(logs[:half])), "larger": math.exp(statistics.fmean(logs[-half:])),
+            "rank_correlation": observed, "p": statistics.fmean(abs(r) >= abs(observed) - 1e-9 for r in all_orders)}
 
 
 def weighted_ratio(runs, metric, pool, arm="B", base="A"):
@@ -425,13 +479,17 @@ def analyze(runs, limits, plan, pool=None, infra=None):
         "overhead_all_tasks": direct_overhead([r for r in ab if not r["used_app"]]),
         "successful_runs_only": {m: ratio(successful, m, "B") for m in ("total_tokens", "cost_usd")},
         "other_arms": {f"{x}/{y}": {m: ratio(gain, m, x, y) for m in ("total_tokens", "cost_usd")}
-                       for x, y in (("C", "A"), ("D", "A"), ("B", "C"))},
-        "by_arm": {arm: describe([r for r in main if r["arm"] == arm]) for arm in "ABCD" if any(r["arm"] == arm for r in main)},
+                       for x, y in (("C", "A"), ("D", "A"), ("B", "C"), ("E", "A"), ("E", "B"))},
+        "by_arm": {arm: describe([r for r in main if r["arm"] == arm]) for arm in "ABCDE" if any(r["arm"] == arm for r in main)},
         "plugin_runs_by_behaviour": {}, "other_models": {},
         "repetition_spread": repetition_spread(main) if main else None,
+        "long_prompt_usd": {r["run_id"]: r["long_prompt_usd"] for r in runs if r.get("long_prompt_usd")},
         "agent_tokens": sum(r["total_tokens"] for r in runs), "judge_tokens": sum(r["judge_tokens"] for r in runs),
         "limit_used": limit_use(limits), "infra_attempts": infra or {},
     }
+    sizes = {r["task_id"]: r["size"] for r in plan["runs"] if "size" in r}
+    if sizes:
+        result["by_size"] = {f"{x}/A": {m: size_trend(ratio(gain, m, x), sizes) for m in ("total_tokens", "cost_usd")} for x in "BE"}
     a_mean = by_task(main, "A", lambda r: r["total_tokens"])
     for name in ("copied an application", "searched, built from scratch", "did not search"):
         group = [r for r in main if r["arm"] == "B" and behaviour(r) == name]

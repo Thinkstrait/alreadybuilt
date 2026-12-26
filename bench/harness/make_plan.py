@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Make the list of runs of a benchmark plan, in random order with interleaved arms. Usage: make_plan.py SPEC.json OUT.json
 
-SPEC: {"seed": 1, "settings": {"model", "effort", "run_cap", "timeout", "judges", "catalog_version"},
-       "labels": {task: label}, "bases": {task: {"source", "commit"}},
+SPEC: {"seed": 1, "settings": {"model", "effort", "run_cap", "timeout", "judges", "catalog_version",
+                                "arm_text": optional {arm: sentence}},
+       "labels": {task: label}, "bases": {task: {"source", "commit"}}, "sizes": optional {task: lines},
        "parts": [{"tasks": [...], "arms": ["A", "B"], "reps": 3, "model": optional}]}
 
 catalog_version is the full hash of the commit of this repository whose plugin and catalog are used.
@@ -25,6 +26,8 @@ def make(spec):
                 block = []
                 for arm in part["arms"]:
                     run = {"task_id": task, "label": spec.get("labels", {}).get(task, ""), "arm": arm, "rep": rep}
+                    if task in spec.get("sizes", {}):
+                        run["size"] = spec["sizes"][task]
                     if "model" in part:
                         run["model"] = part["model"]
                     if arm == "C":
