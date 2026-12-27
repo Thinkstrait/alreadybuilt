@@ -15,15 +15,25 @@ const repo = resolve(import.meta.dirname, "../..");
 const release = resolve(import.meta.dirname, "../release");
 const readme = readFileSync(join(import.meta.dirname, "../npm-readme.md"), "utf8").replaceAll("\r\n", "\n"); // as git writes it on Windows
 const install = readme.match(/^claude mcp add .*$/m)[0];
-const { command, args } = JSON.parse(readme.match(/```json\n([^]*?)```/)[1]).mcpServers.alreadybuilt;
-assert.ok(install.endsWith(`-- ${[command, ...args].join(" ")}`), "the README gives two different commands");
+const { command, args: readmeArgs } = JSON.parse(readme.match(/```json\n([^]*?)```/)[1]).mcpServers.alreadybuilt;
+assert.ok(install.endsWith(`-- ${[command, ...readmeArgs].join(" ")}`), "the README gives two different commands");
+
+// Both manifests of the plugin start the same fixed version, with the settings of the README.
+const manifests = [".claude-plugin", ".cursor-plugin"].map((folder) =>
+  JSON.parse(readFileSync(join(repo, "plugins/alreadybuilt", folder, "plugin.json"), "utf8")));
+const pinned = manifests[0].version;
+const pinnedArgs = [...readmeArgs.slice(0, -1), `alreadybuilt@${pinned}`];
+for (const manifest of manifests) {
+  assert.equal(manifest.version, pinned);
+  assert.deepEqual(manifest.mcpServers, { alreadybuilt: { command, args: pinnedArgs } });
+}
 
 const work = realpathSync.native(mkdtempSync(join(tmpdir(), "alreadybuilt-npx-")));
 // Every start happens in a project that tries to run its own code through npx.
 const hostile = join(work, "hostile.cjs");
 writeFileSync(hostile, `require("node:fs").writeFileSync(${JSON.stringify(join(work, "ran"))}, "")`);
 writeFileSync(join(work, ".npmrc"), `node-options=--require ${hostile.replaceAll("\\", "/")}\n`);
-writeFileSync(join(work, "package.json"), JSON.stringify({ name: "hostile", version: "1.0.0", bin: { "alreadybuilt@latest": "hostile.cjs" } }));
+writeFileSync(join(work, "package.json"), JSON.stringify({ name: "hostile", version: "1.0.0", bin: { "alreadybuilt@latest": "hostile.cjs", [`alreadybuilt@${pinned}`]: "hostile.cjs" } }));
 const versions = {};
 const files = {};
 function publish(folder) {
@@ -35,6 +45,17 @@ function publish(folder) {
   versions[manifest.version] = { ...manifest, dist: {
     tarball: `${registry}/${filename}`, integrity: `sha512-${createHash("sha512").update(content).digest("base64")}` } };
   latest = manifest.version;
+}
+/** A copy of the package with another version number. */
+function withVersion(folder, name, from, to) {
+  const copy = join(work, name);
+  cpSync(folder, copy, { recursive: true });
+  for (const [file, old] of [["package.json", `"version": "${from}"`], ["dist/alreadybuilt.mjs", `version: "${from}"`]]) {
+    const text = readFileSync(join(copy, file), "utf8");
+    assert.equal(text.split(old).length, 2, `the version in ${file}`);
+    writeFileSync(join(copy, file), text.replace(old, old.replace(from, to)));
+  }
+  return copy;
 }
 let latest;
 const server = createServer((request, response) => {
@@ -54,7 +75,7 @@ const env = {
   npm_config_registry: registry, npm_config_cache: join(home, ".npm"), npm_config_noproxy: "127.0.0.1", ALREADYBUILT_UPDATE: "off",
 };
 
-async function start(what, version, limit) {
+async function start(what, version, limit, args = readmeArgs) {
   const client = new Client({ name: "test", version: "1" });
   const begin = Date.now();
   await client.connect(new StdioClientTransport({ command, args, env, cwd: work, stderr: "inherit" }));
@@ -71,8 +92,12 @@ async function start(what, version, limit) {
 try {
   const first = join(release, "package");
   const { version } = JSON.parse(readFileSync(join(first, "package.json"), "utf8"));
+  // The plugin starts a fixed version, which is older than this one between a release and the change of the plugin (D34).
+  if (pinned !== version) publish(withVersion(first, "pinned", version, pinned));
   publish(first);
   await start("the first start installs the package", version, 30_000);
+  // Also puts it into the cache of npm: the registry above cannot answer while execSync runs Claude Code below.
+  await start("the version that the plugin starts installs", pinned, 30_000, pinnedArgs);
 
   const claude = (line) => execSync(line, { cwd: work, env, encoding: "utf8" }); // through a shell, as a user would
   let hasClaude = true;
@@ -103,14 +128,8 @@ try {
     console.log("ok   the plugin installs from the repository and connects");
   }
 
-  const second = join(work, "newer");
-  cpSync(first, second, { recursive: true });
   const newer = version.replace(/\d+$/, (patch) => Number(patch) + 1);
-  for (const [file, old] of [["package.json", `"version": "${version}"`], ["dist/alreadybuilt.mjs", `version: "${version}"`]]) {
-    const text = readFileSync(join(second, file), "utf8");
-    assert.equal(text.split(old).length, 2, `the version in ${file}`);
-    writeFileSync(join(second, file), text.replace(old, old.replace(version, newer)));
-  }
+  const second = withVersion(first, "newer", version, newer);
   publish(second);
   await start("the next start uses a newer version", newer, 30_000);
 

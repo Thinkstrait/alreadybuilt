@@ -497,3 +497,18 @@ A benchmark of applications that are built in one go cannot show what AlreadyBui
 | A tiny request first asks how much of the subscription is used, and nothing starts above the limit of the plan | A run that stops halfway costs tokens and gives no result |
 
 Rejected: one very large request. The checks could only say at the end that something went wrong, and nobody works like that.
+
+## D34. The published plugin starts a fixed version and is ready for two marketplaces (2026-12-27)
+
+The [checks of Anthropic's plugin directory](https://claude.com/docs/plugins/pre-submission-checklist) block a plugin that starts a package with `@latest`, or that has no README in
+its own folder. Cursor asks for a manifest of its own and a README. So `plugins/alreadybuilt` changed, and `plugin/`, which the benchmark uses, did not.
+
+| Decision | Reason |
+| --- | --- |
+| The plugin starts `alreadybuilt@<version>`, no longer `@latest` as in D29 | Required by the directory. Reviewed code also cannot change without a new version of the plugin. The catalog still updates itself |
+| The version is `PUBLISHED` in `server/scripts/build.mjs`, and is raised after a release and not with it | The marketplaces follow `main`. A version that npm does not have yet would not start for new users |
+| The version of the plugin is the version of the server that it starts | Users get an update only if the number of the plugin changes |
+| One folder with two manifests, `.claude-plugin` and `.cursor-plugin` | The skill and the server are the same for both |
+| The server is still not part of the plugin | It is one bundled file with a database. The directory holds binary files and files above 256 KiB for a reviewer |
+
+A package from npm is held for a reviewer of the directory even with a fixed version. That is accepted. The command for users without the plugin stays at `@latest`.

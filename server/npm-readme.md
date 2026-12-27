@@ -38,9 +38,11 @@ For most other agents, add this to their MCP settings:
 
 Then ask your agent for a new application, for example "Make me a link shortener that counts clicks. Look in AlreadyBuilt first."
 
-There is nothing to update. Each start uses the newest version of the server, and the catalog updates itself while the server runs. Without
+There is nothing to update with these settings. Each start uses the newest version of the server, and the catalog updates itself while the server runs. Without
 a connection it starts with the version and catalog you already have. The two `--fetch` settings make npm give up quickly in that case. Without them it
 would try for more than a minute, and your agent would stop waiting. The very first start needs a connection.
+
+The plugin starts one fixed version of the server instead, and gets a newer one with an update of the plugin. Its catalog updates itself as well.
 
 Keep `--prefix=~/` too. Without it npx reads settings from the project you are in, and a hostile project could use them to run code.
 
