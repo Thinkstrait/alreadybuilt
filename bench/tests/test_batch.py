@@ -52,6 +52,19 @@ class Plan(unittest.TestCase):
         self.assertEqual([r["base"]["commit"] for r in plan["runs"] if r["arm"] == "C"], ["c"])
 
 
+    def test_the_stages_of_an_application_follow_each_other(self):
+        runs = make_plan.make({"seed": 1, "settings": SETTINGS, "parts": [
+            {"tasks": ["s1", "s2", "s3"], "arms": ["A", "B"], "reps": 1, "stages": True}]})["runs"]
+        self.assertEqual([(r["stage"], r["task_id"]) for r in runs], [(1, "s1"), (1, "s1"), (2, "s2"), (2, "s2"), (3, "s3"), (3, "s3")])
+        by_id = {r["run_id"]: r for r in runs}
+        self.assertEqual(len(by_id), 6)
+        for run in runs[2:]:
+            before = by_id[run["after"]]
+            self.assertEqual((before["arm"], before["stage"]), (run["arm"], run["stage"] - 1))
+        self.assertEqual(runs[-1]["earlier"], ["s1", "s2"])
+        self.assertNotIn("after", runs[0])
+
+
 class EndToEnd(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -70,11 +83,11 @@ class EndToEnd(unittest.TestCase):
                     ["-C", self.results, "remote", "add", "origin", self.tmp / "remote"]):
             subprocess.run(["git", *cmd], check=True)
 
-    def step(self, action, run="run", mode="ok"):
+    def step(self, action, run="run", mode="ok", index=0):
         fake = ["env", "-C", str(self.tmp / run / "agent/work" if action == "agent" else self.tmp), sys.executable, "-c",
                 FAKE_CLAUDE.replace("MODE", repr(mode))]
         argv = ["batch.py", action, "--bench", str(self.bench), "--results", str(self.results), "--plan", "p",
-                "--index", "0", "--run", str(self.tmp / run)]
+                "--index", str(index), "--run", str(self.tmp / run)]
         out = io.StringIO()
         with mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(out), \
                 mock.patch.object(measure, "command", lambda *a: fake), \
@@ -114,6 +127,53 @@ class EndToEnd(unittest.TestCase):
         self.step("prepare", run="again")
         self.assertEqual(batch.read(self.tmp / "again/run.json")["infra_retry"], 1)
 
+    def staged(self, **settings):
+        for name in ("one", "two"):
+            task = self.bench / f"tasks/dev/secret-{name}"
+            task.mkdir()
+            (task / "request.md").write_text("Build it\n")
+            batch.write(task / "task.json", {"requirements": [1]})
+        batch.write(self.bench / "plans/p.json", make_plan.make({
+            "seed": 1, "settings": {**SETTINGS, "judges": [], "arm_text": {"A": "Only at first."}, **settings},
+            "parts": [{"tasks": ["secret-one", "secret-two"], "arms": ["A"], "reps": 1, "stages": True}]}))
+
+    def test_a_stage_starts_from_the_code_of_the_one_before(self):
+        self.staged()
+        self.assertEqual(self.step("next"), (0, "[0]"))
+        self.step("prepare")
+        self.assertIn("Only at first.", (self.tmp / "run/prompt.md").read_text())
+        self.step("agent")
+        work = self.tmp / "run/agent/work"
+        for name in (".hidden", "vendor/assets/a.js", "vendor/bundle/gem.rb", "node_modules/x.js"):
+            (work / name).parent.mkdir(parents=True, exist_ok=True)
+            (work / name).write_text("x")
+        self.assertEqual((self.step("grade")[0], self.step("finish")[0]), (0, 0))
+        self.assertEqual(self.step("next"), (0, "[1]"))
+        self.assertEqual(self.step("prepare", run="later", index=1)[0], 0)
+        self.assertNotIn("Only at first.", (self.tmp / "later/prompt.md").read_text())
+        files = {str(f.relative_to(self.tmp / "later/start")) for f in (self.tmp / "later/start").rglob("*") if f.is_file()}
+        self.assertEqual(files, {"run.sh", ".hidden", "vendor/assets/a.js"})
+        # The stand-in asks first. run.sh is there already, but nothing has changed, so it still gets the fixed answer.
+        self.step("agent", run="later")
+        self.assertEqual(batch.read(self.tmp / "later/agent/row.json")["result_messages"], 2)
+        self.assertEqual((self.step("grade", run="later")[0], self.step("finish", run="later")[0]), (0, 0))
+        row = batch.read(self.results / "results/p/r001/row.json")
+        self.assertEqual((row["stage"], row["earlier"]), (2, {"secret-one": [0, 1, False]}))
+
+    def test_nothing_starts_when_too_much_of_the_subscription_is_used(self):
+        self.staged(max_used={"seven_day": 0.5})
+        event = json.dumps({"rate_limit_info": {"unifiedWindows": {"seven_day": {"utilization": 0.5}, "five_hour": {"utilization": 0.1}}}})
+        for lines, used in (([event], {"seven_day": 0.5, "five_hour": 0.1}), ([], {})):
+            run = f"run{len(lines)}"
+            self.step("prepare", run=run)
+            with mock.patch.object(measure, "execute", lambda *a, found=lines: (found, 0, False, 1)), \
+                    mock.patch.object(measure, "run_and_record") as record:
+                self.step("agent", run=run)
+            record.assert_not_called()
+            self.step("finish", run=run)
+            self.assertEqual(self.step("next"), (0, "[]"))
+            self.assertIn(used, [batch.read(f)["used"] for f in self.results.glob("results/p/r000/infra-*.json")])
+
     def test_an_application_that_breaks_the_grader_has_failed(self):
         self.step("prepare")
         self.step("agent")
@@ -139,6 +199,32 @@ class Product(unittest.TestCase):
                 batch.write(plugin / ".mcp.json", {"mcpServers": servers})
                 config = batch.read(batch.mcp_config(plugin, plugin / "out.json"))
                 self.assertEqual(config["mcpServers"]["x"]["args"], ["/opt/plugin/s.mjs"])
+
+
+class Arms(unittest.TestCase):
+    def test_each_arm_gets_its_plugin_and_sentence(self):
+        for arm, plugin in {"A": None, "B": "plugin", "E": "plugin-reader"}.items():
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp = Path(tmp)
+                for name in ("plugin", "plugin-reader"):
+                    (tmp / name / ".claude-plugin").mkdir(parents=True)
+                    batch.write(tmp / name / ".claude-plugin/plugin.json", {"mcpServers": {}})
+                task = tmp / "tasks/dev/x"
+                task.mkdir(parents=True)
+                (task / "request.md").write_text("Build it")
+                (tmp / "lib").mkdir()
+                (tmp / "lib/prompt.py").write_text("print('Build it')")
+                (tmp / "plans").mkdir()
+                batch.write(tmp / "plans/p.json", make_plan.make({
+                    "seed": 1, "settings": {**SETTINGS, "arm_text": {"B": "Use it.", "E": "Use it."}}, "sizes": {"x": 12},
+                    "parts": [{"tasks": ["x"], "arms": [arm], "reps": 1}]}))
+                (tmp / "run").mkdir()
+                batch.prepare(argparse.Namespace(bench=tmp, results=tmp, plan="p", index=0, run=tmp / "run"))
+                self.assertEqual((tmp / "run/prompt.md").read_text(), "Build it\n" + ("\nUse it.\n" if plugin else ""))
+                self.assertEqual(batch.read(tmp / "run/run.json")["size"], 12)
+                with mock.patch.object(batch, "PRODUCT", tmp), mock.patch.object(measure, "run_and_record") as record:
+                    batch.agent(argparse.Namespace(run=tmp / "run"))
+                self.assertEqual(record.call_args[0][0].plugin, plugin and tmp / plugin)
 
 
 class Copy(unittest.TestCase):

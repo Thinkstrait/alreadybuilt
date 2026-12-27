@@ -17,6 +17,7 @@ an agent that searches GitHub. They then move here. See D3 in the [decisions](..
 | `harness/check_plugin_loading.py` | Checks how `--strict-mcp-config` treats a plugin. Runs in CI |
 | `harness/trial-prompt.md`, `check_trial.py` | One small real run, started by hand in the "Measurement trial" workflow |
 | `analysis/analyze.py` | Calculates the result from the stored runs, by the rules of the [preregistration](PREREGISTRATION.md) |
+| `analysis/stages.py`, `reuse.py` | The same for one application in stages, and how much of the copied code is left |
 | `harness/probe-plugin/`, `probe-mcp.json` | Test fixture. It is not the product's plugin |
 
 ## Running a plan
@@ -27,4 +28,8 @@ an agent that searches GitHub. They then move here. See D3 in the [decisions](..
 3. Results are on the `results` branch of the private repository: `results/<plan>/<run>/row.json` has the measurements and scores, `raw.tar.gz`
    the full log, code and screenshots, and `infra-*.json` the attempts that did not count.
 
+A plan can also build one application in stages (`"stages": true` in `make_plan.py`). A stage starts from the `code.tar.gz` of the stage before, so start the workflow once for each
+stage, with as many runs as there are arms. `max_used` in the settings stops a run before it starts when too much of the subscription is used. The use is in `row.json` or `infra-*.json`.
+
+With `account: second` the runs use another subscription, from the secret `CLAUDE_CODE_OAUTH_TOKEN_2`.
 The workflow needs the secrets `CLAUDE_CODE_OAUTH_TOKEN` and `BENCH_REPO_TOKEN` (see D7 and D20 in the [decisions](../docs/DECISIONS.md)).

@@ -483,7 +483,22 @@ Other changes for a larger catalog:
 
 Rejected: cards without an audit, and an auditor that is the same model as the writer.
 
-## D33. A variant of the plugin in which a cheaper model reads the copied application (2026-12-26)
+## D33. A long project is measured as one application in stages (2026-12-27)
+
+A benchmark of applications that are built in one go cannot show what AlreadyBuilt does in a project that goes on. So a plan can now build one application in stages.
+
+| Decision | Reason |
+| --- | --- |
+| Each stage is a new session in the folder of the stage before | Real projects are continued in new sessions. One long session would mostly measure its own growing conversation |
+| Only code and Git history are handed over, not installed packages | `run.sh` installs them, and the result stays small enough to store |
+| The code is packed before the checks run | They start the application, which can leave files that no agent has written |
+| A stage starts from what the one before left, even if checks fail | Repairing or repeating it would hide the costs of a bad start |
+| All earlier checks run again after each stage | A cheap stage that breaks older functions is no gain |
+| A tiny request first asks how much of the subscription is used, and nothing starts above the limit of the plan | A run that stops halfway costs tokens and gives no result |
+
+Rejected: one very large request. The checks could only say at the end that something went wrong, and nobody works like that.
+
+## D34. A variant of the plugin in which a cheaper model reads the copied application (2026-12-26)
 
 Reading a copied project is work that a cheaper model may do as well. Whether that lowers the cost without losing quality is **not known yet**: `[PENDING]`.
 So it is a second plugin folder, [`plugin-reader/`](../plugin-reader/README.md), and `plugin/` stays exactly as it was, so that both can be compared.

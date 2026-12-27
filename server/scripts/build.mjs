@@ -48,7 +48,7 @@ else {
 rmSync(plugin, { recursive: true, force: true });
 cpSync(dist, plugin, { recursive: true });
 
-// The variant with a cheaper model for reading (D33) has its own skills. Server, catalog and manifest are the same files.
+// The variant with a cheaper model for reading (D34) has its own skills. Server, catalog and manifest are the same files.
 const reader = join(repo, "plugin-reader");
 rmSync(join(reader, "server"), { recursive: true, force: true });
 cpSync(dist, join(reader, "server"), { recursive: true });
