@@ -3,12 +3,15 @@ name: new-app
 description: Use when the user asks to create a new application from scratch, before writing any code. Looks for an existing open source application to start from. Not for changes to an existing codebase, small scripts or single components.
 ---
 
+This session only plans. Every step of the building is done by a `step-builder` agent in a short session of its own, with or without a copied
+application, and also when the application is small.
+
 1. Turn the request into one short English query that says what the application is for, and call `search_apps` once. Pass
-   `stack` only if the user requires a technology. Retry at most once with different words. If the result is `no_good_match`, build from
-   scratch: go to step 4 and do not mention it at length.
+   `stack` only if the user requires a technology. Retry at most once with different words. If the result is `no_good_match` or
+   nothing looks right, build from scratch: continue with step 4, which is the same without a copied application. Do not mention it at length.
 2. If one or two candidates look right, call `get_app` and take the closest one. Make a gap list: every need of the request, marked as
    covered, to change, or missing. Only what the details name is covered. If more than about half of the needs are missing or the user's
-   required stack differs, build from scratch (step 4).
+   required stack differs, build from scratch: continue with step 4.
 3. Tell the user in a few lines which application is the closest match, what it covers, what is missing and the steps to close the gap. Go
    on without waiting, unless the user wants to decide. Call `use_app`. If nothing is missing or to change, go to step 7. Leave features that the
    user did not ask for unless they get in the way.

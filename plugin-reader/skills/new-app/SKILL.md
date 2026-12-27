@@ -3,6 +3,9 @@ name: new-app
 description: Use when the user asks to create a new application from scratch, before writing any code. Plans the application and builds it in short sessions. Not for changes to an existing codebase, small scripts or single components.
 ---
 
+This session only plans. Every step of the building is done by a `step-builder` agent in a short session of its own, with or without a copied
+application, and also when the application is small.
+
 1. List every need of the request.
 2. **Plan 1 to 4 steps.** Everything you read or write stays in your context and is paid for again with every action. So you only plan, and each
    step is built in a short session of its own. Put needs that touch the same files into one step, and make a step large enough to be worth
