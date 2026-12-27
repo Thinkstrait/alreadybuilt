@@ -8,6 +8,8 @@ Ask a coding agent for a habit tracker, and it writes one from scratch, although
 
 Free and open source. Works with Claude Code and other agents that support MCP. Know an app that belongs here? [**Suggest it**](https://github.com/thinkstrait/alreadybuilt/issues/new?template=suggest-app.yml).
 
+[![AlreadyBuilt MCP server](https://mcprush.com/badge/alreadybuilt-mcp/card.svg)](https://mcprush.com/to/alreadybuilt-mcp?ref=badge)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-dark.svg">
   <img src="docs/images/flow-light.svg" width="100%" alt="You ask for a new app. The agent searches the catalog. If one fits, it copies a pinned version and builds only what is missing. If nothing fits, it builds from scratch.">
