@@ -2,7 +2,7 @@
 
 A trial variant of the [plugin](../plugin/README.md), not the one that people install. After `use_app`, a cheaper model (Claude Haiku 5.5) reads the
 copied project and gives the main model a short summary. Everything else is the same. Whether it helps has not been measured yet.
-The reasons for its design are in [D34](../docs/DECISIONS.md).
+The reasons for its design are in [D35](../docs/DECISIONS.md).
 
 | File | Purpose |
 | --- | --- |

@@ -45,7 +45,7 @@ claude --plugin-dir ../plugin      # try it
 
 The build writes `dist/` (the package) and `plugin/server/` (a copy for the plugin), and completes [`plugin-reader/`](../plugin-reader/README.md), a
 variant for tests. None of these is in git. It also updates `plugins/alreadybuilt`, the plugin that people
-install. That one is in git, and CI fails if it is not up to date.
+install in Claude Code and Cursor. That one is in git, and CI fails if it is not up to date. Only its `README.md` and `assets/` are written by hand.
 
 | File | Purpose |
 | --- | --- |
@@ -65,3 +65,5 @@ install. That one is in git, and CI fails if it is not up to date.
 2. Start [Release to npm](../.github/workflows/release.yml) on `main` with the step `stage`. The step `test` does the same without sending anything.
 3. The owner approves the version on npmjs.com under "Staged Packages".
 4. Start the workflow again with the step `registry`, which lists the version in the MCP Registry.
+5. Set `PUBLISHED` in `scripts/build.mjs` to the new version, run the build, and merge it. Not earlier: the plugin starts exactly this version,
+   and new users could not start it before npm has it (D34).

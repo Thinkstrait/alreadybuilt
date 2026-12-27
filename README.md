@@ -155,7 +155,7 @@ application. The other [limitations](docs/LIMITATIONS.md) are written down too.
 
 ## Privacy and safety
 
-- The search runs on your machine. Your requests are not sent to us, and there is no telemetry.
+- The search runs on your machine. Your requests are not sent to us, and there is no telemetry. [Privacy](PRIVACY.md)
 - Copying runs nothing. Files that would give your agent instructions, such as `CLAUDE.md`, are left out.
 - The checks lower the risk of a stranger's code but do not remove it. Read what you run.
 

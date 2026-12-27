@@ -6,6 +6,9 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
+// The version on npm that the published plugin starts. Raise it only after npm has the new version, or new users could not start the server (D34).
+const PUBLISHED = "0.1.1";
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const repo = resolve(root, "..");
 const dist = join(root, "dist");
@@ -48,19 +51,35 @@ else {
 rmSync(plugin, { recursive: true, force: true });
 cpSync(dist, plugin, { recursive: true });
 
-// The variant with a cheaper model for reading (D34) has its own skills. Server, catalog and manifest are the same files.
+// The variant with a cheaper model for reading (D35) has its own skills. Server, catalog and manifest are the same files.
 const reader = join(repo, "plugin-reader");
 rmSync(join(reader, "server"), { recursive: true, force: true });
 cpSync(dist, join(reader, "server"), { recursive: true });
 cpSync(join(repo, "plugin", ".claude-plugin"), join(reader, ".claude-plugin"), { recursive: true });
 
-// The plugin that people install from this repository is the same one, but gets its server from npm. It is in git, so commit it after a change.
+// The plugin that people install from this repository, for Claude Code and Cursor. It has the same skill, but gets its server from npm.
+// Its README.md and assets/ are written by hand, the rest is made here. All of it is in git, so commit it after a change.
 const published = join(repo, "plugins", "alreadybuilt");
 const { packages: [npm] } = JSON.parse(readFileSync(join(root, "server.json"), "utf8"));
-const manifest = JSON.parse(readFileSync(join(repo, "plugin", ".claude-plugin", "plugin.json"), "utf8"));
-manifest.mcpServers.alreadybuilt = { command: "npx", args: [...npm.runtimeArguments.map((item) => item.value), `${npm.identifier}@latest`] };
-rmSync(published, { recursive: true, force: true });
+const { mcpServers: _, ...manifest } = JSON.parse(readFileSync(join(repo, "plugin", ".claude-plugin", "plugin.json"), "utf8"));
+const shared = {
+  ...manifest,
+  displayName: "AlreadyBuilt",
+  version: PUBLISHED,
+  keywords: ["templates", "boilerplate", "open-source", "scaffolding", "mcp"],
+};
+const mcpServers = {
+  alreadybuilt: { command: "npx", args: [...npm.runtimeArguments.map((item) => item.value), `${npm.identifier}@${PUBLISHED}`] },
+};
+const manifests = {
+  ".claude-plugin": { ...shared, mcpServers },
+  ".cursor-plugin": { ...shared, author: { name: manifest.author.name }, logo: "assets/logo.svg", mcpServers },
+};
+rmSync(join(published, "skills"), { recursive: true, force: true });
 cpSync(join(repo, "plugin", "skills"), join(published, "skills"), { recursive: true });
-mkdirSync(join(published, ".claude-plugin"));
-writeFileSync(join(published, ".claude-plugin", "plugin.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+copyFileSync(join(repo, "LICENSE"), join(published, "LICENSE"));
+for (const [folder, content] of Object.entries(manifests)) {
+  mkdirSync(join(published, folder), { recursive: true });
+  writeFileSync(join(published, folder, "plugin.json"), `${JSON.stringify(content, null, 2)}\n`);
+}
 console.log(`Built ${dist}, ${plugin} and ${reader}`);
