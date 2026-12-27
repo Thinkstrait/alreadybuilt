@@ -250,3 +250,6 @@ The report says how many tokens the whole project took in each arm, because that
   subscription. Model, version, image, plugin, catalog, limits and checks stay the same. For one task, arm A had finished and B and E had not, so there the arms do not run at the same
   time. The report names this task and gives the comparison also without it. Nobody had looked at tokens, prices or checks of the 7 runs.
 - 2026-12-27, after all 18 runs on larger applications and with their results known: the part about one application in stages was added. Nothing about the main test changed.
+- 2026-12-27, after all 24 runs of the application in stages and with their results known: several hidden checks of stages 2, 4, 5 and 7 were corrected. They asked for something that
+  the request does not say, or misread a correct page. The corrected checks were run for all arms on the stored applications, right after each of these stages and at the end.
+  The report gives the numbers of checks before and after. Tokens and prices are not affected.
