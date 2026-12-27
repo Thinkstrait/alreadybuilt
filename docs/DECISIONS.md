@@ -512,3 +512,25 @@ its own folder. Cursor asks for a manifest of its own and a README. So `plugins/
 | The server is still not part of the plugin | It is one bundled file with a database. The directory holds binary files and files above 256 KiB for a reviewer |
 
 A package from npm is held for a reviewer of the directory even with a fixed version. That is accepted. The command for users without the plugin stays at `@latest`.
+
+## D35. A variant of the plugin in which a cheaper model reads the copied application (2026-12-26)
+
+Reading a copied project is work that a cheaper model may do as well. Whether that lowers the cost without losing quality is **not known yet**: `[PENDING]`.
+So it is a second plugin folder, [`plugin-reader/`](../plugin-reader/README.md), and `plugin/` stays exactly as it was, so that both can be compared.
+
+| Choice | Reason |
+| --- | --- |
+| Only step 4 of the skill `new-app` differs, and a test checks that. The build copies the same server, catalog and manifest into both | A difference in the result must come from the reader |
+| A skill with `context: fork` and `background: false` starts the reader | Claude Code then always waits for the summary. An agent that is started directly runs in the background by default, and the main model could read the project itself meanwhile |
+| Claude Haiku 5.5 with medium effort, set by its full name | It is the cheapest current model, and a new version cannot change a comparison unnoticed |
+| The reader has only `Read`, `Grep` and `Glob` | It reads a stranger's code, so it must not be able to run, change or send anything |
+| The summary says what was not checked, and the main model still opens the files that it changes | A gap in the summary becomes a repair later. Claude Code also requires reading a file before editing it |
+
+`server/e2e/check_reader.mjs` tests this with Claude Code 2.1.358 and a simulated model: who reads, with which tools and effort, and that the main model gets the
+summary but not the code. It cannot show how good the summaries of a real model are.
+
+Two things matter for a measurement. Usage must be counted for each model, because fewer tokens of the main model can mean more in total. And the main
+model decides whether it calls the reader, so a run counts as a test of it only if `modelUsage` lists the cheaper model.
+
+Rejected: reading inside the MCP server (it never calls a model and needs no account), a switch in the environment (the skill is a fixed text and cannot depend on it), and
+giving the variant to users before it has been measured.

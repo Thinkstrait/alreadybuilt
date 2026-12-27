@@ -43,7 +43,8 @@ npm run typecheck && npm test
 claude --plugin-dir ../plugin      # try it
 ```
 
-The build writes `dist/` (the package) and `plugin/server/` (a copy for the plugin). Neither is in git. It also updates `plugins/alreadybuilt`, the plugin that people
+The build writes `dist/` (the package) and `plugin/server/` (a copy for the plugin), and completes [`plugin-reader/`](../plugin-reader/README.md), a
+variant for tests. None of these is in git. It also updates `plugins/alreadybuilt`, the plugin that people
 install in Claude Code and Cursor. That one is in git, and CI fails if it is not up to date. Only its `README.md` and `assets/` are written by hand.
 
 | File | Purpose |
@@ -55,6 +56,7 @@ install in Claude Code and Cursor. That one is in git, and CI fails if it is not
 | `npm-readme.md`, `server.json` | The page on npm, and the entry in the MCP Registry |
 | `scripts/pack.mjs` | Makes the file for npm in `release/`. Publishes nothing |
 | `e2e/npx-install.mjs`, `clean-install.sh`, `inspector.sh`, `second-client.mjs`, `check_plugin.py` | Run in CI without a login |
+| `e2e/check_reader.mjs` | Runs `plugin-reader/` with Claude Code and a simulated model. In CI, without a login |
 | `e2e/measure_tokens.py`, `run_requests.py` | Need a Claude login: start "Measurement trial" by hand on `main` with `plugin` |
 
 ## Release

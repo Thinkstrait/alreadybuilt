@@ -51,6 +51,12 @@ else {
 rmSync(plugin, { recursive: true, force: true });
 cpSync(dist, plugin, { recursive: true });
 
+// The variant with a cheaper model for reading (D35) has its own skills. Server, catalog and manifest are the same files.
+const reader = join(repo, "plugin-reader");
+rmSync(join(reader, "server"), { recursive: true, force: true });
+cpSync(dist, join(reader, "server"), { recursive: true });
+cpSync(join(repo, "plugin", ".claude-plugin"), join(reader, ".claude-plugin"), { recursive: true });
+
 // The plugin that people install from this repository, for Claude Code and Cursor. It has the same skill, but gets its server from npm.
 // Its README.md and assets/ are written by hand, the rest is made here. All of it is in git, so commit it after a change.
 const published = join(repo, "plugins", "alreadybuilt");
@@ -76,4 +82,4 @@ for (const [folder, content] of Object.entries(manifests)) {
   mkdirSync(join(published, folder), { recursive: true });
   writeFileSync(join(published, folder, "plugin.json"), `${JSON.stringify(content, null, 2)}\n`);
 }
-console.log(`Built ${dist} and ${plugin}`);
+console.log(`Built ${dist}, ${plugin} and ${reader}`);
