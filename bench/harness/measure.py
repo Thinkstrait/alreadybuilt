@@ -197,10 +197,16 @@ def execute(args, prompt):
     else:
         work.mkdir(parents=True)  # Fails if it exists: every run starts from an empty folder.
     work.chmod(0o777)
+    if getattr(args, "start", None):  # Git refuses a repository that belongs to somebody else.
+        subprocess.run(["docker", "run", "--rm", "-u", "0", "--network", "none", "-v", f"{work}:/w", args.image,
+                        "chown", "-R", "node:node", "/w"], capture_output=True)
     name = f"bench-{uuid.uuid4().hex[:12]}"
     start, timed_out, lines = time.monotonic(), False, []
+    before = time.time()
 
     def unfinished():
+        if getattr(args, "expect_change", False):  # The files of the start keep their old times.
+            return not any(f.lstat().st_mtime >= before for f in work.rglob("*") if f.is_file() and not f.is_symlink())
         return bool(getattr(args, "expect_file", None)) and not (work / args.expect_file).exists()
 
     with tempfile.TemporaryFile("w+", errors="replace") as errors:

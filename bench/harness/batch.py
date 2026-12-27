@@ -43,6 +43,10 @@ ARM_TEXT = {
 # Not needed to read or rebuild a delivered application.
 JUNK = {"node_modules", ".git", ".venv", "venv", "target", ".next", ".nuxt", "__pycache__", ".gradle", ".angular", "obj",
         ".cache", ".npm", ".cargo", ".m2", "vendor", ".output", ".svelte-kit"}
+# Left out of the code that the next stage starts from. run.sh installs or builds these again.
+REBUILT = ("node_modules", ".venv", "venv", "target", "__pycache__", ".gradle", ".cache", ".npm", ".cargo", ".m2", "vendor/bundle")
+MAX_PUSH = 95_000_000  # GitHub refuses larger files.
+PROBE_MODEL = "claude-haiku-5-5"
 HIDDEN_FROM_JUDGES = re.compile(r"^(licen[cs]e|notice|copying|attribution|authors)", re.I)
 JUDGE_KEYS = ("fit", "usability", "maintainability", "economy")
 JUDGE_PROMPT = """Judge the application in this folder. The user's request is in REQUEST.md, the code is in app/ and screenshots,
@@ -72,7 +76,11 @@ def next_runs(args):
     attempts = [read(f) for f in (Path(args.results) / "results" / args.plan).glob("*/infra-*.json")]
     if any(a["api_error"] == "rate_limit" and time.time() - a["at"] < PAUSE for a in attempts):
         return []
-    todo = [i for i, run in enumerate(load_plan(args)["runs"]) if not (folder(args, run["run_id"]) / "row.json").exists()]
+
+    def done(run_id):
+        return (folder(args, run_id) / "row.json").exists()
+    # A later stage waits for the result of the stage before it.
+    todo = [i for i, run in enumerate(load_plan(args)["runs"]) if not done(run["run_id"]) and ("after" not in run or done(run["after"]))]
     return todo[:args.limit]
 
 
@@ -103,7 +111,8 @@ def prepare(args):
     write(out / "run.json", run)
     text = subprocess.run([sys.executable, Path(args.bench) / "lib/prompt.py", run["task_id"]],
                           check=True, capture_output=True, text=True).stdout
-    extra = {**ARM_TEXT, **run.get("arm_text", {})}[run["arm"]]
+    # Later stages get the same prompt in every arm. The plugin stays, so the agent can still use it.
+    extra = "" if "after" in run else {**ARM_TEXT, **run.get("arm_text", {})}[run["arm"]]
     (out / "prompt.md").write_text(text.rstrip() + (f"\n\n{extra}\n" if extra else "\n"))
     shutil.copy(next(Path(args.bench).glob(f"tasks/*/{run['task_id']}/request.md")), out / "request.md")
     if run["arm"] == "C":
@@ -113,6 +122,14 @@ def prepare(args):
                     ["checkout", "-q", "FETCH_HEAD"]):
             subprocess.run(["git", "-C", start, *cmd], check=True)
         shutil.rmtree(start / ".git")
+    if "after" in run:
+        start = out / "start"
+        start.mkdir()
+        # The checkout has only the small files, so git downloads this one now.
+        with open(out / "start.tar.gz", "wb") as file:
+            subprocess.run(["git", "-C", args.results, "cat-file", "blob", f"HEAD:results/{args.plan}/{run['after']}/code.tar.gz"],
+                           check=True, stdout=file, stderr=sys.stderr)
+        subprocess.run(["tar", "-xzf", out / "start.tar.gz", "-C", start], check=True, stderr=sys.stderr)
 
 
 def options(run, out, **kw):
@@ -122,10 +139,29 @@ def options(run, out, **kw):
         "expect_file": None, **kw})
 
 
+def used_up(run, out):
+    """Asks for one word to learn how much of the subscription is used. True if it is more than the plan allows."""
+    lines = measure.execute(options({**run, "model": PROBE_MODEL, "effort": "low", "run_cap": 1, "timeout": 300}, out / "probe", tools=""),
+                            "Answer only with: ok")[0]
+    used = {}
+    for event in measure.read_events(lines)[0]:
+        for name, window in ((event.get("rate_limit_info") or {}).get("unifiedWindows") or {}).items():
+            used[name] = window.get("utilization")
+    write(out / "used.json", used)
+    # Without an answer nothing starts either.
+    return any(not isinstance(used.get(name), (int, float)) or used[name] >= most for name, most in run["max_used"].items())
+
+
 def agent(args):
     out = Path(args.run)
     run = read(out / "run.json")
+    if run.get("max_used") and used_up(run, out):
+        (out / "agent").mkdir()
+        write(out / "agent/row.json", {"infra_error": True, "api_error": "rate_limit"})
+        return
     kw = {"expect_file": "run.sh"}
+    if "after" in run:
+        kw = {"start": out / "start", "expect_change": True}
     if run["arm"] in PLUGIN:
         plugin = PRODUCT / PLUGIN[run["arm"]]
         kw.update(plugin=plugin, mcp_config=mcp_config(plugin, out / "mcp.json"))
@@ -144,19 +180,36 @@ def grade(args):
     out = Path(args.run).resolve()
     if not usable(out):
         return
-    bench, task = Path(args.bench).resolve(), read(out / "run.json")["task_id"]
+    run = read(out / "run.json")
+    if "stage" in run:  # Before the checks, because they start the application, which can leave files.
+        pack(out / "agent/work", out / "code.tar.gz")
+    write(out / "grade.json", grade_task(args, out, run["task_id"], out / "shots"))
+    if run.get("earlier"):  # Does everything from the stages before still work?
+        write(out / "earlier.json", [grade_task(args, out, task) for task in run["earlier"]])
+
+
+def grade_task(args, out, task, shots=None):
+    bench, result = Path(args.bench).resolve(), out / "result.json"
     for _ in range(2):
+        result.unlink(missing_ok=True)
         try:
-            subprocess.run(["node", bench / "lib/grade.mjs", task, out / "agent/work", "--image", IMAGE, "--out", out / "grade.json",
-                            "--shots", out / "shots"], check=True, timeout=3000, stdout=sys.stdout, stderr=sys.stderr)
-            return
-        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            subprocess.run(["node", bench / "lib/grade.mjs", task, out / "agent/work", "--image", IMAGE, "--out", result,
+                            *(["--shots", shots] if shots else [])], check=True, timeout=3000, stdout=sys.stdout, stderr=sys.stderr)
+            return read(result)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError):
             traceback.print_exc()
-            (out / "grade.json").unlink(missing_ok=True)
     # A delivered application that breaks the grader twice has failed. Running the agent again would hide that.
     total = len(read(next(bench.glob(f"tasks/*/{task}/task.json")))["requirements"])
-    write(out / "grade.json", {"task_id": task, "tests_passed": 0, "tests_total": total, "critical_ok": False, "success": False,
-                               "started": False, "grader_failed": True, "results": []})
+    return {"task_id": task, "tests_passed": 0, "tests_total": total, "critical_ok": False, "success": False,
+            "started": False, "grader_failed": True, "results": []}
+
+
+def pack(work, target):
+    """Everything the next stage needs, also hidden files and links."""
+    skip = [f"--exclude=*/{name}" for name in REBUILT]
+    subprocess.run(["tar", "-czf", target, *skip, "-C", work, "."], check=True, stderr=sys.stderr)
+    if target.stat().st_size > MAX_PUSH:
+        raise ValueError("the code is too large to store")
 
 
 def copy_code(source, target, for_judges=False):
@@ -214,20 +267,28 @@ def finish(args):
     if row["infra_error"] or not (out / "grade.json").exists():
         name = f"infra-{run['infra_retry'] + 1}"
         write(target / f"{name}.json", {"at": time.time(), "total_tokens": row.get("total_tokens", 0),
+                                        **({"used": read(out / "used.json")} if (out / "used.json").exists() else {}),
                                         "api_error": row.get("api_error") or ("no result" if row["infra_error"] else "grader")})
         shutil.copy(out / "log.txt", target / f"{name}.log")
     else:
         graded = read(out / "grade.json")
         judged = read(out / "judge.json") if (out / "judge.json").exists() else []
         means = [sum(j["scores"].values()) / len(JUDGE_KEYS) if j["scores"] else None for j in judged]
-        keep = ("run_id", "task_id", "label", "arm", "rep", "catalog_version", "infra_retry", "plan")
+        keep = ("run_id", "task_id", "label", "arm", "rep", "catalog_version", "infra_retry", "plan", *(["stage"] if "stage" in run else []))
+        earlier = read(out / "earlier.json") if (out / "earlier.json").exists() else []
+        if "stage" in run:
+            shutil.copy(out / "code.tar.gz", target)
         stopped = row["timed_out"] or row["is_error"]  # A run that hits a limit has failed, whatever it left behind.
         write(target / "row.json", {
             **{k: run.get(k, "") for k in keep}, **{k: v for k, v in row.items() if k != "result_text"},
             **{k: graded[k] for k in ("tests_passed", "tests_total", "critical_ok")},
+            **({"used_before": read(out / "used.json")} if (out / "used.json").exists() else {}),
+            **({"earlier": {g["task_id"]: [g["tests_passed"], g["tests_total"], g["critical_ok"]] for g in earlier}} if earlier else {}),
             "success": graded["success"] and not stopped, "judge": means, "grader_failed": graded.get("grader_failed", False),
             "harness_commit": os.environ.get("GITHUB_SHA", ""), "catalog_sha256": os.environ.get("CATALOG_SHA256", "")})
         write(target / "grade.json", graded)
+        if earlier:
+            write(target / "earlier.json", earlier)
         if judged:
             write(target / "judge.json", judged)
         raw = out / "raw"
