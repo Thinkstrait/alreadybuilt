@@ -13,4 +13,4 @@ claude plugin install alreadybuilt@alreadybuilt
 Do not add the server with `claude mcp add` as well, because Claude would then have every tool twice.
 
 This folder has the source of the plugin with a built-in server, for development and the benchmark. `npm run build` in [server](../server/README.md) makes
-`plugins/alreadybuilt` from it, which is the one that gets installed and starts the server from npm.
+`plugins/alreadybuilt` from it, which is the one that gets installed in Claude Code and Cursor and starts the server from npm.

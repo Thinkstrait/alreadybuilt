@@ -88,8 +88,12 @@ test("package, plugin and MCP Registry entry have the same version, and the plug
   // Users get this copy, so it must be the one that the build makes.
   const published = join(REPO, "plugins", "alreadybuilt");
   const manifest = JSON.parse(readFileSync(join(published, ".claude-plugin", "plugin.json"), "utf8"));
-  assert.equal(manifest.version, pkg.version);
-  assert.equal(manifest.mcpServers.alreadybuilt.args.at(-1), "alreadybuilt@latest");
+  // A fixed version, which is the one before this between a release and the change of the plugin (D34).
+  assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
+  assert.equal(manifest.mcpServers.alreadybuilt.args.at(-1), `alreadybuilt@${manifest.version}`);
+  const cursor = JSON.parse(readFileSync(join(published, ".cursor-plugin", "plugin.json"), "utf8"));
+  assert.deepEqual([cursor.name, cursor.version, cursor.mcpServers], [manifest.name, manifest.version, manifest.mcpServers]);
+  assert.ok(existsSync(join(published, cursor.logo)));
   assert.equal(readFileSync(join(published, "skills", "new-app", "SKILL.md"), "utf8"), readFileSync(join(REPO, "plugin", "skills", "new-app", "SKILL.md"), "utf8"));
   const registry = JSON.parse(readFileSync(join(REPO, "server", "server.json"), "utf8"));
   assert.deepEqual([registry.version, registry.packages[0].version], [pkg.version, pkg.version]);
