@@ -117,6 +117,10 @@ jobs:
       - name: Install the browser for the checks
         run: cd "$PRIVATE/bench" && npm install --silent --no-audit --no-fund && npx playwright install --with-deps chromium > /dev/null
       - name: Prepare
+        env:  # A later stage downloads the code of the stage before.
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: url.https://x-access-token:${{ secrets.BENCH_REPO_TOKEN }}@github.com/.insteadOf
+          GIT_CONFIG_VALUE_0: https://github.com/
         run: python3 bench/harness/batch.py prepare --bench "$PRIVATE/bench" --results "$PRIVATE/results" --plan "$PLAN" --index ${{ matrix.index }} --run "$RUN_DIR"
       - name: Run the agent
         env:

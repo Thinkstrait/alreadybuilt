@@ -202,13 +202,40 @@ small applications. The question here is whether that changes when the applicati
 
 The tasks were written to fit the catalog, which favors AlreadyBuilt. One repetition cannot separate the effect of an arm from chance within a single task.
 
+## One application in stages
+
+Added on 2026-12-27, after the results on larger applications were known and before any run of this part. **It is exploratory** and never part of the main test.
+Those applications were built in one go and are still much smaller than the projects that this is about: does AlreadyBuilt pay off in a project that goes on for longer?
+
+- **One application in 8 stages.** Each stage is a new request to a new session, in the folder that the same arm left behind in the stage before. The first stage is a task
+  from the part above, with a short outlook on the later ones, as in a real project with a plan. Of the 6 tasks, the one was taken whose ratios
+  B/A and E/A were closest to the averages. The 7 later requests were written without looking at the catalog or at the application that the first one was written from. A look at it
+  afterwards showed that it has at least a small part of each of them. How much was not counted.
+- **Arms:** A, B and E as above, with the same model, versions, plugin and catalog. The sentence that asks to use AlreadyBuilt is only in the first stage. After that the prompts are the
+  same in all arms, and the plugin stays installed. 1 repetition: 24 runs. The three arms of a stage run at the same time.
+- **After the first stage** only this is looked at: did the runs end without a failure of the infrastructure, and did B and E copy an application. If one of them did not, the plan stops
+  there, because the later stages would not answer the question.
+- **Limits of a stage:** 150 minutes and $60 at list price. A stage that reaches one, or misses checks, counts with its tokens, and the next one starts from what it left.
+  After a failure of the infrastructure the stage is repeated from the same start.
+- **Usage:** a run does not start if more than 60% of the five-hour window or 50% of the week of the subscription is used.
+- **Measures:** total tokens and list price with equal weight, for each stage, for stages 2 to 8 together and for the whole project. The main numbers are B/A and E/A
+  for the whole project. The report also gives the first stage, if there is one, from which on the sum of B or E stays below that of A, and how much of the copied code
+  is left after the first and the last stage.
+  `analysis/stages.py` calculates them.
+- **Quality:** the hidden checks of each stage right after it, and after each stage again those of all stages before.
+- **A project of about 200 million tokens** is worth a test if, for B or E, the ratio of stages 5 to 8 together is below 1 in both tokens and list price. Otherwise there is no sign that a longer
+  project would turn the result around, and the report says so.
+
+This is one project with one run for each arm. There is no interval and no test, and a difference can be chance.
+The report says how many tokens the whole project took in each arm, because that is the size for which the result holds.
+
 ## Known limits
 
 - Models wrote the tasks, checks and catalog entries, and act as judges. They may share blind spots.
 - 12 applications that agents built from the bare request all passed their checks. If nearly every run succeeds, the benchmark can show a
   loss of quality but hardly a gain.
 - Popular projects may be in the model's training data, which can also help the arms without the catalog.
-- The results are valid for this model, this version of Claude Code and applications built in one go.
+- The results are valid for this model, this version of Claude Code and applications built in one go. Only the part about stages looks at a project that goes on.
 - The hidden checks test functions. The judges look at code and design, but less reliably.
 
 ## Changes
@@ -222,3 +249,4 @@ The tasks were written to fit the catalog, which favors AlreadyBuilt. One repeti
 - 2026-12-26, after 7 of the 18 runs on larger applications: the subscription limit stopped the other 11, before they had a result. They are repeated later, if possible with a second
   subscription. Model, version, image, plugin, catalog, limits and checks stay the same. For one task, arm A had finished and B and E had not, so there the arms do not run at the same
   time. The report names this task and gives the comparison also without it. Nobody had looked at tokens, prices or checks of the 7 runs.
+- 2026-12-27, after all 18 runs on larger applications and with their results known: the part about one application in stages was added. Nothing about the main test changed.
