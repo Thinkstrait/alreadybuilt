@@ -512,3 +512,20 @@ its own folder. Cursor asks for a manifest of its own and a README. So `plugins/
 | The server is still not part of the plugin | It is one bundled file with a database. The directory holds binary files and files above 256 KiB for a reviewer |
 
 A package from npm is held for a reviewer of the directory even with a fixed version. That is accepted. The command for users without the plugin stays at `@latest`.
+
+## D37. The skill plans, and short sessions build (2026-12-27)
+
+Until now one session searched, copied, read and built everything, so all it had read was sent again with every action. Now that session only plans, and
+an agent of the plugin (`step-builder`) builds each step in a fresh context. Whether this saves anything is **not known yet**: `[PENDING]`.
+
+| Decision | Reason |
+| --- | --- |
+| A gap list first: each need is covered, to change or missing | It decides whether the match is close enough, and becomes the plan |
+| The limit stays at about half of the needs missing | A stricter limit was considered and rejected by the maintainers. A test can show where the savings end |
+| 1 to 4 steps, each a complete feature | Each session pays for its start and reads some files again. Many small ones would cost more than they save |
+| The session that plans never opens the code, and the steps share `.build-notes.md` | Otherwise the code would be in its context again. The file is deleted at the end |
+| Steps run one after another | They change the same project, and time is not the goal |
+| The same model builds the steps | A cheaper one would mix two effects in the test |
+| Building from scratch uses the same steps | Short sessions help there too. `plugin-reader/` has this flow without a catalog, only for the comparison. The harness knows this folder name |
+
+Rejected: separate `claude -p` calls (users would need a script around their agent), and letting the server write the notes (the plan is the agent's work).

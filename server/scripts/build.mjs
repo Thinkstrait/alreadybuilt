@@ -51,7 +51,7 @@ else {
 rmSync(plugin, { recursive: true, force: true });
 cpSync(dist, plugin, { recursive: true });
 
-// The plugin that people install from this repository, for Claude Code and Cursor. It has the same skill, but gets its server from npm.
+// The plugin that people install from this repository, for Claude Code and Cursor. It has the same skill and agent, but gets its server from npm.
 // Its README.md and assets/ are written by hand, the rest is made here. All of it is in git, so commit it after a change.
 const published = join(repo, "plugins", "alreadybuilt");
 const { packages: [npm] } = JSON.parse(readFileSync(join(root, "server.json"), "utf8"));
@@ -69,8 +69,10 @@ const manifests = {
   ".claude-plugin": { ...shared, mcpServers },
   ".cursor-plugin": { ...shared, author: { name: manifest.author.name }, logo: "assets/logo.svg", mcpServers },
 };
-rmSync(join(published, "skills"), { recursive: true, force: true });
-cpSync(join(repo, "plugin", "skills"), join(published, "skills"), { recursive: true });
+for (const folder of ["skills", "agents"]) {
+  rmSync(join(published, folder), { recursive: true, force: true });
+  cpSync(join(repo, "plugin", folder), join(published, folder), { recursive: true });
+}
 copyFileSync(join(repo, "LICENSE"), join(published, "LICENSE"));
 for (const [folder, content] of Object.entries(manifests)) {
   mkdirSync(join(published, folder), { recursive: true });

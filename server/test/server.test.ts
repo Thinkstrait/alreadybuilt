@@ -94,7 +94,12 @@ test("package, plugin and MCP Registry entry have the same version, and the plug
   const cursor = JSON.parse(readFileSync(join(published, ".cursor-plugin", "plugin.json"), "utf8"));
   assert.deepEqual([cursor.name, cursor.version, cursor.mcpServers], [manifest.name, manifest.version, manifest.mcpServers]);
   assert.ok(existsSync(join(published, cursor.logo)));
-  assert.equal(readFileSync(join(published, "skills", "new-app", "SKILL.md"), "utf8"), readFileSync(join(REPO, "plugin", "skills", "new-app", "SKILL.md"), "utf8"));
+  for (const file of [["skills", "new-app", "SKILL.md"], ["agents", "step-builder.md"]]) {
+    assert.equal(readFileSync(join(published, ...file), "utf8"), readFileSync(join(REPO, "plugin", ...file), "utf8"));
+  }
+  // The comparison without a catalog must build its steps in exactly the same way.
+  const agent = join("agents", "step-builder.md");
+  assert.equal(readFileSync(join(REPO, "plugin-reader", agent), "utf8"), readFileSync(join(REPO, "plugin", agent), "utf8"));
   const registry = JSON.parse(readFileSync(join(REPO, "server", "server.json"), "utf8"));
   assert.deepEqual([registry.version, registry.packages[0].version], [pkg.version, pkg.version]);
   const { args } = JSON.parse(readFileSync(join(REPO, "server", "npm-readme.md"), "utf8").match(/^ *"args": .*$/m)![0].replace(/^/, "{") + "}");
