@@ -513,6 +513,22 @@ its own folder. Cursor asks for a manifest of its own and a README. So `plugins/
 
 A package from npm is held for a reviewer of the directory even with a fixed version. That is accepted. The command for users without the plugin stays at `@latest`.
 
+## D36. A guide to the code comes with a copied application (2026-12-27)
+
+After `use_app`, every agent reads the copied project again to find out where things are. A guide that is written once could replace most of that reading.
+Whether it does is **not known yet**: `[PENDING]`. The limit at which the idea is given up was fixed before the first guide was written.
+
+| Decision | Reason |
+| --- | --- |
+| A model writes `catalog/guides/<id>.md` from the code of the pinned commit, in at most about 2,500 tokens | The agent reads it again with every later step, so a long guide costs what it should save |
+| The first line names the commit, and the build refuses a guide for another one | A guide to older code would mislead |
+| `pipeline/guides.py` checks that the files and names in a guide exist | A wrong path costs a search and a repair |
+| `build_db.py` adds the guide to the text that `use_app` returns | The server and the database format stay the same. The guide is marked as data like the rest |
+| Step 4 of the skill says to trust the guide and open only the files to edit | Without that, an agent may read the project anyway |
+| Guides exist only for a few applications | They are written for all only if the test shows a gain |
+
+Rejected: a file in the copied project (the user would have to remove it, and opening it is another step), and a summary written by a cheaper model in every project.
+
 ## D37. The skill plans, and short sessions build (2026-12-27)
 
 Until now one session searched, copied, read and built everything, so all it had read was sent again with every action. Now that session only plans, and

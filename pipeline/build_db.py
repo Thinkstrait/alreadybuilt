@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import entries  # noqa: E402
+import guides  # noqa: E402
 import validate  # noqa: E402
 
 FORMAT = 1  # The server refuses any other number. Raise it when the tables change.
@@ -38,10 +39,11 @@ def commit_date():
     return int(subprocess.run(["git", "-C", entries.ROOT, "log", "-1", "--format=%ct"], capture_output=True, text=True, check=True).stdout)
 
 
-def build(catalog, categories, out, date=None):
+def build(catalog, categories, out, date=None, texts=None):
     """Write the entries to a new database. Without a date it is fixed: the server does not look for a newer one.
 
     not_included is left out of the index: it would match what is missing.
+    texts has the guides by id. A guide goes to the end of the adapt text, so servers that are installed already return it too.
     """
     out = Path(out)
     out.unlink(missing_ok=True)
@@ -58,9 +60,12 @@ def build(catalog, categories, out, date=None):
             decide["features"] = [item["text"] for item in entry["features"]]
             if "verification" in entry:
                 decide["verification"] = entry["verification"]
+            adapt = entries.dump(entries.tier(entry, "adapt"))
+            if guide := (texts or {}).get(entry["id"]):
+                adapt += f"\nguide:\n{guide}\n"
             db.execute(f"INSERT INTO apps VALUES ({', '.join('?' * 14)})", [
                 row, entry["id"], entry["name"], json.dumps(entry["stack"]), entry["app_type"], entry["size"]["tokens"],
-                entries.dump(entries.tier(entry, "search")), entries.dump(decide), entries.dump(entries.tier(entry, "adapt")),
+                entries.dump(entries.tier(entry, "search")), entries.dump(decide), adapt,
                 entry["source"], entry["commit"], entry["license"], json.dumps(entry["license_files"]), entry["copyright"]])
             db.execute("INSERT INTO apps_fts (rowid, name, category, keywords, description, features, stack) VALUES (?, ?, ?, ?, ?, ?, ?)", [
                 row, entry["name"], f"{entry['category']} {categories[entry['category']]}", ", ".join(entry["keywords"]),
@@ -93,9 +98,16 @@ def main():
         for error in validate.catalog_errors(catalog):
             failed = True
             print(f"catalog: {error}", file=sys.stderr)
+    texts = {}
+    if not failed and not args.files:
+        try:
+            texts = guides.load(catalog)
+        except ValueError as error:
+            failed = True
+            print(f"guides: {error}", file=sys.stderr)
     if failed:
         return 1
-    build(catalog, categories, args.out, None if args.fixed or args.draft else commit_date())
+    build(catalog, categories, args.out, None if args.fixed or args.draft else commit_date(), texts)
     print(f"{args.out}: {len(catalog)} applications")
     return 0
 
