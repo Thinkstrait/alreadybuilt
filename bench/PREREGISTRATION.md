@@ -229,6 +229,28 @@ Those applications were built in one go and are still much smaller than the proj
 This is one project with one run for each arm. There is no interval and no test, and a difference can be chance.
 The report says how many tokens the whole project took in each arm, because that is the size for which the result holds.
 
+## A long project in stages
+
+Added on 2026-12-28, after the results of the parts above were known and before any run of this part. **It is exploratory** and never part of the main test.
+It does not depend on the rule above for a project of about 200 million tokens, because the way of working with AlreadyBuilt has changed since then.
+
+- **One application in 20 stages** with 214 requirements. Each stage is a new request to a new session, in the folder that the same arm left behind. The requests were written
+  without looking at the catalog. Apart from the check after the first stage below, the plan does not stop early.
+- **Arms:** from scratch, and with AlreadyBuilt. Both build a stage in one session. Whether both arms should split a stage into several short
+  sessions was decided by a separate small test, with a rule that was fixed before its result. Model, effort and versions are the same as above. 1 repetition: 40 runs.
+  The two arms of a stage run at the same time if the limits allow it.
+- **The size is not known before.** The aim is a project of about 200 million tokens in the arm from scratch. The report says how many it took, because the result only holds for that size.
+- **The sentence that asks to use AlreadyBuilt** is the same as above and only in the first stage of the arm with AlreadyBuilt. After that the prompts are the same in both arms.
+- **After the first stage** only this is looked at: did the runs end without a failure of the infrastructure, and was an application copied. If none was copied, the later stages do not
+  start in this form, because they would not answer the question.
+- **Limits, usage, measures and quality** are the same as in the part about 8 stages. The main numbers are the ratios for the whole project. The report also gives stages 11 to 20 together
+  and the first stage, if there is one, from which on the sum of AlreadyBuilt stays below that of the other arm.
+- **Results are not looked at before all 40 runs are finished.** Until then only this is known: the number of finished runs, failures of the infrastructure, the usage of the subscription, and
+  whether an application was copied.
+- **"Cheaper"** means: both ratios are below 1, and the share of passed checks after the last stage is at most 5 percentage points lower. If tokens and list price disagree, the report says both in one sentence.
+
+This is one project with one run for each arm. There is no interval and no test, and a difference can be chance.
+
 ## Known limits
 
 - Models wrote the tasks, checks and catalog entries, and act as judges. They may share blind spots.
@@ -253,3 +275,4 @@ The report says how many tokens the whole project took in each arm, because that
 - 2026-12-27, after all 24 runs of the application in stages and with their results known: several hidden checks of stages 2, 4, 5 and 7 were corrected. They asked for something that
   the request does not say, or misread a correct page. The corrected checks were run for all arms on the stored applications, right after each of these stages and at the end.
   The report gives the numbers of checks before and after. Tokens and prices are not affected.
+- 2026-12-28, before any of its runs: the part about a long project in stages was added. Nothing about the main test changed.
