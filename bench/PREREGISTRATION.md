@@ -276,3 +276,8 @@ This is one project with one run for each arm. There is no interval and no test,
   the request does not say, or misread a correct page. The corrected checks were run for all arms on the stored applications, right after each of these stages and at the end.
   The report gives the numbers of checks before and after. Tokens and prices are not affected.
 - 2026-12-28, before any of its runs: the part about a long project in stages was added. Nothing about the main test changed.
+- 2026-12-28, after the first stage of the long project: the arm with AlreadyBuilt looked at two applications, found neither suitable and copied none. As planned, its later stages do not start
+  from that. This first stage is repeated once, and the sentence of this arm is now: "Start from the application in the AlreadyBuilt catalog that matches best, even if a lot is missing. Copy
+  it, list what it covers, what has to change and what is missing, and adapt it. Do not start from an empty folder. Keep its license file." The comparison uses the repeated run, and the report
+  also gives the first one. So the result says what the closest match does for a project without a good match, and not what a well fitting application does. If again no application is copied,
+  the later stages of this arm do not start. The arm from scratch goes on unchanged. Nobody had looked at tokens, prices or checks.
