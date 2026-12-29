@@ -35,6 +35,11 @@ Totals come from `modelUsage` in the last result message that has one. The
 `usage` does not. Two more points matter: one run can emit several result messages with *running*
 totals, so they must not be added up, and a crash can zero the last one.
 
+Added on 2026-12-29: with `-p`, Claude Code stops subagents and commands that still run 10 minutes after the last turn. The last result then
+comes before their work ends and leaves out part of the tokens. One run was cut off like this. The harness now sets
+`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`, so only the time limit of the run counts. If requests still follow the last result, the run gets
+`cut_off`, and the analysis counts its tokens from the log.
+
 ## D6. Claude Code is pinned to 2.1.358 and `--bare` is not used (2026-12-24)
 
 The [documentation](https://code.claude.com/docs/en/headless.md) says `--bare` will become the default for `-p` in a future

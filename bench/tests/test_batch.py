@@ -117,7 +117,7 @@ class EndToEnd(unittest.TestCase):
     def test_the_limit_is_not_a_result_and_pauses_the_plan(self):
         self.step("prepare")
         with mock.patch.dict(measure.__dict__, parse=lambda lines: {
-                "infra_error": True, "api_error": "rate_limit", "total_tokens": 10, "is_error": True, "requests": 1}):
+                "infra_error": True, "api_error": "rate_limit", "total_tokens": 10, "is_error": True, "requests": 1, "cut_off": False}):
             self.step("agent", mode="limit")
         self.step("grade")
         self.step("finish")

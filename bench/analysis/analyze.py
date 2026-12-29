@@ -12,9 +12,13 @@ import json
 import math
 import random
 import statistics
+import sys
 import tarfile
 from collections import Counter, defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "harness"))
+import measure  # noqa: E402
 
 LABELS = ("close", "partial", "trap", "none")
 GAIN_LABELS = ("close", "partial")  # Where AlreadyBuilt is expected to help. This is the confirmatory comparison.
@@ -157,7 +161,8 @@ def load(results):
     folders = [(json.loads(f.read_text()), f) for f in sorted(Path(results).glob("*/row.json"))]
     logs = {f: read_log(f.parent) for _, f in folders}
     # Output tokens for each character in the log, from the runs with totals.
-    whole = [(r["output"], sum(s["chars"] for s in requests(logs[f], main_loop=False))) for r, f in folders if r["total_tokens"]]
+    whole = [(r["output"], sum(s["chars"] for s in requests(logs[f], main_loop=False))) for r, f in folders
+             if r["total_tokens"] and not measure.cut_off(logs[f])]
     per_char = sum(o for o, _ in whole) / sum(c for _, c in whole) if sum(c for _, c in whole) else 0.3
 
     def steps_of(events, main_loop=True):
@@ -171,8 +176,8 @@ def load(results):
         row["steps"] = steps_of(events)
         row["price_differs"] = False
         row["first_prompt"] = row["steps"][0]["prompt"] if row["steps"] else None
-        row["tokens_complete"] = row["total_tokens"] > 0
-        if not row["tokens_complete"]:  # Killed or crashed, so without totals. The log still has every request.
+        row["tokens_complete"] = row["total_tokens"] > 0 and not measure.cut_off(events)
+        if not row["tokens_complete"]:  # Killed, crashed or cut off, so without full totals. The log still has every request.
             every = steps_of(events, main_loop=False)
             used = [sum(s["usage"][k] for s in every) for k in range(4)]
             row.update(zip(TOKEN_KEYS, used), total_tokens=sum(used), cost_usd=None)
