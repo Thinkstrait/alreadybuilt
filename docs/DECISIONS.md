@@ -430,6 +430,9 @@ The form has one field, a GitHub link. [pipeline/README.md](../pipeline/README.m
 This extends D7: besides a start by hand, the approval of a maintainer or the daily run that continues approved suggestions can now start a workflow with the
 Claude token. The rest of D7 stays as it is. The address is the only thing that is taken from an issue, and no text of an issue reaches a model.
 
+Since 2026-12-29 the label `second account` lets a run use another Claude subscription, as the benchmark workflow already can. It is a label because the approval starts the
+run at once, so there is no moment to choose an input.
+
 An independent agent attacked the design before the merge. It found no way to the token, to write access or around the approval, and seven smaller problems. Six were
 fixed, such as an application that prints a fake key and so stops the results of the others. The seventh is a limit: a project that was renamed on GitHub is not
 recognized as one that is already in the catalog.
