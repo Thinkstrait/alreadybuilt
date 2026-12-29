@@ -1,0 +1,85 @@
+schema_version: 1
+id: thinkstrait--workshop
+name: Workshop
+description: Self-hosted project and task management for a firm that runs many projects.
+category: project-management
+keywords: [projects, tasks, planning, timesheets, invoicing, teamwork, gantt]
+stack: [python, django, sqlite, javascript]
+app_type: web
+features:
+  - text: Tasks with subtasks, dependencies and custom fields
+    evidence: [tasks/services.py, custom/models.py]
+  - text: Kanban boards, timeline and milestones
+    evidence: [boards/views.py, tasks/timeline_views.py]
+  - text: Time tracking with clock, week sheet and month approval
+    evidence: [hours/views.py]
+  - text: Invoices as PDF files
+    evidence: [money/pdf.py]
+  - text: Versions of documents
+    evidence: [documents/models.py]
+  - text: Meeting records with decisions
+    evidence: [meetings/models.py]
+  - text: Holidays wait for approval; requests over the days left are refused
+    evidence: [absences/services.py]
+  - text: Invitations for clients
+    evidence: [clients/services.py]
+  - text: API using a key to create tasks, add comments, enter hours and upload files
+    evidence: [api/views.py]
+  - text: Hooks that send signed messages to other systems
+    evidence: [hooks/sending.py]
+  - text: ZIP backup holding the database and the uploaded files
+    evidence: [backups/taking.py]
+not_included: [E-mail sending, Online payments, Single sign-on or OAuth login]
+good_for: One firm hosting its own tool for many projects
+not_for: Multi-company SaaS, or teams that rely on e-mail notices
+data_model: [Project, Task, Milestone, User, Document]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, de]
+size: {files: 603, loc: 58499, tokens: 1079778}
+requires: [python 3.12]
+setup: ['timeout 180 ./run.sh || [ $? -eq 124 ]']
+build: null
+run: "./run.sh"
+test: "./test.sh"
+port: 8000
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: workshop/urls.py, role: Routes of pages and API}
+  - {path: workshop/settings.py, role: Django settings}
+  - {path: projects/access.py, role: Who can see and do what in a project}
+  - {path: tasks/models.py, role: 'Task, milestone, comment and related models'}
+  - {path: tasks/services.py, role: 'Task changes, version check and history'}
+  - {path: people, role: 'Accounts, sign-in, second step and teams'}
+  - {path: money, role: 'Rates, costs, budgets and invoices'}
+  - {path: clients, role: Client area and public forms}
+  - {path: api, role: API for programs with a key}
+  - {path: templates, role: Server-rendered pages}
+  - {path: static, role: Stylesheet and browser scripts}
+  - {path: tests, role: 'Automated tests, run by test.sh'}
+customize:
+  - {what: Shared page layout, where: templates/base.html}
+  - {what: Colors and layout, where: static/app.css}
+  - {what: German interface texts, where: workshop/german.json}
+  - {what: Invoice PDF layout, where: money/pdf.py}
+  - {what: Project permission rules, where: projects/access.py}
+  - {what: Task priorities and point scale, where: tasks/models.py}
+  - {what: Database settings, where: workshop/settings.py}
+  - {what: 'Server port, bind address, workers, threads and timeout', where: run.sh}
+known_issues: ['Pillow, installed with fpdf2, has 4 critical vulnerabilities', First person to sign up becomes administrator, Fonts in money/fonts have a separate license file]
+source: https://github.com/Thinkstrait/workshop
+commit: "25844b6dfbb5fe8e8d6fdd2209667fdb8f3e97e1"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1c5ea04b35fd8e28c9903c19312f10beb7db7f5276dbaa99bfb9a1ae0aa5e68f"}
+copyright: Copyright (c) 2026 ThinkStrait
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2026-12-29"
+security: {secrets: 0, critical_vulns: 6, scanned_at: "2026-12-29"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
