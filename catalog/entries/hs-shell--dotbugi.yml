@@ -1,0 +1,75 @@
+schema_version: 1
+id: hs-shell--dotbugi
+name: Dotbugi
+description: Chrome extension showing Hansung University students their LMS lectures, assignments and quizzes.
+category: browser-extension
+keywords: [university, student, deadlines, homework, lectures, attendance]
+stack: [typescript, react, vite, tailwindcss]
+app_type: extension
+features:
+  - text: Dashboard of lectures, assignments and quizzes with due status
+    evidence: [src/popover/dashboard/Dashboard.tsx]
+  - text: Plays listed lectures in sequence and resumes saved progress
+    evidence: [src/popover/player/components/PlayerIframe.tsx]
+  - text: Adds deadlines to Google Calendar on request, skipping duplicates
+    evidence: [src/popover/dashboard/Dashboard.tsx, src/lib/calendarUtils.ts]
+  - text: Status badges on LMS course pages
+    evidence: [src/lib/courseStatus/badge.ts]
+  - text: Downloads lecture videos
+    evidence: [src/lib/vodDownload/download.ts]
+  - text: Search, filters and hiding of tasks
+    evidence: [src/hooks/useDashboardFilters.ts, src/hooks/useHiddenTasks.ts]
+  - text: Sends the LMS session to a local MCP server after confirmation
+    evidence: [src/lib/mcpConnect/sendSessionToMcp.ts, src/connect/ConnectApp.tsx]
+not_included: [Deadline reminders as browser notifications, Support for other universities' LMS, Adding your own tasks, Calendar file (.ics) export]
+good_for: Hansung students tracking LMS deadlines in Chrome
+not_for: Other schools or general to-do management
+data_model: [CourseBase, Vod, Assign, Quiz]
+auth: [none]
+external_services: [Hansung LMS account]
+backing_services: []
+ui_languages: [ko, en, ja, zh]
+size: {files: 164, loc: 12109, tokens: 179358}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: null
+test: npm run test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: manifest.config.ts, role: 'Extension manifest, permissions and OAuth client IDs'}
+  - {path: src/popover/index.tsx, role: Content script that injects the UI into LMS pages}
+  - {path: src/popover/dashboard, role: 'Dashboard, tabs and settings'}
+  - {path: src/popover/player, role: Lecture player}
+  - {path: src/hooks/useCourseData.tsx, role: 'Fetching, caching and refreshing course data'}
+  - {path: src/lib/courseStatus, role: Badges and download buttons on course pages}
+  - {path: src/lib/vodDownload, role: Video download}
+  - {path: src/background.ts, role: Service worker for Google tokens and icon clicks}
+  - {path: src/lib/mcpConnect, role: Passing the LMS session to a local MCP server}
+  - {path: src/i18n/locales, role: Interface texts per language}
+customize:
+  - {what: 'Permissions, matched site and Chrome OAuth client ID', where: manifest.config.ts}
+  - {what: OAuth client ID for browsers other than Google Chrome, where: src/lib/webAuthFlow.ts}
+  - {what: Extension name and store description, where: public/_locales}
+  - {what: Interface texts, where: src/i18n/locales}
+  - {what: Extension icons, where: public/images/icon}
+  - {what: Contact email and chat link, where: src/popover/dashboard/components/Setting.tsx}
+  - {what: Site opened on install and icon click, where: src/background.ts}
+  - {what: Cache lifetime before refresh, where: src/lib/cache.ts}
+known_issues: [LMS page parsing is largely in the external package @dotbugi/lms-parser, Manifest asks for access to all http and https sites, Publishing under a different extension ID needs your own OAuth client IDs]
+source: https://github.com/hs-shell/dotbugi
+commit: a41f3ca69bcd7cbeec14908119d030907dcee909
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "17e55089317660aa9c50ffa6bd57dda00707820eef64fbee1da0a33ff1cac154"}
+copyright: null
+stars: 26
+last_upstream_commit: "2026-11-20"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

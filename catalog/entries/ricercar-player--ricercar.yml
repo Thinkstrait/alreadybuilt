@@ -1,0 +1,77 @@
+schema_version: 1
+id: ricercar-player--ricercar
+name: ricercar
+description: Linux music player for local lossless files that also works as a UPnP receiver.
+category: music-player
+keywords: [music player, hi-fi, audiophile, lossless, dac, music library, radio, streamer, lyrics]
+stack: [rust, slint, sqlite, alsa]
+app_type: desktop
+features:
+  - text: Bit-perfect output to ALSA hardware devices, without resampling
+    evidence: [crates/ricercar-audio/src/sink.rs]
+  - text: Plays DSD files and stereo SACD images
+    evidence: [crates/ricercar-audio/src/dsd/mod.rs]
+  - text: Music library with search, folder watching and M3U playlists
+    evidence: [crates/ricercar-core/src/library.rs]
+  - text: UPnP/OpenHome renderer and media server
+    evidence: [crates/ricercar-upnp/src/lib.rs]
+  - text: Plays on UPnP network renderers
+    evidence: [crates/ricercar-upnp/src/renderer.rs]
+  - text: Synced lyrics from local files or lrclib
+    evidence: [crates/ricercar-online/src/lyrics/mod.rs]
+  - text: Internet radio station search
+    evidence: [crates/ricercar-online/src/radio.rs]
+  - text: ListenBrainz and Last.fm scrobbling
+    evidence: [crates/ricercar-daemon/src/scrobble.rs]
+  - text: Source plugins for third-party catalogues
+    evidence: [crates/ricercar-core/src/plugin/host.rs]
+not_included: [Equalizer, Crossfade, Tag editing, AirPlay or Chromecast]
+good_for: Linux listeners with a USB DAC and local lossless music
+not_for: Windows, macOS or phone users
+data_model: [Track, Playlist, history, stats, album_favs]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, fr, de, es, it, ja]
+size: {files: 137, loc: 57957, tokens: 794182}
+requires: [rust 1, apt clang dbus fonts-dejavu-core, apt libasound2-dev libclang-dev libegl1, apt libfontconfig1-dev libgl1, apt libgl1-mesa-dri libwayland-dev, apt libx11-xcb1 libxcursor1 libxi6, apt libxkbcommon-dev libxkbcommon-x11-0, apt libxrandr2 pkg-config]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked
+run: cargo run --release --locked -p ricercar-ui
+test: null
+port: null
+open: null
+env_required: [SLINT_BACKEND]
+config_files: []
+structure:
+  - {path: crates/ricercar-audio/src, role: 'Decoding, DSD, ALSA output, HTTP streaming'}
+  - {path: crates/ricercar-core/src, role: 'Library, queue controller, config, plugin host'}
+  - {path: crates/ricercar-ui/src, role: Desktop app logic in Rust}
+  - {path: crates/ricercar-ui/ui, role: Slint markup for pages and widgets}
+  - {path: crates/ricercar-upnp/src, role: 'UPnP renderer, media server and control point'}
+  - {path: crates/ricercar-online/src, role: 'Cover art, lyrics, radio and scrobbling clients'}
+  - {path: crates/ricercar-daemon/src, role: Service wiring and headless player}
+  - {path: crates/ricercar-cli/src/main.rs, role: Command-line remote control over MPRIS}
+  - {path: docs/HACKING.md, role: Developer guide to the code}
+customize:
+  - {what: Colours and design tokens, where: crates/ricercar-ui/ui/theme.slint}
+  - {what: 'Default settings, accent colour, network name', where: crates/ricercar-core/src/config.rs}
+  - {what: Page layouts, where: crates/ricercar-ui/ui/pages.slint}
+  - {what: Translation tables, where: crates/ricercar-ui/tools}
+  - {what: Release update source and checks, where: crates/ricercar-core/src/update.rs}
+  - {what: Plugin catalogue source, where: crates/ricercar-core/src/plugin/catalog.rs}
+  - {what: Library database and queries, where: crates/ricercar-core/src/library.rs}
+known_issues: [DoP and native DSD output are marked untested on DSD hardware, 'UPnP sharing is on by default, with no sign-in on the local network', 'Slint UI toolkit is not MIT: GPL-3.0, royalty-free or commercial license']
+source: https://github.com/ricercar-player/ricercar
+commit: a5ca908dbb5d344b99e0d1883b9cabd1c3cf7e83
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ffc846915e6e5a5b47dc1b57e74699740e4252c959ce8dfa4a3d0cb8e2a9a43c}
+copyright: Copyright (c) 2026 ricercar authors
+stars: 70
+last_upstream_commit: "2026-12-21"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

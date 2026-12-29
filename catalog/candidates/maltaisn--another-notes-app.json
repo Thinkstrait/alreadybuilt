@@ -1,0 +1,89 @@
+{
+ "category": "notes",
+ "app_type": "mobile",
+ "fields": {
+  "schema_version": 1,
+  "id": "maltaisn--another-notes-app",
+  "backing_services": [],
+  "size": {
+   "files": 189,
+   "loc": 23608,
+   "tokens": 376756
+  },
+  "requires": [
+   "android sdk 35",
+   "apt openjdk-17-jdk-headless"
+  ],
+  "setup": [
+   "sh gradlew --no-daemon testDebugUnitTest --tests '*SearchQueryCleanerTest'"
+  ],
+  "build": "sh gradlew --no-daemon assembleDebug",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/maltaisn/another-notes-app",
+  "commit": "2c2463edea7fa14da254650770883876b66cb5a1",
+  "main_language": "kotlin",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 493,
+  "last_upstream_commit": "2025-11-30",
+  "verification": "build",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Android note-taking app, but it has no web version, so it can only be compiled here.",
+  "category": "notes",
+  "app_type": "mobile",
+  "verify": "build",
+  "image": "ghcr.io/cirruslabs/android-sdk:35",
+  "packages": [
+   "openjdk-17-jdk-headless"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "sh gradlew --no-daemon testDebugUnitTest --tests '*SearchQueryCleanerTest'"
+  ],
+  "build": "sh gradlew --no-daemon assembleDebug",
+  "run": null,
+  "test": "sh gradlew --no-daemon --offline testDebugUnitTest",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 59874,
+  "output": 3736,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15711
+ }
+}

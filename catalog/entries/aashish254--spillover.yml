@@ -1,0 +1,77 @@
+schema_version: 1
+id: aashish254--spillover
+name: Spillover
+description: Moves Drive files between one person's Google accounts to free space on full ones.
+category: backup-sync
+keywords: [google drive, storage full, free up space, multiple accounts, google photos, duplicates]
+stack: [python, fastapi, javascript, sqlite]
+app_type: web
+features:
+  - text: Connects several Google accounts and shows storage quotas
+    evidence: [spillover/web/server.py]
+  - text: Scans an account's Drive for files using quota
+    evidence: [spillover/inventory.py]
+  - text: Plans moves to accounts with free space
+    evidence: [spillover/planner.py]
+  - text: Moves files with hash check, then trashes originals
+    evidence: [spillover/transfer.py]
+  - text: Skips shared or unowned files by default
+    evidence: [spillover/sharing.py]
+  - text: Finds duplicates across accounts and trashes copies
+    evidence: [spillover/web/server.py]
+  - text: Copies picked Google Photos items into Drive
+    evidence: [spillover/photos.py]
+  - text: Uploads Google Takeout photos across accounts
+    evidence: [spillover/takeout.py]
+  - text: Keeps a searchable log of moves
+    evidence: [spillover/ledger.py]
+not_included: [Scheduled syncing, Deleting Google Photos originals, Restoring trashed files]
+good_for: One person moving Drive files between their own Google accounts
+not_for: Teams, hosted use or non-Google storage
+data_model: [moves, transfers, accounts, scans]
+auth: [none]
+external_services: [Google Drive API, Google Photos Picker API]
+backing_services: []
+ui_languages: [en]
+size: {files: 24, loc: 6228, tokens: 98812}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -r requirements.txt", ".venv/bin/pip install -e . pytest httpx"]
+build: null
+run: ".venv/bin/spillover ui --demo --no-browser --port 8741"
+test: null
+port: 8741
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: spillover/web/server.py, role: FastAPI app and JSON API}
+  - {path: spillover/web/static, role: Browser interface}
+  - {path: spillover/web/demo.py, role: Fake data for demo mode}
+  - {path: spillover/cli.py, role: Command-line interface}
+  - {path: spillover/transfer.py, role: 'Move, verify, trash and resume'}
+  - {path: spillover/drive.py, role: Google Drive API wrapper}
+  - {path: spillover/auth.py, role: Google sign-in and token storage}
+  - {path: spillover/photos.py, role: Photos Picker flow and deletion checklist}
+  - {path: tests, role: Tests}
+customize:
+  - {what: 'Space buffer, folder name, data paths, scopes', where: spillover/config.py}
+  - {what: Colors and layout, where: spillover/web/static/styles.css}
+  - {what: Screen texts and setup guide, where: spillover/web/static/app.js}
+  - {what: 'Page title, logo and navigation', where: spillover/web/static/index.html}
+  - {what: Rules for picking destination accounts, where: spillover/planner.py}
+  - {what: Rules for shared files, where: spillover/sharing.py}
+  - {what: Database tables, where: spillover/ledger.py}
+known_issues: [Needs a Google OAuth desktop client at ~/.spillover/client_secret.json, 'Picked videos are downloaded with =d, not =dv', Web API has no login or CSRF check, Source is trashed even if Drive returns no checksum]
+source: https://github.com/aashish254/Spillover
+commit: "738735d050eca0b17742cc3ca134d65e89262b3c"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "85c7a7257a4e27eaf64d117d8d9b2c25c4470266b18cbaf1dadc9b801246ab87"}
+copyright: Copyright (c) 2026 Spillover contributors
+stars: 103
+last_upstream_commit: "2026-12-06"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

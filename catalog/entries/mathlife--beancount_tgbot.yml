@@ -1,0 +1,75 @@
+schema_version: 1
+id: mathlife--beancount_tgbot
+name: Beancount TG Bot
+description: Telegram bot that logs one user's spending to a Beancount ledger from text or screenshots.
+category: expense-tracking
+keywords: [bookkeeping, expenses, spending, accounting, receipts, ledger]
+stack: [python, python-telegram-bot, beancount]
+app_type: bot
+features:
+  - text: Turns a typed line into an entry to confirm
+    evidence: [src/core/matcher.py]
+  - text: Reads payment screenshots with Gemini, with local OCR fallback
+    evidence: [src/utils/ai_client.py]
+  - text: Writes to the ledger after a syntax check and backup
+    evidence: [src/core/ledger.py]
+  - text: Buttons to change the account, confirm or cancel
+    evidence: [src/bot/callbacks.py]
+  - text: Records discounts and @@ currency conversion
+    evidence: [src/core/ledger.py]
+  - text: /query answers questions about the ledger
+    evidence: [src/core/query.py]
+  - text: /today, /recent and /undo for saved entries
+    evidence: [src/bot/handlers.py]
+  - text: /rules manages account mapping rules for screenshots
+    evidence: [src/bot/handlers.py]
+not_included: [Web or app interface, Multiple users, Budgets, Recurring entries, Charts, Editing amount or date before saving]
+good_for: One Beancount user who chats in Chinese
+not_for: Teams, or people without Beancount
+data_model: [Beancount transactions, TransactionRecord, payment_method_map, counterparty_map, payee_rename, bank_short_names]
+auth: [other]
+external_services: [Telegram Bot API, Google Gemini API]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 39, loc: 5427, tokens: 83997}
+requires: [python 3.11, apt libgl1 libglib2.0-0]
+setup: [pip install -r requirements.txt pytest, cp config/.env.example config/.env]
+build: python -m compileall main.py src tools export_history.py
+run: null
+test: python -m pytest -q
+port: null
+open: null
+env_required: [TELEGRAM_BOT_TOKEN, ALLOWED_USER_ID, GEMINI_API_KEY]
+config_files: []
+structure:
+  - {path: main.py, role: 'Entry point, starts polling'}
+  - {path: src/bot/app.py, role: Builds the bot and registers handlers}
+  - {path: src/bot/handlers.py, role: 'Text, screenshot and command handling'}
+  - {path: src/bot/callbacks.py, role: Button actions and saving entries}
+  - {path: src/core/matcher.py, role: Input parsing and account prediction}
+  - {path: src/core/ledger.py, role: 'Builds, checks and writes Beancount entries'}
+  - {path: src/core/query.py, role: Ledger queries}
+  - {path: src/core/image_rules.py, role: Maps screenshot data to accounts}
+  - {path: src/utils/ai_client.py, role: Gemini calls}
+  - {path: tests, role: Unit tests}
+customize:
+  - {what: 'Currency and ledger paths, including the yearly file', where: config/settings.yaml}
+  - {what: Account mapping and payee rename rules, where: config/rules.yaml}
+  - {what: 'Bot token, user ID, Gemini key (in a copy named .env)', where: config/.env.example}
+  - {what: Command menu and startup message, where: src/bot/app.py}
+  - {what: Words that mark a message as a query, where: src/core/intent.py}
+  - {what: Blocked message patterns and refusal text, where: src/core/guardrail.py}
+known_issues: ['No .bean files are included, though config/settings.yaml points to data/main.bean and data/2026.bean', Discount account choice buttons can answer that the session expired, Free-form input matching several discount accounts gets no reply, /undo cannot undo after a restart, Button presses skip the user ID check]
+source: https://github.com/mathlife/beancount_tgbot
+commit: "0548d5d90b84bb5764566bf4d12a0720c6abeb6b"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "83833b923847b298caf422debb2b849a2806e190c121f939e7a5cc7134574033"}
+copyright: Copyright (c) 2026 mathlife
+stars: 102
+last_upstream_commit: "2026-10-15"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

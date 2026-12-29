@@ -1,0 +1,87 @@
+{
+ "category": "job-board",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "ashishtiwari03--work-in-germany",
+  "backing_services": [],
+  "size": {
+   "files": 1,
+   "loc": 889,
+   "tokens": 14596
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python scripts/scraper.py --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/ashishtiwari03/work-in-germany",
+  "commit": "3843ff8c3466047cf5e734e75716719d19ba5553",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "25565ef99dbd79139e7265a7e87bd0b137abe2f13d56cae72794249717e57747"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Ashish Tiwari",
+  "stars": 46,
+  "last_upstream_commit": "2026-12-26",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a standalone job-scraping program that needs no account, although fetching real listings needs internet access.",
+  "category": "job-board",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python scripts/scraper.py --help",
+  "test": null,
+  "example": "python scripts/scraper.py --source greenhouse --board celonis --dry-run",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: scraper.py [-h] [--dry-run] [--board BOARD] [--source SOURCE]\n\nScrape Germany tech jobs\n\noptions:\n  -h, --help       show this help message and exit\n  --dry-run\n  --board BOARD    Scrape single Greenhouse board\n  --source SOURCE  Run only one source: greenhouse,lever,arbeitsagentur,person\n                   io,smartrecruiters,workday,jobspy\n",
+  "example_output": "11:28:33 INFO  === [1/7] Greenhouse: 1 companies ===\n11:28:33 WARNING   [Celonis] API error: HTTPSConnectionPool(host='boards-api.greenhouse.io', port=443): Max retries exceeded with url: /v1/boards/celonis/jobs?content=true (Caused by NameResolutionError(\"HTTPSConnection(host='boards-api.greenhouse.io', port=443): Failed to resolve 'boards-api.greenhouse.io' ([Errno -3] Temporary failure in name resolution)\"))\n11:28:33 INFO  \n============================================================\n11:28:33 INFO  Total scraped: 0 Germany jobs from all sources\n11:28:33 INFO  ============================================================\n11:28:34 INFO  Final: 38944 jobs | 12776 companies | 1635 visa-friendly | 776 english-ok\n11:28:34 INFO  DRY RUN — not saving\n{\n  \"total_jobs\": 38944,\n  \"visa_friendly\": 1635,\n  \"english_friendly\": 776,\n  \"companies_tracked\": 12776,\n  \"categories\": {\n    \"Other\": 9123,\n    \"Software Engineering\": 4152,\n    \"Business & Finance\": 5002,\n    \"Infrastructure & SRE\": 1966,\n    \"Design & UX\": 658,\n    \"Data Engineering\": 756,\n    \"Product & Management\": 1641,\n    \"Marketing & Sales\": 3950,\n    \"Werkstudent & Internship\": 6656,\n    \"Trainee & Ausbildung\": 2535,\n    \"HR & Recruiting\": 168,\n    \"Data Science & ML\": 1806,\n    \"Research & Science\": 501,\n    \"Hardware Engineering\": 30\n  },\n  \"last_updated\": \"2026-12-26 11:28 UTC\"\n}\n  [jobspy_indeed  ] Bertrandt            | AI Solutions Engineer (m/w/d)                      | Würzburg, BY\n  [jobspy_linkedin] Talemexa             | Frontend Developer                                 | Germany\n  [jobspy_linkedin] vdpConsulting AG     | Junior Consultant / Senior Consultant (m/w/d)      | Hamburg, Hamburg\n  [jobspy_indeed  ] NOUS AI, Inc.        | Launch Lead for AI Oral Exams at Universities      | Berlin, BE\n  [jobspy_linkedin] SoftwareOne Deutschland GmbH | Azure Cloud Engineer (gn)                          | Leipzig, Saxony\n  [jobspy_indeed  ] vanessalosi GmbH     | Junior UX/UI Designer                              | Kaub, RP\n  [greenhouse     ] Wolt                 | Senior Software Engineer, Operations Foundations   | Berlin\n  [jobspy_linkedin] Finanz Informatik    | Software-Entwickler Backend (m/w/d)                | Frankfurt, Hesse\n  [jobspy_linkedin] Magrathea Informatik GmbH | Senior Softwareentwickler Java Backend (d/m/w) | H | Hanover, Lower Saxony\n  [jobspy_linkedin] TaskVerse            | React Developer                                    | Germany\n"
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 37950,
+  "output": 3573,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11164
+ }
+}

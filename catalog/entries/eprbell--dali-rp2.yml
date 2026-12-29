@@ -1,0 +1,73 @@
+schema_version: 1
+id: eprbell--dali-rp2
+name: DaLI for RP2
+description: Loads crypto transactions from exchange files and APIs and writes input files for the RP2 tax calculator.
+category: accounting
+keywords: [crypto taxes, bitcoin, capital gains, exchange import, wallet, transaction history]
+stack: [python, ccxt]
+app_type: cli
+features:
+  - text: Imports history from Coinbase, Binance.com, Kraken and Bitbank APIs
+    evidence: [src/dali/plugin/input/rest/coinbase.py, src/dali/plugin/input/rest/binance_com.py]
+  - text: Reads Trezor, Ledger, BlockFi, Nexo, Pionex and manual CSV files
+    evidence: [src/dali/plugin/input/csv/manual.py]
+  - text: Config file can set direction, type and notes for a transaction ID
+    evidence: [src/dali/dali_main.py]
+  - text: Has a -s option to read missing spot prices from the Internet
+    evidence: [src/dali/dali_main.py]
+  - text: Writes an RP2 ODS input file and its configuration file
+    evidence: [src/dali/ods_generator.py, src/dali/configuration_generator.py]
+  - text: Has commands for US, Japan, Spain, Ireland and generic country rules
+    evidence: [src/dali/plugin/country/us.py, setup.cfg]
+not_included: [Tax calculation (done by RP2), Graphical or web interface, Tax forms such as Form 8949, Database storage, Gemini or Bitstamp loaders]
+good_for: Crypto holders preparing RP2 tax input locally
+not_for: Users wanting a finished tax report or graphical app
+data_model: [InTransaction, OutTransaction, IntraTransaction]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 71, loc: 13596, tokens: 260589}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[dev]\""]
+build: null
+run: ".venv/bin/dali_us --help"
+test: ".venv/bin/pytest tests/test_transaction_resolver.py tests/test_mapped_graph.py tests/test_historical_bar.py"
+port: null
+open: null
+env_required: [PIP_USER]
+config_files:
+  - {path: config/demo.ini, purpose: Minimal DaLI configuration that reads one local CSV file.}
+  - {path: input/demo_manual_in.csv, purpose: 'Sample purchases with all prices filled in, so no internet lookup is needed.'}
+structure:
+  - {path: src/dali/dali_main.py, role: 'Command options, config parsing and run steps'}
+  - {path: src/dali/plugin/input, role: 'CSV, ODS and API data loaders'}
+  - {path: src/dali/plugin/pair_converter, role: Price and currency conversion plugins}
+  - {path: src/dali/plugin/country, role: Per-country command entry points}
+  - {path: src/dali/transaction_resolver.py, role: Resolves loaded transactions before output}
+  - {path: src/dali/ods_generator.py, role: Writes the RP2 spreadsheet}
+  - {path: src/dali/abstract_ccxt_input_plugin.py, role: Base class for exchange API loaders}
+  - {path: src/dali/configuration.py, role: 'Keywords, fiat list and default columns'}
+  - {path: tests, role: Unit tests}
+customize:
+  - {what: Add an exchange or wallet loader, where: src/dali/plugin/input}
+  - {what: Add a price source, where: src/dali/plugin/pair_converter}
+  - {what: Transaction types and fiat currencies, where: src/dali/configuration.py}
+  - {what: Output column titles, where: src/dali/ods_generator.py}
+  - {what: Spreadsheet template, where: src/dali/data/template.ods}
+  - {what: Default price converters, where: src/dali/dali_main.py}
+  - {what: Command names and package details, where: setup.cfg}
+known_issues: [Exceptions caught in the main run are logged but exit with status 0, Setting -t above the number of transactions makes the run fail, Exchange API keys are kept in plain text in the INI file, Price lookup and API loaders need the internet, Cache files in .dali_cache are loaded with pickle]
+source: https://github.com/eprbell/dali-rp2
+commit: a17f269ca8156abec23c1342230bf17b510f6ace
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: eacb48d377d20d690f15c275999c655b4d9c51665d8881b00b4d4fecef776ac0}
+copyright: Copyright 2022 eprbell
+stars: 80
+last_upstream_commit: "2026-02-12"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

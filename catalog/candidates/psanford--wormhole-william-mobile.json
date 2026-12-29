@@ -1,0 +1,98 @@
+{
+ "category": "file-sharing",
+ "app_type": "mobile",
+ "fields": {
+  "schema_version": 1,
+  "id": "psanford--wormhole-william-mobile",
+  "backing_services": [],
+  "size": {
+   "files": 34,
+   "loc": 3207,
+   "tokens": 43462
+  },
+  "requires": [
+   "android sdk 35",
+   "apt golang-go make"
+  ],
+  "setup": [
+   "make init"
+  ],
+  "build": "make debug",
+  "run": null,
+  "test": "go test ./wormhole",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "GOTOOLCHAIN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/psanford/wormhole-william-mobile",
+  "commit": "a2a2e15cc47eeae5b19c42cba54afbf58efaa477",
+  "main_language": "kotlin",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8eb96369f5dafb9eb13327928281e036e1644e07a9d00ac09550c4bc4fd9727d"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 Peter Sanford",
+  "stars": 219,
+  "last_upstream_commit": "2025-12-07",
+  "verification": "build",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 8,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "android/app/build.gradle.kts is under LGPL-2.1-only",
+  "Packages with a critical vulnerability: Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc, Go/golang.org/x/crypto GHSA-jppx-rxg9-jmrx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Magic Wormhole client for Android; it cannot be started here without a device, but the APK can be built.",
+  "category": "file-sharing",
+  "app_type": "mobile",
+  "verify": "build",
+  "image": "ghcr.io/cirruslabs/android-sdk:35-ndk",
+  "packages": [
+   "golang-go",
+   "make"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "GOTOOLCHAIN",
+    "value": "go1.24.11+auto"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "make init"
+  ],
+  "build": "make debug",
+  "run": null,
+  "test": "go test ./wormhole",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 23287,
+  "output": 3744,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08401
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "tonywang-hub--mcp-cn-commerce",
+  "backing_services": [],
+  "size": {
+   "files": 86,
+   "loc": 37732,
+   "tokens": 617719
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/python -m pip install -c requirements-lock.txt -e \".[dev]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/mcp-cn-commerce --help",
+  "test": ".venv/bin/python -m pytest servers/ tests/",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/TonyWang-hub/mcp-cn-commerce",
+  "commit": "88170ee8c87ded17b61080d7b9fde5cf440d8cce",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b7485b611cde07389e5d0b7e1433d2eb49b75bd2c90f3786a358e387f3689ec5"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Project rights holder",
+  "stars": 118,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a suite of MCP servers with its own command line program, and it starts without merchant credentials, which are only needed to call the platform APIs.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/python -m pip install -c requirements-lock.txt -e \".[dev]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/mcp-cn-commerce --help",
+  "test": ".venv/bin/python -m pytest servers/ tests/",
+  "example": ".venv/bin/mcp-cn-commerce list",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: mcp-cn-commerce [-h] [--version] [--config PATH] [--verbose]\n                       {start,health,info,list} ...\n\nCLI tool for Chinese e-commerce MCP servers\n\npositional arguments:\n  {start,health,info,list}\n                        Available commands\n    start               Start one MCP server per stdio connection\n    health              Check health of MCP servers\n    info                Show version and environment info\n    list                List available MCP server platforms\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n  --config PATH         Path to configuration file (JSON)\n  --verbose, -v         Enable verbose output\n",
+  "example_output": "Available MCP servers:\n\nPlatform         Module                       Description\n--------------------------------------------------------------------------------\noceanengine      servers.oceanengine.server   Ocean Engine (巨量引擎) advertising platform\ndoudian          servers.doudian.server       Douyin Shop (抖店) e-commerce platform\njd               servers.jd.server            JD.com (京东) e-commerce platform\ntaobao           servers.taobao.server        Taobao (淘宝) e-commerce platform\npinduoduo        servers.pinduoduo.server     Pinduoduo (拼多多) e-commerce platform\nkuaishou         servers.kuaishou.server      Kuaishou (快手) e-commerce platform\nxiaohongshu      servers.xiaohongshu.server   Xiaohongshu (小红书) e-commerce platform\nweixin_store     servers.weixin_store.server  Weixin Store (微信小店) e-commerce platform\n\nTotal: 8 platforms\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 57381,
+  "output": 1996,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13472
+ }
+}

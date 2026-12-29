@@ -1,0 +1,72 @@
+schema_version: 1
+id: madiele--vod2pod-rss
+name: vod2pod-rss
+description: Turns YouTube and Twitch channels into audio podcast feeds for self-hosters.
+category: file-converter
+keywords: [podcast, youtube to mp3, twitch vod, audio feed, rss, video to audio]
+stack: [rust, actix-web, redis, ffmpeg, yt-dlp]
+app_type: web
+features:
+  - text: Podcast feeds from YouTube channels and playlists
+    evidence: [src/provider/youtube.rs]
+  - text: Podcast feeds from Twitch channel VODs
+    evidence: [src/provider/twitch.rs]
+  - text: Transcodes audio on the fly with ffmpeg
+    evidence: [src/transcoder/mod.rs]
+  - text: Accepts other RSS feeds from allowed domains for re-encoding
+    evidence: [src/provider/generic.rs, src/rss_transcodizer/mod.rs]
+  - text: Caches generated feeds in Redis
+    evidence: [src/server/mod.rs]
+  - text: Web page to build and copy a feed URL
+    evidence: [templates/index.html]
+not_included: [User accounts, Saved channel list, Episode downloads to disk, Video output, Built-in player, SponsorBlock skipping]
+good_for: Self-hosters who want to hear video channels in their podcast app.
+not_for: Video playback, or open public hosting without added access control.
+data_model: [StoredProxySession, OAuthCredentials, cached RSS feed]
+auth: [none]
+external_services: [Twitch API keys (Twitch feeds), YouTube API key (optional)]
+backing_services: [redis]
+ui_languages: [en]
+size: {files: 18, loc: 4067, tokens: 58168}
+requires: [rust 1.95, apt ffmpeg yt-dlp]
+setup: [cargo fetch]
+build: cargo build --release
+run: cargo run --release
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'Startup, Redis version check, port binding'}
+  - {path: src/server/mod.rs, role: 'Routes, feed and transcode handlers'}
+  - {path: src/provider/mod.rs, role: 'Provider trait, dispatch and guarded fetching'}
+  - {path: src/provider/youtube.rs, role: YouTube feeds and stream URLs}
+  - {path: src/provider/twitch.rs, role: Twitch feeds}
+  - {path: src/provider/generic.rs, role: Other RSS feeds and URL allowlist checks}
+  - {path: src/rss_transcodizer/mod.rs, role: Rewrites feed items and audio links}
+  - {path: src/transcoder/mod.rs, role: Runs ffmpeg and streams its output}
+  - {path: src/media_proxy.rs, role: Proxies source media to ffmpeg}
+  - {path: src/configs/mod.rs, role: Environment variable settings and defaults}
+  - {path: templates/index.html, role: Web page}
+customize:
+  - {what: Web page text and branding, where: templates/index.html}
+  - {what: 'Episode footer, category and language', where: src/rss_transcodizer/mod.rs}
+  - {what: 'Defaults for bitrate, codec and item limit', where: src/configs/mod.rs}
+  - {what: Register a new video source, where: src/provider/mod.rs}
+  - {what: ffmpeg arguments, where: src/transcoder/mod.rs}
+  - {what: Deployment settings and API keys, where: docker-compose.yml}
+known_issues: [The commands were tested with redis at 127.0.0.1. Use your own values., 'Transcoding is off unless TRANSCODE=true, despite the README', 'No sign-in: anyone with access can use transcoding', YouTube feeds stop at 15 items without YT_API_KEY, PeerTube needs PEERTUBE_VALID_DOMAINS, Flushes Redis database 0 on a version change, 'With Opus or Vorbis, feeds still declare audio/mpeg', Web page loads files from cdn.jsdelivr.net]
+source: https://github.com/madiele/vod2pod-rss
+commit: "8a95e7577a75ad6f873fe77e35ccd73f3fc1883d"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: be7d40d1204547295289d155ba9619199f1445868a4feeffc6c67425891093fd}
+copyright: Copyright (c) 2022 Mattia Di Eleuterio
+stars: 399
+last_upstream_commit: "2026-12-18"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

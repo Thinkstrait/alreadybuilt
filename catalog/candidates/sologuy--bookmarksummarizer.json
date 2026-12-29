@@ -1,0 +1,96 @@
+{
+ "category": "bookmark-manager",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "sologuy--bookmarksummarizer",
+  "backing_services": [],
+  "size": {
+   "files": 30,
+   "loc": 6501,
+   "tokens": 117166
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install -r requirements.txt pytest pytest-cov"
+  ],
+  "build": null,
+  "run": "python fuzzy_bookmark_search.py --no-update --port 8132",
+  "test": "python -m pytest",
+  "port": 8132,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/sologuy/BookmarkSummarizer",
+  "commit": "7710379aa315943339689d9bcd5bdc8fcc386269",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "dea1e3a8842ac172165a48f1cda7f0864ea9be201142e201cb9aee88b0523970"
+   }
+  ],
+  "copyright": "Copyright 2024 wyj",
+  "stars": 32,
+  "last_upstream_commit": "2025-12-01",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete bookmark crawler with a local web search interface that needs no LLM key or account, and it can start without a crawled database using --no-update.",
+  "category": "bookmark-manager",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt pytest pytest-cov"
+  ],
+  "build": null,
+  "run": "python fuzzy_bookmark_search.py --no-update --port 8132",
+  "test": "python -m pytest",
+  "example": null,
+  "port": 8132,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8132",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8132/",
+  "title": "Fuzzy Bookmark Search",
+  "elements": 2
+ },
+ "page_text": "Fuzzy Bookmark Search\n Search",
+ "attempts": 3,
+ "usage": {
+  "input": 51691,
+  "output": 2737,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13075
+ }
+}

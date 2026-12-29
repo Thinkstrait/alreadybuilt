@@ -1,0 +1,70 @@
+schema_version: 1
+id: giacomoferretti--whatsapp-backup-downloader-decryptor
+name: wabdd
+description: Command-line tool that downloads and decrypts WhatsApp backups from Google Drive.
+category: backup-sync
+keywords: [whatsapp, backup, google drive, decrypt, chat history, recover messages]
+stack: [python, click]
+app_type: cli
+features:
+  - text: Gets Google tokens from a pasted oauth_token cookie and saves them to files
+    evidence: [wabdd/commands/token.py]
+  - text: Downloads a chosen backup with parallel threads, skipping files already saved
+    evidence: [wabdd/commands/download.py]
+  - text: Excludes files by path pattern; encrypted backups need the key for real paths
+    evidence: [wabdd/commands/download.py]
+  - text: Decrypts .crypt15 and .mcrypt1 files using the 64-digit key
+    evidence: [wabdd/commands/decrypt.py]
+  - text: Refreshes an expired access token with the master token
+    evidence: [wabdd/wabackup.py]
+not_included: [Password-based or .crypt14 backup decryption, Viewing or searching chat messages, Uploading or restoring backups, Graphical interface, Scheduled or automatic backups]
+good_for: People saving and decrypting their own WhatsApp backup from Google Drive who have the 64-digit key
+not_for: People who want to read chats in an app, or who only have a backup password
+data_model: [files, metadata, master_token, android_id, token, backup_metadata]
+auth: [none]
+external_services: [Google account]
+backing_services: []
+ui_languages: [en]
+size: {files: 10, loc: 1136, tokens: 16953}
+requires: [python 3.13]
+setup: [python -m venv .venv, ".venv/bin/pip install -e . pytest pytest-cov"]
+build: null
+run: ".venv/bin/wabdd --help"
+test: ".venv/bin/python -m pytest tests"
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: wabdd/__main__.py, role: CLI entry point that registers the commands}
+  - {path: wabdd/commands/token.py, role: 'token command: Google sign-in and token files'}
+  - {path: wabdd/commands/download.py, role: 'download command, worker threads and progress display'}
+  - {path: wabdd/commands/decrypt.py, role: decrypt dump command for downloaded files}
+  - {path: wabdd/wabackup.py, role: Client for the Google backup API}
+  - {path: wabdd/gpsoauth_helper.py, role: Exchanges the master token for an access token}
+  - {path: wabdd/constants.py, role: 'Folder names, file suffixes and user agent'}
+  - {path: wabdd/utils.py, role: 'Size formatting, hashing and ID helpers'}
+  - {path: tests/test_utils.py, role: Tests for the helper functions}
+  - {path: Dockerfile, role: Container image that runs wabdd}
+customize:
+  - {what: 'Output folder names, token file suffixes, user agent', where: wabdd/constants.py}
+  - {what: 'Download options, thread count and file filtering', where: wabdd/commands/download.py}
+  - {what: Supported encrypted formats and output layout, where: wabdd/commands/decrypt.py}
+  - {what: Backup API address and paging, where: wabdd/wabackup.py}
+  - {what: Google sign-in parameters, where: wabdd/gpsoauth_helper.py}
+  - {what: Add or remove commands, where: wabdd/__main__.py}
+  - {what: 'Package name, command name and dependencies', where: pyproject.toml}
+known_issues: ['Declares Python 3.9 support, but decrypt.py uses type syntax that needs 3.10 or newer', A worker thread stops on its first error; download can still report all files downloaded, Uses an unofficial Google sign-in that imitates the WhatsApp Android app, Tokens are saved as plain text files, "1 locked dependency, certifi, has a critical vulnerability"]
+source: https://github.com/giacomoferretti/whatsapp-backup-downloader-decryptor
+commit: "9bb21b12ca04f1052b4ebe43438d5ce1991193b2"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: null
+stars: 309
+last_upstream_commit: "2025-12-17"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,74 @@
+schema_version: 1
+id: mergeos-bounties--nerajob
+name: NeraJob
+description: Command-line and desktop tool for job seekers to collect and rank job listings, build a CV and draft cover notes.
+category: job-board
+keywords: [job search, resume, cv builder, cover letter, remote jobs]
+stack: [python, typer, pydantic, pyside6]
+app_type: cli
+features:
+  - text: Scans job sources into a local cache, with remote, skill, score and salary filters
+    evidence: [src/nerajob/cli.py, src/nerajob/scrapers/registry.py]
+  - text: Ranks saved jobs against the profile by skills, title and location
+    evidence: [src/nerajob/match.py]
+  - text: Builds Markdown and text CVs, with optional PDF, from a profile
+    evidence: [src/nerajob/cv/builder.py]
+  - text: Writes a cover note, checklist and CV folder for a chosen job
+    evidence: [src/nerajob/apply/assistant.py]
+  - text: Records a status for each application, from draft to accepted
+    evidence: [src/nerajob/cli.py, src/nerajob/models.py]
+  - text: Exports saved jobs to CSV
+    evidence: [src/nerajob/export_jobs.py]
+  - text: Qt desktop window for scanning, profile editing, CV and apply packs
+    evidence: [src/nerajob/gui/main_window.py]
+not_included: [Automatic submission of applications, Employer job posting, Scheduled scans or job alerts, AI-written cover letters]
+good_for: A job seeker wanting a local job search tool
+not_for: Hosted job boards or multi-user recruiting
+data_model: [Profile, JobPosting, ApplicationPackage, ScanPreset]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 73, loc: 8636, tokens: 132772}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[dev]\""]
+build: null
+run: ".venv/bin/nerajob --help"
+test: null
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: src/nerajob/cli.py, role: Command-line commands and scan filtering}
+  - {path: src/nerajob/gui, role: Qt desktop window and stylesheet}
+  - {path: src/nerajob/scrapers, role: Job source adapters and their registry}
+  - {path: src/nerajob/models.py, role: 'Profile, job, preset and application models'}
+  - {path: src/nerajob/storage.py, role: JSON file storage}
+  - {path: src/nerajob/match.py, role: Skill aliases and match scoring}
+  - {path: src/nerajob/cv/builder.py, role: CV file generation}
+  - {path: src/nerajob/apply/assistant.py, role: Application package generation}
+  - {path: tests, role: Pytest tests}
+customize:
+  - {what: Add or remove job sources, where: src/nerajob/scrapers/registry.py}
+  - {what: Default scan filters, where: data/scan-preset.json}
+  - {what: Skill aliases and match weights, where: src/nerajob/match.py}
+  - {what: Cover note and checklist wording, where: src/nerajob/apply/assistant.py}
+  - {what: CV layout and sections, where: src/nerajob/cv/builder.py}
+  - {what: Starter profile template, where: src/nerajob/storage.py}
+  - {what: Desktop colors and styling, where: src/nerajob/gui/styles.py}
+  - {what: Data folder and HTTP user agent defaults, where: src/nerajob/config.py}
+known_issues: [data/scan-preset.json makes CLI scans remote and Python only by default, A single-source scan with no hits saves made-up sample jobs, 'Greenhouse, Reed and GitHub adapters are not registered', 'Skill matching is by substring, so ''go'' matches inside other words', Dependency certifi has a critical advisory]
+source: https://github.com/mergeos-bounties/NeraJob
+commit: a35c242e715fb91d5d8b7e078cf643d02d8ed8ac
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4fbabca2ad698e91053f60cce049a11517002914f19596e657366c9a680c73cb"}
+copyright: Copyright (c) 2026 MergeOS / ThanhTrucSolutions
+stars: 20
+last_upstream_commit: "2026-07-21"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

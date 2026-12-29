@@ -1,0 +1,69 @@
+schema_version: 1
+id: statsig-io--statuspage
+name: Statsig Status Page
+description: Static status page showing website uptime from checks that a shell script logs into the git repository.
+category: status-page
+keywords: [uptime, monitoring, outage, downtime, server status, website health]
+stack: [javascript, bash, html]
+app_type: web
+features:
+  - text: Checks URLs listed in urls.cfg with curl, trying up to 4 times before marking failure
+    evidence: [health-check.sh]
+  - text: Logs results per service, keeps the last 2000, then commits and pushes them
+    evidence: [health-check.sh]
+  - text: GitHub Actions workflow for running the checks
+    evidence: [".github/workflows/health-check.yml"]
+  - text: "30-day row per service showing success, partial, failure or no data by day"
+    evidence: [index.js]
+  - text: Uptime percentage and current-day status for each service
+    evidence: [index.js]
+  - text: Tooltip with date and status for each day
+    evidence: [index.js]
+not_included: [Alerts or notifications, Incident management and updates, Outage duration tracking, Response time measurement, Web interface for adding services]
+good_for: A simple public status page for a few websites, hosted from a GitHub repository
+not_for: Teams that need outage alerts, incident updates or real-time monitoring
+data_model: [report log]
+auth: [none]
+external_services: [GitHub]
+backing_services: []
+ui_languages: [en]
+size: {files: 4, loc: 620, tokens: 5661}
+requires: [python 3.12]
+setup: []
+build: null
+run: python3 -m http.server 8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: Page markup and HTML templates for the report}
+  - {path: index.js, role: 'Reads urls.cfg and logs, computes uptime, draws the report'}
+  - {path: index.css, role: Styles and narrow-screen layout}
+  - {path: health-check.sh, role: 'Checks each URL, writes logs, commits them'}
+  - {path: urls.cfg, role: Service names and URLs as key=url lines}
+  - {path: logs, role: One result log per service}
+  - {path: ".github/workflows/health-check.yml", role: Workflow for the health check}
+customize:
+  - {what: Monitored services and URLs, where: urls.cfg}
+  - {what: 'Page title, heading and footer', where: index.html}
+  - {what: Logo, where: logo.svg}
+  - {what: Colors and layout, where: index.css}
+  - {what: 'Success codes, retries, log length and commit author', where: health-check.sh}
+  - {what: When the checks run, where: ".github/workflows/health-check.yml"}
+  - {what: Days shown and status texts, where: index.js}
+known_issues: [Uptime is labeled as last 30 days but counts every entry kept in the log, health-check.sh sets the global git user to the original author's name and email, logs/ already holds check history for the sample services, Log times use the machine's local time but the page reads them as GMT, A monitored URL containing = is cut off at that character]
+source: https://github.com/statsig-io/statuspage
+commit: ba296cc496d1a1cb2ce2dda7169b8fc6f399fb5b
+main_language: javascript
+license: ISC
+license_files:
+  - {path: LICENSE, sha256: "27cc00620b2a268e83c28709e19c28228d32cda69f4d7c62ffb09d4ed3822075"}
+copyright: Copyright (c) 2021, Statsig, Inc.
+stars: 772
+last_upstream_commit: "2026-09-29"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

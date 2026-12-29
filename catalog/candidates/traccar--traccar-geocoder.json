@@ -1,0 +1,137 @@
+{
+ "category": "maps-delivery",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "traccar--traccar-geocoder",
+  "backing_services": [],
+  "size": {
+   "files": 7,
+   "loc": 2634,
+   "tokens": 39793
+  },
+  "requires": [
+   "rust 1",
+   "apt build-essential cmake libbz2-dev",
+   "apt libexpat1-dev liblz4-dev",
+   "apt libosmium2-dev libprotozero-dev",
+   "apt osmium-tool zlib1g-dev"
+  ],
+  "setup": [
+   "cmake -S builder -B build -DCMAKE_BUILD_TYPE=Release",
+   "cmake --build build -j$(nproc)",
+   "osmium cat sample.osm -o sample.osm.pbf --overwrite",
+   "mkdir -p data-dir/index",
+   "build/build-index data-dir/index sample.osm.pbf",
+   "build/build-index data-dir sample.osm.pbf",
+   "cargo fetch --locked --manifest-path server/Cargo.toml"
+  ],
+  "build": "cargo build --locked --release --manifest-path server/Cargo.toml",
+  "run": "server/target/release/query-server data-dir 0.0.0.0:3000",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "sample.osm",
+    "purpose": "Tiny OpenStreetMap sample so an index can be built without downloading map data."
+   }
+  ],
+  "source": "https://github.com/traccar/traccar-geocoder",
+  "commit": "325b24b321e10cedd7535bf93adc249e19be767b",
+  "main_language": "c++",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": null,
+  "stars": 261,
+  "last_upstream_commit": "2026-11-26",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete reverse geocoding server with a web dashboard, and it can run on a small index built from a tiny local OSM sample converted to PBF.",
+  "category": "maps-delivery",
+  "app_type": "web",
+  "verify": "web",
+  "image": "rust:1-trixie",
+  "packages": [
+   "build-essential",
+   "cmake",
+   "libosmium2-dev",
+   "libprotozero-dev",
+   "zlib1g-dev",
+   "libbz2-dev",
+   "libexpat1-dev",
+   "liblz4-dev",
+   "osmium-tool"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "sample.osm",
+    "content": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<osm version=\"0.6\" generator=\"manual\">\n  <node id=\"1\" version=\"1\" lat=\"43.7380\" lon=\"7.4240\"/>\n  <node id=\"2\" version=\"1\" lat=\"43.7390\" lon=\"7.4250\"/>\n  <node id=\"3\" version=\"1\" lat=\"43.7384\" lon=\"7.4246\">\n    <tag k=\"addr:housenumber\" v=\"42\"/>\n    <tag k=\"addr:street\" v=\"Avenue de la Costa\"/>\n  </node>\n  <way id=\"10\" version=\"1\">\n    <nd ref=\"1\"/>\n    <nd ref=\"2\"/>\n    <tag k=\"highway\" v=\"residential\"/>\n    <tag k=\"name\" v=\"Avenue de la Costa\"/>\n  </way>\n</osm>\n",
+    "purpose": "Tiny OpenStreetMap sample so an index can be built without downloading map data."
+   }
+  ],
+  "setup": [
+   "cmake -S builder -B build -DCMAKE_BUILD_TYPE=Release",
+   "cmake --build build -j$(nproc)",
+   "osmium cat sample.osm -o sample.osm.pbf --overwrite",
+   "mkdir -p data-dir/index",
+   "build/build-index data-dir/index sample.osm.pbf",
+   "build/build-index data-dir sample.osm.pbf",
+   "cargo fetch --locked --manifest-path server/Cargo.toml"
+  ],
+  "build": "cargo build --locked --release --manifest-path server/Cargo.toml",
+  "run": "server/target/release/query-server data-dir 0.0.0.0:3000",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/login",
+  "title": "Login - Geocoder",
+  "elements": 3
+ },
+ "page_text": "Login  Password  Sign in",
+ "attempts": 2,
+ "usage": {
+  "input": 20098,
+  "output": 4157,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08177
+ }
+}

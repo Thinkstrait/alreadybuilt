@@ -1,0 +1,76 @@
+schema_version: 1
+id: mattwynne--yaks
+name: Yaks (yx)
+description: Command-line task tree for software teams and coding agents, kept in a git repository.
+category: todo-list
+keywords: [todo, task list, task tracker, subtasks, dependencies, blockers, planning, ai agents]
+stack: [rust, git, ratatui]
+app_type: cli
+features:
+  - text: Add yaks under parent yaks, with notes, tags and custom fields
+    evidence: [src/application/add_yak.rs]
+  - text: Set todo, wip or done state, optionally recursively
+    evidence: [src/application/set_state.rs]
+  - text: List the tree, filter by tag or done status, output as text, markdown, JSON or ids
+    evidence: [src/application/list_yaks.rs]
+  - text: Yak or manual blockers and a ready-to-start list
+    evidence: [src/application/add_blocker.rs, src/application/readiness.rs]
+  - text: Move, rename, remove and prune yaks
+    evidence: [src/application/move_yak.rs, src/application/prune_yaks.rs]
+  - text: Sync yak events through a git remote, merging both sides
+    evidence: [src/adapters/event_store/sync.rs]
+  - text: Event log and NDJSON event watching
+    evidence: [src/application/show_log.rs, src/application/watch_events.rs]
+  - text: Shell completion scripts for bash and zsh
+    evidence: [completions/yx.bash, completions/yx.zsh]
+not_included: [Due dates and reminders, Assigning yaks to people, Comment threads on yaks, Web or graphical interface, Issue tracker import or sync]
+good_for: Developers and coding agents who plan prerequisite work inside a git repository.
+not_for: Non-technical users, or teams that need a web board or deadlines.
+data_model: [Yak, Blocker, YakEvent]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 144, loc: 35550, tokens: 501121}
+requires: [rust 1]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked
+run: target/release/yx --help
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/main.rs, role: 'Command-line parsing, wiring and routing'}
+  - {path: src/application, role: Use cases behind the commands}
+  - {path: src/domain, role: 'Yak model, events and ports'}
+  - {path: src/domain/yak_map.rs, role: Write model that enforces the rules}
+  - {path: src/adapters/event_store, role: 'Git event storage, sync and schema migrations'}
+  - {path: src/adapters/yak_store, role: Read model stored as files under .yaks}
+  - {path: src/adapters/user_display, role: Plain text output}
+  - {path: src/adapters/tui_display, role: Rich terminal output}
+  - {path: features, role: Cucumber acceptance scenarios}
+  - {path: install.sh, role: Shell script that downloads a release zip and installs yx}
+customize:
+  - {what: 'Commands, flags and help text', where: src/main.rs}
+  - {what: Usage examples shown in help, where: src/adapters/help_examples.rs}
+  - {what: 'Rules for parents, states and blockers', where: src/domain/yak_map.rs}
+  - {what: Which yaks count as ready, where: src/application/readiness.rs}
+  - {what: State colors in the ratatui header box of a yak, where: src/adapters/tui_display/mod.rs}
+  - {what: Which git remote sync uses, where: src/adapters/event_store/sync.rs}
+  - {what: GitHub release URLs the install script fetches, where: install.sh}
+known_issues: [Needs to run inside a git repository, Sync force-pushes and can overwrite events pushed mid-sync, The log command pages through the less program]
+source: https://github.com/mattwynne/yaks
+commit: fbd635353ed5224e1783a5727defec64f0996cfa
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b26ea9ae6391310d17a04813417913e21a1ddda2b5919667d269c5f97545777b}
+copyright: Copyright (c) 2026 Matt Wynne
+stars: 64
+last_upstream_commit: "2026-11-07"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

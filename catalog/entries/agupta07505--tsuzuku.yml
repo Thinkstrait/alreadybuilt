@@ -1,0 +1,66 @@
+schema_version: 1
+id: agupta07505--tsuzuku
+name: Tsuzuku
+description: Offline Android habit tracker with a focus timer and an optional minimal home launcher.
+category: habit-tracking
+keywords: [habits, streaks, routine, focus timer, study, reminders, digital detox]
+stack: [kotlin, android, jetpack-compose, room]
+app_type: mobile
+features:
+  - text: Habits with color, icon, daily check-in and archive
+    evidence: [app/src/main/java/com/agupta07505/tsuzuku/ui/HabitViewModel.kt]
+  - text: Streaks, completion stats and heatmaps
+    evidence: [app/src/main/java/com/agupta07505/tsuzuku/ui/screens/StatsScreen.kt]
+  - text: Focus timer that counts phone pickups as mistakes
+    evidence: [app/src/main/java/com/agupta07505/tsuzuku/focus/FocusSessionService.kt]
+  - text: Optional home launcher limited to 3 chosen apps plus phone
+    evidence: [app/src/main/java/com/agupta07505/tsuzuku/launcher/LauncherViewModel.kt]
+  - text: JSON backup and restore
+    evidence: [app/src/main/java/com/agupta07505/tsuzuku/ui/HabitViewModel.kt]
+not_included: [Cloud sync or accounts, Weekly or custom habit schedules, Count or amount goals, Interface translations]
+good_for: A private, offline Android habit and focus app
+not_for: iOS, web or team use
+data_model: [Habit, HabitLog, FocusSession]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 41, loc: 15864, tokens: 275268}
+requires: [android sdk 35, apt openjdk-21-jdk-headless]
+setup: []
+build: "./gradlew assembleDebug"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/main/java/com/agupta07505/tsuzuku/MainActivity.kt, role: Tabs and screen routing}
+  - {path: app/src/main/java/com/agupta07505/tsuzuku/ui/screens, role: Compose screens}
+  - {path: app/src/main/java/com/agupta07505/tsuzuku/data, role: 'Room database, repositories and quotes'}
+  - {path: app/src/main/java/com/agupta07505/tsuzuku/focus, role: Focus session service and state}
+  - {path: app/src/main/java/com/agupta07505/tsuzuku/launcher, role: Launcher preferences and view model}
+  - {path: app/src/main/java/com/agupta07505/tsuzuku/notification, role: Habit reminders and notifications}
+customize:
+  - {what: App name, where: app/src/main/res/values/strings.xml}
+  - {what: Color themes, where: app/src/main/java/com/agupta07505/tsuzuku/ui/theme/Theme.kt}
+  - {what: Motivational quotes, where: app/src/main/java/com/agupta07505/tsuzuku/data/Quotes.kt}
+  - {what: 'Settings, About and developer details', where: app/src/main/java/com/agupta07505/tsuzuku/ui/screens/SettingsScreen.kt}
+  - {what: Allowed app limit and launcher widgets, where: app/src/main/java/com/agupta07505/tsuzuku/launcher/LauncherModels.kt}
+  - {what: 'App ID, version and your own release signing key', where: app/build.gradle.kts}
+  - {what: Database schema and migrations, where: app/src/main/java/com/agupta07505/tsuzuku/data/AppDatabase.kt}
+known_issues: [Reminders are not rescheduled after a device restart., 'No exact alarm permission is declared, yet reminders use exact alarms.']
+source: https://github.com/agupta07505/Tsuzuku
+commit: c8f8c245d84c1ca60a56f18f10f625c205e6ef53
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2017d5de8e0784eb36c3a58b5cdc86f9bb80e92a7340052b345584f8174f7aa0"}
+copyright: Copyright (c) 2026 Animesh Gupta
+stars: 23
+last_upstream_commit: "2026-07-15"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,74 @@
+schema_version: 1
+id: mcgrizzz--yomine
+name: Yomine
+description: Finds words to study in Japanese books, subtitles and videos and makes Anki cards for learners.
+category: flashcards
+keywords: [japanese, vocabulary, anki cards, subtitles, anime, sentence mining]
+stack: [rust, tauri, svelte, typescript, sqlite]
+app_type: desktop
+features:
+  - text: Reads SRT, ASS, TXT and EPUB files
+    evidence: [src/parser.rs]
+  - text: Ranks words using frequency dictionaries
+    evidence: [src/dictionary/frequency_manager.rs]
+  - text: Hides words already known in Anki
+    evidence: [src/anki/state.rs]
+  - text: Creates Anki cards in batches, with undo
+    evidence: [src-tauri/src/batches.rs]
+  - text: Auto mode picks words to mine or review
+    evidence: [src-tauri/ui/src/lib/autopick.ts]
+  - text: Cuts card audio and screenshots from video
+    evidence: [src/media/clip.rs]
+  - text: Seeks playback in asbplayer or MPV
+    evidence: [src/websocket/server.rs, src/mpv/manager.rs]
+not_included: [Built-in spaced repetition review, Languages other than Japanese, Cloud sync, OCR for images or manga, Machine translation]
+good_for: Japanese learners who build Anki cards from books and shows
+not_for: Other languages, mobile or web use, or study without Anki
+data_model: [works, episodes, sources, batches, notes, anki_cards]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 255, loc: 55610, tokens: 696289}
+requires: [rust 1, node 22, apt fonts-noto-cjk, apt libayatana-appindicator3-dev, apt libgtk-3-dev liblzma-dev, apt librsvg2-dev libssl-dev, apt libwebkit2gtk-4.1-dev libxdo-dev, apt patchelf pkg-config]
+setup: [npx --yes pnpm@10 --dir src-tauri/ui install --frozen-lockfile, cargo fetch --locked]
+build: npm --prefix src-tauri/ui run build && cargo build --release -p yomine-tauri --features tauri/custom-protocol
+run: cargo run --release -p yomine-tauri --features tauri/custom-protocol
+test: npm --prefix src-tauri/ui test
+port: null
+open: null
+env_required: [WEBKIT_DISABLE_DMABUF_RENDERER]
+config_files: []
+structure:
+  - {path: src/segmentation, role: Japanese tokenizing and term rules}
+  - {path: src/anki, role: 'AnkiConnect and Tsunagi clients, known-word state'}
+  - {path: src/persistence, role: 'SQLite history, settings files and profiles'}
+  - {path: src/media, role: ffmpeg clips and subtitle extraction}
+  - {path: src-tauri/src, role: Tauri commands and background tasks}
+  - {path: src-tauri/ui/src, role: Svelte interface}
+  - {path: assets, role: 'Dictionary data, JLPT word list and fonts'}
+  - {path: tests, role: Segmentation fixtures and app tests}
+customize:
+  - {what: 'App name, window, update URL and signing key', where: src-tauri/tauri.conf.json}
+  - {what: Main screen layout and texts, where: src-tauri/ui/src/routes/+page.svelte}
+  - {what: Color themes, where: src-tauri/ui/src/lib/themes}
+  - {what: Default settings, where: src/core/settings.rs}
+  - {what: Word splitting and merging rules, where: src/segmentation/word_rules.rs}
+  - {what: Input file parsing, where: src/parser.rs}
+  - {what: Note type field mappings, where: src/anki/known_note_types.rs}
+  - {what: Database schema and migrations, where: src/persistence/db/mod.rs}
+known_issues: ['Cards need Anki with Tsunagi or AnkiConnect, plus Yomitan with yomitan-api', First run downloads language tools and a dictionary, Source builds need your own TMDB key for show matching, Bundled data and research/lexical/build.py have separate licenses]
+source: https://github.com/mcgrizzz/Yomine
+commit: "2e20db5fefed56476946cc2de5629fb226daba66"
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE-MIT, sha256: "116f5aa90c69ded747e39d0c152c3962f8d7b191794625d53b88aea0d37faa09"}
+  - {path: LICENSE-APACHE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: Copyright (c) 2025 mcgrizzz
+stars: 70
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

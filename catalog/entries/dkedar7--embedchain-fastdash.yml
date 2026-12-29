@@ -1,0 +1,69 @@
+schema_version: 1
+id: dkedar7--embedchain-fastdash
+name: Chat with your knowledge base
+description: Chat app that answers questions from web pages, PDFs, videos or text you add.
+category: chatbot-rag
+keywords: [chatbot, ask my documents, pdf q&a, research, youtube]
+stack: [python, fast-dash, langgraph, langchain]
+app_type: web
+features:
+  - text: Chat page for adding sources and asking questions
+    evidence: [app.py]
+  - text: Loads a web page, .pdf link or YouTube transcript from a URL
+    evidence: [rag/knowledge.py]
+  - text: Stores pasted text as a source
+    evidence: [rag/knowledge.py]
+  - text: Agent is prompted to answer from retrieved passages with numbered citations
+    evidence: [rag/graph.py]
+  - text: Separate in-memory knowledge base per chat thread
+    evidence: [rag/knowledge.py, rag/tools.py]
+  - text: Embeds text locally, with no embeddings API key
+    evidence: [rag/knowledge.py]
+not_included: [Reading uploaded local files, Saving sources across restarts, User accounts, Listing or removing sources, Loading Word or other Office documents]
+good_for: A small demo or personal tool for asking questions about a few online sources or notes.
+not_for: Public or multi-user production use, or large document collections that must persist.
+data_model: [Document]
+auth: [none]
+external_services: [OpenRouter]
+backing_services: []
+ui_languages: [en]
+size: {files: 9, loc: 334, tokens: 5824}
+requires: [python 3.12]
+setup: [pip install --user uv, python -m uv sync --frozen]
+build: null
+run: ".venv/bin/python -m app"
+test: null
+port: 8080
+open: /
+env_required: [OPENROUTER_API_KEY]
+config_files: []
+structure:
+  - {path: app.py, role: 'Entry point: Fast Dash chat app and WSGI server'}
+  - {path: rag/graph.py, role: 'ReAct agent, system prompt and OpenRouter model'}
+  - {path: rag/tools.py, role: add_source and search_knowledge agent tools}
+  - {path: rag/knowledge.py, role: 'Source loading, chunking, vector stores, retrieval'}
+  - {path: rag/config.py, role: 'Model names, chunk sizes and retrieval count'}
+  - {path: tests, role: Tests for the knowledge layer and agent}
+  - {path: Dockerfile, role: Production image running gunicorn with one worker}
+  - {path: fly.toml, role: Fly.io deployment settings}
+customize:
+  - {what: 'Title, subheader, accent color and chat placeholder', where: app.py}
+  - {what: System prompt and answering rules, where: rag/graph.py}
+  - {what: 'Default models, chunk size and passages retrieved', where: rag/config.py}
+  - {what: Supported source types and loaders, where: rag/knowledge.py}
+  - {what: Replace the in-memory vector store with a database, where: rag/knowledge.py}
+  - {what: Tool descriptions and reply messages, where: rag/tools.py}
+known_issues: ['No sign-in: anyone who reaches the app can spend the server''s OpenRouter key', 'Source URLs are fetched without address checks, so users can reach internal hosts', Knowledge bases are lost on restart and are never evicted from memory, 'Needs internet: page assets come from CDNs and the embedding model is downloaded', A PDF link is recognized only if its path ends in .pdf, "4 dependency packages have critical vulnerabilities"]
+source: https://github.com/dkedar7/embedchain-fastdash
+commit: "2688e9fea0fe2ffd3c2100cac565c5fb4a29bff7"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: bf8523a8bd0869c6cdf530ccd36a1239298239a305c176c92f2fbc53ad9aab73}
+copyright: Copyright (c) 2023 Kedar Dabhadkar
+stars: 67
+last_upstream_commit: "2026-07-05"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 9, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

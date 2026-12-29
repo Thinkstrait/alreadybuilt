@@ -1,0 +1,79 @@
+schema_version: 1
+id: devaccuracy--ledgerforge
+name: LedgerForge
+description: Ledger API where AI agents move money within spending limits and human approval.
+category: accounting
+keywords: [ledger, bookkeeping, wallet, payouts, spending limits, approvals, marketplace, audit trail, billing]
+stack: [go, postgresql]
+app_type: api
+features:
+  - text: Double-entry accounts with balance floors
+    evidence: [internal/ledger/accounts.go]
+  - text: Holds, capture, reversal, scheduled transfers
+    evidence: [internal/ledger/settle.go, internal/ledger/reverse.go, internal/ledger/due.go]
+  - text: Per-agent spending limits and account allowlists
+    evidence: [internal/policy/evaluate.go]
+  - text: Payments above a threshold wait for approval
+    evidence: [internal/policy/approvals.go]
+  - text: Agent delegation, freeze, revoke and API keys
+    evidence: [internal/policy/principals.go, internal/policy/keys.go]
+  - text: Hash-chained audit log and offline receipts
+    evidence: [internal/audit/seal.go, internal/proof/receipt.go]
+  - text: Signed webhooks with retries
+    evidence: [internal/webhook/deliver.go]
+  - text: MCP tools for AI agents
+    evidence: [internal/mcp/tools.go]
+not_included: [Web interface or dashboard, Bank or card payments, Currency conversion, Reconciliation, Financial statement reports]
+good_for: Backends for wallets or payouts where AI agents pay
+not_for: Accountants wanting browser bookkeeping
+data_model: [Workspace, Ledger, Asset, Account, Transfer, Entry, Principal, APIKey, Policy, Approval, Event, Checkpoint]
+auth: [api-key]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 142, loc: 32916, tokens: 509496}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o bin/ledgerforge ./cmd/ledgerforge
+run: "./bin/ledgerforge serve"
+test: null
+port: 8420
+open: /healthz
+env_required: [LF_DATABASE_URL, LF_SIGNING_KEY, LF_TEST_DATABASE_URL]
+config_files: []
+structure:
+  - {path: cmd/ledgerforge, role: 'Command line, server startup, workers and demo'}
+  - {path: internal/domain, role: 'Shared types, errors and service interfaces'}
+  - {path: internal/ledger, role: 'Accounts, transfers, holds and reversals'}
+  - {path: internal/policy, role: 'Principals, keys, policies and approvals'}
+  - {path: internal/audit, role: Event sealing and verification}
+  - {path: internal/httpapi, role: 'HTTP routes, authentication and metrics'}
+  - {path: internal/mcp, role: MCP server for agents}
+  - {path: internal/store, role: PostgreSQL access and migrations}
+  - {path: internal/webhook, role: Webhook endpoints and delivery}
+  - {path: api/openapi.yaml, role: HTTP API description}
+  - {path: sdk, role: Client libraries}
+customize:
+  - {what: Environment settings and defaults, where: cmd/ledgerforge/config.go}
+  - {what: Spending policy rules, where: internal/policy/evaluate.go}
+  - {what: API endpoints, where: internal/httpapi/routes.go}
+  - {what: Permission scopes, where: internal/domain/ports.go}
+  - {what: Database schema, where: internal/store/migrations/0001_init.sql}
+  - {what: Tools offered to AI agents, where: internal/mcp/tools.go}
+  - {what: Fictional travel company created by the demo command, where: cmd/ledgerforge/demo.go}
+  - {what: Published port and container environment variables, where: compose.yaml}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', LF_SIGNING_KEY is a base64 32-byte Ed25519 seed]
+source: https://github.com/devaccuracy/ledgerforge
+commit: "8dbcf6e25dd23342383b506ad5a8df6611eabf53"
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "74fb1cf7015d3fcc250a6fa6038d1479d3b6a233fb03ad6275f3050134af0b8c"}
+  - {path: NOTICE, sha256: "08a0b85c9af871cf3939781b029d40a18d695bd21eb5da2897a2140036fb13ff"}
+copyright: Copyright 2026 LedgerForge Contributors
+stars: 41
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

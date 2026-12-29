@@ -1,0 +1,118 @@
+{
+ "category": "asset-management",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "nextweb4--phone-record-manager",
+  "backing_services": [],
+  "size": {
+   "files": 55,
+   "loc": 9129,
+   "tokens": 135466
+  },
+  "requires": [
+   "python 3.12",
+   "apt fonts-noto-cjk libdbus-1-3 libegl1",
+   "apt libfontconfig1 libgl1 libglib2.0-0",
+   "apt libice6 libsm6 libx11-xcb1",
+   "apt libxcb-cursor0 libxcb-icccm4",
+   "apt libxcb-image0 libxcb-keysyms1",
+   "apt libxcb-randr0 libxcb-render-util0",
+   "apt libxcb-shape0 libxcb-xinerama0"
+  ],
+  "setup": [
+   "python -m pip install PySide6_Essentials==6.11.1 cryptography==49.0.0"
+  ],
+  "build": null,
+  "run": "python -m phone_record_manager",
+  "test": "python -m unittest discover -s tests",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/NextWeb4/phone-record-manager",
+  "commit": "8c4ebf197660b3577a8f42de1b4f957c5395947e",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1d3f1f49317645423e992c3741b40c76054e8dc8a7ae97743ab1a92f4e3d2626"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 HaoXiang Huang",
+  "stars": 153,
+  "last_upstream_commit": "2026-07-30",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "README.md is under LGPL-3.0-only"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete local PySide6 and SQLite desktop app; although released for Windows, its Python source and Qt dependencies should also run on Linux.",
+  "category": "asset-management",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "libgl1",
+   "libegl1",
+   "libglib2.0-0",
+   "libfontconfig1",
+   "libdbus-1-3",
+   "libxkbcommon0",
+   "libxkbcommon-x11-0",
+   "libx11-xcb1",
+   "libsm6",
+   "libice6",
+   "libxcb-cursor0",
+   "libxcb-icccm4",
+   "libxcb-image0",
+   "libxcb-keysyms1",
+   "libxcb-randr0",
+   "libxcb-render-util0",
+   "libxcb-shape0",
+   "libxcb-xinerama0",
+   "libxcb-xkb1",
+   "fonts-noto-cjk"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "python -m pip install PySide6_Essentials==6.11.1 cryptography==49.0.0"
+  ],
+  "build": null,
+  "run": "python -m phone_record_manager",
+  "test": "python -m unittest discover -s tests",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"设置主密码 — 手机号记录管理器\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 29252,
+  "output": 2835,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08685
+ }
+}

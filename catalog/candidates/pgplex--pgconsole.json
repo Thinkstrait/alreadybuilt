@@ -1,0 +1,102 @@
+{
+ "category": "database-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "pgplex--pgconsole",
+  "backing_services": [],
+  "size": {
+   "files": 474,
+   "loc": 53900,
+   "tokens": 730118
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx -y pnpm@10 install --frozen-lockfile",
+   "npx -y pnpm@10 exec buf generate proto --template '{\"version\":\"v1\",\"plugins\":[{\"plugin\":\"es\",\"out\":\"src/gen\",\"opt\":\"target=ts\"},{\"plugin\":\"connect-es\",\"out\":\"src/gen\",\"opt\":\"target=ts\"}]}'",
+   "node scripts/fix-imports.mjs"
+  ],
+  "build": "node scripts/build-server.mjs && node_modules/.bin/vite build",
+  "run": "node dist/server.mjs",
+  "test": "node_modules/.bin/vitest run",
+  "port": 9876,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/pgplex/pgconsole",
+  "commit": "89053580544d8300abeb22f9091614762a1e402c",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 169,
+  "last_upstream_commit": "2026-12-20",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted Postgres web editor that starts with a built-in in-memory sample database when no configuration is given.",
+  "category": "database-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npx -y pnpm@10 install --frozen-lockfile",
+   "npx -y pnpm@10 exec buf generate proto --template '{\"version\":\"v1\",\"plugins\":[{\"plugin\":\"es\",\"out\":\"src/gen\",\"opt\":\"target=ts\"},{\"plugin\":\"connect-es\",\"out\":\"src/gen\",\"opt\":\"target=ts\"}]}'",
+   "node scripts/fix-imports.mjs"
+  ],
+  "build": "node scripts/build-server.mjs && node_modules/.bin/vite build",
+  "run": "node dist/server.mjs",
+  "test": "node_modules/.bin/vitest run",
+  "example": null,
+  "port": 9876,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:9876",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:9876/?connectionId=demo&schema=public&table=departments",
+  "title": "pgconsole",
+  "elements": 93
+ },
+ "page_text": "Demo mode\nConnect your database using --config\nDemo Database\npostgres@127.0.0.1:39669/postgres\npublic\nTables\n3\ndepartments\nemployees\nprojects\nViews\n1\nemployee_directory\nMaterialized views\n1\ndepartment_stats\nFunctions\n1\nget_employees_by_department\nProcedures\n1\ngive_department_raise\nv2.0.1\nG\ndepartments\nOpen SQL\npublic.departments\nTable\nImport data\nExport data\nNew query\nOwner\npostgres\nRows (est.)\n—\nTotal size\n24.0 KB\nTable size\n8.0 KB\nIndex size\n16.0 KB\nEncoding\nUTF8\nCollation\nC\nEntity diagram\ndepartments\nPK\nint4\nid\nvarchar\nname\nvarchar\nlocation\ntimestamp\ncreated_at\nemployees\nFK\n_\ndepartment_id\nprojects\nFK\n_\ndepartment_id\n\"employees_department_id_fkey\"\n\"projects_department_id_fkey\"\nColumns\nIndexes\nConstraints\nTriggers\nPolicies\nGrants\nName\tType\tNullable\nid\tint4\tNo\nname\tvarchar\tNo\nlocation\tvarchar\tYes\ncreated_at\ttimestamp\tYes\nContext\nChat\ndepartments\npublic\nid\nint4*\nname\nvarchar*\nlocation\nvarchar\ncreated_at\ntimestamp",
+ "attempts": 3,
+ "usage": {
+  "input": 71542,
+  "output": 5444,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.19752
+ }
+}

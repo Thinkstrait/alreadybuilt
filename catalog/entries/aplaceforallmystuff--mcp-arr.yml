@@ -1,0 +1,75 @@
+schema_version: 1
+id: aplaceforallmystuff--mcp-arr
+name: mcp-arr
+description: MCP server that lets AI assistants manage Sonarr, Radarr, Lidarr and Prowlarr.
+category: media-library
+keywords: [movies, tv shows, music, downloads, media server, ai assistant, home theater]
+stack: [typescript, nodejs, mcp-sdk]
+app_type: other
+features:
+  - text: List and look up Sonarr series and Radarr movies
+    evidence: [src/index.ts]
+  - text: Add series, movies and artists; start download searches
+    evidence: [src/arr-client.ts]
+  - text: Show download queues and upcoming release calendars
+    evidence: [src/index.ts]
+  - text: Inspect and grab Sonarr or Radarr releases with confirmation
+    evidence: [src/arr-client.ts]
+  - text: Manually import completed downloads into Radarr
+    evidence: [src/arr-client.ts]
+  - text: Search, test and report on Prowlarr indexers
+    evidence: [src/arr-client.ts]
+  - text: Report quality profiles, naming, storage and health
+    evidence: [src/index.ts]
+  - text: Fetch TRaSH Guides quality profiles, custom formats and naming for Sonarr and Radarr
+    evidence: [src/trash-client.ts]
+  - text: Read-only mode that hides and refuses state-changing tools
+    evidence: [src/index.ts]
+not_included: [Web or graphical interface, Sign-in for HTTP clients, 'Deleting series, movies or artists', Editing quality profiles, Manual import for Sonarr or Lidarr, Readarr or Bazarr support]
+good_for: Using an AI assistant to manage self-hosted Sonarr, Radarr, Lidarr or Prowlarr servers.
+not_for: People wanting a media player or an app with its own screens.
+data_model: []
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 19, loc: 5677, tokens: 81222}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: node dist/index.js
+test: npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/index.ts, role: 'Tool definitions, handlers, stdio and HTTP transports'}
+  - {path: src/arr-client.ts, role: 'API clients for Sonarr, Radarr, Lidarr and Prowlarr'}
+  - {path: src/trash-client.ts, role: Fetches and caches TRaSH Guides data}
+  - {path: src/security.ts, role: 'Argument checks, URL validation and key redaction'}
+  - {path: test, role: 'Node tests, including a mock service helper'}
+  - {path: tools.json, role: Static list of tool definitions}
+  - {path: server.json, role: MCP registry manifest}
+  - {path: Dockerfile, role: Container build}
+customize:
+  - {what: Add or change tools and their handlers, where: src/index.ts}
+  - {what: Service API calls and new services' clients, where: src/arr-client.ts}
+  - {what: Which release rejections can be overridden, where: src/arr-client.ts}
+  - {what: 'TRaSH data source, cache time and format categories', where: src/trash-client.ts}
+  - {what: Argument validation and secret redaction, where: src/security.ts}
+  - {what: 'Package name, version and command name', where: package.json}
+known_issues: [HTTP mode does not authenticate clients; anyone who can reach it can use the tools., TRaSH Guides tools need internet access to GitHub., "1 package has a critical vulnerability."]
+source: https://github.com/aplaceforallmystuff/mcp-arr
+commit: "00900a102207452d408c316bc0fd13afb2288dfc"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b616db1573fedf520da2d4116321d29e12d5781719b9666c6149ad9b00f9d91e}
+copyright: Copyright (c) 2025-2026 Jim Christian
+stars: 263
+last_upstream_commit: "2026-11-15"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,104 @@
+{
+ "category": "whiteboard-diagrams",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "devjaw--rishah",
+  "backing_services": [],
+  "size": {
+   "files": 39,
+   "loc": 2245,
+   "tokens": 30478
+  },
+  "requires": [
+   "rust 1",
+   "node 22",
+   "apt build-essential",
+   "apt libayatana-appindicator3-dev",
+   "apt librsvg2-dev libssl-dev",
+   "apt libwebkit2gtk-4.1-dev libxdo-dev",
+   "apt pkg-config"
+  ],
+  "setup": [
+   "npm install --legacy-peer-deps",
+   "cargo fetch --manifest-path src-tauri/Cargo.toml"
+  ],
+  "build": "cargo build --manifest-path src-tauri/Cargo.toml",
+  "run": "npm run tauri dev -- --no-watch",
+  "test": "npx vitest run",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/devjaw/Rishah",
+  "commit": "5efc44b8beda3303900e84047849ffcf8784bdc8",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+   }
+  ],
+  "copyright": null,
+  "stars": 35,
+  "last_upstream_commit": "2026-07-11",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Rishah is a complete Tauri desktop whiteboard application that works offline and can be built on Linux with WebKitGTK.",
+  "category": "whiteboard-diagrams",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "rust:1-bookworm",
+  "packages": [
+   "libwebkit2gtk-4.1-dev",
+   "libayatana-appindicator3-dev",
+   "librsvg2-dev",
+   "libxdo-dev",
+   "libssl-dev",
+   "build-essential",
+   "pkg-config"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm install --legacy-peer-deps",
+   "cargo fetch --manifest-path src-tauri/Cargo.toml"
+  ],
+  "build": "cargo build --manifest-path src-tauri/Cargo.toml",
+  "run": "npm run tauri dev -- --no-watch",
+  "test": "npx vitest run",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"Rishah - Untitled\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 28731,
+  "output": 4291,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10037
+ }
+}

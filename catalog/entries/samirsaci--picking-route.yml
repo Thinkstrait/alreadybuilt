@@ -1,0 +1,67 @@
+schema_version: 1
+id: samirsaci--picking-route
+name: Picking Route Optimisation
+description: Simulates warehouse picker walking distance under order batching methods.
+category: analytics-dashboard
+keywords: [warehouse, order picking, wave picking, logistics, fulfilment]
+stack: [python, streamlit, pandas, scipy]
+app_type: web
+features:
+  - text: Calculates total walking distance for each wave size in a chosen range
+    evidence: [utils/batch/simulation_batch.py]
+  - text: Builds routes from a depot by nearest next location on a 2D aisle layout
+    evidence: [utils/routing/routes.py, utils/routing/distances.py]
+  - text: Compares no clustering, single-line order clustering and added multi-line centroid clustering
+    evidence: [utils/cluster/simulation_cluster.py, utils/cluster/mapping_cluster.py]
+  - text: Sliders set the number of order lines and the range of orders per wave
+    evidence: [app.py]
+  - text: Shows bar charts, results tables, best wave size and distance saved
+    evidence: [app.py, utils/results/plot.py]
+not_included: [Order file upload in the interface, Drawing of routes or a warehouse map, Warehouse layout settings in the interface, Optimal route solver, Warehouse management system connection]
+good_for: Logistics engineers studying how order batching affects picker walking distance
+not_for: Issuing live pick lists to warehouse staff
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 10, loc: 639, tokens: 11681}
+requires: [python 3.12]
+setup: [pip install uv, python -m uv sync --frozen, mkdir -p static/out]
+build: null
+run: ".venv/bin/streamlit run app.py --server.headless true --server.port 8501"
+test: null
+port: 8501
+open: /
+env_required: [STREAMLIT_BROWSER_GATHER_USAGE_STATS]
+config_files: []
+structure:
+  - {path: app.py, role: 'Page, sidebar, layout constants and cached simulation calls'}
+  - {path: utils/batch, role: Wave assignment and wave size simulation}
+  - {path: utils/cluster, role: Location clustering and three-method comparison}
+  - {path: utils/routing, role: 'Distance formula, centroids and route building'}
+  - {path: utils/process/processing.py, role: Splits single-line and multi-line orders}
+  - {path: utils/results/plot.py, role: Plotly charts}
+  - {path: static/in/df_lines.csv, role: Input order lines}
+  - {path: Dockerfile, role: Container image}
+customize:
+  - {what: 'Order data: DATE, OrderNumber, SKU, PCS, Coord "[x, y]"', where: static/in/df_lines.csv}
+  - {what: 'Page title, texts and author credit', where: app.py}
+  - {what: Aisle ends for clustering and walking distance formula, where: utils/routing/distances.py}
+  - {what: Wave assignment for the wave size simulation, where: utils/batch/mapping_batch.py}
+  - {what: Wave assignment and clustering for the method comparison, where: utils/cluster/clustering.py}
+  - {what: Chart colours and labels, where: utils/results/plot.py}
+known_issues: ['Multi-line orders can be split line by line into separate waves, which skews distances', The method comparison leaves out the N_MAX wave size, Setting N_MIN to 19 or 20 breaks the N_MAX slider, 'A data file under 2,000 lines breaks the scope slider', 'Clustering hard-codes aisle ends 5.5 and 50, ignoring the values in app.py', 'Locked certifi, gitpython and pillow versions have critical vulnerabilities']
+source: https://github.com/samirsaci/picking-route
+commit: d6fffd21edd4ad948c05fd6a80e43783a8b575af
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a78a80fbdcbb6ad5e7ddb7ebdc70129e63693f3381200a3249a5e69c16681d02}
+copyright: Copyright (c) 2021 Samir Saci
+stars: 159
+last_upstream_commit: "2026-09-24"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 8, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

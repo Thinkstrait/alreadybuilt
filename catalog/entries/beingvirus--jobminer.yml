@@ -1,0 +1,63 @@
+schema_version: 1
+id: beingvirus--jobminer
+name: JobMiner
+description: Command-line tool that scrapes job listings from careers sites into JSON or CSV files.
+category: job-board
+keywords: [job scraper, job search, vacancies, careers, recruiting, hiring, job market]
+stack: [python, selenium, beautifulsoup, click, sqlalchemy]
+app_type: cli
+features:
+  - text: Runs a chosen scraper from the command line and saves JSON or CSV
+    evidence: [jobminer_cli.py, base_scraper.py]
+  - text: Has scrapers for Amazon, Infosys, RemoteOK, Tata Steel and other careers sites
+    evidence: [scrapers/amazon/amazon_scraper.py, scrapers/infosys/infosys.py]
+  - text: Counts top companies, locations and job types in a saved file
+    evidence: [jobminer_cli.py]
+  - text: Generates a skeleton for a new scraper
+    evidence: [jobminer_cli.py]
+not_included: [Web or graphical interface, Scheduled or recurring runs, New-job alerts or notifications, 'Scrapers for LinkedIn, Indeed or Glassdoor', Applying to jobs, Saving to a database from the command line]
+good_for: Developers who want a Python base for collecting job postings into files.
+not_for: People who want a ready job board or reliable job data without maintaining scrapers.
+data_model: [JobListing, JobRecord]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 19, loc: 3182, tokens: 52358}
+requires: [python 3.11]
+setup: [pip install -r requirements.txt]
+build: null
+run: python jobminer_cli.py --help
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: jobminer_cli.py, role: 'Commands list-scrapers, scrape, analyze and init'}
+  - {path: base_scraper.py, role: 'JobListing model, BaseScraper class, JSON and CSV export'}
+  - {path: scrapers, role: One folder per job site}
+  - {path: database.py, role: 'SQLAlchemy job storage, not called by the CLI'}
+  - {path: config.py, role: Settings classes and JSON config file loading}
+  - {path: examples, role: Sample scripts for using the code from Python}
+  - {path: requirements.txt, role: Python dependencies}
+customize:
+  - {what: Add or fix a job site scraper, where: scrapers}
+  - {what: 'Commands, options and file analysis', where: jobminer_cli.py}
+  - {what: Request headers and output file writing, where: base_scraper.py}
+  - {what: Default database URL and settings, where: config.py}
+  - {what: Tata Steel portal address and token, where: scrapers/tatasteel/tatasteel.py}
+known_issues: ['config.py fails on import (undefined null), so database.py cannot be used', get_job_stats in database.py calls label on a number and fails, The CLI cannot run the microsoft and freshworks scrapers (mismatched arguments), 'Reliance, Tata Steel and Tech Mahindra scrapers ignore search term and location', The demo-company scraper returns made-up jobs, Several scrapers need Chrome; live scraping was not tested, Settings in .env.example are not applied, The Tata Steel portal token is hardcoded]
+source: https://github.com/beingvirus/JobMiner
+commit: ea1b70a15adedc674c77a86689f8db249e998e26
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fb54df6ef8b2865d9b43a9018d009a9a9480c03fe797c8b51b80afc166f9535c}
+copyright: Copyright (c) 2025 beingvirus
+stars: 20
+last_upstream_commit: "2025-11-10"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

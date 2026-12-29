@@ -1,0 +1,74 @@
+schema_version: 1
+id: greenscheduler--cats
+name: CATS
+description: Command line tool that picks a lower-carbon or cheaper start time for compute jobs using grid forecasts.
+category: cli-utility
+keywords: [carbon footprint, green computing, delay jobs, electricity price, cluster]
+stack: [python, requests, matplotlib]
+app_type: cli
+features:
+  - text: Finds the start time with the lowest forecast average for a job
+    evidence: [cats/forecast.py]
+  - text: Offers carbon, price, renewables or water data, by provider
+    evidence: [cats/providers/eu_wattnet.py, cats/providers/eu_energycharts.py]
+  - text: Submits the job to Slurm with sbatch at that time
+    evidence: [cats/schedulers.py]
+  - text: Caps the electricity price of the chosen slot
+    evidence: [cats/pricing.py]
+  - text: Limits the search by window and earliest or latest start
+    evidence: [cats/cli.py]
+  - text: Estimates job emissions from a hardware profile
+    evidence: [cats/carbonFootprint.py]
+  - text: Plots the forecast and plan
+    evidence: [cats/plotting.py]
+not_included: [Graphical or web interface, PBS or Kubernetes scheduling, Finish-by deadline (--end-window limits the start)]
+good_for: Researchers or cluster users in Great Britain or Europe delaying batch jobs
+not_for: Urgent jobs or sites outside Europe
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 38, loc: 5802, tokens: 93585}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e '.[test]'"]
+build: null
+run: ".venv/bin/cats --help"
+test: null
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: cats/cli.py, role: Command line options and main flow}
+  - {path: cats/providers, role: One class per forecast data source}
+  - {path: cats/forecast.py, role: Averages forecast over candidate time windows}
+  - {path: cats/pricing.py, role: Price lookup and price cap}
+  - {path: cats/schedulers.py, role: Calls at and sbatch}
+  - {path: cats/configure.py, role: Reads config file and arguments}
+  - {path: cats/output.py, role: Text and JSON results}
+  - {path: cats/cache.py, role: HTTP response cache and retries}
+  - {path: tests, role: pytest suite}
+  - {path: cluster, role: Docker Slurm cluster for testing}
+customize:
+  - {what: Default data provider and command options, where: cats/cli.py}
+  - {what: 'Hardware profiles and PUE, in a copy of the example', where: cats/config.toml}
+  - {what: How jobs are passed to at and sbatch, where: cats/schedulers.py}
+  - {what: Result wording and colours, where: cats/output.py}
+  - {what: Banner art and memory power per GB, where: cats/constants.py}
+  - {what: User-agent sent to the forecast APIs, where: cats/version.py}
+  - {what: Price zone and region mappings, where: cats/pricing.py}
+known_issues: [The at option runs the command at once and schedules only its output, "--footprint needs a PUE value, absent from the example config.toml", Needs internet access to the forecast APIs, wattnet.eu needs an account set in CATS_WATTNET_EMAIL and CATS_WATTNET_PASSWORD, "--command is split on spaces, so quoting is lost"]
+source: https://github.com/GreenScheduler/cats
+commit: f101732603395e44fc4d7f4c812dda98fa56a35f
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "99d84b1bdacdd2b6dfbc49fde9f8ea3ae62f2d567e587be74090a9c55a2bb287"}
+copyright: Copyright (c) 2023-2026 GreenScheduler
+stars: 82
+last_upstream_commit: "2026-11-26"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

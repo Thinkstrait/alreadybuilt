@@ -1,0 +1,74 @@
+schema_version: 1
+id: kikobeats--tom
+name: tom
+description: API and CLI for developers that receives Stripe webhooks and sends email, Slack and Telegram messages.
+category: developer-tool
+keywords: [notifications, payments, alerts, webhooks, transactional email, backoffice]
+stack: [javascript, nodejs, stripe, nodemailer]
+app_type: api
+features:
+  - text: Verifies Stripe webhook events and looks up the customer's email
+    evidence: [src/commands/payment/webhook.js]
+  - text: Sends SMTP email using templates from the config
+    evidence: [src/commands/notification/email.js]
+  - text: Posts Slack messages to a webhook URL given in the request
+    evidence: [src/commands/notification/slack.js]
+  - text: Sends Telegram messages to a chat ID
+    evidence: [src/commands/notification/telegram.js]
+  - text: Runs several commands in one call, in series or parallel
+    evidence: [src/commands/batch/series.js, src/commands/batch/parallel.js]
+  - text: Runs commands over HTTP POST or from the command line
+    evidence: [src/routes.js, bin/index.js]
+  - text: Calls custom listeners after a command succeeds
+    evidence: [src/interface/action.js, src/config/create.js]
+not_included: [Database or message history, Web admin interface, Checkout or subscription creation, Scheduled or queued sending]
+good_for: Developers who want a small self-run service for Stripe events and alerts
+not_for: People who want a dashboard, stored records or a ready checkout
+data_model: []
+auth: [api-key]
+external_services: [Stripe (optional), Slack (optional), Telegram (optional), Email transport such as SMTP (optional)]
+backing_services: []
+ui_languages: [en]
+size: {files: 38, loc: 2123, tokens: 20798}
+requires: [node 24]
+setup: [npm install --omit=dev]
+build: null
+run: node bin/index.js
+test: null
+port: 3000
+open: /ping
+env_required: []
+config_files:
+  - {path: tom.config.js, purpose: Minimal company configuration that tom loads at startup.}
+structure:
+  - {path: bin/index.js, role: 'Entry point: starts the server or runs one command'}
+  - {path: src/routes.js, role: 'HTTP router, CORS and API key check'}
+  - {path: src/index.js, role: Builds the commands and exports the module API}
+  - {path: src/commands, role: 'Payment, notification and batch commands'}
+  - {path: src/config, role: 'Config loading, environment variables, event emitter'}
+  - {path: src/interface, role: 'HTTP and CLI wrappers, retries and events'}
+  - {path: src/compile.js, role: Fills placeholders in message templates}
+  - {path: index.html, role: 'Documentation site page, not served by the API'}
+  - {path: test, role: 'Tests for commands, routes and templates'}
+customize:
+  - {what: Stripe event handling, where: src/commands/payment/webhook.js}
+  - {what: Email layout and sending rules, where: src/commands/notification/email.js}
+  - {what: Add or change notification channels, where: src/commands/notification}
+  - {what: 'API key rules, open paths and CORS', where: src/routes.js}
+  - {what: Config file names for company details and templates, where: src/config/load.js}
+  - {what: Environment variables for credentials, where: src/config/create.js}
+  - {what: Retry count and result logging, where: src/interface/action.js}
+known_issues: ['Without TOM_API_KEY, send endpoints are open to anyone', 'Slack posts include request headers, including x-api-key', Retries can resend messages when a batch.series step fails, Email callers can override sender and add attachments]
+source: https://github.com/Kikobeats/tom
+commit: "1d6469a1730e117d14df64e309cfa76d3ed7e2e1"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4c847310ca3d05412b90019e3184d172ec38dd4a907b542f4c75ae080cbcf23f"}
+copyright: Copyright © 2017 Kiko Beats <> (https://github.com/Kikobeats)
+stars: 156
+last_upstream_commit: "2026-12-15"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,73 @@
+schema_version: 1
+id: bryanrafaelbueno--synca
+name: Synca
+description: Desktop app for Linux and Windows that syncs chosen local folders with Google Drive.
+category: backup-sync
+keywords: [sync, backup, google drive, cloud storage, file sync, folder sync]
+stack: [go, tauri, react, typescript, rust]
+app_type: desktop
+features:
+  - text: Syncs local folders to same-named folders in Google Drive
+    evidence: [daemon/internal/sync/engine.go]
+  - text: Two-way, upload-only or download-only mode per folder
+    evidence: [daemon/internal/config/syncmode.go]
+  - text: Uploads local changes; checks Drive every 30 seconds
+    evidence: [daemon/internal/sync/engine.go]
+  - text: Folder ignore list
+    evidence: [daemon/internal/sync/ignore.go]
+  - text: System or manual HTTP/SOCKS proxy
+    evidence: [daemon/internal/auth/oauth.go]
+  - text: File list with sync status
+    evidence: [desktop/ui/components/FileList.tsx]
+  - text: Tray icon; closing the window hides it
+    evidence: [desktop/src-tauri/src/main.rs]
+not_included: [Other cloud providers, Multiple accounts, Shared drives, Google Docs/Sheets sync, Conflict strategy setting, Pause sync]
+good_for: Syncing a few folders with one Google Drive
+not_for: Irreplaceable files without backups
+data_model: [Config, FileEntry]
+auth: [oauth]
+external_services: [Google Drive API]
+backing_services: []
+ui_languages: [en, pt-BR]
+size: {files: 52, loc: 8910, tokens: 103770}
+requires: [rust 1.96, node 24, apt build-essential file golang-go, apt libayatana-appindicator3-dev, apt libgtk-3-dev librsvg2-dev libssl-dev, apt libwebkit2gtk-4.1-dev pkg-config]
+setup: [make daemon, cd desktop && npm ci]
+build: cd desktop && npm run tauri build -- --debug --no-bundle
+run: desktop/src-tauri/target/debug/synca
+test: cd daemon && go test ./...
+port: null
+open: null
+env_required: [CI, GOTOOLCHAIN, GOPROXY, GOSUMDB]
+config_files: []
+structure:
+  - {path: daemon/internal/sync/engine.go, role: 'Sync engine: upload, download, saved state'}
+  - {path: daemon/internal/drive/client.go, role: Google Drive API calls}
+  - {path: daemon/internal/auth, role: Google sign-in and Drive service setup}
+  - {path: daemon/internal/server/ws.go, role: Local WebSocket and HTTP control API}
+  - {path: daemon/internal/config, role: Settings file and sync modes}
+  - {path: daemon/cmd/synca/main.go, role: Daemon and command line entry point}
+  - {path: desktop/ui, role: React interface}
+  - {path: desktop/src-tauri/src/main.rs, role: 'Desktop shell: tray, dialogs, daemon start'}
+  - {path: Makefile, role: Build and release commands}
+customize:
+  - {what: 'App name, window and bundle settings', where: desktop/src-tauri/tauri.conf.json}
+  - {what: App icons, where: desktop/src-tauri/icons}
+  - {what: Interface texts and translations, where: desktop/ui/locales}
+  - {what: Colors and styles, where: desktop/ui/app.css}
+  - {what: 'Google client ID and secret, set in a .env copy', where: ".env.example"}
+  - {what: Conflict rule and Drive check interval, where: daemon/internal/sync/engine.go}
+  - {what: Default ignored folders and proxy settings, where: daemon/internal/config/config.go}
+known_issues: [Changed Drive files can overwrite local edits unchecked, Removing a synced folder trashes it on Drive (not if download-only), Sign out keeps the saved token, Drive deletions apply only to top-level files]
+source: https://github.com/bryanrafaelbueno/Synca
+commit: "75617e4e1c7ec581e1278773f13e547982f99df4"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f9689943c8793f5c70f725ff6cf7eb8ca8e03ee7d68fbf9e726c4467563688c7}
+copyright: Copyright (c) 2026 Bryan Rafael Bueno Ribeiro
+stars: 25
+last_upstream_commit: "2026-12-07"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

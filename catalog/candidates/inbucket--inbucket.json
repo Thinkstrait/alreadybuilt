@@ -1,0 +1,114 @@
+{
+ "category": "developer-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "inbucket--inbucket",
+  "backing_services": [],
+  "size": {
+   "files": 146,
+   "loc": 20743,
+   "tokens": 244207
+  },
+  "requires": [
+   "go 1.25",
+   "node 22"
+  ],
+  "setup": [
+   "go mod download",
+   "npx --yes yarn@1.22.22 --cwd ui install --frozen-lockfile",
+   "node elm-cache.js"
+  ],
+  "build": "npx --yes yarn@1.22.22 --cwd ui build && go build ./cmd/inbucket",
+  "run": "./inbucket",
+  "test": "go test ./...",
+  "port": 9000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "elm-cache.js",
+    "purpose": "Fills the Elm package cache from GitHub, so the web UI builds without access to package.elm-lang.org."
+   }
+  ],
+  "source": "https://github.com/inbucket/inbucket",
+  "commit": "7e3e9c8be0391a467b21048ea741f39b63943099",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "542446ad97bc2ce9c4417c5e85c0ef82a7123d8428a52deaec24483d737bddaa"
+   }
+  ],
+  "copyright": "Copyright (c) 2012 James Hillyerd, All Rights Reserved",
+  "stars": 2319,
+  "last_upstream_commit": "2026-12-12",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/form-data GHSA-fjxv-7rqg-78g4"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Inbucket is a complete email testing server with a web UI and no external services, and its Elm packages can be fetched from GitHub because package.elm-lang.org is not reachable.",
+  "category": "developer-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "elm-cache.js",
+    "purpose": "Fills the Elm package cache from GitHub, so the web UI builds without access to package.elm-lang.org.",
+    "content": "// Fetch the Elm packages listed in ui/elm.json from GitHub and write a matching\n// package registry, for machines that cannot reach package.elm-lang.org.\nconst fs = require('fs');\nconst os = require('os');\nconst path = require('path');\nconst { execFileSync } = require('child_process');\n\nconst elm = JSON.parse(fs.readFileSync('ui/elm.json', 'utf8'));\nconst elmHome = process.env.ELM_HOME || path.join(os.homedir(), '.elm');\nconst cache = path.join(elmHome, '0.19.1', 'packages');\n\nconst deps = {};\nfor (const group of [elm.dependencies, elm['test-dependencies']]) {\n  if (group) Object.assign(deps, group.direct, group.indirect);\n}\n\nfor (const [name, version] of Object.entries(deps)) {\n  const dir = path.join(cache, name, version);\n  if (fs.existsSync(path.join(dir, 'elm.json'))) continue;\n  execFileSync('git', ['clone', '--quiet', '--depth', '1', '--branch', version,\n    `https://github.com/${name}.git`, dir], { stdio: 'inherit' });\n}\n\n// Binary format of Elm 0.19.1 registry.dat, entries sorted by author and project.\nconst int64 = (n) => {\n  const b = Buffer.alloc(8);\n  b.writeBigInt64BE(BigInt(n));\n  return b;\n};\nconst str = (s) => Buffer.concat([Buffer.from([Buffer.byteLength(s)]), Buffer.from(s)]);\nconst compare = (a, b) => (a < b ? -1 : a > b ? 1 : 0);\nconst names = Object.keys(deps)\n  .map((name) => name.split('/'))\n  .sort((a, b) => compare(a[0], b[0]) || compare(a[1], b[1]));\n\nconst parts = [int64(names.length), int64(names.length)];\nfor (const [author, project] of names) {\n  const version = deps[`${author}/${project}`].split('.').map(Number);\n  parts.push(str(author), str(project), Buffer.from(version), int64(0));\n}\nfs.mkdirSync(cache, { recursive: true });\nfs.writeFileSync(path.join(cache, 'registry.dat'), Buffer.concat(parts));\nconsole.log(`Cached ${names.length} Elm packages in ${cache}`);\n"
+   }
+  ],
+  "setup": [
+   "go mod download",
+   "npx --yes yarn@1.22.22 --cwd ui install --frozen-lockfile",
+   "node elm-cache.js"
+  ],
+  "build": "npx --yes yarn@1.22.22 --cwd ui build && go build ./cmd/inbucket",
+  "run": "./inbucket",
+  "test": "go test ./...",
+  "example": null,
+  "port": 9000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:9000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:9000/",
+  "title": "Inbucket",
+  "elements": 7
+ },
+ "page_text": "@ inbucket\nMonitor\nStatus\nRecent Mailboxes\nWelcome to Inbucket\n\nInbucket is an email testing service; it will accept email for any email address and make it available to view without a password.\n\nTo view messages for a particular address, enter the username portion of the address into the box on the upper right and click View.\n\nThis message can be customized by editing ui/greeting.html. Set the INBUCKET_WEB_GREETINGFILE environment variable if you'd like to move the file outside of the Inbucket installation directory.\n\nInbucket is an open source project hosted on GitHub.",
+ "attempts": 3,
+ "usage": {
+  "input": 47423,
+  "output": 8328,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.17812
+ }
+}

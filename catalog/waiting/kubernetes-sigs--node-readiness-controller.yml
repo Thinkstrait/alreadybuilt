@@ -1,0 +1,74 @@
+schema_version: 1
+id: kubernetes-sigs--node-readiness-controller
+name: Node Readiness Controller
+description: Kubernetes controller that taints nodes until conditions are met, for cluster operators.
+category: developer-tool
+keywords: [node readiness, cluster ops, devops, health gate, gpu nodes]
+stack: [go, kubernetes]
+app_type: other
+features:
+  - text: Adds or removes node taints from node conditions, using allOf or anyOf rules
+    evidence: [internal/controller/nodereadinessrule_controller.go]
+  - text: Bootstrap-only or continuous enforcement
+    evidence: [internal/controller/node_controller.go]
+  - text: Dry run reports planned taint changes
+    evidence: [internal/controller/nodereadinessrule_controller.go]
+  - text: Optional webhook rejects conflicting rules
+    evidence: [internal/webhook/nodereadinessgaterule_webhook.go]
+  - text: Node daemon reports critical pod readiness as node conditions
+    evidence: [internal/daemon/daemon.go]
+  - text: Reporter turns an HTTP health check into a node condition
+    evidence: [cmd/readiness-condition-reporter/main.go]
+  - text: Optional per-node readiness evaluation records
+    evidence: [internal/controller/nodereadinessevaluation_controller.go]
+not_included: [Web interface of its own, Node repair or reboot, 'Editing a rule''s conditions, taint or node selector after creation']
+good_for: Holding pods off Kubernetes nodes until network, storage or security agents are ready.
+not_for: Users without a Kubernetes cluster, or wanting a graphical monitoring app.
+data_model: [NodeReadinessRule, NodeReadinessEvaluation]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 88, loc: 22462, tokens: 334803}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build ./...
+run: null
+test: go test ./cmd/... ./internal/metrics/...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/main.go, role: Controller entry point and command flags}
+  - {path: api/v1alpha1, role: Custom resource types and validation rules}
+  - {path: internal/controller, role: 'Rule, node and evaluation reconcile logic'}
+  - {path: internal/webhook, role: Rule validation webhook}
+  - {path: internal/daemon, role: Node daemon that reports pod readiness}
+  - {path: cmd/readiness-condition-reporter, role: HTTP health check reporter}
+  - {path: charts/node-readiness-controller, role: Helm chart}
+  - {path: config, role: Kustomize manifests and Grafana dashboard}
+  - {path: examples, role: Sample setups such as CNI and security agent}
+  - {path: test/e2e, role: End-to-end tests}
+customize:
+  - {what: Rule fields and validation (regenerate CRDs after), where: api/v1alpha1/nodereadinessrule_types.go}
+  - {what: Taint decision and dry-run logic, where: internal/controller/nodereadinessrule_controller.go}
+  - {what: Controller flags and defaults, where: cmd/main.go}
+  - {what: Daemon pod health verdict, where: internal/daemon/evaluator.go}
+  - {what: Helm install settings, where: charts/node-readiness-controller/values.yaml}
+  - {what: Controller metrics, where: internal/metrics/metrics.go}
+  - {what: Build and deploy targets, where: Makefile}
+known_issues: [Needs a Kubernetes cluster; the test only built the code, 'Node daemon needs Kubernetes 1.37+, or 1.36 with extra setup', Taint keys must start with readiness.k8s.io/]
+source: https://github.com/kubernetes-sigs/node-readiness-controller
+commit: ab269d1e891d5cc5244b73b6b24dd99ec5b10dcf
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1}
+copyright: null
+stars: 173
+last_upstream_commit: "2026-12-18"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

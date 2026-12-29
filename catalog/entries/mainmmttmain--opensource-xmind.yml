@@ -1,0 +1,76 @@
+schema_version: 1
+id: mainmmttmain--opensource-xmind
+name: Opensource Xmind
+description: Single-user mind map editor storing maps locally, in a browser or as an Electron desktop app.
+category: whiteboard-diagrams
+keywords: [mind map, mindmap, brainstorm, diagram, ideas]
+stack: [typescript, react, vite, electron]
+app_type: web
+features:
+  - text: Add child and sibling topics and delete branches
+    evidence: [src/model/editor.ts]
+  - text: Drag, resize and rename topics; wheel zoom
+    evidence: [src/components/Canvas.tsx]
+  - text: Link topics by their handles; click a line to remove it
+    evidence: [src/components/Canvas.tsx]
+  - text: Undo and redo
+    evidence: [src/model/editor.ts]
+  - text: Autosave maps in the browser; list, open, delete
+    evidence: [src/db.ts, src/App.tsx]
+  - text: Export a map as JSON, SVG or PNG
+    evidence: [src/model/export.ts]
+  - text: Import a JSON export with validation
+    evidence: [src/model/validate.ts]
+  - text: Four color themes for the open map
+    evidence: [src/components/MapEditor.tsx]
+not_included: ['Accounts, cloud sync or remote backup', Real-time collaboration, Opening .xmind files, Automatic layout of the whole map, Collapsing branches, 'Images, notes or per-topic styles', PDF export]
+good_for: One person sketching small idea maps without a server
+not_for: Teams sharing maps, or users who need .xmind files
+data_model: [MindMap, Topic, Link]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 23, loc: 2388, tokens: 27167}
+requires: [node 22]
+setup: [cp .env.example .env, npm ci]
+build: null
+run: npm run dev
+test: npm test
+port: 5173
+open: /
+env_required: [ELECTRON_SKIP_BINARY_DOWNLOAD]
+config_files: []
+structure:
+  - {path: src/App.tsx, role: 'Screen switching, create, import and delete maps'}
+  - {path: src/components/MapHome.tsx, role: Home screen with the map list}
+  - {path: src/components/MapEditor.tsx, role: 'Toolbar, shortcuts, autosave, export'}
+  - {path: src/components/Canvas.tsx, role: 'Topic and link drawing, drag, zoom'}
+  - {path: src/model/editor.ts, role: Editing reducer and undo history}
+  - {path: src/model/validate.ts, role: Checks loaded and imported maps}
+  - {path: src/model/export.ts, role: SVG and PNG generation}
+  - {path: src/db.ts, role: IndexedDB storage}
+  - {path: src/types.ts, role: Data types and file format}
+  - {path: main.js, role: Electron main process}
+customize:
+  - {what: 'App name: VITE_APP_NAME in .env copied from this file', where: ".env.example"}
+  - {what: On-screen styles and theme colors, where: src/index.css}
+  - {what: Theme colors of exported images, where: src/model/export.ts}
+  - {what: Size and count limits, where: src/model/constants.ts}
+  - {what: Sample map content, where: src/model/sample.ts}
+  - {what: Home screen texts, where: src/components/MapHome.tsx}
+  - {what: 'Desktop product name, app id and icon', where: package.json}
+known_issues: ['Loading drops the theme: new, reopened and imported maps show default', 'By the code, drag-pan and double-click add on empty canvas mostly fail: an inner layer takes the click', Each typed character is its own undo step, Electron window enables nodeIntegration and disables contextIsolation, VITE_BACKUP_URL only changes a notice; nothing is uploaded, On-screen links ignore the theme color]
+source: https://github.com/MAINMMTTMAIN/Opensource-Xmind
+commit: "45da14dcc171693cfdfcaf99b44ea70c46a37f24"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6e540fbedcdcf8ee3f33c983ad635c6fb768ec51639bc948979ecbe1cd0ef072"}
+copyright: Copyright (c) 2026 MohammadMahdi TorkTatari
+stars: 22
+last_upstream_commit: "2026-08-21"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

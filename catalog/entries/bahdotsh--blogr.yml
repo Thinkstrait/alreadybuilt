@@ -1,0 +1,79 @@
+schema_version: 1
+id: bahdotsh--blogr
+name: Blogr
+description: Command-line generator that builds a blog or personal site from Markdown and deploys it to GitHub Pages.
+category: blog-cms
+keywords: [blog, website, portfolio, writing, publishing, newsletter, personal site, subscribers]
+stack: [rust, tera, axum, sqlite]
+app_type: cli
+features:
+  - text: Builds blog pages and RSS and Atom feeds from Markdown
+    evidence: [blogr-cli/src/generator/site.rs]
+  - text: Post management with drafts and tags
+    evidence: [blogr-cli/src/content.rs]
+  - text: Terminal editor with preview
+    evidence: [blogr-cli/src/tui/editor.rs]
+  - text: Eight blog and personal themes
+    evidence: [blogr-themes/src/lib.rs]
+  - text: In-browser post search
+    evidence: [blogr-cli/src/generator/search_index.rs]
+  - text: Preview server with live reload
+    evidence: [blogr-cli/src/commands/serve.rs]
+  - text: Deploys to GitHub Pages
+    evidence: [blogr-cli/src/commands/deploy.rs]
+  - text: Newsletter sending over SMTP
+    evidence: [blogr-cli/src/newsletter/sender.rs]
+  - text: IMAP signup collection and approval
+    evidence: [blogr-cli/src/newsletter/fetcher.rs, blogr-cli/src/newsletter/ui/approval.rs]
+  - text: HTTP API for newsletter subscribers
+    evidence: [blogr-cli/src/newsletter/api.rs]
+not_included: [Browser-based editor, Comments, Sitemap and robots.txt, 'Social preview images (og:image)']
+good_for: Developers publishing a Markdown blog or portfolio on GitHub Pages
+not_for: Writers who want to edit posts in a web browser
+data_model: [Post, Subscriber]
+auth: [api-key]
+external_services: [GitHub (for deploy), Mailbox (for newsletter)]
+backing_services: []
+ui_languages: [en]
+size: {files: 104, loc: 31007, tokens: 412778}
+requires: [rust 1]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked
+run: target/release/blogr --help
+test: cargo test --release --locked
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: blogr-cli/src/main.rs, role: Command and option definitions}
+  - {path: blogr-cli/src/commands, role: Handlers for the CLI commands}
+  - {path: blogr-cli/src/generator, role: 'Site build, Markdown rendering and search index'}
+  - {path: blogr-cli/src/content.rs, role: Post model and loading}
+  - {path: blogr-cli/src/config.rs, role: Settings read from blogr.toml}
+  - {path: blogr-cli/src/newsletter, role: 'Subscribers, sending, API and plugins'}
+  - {path: blogr-cli/src/tui, role: Terminal post editor and config editor}
+  - {path: blogr-themes/src, role: Themes with HTML templates and CSS}
+  - {path: examples/sample-blog, role: Sample blog project}
+customize:
+  - {what: Default site settings, where: blogr-cli/src/config.rs}
+  - {what: Default blog theme look, where: blogr-themes/src/minimal_retro}
+  - {what: Register a new theme, where: blogr-themes/src/lib.rs}
+  - {what: Starter content for new projects, where: blogr-cli/templates}
+  - {what: 'Subscribe form, feeds and page generation', where: blogr-cli/src/generator/site.rs}
+  - {what: Newsletter email layout, where: blogr-cli/src/templates/email/base.html}
+  - {what: Deployment target and steps, where: blogr-cli/src/commands/deploy.rs}
+known_issues: [The lettre package has a critical vulnerability, Site signup form only opens the visitor's email app, 'Atom dates use +0000, not valid RFC 3339']
+source: https://github.com/bahdotsh/blogr
+commit: "46bf0f9faa1214dcd60ced372ea4c6666dba8110"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e635a29d3556c9b030c44f42c52aee20aa6d22c0e448003baef320e9dc2e1764}
+copyright: Copyright (c) 2025 Gokul
+stars: 344
+last_upstream_commit: "2026-04-03"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

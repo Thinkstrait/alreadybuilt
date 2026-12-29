@@ -1,0 +1,111 @@
+{
+ "category": "backup-sync",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "ngosang--restic-exporter",
+  "backing_services": [],
+  "size": {
+   "files": 3,
+   "loc": 1473,
+   "tokens": 23688
+  },
+  "requires": [
+   "python 3.13",
+   "apt restic"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install --no-user . pytest==9.2.0 pytest-mock==3.17.0",
+   "restic init",
+   "restic backup exporter"
+  ],
+  "build": null,
+  "run": ".venv/bin/python exporter/exporter.py",
+  "test": null,
+  "port": 8001,
+  "open": "/metrics",
+  "env_required": [
+   "RESTIC_REPOSITORY",
+   "RESTIC_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ngosang/restic-exporter",
+  "commit": "3551e0ac1ae5e979dc0e1c52388954aedde72e33",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "47797763cd6f64ab2a4b7d39df0ab11fb1a4046ee95de86347e8452c2a5a78c4"
+   }
+  ],
+  "copyright": "Copyright (c) 2022-2026 Diego Heras (ngosang)",
+  "stars": 166,
+  "last_upstream_commit": "2026-11-16",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Prometheus exporter for Restic that runs against a local repository with no external account.",
+  "category": "backup-sync",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.13-trixie",
+  "packages": [
+   "restic"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "RESTIC_REPOSITORY",
+    "value": "restic-repo"
+   },
+   {
+    "name": "RESTIC_PASSWORD",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install --no-user . pytest==9.2.0 pytest-mock==3.17.0",
+   "restic init",
+   "restic backup exporter"
+  ],
+  "build": null,
+  "run": ".venv/bin/python exporter/exporter.py",
+  "test": ".venv/bin/python -m pytest",
+  "example": null,
+  "port": 8001,
+  "open": "/metrics",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8001",
+  "status": 200,
+  "type": "text/plain; version=0.0.4; charset=utf-8"
+ },
+ "page_text": "# HELP python_gc_objects_collected_total Objects collected during gc\n# TYPE python_gc_objects_collected_total counter\npython_gc_objects_collected_total{generation=\"0\"} 332.0\npython_gc_objects_collected_total{generation=\"1\"} 29.0\npython_gc_objects_collected_total{generation=\"2\"} 0.0\n# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC\n# TYPE python_gc_objects_uncollectable_total counter\npython_gc_objects_uncollectable_total{generation=\"0\"} 0.0\npython_gc_objects_uncollectable_total{generation=\"1\"} 0.0\npython_gc_objects_uncollectable_total{generation=\"2\"} 0.0\n# HELP python_gc_collections_total Number of times this generation was collected\n# TYPE python_gc_collections_total counter\npython_gc_collections_total{generation=\"0\"} 15.0\npython_gc_collections_total{generation=\"1\"} 1.0\npython_gc_collections_total{generation=\"2\"} 0.0\n# HELP python_info Python platform information\n# TYPE python_info gauge\npython_info{implementation=\"CPython\",major=\"3\",minor=\"13\",patchlev",
+ "attempts": 2,
+ "usage": {
+  "input": 27195,
+  "output": 2234,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07673
+ }
+}

@@ -1,0 +1,75 @@
+schema_version: 1
+id: shelcia--crm
+name: Tiny CRM
+description: CRM for small teams to manage contacts, tickets, deals, tasks and emails.
+category: crm
+keywords: [customers, leads, sales pipeline, contacts, help desk, email campaigns]
+stack: [typescript, react, go, gin, mongodb, tailwindcss]
+app_type: web
+features:
+  - text: Contacts with notes, filters, CSV import/export
+    evidence: [backend/handlers/contacts.go]
+  - text: Support tickets with status and priority
+    evidence: [backend/handlers/tickets.go]
+  - text: Deal board by stage
+    evidence: [frontend/src/pages/admin/pipeline/index.tsx]
+  - text: Project boards with draggable columns and tasks
+    evidence: [frontend/src/pages/admin/projects/index.tsx]
+  - text: Scheduled emails to addresses or groups
+    evidence: [backend/scheduler/email_scheduler.go]
+  - text: Users with per-user permissions
+    evidence: [backend/handlers/users.go]
+  - text: Dashboard counts and recent records
+    evidence: [backend/handlers/dashboard.go]
+not_included: [Server-side permission checks, Ticket replies, Quotes or invoices]
+good_for: Self-hosted CRM base for a small team
+not_for: Several companies, or untrusted users
+data_model: [User, Company, Contact, Note, Deal, Ticket, Project, Column, Todo, EmailTemplate, EmailGroup]
+auth: [email-password]
+external_services: [SMTP email account]
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 197, loc: 14911, tokens: 186522}
+requires: [go 1.24, node 22]
+setup: [cd backend && go mod download, cd backend && go run ./cmd/seed, cd frontend && npm install]
+build: cd backend && go build -o server .
+run: (cd backend && ./server) & cd frontend && VITE_API_URL=/api npm run dev -- --port 5173
+test: null
+port: 5173
+open: /
+env_required: [DB_CONNECT, TOKEN_SECRET, CRYPTR_SECRET, EMAIL_ID, EMAIL_PWD, FRONTEND_LINK]
+config_files: []
+structure:
+  - {path: backend/main.go, role: API routes and server start}
+  - {path: backend/handlers, role: 'Request handlers, one file per resource'}
+  - {path: backend/models, role: MongoDB document types}
+  - {path: backend/middleware, role: Token check and rate limit}
+  - {path: backend/scheduler/email_scheduler.go, role: Sends due email templates each minute}
+  - {path: backend/cmd/seed/main.go, role: Demo data}
+  - {path: frontend/src/pages, role: Screens}
+  - {path: frontend/src/routes.tsx, role: Page routes and permission guards}
+  - {path: frontend/src/services, role: API client}
+  - {path: docker-compose.yml, role: Runs backend and frontend; MongoDB is separate}
+customize:
+  - {what: 'Backend lists of statuses, priorities, categories', where: backend/enums/enums.go}
+  - {what: Landing page text, where: frontend/src/pages/home}
+  - {what: Colors and theme, where: frontend/src/index.css}
+  - {what: Menu items, where: frontend/src/layout/admin/components/Topbar.tsx}
+  - {what: Account email texts, where: backend/templates}
+  - {what: Database name, where: backend/db/db.go}
+  - {what: 'Database, mail and secrets, set in a copy', where: backend/.env.example}
+  - {what: 'Production API address, now the author''s server', where: frontend/.env.production}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., CRM records are shared by all registered companies, Any signed-in user can edit or delete users; API returns their tokens, Seed logins use password admin123, x/crypto has critical vulnerabilities]
+source: https://github.com/shelcia/CRM
+commit: d81a242947939c2d34c3486db4d8be24ebefccae
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 92
+last_upstream_commit: "2026-04-01"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

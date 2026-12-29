@@ -1,0 +1,71 @@
+schema_version: 1
+id: hemanth0808--placement_portal_management
+name: Placement Portal Management
+description: College placement portal for students, an admin and a department head.
+category: school-management
+keywords: [placement cell, campus recruitment, college, cgpa, offer letter, eligibility]
+stack: [php, mysql]
+app_type: web
+features:
+  - text: Separate logins with password change for students, admin and HOD
+    evidence: [student_login.php, staff_login.php, hod_login.php]
+  - text: Admin adds or updates CGPA and backlogs from CSV files
+    evidence: [insertdata.php, updatedata.php]
+  - text: Admin and HOD list students by CGPA and backlog limits
+    evidence: [student_details.php, hodcompanylist.php]
+  - text: Admin downloads the eligible list as CSV
+    evidence: [generatefile.php]
+  - text: Student sees own details and marks
+    evidence: [student_profile.php]
+  - text: HOD looks up a student's offers by registration number
+    evidence: [hod_studentDetails.php]
+not_included: [Adding student accounts in the app, Job postings or applications, Email notifications, Password hashing]
+good_for: A small college placement prototype
+not_for: Live use with real student data
+data_model: [student, marks, company, package, staff]
+auth: [other]
+external_services: []
+backing_services: [mariadb]
+ui_languages: [en]
+size: {files: 29, loc: 2240, tokens: 30520}
+requires: [php 8.4, composer, 'php extensions mysqli, pdo_mysql', apt default-mysql-client]
+setup: [mariadb --skip-ssl -h 127.0.0.1 -uroot -papp app < miniproject.sql]
+build: null
+run: php -S 0.0.0.0:8000
+test: null
+port: 8000
+open: /mainpage.html
+env_required: []
+config_files: []
+structure:
+  - {path: config.php, role: Database connection}
+  - {path: miniproject.sql, role: 'Schema, default accounts and sample data'}
+  - {path: mainpage.html, role: 'Entry page with header, menu and frame'}
+  - {path: sidebar.html, role: Login choice for the three roles}
+  - {path: staff_access.php, role: Admin home with eligibility form}
+  - {path: student_details.php, role: Admin eligibility results; saves company name}
+  - {path: student_profile.php, role: Student home}
+  - {path: hod_access2.php, role: HOD home}
+  - {path: hod_access.php, role: 'Other version of HOD home, not linked'}
+customize:
+  - {what: 'Database host, user, password and name', where: config.php}
+  - {what: Portal title and header logo, where: mainpage.html}
+  - {what: College contact details, where: contact.html}
+  - {what: Project team names and emails, where: about.html}
+  - {what: Colors and fonts of most pages, where: stylesheet.css}
+  - {what: 'Default accounts, companies and sample students', where: miniproject.sql}
+  - {what: Offer submission form fields, where: update_placement.php}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', 'uploaded_files is a file, not a folder: letters are not saved, yet success is shown', Queries are built from raw input; HOD login can be bypassed, Uploads accept PHP scripts, 'Plain-text passwords; SQL dump has admin/admin, hod/hod and sample students', Sign out on HOD result pages does not end the HOD session]
+source: https://github.com/hemanth0808/Placement_portal_management
+commit: "0beb9a84af60f1984cb84907b8d432a381d2d10c"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "38977a2468d1231a788423baf77452f69dc85c99a7b4f076ab0383d4b9f1ce29"}
+copyright: Copyright (c) 2023 hemanth challa
+stars: 51
+last_upstream_commit: "2026-11-30"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,73 @@
+schema_version: 1
+id: jamesmattson--programmarr
+name: Programmarr
+description: Builds themed virtual TV channels in Tunarr from a Plex library, for home media server owners.
+category: media-library
+keywords: [tv channels, live tv, home media, lineup, movie marathon, tv guide]
+stack: [python, fastapi, react, typescript]
+app_type: web
+features:
+  - text: Exports Plex movie and TV library data to CSV
+    evidence: [export.py]
+  - text: Builds channels from genres, decades, studios, actors and shows
+    evidence: [backend/routers/pipeline_router.py]
+  - text: Copy-paste AI prompt for extra themed channels
+    evidence: [backend/routers/pipeline_router.py]
+  - text: Deploys channels to Tunarr, backing up ones it deletes
+    evidence: [create.py]
+  - text: Live channels update in place on a schedule
+    evidence: [backend/scheduler.py]
+  - text: Channel logos from TMDB or generated badges
+    evidence: [icon_engine.py]
+  - text: Turns Plex collections into channels
+    evidence: [backend/routers/pipeline_router.py]
+not_included: [Jellyfin or Emby libraries, Restoring a lineup from backup, Direct calls to an AI service, Multiple user accounts]
+good_for: Plex owners who run Tunarr and want themed TV channels
+not_for: People without both Plex and a Tunarr server
+data_model: [channels, config, planner_state, recipe_state, plex_library]
+auth: [api-key, other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 87, loc: 20389, tokens: 372404}
+requires: [python 3.11, node 20]
+setup: [pip install -r backend/requirements-dev.txt, cd frontend && npm install]
+build: cd frontend && npm run build
+run: python -m uvicorn main:app --app-dir backend --host 0.0.0.0 --port 7979
+test: python -m pytest
+port: 7979
+open: /
+env_required: [PROGRAMMARR_DATA, PROGRAMMARR_SCRIPTS]
+config_files: []
+structure:
+  - {path: backend/main.py, role: 'Server entry, login check and static UI'}
+  - {path: backend/routers, role: API endpoints}
+  - {path: backend/scheduler.py, role: Live channel update loop}
+  - {path: channel_engine.py, role: 'Library index, content matching, Tunarr updates'}
+  - {path: export.py, role: Plex library export}
+  - {path: create.py, role: Channel deployment to Tunarr}
+  - {path: frontend/src/pages, role: UI screens}
+  - {path: frontend/src/api/client.ts, role: Browser API client and types}
+  - {path: backend/tests, role: Pytest tests}
+customize:
+  - {what: App name and sidebar, where: frontend/src/components/AppLayout.tsx}
+  - {what: Colors and theme, where: frontend/src/theme.ts}
+  - {what: Planner screens, where: frontend/src/pages/Run.tsx}
+  - {what: Channel candidate rules and thresholds, where: backend/routers/pipeline_router.py}
+  - {what: Classic TV block catalog, where: programming_blocks.json}
+  - {what: Channel numbering category order, where: channel_blocks.py}
+  - {what: Generated logo badge design, where: badge_renderer.py}
+known_issues: [Needs your own Plex server and Tunarr 1.x with a Plex source, Login is optional; passwords and tokens are stored in plain text, 'docker-compose.yml runs the published image, not local code']
+source: https://github.com/jamesmattson/programmarr
+commit: "7c22ef397e9f71795c7fe005343b37cd60a5cb75"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: aa2dad1f77c886fe6ba28c9cb36ef210f387f796616be371c2d23ce2be14ebc7}
+copyright: Copyright (c) 2026 James Mattson
+stars: 38
+last_upstream_commit: "2026-12-07"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

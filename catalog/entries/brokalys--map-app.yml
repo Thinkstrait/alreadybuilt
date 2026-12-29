@@ -1,0 +1,70 @@
+schema_version: 1
+id: brokalys--map-app
+name: Brokalys
+description: Map and charts of Latvian property prices from listings and sales, for buyers and renters.
+category: real-estate
+keywords: [property prices, apartments, land, rent, rental yield, map, latvia, riga]
+stack: [typescript, react, graphql, google-maps]
+app_type: web
+features:
+  - text: Map with clickable building or land plot outlines at close zoom
+    evidence: [src/components/Map/Map.tsx]
+  - text: Price history table per building, with min, average and max
+    evidence: [src/pages/Building/components/BuildingTable.tsx]
+  - text: Price and data count charts over time for a chosen area
+    evidence: [src/components/PropertyPriceChart/PropertyPriceChart.tsx]
+  - text: 'Chart filters: area, source, category, sell or rent, price per m2'
+    evidence: [src/components/FilterToolbar/FilterToolbar.tsx]
+  - text: Latest average price and rental yield from listing data
+    evidence: [src/pages/Home/Home.tsx]
+  - text: Address search that leads to the nearest building
+    evidence: [src/pages/LocateBuilding/LocateBuilding.tsx]
+not_included: [Backend API and price data, User accounts, Posting property listings, Saved favourites, Property photos, Phone layout]
+good_for: A front end for a property price map, if you have a matching data API.
+not_for: Phone users, or markets outside Latvia without rework.
+data_model: []
+auth: [none]
+external_services: [Google Maps, Brokalys API]
+backing_services: []
+ui_languages: [en]
+size: {files: 79, loc: 3418, tokens: 36321}
+requires: [node 20]
+setup: [yarn install --frozen-lockfile]
+build: null
+run: yarn start
+test: null
+port: 3000
+open: /
+env_required: [REACT_APP_BUGSNAG_KEY, BROWSER, PORT]
+config_files: []
+structure:
+  - {path: src/App.tsx, role: 'Layout, sidebar links and routes'}
+  - {path: src/pages, role: 'Home, building history and address match views'}
+  - {path: src/components, role: 'Map, filters, price chart and statistics'}
+  - {path: src/hooks/api, role: Data queries}
+  - {path: src/hooks, role: URL filter state and map navigation}
+  - {path: src/common, role: Region lookup and API data mapping}
+  - {path: src/apollo-client.ts, role: GraphQL and REST client with API key header}
+customize:
+  - {what: 'Sidebar name, logo, links, donation and feedback', where: src/App.tsx}
+  - {what: Page title and analytics ID, where: public/index.html}
+  - {what: API endpoints and other environment values, where: ".env"}
+  - {what: Default map centre and zoom, where: src/hooks/use-map-center.tsx}
+  - {what: Default chart filters and region, where: src/hooks/use-price-chart-filters.tsx}
+  - {what: Location list and filter options, where: src/components/FilterToolbar/FilterToolbar.tsx}
+  - {what: Address search country, where: src/components/AddressLookup/AddressLookup.tsx}
+  - {what: Data source credit and legal links, where: src/components/Footer/Footer.tsx}
+known_issues: ['Needs internet, a Google Maps key and the Brokalys API to show the map and data', REACT_APP_BUGSNAG_KEY must be non-empty, Latest price block errors if a series has under 13 points, Screens up to 1000px wide show only a warning, The extension build in config-overrides.js is not used by the scripts, "4 packages have critical vulnerabilities", No test files]
+source: https://github.com/brokalys/map-app
+commit: "376e3b47ac321eb1f27b54f7fec9ac8a48909283"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9931d3eb75d605b5326fd71fac0fee6108c778ccac31fa4b28f19e617a2ce97e"}
+copyright: Copyright (c) 2020-2022 Brokalys
+stars: 41
+last_upstream_commit: "2025-12-09"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 9, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

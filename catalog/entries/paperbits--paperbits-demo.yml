@@ -1,0 +1,72 @@
+schema_version: 1
+id: paperbits--paperbits-demo
+name: Paperbits Demo
+description: Visual website editor in the browser with a static site publisher, for developers.
+category: blog-cms
+keywords: [website builder, page editor, cms, landing page, content editor, static site]
+stack: [typescript, knockout, paperbits, webpack]
+app_type: web
+features:
+  - text: Visual page editor in the browser
+    evidence: [src/startup.design.ts]
+  - text: Saving downloads site content as a JSON file
+    evidence: [src/persistence/memoryObjectStorage.ts]
+  - text: Uploaded files are held in browser memory
+    evidence: [src/persistence/memoryBlobStorage.ts]
+  - text: Command-line publisher writes a static website
+    evidence: [src/startup.publish.ts]
+  - text: Loads form, email and style editing modules
+    evidence: [src/startup.design.ts]
+  - text: Sample click counter widget with its own editor
+    evidence: [src/components/click-counter/clickCounter.design.module.ts]
+not_included: [Sign-in for the editor, Server backend or database, Autosave, Deployment of the published site, A server that receives form submissions]
+good_for: Developers adding a page builder to a product who will write their own storage
+not_for: People who want a ready hosted CMS with user accounts
+data_model: [pages, layouts, files, blocks, popups, emailTemplates, uploads]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 116, loc: 6729, tokens: 68975}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npx webpack serve --config webpack.develop.js --port 8080
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/startup.design.ts, role: Editor entry point and module wiring}
+  - {path: src/startup.publish.ts, role: Publisher entry point and output paths}
+  - {path: src/startup.runtime.ts, role: Script for the published site}
+  - {path: src/modules, role: 'Service bindings for editor, publisher and runtime'}
+  - {path: src/persistence, role: Content and file storage implementations}
+  - {path: src/components, role: App shell and sample click counter widget}
+  - {path: src/data, role: Sample site content and editor snippets}
+  - {path: src/themes, role: Styles and HTML for editor and published site}
+  - {path: webpack.designer.js, role: Editor build configuration}
+customize:
+  - {what: Site pages and sample content, where: src/data/demo.json}
+  - {what: Where content is saved and loaded, where: src/persistence}
+  - {what: Published site styles, where: src/themes/website/styles}
+  - {what: Editor page title and favicon, where: src/themes/designer/assets/index.html}
+  - {what: 'Map, font, Intercom and tag manager keys for publishing', where: src/config.publish.json}
+  - {what: Example to copy for a new widget, where: src/components/click-counter}
+  - {what: Fixed user and roles, where: src/user}
+  - {what: Startup hint shown in the editor, where: src/components/app/app.ts}
+known_issues: ['Edits are held in memory and lost on reload; to make a saved demo.json the default, replace src/data/demo.json', Needs internet for images and fonts from other sites, Publisher exits with code 0 even when publishing fails, 'Enabling Firebase also needs @paperbits/firebase, not listed in package.json', In-memory blob download only strips the font/ttf data prefix, "3 packages have critical vulnerabilities", Sample content is about Paperbits]
+source: https://github.com/paperbits/paperbits-demo
+commit: ad020ec03651d761917bbd6af8c6c64aa12d54d1
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "12fc209ec73198da755ab0fc94bbf1668d37f2d32963d04ed8ec31032a43651f"}
+copyright: Copyright (c) 2020 Paperbits.
+stars: 313
+last_upstream_commit: "2026-06-20"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

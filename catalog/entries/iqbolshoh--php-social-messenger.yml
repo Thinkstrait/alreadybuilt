@@ -1,0 +1,76 @@
+schema_version: 1
+id: iqbolshoh--php-social-messenger
+name: Social-Messenger
+description: Web chat where registered users send each other one-to-one text messages.
+category: chat
+keywords: [chat, messaging, messenger, private chat, direct messages, inbox]
+stack: [php, mysql, javascript, jquery]
+app_type: web
+features:
+  - text: Sign up, log in and log out with username and password
+    evidence: [api/auth/login.php, api/auth/signup.php]
+  - text: One-to-one text chat that polls the server every second
+    evidence: [chat.php, api/send_message.php]
+  - text: Edit own messages, delete and copy messages
+    evidence: [chat.php, api/edit_message.php]
+  - text: User list with username search and unread counts
+    evidence: [index.php, api/fetch_contacts.php]
+  - text: Block and unblock users
+    evidence: [api/change_user_status.php]
+  - text: Clear a conversation for both users
+    evidence: [api/clear_messages.php]
+  - text: Edit name, picture and password; view a contact's profile
+    evidence: [api/fetch_profile.php, chat.php]
+not_included: [Group chats, File attachments; the paperclip does nothing, Push notifications, Password reset, Online or typing status]
+good_for: Learning or prototyping a small direct-message app in plain PHP
+not_for: Public use without security fixes
+data_model: [users, messages, block_users]
+auth: [email-password]
+external_services: []
+backing_services: [mariadb]
+ui_languages: [en]
+size: {files: 23, loc: 3294, tokens: 59253}
+requires: [php 8.3, composer, php extensions mysqli, apt default-mysql-client]
+setup: [mysql -h 127.0.0.1 -u root -papp < database.sql]
+build: null
+run: php -d auto_prepend_file="$PWD/local.php" -d display_errors=0 -S 0.0.0.0:8000
+test: null
+port: 8000
+open: /login/
+env_required: []
+config_files:
+  - {path: local.php, purpose: Points the app at the local database server without editing config.php.}
+structure:
+  - {path: index.php, role: 'Contact list, search, profile editing and logout button'}
+  - {path: chat.php, role: Chat screen and its scripts}
+  - {path: api, role: 'JSON endpoints for messages, contacts, blocking and profile'}
+  - {path: api/auth, role: 'Signup, login, logout and session endpoints'}
+  - {path: config.php, role: 'Database settings, query helper class and password hashing'}
+  - {path: database.sql, role: Schema and demo data}
+  - {path: login/index.php, role: Login page}
+  - {path: signup/index.php, role: Signup page}
+  - {path: src/css, role: Stylesheets}
+  - {path: api/doc.php, role: API documentation page}
+customize:
+  - {what: 'Database host, user, password and name', where: config.php}
+  - {what: Password hashing method and its fixed key, where: config.php}
+  - {what: Tables and demo accounts, where: database.sql}
+  - {what: Chat and contact list colors, where: src/css/style.css}
+  - {what: Login and signup page look, where: src/css/login_signup.css}
+  - {what: Chat layout and message menus, where: chat.php}
+  - {what: 'Rules for sending a message, such as block checks', where: api/send_message.php}
+  - {what: Allowed profile picture types, where: api/fetch_profile.php}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', 'Stored XSS: messages and names are not escaped', Any signed-in user can delete any message by ID, 'Blocking is checked only in the browser, not when sending', 'Full-name search fails: term is bound as an integer', database.sql drops the database and seeds 7 users sharing one password, Pages need public CDNs]
+source: https://github.com/Iqbolshoh/php-social-messenger
+commit: dd299fc8c5b6caea613b0f7d3d3ea665a758ef78
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "12bb6c50aba099a8b9ad25cfe0282ebec968b2fc5dddf113831a0c1021a6d537"}
+copyright: Copyright (c) 2026 Iqbolshoh Ilhomjonov
+stars: 36
+last_upstream_commit: "2026-07-10"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

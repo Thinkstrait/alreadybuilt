@@ -1,0 +1,74 @@
+schema_version: 1
+id: aadya940--autoresume
+name: autoResume
+description: Writes LaTeX resumes and cover letters with Gemini and finds jobs, for job seekers.
+category: portfolio
+keywords: [resume, cv, cover letter, job search, ats, resume builder]
+stack: [python, fastapi, javascript, react, latex]
+app_type: web
+features:
+  - text: Four LaTeX templates or an uploaded .tex file
+    evidence: [app/frontend/src/components/TemplateSelection.jsx]
+  - text: Gemini updates the resume from submitted links
+    evidence: [app/backend/src/task_queue.py]
+  - text: Gemini edits the resume from typed feedback
+    evidence: [app/backend/src/task_queue.py]
+  - text: LaTeX editor, PDF preview, PDF and TeX download
+    evidence: [app/frontend/src/App.jsx]
+  - text: Job search on Indeed, LinkedIn, ZipRecruiter, Google
+    evidence: [app/backend/src/ai/jobs.py]
+  - text: Cover letter for a chosen job
+    evidence: [app/backend/src/ai/cover_letter.py]
+  - text: Resume tailored to a job's ATS keywords
+    evidence: [app/backend/src/ai/ats_optimizer.py]
+  - text: Job application background questionnaire
+    evidence: [app/backend/src/routes/questionnaire.py]
+not_included: [User accounts, Multiple saved resumes, PDF or Word resume import, Automatic job applying, Application tracking]
+good_for: One person self-hosting a resume and job hunt tool with their own Gemini key
+not_for: A shared or public service, or users who do not want to see LaTeX
+data_model: [user_file.tex, optimized_resume.tex, generated_cover_letter.tex, background_information.txt]
+auth: [none]
+external_services: [Google Gemini API]
+backing_services: []
+ui_languages: [en]
+size: {files: 50, loc: 6842, tokens: 103726}
+requires: [python 3.11, node 20, apt ghostscript pandoc poppler-utils, apt texlive-fonts-recommended, apt texlive-latex-base, apt texlive-latex-extra texlive-luatex, apt texlive-xetex]
+setup: [pip install -r app/backend/requirements.txt, npm --prefix app/frontend install --legacy-peer-deps]
+build: null
+run: (cd app/backend/src && python -m uvicorn main:app --port 8000) & npm --prefix app/frontend run dev -- --config vite.local.config.js --port 5173
+test: null
+port: 5173
+open: /
+env_required: []
+config_files:
+  - {path: app/frontend/vite.local.config.js, purpose: Points the /api proxy at the local backend instead of the Docker Compose host name.}
+structure:
+  - {path: app/backend/src/main.py, role: 'FastAPI entry point, CORS and routers'}
+  - {path: app/backend/src/routes, role: API endpoints and task status events}
+  - {path: app/backend/src/ai, role: 'Gemini writing, link crawling, job search'}
+  - {path: app/backend/src/task_queue.py, role: In-memory background tasks}
+  - {path: app/frontend/src/components, role: Screens and UI parts}
+  - {path: app/frontend/src/main.jsx, role: Page routes}
+  - {path: docker-compose.yml, role: Backend and frontend containers}
+customize:
+  - {what: Resume LaTeX templates used by the backend, where: app/backend/src/templates_data.py}
+  - {what: Template data used by the frontend, where: app/frontend/src/data/templates.js}
+  - {what: Resume writing prompts, where: app/backend/src/ai/prompts.py}
+  - {what: Gemini model for resume editing, where: app/backend/src/ai/main.py}
+  - {what: Editor header name and logo (not the start page), where: app/frontend/src/components/HeaderBar.jsx}
+  - {what: Job search logic and description filtering, where: app/backend/src/ai/jobs.py}
+  - {what: 'Gemini API key, set in a .env copy of this file', where: app/backend/src/.env.example}
+known_issues: [No sign-in; anyone reaching the backend can change API key and files, 'Many frontend calls are fixed to localhost:8000', Link reading needs Playwright Chromium]
+source: https://github.com/aadya940/autoresume
+commit: c06c3ced0fd29bf37aab7438b94dc2582f6ff1b5
+main_language: javascript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "8ee88f8a49311cc6b9cc1c65b9a18996b7447b36e2236acc77325bf54ebc0480"}
+copyright: null
+stars: 246
+last_upstream_commit: "2026-11-29"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

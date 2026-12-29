@@ -1,0 +1,70 @@
+schema_version: 1
+id: davidmiserak--gocard
+name: GoCard
+description: Terminal flashcard app that studies Markdown files with spaced repetition.
+category: flashcards
+keywords: [flashcards, spaced repetition, study, memorize, revision, exam prep, anki, learning]
+stack: [go, bubbletea]
+app_type: cli
+features:
+  - text: Loads Markdown Q&A cards, one deck per subfolder
+    evidence: [internal/data/markdown_parser.go, internal/data/store.go]
+  - text: Reveal the answer, rate recall 1-5, or skip a card
+    evidence: [internal/ui/study_screen.go]
+  - text: SM-2 style review interval scheduling
+    evidence: [internal/srs/algorithm.go]
+  - text: Writes review data back to card frontmatter
+    evidence: [internal/data/store.go]
+  - text: Paged deck list with card and due counts
+    evidence: [internal/ui/browse_decks.go]
+  - text: Summary, deck and 7-day forecast statistics
+    evidence: [internal/ui/stats_screen.go, internal/ui/forecast_tab.go]
+  - text: Renders card Markdown in the terminal
+    evidence: [internal/ui/markdown_renderer.go]
+not_included: [Creating or editing cards in the app, Studying only due cards, Stored review history, Tag filtering, Card search, Anki import, Sync between devices]
+good_for: Developers who keep study notes as Markdown files in Git
+not_for: People wanting a graphical, web or mobile app
+data_model: [Card, Deck]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 32, loc: 5174, tokens: 61057}
+requires: [go 1.24]
+setup: [go mod download]
+build: go build -o gocard ./cmd/gocard
+run: "./gocard -dir examples"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/gocard/main.go, role: Entry point and -dir flag}
+  - {path: internal/data, role: 'Markdown loading and saving, sample decks'}
+  - {path: internal/model, role: Card and Deck types}
+  - {path: internal/srs/algorithm.go, role: Scheduling rules}
+  - {path: internal/ui, role: Terminal screens and styles}
+  - {path: examples, role: Example Markdown cards}
+customize:
+  - {what: Review intervals and ease, where: internal/srs/algorithm.go}
+  - {what: Colors and styles, where: internal/ui/styles.go}
+  - {what: App title and main menu, where: internal/ui/main_menu.go}
+  - {what: Default card folder, where: cmd/gocard/main.go}
+  - {what: Card file format, where: internal/data/markdown_parser.go}
+  - {what: Which cards a study session shows, where: internal/ui/study_screen.go}
+  - {what: Built-in sample decks, where: internal/data/dummy_store.go}
+known_issues: [Pressing Space in an empty deck crashes the app, New cards/day and reviews/day figures are hardcoded, Review data is saved only to frontmatter fields already present; ratings are not saved, Cards without last_reviewed count as studied today, Loaded decks show as last studied today, Nested folders are not loaded; one unparsable .md file drops its whole deck, A missing card folder shows built-in sample decks]
+source: https://github.com/DavidMiserak/GoCard
+commit: "56ef204f41d3ae6309b4d6250edb5e61a3e453e5"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "47cdb7751190464fe3cd740ff2dc54cf146bf10fec9c7cc328a55c4362e95d52"}
+copyright: Copyright (c) 2025 David Miserak
+stars: 59
+last_upstream_commit: "2026-04-06"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,79 @@
+schema_version: 1
+id: mocas-12--jlpt-n1-yomitaku
+name: Yomitaku
+description: Timed JLPT N1 Japanese reading practice with explanations and mistake review, for learners who read Chinese.
+category: quiz
+keywords: [jlpt, n1, japanese exam, reading test, mock exam, language learning, quiz]
+stack: [javascript, html, css]
+app_type: web
+features:
+  - text: Built-in original mock reading questions in six N1 question types
+    evidence: [js/bank/tanbun.js]
+  - text: Mixed drill and mock exam with a timer
+    evidence: [tests/smoke.spec.js, js/app.js]
+  - text: Shows explanations for options after answers are submitted
+    evidence: [tests/smoke.spec.js, js/app.js]
+  - text: Mistake notebook for practicing wrong answers again
+    evidence: [tests/smoke.spec.js, js/app.js]
+  - text: Keeps a practice history in the browser
+    evidence: [tests/smoke.spec.js, js/app.js]
+  - text: Import of question sets as JSON
+    evidence: [tests/smoke.spec.js, js/app.js]
+  - text: Dark mode
+    evidence: [tests/smoke.spec.js, css/style.css]
+  - text: Installable web app with offline cache
+    evidence: [sw.js]
+  - text: Chinese guide to reading techniques and trap options
+    evidence: [index.html]
+not_included: [User accounts or sync across devices, 'Listening, vocabulary and grammar practice', Real past exam questions, Form-based question editor, Japanese or English interface]
+good_for: Self-study for JLPT N1 reading, or a base for a static multiple-choice reading trainer.
+not_for: Classes needing teacher tracking or accounts, or learners who cannot read Chinese.
+data_model: [stats, history, wrong, custom question sets, session draft]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 16, loc: 4142, tokens: 73762}
+requires: [python 3.12]
+setup: []
+build: null
+run: python -m http.server 8123
+test: null
+port: 8123
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.html, role: 'Page markup, navigation and guide texts'}
+  - {path: js/app.js, role: Main application script}
+  - {path: js/bank, role: 'Built-in question sets, one file per question type'}
+  - {path: css/style.css, role: 'Theme and layout, including dark mode'}
+  - {path: js/hero-ink.js, role: Ink animation on the home page}
+  - {path: sw.js, role: Offline cache service worker}
+  - {path: scripts/check-bank.mjs, role: Checks the question bank}
+  - {path: scripts/version.mjs, role: Updates asset hashes and cache name after edits}
+  - {path: tests/smoke.spec.js, role: Playwright browser tests}
+  - {path: ".github/workflows/static.yml", role: Tests and deploys to GitHub Pages}
+customize:
+  - {what: Question content, where: js/bank}
+  - {what: 'Page texts, title and brand name in header', where: index.html}
+  - {what: 'Colors, fonts and layout', where: css/style.css}
+  - {what: Mock exam makeup (MOCK_BLUEPRINT), where: js/app.js}
+  - {what: Author's mbd.pub support link, where: js/app.js}
+  - {what: WeChat payment QR image, where: public/wechat-qr.jpg}
+  - {what: Installed app name and colors, where: manifest.webmanifest}
+  - {what: Logo, where: public/logo.svg}
+known_issues: [The WeChat payment QR and mbd.pub support link are the original author's]
+source: https://github.com/Mocas-12/jlpt-n1-Yomitaku
+commit: "2f4ed8ef8c1ac3da343d4adac86969acfe23aaac"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b17ceb82d82ee585cc27e3d1021ca9dcad98752ea0237ed948b2847a9d6e0f20}
+copyright: Copyright (c) 2026 Mocas-12
+stars: 34
+last_upstream_commit: "2026-10-19"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

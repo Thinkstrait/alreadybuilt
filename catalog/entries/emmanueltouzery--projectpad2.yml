@@ -1,0 +1,70 @@
+schema_version: 1
+id: emmanueltouzery--projectpad2
+name: Projectpad
+description: Desktop app and CLI to keep server details, credentials and notes for IT staff.
+category: password-manager
+keywords: [password vault, servers, credentials, sysadmin, devops, secrets]
+stack: [rust, gtk4, libadwaita, sqlcipher, diesel]
+app_type: desktop
+features:
+  - text: Password-encrypted database; keyring storage optional
+    evidence: [projectpad-gtk4/src/unlock_db_dialog.rs]
+  - text: Projects with dev, staging, UAT and prod environments
+    evidence: [projectpad-gtk4/src/app.rs]
+  - text: Records servers, logins, databases, websites
+    evidence: [projectpadsql/src/models.rs]
+  - text: Markdown notes
+    evidence: [projectpad-gtk4/src/notes.rs]
+  - text: Text search of stored items
+    evidence: [projectpad-gtk4/src/search_engine.rs]
+  - text: Project export and import as 7z files
+    evidence: [projectpad-gtk4/src/export.rs, projectpad-gtk4/src/import.rs]
+  - text: 'CLI: type to filter a list of actions, then run the chosen command'
+    evidence: [ppcli/src/main.rs, ppcli/src/actions.rs]
+not_included: [Password generator, Auto-lock when idle, TOTP codes, Browser autofill, Built-in sync]
+good_for: Developers and sysadmins on Linux
+not_for: Teams needing shared access, or phone users
+data_model: [Project, Server, ProjectNote, ProjectPointOfInterest, ServerLink, ServerWebsite, ServerPointOfInterest, ServerNote, ServerExtraUserAccount, ServerDatabase]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 88, loc: 16963, tokens: 238219}
+requires: [rust 1, apt adwaita-icon-theme libadwaita-1-dev, apt libdbus-1-dev libgtk-4-dev, apt libgtksourceview-5-dev, apt libsqlcipher-dev libssl-dev, apt pkg-config]
+setup: [cargo fetch --locked]
+build: cargo build --release -p projectpad-gtk4
+run: cargo run --release -p projectpad-gtk4
+test: cargo test --release -p projectpad-gtk4
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: projectpad-gtk4/src, role: Desktop app}
+  - {path: projectpad-gtk4/src/app.rs, role: 'Window actions, projects, unlock'}
+  - {path: projectpad-gtk4/src/widgets, role: 'Item lists, views and editors'}
+  - {path: projectpad-gtk4/resources/migrations, role: SQL schema migrations}
+  - {path: projectpadsql/src, role: 'Shared models, schema, unlock'}
+  - {path: ppcli/src, role: Command-line app}
+  - {path: projectpad-gtk4/src/import_export_dtos.rs, role: Export file format}
+customize:
+  - {what: 'About box name, version, website', where: projectpad-gtk4/src/app.rs}
+  - {what: Styling, where: projectpad-gtk4/src/style.css}
+  - {what: Database location, where: projectpadsql/src/lib.rs}
+  - {what: Add a database migration, where: projectpad-gtk4/resources/migrations}
+  - {what: Min and max database schema version ppcli supports, where: ppcli/src/main.rs}
+  - {what: CLI self-update source, where: ppcli/src/autoupgrade.rs}
+known_issues: [Needs GTK 4.14 and libadwaita 1.6 or newer, Import and export need the 7z program, ppcli can replace itself with releases of the original project, ppcli exits if it cannot get the database password from the OS keyring]
+source: https://github.com/emmanueltouzery/projectpad2
+commit: "8c9a52722a327f61008e567d390b65099fc901a1"
+main_language: rust
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "9d04376d1ff630be7942ff5747417a3ecf8726f28e767abcfcff900519854345"}
+copyright: Copyright (c) 2020 Emmanuel Touzery
+stars: 97
+last_upstream_commit: "2026-01-27"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

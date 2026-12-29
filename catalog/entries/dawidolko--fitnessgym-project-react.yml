@@ -1,0 +1,73 @@
+schema_version: 1
+id: dawidolko--fitnessgym-project-react
+name: FitnessGym
+description: Gym website with membership plans, blog and supplement shop with browser cart.
+category: fitness
+keywords: [gym, fitness club, personal trainer, membership, supplements, shop]
+stack: [javascript, react, react-router, sass]
+app_type: web
+features:
+  - text: Supplement shop with category filter
+    evidence: [src/components/ShopContent/ShopContent.jsx]
+  - text: Cart with quantities and totals, kept in localStorage
+    evidence: [src/components/ShopContext/ShopContext.jsx]
+  - text: Blog list and article pages
+    evidence: [src/components/BlogContent/Article/Article.jsx]
+  - text: Membership plan cards
+    evidence: [src/components/Pricing/Pricing.jsx]
+  - text: Validated contact and callback forms (no sending)
+    evidence: [src/components/ContactContent/ContactForm.jsx, src/components/Modal/FormComponent.jsx]
+  - text: FAQ accordion
+    evidence: [src/components/Accordion/Accordion.jsx]
+  - text: Accessibility settings panel
+    evidence: [public/a11y/a11y-panel.js]
+  - text: Build prerenders pages and writes a sitemap
+    evidence: [scripts/prerender.mjs]
+not_included: [Online payments, Order processing or backend, User accounts, Class timetable or booking, Admin panel or CMS]
+good_for: A static gym or fitness studio site with a demo shop
+not_for: Selling online or managing members without adding a backend
+data_model: [cart]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 99, loc: 5948, tokens: 60655}
+requires: [node 20]
+setup: [npm ci]
+build: null
+run: npm start
+test: null
+port: 3000
+open: /
+env_required: [BROWSER, CI]
+config_files: []
+structure:
+  - {path: src/App.js, role: Routes and layout}
+  - {path: src/pages, role: Page components}
+  - {path: src/components, role: 'Page sections, shop, cart and blog'}
+  - {path: src/components/ShopContext/ShopContext.jsx, role: Cart state and totals}
+  - {path: public, role: 'HTML shell, service worker and widgets'}
+  - {path: scripts, role: Prerendering and image conversion}
+customize:
+  - {what: Products and prices, where: src/components/ShopContent/ShopData.js}
+  - {what: Membership plan names and prices, where: src/components/Pricing/PricingData.js}
+  - {what: Blog article text, where: src/components/BlogContent/Article/ArticleData.js}
+  - {what: Contact page details (footer has its own copy), where: src/components/ContactContent/BoxData.js}
+  - {what: Footer contacts and opening hours, where: src/components/Footer/Footer.jsx}
+  - {what: Page titles and descriptions, where: src/routes-meta.json}
+  - {what: Map location, where: src/components/Map/Map.jsx}
+  - {what: 'Security policy, to allow outside services', where: public/index.html}
+known_issues: [Forms and checkout report success but send nothing, FAQ text claims online payments that do not exist, Map shows Melbourne; the listed address is New York, Footer has placeholder email and dead social icons, New product ids break for visitors with a saved cart, npm run build needs Chrome or CHROME_PATH, "2 packages with critical vulnerabilities"]
+source: https://github.com/dawidolko/FitnessGym-Project-React
+commit: f42398d50e1c4204f4e5021c38745a1c4d7436d6
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9ad3069a784f2a80c96327027efd76faeb4d3d8038d34662cf216f7efe5a92e4"}
+copyright: Copyright (c) 2024 Dawid Olko
+stars: 25
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

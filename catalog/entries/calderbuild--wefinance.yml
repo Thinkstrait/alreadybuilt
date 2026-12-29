@@ -1,0 +1,74 @@
+schema_version: 1
+id: calderbuild--wefinance
+name: WeFinance
+description: Turns bill photos and files into transactions, spending analysis and AI chat for individuals.
+category: personal-finance
+keywords: [budget, expenses, receipt scan, bookkeeping, spending, money advisor]
+stack: [python, streamlit, pandas, langchain]
+app_type: web
+features:
+  - text: Reads bill images and PDFs with a vision model
+    evidence: [services/vision_ocr_service.py]
+  - text: Imports CSV, Excel or pasted JSON
+    evidence: [modules/bill_import.py]
+  - text: Spending charts and unusual charge flags
+    evidence: [pages/spending_insights.py, modules/analysis.py]
+  - text: Chat about your spending and budget
+    evidence: [modules/chat_manager.py]
+  - text: Risk questionnaire and explained investment suggestions
+    evidence: [services/recommendation_service.py]
+  - text: Business page with monthly spending trend, forecast and top merchants' share
+    evidence: [pages/business_profile.py]
+  - text: JSON data export and clear
+    evidence: [app.py]
+not_included: [User accounts and login, Bank account connection, Currency conversion, PDF or Excel report export]
+good_for: One person self-hosting a receipt-based spending tracker
+not_for: Shared or public multi-user hosting
+data_model: [Transaction, LineItem, Recommendation, chat_history, analysis_summary, monthly_budget]
+auth: [none]
+external_services: [OpenAI-compatible model API]
+backing_services: []
+ui_languages: [en, zh-CN]
+size: {files: 63, loc: 17186, tokens: 251135}
+requires: [python 3.12]
+setup: [pip install -r requirements.txt pytest]
+build: null
+run: python -m streamlit run app.py --server.port 8501 --server.headless true
+test: null
+port: 8501
+open: /
+env_required: [OPENAI_API_KEY]
+config_files: []
+structure:
+  - {path: app.py, role: 'Streamlit entry, sidebar, budget, export and page routing'}
+  - {path: pages, role: 'Upload, insights, business, chat and investment screens'}
+  - {path: services, role: 'Vision OCR, recommendations, LangChain agent, narratives'}
+  - {path: modules, role: 'Bill import, analysis, ledger totals and chat logic'}
+  - {path: models/entities.py, role: Pydantic data models}
+  - {path: utils, role: 'Session, JSON storage, translations loader and styling'}
+  - {path: locales, role: English and Chinese interface texts}
+  - {path: anna_app, role: Separate JavaScript app and tools for the Anna platform}
+  - {path: tests, role: Python tests}
+customize:
+  - {what: 'API key, endpoint and model, set in a .env copy', where: ".env.example"}
+  - {what: English interface and prompt texts, where: locales/en_US.json}
+  - {what: 'Colors, fonts and global styles', where: utils/design_system.py}
+  - {what: Bill reading prompt and spending categories, where: services/vision_ocr_service.py}
+  - {what: Investment risk rules and allocations, where: services/recommendation_service.py}
+  - {what: Unusual spending detection rules, where: modules/analysis.py}
+  - {what: Replace JSON file storage with a database, where: utils/storage.py}
+  - {what: 'Navigation, page title and branding', where: app.py}
+known_issues: [No login; visitors share one JSON data file and can erase it, Dashboard adds different currencies together, Home page in app.py is never shown, Sidebar shows extra page links beside the app menu, OPENAI_MODEL must accept images; .env.example points to SiliconFlow, anna_app runs only inside the Anna platform, Trusted merchants and anomaly feedback are not saved]
+source: https://github.com/calderbuild/WeFinance
+commit: cc0600535f3bbb323b42c8955a11bfe5c61afd7a
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fe3c87aa4c3e89785dad0a6b537b9c36578a966af9b3fcf26327b5ad38c711c4}
+copyright: Copyright (c) 2025 calderbuild
+stars: 133
+last_upstream_commit: "2026-12-14"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

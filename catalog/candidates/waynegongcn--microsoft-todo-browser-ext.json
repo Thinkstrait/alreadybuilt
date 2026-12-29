@@ -1,0 +1,93 @@
+{
+ "category": "browser-extension",
+ "app_type": "extension",
+ "fields": {
+  "schema_version": 1,
+  "id": "waynegongcn--microsoft-todo-browser-ext",
+  "backing_services": [],
+  "size": {
+   "files": 28,
+   "loc": 4040,
+   "tokens": 54058
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx -y pnpm@10 install --shamefully-hoist"
+  ],
+  "build": "npm run build:acceptance",
+  "run": null,
+  "test": "npm test",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/WayneGongCN/microsoft-todo-browser-ext",
+  "commit": "bb5a02b40ed584117a3c947b1d32850bdb97fe1d",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "19d32c3b9618dc7cf2f50b8847b75abc74fc0262eb2c8fb4a047d7dc3db5c2e8"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 WayneGong",
+  "stars": 86,
+  "last_upstream_commit": "2026-11-13",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: postinstall: wxt prepare"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Chrome extension that builds and loads without an account; only signing in and saving tasks need a Microsoft account.",
+  "category": "browser-extension",
+  "app_type": "extension",
+  "verify": "extension",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npx -y pnpm@10 install --shamefully-hoist"
+  ],
+  "build": "npm run build:acceptance",
+  "run": null,
+  "test": "npm test",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": ".output/chrome-mv3-acceptance"
+ },
+ "check": {
+  "manifest_version": 3,
+  "errors": [],
+  "loaded": true,
+  "page": "popup.html",
+  "title": "To Do Capture",
+  "elements": 5
+ },
+ "page_text": "✓\nTo Do Capture\n\nSave a thought. Keep browsing.\n\n⚙\n\nThis page cannot be read. You can still enter a task.\n\nTask\nAdd to\nChoose a list\n↻\n+ Notes and more\nSign in to continue\nMicrosoft To Do\nDraft saved on this device",
+ "attempts": 3,
+ "usage": {
+  "input": 33621,
+  "output": 4495,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11219
+ }
+}

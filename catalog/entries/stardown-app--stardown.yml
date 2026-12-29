@@ -1,0 +1,75 @@
+schema_version: 1
+id: stardown-app--stardown
+name: Stardown
+description: Browser extension that copies web pages, selections, links and tables as markdown.
+category: browser-extension
+keywords: [web clipper, copy as markdown, copy links, table export, notes, research, citations]
+stack: [javascript, rollup]
+app_type: extension
+features:
+  - text: Copies selections as markdown, optionally citing the source or quoting
+    evidence: [src/htmlSelection.js]
+  - text: Copies a whole page, with optional main content extraction
+    evidence: [src/htmlPage.js, src/extractMainContent.js]
+  - text: Copies selected tables as markdown, TSV, CSV, JSON or HTML
+    evidence: [src/content.js]
+  - text: Copies links for one or multiple tabs
+    evidence: [src/background.js]
+  - text: Sidebar notepad that receives copied text
+    evidence: [src/sidebar.js]
+  - text: Adds text fragments to links for selected text
+    evidence: [src/contentUtils.js]
+not_included: [Saving copied markdown as .md files, Direct export to note apps, PDF copying, Screenshot capture, Translated interface]
+good_for: People who collect web content into markdown notes or documents.
+not_for: Those who need a saved, searchable library of clips.
+data_model: [notepadContent, user settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 56, loc: 20882, tokens: 274847}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build-chrome
+run: null
+test: npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/background.js, role: 'Shortcuts, context menu clicks, tab links, status badges'}
+  - {path: src/content.js, role: Handles copy requests inside web pages}
+  - {path: src/converters, role: 'HTML to markdown, CSV and JSON converters'}
+  - {path: src/htmlSelection.js, role: Turns a page selection into output text}
+  - {path: src/sidebar.js, role: Notepad logic and storage}
+  - {path: src/popup.html, role: Toolbar popup}
+  - {path: src/settings.html, role: Settings page}
+  - {path: chrome, role: Chrome manifest and browser-specific code}
+  - {path: firefox, role: Firefox manifest and browser-specific code}
+  - {path: rollup.config.chrome.mjs, role: Chrome build}
+  - {path: rollup.config.firefox.mjs, role: Firefox build}
+  - {path: test, role: Converter and GitHub client tests}
+customize:
+  - {what: 'Chrome name, permissions and shortcuts', where: chrome/manifest.json}
+  - {what: 'Firefox name, add-on ID and shortcuts', where: firefox/manifest.json}
+  - {what: Default settings and citation template, where: src/getSetting.js}
+  - {what: Context menu labels, where: src/menu.js}
+  - {what: HTML to markdown conversion rules, where: src/converters/md.js}
+  - {what: Popup buttons and project links, where: src/popup.html}
+  - {what: Update check against the original repository, where: src/settings.js}
+  - {what: Icons, where: src/images}
+known_issues: ['Saving JSON to a file likely fails in Chrome: service worker uses URL.createObjectURL', YouTube-specific video output is an unfinished TODO, src/github.js is not used by the extension, src/purify.js and src/images have separate license terms]
+source: https://github.com/Stardown-app/Stardown
+commit: "4843b3136d38bfaa541d54069007b924207f3e75"
+main_language: javascript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 42
+last_upstream_commit: "2025-08-16"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

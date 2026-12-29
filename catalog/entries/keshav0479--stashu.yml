@@ -1,0 +1,77 @@
+schema_version: 1
+id: keshav0479--stashu
+name: Stashu
+description: Lets people sell encrypted files through a share link, paid in bitcoin with Lightning or Cashu ecash.
+category: ecommerce
+keywords: [sell files, bitcoin, paywall, digital downloads, sats, creators, pay to unlock]
+stack: [typescript, react, hono, sqlite]
+app_type: web
+features:
+  - text: Browser encrypts a file, uploads it and creates a priced share link
+    evidence: [client/src/lib/useStash.ts]
+  - text: Buyers unlock by paying a Lightning invoice
+    evidence: [server/src/routes/pay.ts]
+  - text: Buyers can also pay with a Cashu token
+    evidence: [server/src/routes/unlock.ts]
+  - text: Text excerpt preview checked before payment
+    evidence: [client/src/lib/verifiedPreview.ts]
+  - text: Seller dashboard with unlock counts and earnings
+    evidence: [server/src/routes/dashboard.ts]
+  - text: Manual or threshold-based automatic Lightning payouts
+    evidence: [server/src/routes/withdraw.ts, server/src/lib/autosettle.ts]
+  - text: Optional public storefront per seller
+    evidence: [server/src/routes/seller.ts]
+  - text: Seller identity from a local key, restorable with a recovery key
+    evidence: [client/src/lib/identity.ts]
+not_included: [Card or fiat payments, Refunds or disputes, Editing or deleting a stash, Admin panel or moderation, 'Generated content previews for non-text files, which get only a metadata summary']
+good_for: Creators selling single files for bitcoin without buyer accounts
+not_for: Shops needing card payments, carts or trustless escrow
+data_model: [stashes, payments, seller_settings, settlement_log, change_proofs, pending_melts]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 107, loc: 22505, tokens: 290251}
+requires: [node 22]
+setup: [npm ci, cp server/.env.example server/.env, cp client/.env.example client/.env]
+build: null
+run: npm run dev
+test: npm test
+port: 5173
+open: /
+env_required: [TOKEN_ENCRYPTION_KEY]
+config_files: []
+structure:
+  - {path: client/src/components, role: 'Sell, unlock, dashboard, storefront and settings UI'}
+  - {path: client/src/home, role: Landing page and mini game}
+  - {path: client/src/lib, role: 'Encryption, upload, preview proofs and seller identity'}
+  - {path: client/src/AppRoutes.tsx, role: Client page routes}
+  - {path: server/src/index.ts, role: 'API setup, rate limits, static serving, recovery loop'}
+  - {path: server/src/routes, role: API endpoints}
+  - {path: server/src/lib, role: 'Cashu wallet, payouts, recovery and share cards'}
+  - {path: server/src/db/index.ts, role: SQLite schema and migrations}
+  - {path: shared/types.ts, role: Types and constants shared by client and server}
+  - {path: docker-compose.prod.yml, role: Production deployment}
+customize:
+  - {what: Landing page steps and FAQ, where: client/src/home/Home.tsx}
+  - {what: Landing page headline area, where: client/src/home/Hero.tsx}
+  - {what: Global colors and styles, where: client/src/index.css}
+  - {what: Page title and meta tags, where: client/index.html}
+  - {what: Artwork images, where: client/public/art/valley}
+  - {what: Cashu mint URL (set in a copy named .env), where: server/.env.example}
+  - {what: Blossom server and API URL (set in a copy named .env), where: client/.env.example}
+  - {what: Re-download window options, where: shared/types.ts}
+known_issues: ['Needs a reachable Cashu mint and Blossom server, with no account at either', Server holds file keys and seller funds until withdrawal]
+source: https://github.com/keshav0479/Stashu
+commit: d6b88be2f58b222fea1912c7b1622250dc09fbd3
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d30a7ef7d511e27b6efe2a09cc67d2f0ac5799f5df117c3e131e41b43042d651}
+copyright: Copyright (c) 2026 Keshav
+stars: 23
+last_upstream_commit: "2026-12-12"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

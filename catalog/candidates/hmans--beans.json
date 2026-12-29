@@ -1,0 +1,105 @@
+{
+ "category": "project-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "hmans--beans",
+  "backing_services": [],
+  "size": {
+   "files": 198,
+   "loc": 44170,
+   "tokens": 559110
+  },
+  "requires": [
+   "go 1.25",
+   "node 24"
+  ],
+  "setup": [
+   "go mod download",
+   "cd frontend && npx --yes pnpm@10 install --frozen-lockfile"
+  ],
+  "build": "cd frontend && npm run build && cd .. && mkdir -p internal/web/dist && cp -r frontend/build/. internal/web/dist && go build -o beans-serve ./cmd/beans-serve",
+  "run": "./beans-serve serve --port 22880",
+  "test": "go test ./...",
+  "port": 22880,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/hmans/beans",
+  "commit": "99260bf1a6bec3e395b629406b737f6418653a17",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "47aca21dcf05d3ac93b9e157f524f3452eb6683c47873a406a5d2dd5447789e7"
+   }
+  ],
+  "copyright": null,
+  "stars": 977,
+  "last_upstream_commit": "2026-04-06",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 7,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net",
+  "Packages with a critical vulnerability: Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc, Go/golang.org/x/crypto GHSA-jppx-rxg9-jmrx",
+  "Runs scripts during installation: frontend/package.json: prepare: svelte-kit sync || echo ''"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Beans is a complete file-based issue tracker with a CLI, TUI and web UI that runs locally, and only the agent chat features need an external account.",
+  "category": "project-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "cd frontend && npx --yes pnpm@10 install --frozen-lockfile"
+  ],
+  "build": "cd frontend && npm run build && cd .. && mkdir -p internal/web/dist && cp -r frontend/build/. internal/web/dist && go build -o beans-serve ./cmd/beans-serve",
+  "run": "./beans-serve serve --port 22880",
+  "test": "go test ./...",
+  "example": null,
+  "port": 22880,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:22880",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:22880/planning",
+  "title": "beans — Beans UI",
+  "elements": 11
+ },
+ "page_text": "beans\nPlanning\nWORKSPACES\nmain\nBacklog\nBoard\n+ New Bean\nTODO 18\noyic\nbeans-serve code quality improvements\ntodo\nomee\nBuild incoming link index to replace O(n) FindIncomingLinks scan\ntodo\np2pw\nFix navigator.platform access at module scope in FilterInput\ntodo\n4mua\nFix suppressed a11y warnings in frontend components\ntodo\nrren\nAvoid disk I/O while holding write lock in Core.Update()\ntodo\n541b\nConsolidate duplicate ETag error types\ntodo\n7u0s\nImprove test coverage for agent manager and GraphQL subscriptions\ntodo\nfydu\nReplace findMainBeanFile directory scan with in-memory lookup\ntodo\n1edn\nExtract duplicate GraphQL mutation definitions to shared modules\ntodo\nr7oc\nImprove subscription backpressure handling\ntodo\nl3jg\nAdd tag editing UI to TUI\ntodo\n1mal\nExpand beans prime with agent-specific output\ntodo\nzyfk\nInvestigate Codex integration\nintegrations\ntodo\noman\nInvestigate Crush integration\nintegrations\ntodo\n5ucr\nInvestigate Warp integration\nintegrations\ntodo\nus37\nInvestigate Zed integration\ninteg",
+ "attempts": 3,
+ "usage": {
+  "input": 64637,
+  "output": 6304,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.19231
+ }
+}

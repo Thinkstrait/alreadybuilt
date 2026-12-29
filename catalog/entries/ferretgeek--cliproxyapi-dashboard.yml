@@ -1,0 +1,74 @@
+schema_version: 1
+id: ferretgeek--cliproxyapi-dashboard
+name: CPA-X
+description: Web panel to monitor and update a self-run CLIProxyAPI server, with logs, request counts and resources.
+category: admin-panel
+keywords: [ai proxy, dashboard, server monitoring, log viewer, operations]
+stack: [python, flask, javascript]
+app_type: web
+features:
+  - text: Shows upstream connection state, build version and latest GitHub release
+    evidence: [app.py]
+  - text: Counts total, successful and failed requests from the server log
+    evidence: [app.py]
+  - text: Estimates cost from token history; prices set by hand or from OpenRouter
+    evidence: [app.py]
+  - text: Log viewer with keyword filter
+    evidence: [static/dashboard.js]
+  - text: Shows CPU, memory and disk usage
+    evidence: [app.py]
+  - text: Starts, stops and restarts the systemd service
+    evidence: [app.py]
+  - text: Views and validates the YAML config; saving is off by default
+    evidence: [app.py]
+  - text: Lists models offered by the upstream server
+    evidence: [app.py]
+not_included: [User accounts and roles, Usage charts over time, Email or chat alerts, Managing several servers, Database storage, English interface]
+good_for: Owner of a CLIProxyAPI server on Linux who reads Chinese
+not_for: General server administration or teams needing per-user access
+data_model: [panel_settings, log_stats, usage_snapshot, update_history, persistent_stats]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 15, loc: 8688, tokens: 156968}
+requires: [python 3.13]
+setup: [pip install -r requirements-dev.txt]
+build: null
+run: python app.py
+test: python -m pytest
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: app.py, role: 'Flask server: API routes, log parsing, stats, updater'}
+  - {path: static/index.html, role: Dashboard page layout and Chinese text}
+  - {path: static/dashboard.js, role: 'Browser logic for polling, logs and controls'}
+  - {path: static/dashboard.css, role: Styles and color themes}
+  - {path: ".env.example", role: Example settings with comments}
+  - {path: scripts/doctor.py, role: Detects CLIProxyAPI paths and writes .env}
+  - {path: scripts/auto_install.py, role: Installer and systemd service setup}
+  - {path: docker-compose.yml, role: Container deployment}
+  - {path: tests, role: 'Pytest suite, fake upstream and container test'}
+customize:
+  - {what: 'Page title, logo, headings and labels in the markup', where: static/index.html}
+  - {what: 'Colors, themes and layout', where: static/dashboard.css}
+  - {what: 'Upstream address, keys and paths, set in a copy', where: ".env.example"}
+  - {what: 'Default settings, update rules and API routes', where: app.py}
+  - {what: Messages and behavior built in the browser, where: static/dashboard.js}
+  - {what: Quotes shown in the quote box, where: X.txt}
+known_issues: [Token and cost totals rely on saved history; a new install may show zero, Sample paths and service name in .env.example must be replaced; it enables auto-update, No service control or upgrades in Docker or on Windows]
+source: https://github.com/ferretgeek/cliproxyapi-dashboard
+commit: "75f124895798a7b45e538a9b132f0dd17bc8f112"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685"}
+copyright: Copyright (c) 2026
+stars: 63
+last_upstream_commit: "2026-09-13"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

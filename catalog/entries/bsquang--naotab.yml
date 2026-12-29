@@ -1,0 +1,79 @@
+schema_version: 1
+id: bsquang--naotab
+name: naoTab
+description: Chrome extension that saves browser tabs with notes and tags and graphs how they link.
+category: bookmark-manager
+keywords: [bookmarks, tab manager, save tabs, read later, research, knowledge base, link graph]
+stack: [javascript, chrome-extension, d3]
+app_type: extension
+features:
+  - text: Lists open tabs by window, with search, switch and close
+    evidence: [popup.js]
+  - text: Saves one tab or a window's tabs with tags and page meta tags
+    evidence: [popup.js, core/storage.js]
+  - text: Suggests tags offline from title and URL
+    evidence: [core/ai.js]
+  - text: Optional AI tags and summaries, one at a time or in batch
+    evidence: [core/ai.js, app.js]
+  - text: Graph links bookmarks by shared tags; tags can be excluded
+    evidence: [app.js]
+  - text: List view with search, tag filter, edit and delete
+    evidence: [app.js]
+  - text: JSON backup export and import
+    evidence: [core/export.js, app.js]
+  - text: Obsidian export as a ZIP of Markdown notes
+    evidence: [core/export.js, app.js]
+  - text: Copies open tabs as text, JSON or Markdown; CSV download
+    evidence: [popup.js]
+not_included: [Sync across devices, Folders or collections, Import of existing browser bookmarks, Search inside summaries, Saved copy of the full page, Dark mode]
+good_for: One person keeping research or developer links with notes, without a server
+not_for: Teams sharing links, or people who need their bookmarks on several devices
+data_model: [bookmark, settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 12, loc: 3197, tokens: 42803}
+requires: [node 22]
+setup: [npm install --no-save --no-package-lock d3@7 jszip@3, cp node_modules/d3/dist/d3.min.js node_modules/jszip/dist/jszip.min.js .]
+build: null
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: manifest.json, role: 'Manifest V3, permissions and popup entry'}
+  - {path: popup.html, role: Toolbar popup markup}
+  - {path: popup.js, role: 'Open tab list, save dialog, copy and CSV'}
+  - {path: app.html, role: Knowledge base page markup and styles}
+  - {path: app.js, role: 'Graph, list, side panel, AI batch, import and export buttons'}
+  - {path: settings.html, role: AI provider settings page}
+  - {path: settings.js, role: 'Provider presets, connection test, saving settings'}
+  - {path: core/schema.js, role: 'Bookmark fields, setting defaults, migration'}
+  - {path: core/storage.js, role: Bookmark and settings storage in chrome.storage.local}
+  - {path: core/ai.js, role: AI request and offline tag rules}
+  - {path: core/export.js, role: 'JSON import and export, Obsidian notes'}
+customize:
+  - {what: 'Extension name, version and permissions', where: manifest.json}
+  - {what: AI provider presets and default models, where: settings.js}
+  - {what: AI prompt and offline tag keywords, where: core/ai.js}
+  - {what: Bookmark fields and default settings, where: core/schema.js}
+  - {what: Knowledge base page styles and labels, where: app.html}
+  - {what: Popup colors and layout, where: popup.css}
+  - {what: Obsidian note format, where: core/export.js}
+known_issues: ['app.html loads D3 and JSZip from vendor/, which is missing; add them or graph and Obsidian export fail', Some interface texts are in Vietnamese, 'Offline tagging matches substrings, so .html URLs get the ai tag']
+source: https://github.com/bsquang/naotab
+commit: ed23f22c804b4e00a2aa21149ff95484fe582e1a
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ee9affed35601491acf2f14f182e32a998dfce1fffcb5ed47ae0ed483dd65599}
+copyright: Copyright (c) 2026 bsquang
+stars: 43
+last_upstream_commit: "2026-04-12"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

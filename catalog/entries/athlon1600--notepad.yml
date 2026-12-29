@@ -1,0 +1,70 @@
+schema_version: 1
+id: athlon1600--notepad
+name: Notepad
+description: Web notepad where a passphrase opens one browser-encrypted note.
+category: notes
+keywords: [notepad, online notes, private, encrypted, secret, passphrase, no signup]
+stack: [javascript, vuejs, nodejs, express, typescript]
+app_type: web
+features:
+  - text: Passphrase login, with keys derived in the browser by scrypt
+    evidence: [frontend/src/components/Home.vue]
+  - text: Note is AES-encrypted in the browser and saved as you type
+    evidence: [frontend/src/components/Editor.vue, frontend/src/classes/Security.js]
+  - text: Word, character, line and selection counts
+    evidence: [frontend/src/components/Editor.vue]
+  - text: Permanent deletion of the note
+    evidence: [frontend/src/components/Editor.vue]
+  - text: Scripts to publish an archive of notes and import notes from notepad.mx
+    evidence: [backend/bin/archive.sh, backend/bin/sync.sh]
+not_included: [Multiple notes per passphrase or a note list, User accounts or passphrase recovery, Rich text or Markdown, File attachments, Live sync between open sessions, Share links in the interface]
+good_for: A self-hosted minimal private scratchpad opened from any device with a passphrase
+not_for: Organizing many notes, long documents or highly sensitive secrets
+data_model: [note]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 28, loc: 1260, tokens: 14748}
+requires: [node 24, apt chromium]
+setup: [mkdir -p local, cp -r package.json backend frontend local, npm install --prefix local/backend, npm install --prefix local/frontend]
+build: npm run build --prefix local
+run: npm start --prefix local
+test: null
+port: 3000
+open: /
+env_required: [PUPPETEER_SKIP_DOWNLOAD, PUPPETEER_SKIP_CHROMIUM_DOWNLOAD, PUPPETEER_EXECUTABLE_PATH, CHROMIUM_FLAGS]
+config_files: []
+structure:
+  - {path: frontend/src/components, role: 'Header, login page and editor'}
+  - {path: frontend/src/classes, role: 'Key derivation, encryption and encrypted read and write'}
+  - {path: frontend/src/store.js, role: Login state and derived keys}
+  - {path: frontend/src/api.js, role: Browser calls to the notes API}
+  - {path: backend/src/index.ts, role: Server entry point and routes}
+  - {path: backend/src/NotesController.ts, role: 'Read, write and delete handlers'}
+  - {path: backend/src/Server.ts, role: 'Express setup, size limit, static files and errors'}
+  - {path: backend/src/Database.ts, role: Stores each note as a file}
+  - {path: backend/bin, role: Archive and sync scripts}
+  - {path: frontend/webpack.config.js, role: 'Frontend build, dev proxy and prerendering'}
+customize:
+  - {what: Key salt (changing it orphans notes) and header tagline, where: frontend/src/config.js}
+  - {what: 'Brand name, header link and note color', where: frontend/src/components/App.vue}
+  - {what: Login page text and backups link, where: frontend/src/components/Home.vue}
+  - {what: Page title and meta tags, where: frontend/public/index.html}
+  - {what: Note size limit, where: backend/src/Server.ts}
+  - {what: Replace file storage with a database, where: backend/src/Database.ts}
+  - {what: Domain for HTTPS with Caddy, where: etc/Caddyfile}
+known_issues: ['Note limit is about 5,000 characters (10 KB encrypted request)', Labelled AES-256 but uses a 16-byte key; IV comes from Math.random, Derived keys are printed to the browser console, Fixed salt and public archives allow offline guessing of weak passphrases, The API has no rate limit or storage quota, 'docker-compose.yml runs the published image, not this code', Build prerenders the page and needs Chrome or Chromium, "4 packages have critical vulnerabilities"]
+source: https://github.com/Athlon1600/notepad
+commit: c55c8630343274792edb7005e925dcf9a27c86c4
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "90243e40db019f033e15c0b1d22c22b1e067da86447382f11d0b9281ca32b9cc"}
+copyright: Copyright (c) 2021 Athlon1600
+stars: 178
+last_upstream_commit: "2026-04-12"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 5, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

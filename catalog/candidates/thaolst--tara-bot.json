@@ -1,0 +1,106 @@
+{
+ "category": "discord-telegram-bot",
+ "app_type": "bot",
+ "fields": {
+  "schema_version": 1,
+  "id": "thaolst--tara-bot",
+  "backing_services": [],
+  "size": {
+   "files": 9,
+   "loc": 1122,
+   "tokens": 17379
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install \"python-telegram-bot>=20.0\" \"anthropic>=0.50.0\" \"openai>=1.0.0\" \"httpx>=0.27.0\" \"python-dotenv>=1.0.0\" \"pydantic>=2.0\""
+  ],
+  "build": "python -m compileall -q src scripts && python -c \"import src.bot\"",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "TELEGRAM_TOKEN",
+   "ANTHROPIC_API_KEY",
+   "SERPAPI_KEY",
+   "ALLOWED_USER_ID"
+  ],
+  "config_files": [],
+  "source": "https://github.com/thaolst/tara-bot",
+  "commit": "93db0043490615242d8d2f38c68fdd9bc4e63939",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d1b94b02d02d1b789b595b0b603eeee0a08c17db2a975a4a06d279bb24cdd08c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Lê Song Tiên Thảo",
+  "stars": 63,
+  "last_upstream_commit": "2026-06-14",
+  "verification": "build",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Telegram bot, but it needs a real Telegram token and internet at startup, so it can only be checked by compiling and importing it.",
+  "category": "discord-telegram-bot",
+  "app_type": "bot",
+  "verify": "build",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "TELEGRAM_TOKEN",
+    "value": "test"
+   },
+   {
+    "name": "ANTHROPIC_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "SERPAPI_KEY",
+    "value": "test"
+   },
+   {
+    "name": "ALLOWED_USER_ID",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install \"python-telegram-bot>=20.0\" \"anthropic>=0.50.0\" \"openai>=1.0.0\" \"httpx>=0.27.0\" \"python-dotenv>=1.0.0\" \"pydantic>=2.0\""
+  ],
+  "build": "python -m compileall -q src scripts && python -c \"import src.bot\"",
+  "run": "python -m src.bot",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 23931,
+  "output": 1785,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06571
+ }
+}

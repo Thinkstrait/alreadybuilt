@@ -1,0 +1,96 @@
+{
+ "category": "travel-planning",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "saraswatayu--swoop",
+  "backing_services": [],
+  "size": {
+   "files": 89,
+   "loc": 21163,
+   "tokens": 353702
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[validation,cli]\" pytest hypothesis pytest-benchmark"
+  ],
+  "build": null,
+  "run": ".venv/bin/swoop --help",
+  "test": ".venv/bin/python -m pytest tests/ -m \"not live\"",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/saraswatayu/swoop",
+  "commit": "6a7c8212f5aa5bd6659926c9624a9e20c358378d",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "92d1a293a5d7f1f2affefcfab9b54951d8d4d58affd9c26a8e370073cc9f920a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Ayush Saraswat",
+  "stars": 101,
+  "last_upstream_commit": "2026-12-21",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a library that also ships a complete flight search command line program, which starts without an account, although real searches need internet access to Google Flights.",
+  "category": "travel-planning",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[validation,cli]\" pytest hypothesis pytest-benchmark"
+  ],
+  "build": null,
+  "run": ".venv/bin/swoop --help",
+  "test": ".venv/bin/python -m pytest tests/ -m \"not live\"",
+  "example": "_SWOOP_COMPLETE=bash_source .venv/bin/swoop",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: swoop [OPTIONS] [COMMAND] [ARGS]...\n\n  Swoop — search Google Flights from the terminal.\n\nOptions:\n  --version  Show the version and exit.\n  --help     Show this message and exit.\n\nCommands:\n  deals    Discover the best flight deals from an airport.\n  explore  Discover destinations you could fly to from an airport.\n  next     List the return flights for a chosen outbound flight.\n  price    Check the current bookable fare for a chosen itinerary.\n  search   Search for flights.\n",
+  "example_output": "_swoop_completion() {\n    local IFS=$'\\n'\n    local response\n\n    response=$(env COMP_WORDS=\"${COMP_WORDS[*]}\" COMP_CWORD=$COMP_CWORD _SWOOP_COMPLETE=bash_complete $1)\n\n    for completion in $response; do\n        IFS=',' read type value <<< \"$completion\"\n\n        if [[ $type == 'dir' ]]; then\n            COMPREPLY=()\n            compopt -o dirnames\n        elif [[ $type == 'file' ]]; then\n            COMPREPLY=()\n            compopt -o default\n        elif [[ $type == 'plain' ]]; then\n            COMPREPLY+=($value)\n        fi\n    done\n\n    return 0\n}\n\n_swoop_completion_setup() {\n    complete -o nosort -F _swoop_completion swoop\n}\n\n_swoop_completion_setup;\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 53897,
+  "output": 3574,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14353
+ }
+}

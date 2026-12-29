@@ -1,0 +1,73 @@
+schema_version: 1
+id: juzraai--dijnet-bot
+name: Díjnet Bot
+description: Downloads the bill files of a Díjnet (Hungarian e-billing) account into local folders.
+category: backup-sync
+keywords: [dijnet, bills, invoices, download, backup, archive, utility bills, szamla, hungary, household]
+stack: [javascript, nodejs]
+app_type: cli
+features:
+  - text: Signs in to Díjnet and reads the bill list from an empty search
+    evidence: [src/dijnet-agent.js, src/dijnet-parser.js]
+  - text: Downloads the files linked on each new bill's download page
+    evidence: [src/main.js, src/dijnet-browser.js]
+  - text: Sorts files into folders by provider, issuer ID and issue date
+    evidence: [src/repo.js]
+  - text: Skips bills already listed as done in kesz.txt
+    evidence: [src/repo.js]
+  - text: Waits at least 3 seconds before each request
+    evidence: [src/dijnet-browser.js, src/configurator.js]
+  - text: Takes settings from .env, environment or options; prompts for a missing login
+    evidence: [src/configurator.js]
+not_included: [Graphical interface, Bill payment, Built-in scheduling, Filtering by date or provider, Billing sites other than Díjnet, Email or message notifications, Cloud storage upload, More than one account per run]
+good_for: Díjnet users who want local copies of their bills, run by hand or as a scheduled task
+not_for: People without a Díjnet account or who want a graphical bill manager
+data_model: [Bill, BillFile]
+auth: [none]
+external_services: [Díjnet account]
+backing_services: []
+ui_languages: [hu]
+size: {files: 16, loc: 951, tokens: 11326}
+requires: [node 22]
+setup: [npm install --omit=dev]
+build: null
+run: node index.js
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: index.js, role: Entry point with single-instance lock}
+  - {path: src/main.js, role: 'Run flow: sign in, search, download loop'}
+  - {path: src/dijnet-agent.js, role: Díjnet page actions and checks}
+  - {path: src/dijnet-browser.js, role: 'Base URL, request delay, file download, debug dumps'}
+  - {path: src/dijnet-parser.js, role: Parses the bill table and download links}
+  - {path: src/repo.js, role: Output folders and list of finished bills}
+  - {path: src/configurator.js, role: 'Reads environment, arguments and prompts'}
+  - {path: src/config.js, role: Default settings}
+  - {path: src/cli.js, role: Command-line options and help text}
+  - {path: src/logger.js, role: Console output and error log}
+  - {path: compose.yml, role: Docker Compose service and output volume}
+customize:
+  - {what: 'Díjnet login and folders, set in a .env copy of the example', where: ".env.example"}
+  - {what: 'Default output folder, done file and request delay', where: src/config.js}
+  - {what: Folder layout of downloaded bills, where: src/repo.js}
+  - {what: Bill table columns and download link selection, where: src/dijnet-parser.js}
+  - {what: 'Díjnet base URL, headers and file saving', where: src/dijnet-browser.js}
+  - {what: Sign-in and search requests, where: src/dijnet-agent.js}
+  - {what: Command-line options and help text, where: src/cli.js}
+known_issues: ['index.js does not await start(), so errors such as a failed login skip error.log', A bill with no download links found is still marked as done, compose.yml does not pass LOG_MODE or TEMP_DIR to the container, 'Reads Díjnet web pages, so site changes can break it']
+source: https://github.com/juzraai/dijnet-bot
+commit: f5bb6285ac65c97d37836bd8237735461a90e25c
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6bde98083400cc6a91f888616a5e97839584b1044e8c23f7e955cca87de37127"}
+copyright: Copyright (c) 2019 Zsolt Jurányi
+stars: 42
+last_upstream_commit: "2026-02-28"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

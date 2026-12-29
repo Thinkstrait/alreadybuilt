@@ -1,0 +1,74 @@
+schema_version: 1
+id: ephigenia--mite-cli
+name: mite-cli
+description: Command line client for the mite.de time tracking service to log work, run timers and view reports.
+category: time-tracking
+keywords: [time tracking, timesheet, work log, timer, billable hours, freelancer, terminal, hours report]
+stack: [javascript, nodejs]
+app_type: cli
+features:
+  - text: List time entries by period, with filters, sorting and grouped reports
+    evidence: [source/mite-list.js]
+  - text: Create time entries interactively or from arguments
+    evidence: [source/mite-new.js]
+  - text: Start, stop and resume the timer
+    evidence: [source/mite-start.js, source/mite-stop.js]
+  - text: Edit, delete, lock and unlock time entries
+    evidence: [source/mite-amend.js, source/mite-lock.js]
+  - text: List and filter user accounts
+    evidence: [source/mite-users.js]
+  - text: Output as table, JSON or pipe-separated text
+    evidence: [source/lib/data-output.js]
+  - text: Shell tab completion
+    evidence: [source/lib/auto-complete/index.js]
+not_included: [Offline use or local storage of time entries, Graphical or web interface, CSV export, Multiple account profiles, Creating or editing user accounts]
+good_for: mite.de users who track time from a terminal or shell scripts
+not_for: Anyone wanting a standalone time tracker or a graphical interface
+data_model: [time_entry, customer, project, service, user]
+auth: [api-key]
+external_services: [mite.de]
+backing_services: []
+ui_languages: [en]
+size: {files: 90, loc: 5956, tokens: 70519}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: node source/mite.js --help
+test: npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: source/mite.js, role: Entry point that registers the subcommands}
+  - {path: source, role: One mite-*.js file per command}
+  - {path: source/lib/mite-api.js, role: 'API wrapper with sorting, filtering and caching'}
+  - {path: source/lib/mite-tracker.js, role: 'HTTP calls to read, start and stop the timer'}
+  - {path: source/lib/commands, role: Column and sort definitions for list output}
+  - {path: source/lib/options, role: Shared command line option definitions}
+  - {path: source/lib/data-output.js, role: 'Table, JSON and text output'}
+  - {path: source/lib/period.js, role: Turns period words and dates into query parameters}
+  - {path: source/lib/auto-complete, role: Shell completion for commands and values}
+  - {path: source/config.js, role: Default settings and config file loading}
+customize:
+  - {what: 'Currency, default columns, note highlighting, cache time', where: source/config.js}
+  - {what: 'Command names, banner and descriptions', where: source/mite.js}
+  - {what: Columns of the time entry list, where: source/lib/commands/list.js}
+  - {what: Add output formats such as CSV, where: source/lib/data-output.js}
+  - {what: Accepted period and date words, where: source/lib/period.js}
+  - {what: 'Duration, money and number formatting', where: source/lib/formater.js}
+  - {what: Package and executable name, where: package.json}
+known_issues: ['users --search matches names only, not email or note as its help says', Cached lists last 5 days and are not separated by account, amend and new read the note from /dev/stdin if input is not a terminal, "1 npm package has a critical vulnerability"]
+source: https://github.com/Ephigenia/mite-cli
+commit: f02eaa21862c6a142aaae6116014a7c09d9d16c9
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "60f91a9ca0bfa0306ed06354c8629215e0a440588862c429fc76e4a5b1e81348"}
+copyright: Copyright (c) 2017 Ephigenia M. Eichner
+stars: 24
+last_upstream_commit: "2026-09-26"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

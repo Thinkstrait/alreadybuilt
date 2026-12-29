@@ -1,0 +1,65 @@
+schema_version: 1
+id: darekkay--todoist-export
+name: Export for Todoist
+description: Lets Todoist users download their data as a JSON or CSV backup file.
+category: backup-sync
+keywords: [todoist, backup, export, tasks, to-do list, spreadsheet, download data]
+stack: [javascript, nodejs, express, pug]
+app_type: web
+features:
+  - text: Todoist OAuth sign-in asking for read-only access
+    evidence: [src/app.js]
+  - text: JSON export of synced Todoist account data
+    evidence: [src/app.js]
+  - text: CSV export of tasks with project and user names
+    evidence: [src/app.js]
+  - text: Option to add completed tasks to JSON for Premium accounts
+    evidence: [src/app.js, public/js/client.js]
+  - text: Reusable download link for automated backups
+    evidence: [public/js/client.js, src/app.js]
+not_included: [Import or restore into Todoist, Built-in scheduled backups, Storage of backups on the server or in cloud storage, CSV export of projects or comments as separate files, Filtering the export by project or date]
+good_for: Todoist users who want a file copy of their tasks, or a base for a small OAuth data export tool.
+not_for: Restoring or syncing data, or backing up services other than Todoist.
+data_model: []
+auth: [oauth]
+external_services: [Todoist]
+backing_services: []
+ui_languages: [en]
+size: {files: 9, loc: 531, tokens: 5633}
+requires: [node 18]
+setup: [npm ci, cp src/config.js.example src/config.js]
+build: null
+run: npm start
+test: null
+port: 3000
+open: /todoist-export/
+env_required: []
+config_files: []
+structure:
+  - {path: src/app.js, role: 'Routes, OAuth, Todoist API calls and JSON/CSV export'}
+  - {path: src/index.js, role: Starts the HTTP or HTTPS server}
+  - {path: src/config.js.example, role: Template for src/config.js}
+  - {path: src/views, role: Pug templates for the home and error pages}
+  - {path: public/js/client.js, role: Handles the OAuth return and builds the download link}
+  - {path: public/stylesheets/style.css, role: Page styling}
+customize:
+  - {what: 'Todoist client ID and secret, port, SSL (copy to config.js)', where: src/config.js.example}
+  - {what: CSV field conversion and export logic, where: src/app.js}
+  - {what: 'Home page text, export form and changelog', where: src/views/index.pug}
+  - {what: Page title and social sharing tags, where: src/views/layout.pug}
+  - {what: Author and repository links in the footer, where: src/views/footer.pug}
+  - {what: Colors and layout, where: public/stylesheets/style.css}
+known_issues: ['Access token is put in URLs, and the request log prints them.', 'If loading completed tasks fails, the export omits them without warning.', 'OAuth state holds only the export format, so forged callbacks are not checked.', Error pages show stack traces unless NODE_ENV is production., Todoist app redirect URL must end in /todoist-export/; that path is hardcoded., "3 packages have critical vulnerabilities."]
+source: https://github.com/darekkay/todoist-export
+commit: "7b1b54c2c146c66b95d850ef8daba0103193b9b7"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "474c91d564ccb9ba21d08265a64d7dc878360766d3a67e53996afab76859de2b"}
+copyright: Copyright (c) 2014-2021 Darek Kay
+stars: 188
+last_upstream_commit: "2026-02-17"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

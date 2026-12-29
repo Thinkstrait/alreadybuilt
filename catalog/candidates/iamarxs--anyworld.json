@@ -1,0 +1,113 @@
+{
+ "category": "game",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "iamarxs--anyworld",
+  "backing_services": [],
+  "size": {
+   "files": 101,
+   "loc": 27651,
+   "tokens": 479509
+  },
+  "requires": [
+   "python 3.11",
+   "node 22"
+  ],
+  "setup": [
+   "pip install -e \".[dev]\"",
+   "cp config.example.yaml config.yaml"
+  ],
+  "build": null,
+  "run": "python -m uvicorn api.server:app --host 0.0.0.0 --port 4141",
+  "test": null,
+  "port": 4141,
+  "open": "/",
+  "env_required": [
+   "AD_SERVER__HOST_PASSWORD",
+   "AD_SERVER__PLAYER_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/iamarxs/AnyWorld",
+  "commit": "fe481d9572efdf62ae1a6bf4487a7011b8e6191d",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0f1dffec140523015529acfb8903cb2f13799bce7ff9a3086cb7d94f1f3a8d01"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 iamarxs",
+  "stars": 46,
+  "last_upstream_commit": "2026-12-16",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete multiplayer text adventure web server whose interface starts without an AI backend, which is only needed to generate the story.",
+  "category": "game",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "AD_SERVER__HOST_PASSWORD",
+    "value": "test-host"
+   },
+   {
+    "name": "AD_SERVER__PLAYER_PASSWORD",
+    "value": "test-player"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -e \".[dev]\"",
+   "cp config.example.yaml config.yaml"
+  ],
+  "build": null,
+  "run": "python -m uvicorn api.server:app --host 0.0.0.0 --port 4141",
+  "test": "python -m pytest",
+  "example": null,
+  "port": 4141,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4141",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4141/",
+  "title": "Anyworld",
+  "elements": 3
+ },
+ "page_text": "Anyworld\n\nThe first user must enter the host password. Other users join afterward.\n\nPlayer name\nPassword\nJoin game\n\nConnected",
+ "attempts": 3,
+ "usage": {
+  "input": 47755,
+  "output": 4293,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13844
+ }
+}

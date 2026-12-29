@@ -1,0 +1,73 @@
+schema_version: 1
+id: cbenning--fussel
+name: Fussel
+description: Builds a static web gallery from photo folders, for people publishing their own photos.
+category: media-library
+keywords: [photo gallery, albums, photography, family photos, portfolio, pictures, face tags]
+stack: [python, react, pillow, vite]
+app_type: cli
+features:
+  - text: Makes albums from photo folders, including sub-folders
+    evidence: [fussel/generator/albums.py]
+  - text: People pages from face tags embedded in XMP
+    evidence: [fussel/generator/people.py]
+  - text: Photo viewer with zoom, face boxes and EXIF panel
+    evidence: [fussel/web/src/component/PhotoViewer.jsx, fussel/web/src/component/PhotoInfoPanel.jsx]
+  - text: All-photos view with date sort, people filter and timeline
+    evidence: [fussel/web/src/component/Collection.jsx, fussel/web/src/component/TimelineScrollbar.jsx]
+  - text: Watermarks resized copies
+    evidence: [fussel/generator/photo.py]
+  - text: Removes GPS data from published images unless enabled
+    evidence: [fussel/generator/privacy/__init__.py, fussel/generator/photo.py]
+  - text: Can turn off downloading of original photos
+    evidence: [fussel/generator/photo.py, fussel/generator/sweep.py]
+not_included: [Uploading or editing photos in the browser, Login or password-protected albums, Automatic face recognition, Video files, HEIC or RAW photos, Map view of photo locations]
+good_for: Photographers and families publishing their photos on a static web host.
+not_for: Galleries where visitors upload photos or need to sign in.
+data_model: [Album, Photo, Person, Face]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 114, loc: 12895, tokens: 203702}
+requires: [python 3.12, node 24]
+setup: ['pip install -e ".[test]"', cd fussel/web && npm ci]
+build: cd fussel/web && npm run build && cd ../.. && python -m fussel.fussel --config config.yml
+run: python -m http.server 8000 --directory site
+test: null
+port: 8000
+open: /
+env_required: []
+config_files:
+  - {path: config.yml, purpose: Gallery settings; uses the images in the repository as sample photos. Point input_path at your own photo folder.}
+structure:
+  - {path: fussel/fussel.py, role: Command-line entry and config loading}
+  - {path: fussel/generator/generate.py, role: Generation run and JSON data files}
+  - {path: fussel/generator/albums.py, role: Folder walk and worker pool}
+  - {path: fussel/generator/photo.py, role: 'Resizing, watermark and EXIF per photo'}
+  - {path: fussel/generator/people.py, role: Face tags and people}
+  - {path: fussel/generator/privacy, role: Metadata removal from images}
+  - {path: fussel/web/src/component, role: React gallery pages and photo viewer}
+  - {path: docker, role: Image build and config from environment variables}
+  - {path: tests, role: Python tests}
+customize:
+  - {what: 'Paths, title and options (copy to config.yml)', where: sample_config.yml}
+  - {what: Default settings and photo sizes, where: fussel/generator/config.py}
+  - {what: Default watermark image, where: fussel/web/src/images/fussel-watermark.png}
+  - {what: Top navigation bar, where: fussel/web/src/component/Navbar.jsx}
+  - {what: Gallery grid and column layout, where: fussel/web/src/component/Collection.jsx}
+  - {what: Global styles, where: fussel/web/src/index.css}
+known_issues: [A Fussel watermark image is added by default, Icons in fussel/web/src/component/Icon.jsx are under CC BY 4.0]
+source: https://github.com/cbenning/fussel
+commit: "7a6397bfda40f7c086a06f7fbd8bc599196d184e"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a0d58d05841ebfa6d84822d90919c9f5a5702489fb17477871dede5cc90ea250}
+copyright: Copyright (c) 2020 - present Christopher Benninger
+stars: 331
+last_upstream_commit: "2026-12-14"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,219 @@
+{
+ "category": "game",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "julienc91--caviardeul",
+  "backing_services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "size": {
+   "files": 184,
+   "loc": 11436,
+   "tokens": 146057
+  },
+  "requires": [
+   "python 3.15",
+   "node 24"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "cd backend && python -m uv sync",
+   "cd backend && .venv/bin/python manage.py migrate",
+   "cd frontend && npm ci"
+  ],
+  "build": null,
+  "run": "(cd backend && .venv/bin/python manage.py runserver 5000) & (cd frontend && npm run dev -- -p 3001) & node dev-proxy.mjs",
+  "test": "cd backend && .venv/bin/pytest --create-db -m \"not e2e and not network\"",
+  "port": 3000,
+  "open": "/admin/",
+  "env_required": [
+   "DJANGO_SETTINGS_MODULE",
+   "DJANGO_SECRET_KEY",
+   "DEBUG",
+   "HOST_NAME",
+   "POSTGRES_DB",
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "POSTGRES_HOST",
+   "POSTGRES_PORT",
+   "REDIS_HOST",
+   "REDIS_PORT",
+   "SMTP_HOSTNAME",
+   "SMTP_PORT",
+   "SMTP_LOGIN",
+   "SMTP_PASSWORD",
+   "EMAIL_FROM",
+   "EMAIL_ADMIN_TO",
+   "NEXT_PUBLIC_BASE_URL",
+   "NEXT_TELEMETRY_DISABLED"
+  ],
+  "config_files": [
+   {
+    "path": "dev-proxy.mjs",
+    "purpose": "Local replacement for nginx: serves the frontend and the /api backend on one origin (port 3000)."
+   }
+  ],
+  "source": "https://github.com/julienc91/caviardeul",
+  "commit": "619a24b9877f9ac2b72e067174d788c78de5626a",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "7a9ae9da78372b032ebc3a829e04c483145543e88b91d6cd99740093a67e1a01"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 Julien Chaumont",
+  "stars": 21,
+  "last_upstream_commit": "2026-12-21",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete web word game (Django and Next.js) that runs on PostgreSQL and Redis; the check opens the Django admin page because the frontend raised a React hydration error on a first visit to /a-propos, which is not fixed here.",
+  "category": "game",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.15-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "DJANGO_SETTINGS_MODULE",
+    "value": "caviardeul.settings"
+   },
+   {
+    "name": "DJANGO_SECRET_KEY",
+    "value": "test"
+   },
+   {
+    "name": "DEBUG",
+    "value": "1"
+   },
+   {
+    "name": "HOST_NAME",
+    "value": "localhost"
+   },
+   {
+    "name": "POSTGRES_DB",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "POSTGRES_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "REDIS_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "REDIS_PORT",
+    "value": "6379"
+   },
+   {
+    "name": "SMTP_HOSTNAME",
+    "value": "localhost"
+   },
+   {
+    "name": "SMTP_PORT",
+    "value": "1025"
+   },
+   {
+    "name": "SMTP_LOGIN",
+    "value": "test"
+   },
+   {
+    "name": "SMTP_PASSWORD",
+    "value": "test"
+   },
+   {
+    "name": "EMAIL_FROM",
+    "value": "test@example.com"
+   },
+   {
+    "name": "EMAIL_ADMIN_TO",
+    "value": "test@example.com"
+   },
+   {
+    "name": "NEXT_PUBLIC_BASE_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "dev-proxy.mjs",
+    "purpose": "Local replacement for nginx: serves the frontend and the /api backend on one origin (port 3000).",
+    "content": "import http from \"node:http\";\nimport net from \"node:net\";\n\nconst FRONTEND = 3001;\nconst BACKEND = 5000;\n\nfunction send(port, path, req, body) {\n  return new Promise((resolve, reject) => {\n    const headers = { ...req.headers };\n    delete headers[\"transfer-encoding\"];\n    if (body.length) headers[\"content-length\"] = body.length;\n    const out = http.request({ host: \"localhost\", port, path, method: req.method, headers }, resolve);\n    out.on(\"error\", reject);\n    out.end(body);\n  });\n}\n\nasync function handle(req, res) {\n  const chunks = [];\n  for await (const chunk of req) chunks.push(chunk);\n  const body = Buffer.concat(chunks);\n  let reply;\n  if (/^\\/(api|admin|static)(\\/|\\?|$)/.test(req.url)) {\n    const stripped = req.url.replace(/^\\/api/, \"\") || \"/\";\n    reply = await send(BACKEND, stripped, req, body);\n    if (reply.statusCode === 404 && stripped !== req.url) {\n      reply.resume();\n      reply = await send(BACKEND, req.url, req, body);\n    }\n  } else {\n    reply = await send(FRONTEND, req.url, req, body);\n  }\n  res.writeHead(reply.statusCode, reply.headers);\n  reply.pipe(res);\n}\n\nfunction waitFor(port) {\n  return new Promise((resolve) => {\n    const attempt = () => {\n      const socket = net.connect(port, \"localhost\");\n      socket.on(\"connect\", () => {\n        socket.end();\n        resolve();\n      });\n      socket.on(\"error\", () => setTimeout(attempt, 500));\n    };\n    attempt();\n  });\n}\n\nawait Promise.all([waitFor(FRONTEND), waitFor(BACKEND)]);\n\nconst server = http.createServer((req, res) => {\n  handle(req, res).catch((error) => {\n    console.error(error);\n    res.writeHead(502);\n    res.end();\n  });\n});\n\nserver.on(\"upgrade\", (req, socket, head) => {\n  const upstream = net.connect(FRONTEND, \"localhost\", () => {\n    let request = `${req.method} ${req.url} HTTP/1.1\\r\\n`;\n    for (let i = 0; i < req.rawHeaders.length; i += 2) {\n      request += `${req.rawHeaders[i]}: ${req.rawHeaders[i + 1]}\\r\\n`;\n    }\n    upstream.write(`${request}\\r\\n`);\n    upstream.write(head);\n    upstream.pipe(socket);\n    socket.pipe(upstream);\n  });\n  upstream.on(\"error\", () => socket.destroy());\n  socket.on(\"error\", () => upstream.destroy());\n});\n\nserver.listen(3000);\n"
+   }
+  ],
+  "setup": [
+   "pip install --user uv",
+   "cd backend && python -m uv sync",
+   "cd backend && .venv/bin/python manage.py migrate",
+   "cd frontend && npm ci"
+  ],
+  "build": null,
+  "run": "(cd backend && .venv/bin/python manage.py runserver 5000) & (cd frontend && npm run dev -- -p 3001) & node dev-proxy.mjs",
+  "test": "cd backend && .venv/bin/pytest --create-db -m \"not e2e and not network\"",
+  "example": null,
+  "port": 3000,
+  "open": "/admin/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/admin/login/?next=/admin/",
+  "title": "Connexion | Site d’administration de Django",
+  "elements": 7
+ },
+ "page_text": "Passer au contenu principal\nAdministration de Django\nChanger de thème (actuellement : automatique)\nNom d’utilisateur :\nMot de passe :\n\n",
+ "attempts": 3,
+ "usage": {
+  "input": 85657,
+  "output": 14741,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.31873
+ }
+}

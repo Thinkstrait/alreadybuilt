@@ -1,0 +1,96 @@
+{
+ "category": "chat",
+ "app_type": "mobile",
+ "fields": {
+  "schema_version": 1,
+  "id": "sameetasadullah--bisto-chat-firebase",
+  "backing_services": [],
+  "size": {
+   "files": 39,
+   "loc": 3081,
+   "tokens": 49217
+  },
+  "requires": [
+   "android sdk 35",
+   "apt openjdk-11-jdk-headless"
+  ],
+  "setup": [
+   "cp app/google-services.example.json app/google-services.json"
+  ],
+  "build": "./gradlew assembleDebug testDebugUnitTest --no-daemon",
+  "run": null,
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "JAVA_HOME"
+  ],
+  "config_files": [],
+  "source": "https://github.com/SameetAsadullah/bisto-chat-firebase",
+  "commit": "a49242c57ed77a5e106d66efe020512895175cb7",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "707641a1672e1d40bc08709ce71d166cebe2d8e71e29fe8325c693dda6577e9d"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 Sameet Asadullah",
+  "stars": 46,
+  "last_upstream_commit": "2026-10-14",
+  "verification": "build",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Android chat app; using it needs an emulator and a Firebase project, but it compiles with the example Firebase configuration.",
+  "category": "chat",
+  "app_type": "mobile",
+  "verify": "build",
+  "image": "ghcr.io/cirruslabs/android-sdk:35",
+  "packages": [
+   "openjdk-11-jdk-headless"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "JAVA_HOME",
+    "value": "/usr/lib/jvm/java-11-openjdk-amd64"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp app/google-services.example.json app/google-services.json"
+  ],
+  "build": "./gradlew assembleDebug testDebugUnitTest --no-daemon",
+  "run": null,
+  "test": "./gradlew testDebugUnitTest --offline --no-daemon",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {},
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 20579,
+  "output": 2811,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06926
+ }
+}

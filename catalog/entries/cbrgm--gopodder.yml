@@ -1,0 +1,70 @@
+schema_version: 1
+id: cbrgm--gopodder
+name: goPodder
+description: Self-hosted server that syncs podcast subscriptions and episode progress across gPodder-compatible apps.
+category: backup-sync
+keywords: [podcast, sync, subscriptions, episodes, listening progress, self-hosted, antennapod]
+stack: [go, sqlite, postgresql, templ]
+app_type: web
+features:
+  - text: gPodder API sync of podcast subscriptions
+    evidence: [gopodder/api_subscriptions.go]
+  - text: Sync of episode actions and playback position
+    evidence: [gopodder/api_episodes.go]
+  - text: Web UI to manage accounts, sync logins and settings
+    evidence: [gopodder/web_handler.go]
+  - text: Admin and standard roles, optional self-registration
+    evidence: [gopodder/web_handler.go]
+  - text: REST API with API keys for managing users and subscriptions
+    evidence: [gopodder/api_keys.go]
+  - text: Public OPML and RSS share links for subscriptions
+    evidence: [gopodder/web_handler.go]
+  - text: Scheduled cleanup of old episode data and inactive accounts
+    evidence: [gopodder/server.go]
+not_included: [Podcast player, 'Fetching feeds, titles or artwork', Podcast directory or search, Per-device subscription lists, Single sign-on, Password reset by email]
+good_for: Families or small groups who want their own sync server for AntennaPod, gPodder or similar apps.
+not_for: People who want a podcast player or media server; it only syncs data between apps.
+data_model: [accounts, users, user_sessions, devices, subscriptions, episodes, api_keys, settings]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 45, loc: 13085, tokens: 177674}
+requires: [go 1.27]
+setup: [go mod download]
+build: go build -o bin/gopodder ./cmd/gopodder
+run: bin/gopodder serve
+test: go test ./...
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/gopodder/main.go, role: 'Entry point, command flags and environment variables'}
+  - {path: gopodder/server.go, role: 'Startup, database choice and cleanup jobs'}
+  - {path: gopodder/api.go, role: 'Routes, middleware chain and gPodder auth wrapper'}
+  - {path: gopodder/web_handler.go, role: Web UI request handlers}
+  - {path: gopodder/web, role: Page templates and view data types}
+  - {path: gopodder/store_sql.go, role: Database access}
+  - {path: gopodder/pggen, role: 'Schema, migrations and generated queries'}
+customize:
+  - {what: 'Styles, brand name and navigation (run templ generate)', where: gopodder/web/layout.templ}
+  - {what: Page texts and forms (run templ generate), where: gopodder/web/pages.templ}
+  - {what: Retention defaults and limits, where: gopodder/server.go}
+  - {what: Subscription sync behavior, where: gopodder/api_subscriptions.go}
+  - {what: REST API endpoints, where: gopodder/api_keys.go}
+  - {what: Database changes as new numbered files, where: gopodder/pggen/migrations}
+known_issues: []
+source: https://github.com/cbrgm/gopodder
+commit: "40b5b006af3394270597038851391a1ac85a0f08"
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "233d2813ce8a34aa4037037946b5d09d9b73d2e9eb899a6e0d6cf1c14bc3464d"}
+copyright: Copyright 2024 Chris Bargmann
+stars: 75
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

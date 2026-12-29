@@ -1,0 +1,137 @@
+{
+ "category": "asset-management",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "shagu--macaco",
+  "backing_services": [],
+  "size": {
+   "files": 65,
+   "loc": 8483,
+   "tokens": 121813
+  },
+  "requires": [
+   "node 24",
+   "apt libasound2 libatk-bridge2.0-0",
+   "apt libatk1.0-0 libatspi2.0-0 libcairo2",
+   "apt libcups2 libdbus-1-3 libdrm2 libgbm1",
+   "apt libgtk-3-0 libnspr4 libnss3",
+   "apt libpango-1.0-0 libxcomposite1",
+   "apt libxdamage1 libxfixes3 libxkbcommon0",
+   "apt libxrandr2 libxss1 libxtst6"
+  ],
+  "setup": [
+   "npm ci",
+   "npx install-electron"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": "npm test",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "ELECTRON_DISABLE_SANDBOX",
+   "NODE_USE_ENV_PROXY",
+   "ELECTRON_GET_USE_PROXY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/shagu/macaco",
+  "commit": "40ba338bdc549af00b63917391b54be9fa53c8b5",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3e008784dfee90b422dd8bae70b3f801bb84e590b31c1847219d30e1f076126e"
+   }
+  ],
+  "copyright": "Copyright (c) 2023-2026 Eric Mauser (Shagu)",
+  "stars": 29,
+  "last_upstream_commit": "2026-12-11",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: postinstall: install-app-deps"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Electron desktop app for managing a card collection that needs no account, and only downloading card data and images needs internet.",
+  "category": "asset-management",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "node:24-bookworm",
+  "packages": [
+   "libgtk-3-0",
+   "libnss3",
+   "libnspr4",
+   "libasound2",
+   "libgbm1",
+   "libxss1",
+   "libxtst6",
+   "libatk1.0-0",
+   "libatk-bridge2.0-0",
+   "libcups2",
+   "libdrm2",
+   "libxkbcommon0",
+   "libxcomposite1",
+   "libxdamage1",
+   "libxrandr2",
+   "libxfixes3",
+   "libpango-1.0-0",
+   "libcairo2",
+   "libatspi2.0-0",
+   "libdbus-1-3"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ELECTRON_DISABLE_SANDBOX",
+    "value": "1"
+   },
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   },
+   {
+    "name": "ELECTRON_GET_USE_PROXY",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npx install-electron"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"Macaco\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 20475,
+  "output": 2660,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06755
+ }
+}

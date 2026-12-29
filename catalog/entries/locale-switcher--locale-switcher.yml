@@ -1,0 +1,71 @@
+schema_version: 1
+id: locale-switcher--locale-switcher
+name: Locale Switcher
+description: Browser extension that changes the locale websites see, for testing localization.
+category: browser-extension
+keywords: [language switcher, localization, translation test, i18n, region, qa]
+stack: [svelte, typescript, wxt]
+app_type: extension
+features:
+  - text: Sets the Accept-Language header per tab
+    evidence: [src/entrypoints/background/index.ts]
+  - text: Overrides navigator.language and navigator.languages in pages
+    evidence: [src/public/override-language.js, src/entrypoints/content/index.ts]
+  - text: Locale per tab or for all tabs, with optional persistence
+    evidence: [src/entrypoints/background/index.ts]
+  - text: Fuzzy locale search and starred favorites
+    evidence: [src/entrypoints/popup/components/List.svelte]
+  - text: Multiple locales at once, reordered by drag and drop
+    evidence: [src/entrypoints/popup/components/Selected.svelte]
+  - text: Keyboard control of the list and a shortcut to open the popup
+    evidence: [src/entrypoints/popup/components/List.svelte, wxt.config.ts]
+  - text: Shows the active locale on the badge
+    evidence: [src/entrypoints/background/index.ts]
+not_included: [Time zone override, Geolocation spoofing, Override of the default locale used by Intl formatting, Translated interface, Settings sync across devices]
+good_for: Developers and testers checking how websites behave in other locales.
+not_for: Translating page text or hiding your location.
+data_model: [Settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 41, loc: 1205, tokens: 14238}
+requires: [node 22]
+setup: [npx --yes pnpm@10.5.2 install --frozen-lockfile]
+build: npm run build
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/entrypoints/background/index.ts, role: 'Tab locale state, header rules, badge, messages'}
+  - {path: src/entrypoints/content/index.ts, role: Keeps the locale in page storage and injects the override}
+  - {path: src/public/override-language.js, role: Redefines the navigator language properties}
+  - {path: src/entrypoints/popup/components, role: 'Popup screens: selection, list, settings, footer'}
+  - {path: src/entrypoints/popup/stores, role: Popup state and messages to the background}
+  - {path: src/lib, role: 'Settings storage, locale data, helpers, types'}
+  - {path: wxt.config.ts, role: 'Manifest, version and permissions'}
+customize:
+  - {what: 'Extension name, description, permissions and shortcut', where: wxt.config.ts}
+  - {what: Extension icon, where: src/public/icon/256.png}
+  - {what: 'Colors, fonts and popup size', where: src/entrypoints/popup/main.css}
+  - {what: List of offered locales, where: src/lib/locales.json}
+  - {what: Default settings, where: src/lib/settings.ts}
+  - {what: Header value and request rules, where: src/entrypoints/background/index.ts}
+  - {what: Repository link in the popup footer, where: src/entrypoints/popup/components/Footer.svelte}
+known_issues: ['Enter replaces the whole selection, even in multiple mode', 'Reset key is Delete, though the shortcut help shows a Backspace icon', settings.ts and utils.ts import types from a missing folder, scripts/download-locales.mjs has a wrong output path and undeclared packages]
+source: https://github.com/locale-switcher/locale-switcher
+commit: e62b5abac8c9379eb5b74f15fcfe261e7403f7cf
+main_language: svelte
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ae21ffaf4b1023ba7efe10a7c48bf3c58c4369623a9f737205c517ba74cf59d2}
+copyright: Copyright (c) 2025 Locale Switcher Team
+stars: 204
+last_upstream_commit: "2026-04-05"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

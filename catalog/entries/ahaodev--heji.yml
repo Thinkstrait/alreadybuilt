@@ -1,0 +1,71 @@
+schema_version: 1
+id: ahaodev--heji
+name: Heji
+description: Android bookkeeping app for households or groups to record income and expenses in shared account books.
+category: expense-tracking
+keywords: [bookkeeping, expense tracker, ledger, spending, money, family, shared, income]
+stack: [kotlin, android, room, sqlite]
+app_type: mobile
+features:
+  - text: Income and expense entry with category, remark, photos
+    evidence: [app/src/main/java/com/hao/heji/ui/create/CreateBillFragment.kt]
+  - text: Multiple books with preset categories
+    evidence: [app/src/main/java/com/hao/heji/data/repository/BookRepository.kt]
+  - text: Monthly and yearly charts and totals
+    evidence: [app/src/main/java/com/hao/heji/ui/report/ReportFragment.kt]
+  - text: Imports Alipay and WeChat Pay files
+    evidence: [app/src/main/java/com/hao/heji/ui/setting/SettingViewModel.kt]
+  - text: Join a book by share code (needs server)
+    evidence: [app/src/main/java/com/hao/heji/ui/book/BookViewModel.kt]
+  - text: Syncs books, bills, photos to a server
+    evidence: [app/src/main/java/com/hao/heji/sync/SyncTrigger.kt]
+  - text: Offline-only mode without an account
+    evidence: [app/src/main/java/com/hao/heji/ui/user/login/LoginFragment.kt]
+not_included: [Sync server code, Budgets, Recurring bills, Bill search, Wallet accounts and transfers]
+good_for: Chinese-language shared bookkeeping on Android
+not_for: iOS or web users
+data_model: [Book, Bill, Category, Image]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 164, loc: 10278, tokens: 141387}
+requires: [android sdk 35, apt openjdk-21-jdk]
+setup: ['keytool -genkeypair -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -keystore debug.keystore -dname "CN=Android Debug,O=Android,C=US"']
+build: "./gradlew --no-daemon :app:assembleDebug :app:assembleDebugUnitTest"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: local.properties, purpose: 'Signing settings that the Gradle build requires, pointing to a local debug keystore.'}
+structure:
+  - {path: app/src/main/java/com/hao/heji/ui, role: Screens and view models}
+  - {path: app/src/main/java/com/hao/heji/data, role: 'Room database, DAOs, repositories'}
+  - {path: app/src/main/java/com/hao/heji/sync, role: 'Upload, pull and MQTT notifications'}
+  - {path: app/src/main/java/com/hao/heji/network, role: HTTP client for the server API}
+  - {path: app/src/main/java/com/hao/heji/utils/excel, role: Readers for imported bill files}
+  - {path: app/src/main/res, role: 'Layouts, navigation and resources'}
+  - {path: docs/sync-v2.md, role: Sync protocol notes for the server}
+customize:
+  - {what: 'App name, application ID and version', where: app/build.gradle.kts}
+  - {what: Colors, where: app/src/main/res/values/colors.xml}
+  - {what: Book types and preset categories, where: app/src/main/java/com/hao/heji/data/BookType.kt}
+  - {what: Server API endpoints, where: app/src/main/java/com/hao/heji/network/ApiServer.kt}
+  - {what: Database schema and upgrades, where: app/src/main/java/com/hao/heji/data/AppDatabase.kt}
+  - {what: Screen navigation, where: app/src/main/res/navigation/mobile_navigation.xml}
+known_issues: ['No server included; login, sync, sharing, export need one', 'Author''s Sentry DSN is hardcoded, with screenshots and personal data on', Build needs signing keys in local.properties, Schema version changes erase data, 'Book settings: member list stays empty, category button does nothing']
+source: https://github.com/ahaodev/heji
+commit: c669a58b3f4d4a9c2866f54156675b1e938df09b
+main_language: kotlin
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 57
+last_upstream_commit: "2026-12-11"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

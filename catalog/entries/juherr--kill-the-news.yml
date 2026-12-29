@@ -1,0 +1,78 @@
+schema_version: 1
+id: juherr--kill-the-news
+name: kill-the-news
+description: Turns email newsletters into RSS, Atom and JSON feeds at hard-to-guess public URLs, managed by one admin.
+category: rss-reader
+keywords: [newsletter, email to rss, inbox, subscriptions, feeds]
+stack: [typescript, cloudflare-workers, hono]
+app_type: web
+features:
+  - text: Feeds with their own inbound email address
+    evidence: [src/application/feed-service.ts]
+  - text: Email intake via Cloudflare or ForwardEmail
+    evidence: [src/infrastructure/cloudflare-email.ts, src/infrastructure/forwardemail.ts]
+  - text: RSS, Atom and JSON Feed output
+    evidence: [src/routes/rss.ts, src/routes/json.ts]
+  - text: Password-protected admin for feeds and emails
+    evidence: [src/routes/admin.tsx]
+  - text: Per-feed sender allow and block lists
+    evidence: [src/domain/value-objects/sender-policy.ts]
+  - text: REST API with OpenAPI docs
+    evidence: [src/routes/api/index.ts]
+  - text: Optional email attachments in R2
+    evidence: [src/application/email-processor.ts]
+  - text: Flags subscription confirmation emails
+    evidence: [src/domain/confirmation.ts]
+  - text: Optional feed expiry with hourly cleanup
+    evidence: [src/index.ts]
+not_included: [Following other sites' feeds, Multiple user accounts, Search of email bodies or senders, Read/unread tracking]
+good_for: People with their own domain who read newsletters in a feed reader
+not_for: Anyone wanting a feed reader or hosting outside Cloudflare
+data_model: [FeedConfig, FeedMetadata, EmailData, WebSubSubscription, Counters]
+auth: [other, api-key]
+external_services: [Cloudflare]
+backing_services: []
+ui_languages: [en]
+size: {files: 124, loc: 22243, tokens: 287943}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build:client
+run: npx wrangler dev --port 8787
+test: npm test
+port: 8787
+open: /
+env_required: [WRANGLER_SEND_METRICS]
+config_files:
+  - {path: wrangler.toml, purpose: Local Wrangler configuration with a simulated KV namespace and a test admin password.}
+structure:
+  - {path: src/index.ts, role: 'Worker entry: routes, email handler, hourly cleanup'}
+  - {path: src/routes, role: 'HTTP handlers for feeds, entries, files and status page'}
+  - {path: src/routes/admin.tsx, role: 'Admin UI, sign-in and feed management'}
+  - {path: src/routes/api, role: REST API and request schemas}
+  - {path: src/application, role: 'Email processing, feed operations, stats'}
+  - {path: src/domain, role: 'Feed aggregate, sender rules, detection logic'}
+  - {path: src/infrastructure, role: 'KV storage, feed generation, email adapters, auth'}
+  - {path: src/scripts/client, role: Browser code for the admin pages}
+  - {path: src/styles, role: CSS for the pages}
+customize:
+  - {what: 'Domain and KV id, in wrangler.toml copied from this file', where: wrangler-example.toml}
+  - {what: 'Feed size limit, items per feed, session length', where: src/config/constants.ts}
+  - {what: Colors and theme variables, where: src/styles/variables.css}
+  - {what: Public status page text and branding, where: src/routes/home.tsx}
+  - {what: 'Allowed CORS origins, set to kill-the.news', where: src/index.ts}
+  - {what: Generated feed content, where: src/infrastructure/feed-generator.ts}
+  - {what: Storage of feeds and emails, where: src/infrastructure/feed-repository.ts}
+known_issues: [Receiving mail needs a domain with email routing, Simultaneous emails to one feed can lose index updates]
+source: https://github.com/juherr/kill-the-news
+commit: "44fcbfc4f647919d98a1325d1f2209643df3443d"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6ddc83af2c59ec99b1d6b3f716d14f1e15cc99d6a47063845f4f3b8ba30e352c"}
+copyright: Copyright (c) 2025 Young Lee
+stars: 28
+last_upstream_commit: "2026-05-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

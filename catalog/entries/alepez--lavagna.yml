@@ -1,0 +1,73 @@
+schema_version: 1
+id: alepez--lavagna
+name: lavagna
+description: A blackboard for freehand sketches, shareable live with peers in online meetings.
+category: whiteboard-diagrams
+keywords: [whiteboard, blackboard, chalkboard, sketch, drawing, teaching, meetings, collaborative]
+stack: [rust, bevy, webassembly]
+app_type: desktop
+features:
+  - text: Freehand drawing with mouse or touch on a black board
+    evidence: [src/local_chalk.rs, src/drawing.rs]
+  - text: Cycle 7 chalk colors and double or halve line width by key or button
+    evidence: [src/local_chalk.rs, src/ui.rs]
+  - text: Clear the board, and show or hide the toolbar
+    evidence: [src/drawing.rs, src/ui.rs]
+  - text: Zoom at the cursor and pan with the middle mouse button
+    evidence: [src/lib.rs]
+  - text: Live shared drawing and clearing over WebRTC, with peer cursors
+    evidence: [src/collab.rs]
+  - text: Web build reads collaboration and display options from the URL
+    evidence: [src/web.rs]
+not_included: ['Saving, loading or exporting drawings', Undo and redo, 'Eraser, shape and text tools', Sending existing strokes to peers who join later, User accounts or room passwords]
+good_for: Quick throwaway sketches during calls; live sharing needs a matchbox signaling server.
+not_for: Structured diagrams or boards kept for later.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 10, loc: 1335, tokens: 15869}
+requires: [rust 1, apt clang libasound2-dev libegl1, apt libgl1-mesa-dri libudev-dev, apt libvulkan1 libx11-dev libx11-xcb1, apt libxcursor1 libxi6, apt libxkbcommon-x11-0 libxkbcommon0, apt libxrandr2 lld mesa-vulkan-drivers, apt mold pkg-config]
+setup: [RUSTUP_HOME="$HOME/.rustup" CARGO_HOME="$HOME/.cargo" cargo fetch --locked]
+build: RUSTUP_HOME="$HOME/.rustup" CARGO_HOME="$HOME/.cargo" cargo build --locked
+run: RUSTUP_HOME="$HOME/.rustup" CARGO_HOME="$HOME/.cargo" cargo run --locked
+test: RUSTUP_HOME="$HOME/.rustup" CARGO_HOME="$HOME/.cargo" cargo test --locked
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/lib.rs, role: 'App setup, plugins, camera and frame rate limit'}
+  - {path: src/drawing.rs, role: Builds strokes and clears them}
+  - {path: src/local_chalk.rs, role: 'Mouse and touch input, colors, line width, cursor'}
+  - {path: src/collab.rs, role: Peer connection and drawing events}
+  - {path: src/ui.rs, role: Toolbar buttons and peer count}
+  - {path: src/keybinding.rs, role: Keyboard shortcuts}
+  - {path: src/cli.rs, role: Command line options for desktop}
+  - {path: src/web.rs, role: URL options for the web build}
+  - {path: www/index.html.template, role: Web page for the web build}
+  - {path: tools/build-web, role: Web build script}
+  - {path: docker/lavagna-webapp/Dockerfile, role: Container image serving the web build}
+customize:
+  - {what: 'Chalk colors, default color and line width', where: src/local_chalk.rs}
+  - {what: 'Background color, zoom limits and frame rate', where: src/lib.rs}
+  - {what: Keyboard shortcuts, where: src/keybinding.rs}
+  - {what: 'Toolbar buttons, size and style', where: src/ui.rs}
+  - {what: Web page markup, where: www/index.html.template}
+  - {what: Shared drawing messages and peer cursor, where: src/collab.rs}
+known_issues: [The --width and --height options are accepted but ignored, 'Touch input negates the y coordinate, unlike mouse input, so touch strokes may be mirrored', 'No access control: connected peers can draw and clear the board', Dockerfile exposes port 3000 but serves on 8000, Toolchain is pinned to nightly-2024-07-04, Bundled Fira Mono font has no license file in the repository]
+source: https://github.com/alepez/lavagna
+commit: "2150d255e85928c241ef7e566a1444422b623e95"
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE-MIT, sha256: "10a4d67aadab68414046e45a7a0ef5b115657b46119a49fd1fdb73f6bfc7e0cc"}
+  - {path: LICENSE-APACHE, sha256: bc6cee0e6657ea1a763816a9ff454ddd02ebd30ba0d84eb668ef327c0baecb1d}
+copyright: Copyright (c) 2022 Alessandro Pezzato (https://pezzato.net).
+stars: 162
+last_upstream_commit: "2025-11-11"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,71 @@
+schema_version: 1
+id: bibinprathap--whatsapp-chatbot
+name: WhatsApp AI Sales Agent
+description: WhatsApp bot that takes a shop's delivery orders by numbered menu or free text.
+category: ecommerce
+keywords: [whatsapp, ordering, delivery, shop, grocery, cart]
+stack: [javascript, nodejs, baileys, sqlite, openai]
+app_type: bot
+features:
+  - text: Numbered chat menu to add products to a cart and give an address
+    evidence: [src/stages/1.js, src/stages/2.js]
+  - text: OpenAI parsing of free-text orders into a cart when an API key is set
+    evidence: [src/nlp/openai.js, src/nlp/index.js]
+  - text: Stores each customer's step, cart and address
+    evidence: [src/storage.js]
+  - text: Reminds customers of carts idle for an hour
+    evidence: [src/cron_jobs.js]
+  - text: Sends a fixed list of delivery fees by neighborhood
+    evidence: [src/stages/neighborhoods.js]
+  - text: Terminal QR login to WhatsApp with reconnect
+    evidence: [src/server.js]
+not_included: [Online payments, Web admin panel or order list, Order notifications to staff, Stock tracking, Voice or image message handling]
+good_for: A base for a small shop taking WhatsApp orders from a short product list.
+not_for: Shops needing payments, an order dashboard or the official Business API.
+data_model: [user_state]
+auth: [none]
+external_services: [WhatsApp account, OpenAI API (for free-text orders)]
+backing_services: []
+ui_languages: [en]
+size: {files: 18, loc: 929, tokens: 11275}
+requires: [node 22]
+setup: [npm ci]
+build: find src -name '*.js' -print0 | xargs -0 -n1 node --check
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/server.js, role: WhatsApp connection and message routing}
+  - {path: src/stages.js, role: List that maps stage numbers to handlers}
+  - {path: src/stages, role: Conversation steps and delivery fee list}
+  - {path: src/nlp, role: 'OpenAI order parsing, cart building and summary'}
+  - {path: src/storage.js, role: Reads and writes customer state}
+  - {path: src/db.js, role: SQLite file and table setup}
+  - {path: src/cron_jobs.js, role: Abandoned cart reminders}
+  - {path: src/menu.js, role: Products and prices}
+customize:
+  - {what: Products and prices, where: src/menu.js}
+  - {what: 'Greeting, assistant name and business name', where: src/stages/0.js}
+  - {what: Menu text and catalog link with a phone number, where: src/stages/1.js}
+  - {what: Delivery fees by neighborhood, where: src/stages/neighborhoods.js}
+  - {what: AI order prompt, where: src/nlp/openai.js}
+  - {what: Product keywords and AI order summary text, where: src/nlp/parser.js}
+  - {what: Reminder timing and message, where: src/cron_jobs.js}
+  - {what: 'OpenAI key and model, set in a .env copy', where: ".env.example"}
+known_issues: [Startup fails if OPENAI_API_KEY is undefined; an empty value turns AI off, 'Replies after a cart reminder fail: stage 99 has no handler', Attendant option calls a method Baileys lacks, 'Address step is not awaited, so its final reply fails', 'Menu-flow totals use 6 per item, not menu prices', 'Once handed to an attendant, a chat is never reset', Also answers group chats, "2 packages have critical vulnerabilities"]
+source: https://github.com/bibinprathap/whatsapp-chatbot
+commit: "2f8a4cf3511ea6b4d9ae8deb178693fdc1850a55"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9b0f9161dacf1b1c5eea0d64a084ad3d35e7e6577087d78835791dbc0fd4e14a"}
+copyright: Copyright (c) 2026 Bibin Prathap
+stars: 141
+last_upstream_commit: "2026-12-16"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

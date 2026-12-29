@@ -1,0 +1,70 @@
+schema_version: 1
+id: eazypau--portfolio-nuxt3
+name: eazypau portfolio
+description: Personal portfolio website showing a developer's career, projects, skills and contacts.
+category: portfolio
+keywords: [portfolio, resume, cv, personal website, developer, showcase, job seeker]
+stack: [vuejs, nuxtjs, tailwindcss, gsap]
+app_type: web
+features:
+  - text: Home page with animated intro, bio and career timeline
+    evidence: [pages/index.vue, components/Header.vue]
+  - text: Work cards open a pop-up with details, tech stack and screenshots
+    evidence: [pages/Works.vue, components/Modal.vue]
+  - text: Project cards with links to demos or GitHub
+    evidence: [components/cards/NewProject.vue]
+  - text: Separate skills page
+    evidence: [pages/Skills.vue, components/skills/ConceptA.vue]
+  - text: Contact page with email link and resume PDF download
+    evidence: [components/Contact.vue]
+  - text: Light and dark theme toggle, saved in the browser
+    evidence: [composables/useTheme.js, components/NavBar.vue]
+not_included: [Contact form, Admin panel or CMS for editing content, Built-in blog (only an external link), Project search or filtering]
+good_for: A developer who wants a personal site and is comfortable editing content in code.
+not_for: People who want to edit their site without touching code.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 48, loc: 5186, tokens: 59297}
+requires: [node 22]
+setup: [npm install]
+build: npm run build
+run: npm run start
+test: null
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: pages, role: 'Home, About, Works, Projects, Skills and Contact pages'}
+  - {path: components, role: 'Header, navigation, sections, cards and pop-up'}
+  - {path: utils/const.js, role: 'Navigation, project, work and timeline data'}
+  - {path: layouts, role: Page frames that add the analytics and extra scripts}
+  - {path: composables, role: Theme and animation state helpers}
+  - {path: assets/css, role: Tailwind and shared styles}
+  - {path: public, role: 'Images, logos, resume PDFs and scripts'}
+customize:
+  - {what: 'Projects, work history, timeline and menu links', where: utils/const.js}
+  - {what: Typed intro name and headline, where: components/Header.vue}
+  - {what: Home page bio and tech list, where: pages/index.vue}
+  - {what: 'Profile photo, name, title and social links', where: components/Profile.vue}
+  - {what: 'Contact email, text and resume link', where: components/Contact.vue}
+  - {what: Footer social links and copyright name, where: components/Footer.vue}
+  - {what: 'Site title, meta tags and Google verification code', where: nuxt.config.ts}
+  - {what: Skills page section, where: components/skills/ConceptA.vue}
+known_issues: [public/js/useCopy.js adds an 'Inspired by Po Yi Zhi' line unless the URL contains eazypau., 'Ships the author''s personal details, resume PDFs and employer work screenshots to replace.', Google Analytics script loads even when NUXT_GTM_ID is unset., 'The About page, which holds the hobbies section, is not in the menu.', 'Unused components remain, such as ConceptB to ConceptD.']
+source: https://github.com/eazypau/portfolio-nuxt3
+commit: "5c7ab3f836f43921f71911cf53d558a833e060c5"
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "71c5dfe114867fac03fe075ca2a1e90f504b17469d3b4aeb3e2ec42d60ae3020"}
+copyright: Copyright (c) 2022 Po Yi Zhi
+stars: 51
+last_upstream_commit: "2026-08-16"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

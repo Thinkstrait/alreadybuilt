@@ -1,0 +1,70 @@
+schema_version: 1
+id: boringtools--git-alerts
+name: GitAlerts
+description: CLI that finds and watches public repos on the accounts of a GitHub org's members.
+category: security-tool
+keywords: [secret leaks, github audit, security, code exposure, monitoring, employee repos, leaked keys]
+stack: [go, cobra, go-git]
+app_type: cli
+features:
+  - text: Lists org members and saves their public repos to JSON
+    evidence: [pkg/github/connecter.go]
+  - text: Accepts a CSV list of usernames to scan
+    evidence: [pkg/github/get_users_repos.go]
+  - text: Reports public repos new since the last run
+    evidence: [pkg/github/get_new_repos.go]
+  - text: Sends new repos to a Slack webhook
+    evidence: [pkg/notification/slack.go]
+  - text: Checks new repos for secrets with Gitleaks
+    evidence: [pkg/monitor/monitor.go]
+  - text: Scans non-fork repos with Gitleaks or TruffleHog
+    evidence: [pkg/secrets/get_secrets.go]
+not_included: [Web interface, Built-in scheduler, Email alerts, Scanning of organization-owned repos, Built-in secret detection engine, Triage of findings]
+good_for: Security teams checking what org members publish on personal accounts
+not_for: Auditing private or org-owned repos, or teams wanting a dashboard
+data_model: [GitHubUser, GitHubRepository]
+auth: [none]
+external_services: [GitHub API (optional GITHUB_PAT token)]
+backing_services: []
+ui_languages: [en]
+size: {files: 26, loc: 848, tokens: 9310}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o git-alerts .
+run: "./git-alerts --help"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd, role: 'scan, monitor and detect commands and their flags'}
+  - {path: pkg/github, role: GitHub API calls and new repo comparison}
+  - {path: pkg/secrets, role: Cloning and Gitleaks or TruffleHog runs}
+  - {path: pkg/monitor/monitor.go, role: 'New repo checks, result table and Slack message'}
+  - {path: pkg/notification/slack.go, role: Slack webhook sender}
+  - {path: pkg/common, role: 'Constants, flag checks, report paths and file helpers'}
+  - {path: pkg/models/models.go, role: Data structures}
+  - {path: main.go, role: Entry point and banner}
+customize:
+  - {what: Startup banner, where: main.go}
+  - {what: Default report folder and shared flags, where: cmd/root.go}
+  - {what: Report file names and API endpoint paths, where: pkg/common/config.go}
+  - {what: GitHub API base URL, where: pkg/common/constants.go}
+  - {what: Slack message wording, where: pkg/monitor/monitor.go}
+  - {what: Secret scanner command options, where: pkg/secrets/utils.go}
+  - {what: Alert channels, where: pkg/notification}
+known_issues: [Only the first 100 repos per user are fetched, 'Without --gitleaks, monitor still clones into ./0, ./1 and so on, then deletes those folders', New repos that fail to clone are left out of the alert, Failed repo requests are ignored and can duplicate another user's repos, Crashes if the GitHub rate limit request fails, "--report-path must end with a slash", scan and detect overwrite the baseline that monitor compares against]
+source: https://github.com/boringtools/git-alerts
+commit: e71a2c22aa53284d5ce32daa93d1f5a8ae4a5ec5
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 231
+last_upstream_commit: "2026-08-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

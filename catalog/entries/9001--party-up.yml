@@ -1,0 +1,69 @@
+schema_version: 1
+id: "9001--party-up"
+name: Party UP!
+description: Android app that uploads files and links shared from other apps to a copyparty server.
+category: file-sharing
+keywords: [upload, share files, send photos, video upload, phone to server, self-hosted, file transfer]
+stack: [java, android]
+app_type: mobile
+features:
+  - text: Uploads one or several shared files with HTTP PUT
+    evidence: [app/src/main/java/me/ocv/partyup/XferActivity.java]
+  - text: Posts shared text or links to the server
+    evidence: [app/src/main/java/me/ocv/partyup/XferActivity.java]
+  - text: Shows progress, speed and ETA; checks file hash
+    evidence: [app/src/main/java/me/ocv/partyup/XferActivity.java]
+  - text: Copies, shares or shows a QR code for file links
+    evidence: [app/src/main/java/me/ocv/partyup/XferActivity.java]
+  - text: Optional share link with expiry and password
+    evidence: [app/src/main/java/me/ocv/partyup/XferActivity.java]
+  - text: Settings for server, password, auto-send and after-upload action
+    evidence: [app/src/main/res/xml/root_preferences.xml, app/src/main/java/me/ocv/partyup/SettingsActivity.java]
+not_included: [Resumable uploads, Background upload service, Browsing or downloading server files, Upload history]
+good_for: Sending files from an Android phone to your own copyparty server.
+not_for: iOS users or servers without copyparty's upload API.
+data_model: [server_url, server_password, on_up_ok, autosend, use_share_url, link_expiration, share_password]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 8, loc: 940, tokens: 14412}
+requires: [android sdk 35]
+setup: ["./gradlew testDebugUnitTest"]
+build: "./gradlew assembleDebug"
+run: null
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: app/src/main/java/me/ocv/partyup/XferActivity.java, role: 'Receives shared content, uploads it and handles result links'}
+  - {path: app/src/main/java/me/ocv/partyup/SettingsActivity.java, role: Settings screen and expiry validation}
+  - {path: app/src/main/java/me/ocv/partyup/MainActivity.java, role: Start screen with instructions}
+  - {path: app/src/main/AndroidManifest.xml, role: App declaration and activities}
+  - {path: app/src/main/res, role: 'Layouts, preferences, themes and images'}
+  - {path: app/build.gradle, role: 'App id, SDK versions, signing and dependencies'}
+customize:
+  - {what: App name and string resources, where: app/src/main/res/values/strings.xml}
+  - {what: Start screen welcome text, where: app/src/main/java/me/ocv/partyup/MainActivity.java}
+  - {what: 'Upload protocol, server API and result messages', where: app/src/main/java/me/ocv/partyup/XferActivity.java}
+  - {what: Settings options and defaults, where: app/src/main/res/xml/root_preferences.xml}
+  - {what: Upload screen layout, where: app/src/main/res/layout/activity_xfer.xml}
+  - {what: Colors, where: app/src/main/res/values/colors.xml}
+  - {what: 'App id, version and release signing', where: app/build.gradle}
+  - {what: App icon, where: app/src/main/res/drawable-nodpi/ic_launcher.webp}
+known_issues: [A server error when posting a link is overwritten by the success message, Failed share link creation is only logged, Release signing uses a keystore path on the author's machine, A server URL without a scheme uses plain HTTP, 'Share request JSON is not escaped, so quotes can break it']
+source: https://github.com/9001/party-up
+commit: "1f0c01240900f41d0c082b04791a2c3ec136d468"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1351e824cbdc46de397d0d82801f6b44757db5300dcdfbf97daf3fbd885eee8b"}
+copyright: Copyright (c) 2021 ed
+stars: 198
+last_upstream_commit: "2026-01-08"
+verification: build
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

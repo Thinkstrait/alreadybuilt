@@ -1,0 +1,65 @@
+schema_version: 1
+id: nodenexus--sbets
+name: SBETS
+description: Demo page that simulates UPI QR payments and charts the logged spending.
+category: expense-tracking
+keywords: [expense tracker, spending, upi, qr payment, budget, wallet, fintech demo]
+stack: [javascript, nodejs, express, chart.js, flask]
+app_type: web
+features:
+  - text: Simulated QR scan that returns a random sample merchant
+    evidence: [server.js, script.js]
+  - text: Mock payment with amount and category, logged as a transaction
+    evidence: [script.js, server.js]
+  - text: Totals for spending, budget left, transaction count and top category
+    evidence: [server.js, script.js]
+  - text: Doughnut chart of spending by category
+    evidence: [script.js]
+  - text: Transaction history and recent transaction lists
+    evidence: [script.js]
+not_included: [Real payments or bank links, Camera QR scanning, Database storage, User accounts and login, Editing or deleting transactions, Per-category budgets, Transaction search and filters]
+good_for: A clickable mockup or pitch demo of a UPI expense tracker
+not_for: Tracking real money or serving several users
+data_model: [userData, transactions, MERCHANTS_POOL]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 7, loc: 4521, tokens: 55491}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm start
+test: null
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server.js, role: 'Express API, sample data and static file serving'}
+  - {path: script.js, role: 'Browser logic for the payment flow, lists and charts'}
+  - {path: index.html, role: 'Landing page, phone mockup and dashboard'}
+  - {path: styles.css, role: Base styles}
+  - {path: enhancements.css, role: Animations and button styles}
+  - {path: app.py, role: Alternative Flask version of the API}
+  - {path: final-polish.css, role: Stylesheet that index.html does not load}
+customize:
+  - {what: 'Sample user, balance, budget and transactions', where: server.js}
+  - {what: Merchants returned by the scan, where: server.js}
+  - {what: 'Branding, page texts and category buttons', where: index.html}
+  - {what: Colors and layout, where: styles.css}
+  - {what: API address and chart settings, where: script.js}
+known_issues: [Data is held in memory and resets on restart, 'CSV export, balance popup, alerts, trend chart and budget-left note use fixed or random values', Merchant names go into innerHTML unescaped, API is open; server.js also serves the project folder, On localhost the browser always calls port 3000, 'Chart.js loads from a CDN, so charts need internet', "1 package has a critical vulnerability", Page text claims PDF export and encryption that do not exist]
+source: https://github.com/NodeNexus/SBETS
+commit: "9eb67a490b23d67a8216a6eff261ffbb1a8b6365"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "59b1cb6af506f201d0ef1c419611aa32f0ad47f0dcccec40b7f5ddf358aa3e5a"}
+copyright: Copyright (c) 2026 VAISHNAV BALPANDE (NodeNexus)
+stars: 64
+last_upstream_commit: "2026-11-24"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

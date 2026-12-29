@@ -1,0 +1,70 @@
+schema_version: 1
+id: devagrawal09--jev-review
+name: Jev Review
+description: Uses AI to flag risks in JavaScript and TypeScript Git changes or repositories, for developers.
+category: code-review
+keywords: [code review, bug finder, security scan, code quality, code audit, test gaps]
+stack: [typescript, nodejs]
+app_type: cli
+features:
+  - text: Reviews uncommitted JavaScript and TypeScript changes against HEAD
+    evidence: [src/adapters/git.ts, src/review/changes.ts]
+  - text: Scans the source files of a Git repository or one of its subfolders
+    evidence: [src/adapters/repository-files.ts, src/review/codebase.ts]
+  - text: Scores files for bug, security, reliability, compatibility and test risk
+    evidence: [src/review/judgments.ts]
+  - text: Locates evidence for top risks, rates severity and suggests a reviewer role
+    evidence: [src/review/workflow.ts, src/review/judgments.ts]
+  - text: Prints the report as JSON or saves it to a file
+    evidence: [src/cli/execute.ts]
+  - text: Local dashboard with review funnel, risk matrix and findings
+    evidence: [src/dashboard/public/app.js]
+not_included: [Written explanations or fix suggestions, Pull request integration, Starting reviews from the dashboard, Languages besides JavaScript and TypeScript, Browsing past reports]
+good_for: Developers trying AI triage of JavaScript or TypeScript code on their own machine
+not_for: Teams needing proof of defects, pull request bots or a shared hosted service
+data_model: [ReviewReport, Finding, FileProfile]
+auth: [none]
+external_services: [TypeSafe API]
+backing_services: []
+ui_languages: [en]
+size: {files: 21, loc: 2341, tokens: 28135}
+requires: [node 24]
+setup: [npm ci]
+build: null
+run: npm run dashboard
+test: npm run check
+port: 4317
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/domain, role: 'Review policy, report types and diff parsing'}
+  - {path: src/adapters, role: Git file discovery and report file storage}
+  - {path: src/review, role: Review workflow and model questions for both modes}
+  - {path: src/cli, role: Command entry points to print or save a review}
+  - {path: src/dashboard/server.ts, role: Loopback HTTP server for the page and saved report}
+  - {path: src/dashboard/public, role: Plain JavaScript dashboard page and styles}
+  - {path: scripts/check-dependencies.ts, role: Checks import direction between source layers}
+customize:
+  - {what: 'Thresholds, limits, severity rules and reviewer roles', where: src/domain/config.ts}
+  - {what: Model questions for change reviews, where: src/review/judgments.ts}
+  - {what: Model questions for repository scans, where: src/review/codebase-judgments.ts}
+  - {what: Dashboard sections and texts, where: src/dashboard/public/app.js}
+  - {what: Dashboard colors and layout, where: src/dashboard/public/style.css}
+  - {what: Page title and header name, where: src/dashboard/public/index.html}
+  - {what: 'TypeSafe API key, set in .env copied from this file', where: ".env.example"}
+  - {what: Where the report is saved, where: src/adapters/report-store.ts}
+known_issues: ['Reviewed source code is sent to the TypeSafe service, so internet is needed.', At most 8 risk signals are investigated per run., The dashboard keeps its own copy of the 0.7 threshold and severity maximum., Change review needs a repository with at least one commit.]
+source: https://github.com/devagrawal09/jev-review
+commit: "31f89602797fb7bea007f8a480bf368bf564954e"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "780a849ac55f243573b37829a614eb96871310d0dfa9b91c342efc4d2b0fab9d"}
+copyright: Copyright (c) 2026 Dev Agrawal
+stars: 711
+last_upstream_commit: "2026-09-17"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

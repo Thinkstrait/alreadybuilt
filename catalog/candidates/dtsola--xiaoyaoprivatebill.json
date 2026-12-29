@@ -1,0 +1,104 @@
+{
+ "category": "personal-finance",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "dtsola--xiaoyaoprivatebill",
+  "backing_services": [],
+  "size": {
+   "files": 67,
+   "loc": 16472,
+   "tokens": 172082
+  },
+  "requires": [
+   "python 3.10",
+   "node 22"
+  ],
+  "setup": [
+   "pip install -r backend/requirements.txt",
+   "npm ci --prefix frontend --replace-registry-host=always"
+  ],
+  "build": null,
+  "run": "(cd backend && python app.py) & npm run dev --prefix frontend",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/dtsola/xiaoyaoprivatebill",
+  "commit": "1beaa935bb2a4d21e22a8d77e83f221f8d0f5c49",
+  "main_language": "vue",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "40ae557ab28d175b3920683fcf9803f6d82117e857cc501080947b4ae097bb4b"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 dtsola",
+  "stars": 113,
+  "last_upstream_commit": "2026-11-12",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.bootcdn.net",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A self-contained bill analysis web app (Flask backend and Vue frontend) that needs no external accounts or services.",
+  "category": "personal-finance",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.10-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r backend/requirements.txt",
+   "npm ci --prefix frontend --replace-registry-host=always"
+  ],
+  "build": null,
+  "run": "(cd backend && python app.py) & npm run dev --prefix frontend",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:3000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.bootcdn.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:3000/",
+  "title": "小遥账单助手",
+  "elements": 15
+ },
+ "page_text": "小遥账单\n首页\n年度总览\n月度分析\n分类分析\n时间分析\n消费洞察\n交易记录\n设置\n关于作者\n小遥账单助手\n\n支持支付宝和微信账单的一站式分析，获取详细的消费洞察。\n所有数据分析均在本地进行，保护您的隐私安全。\n\n多维度分析\n\n支持年度、月度、分类、时间等多个维度的消费分析，帮助您更好地了解消费习惯。\n\n隐私保护\n\n数据仅在浏览器中分析，不会永久存储。会话结束后自动删除所有上传的文件。\n\n趋势追踪\n\n展示消费趋势变化，支持环比分析，帮助您更好地规划财务。\n\n智能搜索\n\n支持交易记录快速搜索和筛选，轻松找到任意历史交易信息。\n\n开始分析您的账单\n\n支持导入支付宝(CSV)和微信(XLSX)账单文件，文件将在会话结束后自动删除。\n所有数据分析均在本地进行，我们不会收集或存储您的个人信息。\n\n上传账单文件\n查看示例数据\n全部交易\n仅大额交易\n仅小额交易",
+ "attempts": 3,
+ "usage": {
+  "input": 54126,
+  "output": 2673,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13498
+ }
+}

@@ -1,0 +1,71 @@
+schema_version: 1
+id: mattkevan--minimal-reader
+name: Minimal Reader
+description: Browser EPUB reader with a book library stored on the user's device.
+category: library-catalog
+keywords: [ebook reader, epub, digital books, reading app, bookshelf]
+stack: [vuejs, javascript, epubjs, localforage, tailwindcss]
+app_type: web
+features:
+  - text: Add EPUB files by picker or drag and drop
+    evidence: [src/views/HomeView.vue, src/components/common/Header.vue]
+  - text: Library grid of titles and authors, with deletion
+    evidence: [src/components/common/BookThumbnail.vue, src/views/HomeView.vue]
+  - text: Remembers the reading position of each book
+    evidence: [src/views/BookReader.vue]
+  - text: Chapter navigation by side buttons or arrow keys
+    evidence: [src/views/BookReader.vue]
+  - text: Table of contents side panel
+    evidence: [src/views/BookReader.vue]
+  - text: Dark colors follow the system setting
+    evidence: [src/views/BookReader.vue]
+  - text: Notice when an added book's title is already in the library
+    evidence: [src/views/HomeView.vue]
+not_included: [Accounts or device sync, PDF or MOBI support, 'Bookmarks, highlights or notes', Search, Font size or theme settings, Cover images in the library]
+good_for: Private reading of DRM-free EPUBs with no backend.
+not_for: DRM books or books made of page images.
+data_model: [data, bookInfo, epub-location, currentBook]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 18, loc: 785, tokens: 12126}
+requires: [node 20]
+setup: [npm ci]
+build: null
+run: npm run serve -- --port 8080
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/views/HomeView.vue, role: 'Library page: import, store, list and delete books'}
+  - {path: src/views/BookReader.vue, role: 'Reader: rendering, navigation, contents, saved position'}
+  - {path: src/components/common/Header.vue, role: Logo and Add books button}
+  - {path: src/components/common/BookThumbnail.vue, role: Book card in the library grid}
+  - {path: src/components/common/AlertToast.vue, role: Temporary notice}
+  - {path: src/router/index.js, role: Routes for library and reader}
+  - {path: src/main.js, role: Application entry point}
+  - {path: src/style.css, role: Global styles}
+customize:
+  - {what: Logo in the header (inline SVG), where: src/components/common/Header.vue}
+  - {what: Page title and favicon link, where: public/index.html}
+  - {what: Footer credit and repository link, where: src/components/common/Footer.vue}
+  - {what: 'Reading font, sizes and dark colors', where: src/views/BookReader.vue}
+  - {what: Book card colors and empty library text, where: src/views/HomeView.vue}
+  - {what: Book card layout, where: src/components/common/BookThumbnail.vue}
+known_issues: [Books with the same file name overwrite each other, 'Links within a book are disabled, including footnotes', Contents panel lists only top-level entries, Registers a service worker file the project lacks, Reading font loads from Google Fonts, "2 packages have critical vulnerabilities"]
+source: https://github.com/MattKevan/minimal-reader
+commit: "57acb841ad70a6145a9c50dc3d392071e25ed5c4"
+main_language: vuejs
+license: BSD-3-Clause
+license_files:
+  - {path: LICENSE, sha256: c33f016c08b633d902bc4597d2b01468f39f6a490146fe945b1768f46dd3fe6f}
+copyright: Copyright (c) 2025, Matt Kevan
+stars: 37
+last_upstream_commit: "2025-04-22"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

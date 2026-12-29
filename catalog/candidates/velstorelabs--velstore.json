@@ -1,0 +1,154 @@
+{
+ "category": "ecommerce",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "velstorelabs--velstore",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 401,
+   "loc": 51239,
+   "tokens": 758863
+  },
+  "requires": [
+   "php 8.3",
+   "composer",
+   "php extensions in composer.json",
+   "node 22"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install",
+   "npm ci",
+   "php artisan install:velstore --no-interaction",
+   "php artisan db:seed --class=LanguageSeeder --force",
+   "php artisan db:seed --class=CurrencySeeder --force",
+   "php artisan db:seed --class=MenuSeeder --force",
+   "php artisan storage:link"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "php artisan test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/velstorelabs/velstore",
+  "commit": "c1c32c7b9f1eb2fc20deb449a019c84b0e6ab3ba",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c9063d18c604d6e179de8f64565bbdfb35db4e5088ea11784cd36751f1c63331"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 velstore",
+  "stars": 664,
+  "last_upstream_commit": "2025-12-09",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net, fonts.googleapis.com, i.ibb.co, cdnjs.cloudflare.com",
+  "Packages with a critical vulnerability: Packagist/laravel/framework GHSA-f9x3-7vq9-cph6"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Laravel multi-vendor shop that runs with MySQL; PayPal and Stripe accounts are only needed for payments.",
+  "category": "ecommerce",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.3-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "pdo_mysql",
+   "bcmath",
+   "zip",
+   "intl",
+   "gd"
+  ],
+  "node": "22",
+  "services": [
+   "mysql"
+  ],
+  "env": [
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "composer install",
+   "npm ci",
+   "php artisan install:velstore --no-interaction",
+   "php artisan db:seed --class=LanguageSeeder --force",
+   "php artisan db:seed --class=CurrencySeeder --force",
+   "php artisan db:seed --class=MenuSeeder --force",
+   "php artisan storage:link"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "php artisan test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [
+   "$ is not defined",
+   "$ is not defined",
+   "require is not defined",
+   "$ is not defined"
+  ],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net",
+   "fonts.googleapis.com",
+   "i.ibb.co",
+   "cdnjs.cloudflare.com",
+   "code.jquery.com"
+  ],
+  "blocked_scripts": 4,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Laravel",
+  "elements": 20
+ },
+ "page_text": "FREE SHIPPING ON ORDERS OVER $50 | SUPPORT | STORE LOCATOR\n \nHOME\nABOUT US\nOUR SERVICES\nBLOG\nCONTACT US\nEN\nFR\nES\nDE\nUSD\nEUR\nGBP\nSIGN IN\nSIGN UP\n0\nEXPLORE POPULAR CATEGORIES\nTRENDING PRODUCTS\nFEATURED PRODUCTS\nView All\nWHY CHOOSE US\nFast Delivery\n\nWe deliver your orders quickly and safely, right to your doorstep.\n\nCustomer Support\n\nOur support team is always here to assist you anytime, anywhere.\n\nTrusted Worldwide\n\nThousands of satisfied customers, excellent reviews, and high ratings.\n\n10 Years Services\n\nOver 10 years of trusted service delivering quality and satisfaction.\n\nAccount\nMy Account\nWishlist\nPages\nPrivacy Policy\nTerms of Service\nFollow Us\n© 2025 Velstore Demo. All Rights Reserved. Powered by Velstore Labs",
+ "attempts": 2,
+ "usage": {
+  "input": 34635,
+  "output": 3341,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10268
+ }
+}

@@ -1,0 +1,72 @@
+schema_version: 1
+id: rtzll--flask-todolist
+name: Flask-Todolist
+description: To-do list web app with user accounts and a JSON API, for people tracking simple tasks.
+category: todo-list
+keywords: [todo, to-do list, tasks, checklist, task list, shopping list, chores]
+stack: [python, flask, sqlalchemy, sqlite, jquery]
+app_type: web
+features:
+  - text: Register and log in with email or username and password
+    evidence: [app/auth/views.py]
+  - text: Start a list from the home page without an account
+    evidence: [app/main/views.py]
+  - text: Add todos, check them off and reopen them
+    evidence: [app/main/views.py, app/static/js/todolist.js]
+  - text: Sortable overview of your own lists with open and finished counts
+    evidence: [app/templates/overview.html]
+  - text: JSON API to read and add users, lists and todos, rename lists and set status
+    evidence: [app/api/views.py]
+  - text: Admin-only API calls to delete users, lists and todos
+    evidence: [app/api/views.py]
+not_included: [Due dates or reminders, Editing a todo's text, Delete buttons in the web pages, Sharing lists with chosen users, Password reset, Priorities or tags, API keys or tokens]
+good_for: A small Flask starting point for a to-do or checklist app with an API
+not_for: Private or team data without first adding access checks
+data_model: [User, TodoList, Todo]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 38, loc: 2610, tokens: 35001}
+requires: [python 3.14]
+setup: [pip install uv, python -m uv sync --frozen, python -m uv run flask db upgrade]
+build: null
+run: ".venv/bin/flask run --host 0.0.0.0 --port 5000"
+test: ".venv/bin/pytest -v"
+port: 5000
+open: /
+env_required: [APP_CONFIG, FLASK_APP]
+config_files: []
+structure:
+  - {path: app/__init__.py, role: App factory and blueprint registration}
+  - {path: app/models.py, role: 'User, TodoList and Todo models'}
+  - {path: app/main/views.py, role: 'Home, list and overview routes'}
+  - {path: app/auth, role: 'Registration, login and logout'}
+  - {path: app/api/views.py, role: JSON API endpoints}
+  - {path: app/templates, role: Page templates}
+  - {path: app/static, role: 'CSS, JavaScript and images'}
+  - {path: config.py, role: 'Settings for development, testing and production'}
+  - {path: migrations/versions, role: Database schema migrations}
+  - {path: tests, role: pytest tests}
+customize:
+  - {what: 'Site name, navigation and external CSS and scripts', where: app/templates/base.html}
+  - {what: Home page headline and start form, where: app/templates/index.html}
+  - {what: Colors and layout, where: app/static/css/custom.css}
+  - {what: Stored fields and value limits of the models, where: app/models.py}
+  - {what: Database address and secret key handling, where: config.py}
+  - {what: Who may call each API endpoint, where: app/api/views.py}
+  - {what: Registration and login form rules, where: app/auth/forms.py}
+known_issues: ['Without signing in, anyone can list users and read, add and change lists and todos via the API', A list page opens for anyone who knows or guesses its number, jQuery and CSS load from CDNs; checking off todos needs them, Docker Compose keeps the SQLite file in the container with no volume, The fill-db command drops the tables first]
+source: https://github.com/rtzll/flask-todolist
+commit: "338849174d3b9ad2b78a505b6b1fdd3708085e79"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a087899b36a52b71f9c6a158dfa1e4fca1479f124c41076448632a104e59ba75}
+copyright: Copyright (c) 2015 Christian Rotzoll
+stars: 156
+last_upstream_commit: "2026-08-30"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,118 @@
+{
+ "category": "file-sharing",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "simonbengtsson--airdash",
+  "backing_services": [],
+  "size": {
+   "files": 63,
+   "loc": 7539,
+   "tokens": 105158
+  },
+  "requires": [
+   "flutter",
+   "apt clang cmake curl git libasound2-dev",
+   "apt libcurl4-openssl-dev libgl1-mesa-dri",
+   "apt libgtk-3-dev liblzma-dev",
+   "apt libpulse-dev libstdc++-12-dev",
+   "apt libunwind-dev ninja-build pkg-config",
+   "apt unzip xz-utils zlib1g-dev"
+  ],
+  "setup": [
+   "cp .env.sample .env",
+   "git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git ~/flutter",
+   "~/flutter/bin/flutter pub get",
+   "~/flutter/bin/dart tools/scripts.dart app_env"
+  ],
+  "build": "~/flutter/bin/flutter build linux --release",
+  "run": "build/linux/x64/release/bundle/airdash",
+  "test": "~/flutter/bin/flutter test --no-pub",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/simonbengtsson/airdash",
+  "commit": "4c6d783db7b283c87190ff82aea2df630b7e48b3",
+  "main_language": "dart",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "24b812b1ac5cf697093bded9a23e7380b77a2643f39c3575d47ddc425813a799"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 Simon Bengtsson",
+  "stars": 674,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "AirDash is a complete file-sharing app whose Linux desktop build should open without a real Firebase project, which only pairing and transfers need.",
+  "category": "file-sharing",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "ghcr.io/cirruslabs/flutter:stable",
+  "packages": [
+   "git",
+   "curl",
+   "unzip",
+   "xz-utils",
+   "clang",
+   "cmake",
+   "ninja-build",
+   "pkg-config",
+   "libgtk-3-dev",
+   "liblzma-dev",
+   "libstdc++-12-dev",
+   "libcurl4-openssl-dev",
+   "libunwind-dev",
+   "zlib1g-dev",
+   "libasound2-dev",
+   "libpulse-dev",
+   "libgl1-mesa-dri"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cp .env.sample .env",
+   "git clone --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git ~/flutter",
+   "~/flutter/bin/flutter pub get",
+   "~/flutter/bin/dart tools/scripts.dart app_env"
+  ],
+  "build": "~/flutter/bin/flutter build linux --release",
+  "run": "build/linux/x64/release/bundle/airdash",
+  "test": "~/flutter/bin/flutter test --no-pub",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"airdash\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 52287,
+  "output": 3793,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14251
+ }
+}

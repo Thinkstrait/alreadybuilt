@@ -1,0 +1,74 @@
+schema_version: 1
+id: hiwwhi--nicenotes
+name: NiceNotes
+description: Note app that brings short notes back for review on a forgetting curve, for individuals.
+category: notes
+keywords: [notes, memo, notebook, spaced repetition, review, memory, study]
+stack: [typescript, react, nodejs, hono, sqlite, vite]
+app_type: web
+features:
+  - text: Spaced-repetition review with three grades and undo
+    evidence: [web/src/lib/scheduler.ts]
+  - text: Create, edit, delete with undo, and archive notes
+    evidence: [web/src/store.ts]
+  - text: Ranked on-device search that handles Chinese text
+    evidence: [web/src/lib/search.ts]
+  - text: Stores notes in the browser and works without an account
+    evidence: [web/src/lib/db.ts]
+  - text: Optional sync across devices, saving overwritten text to history
+    evidence: [server/src/sync.ts]
+  - text: Renders code blocks, tables, lists and links
+    evidence: [web/src/components/Rich.tsx]
+  - text: Imports Markdown and JSON; exports JSON, Markdown and HTML
+    evidence: [web/src/store.ts]
+  - text: Installable web app with offline caching
+    evidence: [web/public/sw.js]
+not_included: [Folders or tags, Image or file attachments, 'Bold, italic or heading formatting', Password recovery, Sharing or collaboration, Review reminder notifications]
+good_for: One person keeping short technical or study notes in Chinese and reviewing them
+not_for: Teams, long documents with images, or users who need an English interface
+data_model: [users, sessions, notes, note_history]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 56, loc: 11856, tokens: 139769}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: npm test
+port: 8787
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: web/src/store.ts, role: 'State, note selection, sync, import and export'}
+  - {path: web/src/App.tsx, role: 'Top bar, search box, keyboard shortcuts'}
+  - {path: web/src/components, role: 'Note stream, composer, settings and note views'}
+  - {path: web/src/lib, role: 'Scheduling, search, local database, text rendering'}
+  - {path: server/src/index.ts, role: API routes and static file serving}
+  - {path: server/src/db.ts, role: SQLite tables and queries}
+  - {path: server/src/sync.ts, role: Incremental sync and conflict handling}
+  - {path: scripts, role: Tests}
+customize:
+  - {what: Daily new-note limit (NEW_PER_DAY), where: web/src/store.ts}
+  - {what: Sample notes on first launch (SEED), where: web/src/store.ts}
+  - {what: Review intervals and grade labels, where: web/src/lib/scheduler.ts}
+  - {what: Colors and layout, where: web/src/styles.css}
+  - {what: Installed app name and icon list, where: web/public/manifest.webmanifest}
+  - {what: Server database tables, where: server/src/db.ts}
+  - {what: Docker port and database path, where: docker-compose.yml}
+known_issues: [Rate limits trust the client-sent x-forwarded-for header., CORS allows any origin unless CORS_ORIGIN is set., Switching accounts keeps the previous account's notes on the device.]
+source: https://github.com/HiwwHi/nicenotes
+commit: "3d7c4d731b85728b37228cbeec535351557a8c62"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8264d1be346a8ae844f1b1654cc82b6da071959824f649e3c9418420c63070fb"}
+copyright: Copyright (c) 2026 NiceNotes contributors
+stars: 67
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,101 @@
+{
+ "category": "media-library",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "leftouterjoins--podsumer",
+  "backing_services": [],
+  "size": {
+   "files": 37,
+   "loc": 5798,
+   "tokens": 92909
+  },
+  "requires": [
+   "php 8.2",
+   "composer"
+  ],
+  "setup": [
+   "composer install",
+   "cp conf/test_empty.conf conf/podsumer.conf",
+   "mkdir -p state store"
+  ],
+  "build": null,
+  "run": "grep -rniE 'auth|401|_user|_pass|config' conf www/index.php src/Brickner/Podsumer/Main.php; php -S 0.0.0.0:3094 -t www www/index.php",
+  "test": null,
+  "port": 3094,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/leftouterjoins/podsumer",
+  "commit": "5529a49cc8c595713ea6a949251364254cb6766a",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "494acc2078e42c3881dab9d52e7a8b46377dde145238c0b6dae6aff2b1034249"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Joshua Brickner",
+  "stars": 40,
+  "last_upstream_commit": "2025-06-18",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A self-hosted podcast app on SQLite; this unconfirmed try uses the empty test config to avoid the HTTP 401, and prints the login-related lines so another failure can be diagnosed.",
+  "category": "media-library",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.2-cli-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "composer install",
+   "cp conf/test_empty.conf conf/podsumer.conf",
+   "mkdir -p state store"
+  ],
+  "build": null,
+  "run": "grep -rniE 'auth|401|_user|_pass|config' conf www/index.php src/Brickner/Podsumer/Main.php; php -S 0.0.0.0:3094 -t www www/index.php",
+  "test": null,
+  "example": null,
+  "port": 3094,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3094",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3094/",
+  "title": "",
+  "elements": 0
+ },
+ "page_text": "\nFatal error: Uncaught Exception: Config file at /work/app/www/../conf/podsumer.conf is empty. in /work/app/src/Brickner/Podsumer/Config.php:30 Stack trace: #0 /work/app/src/Brickner/Podsumer/Main.php(35): Brickner\\Podsumer\\Config->__construct('/work/app/www/....') #1 /work/app/www/index.php(25): Brickner\\Podsumer\\Main->__construct('/work/app/www/....', Array, Array, Array) #2 {main} thrown in /work/app/src/Brickner/Podsumer/Config.php on line 30\n",
+ "attempts": 3,
+ "usage": {
+  "input": 31583,
+  "output": 5802,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.12119
+ }
+}

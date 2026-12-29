@@ -1,0 +1,79 @@
+schema_version: 1
+id: hasan580--universial-file-converter
+name: Uni Companion
+description: Desktop app that converts audio, video, images and documents and downloads online media.
+category: file-converter
+keywords: [convert, mp3, pdf, video, photo, youtube, downloader]
+stack: [javascript, electron, nodejs, ffmpeg]
+app_type: desktop
+features:
+  - text: Converts audio and video formats with ffmpeg
+    evidence: [src/main/engines/ffmpeg.js]
+  - text: Converts and compresses images and reads QR codes
+    evidence: [src/main/engines/image.js]
+  - text: Converts documents such as PDF and Word
+    evidence: [src/main/engines/documents.js]
+  - text: Downloads online video or audio using yt-dlp
+    evidence: [src/main/engines/ytdlp.js]
+  - text: Download manager with pause, resume and a browser extension bridge
+    evidence: [src/main/features/dm.js]
+  - text: Has a music player screen
+    evidence: [src/renderer/js/pages/player.js]
+  - text: Watches a chosen folder and moves newly added files into target folders
+    evidence: [src/main/features/autoOrganizer.js]
+  - text: 'Analyzes a drive: size per file category and a list of the largest files'
+    evidence: [src/main/engines/storage.js]
+  - text: AI chat using the user's Google Gemini key
+    evidence: [src/main/engines/ai.js]
+not_included: [OCR for scanned documents, Audio transcription, Cloud sync or user accounts]
+good_for: Local file conversion and media downloading on a personal computer
+not_for: Web or mobile use, or server-side conversion
+data_model: [settings, history, stats]
+auth: [api-key]
+external_services: [Google Gemini API (AI hub)]
+backing_services: []
+ui_languages: [en]
+size: {files: 92, loc: 14033, tokens: 267671}
+requires: [node 22, apt fonts-dejavu-core libasound2, apt libatk-bridge2.0-0 libatk1.0-0, apt libcairo2 libcups2 libdbus-1-3, apt libdrm2 libgbm1 libgtk-3-0, apt libnotify4 libnspr4 libnss3, apt libpango-1.0-0 libxcomposite1, apt libxdamage1 libxfixes3 libxkbcommon0]
+setup: [npm ci, npx install-electron]
+build: null
+run: npm start
+test: xvfb-run -a npm test
+port: null
+open: null
+env_required: [ELECTRON_DISABLE_SANDBOX, NODE_USE_ENV_PROXY]
+config_files: []
+structure:
+  - {path: src/main/index.js, role: App startup and lifecycle}
+  - {path: src/main/engines, role: 'Conversion, download, storage and AI logic'}
+  - {path: src/main/features, role: 'Music streaming, download bridge, auto organizer'}
+  - {path: src/main/ipc, role: Handlers the interface calls}
+  - {path: scripts/gen-preload.js, role: Generates the channel allowlists in src/preload/index.js}
+  - {path: src/renderer/js/pages, role: Screen modules in plain JavaScript}
+  - {path: src/renderer/css, role: Interface styles}
+  - {path: browser-extension/universal-download-capture, role: Extension that sends browser downloads to the app}
+  - {path: test, role: Engine and interface tests}
+customize:
+  - {what: Packaging and installer settings, where: electron-builder.yml}
+  - {what: 'Interface colours, fonts and spacing', where: src/renderer/css/tokens.css}
+  - {what: List of app screens, where: src/renderer/js/routes.js}
+  - {what: Audio and video output formats, where: src/main/engines/formats.js}
+  - {what: REPO constant used for release notes and releases link, where: src/main/updater.js}
+  - {what: Remote notice URLs, where: src/main/ipc/app.js}
+  - {what: Default settings and Gemini model, where: src/main/settings.js}
+  - {what: App icons and installer artwork, where: build}
+known_issues: ['Linux: ffmpeg cannot read .ts, .mts, .m2ts input', Bundled fonts are under the OFL license]
+source: https://github.com/Hasan580/universial-file-converter
+commit: c1a349102a05a576fff2b810738a4697607acd23
+main_language: javascript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+  - {path: NOTICE, sha256: "6e19f9663511f7452de6a4441c2acbd53b113af5652f1a262dd4a7c166351b95"}
+copyright: Copyright 2026 Hassan F. (https://github.com/Hasan580)
+stars: 22
+last_upstream_commit: "2026-10-27"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

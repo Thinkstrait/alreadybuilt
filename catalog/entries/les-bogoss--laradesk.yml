@@ -1,0 +1,72 @@
+schema_version: 1
+id: les-bogoss--laradesk
+name: LaraDESK
+description: Helpdesk where users open support tickets and technicians and admins handle them.
+category: helpdesk
+keywords: [helpdesk, support tickets, ticketing, customer support, it support, service desk, issue tracking]
+stack: [php, laravel, mysql]
+app_type: web
+features:
+  - text: Tickets with priority, status, technician, rating and image replies
+    evidence: [app/Http/Controllers/TicketController.php]
+  - text: Emails on new tickets, status changes and replies
+    evidence: [app/Jobs/SendEmailJob.php]
+  - text: Roles with editable permissions
+    evidence: [app/Http/Controllers/RoleController.php]
+  - text: User editing and role assignment
+    evidence: [app/Http/Controllers/UserController.php]
+  - text: Statistics page with PDF export
+    evidence: [app/Http/Controllers/Dashboard/DashboardDataController.php]
+  - text: Sign-up, password reset, email check
+    evidence: [routes/auth.php]
+  - text: JSON API for tickets, users and roles
+    evidence: [routes/api.php]
+not_included: [Tickets from incoming email, Due dates or SLA timers, Category choice for web tickets, Category and status management, Ticket list pagination]
+good_for: Small teams self-hosting a simple helpdesk
+not_for: Public use without fixing access checks
+data_model: [User, Role, Permission, Ticket, Ticket_content, Ticket_category, Ticket_status, Assigned]
+auth: [email-password, api-key]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 173, loc: 55992, tokens: 747516}
+requires: [php 8.3, composer, 'php extensions gd, pdo_mysql, zip']
+setup: [composer install, 'php artisan key:generate', 'php artisan migrate:fresh --seed']
+build: null
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: null
+port: 8000
+open: /login
+env_required: []
+config_files:
+  - {path: ".env", purpose: 'Local environment settings for the database, asset address, sessions and mail'}
+structure:
+  - {path: routes, role: Web and API routes}
+  - {path: app/Http/Controllers, role: 'Page logic, with JSON endpoints in the API subfolder'}
+  - {path: app/Models, role: 'Ticket, user, role and permission models'}
+  - {path: resources/views, role: Blade pages and email template}
+  - {path: resources/sass, role: Style sources}
+  - {path: database/migrations, role: Table definitions}
+  - {path: database/seeders, role: 'Roles, permissions, ticket lookups and sample data'}
+customize:
+  - {what: Roles and their permissions, where: database/seeders/PermissionsSeeder.php}
+  - {what: Seeded ticket categories and statuses, where: database/seeders/TicketsSeeder.php}
+  - {what: 'Ticket rules, email texts and email links', where: app/Http/Controllers/TicketController.php}
+  - {what: Ticket page layout and texts, where: resources/views/tickets.blade.php}
+  - {what: Menu and logo, where: resources/views/layouts/navigation.blade.php}
+  - {what: Colors and styles, where: resources/sass}
+  - {what: 'Database and mail settings, set in a copy named .env', where: ".env.prod"}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', Any verified user can delete any ticket or change its status, Web ticket image uploads are not type-checked, 'Emails go to the acting user, not the ticket owner', 'Uploads need php artisan storage:link', 'laravel/framework: 1 critical advisory']
+source: https://github.com/les-bogoss/LaraDESK
+commit: b6a692eaaa320c69c5d85884511ca33782138839
+main_language: php
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "560d0d0380ee88571e0faef31233a89feb53edb8eab047672468447c4dbf71ae"}
+copyright: Copyright 2022 HAMON
+stars: 26
+last_upstream_commit: "2025-03-21"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

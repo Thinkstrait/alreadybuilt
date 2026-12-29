@@ -1,0 +1,75 @@
+schema_version: 1
+id: garryliang--pomodoro-workbench
+name: Pomodoro Workbench
+description: Desktop pomodoro timer with a to-do list and habit tracker for one person, stored locally.
+category: time-tracking
+keywords: [pomodoro, focus timer, to-do, habit tracker, study, productivity]
+stack: [python, tkinter, sqlite]
+app_type: desktop
+features:
+  - text: Pomodoro timer with breaks, pause, skip and adjustable lengths
+    evidence: [app/pomodoro.py, ui/pomodoro_view.py]
+  - text: To-dos with priority, due date and filters
+    evidence: [ui/todo_view.py, app/todo.py]
+  - text: Counts pomodoros on the to-do linked to a focus session
+    evidence: [app/context.py]
+  - text: Habit check-in with streaks, monthly rate and heatmap
+    evidence: [app/habit.py, ui/habit_view.py]
+  - text: Focus totals, 7-day chart and completion rates
+    evidence: [ui/stats_view.py]
+  - text: CSV export and database backup
+    evidence: [app/export.py]
+  - text: Phase-end popup and alarm, with a custom WAV option
+    evidence: [ui/reminder.py]
+  - text: Mini floating timer window
+    evidence: [ui/float_window.py]
+  - text: Four color themes
+    evidence: [app/themes.py]
+not_included: [User accounts or sign-in, Cloud sync, Mobile or web version, System tray icon, Due-date notifications, Recurring to-dos, English interface]
+good_for: One person wanting an offline Chinese focus timer with to-dos and habits
+not_for: Teams, phone users or people who need an English interface
+data_model: [todos, sessions, habits, habit_logs, settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 28, loc: 4274, tokens: 64812}
+requires: [python 3.12, apt fonts-noto-cjk, apt fonts-noto-color-emoji]
+setup: []
+build: null
+run: python main.py
+test: python tests/run_smoke.py
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: main.py, role: Entry point and uncaught error logging}
+  - {path: app, role: 'Logic and storage, separate from the interface'}
+  - {path: app/context.py, role: Wires the modules and records focus sessions}
+  - {path: app/pomodoro.py, role: Timer state machine}
+  - {path: app/storage.py, role: SQLite tables and schema version}
+  - {path: ui, role: tkinter screens}
+  - {path: ui/main_window.py, role: 'Main window, sidebar and theme switching'}
+  - {path: tests/run_smoke.py, role: Core logic tests}
+customize:
+  - {what: 'Window title, sidebar logo and navigation labels', where: ui/main_window.py}
+  - {what: Default durations and other settings, where: app/settings.py}
+  - {what: Color palettes and theme names, where: app/themes.py}
+  - {what: Built-in alarm sounds, where: app/alarm.py}
+  - {what: Phase-end reminder messages, where: ui/pomodoro_view.py}
+  - {what: Database tables and default location (or set PWB_DB), where: app/storage.py}
+known_issues: ['Looping alarm is Windows only; elsewhere just a beep with the popup, silent without it', Changing the theme clears the to-do chosen for the focus session, Saved focus sessions have identical start and end times]
+source: https://github.com/GarryLiang/pomodoro-workbench
+commit: "65ed3ea13daade1330b699a17356db3078f708d1"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2abba45a7a258fcf6e3fa6a1ced781c41a3527b9047eacfeec7b88a8c73c36b6"}
+copyright: Copyright (c) 2025 GarryLiang
+stars: 54
+last_upstream_commit: "2026-09-14"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

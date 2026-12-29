@@ -1,0 +1,76 @@
+schema_version: 1
+id: umputun--feed-master
+name: Feed Master
+description: Merges RSS sources and YouTube channel audio into podcast feeds for self-hosters.
+category: rss-reader
+keywords: [podcast, combine feeds, rss merger, youtube to audio, aggregator, telegram posting]
+stack: [go, bbolt, yt-dlp]
+app_type: web
+features:
+  - text: Merges RSS or Atom sources into one podcast RSS feed
+    evidence: [app/proc/processor.go, app/api/server.go]
+  - text: Filters feed items by title pattern, optionally inverted
+    evidence: [app/config/config.go]
+  - text: Downloads audio from YouTube channels and playlists
+    evidence: [app/youtube/service.go]
+  - text: Serves per-channel RSS and downloaded audio
+    evidence: [app/api/server.go]
+  - text: Web pages list feeds, episodes and sources
+    evidence: [app/api/web.go]
+  - text: Sends new episode audio to a Telegram channel
+    evidence: [app/proc/telegram.go]
+  - text: Posts new items to Twitter from a text template
+    evidence: [app/proc/twitter.go, app/main.go]
+  - text: Admin API deletes YouTube episodes and regenerates RSS
+    evidence: [app/api/server.go]
+not_included: [Adding or editing feeds in the web UI, User accounts, Read/unread tracking, Item search, OPML import or export, Built-in HTTPS]
+good_for: Self-hosting a combined podcast feed from several sources or YouTube channels
+not_for: A personal news reader with accounts, read tracking or feed editing in a browser
+data_model: [Item, Entry]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 34, loc: 7159, tokens: 95007}
+requires: [go 1.26]
+setup: [go mod download, mkdir -p app/var]
+build: cd app && go build -o ../feed-master .
+run: cd app && ../feed-master --conf=../feed-master.yml
+test: TZ=America/Chicago go test ./app/...
+port: 8080
+open: /feeds
+env_required: []
+config_files:
+  - {path: feed-master.yml, purpose: Feed configuration with one sample feed; replace the source URL with real RSS feeds.}
+structure:
+  - {path: app/main.go, role: Command-line options and startup}
+  - {path: app/config/config.go, role: YAML configuration and defaults}
+  - {path: app/proc, role: 'Feed polling, item store, Telegram and Twitter'}
+  - {path: app/feed, role: RSS and Atom parsing}
+  - {path: app/youtube, role: YouTube audio download service and store}
+  - {path: app/api, role: 'HTTP routes, RSS output and page handlers'}
+  - {path: app/webapp/templates, role: HTML page templates}
+  - {path: app/webapp/static, role: 'Stylesheets, scripts and images'}
+  - {path: _example/etc/fm.yml, role: Sample configuration}
+  - {path: Dockerfile, role: Container image with ffmpeg and yt-dlp}
+customize:
+  - {what: 'Feeds, sources and filters, in a copy of the sample', where: _example/etc/fm.yml}
+  - {what: 'Page layout, texts and branding', where: app/webapp/templates}
+  - {what: Page styles, where: app/webapp/static/styles.css}
+  - {what: Default limits and yt-dlp download command, where: app/config/config.go}
+  - {what: Combined feed XML fields and routes, where: app/api/server.go}
+  - {what: Telegram message format, where: app/proc/telegram.go}
+known_issues: ['GET /config is public and returns the loaded config, source URLs included', 'Run from app/: template and static paths are relative', Web pages load files from other sites, YouTube mode needs yt-dlp and ffmpeg installed, Twitter posting uses an old v1.1 API library with an LGPL-3.0 dependency]
+source: https://github.com/umputun/feed-master
+commit: "43d84669ab3c704629db85226c85fd8e2fcdb3fc"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "445794363a286e175e253e1107b48747481638b2e12979e5df704fc0d44d21f0"}
+copyright: Copyright (c) 2021 Umputun
+stars: 150
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

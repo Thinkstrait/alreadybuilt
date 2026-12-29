@@ -1,0 +1,78 @@
+schema_version: 1
+id: itskovacs--trip
+name: TRIP
+description: Self-hosted map of places and multi-day trip planner for solo or group travel.
+category: travel-planning
+keywords: [travel, itinerary, vacation, holiday, places map, packing list, group travel]
+stack: [typescript, angular, python, fastapi, sqlite, leaflet]
+app_type: web
+features:
+  - text: Map of saved places with categories
+    evidence: [backend/trip/routers/places.py]
+  - text: Day-by-day trip plans with times and prices
+    evidence: [backend/trip/routers/trips.py]
+  - text: Trip members and shared cost balances
+    evidence: [backend/trip/routers/trips.py]
+  - text: Bookings, attachments, packing lists, checklists
+    evidence: [backend/trip/routers/bookings.py, backend/trip/routers/trips.py]
+  - text: Trip share links and calendar export
+    evidence: [backend/trip/routers/trips.py, backend/trip/utils/ical.py]
+  - text: Place search and Google data import
+    evidence: [backend/trip/routers/providers.py]
+  - text: Password, TOTP and OIDC sign-in
+    evidence: [backend/trip/routers/auth.py]
+  - text: Checklist reminders via Apprise
+    evidence: [backend/trip/notify.py]
+  - text: MCP server for AI assistants
+    evidence: [mcp-server/server.py]
+not_included: [Online payments, Buying flights or hotels, Currency conversion, Real-time co-editing]
+good_for: Self-hosting travellers planning trips alone or in groups
+not_for: Selling travel
+data_model: [User, Place, Category, Trip, TripDay, TripItem, TripBooking]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, fr, it, nl, pt-BR]
+size: {files: 198, loc: 29174, tokens: 468306}
+requires: [python 3.12, node 22]
+setup: [pip install -r backend/trip/requirements.txt, cd src && npm install]
+build: cd src && npm run build && mkdir -p ../backend/frontend && cp -r dist/trip/browser/. ../backend/frontend/
+run: cd backend && python -m fastapi run trip/main.py --host 0.0.0.0 --port 8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: backend/trip/main.py, role: 'Server entry point, routers and static files'}
+  - {path: backend/trip/routers, role: REST API endpoints}
+  - {path: backend/trip/models/models.py, role: Database tables and API schemas}
+  - {path: backend/trip/utils, role: 'Place providers, calendar, import and backup code'}
+  - {path: backend/trip/alembic/versions, role: Database migrations}
+  - {path: src/src/app/components, role: 'Screens: sign-in, map, trip list, trip, shared trip'}
+  - {path: src/src/app/modals, role: 'Dialogs for places, trips and plan items'}
+  - {path: src/src/app/services/api.service.ts, role: Frontend calls to the API}
+  - {path: mcp-server, role: Separate MCP server}
+customize:
+  - {what: 'Default map position, currency, tiles and limits', where: backend/trip/config.py}
+  - {what: English interface texts, where: src/public/i18n/en.json}
+  - {what: Color theme, where: src/src/mytheme.ts}
+  - {what: Global styles, where: src/src/styles.scss}
+  - {what: Installed app name and icons, where: src/public/manifest.webmanifest}
+  - {what: Data created for new users, where: backend/trip/db/core.py}
+  - {what: Place search and routing providers, where: backend/trip/utils/providers}
+  - {what: Pages and routes, where: src/src/app/app.routes.ts}
+known_issues: [Pillow dependency has critical vulnerabilities, No attempt limit on password or TOTP sign-in, Registration is open by default; first user becomes admin]
+source: https://github.com/itskovacs/trip
+commit: "856b1edfe81a735fce4b544c2e16a6518cebf164"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: license.txt, sha256: "3eae852e2dc6be228a0eb4050a7607fffa2a40929e7ae954e5f5ef41e2ffb063"}
+copyright: Copyright (c) 2026 Kovacs
+stars: 1981
+last_upstream_commit: "2026-10-02"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 16, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

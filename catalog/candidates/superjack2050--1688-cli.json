@@ -1,0 +1,89 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "superjack2050--1688-cli",
+  "backing_services": [],
+  "size": {
+   "files": 109,
+   "loc": 20431,
+   "tokens": 252938
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm install --ignore-scripts"
+  ],
+  "build": "npm run build",
+  "run": "node dist/cli.js --help",
+  "test": "npm run test:unit",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/superjack2050/1688-cli",
+  "commit": "5585466a2e5acf4dec7079048daf26533cac8ba2",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ac774187f4f8b370e0a7be0c30509fbbe7e1cbd5dfa64998b9c9facd5482312c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 nobodyjack",
+  "stars": 179,
+  "last_upstream_commit": "2026-08-28",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: postinstall: node scripts/postinstall.mjs"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line tool for 1688.com whose help and local commands work offline; only the marketplace features need a 1688 account and internet.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm install --ignore-scripts"
+  ],
+  "build": "npm run build",
+  "run": "node dist/cli.js --help",
+  "test": "npm run test:unit",
+  "example": "node dist/cli.js profile list",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: 1688 [options] [command]\n\n1688 CLI for humans, Codex, and Claude Code\n\nOptions:\n  -V, --version                            output the version number\n  -h, --help                               display help for command\n\nCommands:\n  login [options]                          Log in to 1688 by scanning a QR code (auto-starts daemon afterwards)\n  search [options] <keyword>               Search 1688 by keyword\n  research [options] <keywords...>         Run multi-keyword sourcing research with scoring and optional enrichment\n  compare [options] <offerIds...>          Compare multiple offer detail pages for sourcing decisions\n  supplier [options]                       Supplier inspection and trust signals\n  image-search [options] <imagePathOrUrl>  Search 1688 by image (local file or http(s) URL)\n  offer [options] <offerIds...>            Show details of one or more 1688 offers\n  similar [options] <offerId>              Find similar / 找同款 offers for a given offerId (compare suppliers, sorted by price)\n  inbox [options]                          List recent 旺旺 IM conversations (newest first)\n  seller [options]                         Seller communication (旺旺 IM). See also: `1688 inbox`.\n  checkout [options]                       Checkout preview and confirmation (write operations)\n  cart [options]                           1688 cart (采购车) operations\n  shipped [options] <orderId>              Combined order detail + logistics for one orderId\n  stuck [options]                          Orders paid but not shipped after N days (default 3)\n  fake-shipped [options]                   Orders marked shipped but logistics frozen at 等待揽收 (likely 虚假发货)\n  seller-history [options] <seller>        All orders from a seller + avg shipping days + on-time rate\n  order [options]                          Buyer order operations\n  whoami [options]                         Show the current logged-in account\n  logout [options]                         Log out and clear local session\n  doctor [options]                         Check environment, profile, Chromium, and session\n  serve [options]                          Run the 1688 daemon in the foreground\n  daemon [options]                         Manage the background 1688 daemon\n  profile [options]                        Inspect local 1688 profiles\n  debug [options]                          Inspect recent command events and failure artifacts\n  feedback [options] <message...>          Submit feedback or a bug report. Default: opens a pre-filled GitHub issue. With --submit: posts directly via the `gh` CLI.\n  help [command]                           display help for command\n",
+  "example_output": "{\"profiles\":[{\"name\":\"default\",\"path\":\"/work/home/.1688/profiles/default\",\"exists\":false,\"locked\":false,\"loggedIn\":false,\"recentRequestId\":null,\"recentStatus\":null,\"recentErrorCode\":null,\"daemon\":{\"profile\":\"default\",\"running\":false,\"version\":null,\"expectedVersion\":\"0.1.48\",\"versionMatches\":false}}]}\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 26260,
+  "output": 2341,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07593
+ }
+}

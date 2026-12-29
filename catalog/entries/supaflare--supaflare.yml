@@ -1,0 +1,68 @@
+schema_version: 1
+id: supaflare--supaflare
+name: Supaflare
+description: URL shortener with Android and iOS redirects, run on your own accounts.
+category: url-shortener
+keywords: [url shortener, short links, redirect, vanity url, app link]
+stack: [vuejs, typescript, cloudflare-workers, supabase, postgresql]
+app_type: web
+features:
+  - text: Create short links with a typed or random slug
+    evidence: [app/src/routes/admin/links/create/create.vue]
+  - text: List, edit and delete your own links
+    evidence: [app/src/routes/admin/links/manage/manage.vue]
+  - text: Redirect by slug, with optional Android and iOS targets
+    evidence: [worker/index.js]
+  - text: Sign in by password, magic link or GitHub
+    evidence: [app/src/routes/public/sign-in/sign-in.vue]
+  - text: Database rules limit each link to its owner
+    evidence: [app/src/database.sql]
+not_included: [Click statistics, Link search and filtering, QR codes, Link expiry, Password-protected links, Sign-up form]
+good_for: Personal short links hosted on Supabase and Cloudflare
+not_for: Teams sharing links or people needing click analytics
+data_model: [Link]
+auth: [email-password, oauth]
+external_services: [Supabase, Cloudflare]
+backing_services: []
+ui_languages: [en]
+size: {files: 36, loc: 1880, tokens: 18489}
+requires: [node 18]
+setup: [npm ci]
+build: null
+run: npm run dev --workspace app -- --port 5173
+test: null
+port: 5173
+open: /
+env_required: [VITE_SUPABASE_URL, VITE_SUPABASE_KEY, VITE_SUPAFLARE_WORKER_URL]
+config_files: []
+structure:
+  - {path: worker/index.js, role: Redirects and copying link data to Workers KV}
+  - {path: app/src/routes, role: Sign-in and link pages}
+  - {path: app/src/services, role: 'Supabase, auth and worker calls'}
+  - {path: app/src/router.ts, role: Routes and sign-in guard}
+  - {path: app/src/database.sql, role: links table and row security}
+  - {path: app/src/views, role: Page layouts}
+  - {path: ".github/workflows", role: Deployment workflows}
+customize:
+  - {what: Logo image, where: app/public/supaflare.png}
+  - {what: Theme colors, where: app/src/App.vue}
+  - {what: 'Header, navigation and footer credit', where: app/src/views/admin/admin-view.vue}
+  - {what: Sign-in providers, where: app/src/routes/public/sign-in/sign-in.vue}
+  - {what: Redirect rules by device, where: worker/index.js}
+  - {what: KV namespace id, where: worker/wrangler.toml}
+  - {what: 'Supabase and worker URLs, set in a copy named .env', where: app/.env.example}
+  - {what: Database schema, where: app/src/database.sql}
+known_issues: ['Creating a link with a taken slug shows a generic error, not the slug message', Delete shows a success message even when it fails, A caller with the public key and a link id can remove that link's redirect, Dashboard and Settings pages are empty; Google and Twitter buttons only show an error, Layout has an 800px minimum width, "1 package has a critical vulnerability"]
+source: https://github.com/supaflare/supaflare
+commit: "9fbf158afd0590c2b023ac84c5bbd12e5dbe5973"
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c11ee5cd87f56bd7a6b7061390f2809e5c637e54dc982032f9ba3f70e48a30cf}
+copyright: Copyright (c) 2021 ian (licitdev)
+stars: 238
+last_upstream_commit: "2025-03-28"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

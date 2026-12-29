@@ -1,0 +1,69 @@
+schema_version: 1
+id: codemouse92--timecard
+name: Timecard
+description: Desktop timer that logs time spent on tasks with activity notes, for a single user.
+category: time-tracking
+keywords: [time tracker, timesheet, stopwatch, work log, task timer, hours, freelancer, focus]
+stack: [python, pyside6, qt]
+app_type: desktop
+features:
+  - text: Start, pause, resume and stop a timer, then save it with an activity note
+    evidence: [src/timecard/interface/timecontrols.py]
+  - text: Sortable time log with editing and confirmed deletion of entries
+    evidence: [src/timecard/interface/logview.py, src/timecard/interface/editview.py]
+  - text: System tray menu to start, pause or resume the timer and show or hide the window
+    evidence: [src/timecard/interface/systray.py]
+  - text: Optional focus reminder popups at a set interval, with random variation
+    evidence: [src/timecard/interface/focus.py]
+  - text: Backs up a running timer each minute and restores it at a later start
+    evidence: [src/timecard/data/backup.py]
+  - text: Settings for log location, date format, decimal durations and close to tray
+    evidence: [src/timecard/interface/settingsview.py]
+not_included: ['Projects, clients or tags', Totals and reports, Manually adding log entries, CSV export, Billing rates and invoices, Sync and user accounts]
+good_for: One person who wants a local timer and a plain text work log.
+not_for: Teams, client billing, or web and mobile use.
+data_model: [LogEntry, Settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 22, loc: 2132, tokens: 29699}
+requires: [python 3.12, apt libdbus-1-3 libegl1 libfontconfig1, apt libgl1 libxcb-cursor0 libxcb-icccm4, apt libxcb-image0 libxcb-keysyms1, apt libxcb-randr0 libxcb-render-util0, apt libxcb-shape0 libxcb-xinerama0, apt libxcb-xkb1 libxkbcommon-x11-0, apt libxkbcommon0]
+setup: [python -m venv .venv, ".venv/bin/pip install -e ."]
+build: null
+run: ".venv/bin/Timecard-App"
+test: null
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: src/timecard/__main__.py, role: Entry point}
+  - {path: src/timecard/interface/interface.py, role: Builds the window and starts the clock}
+  - {path: src/timecard/interface, role: Qt views and controls}
+  - {path: src/timecard/data/timelog.py, role: Log entries and log file reading and writing}
+  - {path: src/timecard/data/settings.py, role: Settings file and defaults}
+  - {path: src/timecard/data/backup.py, role: Timer crash recovery}
+  - {path: src/timecard/logic/clock.py, role: One-second tick}
+customize:
+  - {what: 'Window title, version and size', where: src/timecard/interface/app.py}
+  - {what: Log file format and entry fields, where: src/timecard/data/timelog.py}
+  - {what: Default settings, where: src/timecard/data/settings.py}
+  - {what: Focus reminder messages, where: src/timecard/interface/focus.py}
+  - {what: About text and credits, where: src/timecard/resources/about.txt}
+  - {what: Window and tray icon, where: src/timecard/resources/timecard.svg}
+  - {what: Package name and dependencies, where: pyproject.toml}
+known_issues: [A note containing | stops its entry from loading; the next log save drops it, A second copy started during a timer can claim that timer as a crash recovery, 'Focus reminder schedule is not reset for a new timer, so reminders can come late', A duplicate timestamp at second 59 raises an error on save]
+source: https://github.com/CodeMouse92/Timecard
+commit: "2078585c3b52b3fb8d0ae5c7b811cbcbfe990bf8"
+main_language: python
+license: BSD-3-Clause
+license_files:
+  - {path: LICENSE, sha256: f4f92000a24f797c7d797e50ade268a959f3b96eb77d451f82a8043ca0445141}
+copyright: Copyright (c) 2019, Jason C. McDonald
+stars: 30
+last_upstream_commit: "2026-06-22"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

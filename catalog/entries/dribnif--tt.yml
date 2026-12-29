@@ -1,0 +1,79 @@
+schema_version: 1
+id: dribnif--tt
+name: tt
+description: Command-line time tracker that records work per project with notes and reports hours, for individuals.
+category: time-tracking
+keywords: [time tracking, timesheet, work hours, timer, billable hours, freelancer]
+stack: [python]
+app_type: cli
+features:
+  - text: Start and stop named time entries
+    evidence: [tt/actions/write/start.py, tt/actions/write/stop.py]
+  - text: Add notes and tags to the running entry
+    evidence: [tt/actions/write/note.py, tt/actions/write/tag.py]
+  - text: Show the running entry and elapsed time
+    evidence: [tt/actions/read/status.py]
+  - text: Edit data or current notes in a text editor
+    evidence: [tt/actions/write/edit.py, tt/actions/write/ect.py]
+  - text: Total time per project, with date limits
+    evidence: [tt/actions/read/log.py]
+  - text: Daily report with breaks and target hours
+    evidence: [tt/actions/read/report.py]
+  - text: View of one day's entries with notes
+    evidence: [tt/actions/read/day.py]
+  - text: Monthly calendar of hours per project
+    evidence: [tt/actions/read/calview.py]
+  - text: Pipe-separated export of finished entries
+    evidence: [tt/actions/read/csv.py]
+not_included: [Invoicing and hourly rates, Reports by tag, Pause and resume, Sync between devices, Graphical interface]
+good_for: One person tracking project hours in a terminal
+not_for: Teams sharing timesheets or users who want a graphical app
+data_model: [work, notes, tags]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 31, loc: 1132, tokens: 18389}
+requires: [python 3.12]
+setup: ['pip install -e ".[test]"']
+build: null
+run: python tt-dev.py --help
+test: python -m pytest tests
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: tt-dev.py, role: Argument parsing and command dispatch}
+  - {path: tt/actions/write, role: Commands that change entries}
+  - {path: tt/actions/read, role: Reports and views}
+  - {path: tt/actions/utils, role: Help text and shared checks}
+  - {path: tt/datasources/jsondatasource.py, role: Loads and saves the JSON file}
+  - {path: tt/dataaccess/utils.py, role: Data store choice and file location}
+  - {path: tt/dateutils/dateutils.py, role: Time parsing and timezone conversion}
+  - {path: tt.bash, role: 'Bash completion, uses jq for project and tag names'}
+  - {path: tests, role: Tests for date handling and the data store}
+  - {path: setup.py, role: 'Package, dependencies and command entry point'}
+customize:
+  - {what: Add or rename commands, where: tt-dev.py}
+  - {what: Help text, where: tt/actions/utils/help.py}
+  - {what: Default data file location, where: tt/dataaccess/utils.py}
+  - {what: Storage format, where: tt/datasources/jsondatasource.py}
+  - {what: Accepted time formats, where: tt/dateutils/dateutils.py}
+  - {what: Report columns and default hours per day, where: tt/actions/read/report.py}
+  - {what: Output colors, where: tt/colors/colors.py}
+  - {what: Package name and command entry point, where: setup.py}
+known_issues: ['Installed tt command fails: setup.py points to a missing tt/tt.py; run tt-dev.py', 'log date limits are compared with UTC start times, not local', calview shows at most 5 projects per day, stop fails without a time argument such as now, csv omits tags and the running entry]
+source: https://github.com/dribnif/tt
+commit: "03e62c907923d62614ac8bd54e7bbbc8b3ab6826"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "38beda10aa1c340ca7de858d3ff97f726189e37a753711755a41816761a53b01"}
+copyright: Copyright (c) 2019 dribnif
+stars: 27
+last_upstream_commit: "2026-09-12"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

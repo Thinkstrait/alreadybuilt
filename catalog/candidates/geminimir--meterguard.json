@@ -1,0 +1,142 @@
+{
+ "category": "accounting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "geminimir--meterguard",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 197,
+   "loc": 20995,
+   "tokens": 275208
+  },
+  "requires": [
+   "node 20"
+  ],
+  "setup": [
+   "pnpm install --no-frozen-lockfile",
+   "pnpm --filter \"./packages/*\" build",
+   "pnpm --filter @stripemeter/database exec drizzle-kit push:pg --config=drizzle.push.config.ts"
+  ],
+  "build": null,
+  "run": "pnpm --parallel --filter \"./apps/*\" dev",
+  "test": "pnpm test",
+  "port": 3001,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "REDIS_URL",
+   "STRIPE_SECRET_KEY",
+   "NODE_ENV"
+  ],
+  "config_files": [
+   {
+    "path": "packages/database/drizzle.push.config.ts",
+    "purpose": "Drizzle config without strict mode, so the schema is pushed without an interactive confirmation."
+   }
+  ],
+  "source": "https://github.com/geminimir/meterguard",
+  "commit": "9147d6fdf9fd8ee8761d732e956fc0a8c86989bd",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "e282139792b6fe746939c172da696877625e6650bcbd43d18e03a3040716ed57"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 StripeMeter Contributors",
+  "stars": 27,
+  "last_upstream_commit": "2026-06-30",
+  "verification": "run",
+  "verified_at": "2026-12-26",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-26"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/fast-xml-parser GHSA-m7jm-9gc2-mpf2, npm/proxy-addr GHSA-jqcg-44mw-7w3h",
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete usage-metering service (API, workers, admin dashboard) that starts with PostgreSQL and Redis, and only the Stripe sync features need a real account.",
+  "category": "accounting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:20-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://localhost:6379"
+   },
+   {
+    "name": "STRIPE_SECRET_KEY",
+    "value": "test"
+   },
+   {
+    "name": "NODE_ENV",
+    "value": "development"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "packages/database/drizzle.push.config.ts",
+    "content": "export default {\n  schema: './src/schema/index.ts',\n  out: './migrations',\n  driver: 'pg',\n  dbCredentials: {\n    connectionString: process.env.DATABASE_URL!,\n  },\n  strict: false,\n};\n",
+    "purpose": "Drizzle config without strict mode, so the schema is pushed without an interactive confirmation."
+   }
+  ],
+  "setup": [
+   "pnpm install --no-frozen-lockfile",
+   "pnpm --filter \"./packages/*\" build",
+   "pnpm --filter @stripemeter/database exec drizzle-kit push:pg --config=drizzle.push.config.ts"
+  ],
+  "build": null,
+  "run": "pnpm --parallel --filter \"./apps/*\" dev",
+  "test": "pnpm test",
+  "example": null,
+  "port": 3001,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:3001",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:3001/dashboard",
+  "title": "Stripemeter Admin Dashboard",
+  "elements": 30
+ },
+ "page_text": "Stripemeter\nDashboard\nEvents\nPrice Mappings\nReconciliation\nAlerts\nSettings\nDashboard\nSystem Healthy\n\nTotal Events\n\n1,234,567\n\n+12.5% from last month\n\nActive Customers\n\n89\n\n+5.2% from last month\n\nMonthly Revenue\n\n$45,678.90\n\n+18.3% from last month\n\nSystem Health\n\n99.9%\n\nSystem Status\nDatabase\nRedis\nStripe\nWorkers\nEvents Over Time\n00:00\n04:00\n08:00\n12:00\n16:00\n20:00\n0\n800\n1600\n2400\n3200\nRevenue Over Time\n00:00\n04:00\n08:00\n12:00\n16:00\n20:00\n0\n250\n500\n750\n1000\nRecent Activity\n\nNew events ingested for customer cus_ABC123\n\n2 minutes ago\n\nReconciliation completed for January 2025\n\n15 minutes ago\n\nUsage threshold alert triggered for customer cus_XYZ789\n\n1 hour ago\n\nNew price mapping created for api_calls metric\n\n2 hours ago\n\n250",
+ "attempts": 3,
+ "usage": {
+  "input": 131810,
+  "output": 7557,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.3392
+ }
+}

@@ -1,0 +1,67 @@
+schema_version: 1
+id: cassiobotaro--certificates
+name: Certificates
+description: Command-line tool that makes a PNG certificate per CSV participant from an SVG template.
+category: cli-utility
+keywords: [certificate, diploma, event, workshop, course, attendance, bulk, participants, conference]
+stack: [python, inkscape]
+app_type: cli
+features:
+  - text: Makes one PNG certificate per CSV row using Inkscape
+    evidence: [certificates/builder.py, certificates/inkscape_utils.py]
+  - text: Fills SVG template placeholders with escaped values from CSV columns
+    evidence: [certificates/builder.py]
+  - text: Names files after the participant, replacing unsafe characters
+    evidence: [certificates/builder.py]
+  - text: Numbers repeated names so certificates are not overwritten
+    evidence: [certificates/builder.py]
+  - text: Output folder can be chosen with --output
+    evidence: [certificates/__main__.py]
+  - text: Supports Inkscape command syntax before and after version 1.0
+    evidence: [certificates/inkscape_utils.py]
+not_included: [PDF output, Emailing certificates to participants, Graphical or web interface, Template editor, Command-line option for image size, Excel file input, Verification codes or QR codes]
+good_for: Event or course organizers with an SVG design and a CSV of names who need PNG certificates in bulk.
+not_for: People who need a web app, PDF files, or to send and verify certificates online.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 4, loc: 436, tokens: 6452}
+requires: [python 3.12, apt inkscape]
+setup: [python -m venv .venv, ".venv/bin/pip install -e . pytest pytest-cov", mkdir -p output]
+build: null
+run: ".venv/bin/certificates --help"
+test: ".venv/bin/python -m pytest"
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: certificates/__main__.py, role: Command-line arguments and error messages}
+  - {path: certificates/builder.py, role: 'Reads CSV, fills template, names output files'}
+  - {path: certificates/inkscape_utils.py, role: Detects Inkscape and exports PNG}
+  - {path: template.svg, role: Sample certificate design}
+  - {path: participants.csv, role: Sample participant list}
+  - {path: tests/test_certificates.py, role: Tests with a stand-in for Inkscape}
+  - {path: pyproject.toml, role: Package metadata and command entry point}
+customize:
+  - {what: Certificate design and wording, where: template.svg}
+  - {what: Participant names and extra columns, where: participants.csv}
+  - {what: Default output folder and command options, where: certificates/__main__.py}
+  - {what: File naming and placeholder filling rules, where: certificates/builder.py}
+  - {what: PNG export settings, where: certificates/inkscape_utils.py}
+known_issues: [Needs Inkscape installed on the machine., 'Literal curly braces in the SVG, such as in CSS, break template filling.', 'The CSV needs a name column; a byte order mark, as Excel may add, can hide it.']
+source: https://github.com/cassiobotaro/certificates
+commit: "168caa983cc8604661f7131a17d02c5d3e3ed616"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 60
+last_upstream_commit: "2026-11-28"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
