@@ -52,7 +52,7 @@ described in [DECISIONS.md](DECISIONS.md) (D23). A second sample, after the cata
 
 ## How the effect is measured
 
-**The main benchmark has not run yet. There is no result so far.** This is a summary of the plan.
+**The main benchmark has not run yet.** Smaller, exploratory tests found [no saving so far](../README.md#does-it-save-tokens). This is a summary of the plan for the main one.
 The [preregistration](../bench/PREREGISTRATION.md) has the exact hypotheses, rules and numbers, and the code that applies them. Values that are still open there
 are filled in before the main test starts, and nothing changes after that.
 

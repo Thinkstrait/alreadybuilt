@@ -13,6 +13,11 @@ It should be a complete, working application with an MIT, Apache-2.0, BSD or ISC
 
 If you want your project removed from the catalog, see [REMOVAL.md](REMOVAL.md).
 
+## Share a result or an idea
+
+Did you try AlreadyBuilt? **[Tell us what you found](https://github.com/thinkstrait/alreadybuilt/issues/new?template=share-results.yml)**, whether it saved tokens or not.
+Ideas for making it better, or for testing it differently, are just as welcome.
+
 ## Bugs and code
 
 Bug reports are welcome as issues.

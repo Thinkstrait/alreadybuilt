@@ -16,8 +16,11 @@ Free and open source. Works with Claude Code and other agents that support MCP. 
 </picture>
 
 > [!NOTE]
-> **This is an early version.** We have not measured yet whether it saves tokens, and the catalog covers only a small part of what people ask for.
-> [What we know so far](#does-it-save-tokens)
+> **This is an early experiment, and we'd love your ideas.** In our first tests, AlreadyBuilt did not save tokens. The extra cost was much smaller in our largest test,
+> a 20-stage app (3% more tokens, one build each way). We think projects of that size could show real savings when they start from a closely matching app, but we haven't tested that yet.
+> Try it and tell us what you find.
+>
+> [**Share a result or an idea**](https://github.com/thinkstrait/alreadybuilt/issues/new?template=share-results.yml) · [What we know so far](#does-it-save-tokens)
 
 ## Try it
 
@@ -149,10 +152,17 @@ It needs an MIT, Apache-2.0, BSD or ISC license. Automatic checks run first, the
 
 ## Does it save tokens?
 
-**We do not know yet.** The main benchmark has not run. Its [rules](bench/PREREGISTRATION.md) were written in advance, and the result will be
-published here, also if it is negative.
+**Not in our first tests, but the question is still open.** Those tests were small and exploratory. They included applications that matched the request closely, and
+AlreadyBuilt still used more tokens than building from scratch. In the largest one, an application built in 20 stages, it used 3% more. That was one build each way, so the
+difference can be chance, and the copied application was not a close match.
 
-What we do know: the catalog is still small. In a test on 25 December 2026 with 50 requests that were written without knowing the catalog, 15 of them unusual on purpose, only one had a suitable
+**Not tested yet:** a project of that size that starts from a closely matching application. The main benchmark has not run either. Its [rules](bench/PREREGISTRATION.md) were
+written in advance, and the result will be published here, also if it is negative.
+
+**You can help.** Try it on your own project, with another agent or model, or in a way that we did not think of. Then [tell us what you find](https://github.com/thinkstrait/alreadybuilt/issues/new?template=share-results.yml),
+whether it saved tokens or not.
+
+The catalog is also still small. In a test on 25 December 2026 with 50 requests that were written without knowing the catalog, 15 of them unusual on purpose, only one had a suitable
 application. The other [limitations](docs/LIMITATIONS.md) are written down too.
 
 ## Privacy and safety
