@@ -5,10 +5,15 @@ on:
   push:
     branches: [main]
   pull_request:
+  # These two only test the server on macOS (D26).
+  schedule:
+    - cron: "43 3 * * 0"
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   test:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -38,35 +43,13 @@ jobs:
       - name: Check how plugins load (no login needed)
         run: python3 bench/harness/check_plugin_loading.py
 
-  # GitHub often has no free macOS machine for a long time. So that system is tested on every push to main, and in pull requests
-  # that change something the job below uses. Catalog entries do not count: Linux builds the same catalog from them (D26).
-  systems:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    outputs:
-      os: ${{ steps.choose.outputs.os }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 2
-          persist-credentials: false
-      - id: choose
-        run: |
-          macos='"macos-15", '
-          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            # The checked out commit merges the pull request into its base, which is the first parent.
-            changed=$(git diff --name-only --no-renames HEAD^1 HEAD -- server plugin plugins .claude-plugin schema catalog/categories.yml LICENSE NOTICE \
-              pipeline/build_db.py pipeline/entries.py pipeline/validate.py pipeline/source_size.py pipeline/requirements.txt .github/workflows/ci.yml)
-            [ -n "$changed" ] || macos=
-          fi
-          echo "os=[\"ubuntu-24.04\", $macos\"windows-2025\"]" | tee -a "$GITHUB_OUTPUT"
-
+  # GitHub often has no free macOS machine and then cancels the job, which counts as a failure. So that system is tested once a week
+  # and when this workflow is started by hand, for example before a release (D26).
   server:
-    needs: systems
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(needs.systems.outputs.os) }}
+        os: ${{ fromJSON((github.event_name == 'push' || github.event_name == 'pull_request') && '["ubuntu-24.04", "windows-2025"]' || '["macos-15"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     defaults:
@@ -103,6 +86,7 @@ jobs:
 
   # The plugin and package as a user gets them, with the trial cards as the catalog.
   server-e2e:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
