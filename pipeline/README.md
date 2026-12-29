@@ -65,6 +65,8 @@ Anyone can suggest a repository with the issue form. The label of an issue says 
 - `suggestion-check.yml` does the first checks. It has no secret and asks no model.
 - `suggestion-add.yml` runs after the approval: recipe, start, card, audit, commit to `main`, publication. If it does not finish, the issue goes back to
   `ready to approve`, and a new approval tries again. If the plan limit stopped it after the application had started, that is run again too.
+- If the issue already has the label `second account` when `approved` is added, that run uses the subscription in the secret `CLAUDE_CODE_OAUTH_TOKEN_2`, for example
+  because the first one has reached its limit. It holds for everything that run picks up. A run by the schedule or by hand always uses the first one.
 - Only someone with the role admin or maintain can approve, and only the commit that was checked is used. If the title was changed after the check, the approval does not count.
 - The labels must exist in the repository, because an issue form does not create them. `pick` and `answer` need the exact names in `suggest.py`.
 - A project that was renamed on GitHub since it was added is not recognized as known.

@@ -6,6 +6,7 @@
 # - only the steps that ask Claude get the token. They handle repositories as text and never run their code (D7);
 # - the code runs only in the run jobs of collect-round.yml, in containers, without secrets and with a token that can only read;
 # - the jobs that can write get only data;
+# - an issue that has the label "second account" when it is approved uses the other Claude subscription, CLAUDE_CODE_OAUTH_TOKEN_2;
 # - every job uses the newest main, because a run can wait for hours behind another one.
 name: Add approved suggestions
 on:
@@ -64,7 +65,7 @@ jobs:
     uses: ./.github/workflows/collect-round.yml
     with: {attempt: 1, shards: "[1]", model: claude-sonnet-5-6}
     secrets:
-      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets[contains(github.event.issue.labels.*.name, 'second account') && 'CLAUDE_CODE_OAUTH_TOKEN_2' || 'CLAUDE_CODE_OAUTH_TOKEN'] }}
   round-2:
     needs: [static, round-1]
     if: ${{ !cancelled() && needs.static.result == 'success' }}
@@ -72,7 +73,7 @@ jobs:
     uses: ./.github/workflows/collect-round.yml
     with: {attempt: 2, shards: "[1]", model: claude-sonnet-5-6}
     secrets:
-      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets[contains(github.event.issue.labels.*.name, 'second account') && 'CLAUDE_CODE_OAUTH_TOKEN_2' || 'CLAUDE_CODE_OAUTH_TOKEN'] }}
   round-3:
     needs: [static, round-2]
     if: ${{ !cancelled() && needs.static.result == 'success' }}
@@ -80,7 +81,7 @@ jobs:
     uses: ./.github/workflows/collect-round.yml
     with: {attempt: 3, shards: "[1]", model: claude-sonnet-5-6}
     secrets:
-      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets[contains(github.event.issue.labels.*.name, 'second account') && 'CLAUDE_CODE_OAUTH_TOKEN_2' || 'CLAUDE_CODE_OAUTH_TOKEN'] }}
   describe:
     needs: [pick, static, round-3]
     if: ${{ !cancelled() && needs.static.result == 'success' }}
@@ -110,7 +111,7 @@ jobs:
       - name: Ask Claude
         if: steps.ids.outputs.ids != ''
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets[contains(github.event.issue.labels.*.name, 'second account') && 'CLAUDE_CODE_OAUTH_TOKEN_2' || 'CLAUDE_CODE_OAUTH_TOKEN'] }}
         run: python3 pipeline/describe.py write
       - uses: actions/upload-artifact@v7
         if: always()
