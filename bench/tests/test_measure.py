@@ -54,6 +54,12 @@ class Parse(unittest.TestCase):
                                   result(is_error=True, total_cost_usd=0, terminal_reason="crash")))
         self.assertEqual((row["input"], row["is_error"], row["terminal_reason"]), (5, True, "crash"))
 
+    def test_work_after_the_last_result_is_noticed(self):
+        first, last = result(modelUsage={"a": model_usage(5, 0, 0, 0)}), result(modelUsage={"a": model_usage(9, 0, 0, 0)})
+        self.assertTrue(measure.parse(lines(INIT, first, tool("Bash")))["cut_off"])
+        self.assertFalse(measure.parse(lines(INIT, first, tool("Bash"), last))["cut_off"])
+        self.assertFalse(measure.parse(lines(INIT, tool("Bash")))["cut_off"])
+
     def test_catalog_use(self):
         row = measure.parse(lines(INIT, tool("mcp__alreadybuilt__search_apps", query="q"),
                                   tool("mcp__alreadybuilt__use_app", id="x--y"), result()))
@@ -79,6 +85,11 @@ class Record(unittest.TestCase):
         row = self.record(INIT, tool("Bash"))
         self.assertEqual((row["infra_error"], row["is_error"], row["tokens_complete"]), (False, True, False))
 
+    def test_totals_that_leave_out_later_work_are_not_complete(self):
+        done = result(modelUsage={"a": model_usage(5, 0, 0, 0)})
+        self.assertTrue(self.record(INIT, done)["tokens_complete"])
+        self.assertFalse(self.record(INIT, done, tool("Bash"))["tokens_complete"])
+
     def test_an_agent_that_never_started_is_an_infrastructure_error(self):
         self.assertTrue(self.record(INIT)["infra_error"])
 
@@ -94,6 +105,9 @@ class Command(unittest.TestCase):
         self.assertNotIn("sk-secret", " ".join(self.build()))
         self.assertIn(measure.TOKEN_VAR, self.build())
         self.assertNotIn(measure.TOKEN_VAR, self.build(no_token=True))
+
+    def test_background_work_is_not_stopped(self):
+        self.assertIn("CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0", self.build())
 
     def test_fallback_model_is_never_set(self):
         self.assertNotIn("--fallback-model", self.build())

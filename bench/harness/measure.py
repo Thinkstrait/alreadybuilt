@@ -97,6 +97,7 @@ def parse(lines):
         "main_loop_tokens": sum(
             (r.get("usage") or {}).get(k) or 0 for r in results
             for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")),
+        "cut_off": cut_off(events),
         "infra_error": not results or api_error in INFRA_ERRORS,
         "result_messages": len(results),
         "bad_lines": bad,
@@ -106,6 +107,12 @@ def parse(lines):
     }
     row["total_tokens"] = row["input"] + row["output"] + row["cache_read"] + row["cache_write"]
     return row
+
+
+def cut_off(events):
+    """True if subagents still worked after the last result. Its totals then leave out that work."""
+    last = max((i for i, e in enumerate(events) if e.get("type") == "result"), default=len(events))
+    return any(e.get("type") == "assistant" for e in events[last + 1:])
 
 
 def loaded(lines):
@@ -131,7 +138,9 @@ def command(args, name, workdir):
            "--pids-limit", "1024", "--security-opt", "no-new-privileges",
            "-v", f"{workdir}:/home/node/work",
            # With JSON input the first turn would otherwise start before the MCP servers have connected.
-           "-e", "MCP_CONNECTION_NONBLOCKING=0"]
+           "-e", "MCP_CONNECTION_NONBLOCKING=0",
+           # Otherwise Claude Code stops subagents and commands that still run 10 minutes after the last turn. --timeout is the limit.
+           "-e", "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0"]
     if not args.no_token:
         cmd += ["-e", TOKEN_VAR]
     if os.environ.get("HTTPS_PROXY"):  # The proxy listens on the host's loopback address.
@@ -256,7 +265,7 @@ def run_and_record(args, prompt):
     elif row["infra_error"] and not row["api_error"] and row["requests"]:
         # The agent had started to work and then died, for example without memory. That can be the arm's fault, so it counts.
         row.update(terminal_reason="crashed", infra_error=False)
-    row["tokens_complete"] = row["total_tokens"] > 0
+    row["tokens_complete"] = row["total_tokens"] > 0 and not row["cut_off"]
     (Path(args.out) / "row.json").write_text(json.dumps(row, indent=1) + "\n")
     return row
 

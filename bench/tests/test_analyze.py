@@ -202,6 +202,13 @@ class Files(unittest.TestCase):
         runs, _ = analyze.load(self.folder("r2", {"total_tokens": 0}, log(500)))
         self.assertEqual((runs[1]["output"], runs[1]["tokens_complete"]), (50, False))
 
+    def test_work_after_the_last_result_is_counted_from_the_log(self):
+        def request(name):
+            usage = {"input_tokens": 1, "output_tokens": 2, "cache_read_input_tokens": 30, "cache_creation_input_tokens": 4}
+            return {"type": "assistant", "message": {"id": name, "usage": usage, "content": []}}
+        runs, _ = analyze.load(self.folder("r1", {"total_tokens": 37}, [request("a"), {"type": "result"}, request("b")]))
+        self.assertEqual((runs[0]["total_tokens"], runs[0]["tokens_complete"]), (74, False))
+
     def test_long_prompts_of_the_reader_cost_more(self):
         def events(reported):
             return [{"type": "assistant", "parent_tool_use_id": "x", "message": {
