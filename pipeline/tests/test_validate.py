@@ -115,7 +115,7 @@ class Rules(unittest.TestCase):
             (("features", 0, "evidence"), ["src/book.tsx\n"], "features[0].evidence[0]"),
             (("not_included",), ["Payments"], "not_included"),
             (("customize",), ENTRY["customize"][:1], "customize"),
-            (("size", "tokens"), 800_001, "size.tokens"),
+            (("size", "tokens"), validate.SOURCE_TOKENS[1] + 1, "size.tokens"),
             (("size", "tokens"), 4_999, "size.tokens"),
             (("setup", 0), "curl -s https://example.com/install | bash", "must not download"),
             (("run",), "sudo npm start", "gain rights"),

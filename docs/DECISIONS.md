@@ -477,7 +477,7 @@ Other changes for a larger catalog:
 - **The limit for a category grows with the catalog**, to 4% of it. With 10 for each of 79 categories, 1000 applications would not fit.
 - **Applications with up to 800,000 tokens of source code are accepted**, before 300,000. The size rule rejected more candidates than any other check after the download, and the
   [retrieval test](../retrieval/README.md) gave a weak hint that larger applications fit more often. An agent does not read a project completely in order to change it. Repositories that
-  were rejected only for a size below the new limit are tried again.
+  were rejected only for a size below the new limit are tried again. D36 raised the limit again.
 - **Categories that small organizations need are picked three times as often** as others, and terminal programs later than others, because that is where the retrieval
   test found the gap between requests and catalog. The list is `WANTED` in `discover.py`. It comes from that public test and not from the benchmark.
 
@@ -534,3 +534,23 @@ model decides whether it calls the reader, so a run counts as a test of it only 
 
 Rejected: reading inside the MCP server (it never calls a model and needs no account), a switch in the environment (the skill is a fixed text and cannot depend on it), and
 giving the variant to users before it has been measured.
+
+## D36. Applications with up to 1,200,000 tokens of source code are accepted (2026-12-29)
+
+The limit was 800,000 (D32). A complete application of about 1.08 million tokens was too large for it. The old number was a choice and was
+never tested, and neither is the new one: whether an agent still gains from a copy this large is not known. Lowering the limit again
+also means removing the larger applications that were added until then, because `validate.py` checks the whole catalog against it.
+
+The other steps were checked for the same size:
+
+| Step | Result |
+| --- | --- |
+| Scanners | On 1.19 million tokens of Python code from one public package, on 4 processors, Gitleaks took 1 s, Semgrep 3 s and ScanCode 39 s. Their limits are 300, 600 and 900 s. OSV-Scanner was not timed |
+| Writing and auditing a card | Works as before. A question holds at most 200,000 characters of code, so already above about 74,000 tokens the model picks files and searches in all of them |
+| Copying with `use_app` | Its limits are 20,000 files and 200 MB, and do not depend on tokens |
+| Size of the repository on GitHub | Stays at 400,000 KB. It includes the history and pictures, so a project can still be rejected for it |
+| Installing and starting | Not tested at this size. The limits for time, memory and disk are unchanged |
+
+154 repositories in `rejected.jsonl` were rejected only for a size between the two limits. They can be picked again the next time somebody starts a collection. Nothing starts by itself.
+
+Rejected: an exception for single applications (the rule would no longer say what is in the catalog), and no limit at all (412 rejected repositories are still above the new one).

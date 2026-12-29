@@ -27,7 +27,7 @@ from source_size import measure  # noqa: E402
 DRAFT_FIELDS = {"verification", "verified_at", "security", "generated_by"}
 # For cards, the estimate is 8 to 17% below real counts (measured on 2026-12-24). 850 keeps the answer of use_app below its target of 1,100.
 MAX_TOKENS = {"search": 120, "decide": 600, "adapt": 850}
-SOURCE_TOKENS = (5_000, 800_000)
+SOURCE_TOKENS = (5_000, 1_200_000)
 MAX_PER_CATEGORY = 10  # as long as the catalog is small
 MAX_CATEGORY_SHARE = 0.04
 MIN_CATEGORIES = 40
