@@ -20,6 +20,8 @@ Free and open source. Works with Claude Code and other agents that support MCP. 
 > With a looser match it still cost less, but used more tokens. With smaller apps, or without a good match, it has not saved tokens so far.
 > Try it and tell us what you find.
 >
+> **Built an app with a coding agent? [Add it to the catalog](#suggest-an-app).** The more apps there are, the more likely the next person's idea finds a similar one.
+>
 > [**Share a result or an idea**](https://github.com/thinkstrait/alreadybuilt/issues/new?template=share-results.yml) · [What we know so far](#does-it-save-tokens)
 
 ## Try it
@@ -145,8 +147,10 @@ AI models write the descriptions and check them against the code. [How it works]
 
 ### Suggest an app
 
-Help the catalog grow. **[Suggest an app](https://github.com/thinkstrait/alreadybuilt/issues/new?template=suggest-app.yml)** with its GitHub link. That is all it takes, and it does not have
-to be your own project.
+**Built something with a coding agent? Please share it.** AlreadyBuilt helps most when the catalog has an app close to the new idea, so every app that you add gives someone else
+a better start. An app that you made for yourself may be just what another person asks for next.
+
+**[Suggest an app](https://github.com/thinkstrait/alreadybuilt/issues/new?template=suggest-app.yml)** with its public GitHub link. That is all it takes. It can also be someone else's project, and it does not need any stars.
 
 It needs an MIT, Apache-2.0, BSD or ISC license. Automatic checks run first, then a maintainer decides. [More details](CONTRIBUTING.md#suggest-an-app)
 
@@ -164,7 +168,7 @@ It needs an MIT, Apache-2.0, BSD or ISC license. Automatic checks run first, the
 - **Why cost can fall while tokens rise:** tokens that the model reads again from its cache are much cheaper.
 - **Where it did not save tokens:** in our tests with smaller apps, even with a close match, and in a large app without a close match (3% more tokens).
 
-The main benchmark has not run yet. Its [rules](bench/PREREGISTRATION.md) were written in advance, and the result will be published here, also if it is negative.
+A larger benchmark is planned. Its [rules](bench/PREREGISTRATION.md) were written in advance, and the result will be published here, also if it is negative.
 
 **You can help.** Try it on your own project, with another agent or model, or in a way that we did not think of. Then [tell us what you find](https://github.com/thinkstrait/alreadybuilt/issues/new?template=share-results.yml),
 whether it saved tokens or not.
