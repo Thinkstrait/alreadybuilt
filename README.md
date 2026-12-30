@@ -152,19 +152,17 @@ It needs an MIT, Apache-2.0, BSD or ISC license. Automatic checks run first, the
 
 ## Does it save tokens?
 
-**Yes, in our test with a large app and a very similar app in the catalog.** Otherwise it has not saved tokens so far. All of these tests were small and exploratory, and compare AlreadyBuilt with
-building from scratch:
+**Yes, in our test with a large app and a very similar app in the catalog.** With a looser match it still cost less, but used more tokens. Compared with building from scratch:
 
-| What the agent built | Tokens | Cost at list price |
+| Requirements changed | Tokens | Cost |
 | --- | --- | --- |
-| A large app, with a very similar app in the catalog (about 10% of the requirements differ) | Lower | Lower |
-| A large app, with a looser match (about 30% differ) | Higher | Lower |
-| A large app in 20 stages, without a close match | 3% higher | Higher |
-| Smaller apps, even with a close match, in one go or in 8 stages | Higher | About the same or higher |
+| About 10% | 71% fewer | 60% lower |
+| About 30% | 51% more | 24% lower |
 
-- **Large apps:** each row is one build each way, so a difference can be chance.
-- **The very similar app is a best case.** We built it ourselves and added it to the catalog for this test. You will rarely find a match that close.
-- **Tokens and cost can disagree**, because tokens that the model reads again from its cache are much cheaper.
+- **Small tests:** each row is one build each way, so a difference can be chance. Cost is at list price.
+- **Best case:** we built the app that the agent started from ourselves and added it to the catalog for this test. You will rarely find a match that close.
+- **Why cost can fall while tokens rise:** tokens that the model reads again from its cache are much cheaper.
+- **Where it did not save tokens:** in our tests with smaller apps, even with a close match, and in a large app without a close match (3% more tokens).
 
 The main benchmark has not run yet. Its [rules](bench/PREREGISTRATION.md) were written in advance, and the result will be published here, also if it is negative.
 
