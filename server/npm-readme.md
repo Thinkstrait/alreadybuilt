@@ -5,8 +5,8 @@
 An MCP server for coding agents. When you ask your agent for a new application, it searches a catalog of complete, working, openly
 licensed applications, copies the best match and builds only the difference. When nothing fits, it builds from scratch.
 
-**This is an early experiment, and we'd love your ideas.** In our first tests, AlreadyBuilt did not save tokens. The extra cost was much smaller in our largest test,
-a 20-stage app (3% more tokens, one build each way). We think projects of that size could show real savings when they start from a closely matching app, but we haven't tested that yet.
+**This is an early experiment, and we'd love your ideas.** In our test with a large app, AlreadyBuilt saved both tokens and cost when the catalog had a very similar app to start from.
+With a looser match it still cost less, but used more tokens. With smaller apps, or without a good match, it has not saved tokens so far.
 Try it and [tell us what you find](https://github.com/thinkstrait/alreadybuilt/issues/new?template=share-results.yml). The main benchmark has not run yet. Its result will be on the
 [project page](https://github.com/Thinkstrait/alreadybuilt#does-it-save-tokens), also if it is negative.
 

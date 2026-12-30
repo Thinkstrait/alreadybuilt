@@ -16,8 +16,8 @@ Free and open source. Works with Claude Code and other agents that support MCP. 
 </picture>
 
 > [!NOTE]
-> **This is an early experiment, and we'd love your ideas.** In our first tests, AlreadyBuilt did not save tokens. The extra cost was much smaller in our largest test,
-> a 20-stage app (3% more tokens, one build each way). We think projects of that size could show real savings when they start from a closely matching app, but we haven't tested that yet.
+> **This is an early experiment, and we'd love your ideas.** In our test with a large app, AlreadyBuilt saved both tokens and cost when the catalog had a very similar app to start from.
+> With a looser match it still cost less, but used more tokens. With smaller apps, or without a good match, it has not saved tokens so far.
 > Try it and tell us what you find.
 >
 > [**Share a result or an idea**](https://github.com/thinkstrait/alreadybuilt/issues/new?template=share-results.yml) · [What we know so far](#does-it-save-tokens)
@@ -152,12 +152,21 @@ It needs an MIT, Apache-2.0, BSD or ISC license. Automatic checks run first, the
 
 ## Does it save tokens?
 
-**Not in our first tests, but the question is still open.** Those tests were small and exploratory. They included applications that matched the request closely, and
-AlreadyBuilt still used more tokens than building from scratch. In the largest one, an application built in 20 stages, it used 3% more. That was one build each way, so the
-difference can be chance, and the copied application was not a close match.
+**Yes, in our test with a large app and a very similar app in the catalog.** Otherwise it has not saved tokens so far. All of these tests were small and exploratory, and compare AlreadyBuilt with
+building from scratch:
 
-**Not tested yet:** a project of that size that starts from a closely matching application. The main benchmark has not run either. Its [rules](bench/PREREGISTRATION.md) were
-written in advance, and the result will be published here, also if it is negative.
+| What the agent built | Tokens | Cost at list price |
+| --- | --- | --- |
+| A large app, with a very similar app in the catalog (about 10% of the requirements differ) | Lower | Lower |
+| A large app, with a looser match (about 30% differ) | Higher | Lower |
+| A large app in 20 stages, without a close match | 3% higher | Higher |
+| Smaller apps, even with a close match, in one go or in 8 stages | Higher | About the same or higher |
+
+- **Large apps:** each row is one build each way, so a difference can be chance.
+- **The very similar app is a best case.** We built it ourselves and added it to the catalog for this test. You will rarely find a match that close.
+- **Tokens and cost can disagree**, because tokens that the model reads again from its cache are much cheaper.
+
+The main benchmark has not run yet. Its [rules](bench/PREREGISTRATION.md) were written in advance, and the result will be published here, also if it is negative.
 
 **You can help.** Try it on your own project, with another agent or model, or in a way that we did not think of. Then [tell us what you find](https://github.com/thinkstrait/alreadybuilt/issues/new?template=share-results.yml),
 whether it saved tokens or not.
