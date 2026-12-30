@@ -17,7 +17,7 @@ Free and open source. Works with Claude Code and other agents that support MCP. 
 
 > [!NOTE]
 > **This is an early experiment, and we'd love your ideas.** In our test with a large app, AlreadyBuilt saved both tokens and cost when the catalog had a very similar app to start from.
-> With a looser match it still cost less, but used more tokens. With smaller apps, or without a good match, it has not saved tokens so far.
+> With a looser match we could not show a clear saving. With smaller apps, or without a good match, it has not saved tokens so far.
 > Try it and tell us what you find.
 >
 > **Built an app with a coding agent? [Add it to the catalog](#suggest-an-app).** The more apps there are, the more likely the next person's idea finds a similar one.
@@ -156,16 +156,15 @@ It needs an MIT, Apache-2.0, BSD or ISC license. Automatic checks run first, the
 
 ## Does it save tokens?
 
-**Yes, in our test with a large app and a very similar app in the catalog.** With a looser match it still cost less, but used more tokens. Compared with building from scratch:
+**Yes, in our test with a large app and a very similar app in the catalog.** With a looser match we could not show a clear saving. Compared with building from scratch:
 
 | Requirements changed | Tokens | Cost |
 | --- | --- | --- |
 | About 10% | 71% fewer | 60% lower |
-| About 30% | 51% more | 24% lower |
+| About 30% | No clear saving | No clear saving |
 
-- **Small tests:** each row is one build each way, so a difference can be chance. Cost is at list price.
+- **Small tests:** the figures for 10% come from one build each way, so the difference can be chance. Cost is at list price.
 - **Best case:** we built the app that the agent started from ourselves and added it to the catalog for this test. You will rarely find a match that close.
-- **Why cost can fall while tokens rise:** tokens that the model reads again from its cache are much cheaper.
 - **Where it did not save tokens:** in our tests with smaller apps, even with a close match, and in a large app without a close match (3% more tokens).
 
 A larger benchmark is planned. Its [rules](bench/PREREGISTRATION.md) were written in advance, and the result will be published here, also if it is negative.
