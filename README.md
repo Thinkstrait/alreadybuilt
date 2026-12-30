@@ -16,9 +16,11 @@ Free and open source. Works with Claude Code and other agents that support MCP. 
 </picture>
 
 > [!NOTE]
-> **This is an early experiment, and we'd love your ideas.** In our first tests, AlreadyBuilt did not save tokens. The extra cost was much smaller in our largest test,
-> a 20-stage app (3% more tokens, one build each way). We think projects of that size could show real savings when they start from a closely matching app, but we haven't tested that yet.
+> **This is an early experiment, and we'd love your ideas.** In our test with a large app, AlreadyBuilt saved both tokens and cost when the catalog had a very similar app to start from.
+> With a looser match it still cost less, but used more tokens. With smaller apps, or without a good match, it has not saved tokens so far.
 > Try it and tell us what you find.
+>
+> **Built an app with a coding agent? [Add it to the catalog](#suggest-an-app).** The more apps there are, the more likely the next person's idea finds a similar one.
 >
 > [**Share a result or an idea**](https://github.com/thinkstrait/alreadybuilt/issues/new?template=share-results.yml) · [What we know so far](#does-it-save-tokens)
 
@@ -145,19 +147,28 @@ AI models write the descriptions and check them against the code. [How it works]
 
 ### Suggest an app
 
-Help the catalog grow. **[Suggest an app](https://github.com/thinkstrait/alreadybuilt/issues/new?template=suggest-app.yml)** with its GitHub link. That is all it takes, and it does not have
-to be your own project.
+**Built something with a coding agent? Please share it.** AlreadyBuilt helps most when the catalog has an app close to the new idea, so every app that you add gives someone else
+a better start. An app that you made for yourself may be just what another person asks for next.
+
+**[Suggest an app](https://github.com/thinkstrait/alreadybuilt/issues/new?template=suggest-app.yml)** with its public GitHub link. That is all it takes. It can also be someone else's project, and it does not need any stars.
 
 It needs an MIT, Apache-2.0, BSD or ISC license. Automatic checks run first, then a maintainer decides. [More details](CONTRIBUTING.md#suggest-an-app)
 
 ## Does it save tokens?
 
-**Not in our first tests, but the question is still open.** Those tests were small and exploratory. They included applications that matched the request closely, and
-AlreadyBuilt still used more tokens than building from scratch. In the largest one, an application built in 20 stages, it used 3% more. That was one build each way, so the
-difference can be chance, and the copied application was not a close match.
+**Yes, in our test with a large app and a very similar app in the catalog.** With a looser match it still cost less, but used more tokens. Compared with building from scratch:
 
-**Not tested yet:** a project of that size that starts from a closely matching application. The main benchmark has not run either. Its [rules](bench/PREREGISTRATION.md) were
-written in advance, and the result will be published here, also if it is negative.
+| Requirements changed | Tokens | Cost |
+| --- | --- | --- |
+| About 10% | 71% fewer | 60% lower |
+| About 30% | 51% more | 24% lower |
+
+- **Small tests:** each row is one build each way, so a difference can be chance. Cost is at list price.
+- **Best case:** we built the app that the agent started from ourselves and added it to the catalog for this test. You will rarely find a match that close.
+- **Why cost can fall while tokens rise:** tokens that the model reads again from its cache are much cheaper.
+- **Where it did not save tokens:** in our tests with smaller apps, even with a close match, and in a large app without a close match (3% more tokens).
+
+A larger benchmark is planned. Its [rules](bench/PREREGISTRATION.md) were written in advance, and the result will be published here, also if it is negative.
 
 **You can help.** Try it on your own project, with another agent or model, or in a way that we did not think of. Then [tell us what you find](https://github.com/thinkstrait/alreadybuilt/issues/new?template=share-results.yml),
 whether it saved tokens or not.

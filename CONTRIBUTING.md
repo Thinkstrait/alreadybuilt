@@ -3,7 +3,7 @@
 ## Suggest an app
 
 **[Paste a GitHub link here](https://github.com/thinkstrait/alreadybuilt/issues/new?template=suggest-app.yml).** That is all. It can be your own project or any other
-public one, because its license decides whether we may use it.
+public one, because its license decides whether we may use it. Apps built with a coding agent are very welcome: the more there are, the more likely a new idea finds a similar one.
 
 It should be a complete, working application with an MIT, Apache-2.0, BSD or ISC license, not a library or a template. The number of stars does not matter.
 
