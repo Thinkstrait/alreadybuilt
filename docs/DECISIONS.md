@@ -438,6 +438,10 @@ Claude token. The rest of D7 stays as it is. The address is the only thing that 
 Since 2026-12-29 the label `second account` lets a run use another Claude subscription, as the benchmark workflow already can. It is a label because the approval starts the
 run at once, so there is no moment to choose an input.
 
+Since 2026-12-31 an issue with that label starts without the daily limit and does not count for it, if the approval of an issue with the label started the run. The
+limit protects the shared plan, and this run does not use it. Only a maintainer's approval starts anything, so strangers still cannot use up a plan. All other checks
+are the same. A run by the schedule or by hand uses the shared plan, so the limit holds there for every issue.
+
 An independent agent attacked the design before the merge. It found no way to the token, to write access or around the approval, and seven smaller problems. Six were
 fixed, such as an application that prints a fake key and so stops the results of the others. The seventh is a limit: a project that was renamed on GitHub is not
 recognized as one that is already in the catalog.

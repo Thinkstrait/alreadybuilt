@@ -6,7 +6,8 @@
 # - only the steps that ask Claude get the token. They handle repositories as text and never run their code (D7);
 # - the code runs only in the run jobs of collect-round.yml, in containers, without secrets and with a token that can only read;
 # - the jobs that can write get only data;
-# - an issue that has the label "second account" when it is approved uses the other Claude subscription, CLAUDE_CODE_OAUTH_TOKEN_2;
+# - an issue that has the label "second account" when it is approved uses the other Claude subscription, CLAUDE_CODE_OAUTH_TOKEN_2,
+#   and has no daily limit;
 # - every job uses the newest main, because a run can wait for hours behind another one.
 name: Add approved suggestions
 on:

@@ -26,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 APPS_PER_DAY = 6  # that may use the Claude plan. Approved ones above it wait for the next day
+SECOND = "second account"  # label of a maintainer: use the other Claude plan, which has no daily limit here
 CHECKS_PER_PERSON, CHECKS_PER_DAY = 5, 30
 SUGGESTION, PASSED, APPROVED, ADDING, ADDED, REFUSED, AGAIN = (
     "suggestion", "ready to approve", "approved", "adding", "added", "not accepted", "check again")
@@ -34,6 +35,7 @@ MAY_APPROVE = ("admin", "maintain")
 BOT = "github-actions[bot]"
 MAX_PAGES = 10
 START = "<!-- alreadybuilt-start -->"
+START_SECOND = "<!-- alreadybuilt-start-second -->"  # does not count for the daily limit
 CHECKED = re.compile(r"<!-- alreadybuilt-check (\{[^<>]*\}) -->")
 REPO = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]{1,100}"
 LINK = re.compile(rf"(?<![\w.-])(?:www\.)?github\.com/({REPO})", re.I)
@@ -283,7 +285,8 @@ def approval(issue):
     return {"repo": checked["repo"], "commit": checked["commit"]}, None
 
 
-def pick(event_number=None):
+def pick(event_number=None, second_plan=False):
+    """second_plan: the issue had the label SECOND when it was approved. The workflow decides by the same event which plan the run uses."""
     waiting = sorted((item for item in pages("issues", labels=f"{SUGGESTION},{APPROVED}", state="open") if "pull_request" not in item), key=lambda item: item["number"])
     if not waiting:
         return []
@@ -292,18 +295,19 @@ def pick(event_number=None):
     picked = []
     for issue in waiting:
         number = issue["number"]
+        free = second_plan and SECOND in {label["name"] for label in issue["labels"]}
         try:
             approved, refusal = approval(issue)
             if refusal:
                 comment(number, f"This was not started: {refusal}. The label `{AGAIN}` starts a new check, and after that it can be approved.")
                 set_state(number, None)
-            elif used >= APPS_PER_DAY:
+            elif not free and used >= APPS_PER_DAY:
                 if number == event_number:
                     comment(number, f"Approved. Today's limit of {APPS_PER_DAY} applications is reached, so this one starts automatically on one of the next days.")
             else:
                 # The comment counts for the limit, so it must be there before anything is used.
-                used += 1
-                comment(number, f"{START}\nApproved. We now build and start [{approved['repo']}](https://github.com/{approved['repo']}) in an isolated container and write its "
+                used += not free
+                comment(number, f"{START_SECOND if free else START}\nApproved. We now build and start [{approved['repo']}](https://github.com/{approved['repo']}) in an isolated container and write its "
                                 "catalog entry. This can take a few hours.")
                 set_state(number, ADDING)
                 picked.append({"issue": number, **approved})
@@ -397,7 +401,8 @@ def main():
     if args.command == "answer":
         post_answer(event["issue"]["number"], read(answer_path, {"status": "failed"}))
     elif args.command == "pick":
-        print("picked=" + json.dumps(pick((event.get("issue") or {}).get("number"))))
+        issue = event.get("issue") or {}
+        print("picked=" + json.dumps(pick(issue.get("number"), SECOND in {label["name"] for label in issue.get("labels") or []})))
     elif args.command == "report":
         return 0 if report(picked, read(results_path, [])) else 1
     else:
