@@ -1,0 +1,170 @@
+{
+ "category": "library-catalog",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "m0-ar--library-management-system",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 177,
+   "loc": 24164,
+   "tokens": 369008
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "cd backend && npx --yes pnpm@9.15.4 install --frozen-lockfile",
+   "cd frontend && npx --yes pnpm@9.15.4 install --frozen-lockfile",
+   "npm --prefix backend run bootstrap",
+   "npm --prefix backend run seed"
+  ],
+  "build": "npm --prefix backend run build && npm --prefix frontend run build",
+  "run": "npm --prefix backend start & npm --prefix frontend start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "DATABASE_URL_ADMIN",
+   "APP_DB_ROLE",
+   "APP_DB_PASSWORD",
+   "POSTGRES_DB",
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "JWT_SECRET",
+   "REDIS_URL",
+   "PUBLIC_APP_URL",
+   "CORS_ORIGINS",
+   "APP_DOMAIN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/M0-AR/library-management-system",
+  "commit": "b6127f35a971d9afa8dc0ab0a4aaa1678d0cf485",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5b30bef3a5c20bbc67a06d9af75eef2ff13dcbcf89a7fa80a41fe1784c4d0377"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Library Cloud contributors",
+  "stars": 0,
+  "last_upstream_commit": "2026-10-19",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete library management web application that runs with PostgreSQL and Redis, using a local stub billing provider and optional email.",
+  "category": "library-catalog",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app_user:apptest@localhost:5432/app"
+   },
+   {
+    "name": "DATABASE_URL_ADMIN",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "APP_DB_ROLE",
+    "value": "app_user"
+   },
+   {
+    "name": "APP_DB_PASSWORD",
+    "value": "apptest"
+   },
+   {
+    "name": "POSTGRES_DB",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-only-secret-0123456789abcdef0123456789"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://localhost:6379"
+   },
+   {
+    "name": "PUBLIC_APP_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "CORS_ORIGINS",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "APP_DOMAIN",
+    "value": "localhost"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd backend && npx --yes pnpm@9.15.4 install --frozen-lockfile",
+   "cd frontend && npx --yes pnpm@9.15.4 install --frozen-lockfile",
+   "npm --prefix backend run bootstrap",
+   "npm --prefix backend run seed"
+  ],
+  "build": "npm --prefix backend run build && npm --prefix frontend run build",
+  "run": "npm --prefix backend start & npm --prefix frontend start",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Library Cloud — Modern library management",
+  "elements": 48
+ },
+ "page_text": "Library Cloud\nFeatures\nOPAC\nPricing\nStaff sign in\nStart free\nCatalog · Circulation · Holds · Fines · OPAC — one platform\nRun your library like a modern product\n\nLibrary Cloud gives your team a beautiful staff console, your patrons a polished catalog, and gives you per-library isolation, branding and analytics out of the box.\n\nCreate your library\nOpen staff console\nlibrary-cloud / dashboard\n\nActive loans\n\n1,284\n\n+6.4% this month\n\nReady holds\n\n37\n\n12 expiring today\n\nOutstanding fines\n\n$412\n\n94 open fines\n\nCirculation, last 30 days\n\nTop title\n\nThe Midnight Library\n\n142 checkouts · 6 copies\n\nEverything a library runs on\n\nBuilt for real circulation workflows — not a spreadsheet with a login page.\n\nCatalog & copies\n\nISBN lookup, cover art, categories, tags and per-branch copy tracking with barcodes.\n\nCirculation\n\nCheckout, returns, renewals and overdue handling with configurable loan policies.\n\nHolds queue\n\nAutomatic allocation when a copy returns, ready-for-pickup shelf with expiry.\n\nMember",
+ "attempts": 2,
+ "usage": {
+  "input": 44737,
+  "output": 4316,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13263
+ }
+}

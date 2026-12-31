@@ -1,0 +1,71 @@
+schema_version: 1
+id: gregamano3--hris_attendance_payroll
+name: HRIS Payroll
+description: HR, attendance and Philippine payroll system for a company and its staff.
+category: hr-recruiting
+keywords: [payroll, attendance, timekeeping, leave, payslip, employees, philippines]
+stack: [php, laravel, postgresql, redis]
+app_type: web
+features:
+  - text: Employee records, departments and branches
+    evidence: [app/Features/Employees/routes.php]
+  - text: Clock in/out, time records and shifts
+    evidence: [app/Features/Attendance/routes.php]
+  - text: Leave and overtime requests with approval
+    evidence: [app/Features/Attendance/routes.php]
+  - text: Payslips with SSS, PhilHealth, Pag-IBIG, tax
+    evidence: [app/Features/Payroll/Compute/PayslipCalculator.php]
+  - text: Loans, final pay, bank files, government reports
+    evidence: [app/Features/Payroll/routes.php]
+  - text: Applicant tracking and onboarding
+    evidence: [app/Features/Recruitment/routes.php]
+  - text: Performance reviews and training
+    evidence: [app/Features/Performance/routes.php]
+  - text: REST API for attendance and leave
+    evidence: [app/Features/Attendance/api.php]
+not_included: [Multiple companies, Expense claims, Public careers page, Non-Philippine payroll rules]
+good_for: Philippine employers that want to self-host HR and payroll
+not_for: Payroll in other countries
+data_model: [Employee, TimeLog, LeaveRequest, PayrollRun, Payslip, Loan, Applicant]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: [postgresql, redis, smtp]
+ui_languages: [en]
+size: {files: 515, loc: 27118, tokens: 479760}
+requires: [php 8.5, composer, php extensions in composer.json, node 24, apt git unzip]
+setup: [composer install, cp .env.example .env, 'php artisan key:generate', php artisan migrate --seed --force, 'php artisan adminlte:install --only=assets --only=vendor_assets --force -n', npm ci]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: vendor/bin/pest
+port: 8000
+open: /login
+env_required: [APP_URL, DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD, REDIS_HOST, MAIL_HOST]
+config_files: []
+structure:
+  - {path: app/Features, role: 'One folder per feature: routes, logic, views'}
+  - {path: app/Features/Payroll/Compute, role: Payslip and contribution calculations}
+  - {path: app/Features/Attendance/Compute, role: Daily attendance rules}
+  - {path: app/Shared, role: 'Roles, money, audit and security helpers'}
+  - {path: config/hris.php, role: 'Employer, attendance and pay settings'}
+  - {path: database/migrations, role: Database schema}
+  - {path: bootstrap/providers.php, role: Registers the feature modules}
+customize:
+  - {what: Overtime rules and pay multipliers, where: config/hris.php}
+  - {what: 'Menu, title and logo', where: config/adminlte.php}
+  - {what: Role permissions, where: app/Shared/Authorization/Role.php}
+  - {what: 'App name and employer details, set in a .env copy', where: ".env.example"}
+  - {what: Payslip computation, where: app/Features/Payroll/Compute/PayslipCalculator.php}
+known_issues: ['The commands were tested with postgresql and redis and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', Default admin is admin@example.com with password "password", Seeding outside production adds demo accounts, Pages load files from cdn.jsdelivr.net]
+source: https://github.com/gregamano3/hris_attendance_payroll
+commit: caf13a999b097c54bef71f5ac8bfdf850fe4e8f1
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6762810d82687284d8db58150857581745f3d2931d443d979a0e43475000c7db"}
+copyright: Copyright (c) 2026 Gregorio Amano III
+stars: 2
+last_upstream_commit: "2026-10-04"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

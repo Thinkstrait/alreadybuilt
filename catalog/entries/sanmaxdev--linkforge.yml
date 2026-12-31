@@ -1,0 +1,75 @@
+schema_version: 1
+id: sanmaxdev--linkforge
+name: LinkForge
+description: URL shortener with analytics, QR codes, bio pages and paid plans, for site operators.
+category: url-shortener
+keywords: [short links, link shortener, link in bio, qr code, click tracking, branded links, marketing]
+stack: [php, laravel, mysql, tailwindcss]
+app_type: web
+features:
+  - text: Short links with expiry and passwords
+    evidence: [app/Http/Controllers/RedirectController.php]
+  - text: Geo and device targeting, A/B rotation
+    evidence: [app/Services/Linking/RuleResolver.php]
+  - text: Click analytics, CSV export
+    evidence: [app/Http/Controllers/AnalyticsController.php]
+  - text: QR code studio and link-in-bio pages
+    evidence: [app/Http/Controllers/QrController.php, app/Http/Controllers/BioController.php]
+  - text: Custom domains with DNS check
+    evidence: [app/Http/Controllers/DomainController.php]
+  - text: 'Paid plans: Stripe, PayPal, crypto'
+    evidence: [app/Services/Billing/BillingService.php]
+  - text: REST API for links, and webhooks
+    evidence: [app/Http/Controllers/Api/LinkController.php, app/Jobs/SendWebhook.php]
+  - text: Optional AI alias and analytics help
+    evidence: [app/Http/Controllers/AiController.php]
+not_included: [Team workspaces beyond an unused data model, Email verification]
+good_for: A branded short link service, free or paid
+not_for: Teams sharing links
+data_model: [Link, Domain, BioPage, Plan, User]
+auth: [email-password, oauth, api-key, other]
+external_services: []
+backing_services: [mariadb]
+ui_languages: [en, es, pt-BR]
+size: {files: 431, loc: 34421, tokens: 706656}
+requires: [php 8.3, composer, php extensions in composer.json, node 22, apt unzip]
+setup: [composer install --no-interaction, npm ci, 'php artisan key:generate', php artisan migrate --seed --force]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: php artisan test
+port: 8000
+open: /
+env_required: []
+config_files:
+  - {path: ".env", purpose: Local environment settings pointing at the MariaDB server.}
+structure:
+  - {path: routes/web.php, role: 'Web routes, including admin and short-link fallback'}
+  - {path: app/Http/Controllers, role: Request handling; admin screens under Admin/}
+  - {path: app/Services, role: 'Linking, billing, analytics, AI and safety logic'}
+  - {path: app/Models, role: Database models}
+  - {path: resources/views, role: Blade pages and layouts}
+  - {path: database/migrations, role: Database schema}
+  - {path: app/Providers/SettingsServiceProvider.php, role: Applies admin settings over config values}
+  - {path: routes/api.php, role: Token-protected v1 API}
+customize:
+  - {what: 'Default name, tagline, colors and font', where: config/linkforge.php}
+  - {what: 'Seeded plan prices, limits and features', where: database/seeders/PlanSeeder.php}
+  - {what: Landing page text, where: resources/views/welcome.blade.php}
+  - {what: Logo markup, where: resources/views/components/application-logo.blade.php}
+  - {what: 'Database, app URL and mail, set in a copy (.env)', where: ".env.example"}
+  - {what: Payment gateways, where: app/Services/Billing/Gateways}
+  - {what: Short alias generation, where: app/Services/Linking/AliasGenerator.php}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', Default offline gateway grants paid plans without payment, API URL updates skip the safety check, Much of the admin UI is English only, DB-IP geo data is CC-BY; bundled fonts are OFL]
+source: https://github.com/sanmaxdev/linkforge
+commit: d4a56364694055d054067683b1c58aa7f02973b7
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c4676769f6adcdf5fc35607de02469e70db8c28ab4dfe3eb8bff2df58f0ca715}
+copyright: Copyright (c) 2026 sanmaxdev and the LinkForge contributors
+stars: 12
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

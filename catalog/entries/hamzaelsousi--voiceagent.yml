@@ -1,0 +1,76 @@
+schema_version: 1
+id: hamzaelsousi--voiceagent
+name: VoiceAgent
+description: Self-hosted AI phone agent that answers and places calls and books meetings.
+category: chatbot-rag
+keywords: [voice bot, phone agent, cold calling, receptionist, appointment booking]
+stack: [python, fastapi, react, typescript, postgresql]
+app_type: web
+features:
+  - text: Answers inbound Twilio calls with an AI agent
+    evidence: [voiceagent/app/voice.py]
+  - text: Outbound campaigns with budget and retries
+    evidence: [voiceagent/app/campaigns.py]
+  - text: Callers can interrupt spoken replies
+    evidence: [voiceagent/session.py]
+  - text: Books open Cal.com slots during a call
+    evidence: [voiceagent/booking/flow.py]
+  - text: Consent, do-not-call and calling-hour checks
+    evidence: [voiceagent/app/eligibility.py]
+  - text: Leads from CSV, MCP or webhooks
+    evidence: [voiceagent/app/leads.py]
+  - text: Sends call outcomes to a CRM with retries
+    evidence: [voiceagent/app/outbox.py]
+  - text: Call history with transcripts and cost
+    evidence: [voiceagent/app/api/calls.py]
+  - text: Workspaces with encrypted provider keys
+    evidence: [voiceagent/app/api/keys.py, voiceagent/app/crypto.py]
+not_included: [Transfer to a human, Call audio recording, SMS messages, Online payments, Non-English calls, Two-factor or OAuth sign-in]
+good_for: A self-hosted AI receptionist, or calling leads who gave consent.
+not_for: Call centers that need handover to live staff.
+data_model: [Workspace, User, Agent, Call, Lead, Campaign, Connector, DncEntry, PhoneNumber]
+auth: [email-password]
+external_services: [Twilio, Deepgram, ElevenLabs, Anthropic or OpenRouter, Cal.com (optional)]
+backing_services: []
+ui_languages: [en]
+size: {files: 117, loc: 13522, tokens: 246732}
+requires: [python 3.11, node 22]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[dev]\"", npm --prefix web ci, ".venv/bin/voiceagent db-upgrade"]
+build: npm --prefix web run build
+run: ".venv/bin/voiceagent serve --port 8080"
+test: ".venv/bin/python -m pytest -q"
+port: 8080
+open: /
+env_required: [PIP_USER, DATABASE_URL, SECRET_KEY, ENCRYPTION_KEY, PUBLIC_BASE_URL, VOICEAGENT_WEB_DIST]
+config_files: []
+structure:
+  - {path: voiceagent/engine.py, role: Conversation logic and guardrails}
+  - {path: voiceagent/session.py, role: Turn-taking during a live call}
+  - {path: voiceagent/server.py, role: FastAPI server and Twilio media stream}
+  - {path: voiceagent/app/api, role: JSON API for the dashboard}
+  - {path: voiceagent/app/models.py, role: Database tables}
+  - {path: voiceagent/app/worker.py, role: 'Campaigns, outbox, sync and retention'}
+  - {path: voiceagent/connectors, role: CRM connectors}
+  - {path: web/src, role: React dashboard}
+customize:
+  - {what: 'Starter agent persona, script and disclosure', where: voiceagent/app/agent_templates}
+  - {what: 'Fixed opt-out, goodbye and booking lines', where: voiceagent/engine.py}
+  - {what: Legal calling-hour limits, where: voiceagent/app/eligibility.py}
+  - {what: Sidebar name and menu, where: web/src/App.tsx}
+  - {what: Dashboard colors, where: web/tailwind.config.js}
+  - {what: 'Instance settings, set in a copy named .env', where: ".env.example"}
+  - {what: Calendar provider for booking, where: voiceagent/builder.py}
+known_issues: [The /stream socket accepts calls without a token and runs them on any provider keys set in .env., Live calls need a public HTTPS address that Twilio can reach.]
+source: https://github.com/HamzaElSousi/voiceagent
+commit: bec7adff7e038acf9cba6261f0d478cf2f3972e6
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1dd2b6bdfd47bfe7161b801d4926cd61ba5f3719369b8a4756e00bd80a15948f"}
+copyright: Copyright (c) 2026 Hamza El Sousi
+stars: 0
+last_upstream_commit: "2026-12-13"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

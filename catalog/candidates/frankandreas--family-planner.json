@@ -1,0 +1,126 @@
+{
+ "category": "calendar",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "frankandreas--family-planner",
+  "backing_services": [],
+  "size": {
+   "files": 152,
+   "loc": 22103,
+   "tokens": 313813
+  },
+  "requires": [
+   "go 1.27",
+   "node 26"
+  ],
+  "setup": [
+   "mkdir -p secrets data && head -c 32 /dev/urandom | base64 > secrets/enc_key",
+   "cd backend && go mod download",
+   "cd frontend && npm ci"
+  ],
+  "build": "cd backend && CGO_ENABLED=1 go build -o planner ./cmd/planner",
+  "run": "backend/planner serve & cd frontend && npm run dev -- --host 0.0.0.0 --port 5173",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "ENC_KEY_FILE",
+   "DATABASE_URL",
+   "DATA_DIR",
+   "API_PROXY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/FrankAndreas/family-planner",
+  "commit": "2f344d4f2dcb77c8467ad8c79b37ea33c2c91bd2",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ed2f7441e77377cc3fc55bda34f9ac355b0ad8a5203f477ba671294c2b342d24"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Andreas Frank",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Runs scripts during installation: frontend/package.json: prepare: git config core.hooksPath .githooks || true"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted family calendar (Go API and React web app) that starts with SQLite and a local key; Google, iCloud and the family hub login are only needed for some features.",
+  "category": "calendar",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-trixie",
+  "packages": [],
+  "php_extensions": [],
+  "node": "26",
+  "services": [],
+  "env": [
+   {
+    "name": "ENC_KEY_FILE",
+    "value": "secrets/enc_key"
+   },
+   {
+    "name": "DATABASE_URL",
+    "value": "sqlite:///./data/planner.db"
+   },
+   {
+    "name": "DATA_DIR",
+    "value": "./data"
+   },
+   {
+    "name": "API_PROXY",
+    "value": "http://127.0.0.1:8000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "mkdir -p secrets data && head -c 32 /dev/urandom | base64 > secrets/enc_key",
+   "cd backend && go mod download",
+   "cd frontend && npm ci"
+  ],
+  "build": "cd backend && CGO_ENABLED=1 go build -o planner ./cmd/planner",
+  "run": "backend/planner serve & cd frontend && npm run dev -- --host 0.0.0.0 --port 5173",
+  "test": "cd backend && go test ./... && cd ../frontend && npm test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/",
+  "title": "Familienkalender",
+  "elements": 9
+ },
+ "page_text": "Dezember 2026KW 53\n‹\nHeute\n›\nTag\n3 Tage\nWoche\nMonat\nAgenda\n⚙\nMo 28\nDi 29\nMi 30\nDo 31\nFr 1\nSa 2\nSo 3\n01:00\n02:00\n03:00\n04:00\n05:00\n06:00\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n18:00\n19:00\n20:00\n21:00\n22:00\n23:00",
+ "attempts": 1,
+ "usage": {
+  "input": 20560,
+  "output": 1804,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05916
+ }
+}

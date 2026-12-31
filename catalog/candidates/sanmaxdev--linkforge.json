@@ -1,0 +1,132 @@
+{
+ "category": "url-shortener",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "sanmaxdev--linkforge",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 431,
+   "loc": 34421,
+   "tokens": 706656
+  },
+  "requires": [
+   "php 8.3",
+   "composer",
+   "php extensions in composer.json",
+   "node 22",
+   "apt unzip"
+  ],
+  "setup": [
+   "composer install --no-interaction",
+   "npm ci",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "php artisan test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "purpose": "Local environment settings pointing at the MariaDB server."
+   }
+  ],
+  "source": "https://github.com/sanmaxdev/linkforge",
+  "commit": "d4a56364694055d054067683b1c58aa7f02973b7",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c4676769f6adcdf5fc35607de02469e70db8c28ab4dfe3eb8bff2df58f0ca715"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 sanmaxdev and the LinkForge contributors",
+  "stars": 12,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "public/docs/index.html is under CC-BY-4.0",
+  "public/docs/index.html is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted URL shortener in Laravel that needs only a MySQL or MariaDB database, with paid services optional.",
+  "category": "url-shortener",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.3-cli-bookworm",
+  "packages": [
+   "unzip"
+  ],
+  "php_extensions": [
+   "pdo_mysql",
+   "gd",
+   "zip",
+   "bcmath",
+   "intl"
+  ],
+  "node": "22",
+  "services": [
+   "mariadb"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "content": "APP_NAME=LinkForge\nAPP_ENV=local\nAPP_KEY=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\nLOG_STACK=single\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=app\nDB_USERNAME=app\nDB_PASSWORD=app\n\nSESSION_DRIVER=file\nSESSION_SECURE_COOKIE=false\nCACHE_STORE=file\nQUEUE_CONNECTION=database\nMAIL_MAILER=log\n",
+    "purpose": "Local environment settings pointing at the MariaDB server."
+   }
+  ],
+  "setup": [
+   "composer install --no-interaction",
+   "npm ci",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "php artisan test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/install",
+  "title": "Requirements · LinkForge",
+  "elements": 21
+ },
+ "page_text": "LinkForge\nInstaller\n1\nRequirements\n2\nDatabase\n3\nAdmin\n4\nDone\nWelcome\n\nLet's get LinkForge set up. First, a quick check that your server is ready.\n\nPHP & EXTENSIONS\nPHP 8.2.0 or newer\nDetected 8.3.38\npdo_mysql extension\nEnabled\nmbstring extension\nEnabled\nopenssl extension\nEnabled\ntokenizer extension\nEnabled\nctype extension\nEnabled\njson extension\nEnabled\nfileinfo extension\nEnabled\ncurl extension\nEnabled\ngd extension\nEnabled\nzip extension\nEnabled\nxml extension\nEnabled\nbcmath extension\nEnabled\nWRITABLE PATHS\n.env file\nWritable\nstorage/\nWritable\nstorage/framework/\nWritable\nstorage/logs/\nWritable\nbootstrap/cache/\nWritable\npublic/uploads/\nWritable\n\nEverything looks good.\n\nContinue\n\nLinkForge v1.1.1",
+ "attempts": 1,
+ "usage": {
+  "input": 20078,
+  "output": 2050,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06066
+ }
+}

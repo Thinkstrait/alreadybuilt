@@ -1,0 +1,71 @@
+schema_version: 1
+id: m0-ar--library-management-system
+name: Library Cloud
+description: Multi-library system for books, loans, holds and fines, with a public catalog.
+category: library-catalog
+keywords: [library, books, lending, school library, circulation]
+stack: [typescript, nextjs, nestjs, postgresql, redis]
+app_type: web
+features:
+  - text: Checkout, return, renewal, lost items
+    evidence: [backend/src/modules/loans/loans.service.ts]
+  - text: Books, branch copies and ISBN lookup
+    evidence: [backend/src/modules/books/books.service.ts]
+  - text: Hold queue with pickup expiry
+    evidence: [backend/src/modules/holds/holds.service.ts]
+  - text: Fine payments and waivers
+    evidence: [backend/src/modules/fines/fines.service.ts]
+  - text: Public catalog and patron account
+    evidence: ['frontend/src/app/library/[slug]/account/page.tsx']
+  - text: Multi-library plans and admin console
+    evidence: [backend/src/modules/tenants/tenants.service.ts]
+  - text: CSV export of loans, fines, members
+    evidence: [backend/src/modules/exports/exports.service.ts]
+not_included: [Patron self-sign-up, Online fine payment, Password reset by email, MARC or CSV import, SSO or two-factor login]
+good_for: Small libraries or a hosted library service
+not_for: Libraries needing MARC21 or SIP2
+data_model: [tenants, branches, users, members, books, copies, loans, holds, fines]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 177, loc: 24164, tokens: 369008}
+requires: [node 24]
+setup: [cd backend && npx --yes pnpm@9.15.4 install --frozen-lockfile, cd frontend && npx --yes pnpm@9.15.4 install --frozen-lockfile, npm --prefix backend run bootstrap, npm --prefix backend run seed]
+build: npm --prefix backend run build && npm --prefix frontend run build
+run: npm --prefix backend start & npm --prefix frontend start
+test: null
+port: 3000
+open: /
+env_required: [DATABASE_URL, DATABASE_URL_ADMIN, APP_DB_ROLE, APP_DB_PASSWORD, POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD, JWT_SECRET, REDIS_URL, PUBLIC_APP_URL, CORS_ORIGINS, APP_DOMAIN]
+config_files: []
+structure:
+  - {path: backend/src/modules, role: 'API features, one folder each'}
+  - {path: backend/src/common, role: 'Auth, roles, tenant context, rate limits'}
+  - {path: backend/src/db/schema.ts, role: Database tables}
+  - {path: backend/src/db/migrations, role: SQL migrations}
+  - {path: backend/src/scripts, role: Database bootstrap and demo seed}
+  - {path: frontend/src/app, role: 'Pages for staff, patrons and platform operator'}
+  - {path: frontend/src/components, role: Shared interface components}
+  - {path: docker-compose.yml, role: 'Deployment with Postgres, Redis and Caddy'}
+customize:
+  - {what: 'Plans, prices and limits', where: backend/src/modules/billing/billing.service.ts}
+  - {what: 'Default loan, fine and branding settings', where: backend/src/modules/tenants/tenant-settings.ts}
+  - {what: Landing page text and pricing, where: frontend/src/app/page.tsx}
+  - {what: Logo, where: frontend/src/components/logo.tsx}
+  - {what: Email texts, where: backend/src/modules/notifications/templates.ts}
+  - {what: 'Secrets, SMTP and billing, set in a copy named .env', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', 'With default stub billing, admins get paid plans for free', A hold blocks lending spare copies of that title to others, Due-soon days setting is ignored; fixed at 3, Paddle past_due events change nothing, Compose has default secrets]
+source: https://github.com/M0-AR/library-management-system
+commit: b6127f35a971d9afa8dc0ab0a4aaa1678d0cf485
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5b30bef3a5c20bbc67a06d9af75eef2ff13dcbcf89a7fa80a41fe1784c4d0377"}
+copyright: Copyright (c) 2026 Library Cloud contributors
+stars: 0
+last_upstream_commit: "2026-10-19"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

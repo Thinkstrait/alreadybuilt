@@ -1,0 +1,77 @@
+schema_version: 1
+id: anand34577--shortr
+name: Shortr
+description: Self-hosted URL shortener with click statistics for people who run their own server.
+category: url-shortener
+keywords: [short links, link shortener, qr codes, click tracking, link analytics]
+stack: [go, react, typescript, sqlite, postgresql, kotlin]
+app_type: web
+features:
+  - text: Custom or generated short codes with tags
+    evidence: [internal/link/service.go]
+  - text: Per-link expiry, click limit and password
+    evidence: [internal/server/redirect.go]
+  - text: Click stats by country, device and referrer; CSV export
+    evidence: [internal/server/api_analytics.go]
+  - text: QR codes
+    evidence: [web/src/features/links/qr-panel.tsx]
+  - text: Bulk link import
+    evidence: [web/src/features/links/import-links-dialog.tsx]
+  - text: TOTP two-factor and OIDC single sign-on
+    evidence: [internal/server/mfa.go, internal/server/oidc.go]
+  - text: User management, settings and audit log
+    evidence: [internal/server/api_admin.go]
+  - text: Scoped API keys and optional MCP server
+    evidence: [internal/server/api_apikeys.go, internal/server/mcp.go]
+  - text: Android app for managing links
+    evidence: [android/app/src/main/java/io/github/anand34577/shortr/data/ShortrApi.kt]
+not_included: [Webhooks, Team workspaces, Multiple short domains, Self-service password reset, Geo or device redirect rules, Billing]
+good_for: Running your own short links with visitor statistics
+not_for: Selling link shortening with paid plans
+data_model: [users, links, clicks, api_keys, sessions, audit_log]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 232, loc: 26677, tokens: 381788}
+requires: [go 1.26, node 22]
+setup: [cd web && npm ci, go mod download]
+build: cd web && npm run build && cd .. && go build -o bin/shortr ./cmd/shortr
+run: "./bin/shortr"
+test: go test ./...
+port: 8080
+open: /app/setup
+env_required: [SHORTR_BASE_URL, SHORTR_DATA_DIR]
+config_files: []
+structure:
+  - {path: cmd/shortr, role: Server startup and command-line admin tools}
+  - {path: internal/server, role: 'Routes, API, redirects, sign-in and MCP'}
+  - {path: internal/link, role: Link creation rules and redirect cache}
+  - {path: internal/store, role: Database access and migrations}
+  - {path: internal/click, role: 'Click recording, IP handling and geo lookup'}
+  - {path: web/src/features, role: Web console pages}
+  - {path: web/src/app/router.tsx, role: Web console routes}
+  - {path: android/app/src/main, role: Android app}
+  - {path: deploy, role: 'Docker Compose, Nginx and systemd files'}
+customize:
+  - {what: Console colors and styles, where: web/src/index.css}
+  - {what: Console sidebar and navigation, where: web/src/app/layout/sidebar.tsx}
+  - {what: Visitor pages such as not found and password, where: internal/server/templates/public.html}
+  - {what: Link validation and per-user limit rules, where: internal/link/service.go}
+  - {what: Generated code alphabets, where: internal/link/code.go}
+  - {what: API endpoints, where: internal/server/routes.go}
+  - {what: Android app theme, where: android/app/src/main/java/io/github/anand34577/shortr/ui/theme/Theme.kt}
+known_issues: [Country and city need a GeoIP file or your own IP-lookup service.]
+source: https://github.com/anand34577/shortr
+commit: "8d735db52970425f73f9859e0474bdfe83666f61"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "48a7e940bf9e1d7f9c60c6bb91b643dc4b7bb379870d20571650ac5b82cc855f"}
+copyright: Copyright (c) 2026 Anand
+stars: 2
+last_upstream_commit: "2026-10-24"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

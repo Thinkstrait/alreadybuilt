@@ -1,0 +1,124 @@
+{
+ "category": "learning-lms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "q7-technology--simple-lms",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 221,
+   "loc": 23066,
+   "tokens": 462608
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "python -m venv api/.venv",
+   "api/.venv/bin/pip install -e \"api[dev]\"",
+   "cd api && .venv/bin/alembic upgrade head",
+   "npm --prefix apps/desktop ci"
+  ],
+  "build": null,
+  "run": "api/.venv/bin/uvicorn lms.api.app:app --app-dir api --port 8033 & npm --prefix apps/desktop run dev -- --host",
+  "test": "npm --prefix apps/desktop test",
+  "port": 5176,
+  "open": "/",
+  "env_required": [
+   "LMS_DATABASE_URL",
+   "LMS_UPLOAD_DIR",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/q7-technology/simple-lms",
+  "commit": "8154e357d394f7d810d8defc9c5270103efe93d0",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ae7dd0d715bc34cda87f7cedda071c1f443efb8ada330558197ae0ed213e6da8"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Q7 Technology",
+  "stars": 0,
+  "last_upstream_commit": "2026-10-15",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted learning management system that runs with PostgreSQL; Microsoft sign-in, email and printing are optional.",
+  "category": "learning-lms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "LMS_DATABASE_URL",
+    "value": "postgresql+psycopg://app:app@localhost:5432/app"
+   },
+   {
+    "name": "LMS_UPLOAD_DIR",
+    "value": "uploads"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv api/.venv",
+   "api/.venv/bin/pip install -e \"api[dev]\"",
+   "cd api && .venv/bin/alembic upgrade head",
+   "npm --prefix apps/desktop ci"
+  ],
+  "build": null,
+  "run": "api/.venv/bin/uvicorn lms.api.app:app --app-dir api --port 8033 & npm --prefix apps/desktop run dev -- --host",
+  "test": "npm --prefix apps/desktop test",
+  "example": null,
+  "port": 5176,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5176",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5176/sign-in",
+  "title": "Simple LMS",
+  "elements": 4
+ },
+ "page_text": "Simple LMS\nSign in\nEmail\nPassword\nSign in",
+ "attempts": 2,
+ "usage": {
+  "input": 44136,
+  "output": 2828,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11656
+ }
+}

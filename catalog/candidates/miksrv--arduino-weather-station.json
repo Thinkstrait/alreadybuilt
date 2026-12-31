@@ -1,0 +1,146 @@
+{
+ "category": "weather",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "miksrv--arduino-weather-station",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 537,
+   "loc": 45070,
+   "tokens": 681550
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions intl, mysqli, zip",
+   "node 22"
+  ],
+  "setup": [
+   "cd server && composer install",
+   "cd server && php spark migrate",
+   "cd client && node .yarn/releases/yarn-4.9.2.cjs install"
+  ],
+  "build": "cd client && node .yarn/releases/yarn-4.9.2.cjs build",
+  "run": "php server/spark serve & cd client && node .yarn/releases/yarn-4.9.2.cjs start",
+  "test": "cd client && node .yarn/releases/yarn-4.9.2.cjs test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "YARN_NPM_REGISTRY_SERVER"
+  ],
+  "config_files": [
+   {
+    "path": "server/.env",
+    "purpose": "API settings: database connection and the token the weather station uses to send data."
+   },
+   {
+    "path": "client/.env.local",
+    "purpose": "Frontend settings: API address and site address."
+   }
+  ],
+  "source": "https://github.com/miksrv/arduino-weather-station",
+  "commit": "17adb9b53b4365bbac1c8d0b1c3732fd0ce02136",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f7cf74d084359eebf9a7b1d81dc2c5e7f262035a3f52e5dc934af1087178affd"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Misha Topchilo",
+  "stars": 99,
+  "last_upstream_commit": "2026-12-14",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /_next/image 500",
+  "The page loads files from mc.yandex.ru",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete weather station application with a PHP API and Next.js dashboard that run with a local MariaDB, and the Arduino hardware is only needed to send measurements.",
+  "category": "weather",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "intl",
+   "mysqli",
+   "zip"
+  ],
+  "node": "22",
+  "services": [
+   "mariadb"
+  ],
+  "env": [
+   {
+    "name": "YARN_NPM_REGISTRY_SERVER",
+    "value": "https://registry.npmjs.org"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "server/.env",
+    "content": "CI_ENVIRONMENT = development\n\napp.baseURL = 'http://localhost:8080/'\napp.arduino.token = 'test'\n\ndatabase.default.hostname = 127.0.0.1\ndatabase.default.database = app\ndatabase.default.username = app\ndatabase.default.password = app\ndatabase.default.DBDriver = MySQLi\ndatabase.default.port = 3306\n\ndatabase.development.hostname = 127.0.0.1\ndatabase.development.database = app\ndatabase.development.username = app\ndatabase.development.password = app\ndatabase.development.DBDriver = MySQLi\ndatabase.development.port = 3306\n",
+    "purpose": "API settings: database connection and the token the weather station uses to send data."
+   },
+   {
+    "path": "client/.env.local",
+    "content": "NEXT_PUBLIC_API_HOST = 'http://localhost:8080/'\nNEXT_PUBLIC_SITE_LINK = 'http://localhost:3000/'\nNEXT_PUBLIC_STORAGE_KEY = 'meteo'\n",
+    "purpose": "Frontend settings: API address and site address."
+   }
+  ],
+  "setup": [
+   "cd server && composer install",
+   "cd server && php spark migrate",
+   "cd client && node .yarn/releases/yarn-4.9.2.cjs install"
+  ],
+  "build": "cd client && node .yarn/releases/yarn-4.9.2.cjs build",
+  "run": "php server/spark serve & cd client && node .yarn/releases/yarn-4.9.2.cjs start",
+  "test": "cd client && node .yarn/releases/yarn-4.9.2.cjs test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "mc.yandex.ru"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [
+   "/_next/image 500"
+  ],
+  "url": "http://localhost:3000/",
+  "title": "Погода в Оренбурге сейчас — данные метеостанции онлайн",
+  "elements": 40
+ },
+ "page_text": "Данные могут быть устаревшими\nПогода в Оренбурге(GMT+5)\n \n—\n°C\n— м/с\n— мм\n— %\n— мм рт. ст.\nВлажность \n—\n%\nМин\n—\n—\nМакс\n—\n—\nТемпература \n—\n°C\nМин\n—\n—\nМакс\n—\n—",
+ "attempts": 2,
+ "usage": {
+  "input": 53118,
+  "output": 4648,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15272
+ }
+}

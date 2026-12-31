@@ -1,0 +1,167 @@
+{
+ "category": "appointment-queue",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "holzmanshmuel--torim",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 198,
+   "loc": 26453,
+   "tokens": 401744
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci",
+   "npm run migrate",
+   "npm run db:grant",
+   "npm run db:check-role",
+   "ALLOW_DESTRUCTIVE_SEED=1 npm run db:seed"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": null,
+  "port": 3000,
+  "open": "/b/demo",
+  "env_required": [
+   "DATABASE_URL",
+   "TEST_DATABASE_URL",
+   "MIGRATE_DATABASE_URL",
+   "APP_DB_ROLE",
+   "APP_DB_PASSWORD",
+   "SESSION_PASSWORD",
+   "GOOGLE_CLIENT_ID",
+   "GOOGLE_CLIENT_SECRET",
+   "OAUTH_REDIRECT_URI",
+   "APP_BASE_URL",
+   "NEXT_TELEMETRY_DISABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/holzmanshmuel/torim",
+  "commit": "1b9d6bf1571216c11cc4f9befabea4439fb98bd6",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6923ba94559aa63087a2d848c844222e51083150ae0117d8f9ac082d1df79ea7"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Shmuel Holzman",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete appointment booking web app whose public booking page works with PostgreSQL alone; only the owner's admin side needs a Google account.",
+  "category": "appointment-queue",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://torim_app:torim_test_pw@localhost:5432/app"
+   },
+   {
+    "name": "TEST_DATABASE_URL",
+    "value": "postgres://torim_app:torim_test_pw@localhost:5432/app"
+   },
+   {
+    "name": "MIGRATE_DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "APP_DB_ROLE",
+    "value": "torim_app"
+   },
+   {
+    "name": "APP_DB_PASSWORD",
+    "value": "torim_test_pw"
+   },
+   {
+    "name": "SESSION_PASSWORD",
+    "value": "test-session-password-not-secret-0123456789"
+   },
+   {
+    "name": "GOOGLE_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "GOOGLE_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "OAUTH_REDIRECT_URI",
+    "value": "http://localhost:3000/api/auth/google/callback"
+   },
+   {
+    "name": "APP_BASE_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npm run migrate",
+   "npm run db:grant",
+   "npm run db:check-role",
+   "ALLOW_DESTRUCTIVE_SEED=1 npm run db:seed"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm run test",
+  "example": null,
+  "port": 3000,
+  "open": "/b/demo",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/b/demo",
+  "title": "Lumen Beauty Studio — Torim",
+  "elements": 15
+ },
+ "page_text": "Home\nTorim\nHome\nPrivacy\nAccessibility\n\nBOOK AN APPOINTMENT\n\nLumen Beauty Studio\n\nChoose a service, pick a time. No account, no app.\n\n1\nService\n2\nDay & time\n3\nYour details\nWhat would you like to book?\nHaircut\nWash, cut and style.\n⁨30 MIN⁩\n⁨₪120.00⁩\nColor & Style\nFull color with blow-dry finish.\n⁨1 HR 30 MIN⁩\n⁨₪350.00⁩\nBlow Dry\nWash and blow-dry only.\n⁨20 MIN⁩\n⁨₪80.00⁩\nBeard Trim\nShape and trim.\n⁨15 MIN⁩\n⁨₪60.00⁩\n\nBuilt with Torim.\n\nPrivacy\nAccessibility",
+ "attempts": 1,
+ "usage": {
+  "input": 19006,
+  "output": 1975,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05776
+ }
+}

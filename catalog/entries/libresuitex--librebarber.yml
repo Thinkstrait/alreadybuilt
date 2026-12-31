@@ -1,0 +1,80 @@
+schema_version: 1
+id: libresuitex--librebarber
+name: LibreBarber
+description: Online booking, walk-in queue and front desk app for one barbershop.
+category: scheduling
+keywords: [barbershop, barber, salon, haircut, booking, appointment, walk-in]
+stack: [typescript, nextjs, react, postgresql, supabase]
+app_type: web
+features:
+  - text: Booking with barber and time choice
+    evidence: [components/booking.tsx]
+  - text: Barber and chair conflict checks
+    evidence: [lib/schedule.ts]
+  - text: Staff-verified GCash deposits
+    evidence: [lib/reservations.ts]
+  - text: Walk-in kiosk, arrival check-in and queue screen
+    evidence: [lib/lobby.ts]
+  - text: Waitlist offers with expiry
+    evidence: [lib/waitlist-notices.ts]
+  - text: Checkout for cuts and products with receipts
+    evidence: [lib/pos.ts]
+  - text: Stock tracking
+    evidence: [lib/inventory.ts]
+  - text: Sales reports with PDF and Excel export
+    evidence: [lib/finance-export.ts]
+  - text: Customer directory with visit counts and rewards settings
+    evidence: [lib/customers.ts]
+  - text: Shop branding and policy settings
+    evidence: [lib/business-settings.ts]
+not_included: [Card or online payment gateway, SMS messages, Social login, Multiple shops in one installation]
+good_for: A single barbershop taking appointments and walk-ins, especially using GCash.
+not_for: Chains sharing one system or shops needing card payments.
+data_model: [bookings, services, staff, chairs, customers, shifts, payments, waitlist, products, sales]
+auth: [email-password]
+external_services: [Supabase]
+backing_services: []
+ui_languages: [en, fil]
+size: {files: 316, loc: 37495, tokens: 504258}
+requires: [node 24]
+setup: [npm ci, npm run demo -- --prepare, 'npm run db:stop']
+build: null
+run: npm run dev
+test: npm test
+port: 3000
+open: /
+env_required: [NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: app, role: Next.js pages and routes}
+  - {path: 'app/api/[action]/route.ts', role: Single POST endpoint that dispatches actions}
+  - {path: components, role: 'React screens for customers, staff and owner'}
+  - {path: lib, role: 'Booking, payment, inventory and auth logic'}
+  - {path: lib/db.ts, role: 'Database connection, locking and shop plan loading'}
+  - {path: supabase/migrations, role: PostgreSQL schema changes}
+  - {path: scripts, role: 'Demo start, migration, owner setup and backup'}
+  - {path: netlify/functions/maintenance.mjs, role: Scheduled maintenance trigger}
+  - {path: tests, role: 'Unit, database and browser tests'}
+customize:
+  - {what: 'Default shop texts, colors, currency and time zones', where: lib/business.ts}
+  - {what: 'Initial services, prices, hours and chairs', where: supabase/migrations/20261221000100_urban.sql}
+  - {what: Availability and scheduling rules, where: lib/schedule.ts}
+  - {what: Haircut style guide content, where: content/styles.ts}
+  - {what: Journal articles, where: content/journal.ts}
+  - {what: Filipino translations, where: lib/filipino.json}
+  - {what: Money format and phone number rules, where: lib/model.ts}
+  - {what: 'Database, Supabase and live switches, set in a copy', where: ".env.example"}
+known_issues: [Pages tell search engines not to index the site., Live bookings need APP_MODE=production and ALLOW_LIVE_RESERVATIONS=true., 'Currency and time zone UTC offset lock once there is a sale, active product, register shift, booking or waitlist entry.']
+source: https://github.com/libresuitex/librebarber
+commit: a6e767996ff3e9923693f93c687085cea1f58024
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b4564c13b6d3f884a146e3ca77d67892d8c9da38025662d8fae05bd756448868}
+copyright: Copyright (c) 2026 Kzyube
+stars: 2
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

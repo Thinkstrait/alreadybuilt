@@ -1,0 +1,74 @@
+schema_version: 1
+id: loopstyle1999-stack--studiobook
+name: studiobook
+description: Class booking and membership management for small yoga, dance and gym studios.
+category: scheduling
+keywords: [yoga, pilates, dance, gym, class booking, membership, studio]
+stack: [python, flask, sqlite]
+app_type: web
+features:
+  - text: Separate database and join code per studio
+    evidence: [studiobook/registry.py]
+  - text: Students book, cancel or waitlist classes
+    evidence: [studiobook/portal.py]
+  - text: Week timetable, repeating classes, check-in
+    evidence: [studiobook/admin.py]
+  - text: Records sales of class credit packs with expiry dates
+    evidence: [studiobook/admin.py, studiobook/core.py]
+  - text: Staff confirm QR transfers students report
+    evidence: [studiobook/admin.py]
+  - text: Reports, CSV export and member CSV import
+    evidence: [studiobook/admin.py]
+  - text: Daily backups with restore
+    evidence: [studiobook/backup.py, studiobook/app.py]
+not_included: [Online payment gateway, Password reset by e-mail, E-mail verification, Staff permission levels]
+good_for: Small studios running group classes from their own computer or server
+not_for: Studios needing automatic card billing
+data_model: [members, classes, bookings, plans, purchases]
+auth: [email-password, other]
+external_services: []
+backing_services: []
+ui_languages: [en, zh-Hans, zh-Hant]
+size: {files: 72, loc: 14667, tokens: 289917}
+requires: [python 3.12]
+setup: [pip install -e .]
+build: null
+run: python -m studiobook.app
+test: python -m unittest discover -s tests -v
+port: 5000
+open: /login
+env_required: []
+config_files: []
+structure:
+  - {path: studiobook/app.py, role: 'App setup, sign-in, studio switching, backups, reminder thread'}
+  - {path: studiobook/core.py, role: 'Booking, credits, payments, notices and report logic'}
+  - {path: studiobook/admin.py, role: Teacher dashboard routes}
+  - {path: studiobook/portal.py, role: Student routes and calendar file download}
+  - {path: studiobook/registry.py, role: 'Accounts, studios and memberships database'}
+  - {path: studiobook/db.py, role: Per-studio SQLite schema and column upgrades}
+  - {path: studiobook/api.py, role: JSON API with HTTP Basic auth for admin calls}
+  - {path: studiobook/templates, role: Jinja pages for students and teachers}
+  - {path: studiobook/static, role: 'CSS, scripts, fonts, icons and service worker'}
+  - {path: tests, role: unittest suite}
+customize:
+  - {what: Interface texts in three languages, where: studiobook/i18n.py}
+  - {what: Colors and layout, where: studiobook/static/app.css}
+  - {what: Default sign-in brand name (or STUDIOBOOK_BRAND), where: studiobook/app.py}
+  - {what: 'Booking, cancellation and credit rules', where: studiobook/core.py}
+  - {what: Database tables and new columns, where: studiobook/db.py}
+  - {what: 'Festival dates, date windows and names', where: studiobook/festivals.py}
+  - {what: Demo data, where: seed.py}
+known_issues: [Studios share one payment QR filename and can overwrite each other, Member import uses one pending file for all studios, Anyone reaching the server can create a studio, Unverified sign-up e-mail can claim a matching member via class code]
+source: https://github.com/loopstyle1999-stack/studiobook
+commit: f8de39c36173d0329fa8bcd44a9d92f566d5de8d
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "55cbe0205b337d90942b336d395883663a505ffc1c95639325df391d0813094b"}
+copyright: Copyright (c) 2026 studiobook contributors
+stars: 1
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

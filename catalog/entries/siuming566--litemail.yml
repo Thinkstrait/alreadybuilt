@@ -1,0 +1,68 @@
+schema_version: 1
+id: siuming566--litemail
+name: LiteMail
+description: Email client for one user with several IMAP accounts, offline cache and optional AI help.
+category: email-client
+keywords: [email, mail, inbox, webmail, multiple accounts, ai assistant, mail rules]
+stack: [c#, aspnetcore, react, sqlite, webview2]
+app_type: web
+features:
+  - text: Unified inbox over several IMAP accounts with a local cache
+    evidence: [server/Mailbox.cs, server/ImapSync.cs]
+  - text: SMTP sending through a persistent outgoing queue
+    evidence: [server/Outgoing.cs]
+  - text: Full-text search of cached mail
+    evidence: [server/Store.cs]
+  - text: Message editor with a From sender choice, signatures, attachments and draft autosave
+    evidence: [web/Compose.jsx]
+  - text: AI chat that searches mail, organises it and saves unsent drafts
+    evidence: [server/AiAgent.cs, server/AiTools.cs]
+  - text: Before sending, shows automation warnings and asks whether to send anyway
+    evidence: [web/Compose.jsx]
+  - text: Windows tray icon that shows a notification when new mail arrives
+    evidence: [desktop/Tray.cs]
+not_included: [Calendar, PGP or S/MIME, POP3, Snooze or scheduled send, Multiple user logins]
+good_for: One person managing several mailboxes on a Windows PC or a local server
+not_for: Teams, public web hosting or phone users
+data_model: [accounts, messages, drafts, identities, ai_connections, ai_conversations, automation_revision, ai_activity]
+auth: [api-key]
+external_services: [Mailbox at an email provider]
+backing_services: []
+ui_languages: [en]
+size: {files: 104, loc: 30125, tokens: 473246}
+requires: [node 24]
+setup: [npm ci]
+build: null
+run: npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+test: null
+port: 5173
+open: /?demo
+env_required: []
+config_files: []
+structure:
+  - {path: web/Compose.jsx, role: 'Compose screen: recipients, subject, body, attachments and Send'}
+  - {path: server/Program.cs, role: 'Service startup, access key check and routing'}
+  - {path: server/Mailbox.cs, role: Mail API and background sync}
+  - {path: server/Store.cs, role: SQLite schema and queries}
+  - {path: server/AiAgent.cs, role: AI chat runs}
+  - {path: desktop/Program.cs, role: Windows form that shows the interface in WebView2}
+  - {path: tests, role: 'Browser, protocol and storage tests'}
+customize:
+  - {what: Mail provider hosts and ports, where: server/Models.cs}
+  - {what: Database tables, where: server/Store.cs}
+  - {what: Tools the AI chat may use, where: server/AiTools.cs}
+  - {what: 'Docker port, mode and storage', where: compose.yaml}
+known_issues: ['The npm dev server gives only the ?demo sample; real mail needs the .NET server and its access key.', Google or Microsoft sign-in needs google-client.json or microsoft-client-id.txt in the data config folder., Cached mail is stored unencrypted on disk.]
+source: https://github.com/siuming566/LiteMail
+commit: b2c75cdc2ebeba1816493b960aaedd66c4166b7f
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "994b4f5ec600771ca04caadfbc2b56d0a4378c74df3554e34b0ca1f99d0f0b07"}
+copyright: Copyright (c) 2026 siuming566
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

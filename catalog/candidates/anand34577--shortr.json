@@ -1,0 +1,113 @@
+{
+ "category": "url-shortener",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "anand34577--shortr",
+  "backing_services": [],
+  "size": {
+   "files": 232,
+   "loc": 26677,
+   "tokens": 381788
+  },
+  "requires": [
+   "go 1.26",
+   "node 22"
+  ],
+  "setup": [
+   "cd web && npm ci",
+   "go mod download"
+  ],
+  "build": "cd web && npm run build && cd .. && go build -o bin/shortr ./cmd/shortr",
+  "run": "./bin/shortr",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/app/setup",
+  "env_required": [
+   "SHORTR_BASE_URL",
+   "SHORTR_DATA_DIR"
+  ],
+  "config_files": [],
+  "source": "https://github.com/anand34577/shortr",
+  "commit": "8d735db52970425f73f9859e0474bdfe83666f61",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "48a7e940bf9e1d7f9c60c6bb91b643dc4b7bb379870d20571650ac5b82cc855f"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Anand",
+  "stars": 2,
+  "last_upstream_commit": "2026-10-24",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "android/app/build.gradle.kts is under LGPL-2.1-only"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted URL shortener with a web console that runs on embedded SQLite without external accounts.",
+  "category": "url-shortener",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "SHORTR_BASE_URL",
+    "value": "http://localhost:8080"
+   },
+   {
+    "name": "SHORTR_DATA_DIR",
+    "value": "./data"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd web && npm ci",
+   "go mod download"
+  ],
+  "build": "cd web && npm run build && cd .. && go build -o bin/shortr ./cmd/shortr",
+  "run": "./bin/shortr",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/app/setup",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/app/setup",
+  "title": "Set up · Shortr",
+  "elements": 5
+ },
+ "page_text": "Welcome to Shortr\n\nLet's set up your instance\n\n1\n2\n3\nYour name\nEmail\nPassword\n\nAt least 10 characters.\n\nContinue",
+ "attempts": 1,
+ "usage": {
+  "input": 26766,
+  "output": 958,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06311
+ }
+}

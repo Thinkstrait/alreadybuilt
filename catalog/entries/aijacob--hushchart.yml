@@ -1,0 +1,77 @@
+schema_version: 1
+id: aijacob--hushchart
+name: Hushchart
+description: Encrypted clinic records, appointments and billing for small practices, plus a family health record.
+category: health-tracking
+keywords: [clinic, doctor, medical records, emr, patient portal, booking, pharmacy]
+stack: [typescript, preact, nodejs, sqlite]
+app_type: web
+features:
+  - text: Online booking without an account, refusing clashing times
+    evidence: [src/clinic/api.ts]
+  - text: Dashboards per staff role and for patients
+    evidence: [src/clinic/ui/home.tsx]
+  - text: Patient charts with vitals, diagnoses and prescriptions
+    evidence: [src/clinic/ui/patients.tsx]
+  - text: Lab orders, results and doctor review
+    evidence: [src/clinic/ui/lab.tsx]
+  - text: Pharmacy stock and dispensing with allergy checks
+    evidence: [src/clinic/ui/pharmacy.tsx]
+  - text: Invoices and manually recorded payments
+    evidence: [src/clinic/ui/billing.tsx]
+  - text: WhatsApp reminder links
+    evidence: [src/clinic/ui/desk.tsx]
+  - text: Clinic records are encrypted with AES-GCM and signed by their author
+    evidence: [src/clinic/keys.ts]
+  - text: Second sign-in step by authenticator app or passkey
+    evidence: [src/clinic/second.ts]
+  - text: FHIR import and export in the family health record
+    evidence: [src/io/fhir.ts, src/ui/pages/share.tsx]
+not_included: [Online payments, Insurance claims, Email or SMS notifications, Drug interaction checks]
+good_for: Small self-hosting practices wanting records the server cannot read
+not_for: Hospitals, insurance billing or clinics needing a certified EMR
+data_model: [User, Patient, Appt, Rx, Item, Lab, Invoice]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 105, loc: 11354, tokens: 324441}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: npm test
+port: 8443
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server/main.ts, role: 'Serves the app and API, and stores data in SQLite'}
+  - {path: src/clinic/api.ts, role: 'API routes, permissions, sign-in and booking rules'}
+  - {path: src/clinic/ui, role: Clinic screens}
+  - {path: src/clinic/store.ts, role: Clinic client state and sync}
+  - {path: src/clinic/types.ts, role: 'Roles, access table and record types'}
+  - {path: src/clinic/keys.ts, role: Encrypts and signs clinic records and manages their keys}
+  - {path: src/crypto, role: 'Key derivation, ciphers and vault'}
+  - {path: src/ui, role: Family health record screens}
+  - {path: src/store, role: Family record browser storage and session}
+  - {path: tests, role: Unit and end-to-end tests}
+customize:
+  - {what: 'Roles, what each may access, record types', where: src/clinic/types.ts}
+  - {what: Validation of record fields, where: src/clinic/shape.ts}
+  - {what: Diagnosis code list, where: src/clinic/codes.ts}
+  - {what: Sample clinic data, where: src/clinic/sample.ts}
+known_issues: [First admin needs the setup code printed by the server., Needs HTTPS beyond localhost., No outside security audit or medical certification.]
+source: https://github.com/aijacob/hushchart
+commit: "3b765158dc21b5b413d9fdff3d85b18807f6f28c"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "61cc6cf132d25cc981dd68440db80de8fc21e5d502e5514b34e5690f265d928a"}
+copyright: Copyright (c) 2026 Athul Iyju Jacob
+stars: 4
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

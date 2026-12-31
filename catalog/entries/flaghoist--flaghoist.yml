@@ -1,0 +1,79 @@
+schema_version: 1
+id: flaghoist--flaghoist
+name: Flaghoist
+description: Self-hosted service for teams to turn app features on or off and roll them out gradually.
+category: feature-flags
+keywords: [feature toggle, rollout, kill switch, gradual release, beta access]
+stack: [typescript, hono, vuejs, nodejs, postgresql]
+app_type: web
+features:
+  - text: On/off flags with targeting rules and sticky percentage rollouts
+    evidence: [packages/core/src/evaluate.ts]
+  - text: OFREP API for apps to evaluate flags
+    evidence: [packages/server/src/index.ts]
+  - text: Dashboard to edit, archive, export and import flags
+    evidence: [apps/dashboard/src/App.vue]
+  - text: Accounts with invites, four roles, SSO and two-factor
+    evidence: [packages/server/src/accounts.ts]
+  - text: Audit log of changes
+    evidence: [packages/server/src/audit.ts]
+  - text: Signed webhooks on flag changes
+    evidence: [packages/server/src/webhooks.ts]
+  - text: Separate flags per environment
+    evidence: [packages/server/src/environments.ts]
+  - text: Storage adapters such as Postgres or SQLite
+    evidence: [packages/adapters/postgres/src/index.ts]
+  - text: Command-line tool and MCP server
+    evidence: [packages/cli/src/index.ts, packages/mcp/src/server.ts]
+not_included: [Multivariate or non-boolean flag values, A/B experiments, Flag usage analytics]
+good_for: Teams that want to host their own feature flags with role-based access.
+not_for: Teams needing A/B testing, flag variants or usage statistics.
+data_model: [FeatureFlag, AuditEntry, WebhookEndpoint, user, session, invite, token]
+auth: [api-key, email-password, sso]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 180, loc: 34429, tokens: 461953}
+requires: [node 22]
+setup: [npx -y pnpm@11.13.0 install --frozen-lockfile]
+build: npx -y pnpm@11.13.0 turbo run build --filter=@flaghoist/server --filter=@flaghoist/adapter-memory
+run: node scripts/dev-server.mjs
+test: npx --offline -y pnpm@11.13.0 turbo run test --filter=@flaghoist/core --filter=@flaghoist/server
+port: 8787
+open: /admin
+env_required: [PORT]
+config_files: []
+structure:
+  - {path: packages/core/src, role: 'Flag types, validation and evaluation engine'}
+  - {path: packages/server/src, role: 'Hono server: APIs, accounts, webhooks, audit'}
+  - {path: apps/dashboard/src, role: Vue admin dashboard}
+  - {path: packages/adapters, role: Storage backends}
+  - {path: packages/cli/src, role: 'Command-line setup, deploy and management'}
+  - {path: packages/admin-client/src/index.ts, role: Typed client for the admin API}
+  - {path: packages/providers, role: OpenFeature providers for web and Node}
+  - {path: apps/web, role: Marketing site}
+  - {path: apps/docs, role: Documentation site}
+customize:
+  - {what: Dark theme background and border colors, where: apps/dashboard/src/style.css}
+  - {what: 'Text, accent and status colors', where: apps/dashboard/src/ds/tokens/colors-semantic.css}
+  - {what: Sign-in screen text, where: apps/dashboard/src/components/TokenGate.vue}
+  - {what: 'Sidebar logo, app name and menu items', where: apps/dashboard/src/components/Sidebar.vue}
+  - {what: Lowest server role allowed for each admin permission, where: packages/server/src/permissions.ts}
+  - {what: Limits on rules and text lengths, where: packages/core/src/limits.ts}
+  - {what: API routes, where: packages/server/src/index.ts}
+  - {what: Container server storage and keys, where: examples/docker/server.mjs}
+known_issues: ['The Docker example installs published npm packages, so source edits do not reach it.', 'Webhooks are not retried, and private network URLs are not blocked.']
+source: https://github.com/flaghoist/flaghoist
+commit: c2cc83a8c24d7fffe86bdd6d6e1c441fe81aeec2
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "008b9a1162361823e238f329813595852a5a2c37f1da27db52652a9280c3703c"}
+  - {path: NOTICE, sha256: bbddd01015c62dbde7cb15584f028b285a7acbf873adafbe577f9bf9fc49a809}
+copyright: Copyright 2026 Damilola Oluwafemi and the Flaghoist contributors
+stars: 4
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,75 @@
+schema_version: 1
+id: q7-technology--simple-lms
+name: Simple LMS
+description: Tracks staff training and shows managers who is current for what their job requires.
+category: learning-lms
+keywords: [training, induction, compliance, licences, sign-off, quiz, staff]
+stack: [python, fastapi, postgresql, react, typescript]
+app_type: web
+features:
+  - text: Role requirements with per-person extras and waivers
+    evidence: [api/lms/services/standing.py]
+  - text: Status matrix with CSV export
+    evidence: [api/lms/api/routes/matrix.py]
+  - text: Online modules made of pages, then a quiz
+    evidence: [apps/learner/src/pages/ModulePlayer.tsx]
+  - text: Supervisors sign off practical checklists on a phone
+    evidence: [apps/learner/src/pages/SignOff.tsx]
+  - text: Policy signing with a drawn signature
+    evidence: [apps/learner/src/pages/SignPolicy.tsx]
+  - text: Licence uploads that a manager approves or rejects
+    evidence: [api/lms/api/routes/tickets.py]
+  - text: Email expiry reminders and a Monday digest
+    evidence: [api/lms/services/daily.py]
+  - text: Signed webhooks for training events
+    evidence: [api/lms/services/webhooks.py]
+not_included: [SCORM import, Online payments, Self-service password reset]
+good_for: Self-hosted staff inductions, licence tracking and sign-offs.
+not_for: Selling public courses or running SCORM content.
+data_model: [Person, Role, Competency, CompetencyRecord, ModuleVersion, Signoff, TicketSubmission]
+auth: [email-password, other, sso, api-key]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 221, loc: 23066, tokens: 462608}
+requires: [python 3.12, node 22]
+setup: [python -m venv api/.venv, 'api/.venv/bin/pip install -e "api[dev]"', cd api && .venv/bin/alembic upgrade head, npm --prefix apps/desktop ci]
+build: null
+run: api/.venv/bin/uvicorn lms.api.app:app --app-dir api --port 8033 & npm --prefix apps/desktop run dev -- --host
+test: npm --prefix apps/desktop test
+port: 5176
+open: /
+env_required: [LMS_DATABASE_URL, LMS_UPLOAD_DIR, PIP_USER]
+config_files: []
+structure:
+  - {path: api/lms/api/routes, role: REST endpoints under /v1}
+  - {path: api/lms/services, role: 'Status rules, daily job, mail, webhooks, uploads'}
+  - {path: api/lms/models, role: Database models}
+  - {path: api/alembic/versions, role: Database migrations}
+  - {path: api/lms/worker.py, role: Sends queued messages and runs the daily job}
+  - {path: apps/desktop/src, role: Web app for managing training}
+  - {path: apps/learner/src, role: Phone-first learner app served at /learn/}
+  - {path: docker-compose.yml, role: 'API, worker, database and Caddy services'}
+customize:
+  - {what: 'Server, email and Microsoft sign-in values, copied to .env', where: ".env.example"}
+  - {what: Desktop logo, where: apps/desktop/src/ui/Logo.tsx}
+  - {what: Desktop colours and styles, where: apps/desktop/src/index.css}
+  - {what: Learner app colours and styles, where: apps/learner/src/index.css}
+  - {what: Installed learner app name and icons, where: apps/learner/public/manifest.webmanifest}
+  - {what: Expiring-soon window of 30 days, where: api/lms/services/status.py}
+  - {what: Reminder and digest emails, where: api/lms/services/daily.py}
+  - {what: Minimum password length, where: api/lms/services/access.py}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', First admin is created with the command lms create-user., Certificate printing needs Platen.]
+source: https://github.com/q7-technology/simple-lms
+commit: "8154e357d394f7d810d8defc9c5270103efe93d0"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ae7dd0d715bc34cda87f7cedda071c1f443efb8ada330558197ae0ed213e6da8}
+copyright: Copyright (c) 2026 Q7 Technology
+stars: 0
+last_upstream_commit: "2026-10-15"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

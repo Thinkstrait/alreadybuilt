@@ -1,0 +1,73 @@
+schema_version: 1
+id: msitarzewski--openstudio
+name: OpenStudio
+description: Self-hosted browser studio for live audio shows and podcasts with remote guests.
+category: video-conferencing
+keywords: [podcast, online radio, live show, interview, recording studio, broadcast]
+stack: [javascript, nodejs, webrtc]
+app_type: web
+features:
+  - text: Live broadcast to a web listener page
+    evidence: [server/lib/live-relay.js]
+  - text: Guests join by link and wait in a green room
+    evidence: [server/lib/websocket-server.js]
+  - text: Group audio where nobody hears their own voice
+    evidence: [web/js/audio-graph.js]
+  - text: Records each voice in its own browser as a track
+    evidence: [web/js/take-recorder.js]
+  - text: Edit audio by deleting text in its transcript
+    evidence: [web/js/ui/editor-transcript.js]
+  - text: Podcast feed for published episodes
+    evidence: [server/lib/podcast.js]
+  - text: Live captions transcribed locally
+    evidence: [server/lib/live-captions.js]
+  - text: Optional AI voice guest
+    evidence: [server/lib/table-voice.js]
+  - text: Schedule, calendar feed and episode replays
+    evidence: [server/lib/station.js]
+not_included: [Camera video or screen sharing, User accounts, Text chat, Payments or paid subscriptions]
+good_for: Community radio and podcasters who host their own server
+not_for: Video meetings or very large rooms
+data_model: [takes, episodes, shows, friends]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 114, loc: 38051, tokens: 579442}
+requires: [node 22, apt ffmpeg]
+setup: [npm install]
+build: null
+run: npm start
+test: npm run test:unit
+port: 6736
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server/server.js, role: HTTP entry point and routing}
+  - {path: server/lib/websocket-server.js, role: 'Rooms, roles, muting and signaling messages'}
+  - {path: server/lib/episodes.js, role: 'Episode editing, rendering and publishing'}
+  - {path: server/lib, role: 'Server modules: recordings, captions, AI, station'}
+  - {path: web/js/ui, role: 'Studio, editor and listener screens'}
+  - {path: web/css, role: Styles and design tokens}
+  - {path: docs/STUDIO-CONTRACT.md, role: Design of the API and how parts fit together}
+  - {path: tests, role: Unit and browser tests}
+customize:
+  - {what: 'Port, limits, storage, AI model (set in a copy, .env)', where: ".env.example"}
+  - {what: Colours and design tokens, where: web/css/tokens.css}
+  - {what: Listener page, where: web/listen.html}
+  - {what: Spoken host commands, where: server/lib/direction.js}
+known_issues: [MP3 export needs ffmpeg; transcripts need whisper.cpp from setup-ai.sh, AI voice needs a language model and a speech program, Guest microphones need HTTPS outside localhost, Anyone who reaches the server can start a show]
+source: https://github.com/msitarzewski/openstudio
+commit: "0fb12dd41b04f57eb6f134724fe2af4c5f42cc2d"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8659662d06cddfac548be4ea50ff3af995e8ae64dc3f07034ec18dee49cb7e3f"}
+copyright: Copyright (c) 2025 OpenStudio Contributors
+stars: 153
+last_upstream_commit: "2026-12-27"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

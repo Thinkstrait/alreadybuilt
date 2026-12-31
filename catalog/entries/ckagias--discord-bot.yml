@@ -1,0 +1,76 @@
+schema_version: 1
+id: ckagias--discord-bot
+name: Discord Bot
+description: Discord bot with moderation, levels, games and music, plus an admin panel.
+category: discord-telegram-bot
+keywords: [moderation, community, music, levels, tickets]
+stack: [typescript, discord.js, mongodb, nextjs]
+app_type: bot
+features:
+  - text: Moderation commands, auto-mod and case log
+    evidence: [utils/automod.ts, utils/cases.ts]
+  - text: Anti-raid lockdown with quarantine role
+    evidence: [utils/antiRaid.ts]
+  - text: XP levels with role rewards
+    evidence: [events/messageCreate.ts]
+  - text: Virtual credits and role shop
+    evidence: [utils/economy.ts, slashCommands/economy/shop.ts]
+  - text: Music playback through Lavalink
+    evidence: [handlers/lavalinkHandler.ts]
+  - text: Support tickets
+    evidence: [slashCommands/tickets/ticket.ts]
+  - text: Giveaways and suggestions
+    evidence: [slashCommands/utility/giveaway.ts, slashCommands/utility/suggest.ts]
+  - text: Web dashboard for server managers
+    evidence: [dashboard/lib/authorize.ts, 'dashboard/app/dashboard/[guildId]/page.tsx']
+not_included: [Payments or paid tiers, Translations, Sharding]
+good_for: Self-hosting an all-in-one bot for your own Discord community
+not_for: Telegram, Slack or serverless hosting
+data_model: [Guild, Case, Warn, Level, Economy, Shop, Ticket, Giveaway, Suggestion]
+auth: [oauth]
+external_services: [Discord]
+backing_services: []
+ui_languages: [en]
+size: {files: 448, loc: 34305, tokens: 623664}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: null
+test: npm test
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/index.ts, role: 'Bot entry point, intents and database connection'}
+  - {path: src/cmd.ts, role: Registers slash commands with Discord}
+  - {path: src/internalApi.ts, role: HTTP API the dashboard calls on the bot}
+  - {path: slashCommands, role: 'Commands, one folder per category'}
+  - {path: events, role: Discord event handlers}
+  - {path: handlers, role: 'Loaders, button and modal handlers, Lavalink setup'}
+  - {path: utils, role: 'Shared logic such as auto-mod, anti-raid and economy'}
+  - {path: models, role: Mongoose schemas used by the bot}
+  - {path: dashboard, role: Next.js admin dashboard with its own models}
+  - {path: docker-compose.yml, role: 'Runs bot, dashboard, MongoDB and Lavalink'}
+customize:
+  - {what: 'Tokens, secrets and bot status, set in a .env copy', where: ".env.example"}
+  - {what: Canned response texts, where: data/responses.js}
+  - {what: Daily reward amount and streak multipliers, where: utils/economy.ts}
+  - {what: Auto-mod spam limits and exempt permissions, where: utils/automod.ts}
+  - {what: Add or change slash commands, where: slashCommands}
+  - {what: Dashboard styles, where: dashboard/app/globals.css}
+  - {what: Dashboard front page, where: dashboard/app/page.tsx}
+known_issues: ['Slash commands are registered by running src/cmd.ts, not at startup', 'Needs members, presence and message content intents', Dashboard needs redirect /api/auth/callback set in Discord]
+source: https://github.com/ckagias/discord-bot
+commit: "5984159e4cbd2995b53e76912fb6c2e06699d3dc"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "594f24ac60f82fc2a6762b4eb5e3f298738871713d0c8f131c04fd3ef488206f"}
+copyright: Copyright (c) 2026 ckagias
+stars: 4
+last_upstream_commit: "2026-11-21"
+verification: build
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}
