@@ -26,7 +26,9 @@ Rules for the card:
   asks for a token of such a server, `auth` is api-key. Say in `good_for` or `known_issues` that the server is needed.
 - `data_model` uses the names in the code. It is empty if the application stores nothing. Leave out tables that no function really uses.
 - `ui_languages` are the languages in which most of the interface can be read. A language in which only error messages or a few texts
-  exist does not count.
+  exist does not count. If <repository-...> ends with a count of the translation files, go through all its languages, use the set that
+  holds the interface, and name each language in which more than half of the texts differ from the first language, but none below that.
+  A language that the code does not offer to the user does not count either.
 - `customize` names the places that a new owner would change first, such as branding, texts, prices, rules or the database, and the one
   file or folder where that is done.
   If a value is set in a copy of an example file such as .env.example, `what` says so. Do not name a file for something that has to be changed in
