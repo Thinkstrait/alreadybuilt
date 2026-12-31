@@ -1,0 +1,75 @@
+schema_version: 1
+id: estebanstifli--meet2notes
+name: Meet2Notes
+description: Records or imports meetings on your computer, transcribes them, separates speakers and writes AI notes.
+category: notes
+keywords: [meeting notes, minutes, transcription, recorder, interviews]
+stack: [python, fastapi, sqlite, javascript]
+app_type: web
+features:
+  - text: Records microphone and system audio
+    evidence: [src/local_meeting_ai/application/capture_service.py]
+  - text: Imports audio and video files
+    evidence: [src/local_meeting_ai/application/services.py]
+  - text: Live and final transcription
+    evidence: [src/local_meeting_ai/application/transcription_service.py]
+  - text: Separates speakers, matches saved voices
+    evidence: [src/local_meeting_ai/application/ai_services.py]
+  - text: AI notes with note templates
+    evidence: [src/local_meeting_ai/application/summary_templates.py]
+  - text: Questions about past meetings
+    evidence: [src/local_meeting_ai/application/rag.py]
+  - text: Meeting search and tags
+    evidence: [src/local_meeting_ai/infrastructure/database/library.py]
+  - text: Webhooks on meeting events
+    evidence: [src/local_meeting_ai/application/webhooks.py]
+  - text: Read-only MCP server for meetings
+    evidence: [src/local_meeting_ai/mcp/server.py]
+not_included: [User accounts and login, Calendar integration, Bots that join video calls, SRT or VTT export]
+good_for: Private meeting notes for one person on their own computer
+not_for: A hosted multi-user team service or a phone app
+data_model: [Meeting, Recording, Transcription, TranscriptSegment, Speaker, SpeakerProfile, Summary, Job]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, es]
+size: {files: 249, loc: 56585, tokens: 869904}
+requires: [python 3.12, apt ffmpeg]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[dev]\""]
+build: null
+run: ".venv/bin/meet2notes"
+test: ".venv/bin/pytest"
+port: 8765
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: src/local_meeting_ai/bootstrap.py, role: 'Wires repositories, services and engines'}
+  - {path: src/local_meeting_ai/api, role: 'FastAPI app, HTTP routes and page routes'}
+  - {path: src/local_meeting_ai/application, role: 'Capture, transcription, notes, search and webhook logic'}
+  - {path: src/local_meeting_ai/adapters, role: Audio capture and AI engine adapters}
+  - {path: src/local_meeting_ai/infrastructure/database, role: SQLite repositories and SQL migrations}
+  - {path: src/local_meeting_ai/web, role: 'HTML templates, CSS, JavaScript and locale files'}
+  - {path: src/local_meeting_ai/plugins, role: 'Plugin contracts, manager and AI providers'}
+  - {path: src/local_meeting_ai/mcp, role: MCP server over stdio}
+customize:
+  - {what: Logo, where: src/local_meeting_ai/web/static/icons/mark.svg}
+  - {what: Interface texts and languages, where: src/local_meeting_ai/web/static/locales}
+  - {what: Built-in note templates, where: src/local_meeting_ai/application/summary_templates.py}
+  - {what: Default port and upload limit, where: src/local_meeting_ai/config.py}
+  - {what: Database schema migrations, where: src/local_meeting_ai/infrastructure/database/sql}
+  - {what: Built-in AI engine registration, where: src/local_meeting_ai/plugins/core_providers.py}
+known_issues: ['Test install: no recording, AI engines unavailable.', Needs FFmpeg and downloaded AI models., 'The API has no login, so other local processes can call it.']
+source: https://github.com/estebanstifli/Meet2Notes
+commit: "7459b2b98f6870c774f83b26117590237fb6da69"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6d29f96fafa3658b46aba0663e9cba382edd8a2532a1c17d0d5430c7228ef6fc"}
+copyright: Copyright (c) 2026 Meet2Notes contributors
+stars: 89
+last_upstream_commit: "2026-12-20"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
