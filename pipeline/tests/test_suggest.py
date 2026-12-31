@@ -63,7 +63,7 @@ class GitHub:
             return [item for items in self.comments.values() for item in items]
         if parts == ["issues"]:
             wanted = set(suggest.urllib.parse.parse_qs(query)["labels"][0].split(","))
-            return [{**item, "labels": []} for item in self.issues.values() if wanted <= item["labels"] and (item["state"] == "open" or "state=all" in query)]
+            return [{**item, "labels": [{"name": name} for name in item["labels"]]} for item in self.issues.values() if wanted <= item["labels"] and (item["state"] == "open" or "state=all" in query)]
         number = int(parts[1])
         if method == "PATCH":
             if data.get("title"):
@@ -191,6 +191,35 @@ class SuggestTest(unittest.TestCase):
         self.assertIn("approved", self.github.issues[5]["labels"])
         with mock.patch.object(suggest, "since", return_value="3000"):  # the next day
             self.assertEqual([item["issue"] for item in suggest.pick()], [4, 5])
+
+    @mock.patch.object(suggest, "APPS_PER_DAY", 1)
+    def test_second_plan_has_no_daily_limit(self):
+        def approve(number, *labels):
+            self.github.suggest(number, labels=("suggestion", *labels))
+            self.github.passed(number)
+            self.github.label(number, "approved", "owner")
+        for number in (1, 2, 3):
+            approve(number, suggest.SECOND)
+        approve(4)
+        approve(5)
+        # the label alone is not enough: this run uses the first plan
+        self.assertEqual([item["issue"] for item in suggest.pick(1)], [1])
+        self.assertEqual([item["issue"] for item in suggest.pick(2, True)], [2, 3])
+        with mock.patch.object(suggest, "since", return_value="3000"):  # the next day
+            approve(6, suggest.SECOND)
+            self.assertEqual([item["issue"] for item in suggest.pick(6, True)], [4, 6])
+            self.assertIn("approved", self.github.issues[5]["labels"])
+        approve(7, suggest.SECOND)
+        self.github.issues[7]["title"] = "good/app"  # the other rules stay
+        self.assertEqual(suggest.pick(7, True), [])
+
+    @mock.patch.object(suggest, "APPS_PER_DAY", 1)
+    def test_second_plan_does_not_count(self):
+        for number, labels in ((1, (suggest.SECOND,)), (2, ())):
+            self.github.suggest(number, labels=("suggestion", *labels))
+            self.github.passed(number)
+            self.github.label(number, "approved", "owner")
+            self.assertEqual([item["issue"] for item in suggest.pick(number, bool(labels))], [number])
 
     def test_error_in_one_issue(self):
         for number in (1, 2):
