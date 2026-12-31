@@ -1,0 +1,73 @@
+schema_version: 1
+id: ahdanrikzan--antrilah
+name: Antrilah
+description: Walk-in queue with numbered tickets for small shops and clinics, kept in one browser.
+category: appointment-queue
+keywords: [queue, take a number, waiting room, tickets, clinic, salon]
+stack: [typescript, react, dexie, vite]
+app_type: web
+features:
+  - text: Check-in form issues daily numbers
+    evidence: [src/pages/Join.tsx, src/lib/queue.ts]
+  - text: Ticket page with position, wait, cancel
+    evidence: [src/pages/Track.tsx]
+  - text: Staff call, skip and finish tickets
+    evidence: [src/pages/Admin.tsx]
+  - text: Waiting-room screen with chime
+    evidence: [src/pages/Display.tsx]
+  - text: QR code for the check-in page
+    evidence: [src/pages/AdminPanels.tsx]
+  - text: Customer visit history by name
+    evidence: [src/pages/CustomersPanel.tsx]
+  - text: Business branding and queue settings
+    evidence: [src/components/SetupWizard.tsx]
+  - text: JSON backup and restore
+    evidence: [src/lib/backup.ts]
+  - text: Offline app shell
+    evidence: [public/sw.js]
+not_included: [Sync between devices, Staff login, SMS or email alerts, Multiple queues or counters, Appointment booking]
+good_for: One walk-in line run on a single shared computer or kiosk, without a server.
+not_for: Customers joining or tracking from their own phones, or staff on several devices.
+data_model: [Ticket, Settings, DayCounter, Snapshot]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 47, loc: 8456, tokens: 128691}
+requires: [node 20]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: npm test
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/lib/queue.ts, role: 'Numbering, status changes, automatic rules'}
+  - {path: src/lib/db.ts, role: IndexedDB schema and default settings}
+  - {path: src/lib/sync.ts, role: Change signal between tabs of one browser}
+  - {path: src/pages/Admin.tsx, role: Staff dashboard}
+  - {path: src/pages/AdminPanels.tsx, role: 'Dashboard panels, including the QR code'}
+  - {path: src/pages/DataPanel.tsx, role: 'Backup, restore and data deletion'}
+  - {path: src/components/ui.tsx, role: Shared interface components}
+customize:
+  - {what: 'Default business name, texts, prefix and service time', where: src/lib/db.ts}
+  - {what: Theme colours and styling tokens, where: tailwind.config.js}
+  - {what: Check-in form fields and text, where: src/pages/Join.tsx}
+  - {what: Installed app name and icon settings, where: public/manifest.webmanifest}
+  - {what: Announcement sounds, where: src/lib/sound.ts}
+known_issues: [Tickets taken on a customer's phone via QR stay on that phone; staff never see them, Staff dashboard is open to anyone using the app]
+source: https://github.com/Ahdanrikzan/antrilah
+commit: "51d55459ff4b07ef3564c5535d644d6b8a54798e"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c2336fb6f18101e53b879b6e3a7f374decb824a395617ae7b2d5e15c56a3fd26}
+copyright: Copyright (c) 2026 Antrilah contributors
+stars: 0
+last_upstream_commit: "2026-11-15"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

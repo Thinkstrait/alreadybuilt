@@ -1,0 +1,72 @@
+schema_version: 1
+id: rdegroot1996--mealmanager
+name: MealManager
+description: Self-hosted recipe, meal plan and shopping list manager for one household.
+category: recipes
+keywords: [recipes, meal planner, grocery list, shopping list, cookbook, leftovers, weekly menu]
+stack: [c#, angular, typescript, aspnet-core, sqlite]
+app_type: web
+features:
+  - text: Recipes with photos, tags, favorites and search
+    evidence: [src/MealManager.Api/Controllers/RecipeController.cs]
+  - text: Meal planning by date, with leftovers
+    evidence: [src/MealManager.Api/Controllers/PlannedMealController.cs]
+  - text: Shopping list of meal groceries and extras
+    evidence: [src/MealManager.Api/Controllers/ShoppingListController.cs]
+  - text: Sends groceries to a Picnic cart
+    evidence: [src/MealManager.Application/Commands/SupermarketSendCommands.cs]
+  - text: Cooking mode with scaled servings
+    evidence: [src/MealManager.App/src/app/features/recipes/recipes.routes.ts]
+  - text: Admin manages user accounts
+    evidence: [src/MealManager.Api/Controllers/UserController.cs]
+  - text: Optional MCP server for AI clients
+    evidence: [src/MealManager.Api/Mcp/MealManagerMcpTools.cs]
+not_included: [Recipe import from web links, Nutrition or calorie data, Pantry inventory, Placing supermarket orders, Single sign-on or social login]
+good_for: A household planning meals and grocery shopping
+not_for: Several separate households
+data_model: [Recipe, RecipeProfile, PlanningCycle, PlannedMeal, PlannedLeftover, ShoppingList, ShoppingListItem, User]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en-GB, nl-NL]
+size: {files: 577, loc: 42002, tokens: 695670}
+requires: [dotnet sdk 10.0, node 24]
+setup: [npm --prefix src/MealManager.App ci, dotnet restore src/MealManager.Api, mkdir -p src/MealManager.Api/data]
+build: npm --prefix src/MealManager.App run build && dotnet build src/MealManager.Api -c Release
+run: dotnet run --project src/MealManager.Api -c Release --no-build --no-launch-profile
+test: npm --prefix src/MealManager.App test -- --watch=false
+port: 8080
+open: /
+env_required: [Authentication__AllowInsecureHttp, ASPNETCORE_URLS, ASPNETCORE_WEBROOT]
+config_files: []
+structure:
+  - {path: src/MealManager.Api, role: 'Controllers, startup and MCP server'}
+  - {path: src/MealManager.Application, role: 'Commands, queries and validation'}
+  - {path: src/MealManager.Domain/Entities, role: Stored entities}
+  - {path: src/MealManager.Infrastructure, role: 'Database, migrations, photo storage, Picnic'}
+  - {path: src/MealManager.App/src/app/features, role: Angular pages by feature}
+  - {path: tests/MealManager.Tests.Integration, role: API integration tests}
+  - {path: src/MealManager.App/e2e, role: Browser tests}
+customize:
+  - {what: Translation files for English and Dutch, where: src/MealManager.App/src/locale}
+  - {what: Global styles, where: src/MealManager.App/src/styles.css}
+  - {what: App icon generation, where: src/MealManager.App/scripts/generate-app-icons.mjs}
+  - {what: Database and account lockout rules, where: src/MealManager.Infrastructure/InfrastructureServiceExtensions.cs}
+  - {what: Sign-in cookie lifetime and HTTP security, where: src/MealManager.Api/Program.cs}
+  - {what: 'Image and settings, in your copy named docker-compose.yml', where: docker-compose.example.yml}
+  - {what: Instructions given to AI clients, where: src/MealManager.Api/Mcp/Instructions.md}
+  - {what: Container build, where: src/MealManager.Api/Dockerfile}
+known_issues: [Sign-in over plain HTTP needs Authentication__AllowInsecureHttp=true., API reference at /api/scalar is open without sign-in., docs/assets/social-preview.html is OFL-1.1.]
+source: https://github.com/rdegroot1996/mealmanager
+commit: "9f67d74fb45a4c57535e0893362a393311338074"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 1
+last_upstream_commit: "2026-11-05"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,78 @@
+schema_version: 1
+id: knowald--ha-fusion
+name: ha-fusion
+description: Custom dashboard for Home Assistant users to view and control smart home devices.
+category: home-automation
+keywords: [smart home, dashboard, control panel, wall tablet, lights, cameras]
+stack: [svelte, sveltekit, typescript, nodejs, express]
+app_type: web
+features:
+  - text: Drag-and-drop editor for views and sections
+    evidence: [src/lib/Main/Index.svelte]
+  - text: Device buttons that call Home Assistant services
+    evidence: [src/lib/Main/Button.svelte]
+  - text: Camera streams over WebRTC, HLS or proxy
+    evidence: [src/lib/Main/Camera.svelte]
+  - text: Sidebar widgets such as weather, graphs and clock
+    evidence: [src/lib/Sidebar/Index.svelte]
+  - text: Spotify player widgets
+    evidence: [src/lib/Main/SpotifyPlayer.svelte]
+  - text: Conditional visibility of sections
+    evidence: [src/lib/Conditional.ts]
+  - text: Picture elements editor
+    evidence: [src/lib/Modal/PictureElements/PictureElementsConfig.svelte]
+  - text: Themes and custom CSS
+    evidence: [src/lib/Components/Theme.svelte, src/routes/_api/custom_css/+server.ts]
+not_included: [Own user accounts or roles, Energy dashboard, Logbook view]
+good_for: Homes with a Home Assistant server that want a custom wall-tablet dashboard.
+not_for: Smart homes without Home Assistant.
+data_model: [Dashboard, Views, Section, Item, SidebarItem, Configuration]
+auth: [oauth, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, bg, ca, cs, da, de, el, es, es-419, et, fi, fr, gl, gsw, he, hr, hu, id, is, it, ja, ko, lt, lv, mk, nb, nl, pl, pt, pt-BR, ro, ru, sk, sl, sv, tr, uk, vi, zh-Hans, zh-Hant]
+size: {files: 238, loc: 34934, tokens: 363458}
+requires: [node 22]
+setup: [npx --yes pnpm@11 install --frozen-lockfile]
+build: npm run build
+run: node server.js
+test: npm test
+port: 5050
+open: /
+env_required: [HASS_URL, PORT, NODE_ENV]
+config_files:
+  - {path: data/configuration.yaml, purpose: Sets a placeholder long-lived token so the browser is not redirected to a Home Assistant login page.}
+structure:
+  - {path: src/routes/+page.svelte, role: Main page layout and connection retry}
+  - {path: src/routes/+page.server.ts, role: 'Loads YAML settings, theme and translations'}
+  - {path: src/routes/_api, role: Endpoints that read and write files}
+  - {path: src/lib/Socket.ts, role: Home Assistant sign-in and WebSocket}
+  - {path: src/lib/Main, role: Dashboard cards and sections}
+  - {path: src/lib/Sidebar, role: Sidebar widgets}
+  - {path: src/lib/Modal, role: Device dialogs and item settings}
+  - {path: src/lib/Drawer, role: Menu and editor toolbar}
+  - {path: src/lib/Types.ts, role: Dashboard and configuration types}
+  - {path: server.js, role: Production server and Home Assistant proxy}
+customize:
+  - {what: 'Home Assistant URL (HASS_URL), set in a .env copy', where: ".env.example"}
+  - {what: Browser tab title, where: src/routes/+layout.svelte}
+  - {what: Installed app name and icons, where: static/manifest.json}
+  - {what: Colors and backgrounds, where: static/themes}
+  - {what: Default theme, where: src/routes/+page.server.ts}
+  - {what: English interface texts, where: static/translations/en.json}
+  - {what: Register new card types, where: src/lib/Main/Content.svelte}
+  - {what: Register new sidebar widgets, where: src/lib/Sidebar/Index.svelte}
+known_issues: [Saving the dashboard and settings has no sign-in check, A saved access token is sent to each browser that opens the page, "2 packages with critical vulnerabilities", Icons need internet access]
+source: https://github.com/knowald/ha-fusion
+commit: "77aafeda39c003f7e4f0fb3706fe90707bde63d0"
+main_language: svelte
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b56e278f118a2288afd698c48ba472c9fd0da67129e1f5d4dda9241ca4b01bfd}
+copyright: Copyright (c) 2023 Mattias Persson
+stars: 101
+last_upstream_commit: "2026-11-11"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

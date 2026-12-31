@@ -1,0 +1,72 @@
+schema_version: 1
+id: andowero--webcaldav
+name: WebCalDav
+description: Web calendar for events, tasks and journals on your own CalDAV server.
+category: calendar
+keywords: [calendar, agenda, events, to-do list, reminders, diary, appointments, shared calendar]
+stack: [python, fastapi, javascript, sqlite]
+app_type: web
+features:
+  - text: Month, week, day and agenda views
+    evidence: [webcaldav/static/app.js]
+  - text: Recurring events edited as one, this and future, or all
+    evidence: [webcaldav/caldav_client.py]
+  - text: Tasks and Markdown journal notes
+    evidence: [webcaldav/routers/tasks.py, webcaldav/routers/journals.py]
+  - text: Multiple CalDAV accounts with per-calendar colors
+    evidence: [webcaldav/routers/caldav_accounts.py, webcaldav/routers/calendars.py]
+  - text: Browser reminders while a tab is open
+    evidence: [webcaldav/static/app.js]
+  - text: Optional MCP server for AI assistants
+    evidence: [webcaldav/mcp_server.py]
+  - text: Holiday and weekend highlighting
+    evidence: [webcaldav/holidays.py]
+not_included: [Public signup, Creating or deleting calendars, Meeting invitations, Email or closed-browser reminders]
+good_for: Self-hosters with a CalDAV server who want a light web calendar.
+not_for: People without a CalDAV server.
+data_model: [User, CalDAVAccount, Calendar, UserSettings, APIToken, Share]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, cs]
+size: {files: 55, loc: 19001, tokens: 300457}
+requires: [python 3.12]
+setup: ['pip install -e ".[dev]"']
+build: null
+run: python -m uvicorn webcaldav.app:app --host 0.0.0.0 --port 8000
+test: python -m pytest
+port: 8000
+open: /
+env_required: [DATABASE_URL]
+config_files: []
+structure:
+  - {path: webcaldav/app.py, role: 'App setup, middleware and page routes'}
+  - {path: webcaldav/routers, role: HTTP API routes}
+  - {path: webcaldav/caldav_client.py, role: 'CalDAV reads and writes, recurrence, reminders'}
+  - {path: webcaldav/models.py, role: Database tables}
+  - {path: webcaldav/static/app.js, role: Browser logic}
+  - {path: webcaldav/templates/index.html, role: Single page markup}
+  - {path: webcaldav/mcp_server.py, role: MCP tools}
+  - {path: webcaldav/admin.py, role: User management command line}
+  - {path: tests, role: Test suite}
+customize:
+  - {what: 'Page title, header and layout', where: webcaldav/templates/index.html}
+  - {what: Colors and styling, where: webcaldav/static/app.css}
+  - {what: Interface texts and translations, where: webcaldav/locales}
+  - {what: Holiday countries and dates, where: webcaldav/holidays.py}
+  - {what: Database tables (new columns also need db.py), where: webcaldav/models.py}
+  - {what: Allowed user preference values, where: webcaldav/routers/settings.py}
+known_issues: [Create users first with python -m webcaldav.admin create-user, 'Over plain HTTP beyond localhost, set COOKIE_SECURE=false', certifi has a critical vulnerability]
+source: https://github.com/andowero/WebCalDav
+commit: d937c2a493a8a322fb91d3ba6a8a38d48ee539e9
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: bb4ba8944c189430bde2d389f14a766a93c369c53c548df46a79c84a4078252a}
+copyright: Copyright (c) 2026 Zdeněk Novák
+stars: 8
+last_upstream_commit: "2026-09-18"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

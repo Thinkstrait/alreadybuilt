@@ -1,0 +1,189 @@
+{
+ "category": "petitions-fundraising",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "dominikszopa--fundraising-website",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 86,
+   "loc": 6352,
+   "tokens": 94490
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "pip install --user poetry==2.5.3",
+   "python -m poetry install --no-root --no-interaction",
+   "npm install --no-package-lock",
+   "mkdir -p data",
+   ".venv/bin/python manage.py migrate --noinput",
+   ".venv/bin/python manage.py createsuperuser --noinput --username admin --email admin@example.com",
+   ".venv/bin/python manage.py loaddata startingdata"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/python manage.py test team_fundraising.tests",
+  "port": 8000,
+  "open": "/team_fundraising/",
+  "env_required": [
+   "DJANGO_SETTINGS_MODULE",
+   "SECRET_KEY",
+   "DEBUG",
+   "DATABASE_NAME",
+   "DATABASE_USER",
+   "DATABASE_PASSWORD",
+   "DATABASE_HOST",
+   "DATABASE_PORT",
+   "ALLOWED_HOSTS",
+   "CSRF_TRUSTED_ORIGINS",
+   "PAYPAL_TEST",
+   "PAYPAL_ACCOUNT",
+   "POETRY_VIRTUALENVS_IN_PROJECT",
+   "DJANGO_SUPERUSER_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/dominikszopa/fundraising-website",
+  "commit": "6f94b54b121f14e116a6d7cb39e3cf8290693c50",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1bd5be6a7df4b2eb36dd631b9fcbf7571567aed69a787f54a793308cc1de478a"
+   }
+  ],
+  "copyright": "Copyright (c) 2019 Dominik Szopa",
+  "stars": 18,
+  "last_upstream_commit": "2026-12-27",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Django fundraising website that runs with PostgreSQL; PayPal and AWS email are only needed for some features.",
+  "category": "petitions-fundraising",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DJANGO_SETTINGS_MODULE",
+    "value": "fundraiser.settings.dev"
+   },
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-for-local-run-only-0123456789"
+   },
+   {
+    "name": "DEBUG",
+    "value": "True"
+   },
+   {
+    "name": "DATABASE_NAME",
+    "value": "app"
+   },
+   {
+    "name": "DATABASE_USER",
+    "value": "app"
+   },
+   {
+    "name": "DATABASE_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "DATABASE_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "DATABASE_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "ALLOWED_HOSTS",
+    "value": "localhost,127.0.0.1"
+   },
+   {
+    "name": "CSRF_TRUSTED_ORIGINS",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "PAYPAL_TEST",
+    "value": "True"
+   },
+   {
+    "name": "PAYPAL_ACCOUNT",
+    "value": "test@example.com"
+   },
+   {
+    "name": "POETRY_VIRTUALENVS_IN_PROJECT",
+    "value": "true"
+   },
+   {
+    "name": "DJANGO_SUPERUSER_PASSWORD",
+    "value": "test-admin-password"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install --user poetry==2.5.3",
+   "python -m poetry install --no-root --no-interaction",
+   "npm install --no-package-lock",
+   "mkdir -p data",
+   ".venv/bin/python manage.py migrate --noinput",
+   ".venv/bin/python manage.py createsuperuser --noinput --username admin --email admin@example.com",
+   ".venv/bin/python manage.py loaddata startingdata"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/python manage.py test team_fundraising.tests",
+  "example": null,
+  "port": 8000,
+  "open": "/team_fundraising/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/team_fundraising/",
+  "title": "Triple Crown for Heart Fundraising",
+  "elements": 11
+ },
+ "page_text": " \nHome About Join Login\n\n\nFundraising Campaign\n$50\nGoal: $10,000\n0%\nThis is the homepage of your fundraising campaign. Here you will want to add information about:\n\nWhat your event is about\nWhat you are fundraising for\nAny incentives to fundraise or donate\n\nYou can customize this message by going to the admin section and logging in with your superuser account and editing the \"Campaign\".\n\n\nRecent Donations\nFirst Donation donated $50.00 to First Fundraiser\n\n\n\nCreate a fundraiser page\n\n\n\n\n\nFirst Fundraiser\n\n\n$50 of $200\n\n\n\n\n\n",
+ "attempts": 3,
+ "usage": {
+  "input": 65102,
+  "output": 4619,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.17639
+ }
+}

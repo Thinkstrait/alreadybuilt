@@ -1,0 +1,161 @@
+{
+ "category": "petitions-fundraising",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "miketorreno--donation-platform",
+  "backing_services": [
+   "redis"
+  ],
+  "size": {
+   "files": 79,
+   "loc": 5359,
+   "tokens": 92497
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --frozen",
+   "npm ci",
+   ".venv/bin/python manage.py migrate",
+   ".venv/bin/python manage.py seed_demo"
+  ],
+  "build": "npm run build",
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/python manage.py test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "SECRET_KEY",
+   "DEBUG",
+   "DB_ENGINE",
+   "DB_NAME",
+   "DB_USER",
+   "DB_PASSWORD",
+   "DB_HOST",
+   "DB_PORT",
+   "ALLOWED_HOSTS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/miketorreno/donation-platform",
+  "commit": "5d1630faf31e68b3c98951b2ed86d98ee83e90a4",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "23cfbcd9a8cb0302cd5743c528ede49ea7cc2b8ae2c8c62e8fa340915d39b8dc"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Mike",
+  "stars": 0,
+  "last_upstream_commit": "2026-09-15",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 7,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: PyPI/django GHSA-c7wh-8726-4mmj, PyPI/pillow GHSA-332p-7hrc-92wf, PyPI/pillow GHSA-5x8w-8jj5-q52h, PyPI/pillow GHSA-8g5g-8vmr-9782"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Django donation website that runs locally with SQLite, and its checkout is simulated, so no payment account is needed.",
+  "category": "petitions-fundraising",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-for-local-run-only"
+   },
+   {
+    "name": "DEBUG",
+    "value": "True"
+   },
+   {
+    "name": "DB_ENGINE",
+    "value": "django.db.backends.sqlite3"
+   },
+   {
+    "name": "DB_NAME",
+    "value": "db.sqlite3"
+   },
+   {
+    "name": "DB_USER",
+    "value": "dummy"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "dummy"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "dummy"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "ALLOWED_HOSTS",
+    "value": "localhost,127.0.0.1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --frozen",
+   "npm ci",
+   ".venv/bin/python manage.py migrate",
+   ".venv/bin/python manage.py seed_demo"
+  ],
+  "build": "npm run build",
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/python manage.py test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Explore campaigns — ODP",
+  "elements": 28
+ },
+ "page_text": "Skip to content\nODP\nExplore\nStart a campaign\nSystem\nLog in\nSign up\nFund what matters.\n\nBack community projects changing their neighborhoods.\n\nSearch campaigns\nSearch\nAll\nEmergency\nMedical\nEducation\nAnimals\nEnvironment\nCommunity\nSports\nArts\nSort campaigns\nNewest\nMost funded\nClosing soon\nMEDICAL\nFree Dental Clinic Days\n\n$1,640.00 raised of $12,000.00\n\n120 days left · 19 supporters\n\nARTS\nCommunity Mural Project\n\n$680.00 raised of $3,000.00\n\n25 days left · 8 supporters\n\nSPORTS\nYouth Soccer Scholarships\n\n$395.00 raised of $4,000.00\n\n90 days left · 5 supporters\n\nENVIRONMENT\nENDED\nRiverside Trail Restoration\n\n$0.00 raised of $6,000.00\n\nEnded · 0 supporters\n\nEMERGENCY\nWildfire Relief for Cedar County\n\n$1,690.00 raised of $15,000.00\n\n30 days left · 34 supporters\n\nEDUCATION\nLaptops for Linwood Middle School\n\n$775.00 raised of $8,000.00\n\n60 days left · 15 supporters\n\nANIMALS\nEmergency Vet Care for Rescue Puppies\n\n$710.00 raised of $2,500.00\n\n20 days left · 9 supporters\n\nCOMMUNITY\nRebuild Maple St",
+ "attempts": 1,
+ "usage": {
+  "input": 14345,
+  "output": 1431,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.043
+ }
+}

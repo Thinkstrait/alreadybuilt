@@ -1,0 +1,72 @@
+schema_version: 1
+id: joaopedrosousac--meet-selfhosted
+name: Meet
+description: Self-hosted video meetings for small teams, with a call quality dashboard.
+category: video-conferencing
+keywords: [video call, online meeting, conference, screen share, in-call chat]
+stack: [typescript, nestjs, react, livekit, postgresql]
+app_type: web
+features:
+  - text: Video rooms with shareable codes; guests join by name
+    evidence: [apps/api/src/rooms/rooms.controller.ts]
+  - text: Pre-join camera and mic check
+    evidence: [apps/web/src/rooms/PreJoin.tsx]
+  - text: Screen sharing, video layouts and pinning
+    evidence: [apps/web/src/rooms/VideoGrid.tsx]
+  - text: In-call text chat and people list
+    evidence: [apps/web/src/rooms/RoomInner.tsx]
+  - text: Admin dashboard of live rooms and meeting history
+    evidence: [apps/api/src/dashboard/dashboard.service.ts]
+  - text: Admin views of connection quality and join failures
+    evidence: [apps/api/src/telemetry/connections.controller.ts]
+  - text: Hidden observer mode for admins, logged
+    evidence: [apps/api/src/rooms/rooms.controller.ts]
+not_included: [Call recording, Password reset or change, Sign-up and user management screens, Muting or removing participants]
+good_for: Small teams self-hosting calls with quality monitoring
+not_for: Webinars, or users needing recording or English UI
+data_model: [User, Room, MeetingSession, Participation, RoomEvent, ParticipantEvent, ParticipantSample, JoinFailure]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [pt-BR]
+size: {files: 227, loc: 22846, tokens: 332958}
+requires: [node 24]
+setup: [npx -y pnpm@11.24.0 install --frozen-lockfile, npx -y pnpm@11.24.0 --filter @meet/shared build, npx -y pnpm@11.24.0 --filter @meet/api exec prisma generate, npx -y pnpm@11.24.0 --filter @meet/api exec prisma migrate deploy, npx -y pnpm@11.24.0 --filter @meet/api exec prisma db seed]
+build: null
+run: npx -y pnpm@11.24.0 --parallel --filter @meet/api --filter @meet/web dev
+test: npx -y pnpm@11.24.0 -r test
+port: 5173
+open: /
+env_required: [DATABASE_URL, LIVEKIT_URL, LIVEKIT_PUBLIC_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET, JWT_SECRET, PORT]
+config_files: []
+structure:
+  - {path: apps/api/src, role: 'NestJS API: auth, rooms, dashboard, telemetry'}
+  - {path: apps/api/src/livekit/livekit.service.ts, role: Media server calls and access tokens}
+  - {path: apps/api/prisma, role: 'Database schema, migrations and admin seed'}
+  - {path: apps/web/src/rooms, role: 'Home page, pre-join and in-call screens'}
+  - {path: apps/web/src/connections, role: Admin connection quality screens}
+  - {path: apps/web/src/dashboard, role: Admin dashboard screen}
+  - {path: packages/shared/src, role: Types and helpers shared by API and web}
+  - {path: infra, role: 'Docker Compose, LiveKit, Nginx and monitoring setup'}
+customize:
+  - {what: App name in the sidebar and navigation menu, where: apps/web/src/App.tsx}
+  - {what: Home page texts and room cards, where: apps/web/src/rooms/HomePage.tsx}
+  - {what: Participant limit per room, where: apps/api/src/rooms/rooms.service.ts}
+  - {what: Connection quality warning thresholds, where: packages/shared/src/telemetry.ts}
+  - {what: 'Domain, secrets, first admin (copy to infra/.env)', where: infra/.env.prod.example}
+  - {what: Database schema, where: apps/api/prisma/schema.prisma}
+  - {what: Production media server settings, where: infra/livekit.prod.yaml}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Anyone can create an account via POST /auth/register, Needs a LiveKit server, Dev seed adds a public-password admin unless ADMIN_EMAIL and ADMIN_PASSWORD are set, "1 package has a critical vulnerability"]
+source: https://github.com/JoaoPedroSousaC/meet-selfhosted
+commit: de1e75cc654d53e8656fcd63083d306cb80214bf
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2a6826591d346d197c2458db6df9fe238b97f9ce949c4da80257d3c9a0bf38c4"}
+copyright: Copyright (c) 2026 João Pedro
+stars: 0
+last_upstream_commit: "2026-12-12"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

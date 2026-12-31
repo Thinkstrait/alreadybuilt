@@ -1,0 +1,120 @@
+{
+ "category": "recipes",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "rdegroot1996--mealmanager",
+  "backing_services": [],
+  "size": {
+   "files": 577,
+   "loc": 42002,
+   "tokens": 695670
+  },
+  "requires": [
+   "dotnet sdk 10.0",
+   "node 24"
+  ],
+  "setup": [
+   "npm --prefix src/MealManager.App ci",
+   "dotnet restore src/MealManager.Api",
+   "mkdir -p src/MealManager.Api/data"
+  ],
+  "build": "npm --prefix src/MealManager.App run build && dotnet build src/MealManager.Api -c Release",
+  "run": "dotnet run --project src/MealManager.Api -c Release --no-build --no-launch-profile",
+  "test": "npm --prefix src/MealManager.App test -- --watch=false",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "Authentication__AllowInsecureHttp",
+   "ASPNETCORE_URLS",
+   "ASPNETCORE_WEBROOT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/rdegroot1996/mealmanager",
+  "commit": "9f67d74fb45a4c57535e0893362a393311338074",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 1,
+  "last_upstream_commit": "2026-11-05",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "docs/assets/social-preview.html is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A self-hosted recipe and meal planning web app using SQLite and local storage, with an optional Picnic supermarket integration.",
+  "category": "recipes",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "Authentication__AllowInsecureHttp",
+    "value": "true"
+   },
+   {
+    "name": "ASPNETCORE_URLS",
+    "value": "http://0.0.0.0:8080"
+   },
+   {
+    "name": "ASPNETCORE_WEBROOT",
+    "value": "../MealManager.App/dist/mealmanager/browser"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm --prefix src/MealManager.App ci",
+   "dotnet restore src/MealManager.Api",
+   "mkdir -p src/MealManager.Api/data"
+  ],
+  "build": "npm --prefix src/MealManager.App run build && dotnet build src/MealManager.Api -c Release",
+  "run": "dotnet run --project src/MealManager.Api -c Release --no-build --no-launch-profile",
+  "test": "npm --prefix src/MealManager.App test -- --watch=false",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/setup",
+  "title": "Set up MealManager",
+  "elements": 6
+ },
+ "page_text": "MealManager\n\nCreate the first local administrator account.\n\nDisplay name\n*\nEmail\n*\nPassword\n*\n\nUse 6+ characters, including A–Z, a–z, a number, and a symbol.\n\nConfirm password\n*\nCreate administrator\nLanguage\nEnglish\nNederlands",
+ "attempts": 1,
+ "usage": {
+  "input": 41599,
+  "output": 2743,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11063
+ }
+}

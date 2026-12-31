@@ -1,0 +1,70 @@
+schema_version: 1
+id: dominikszopa--fundraising-website
+name: Fundraising Website
+description: Charity event site where participants create pages and collect PayPal donations toward a shared goal.
+category: petitions-fundraising
+keywords: [charity, donations, pledges, nonprofit, walkathon]
+stack: [python, django, postgresql]
+app_type: web
+features:
+  - text: Multiple campaigns with goals and totals
+    evidence: [team_fundraising/models.py]
+  - text: Campaign page with ranked fundraisers, search and recent donations
+    evidence: [team_fundraising/templates/team_fundraising/index.html]
+  - text: Sign-up creates a personal page with goal, message and photo
+    evidence: [team_fundraising/views.py]
+  - text: PayPal donations, with optional on-site card checkout
+    evidence: [team_fundraising/paypal_api.py]
+  - text: Emails for sign-up, donor thanks and fundraiser notice
+    evidence: [team_fundraising/email_utils.py]
+  - text: Admin donor report with CSV export by campaign or year
+    evidence: [team_fundraising/admin.py]
+not_included: [Recurring donations, Payment providers other than PayPal, Public page for donations not tied to a fundraiser, Tax receipt generation, Team pages or team totals]
+good_for: Charity rides, walks and similar events using PayPal
+not_for: Petitions or crowdfunding open to any cause
+data_model: [Campaign, Fundraiser, Donation, User]
+auth: [email-password]
+external_services: [PayPal, Google reCAPTCHA, AWS SES]
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 86, loc: 6352, tokens: 94490}
+requires: [python 3.12, node 22]
+setup: [pip install --user poetry==2.5.3, python -m poetry install --no-root --no-interaction, npm install --no-package-lock, mkdir -p data, ".venv/bin/python manage.py migrate --noinput", ".venv/bin/python manage.py createsuperuser --noinput --username admin --email admin@example.com", ".venv/bin/python manage.py loaddata startingdata"]
+build: null
+run: ".venv/bin/python manage.py runserver 0.0.0.0:8000"
+test: ".venv/bin/python manage.py test team_fundraising.tests"
+port: 8000
+open: /team_fundraising/
+env_required: [DJANGO_SETTINGS_MODULE, SECRET_KEY, DEBUG, DATABASE_NAME, DATABASE_USER, DATABASE_PASSWORD, DATABASE_HOST, DATABASE_PORT, ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, PAYPAL_TEST, PAYPAL_ACCOUNT, POETRY_VIRTUALENVS_IN_PROJECT, DJANGO_SUPERUSER_PASSWORD]
+config_files: []
+structure:
+  - {path: team_fundraising/views.py, role: 'Pages, sign-up and donation flow'}
+  - {path: team_fundraising/models.py, role: 'Campaign, Fundraiser, Donation and photo handling'}
+  - {path: team_fundraising/templates, role: HTML pages}
+  - {path: team_fundraising/admin.py, role: Admin screens and donor CSV reports}
+  - {path: team_fundraising/paypal_api.py, role: PayPal Orders API client}
+  - {path: team_fundraising/paypal.py, role: PayPal IPN handler}
+  - {path: fundraiser/settings, role: Django settings for development and production}
+  - {path: docker-compose.yml, role: 'PostgreSQL, app and nginx containers'}
+customize:
+  - {what: Header and navigation, where: team_fundraising/templates/base.html}
+  - {what: Email and message texts, where: team_fundraising/text.py}
+  - {what: Styles, where: team_fundraising/static/fundraising.css}
+  - {what: About page, where: team_fundraising/templates/team_fundraising/about.html}
+  - {what: Sender email address in production, where: fundraiser/settings/prod.py}
+  - {what: 'PayPal, AWS and reCAPTCHA keys, set in a copy of this file', where: ".env.example"}
+  - {what: Starting campaign data, where: team_fundraising/fixtures/startingdata.json}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Fundraiser messages are shown as unsanitized HTML, PayPal IPN handler does not check the paid amount, Edit page crashes for users with no fundraiser, Event name and CAD currency are hard-coded, Pages load files from a CDN]
+source: https://github.com/dominikszopa/fundraising-website
+commit: "6f94b54b121f14e116a6d7cb39e3cf8290693c50"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1bd5be6a7df4b2eb36dd631b9fcbf7571567aed69a787f54a793308cc1de478a"}
+copyright: Copyright (c) 2019 Dominik Szopa
+stars: 18
+last_upstream_commit: "2026-12-27"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

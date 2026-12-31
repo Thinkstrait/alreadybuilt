@@ -1,0 +1,74 @@
+schema_version: 1
+id: heyitsmiike101--mantel
+name: Mantel
+description: Self-hosted family calendar with shared lists for a wall-mounted screen.
+category: calendar
+keywords: [family calendar, wall display, household, kitchen, grocery list, schedule, planner]
+stack: [python, fastapi, react, typescript, sqlite]
+app_type: web
+features:
+  - text: Today, 3-day, week and month views
+    evidence: [frontend/src/views/calendar/CalendarPage.tsx]
+  - text: Add, edit and repeat events
+    evidence: [backend/app/routers/events.py]
+  - text: Two-way Google and iCloud sync
+    evidence: [backend/app/services/sync_engine.py]
+  - text: Filter events by family member
+    evidence: [frontend/src/hooks/usePersonFilter.ts]
+  - text: Widget dashboard with weather
+    evidence: [frontend/src/views/dashboard/widgets.tsx]
+  - text: Shared grocery and to-do lists
+    evidence: [backend/app/routers/lists.py]
+  - text: Photo screensaver and night blackout
+    evidence: [frontend/src/components/Screensaver.tsx]
+  - text: Read-only iCalendar subscription feeds
+    evidence: [backend/app/routers/feeds.py]
+not_included: [User login, Event reminders, Guest invitations, Chores and rewards, Meal planning, Drag-to-move events]
+good_for: A household wall tablet or Raspberry Pi calendar on a trusted home network
+not_for: Public internet hosting or people who need private calendars
+data_model: [User, LinkedAccount, Calendar, Event, DashboardWidget, Photo, ShoppingList, ListItem, AppSetting, WeatherCache]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 151, loc: 19921, tokens: 302384}
+requires: [python 3.12, node 22]
+setup: ['pip install -e ''./backend[dev]''', npm --prefix frontend ci, mkdir -p data]
+build: npm --prefix frontend run build && cp -r frontend/dist static
+run: python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8080
+test: null
+port: 8080
+open: /
+env_required: [DATABASE_URL, DATA_DIR, SECRET_KEY, STATIC_DIR]
+config_files: []
+structure:
+  - {path: backend/app/main.py, role: API entry point; serves the built frontend}
+  - {path: backend/app/routers, role: HTTP endpoints}
+  - {path: backend/app/services, role: 'Sync, recurrence, weather, photos, feeds'}
+  - {path: backend/app/services/providers, role: Google and iCloud calendar adapters}
+  - {path: backend/app/models.py, role: Database tables}
+  - {path: frontend/src/views, role: 'Calendar, dashboard, lists and settings pages'}
+  - {path: frontend/src/components, role: 'Event form, screensaver and shared parts'}
+  - {path: backend/tests, role: Backend tests with fake Google and CalDAV servers}
+customize:
+  - {what: 'Default settings such as timezone, week start and hours', where: backend/app/bootstrap.py}
+  - {what: 'Secret key, database and sync intervals (copy to .env)', where: ".env.example"}
+  - {what: Navigation menu, where: frontend/src/App.tsx}
+  - {what: Browser page title, where: frontend/index.html}
+  - {what: Color choices in settings, where: frontend/src/views/settings/palette.ts}
+  - {what: Dashboard widgets, where: frontend/src/views/dashboard/widgets.tsx}
+  - {what: Repository used for the daily update check, where: backend/app/config.py}
+known_issues: ['No login: anyone who can reach it can read and change data and get the feed token', CORS allows any origin by default, The default SECRET_KEY is insecure and must be replaced, 'Google sign-in needs localhost or an HTTPS public domain, not a LAN IP', Weather and calendar sync need internet]
+source: https://github.com/heyitsmiike101/mantel
+commit: d87a4e05baffa7a7a5b2de94d2b124e898b24978
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "59692eaae66ecdb25dd236d84d698aa1931fe0129959bc6d4930ae3a1934a1cf"}
+copyright: Copyright (c) 2026 Mantel contributors
+stars: 10
+last_upstream_commit: "2026-10-06"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

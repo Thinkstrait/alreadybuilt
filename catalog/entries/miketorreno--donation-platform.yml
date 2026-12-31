@@ -1,0 +1,78 @@
+schema_version: 1
+id: miketorreno--donation-platform
+name: Online Donation Platform
+description: Crowdfunding site for campaigns, with simulated donations.
+category: petitions-fundraising
+keywords: [crowdfunding, fundraising, donations, charity, nonprofit, causes]
+stack: [python, django, tailwindcss, celery]
+app_type: web
+features:
+  - text: Search, filter and sort campaigns
+    evidence: [core/views.py]
+  - text: Create, edit, pause, delete campaigns
+    evidence: [core/views.py]
+  - text: Simulated donations, guests allowed
+    evidence: [core/services.py]
+  - text: Campaign updates and saved campaigns
+    evidence: [core/views.py]
+  - text: Funded and closing-soon alerts
+    evidence: [core/tasks.py]
+  - text: Owner stats and CSV exports
+    evidence: [core/views.py]
+  - text: REST API with token sign-in
+    evidence: [core/api/urls.py]
+  - text: Signup, email check, password reset
+    evidence: [core/views.py, odp/urls.py]
+not_included: [Real payment processing, Payouts to creators, Refunds, Recurring donations, Campaign approval, Petition signatures]
+good_for: Prototyping a crowdfunding site before adding payments
+not_for: Collecting real money as is
+data_model: [Campaign, Donation, CampaignUpdate, Profile, SavedCampaign, Notification, EmailVerificationToken]
+auth: [email-password, api-key]
+external_services: []
+backing_services: [redis]
+ui_languages: [en]
+size: {files: 79, loc: 5359, tokens: 92497}
+requires: [python 3.12, node 22]
+setup: [pip install --user uv, python -m uv sync --frozen, npm ci, ".venv/bin/python manage.py migrate", ".venv/bin/python manage.py seed_demo"]
+build: npm run build
+run: ".venv/bin/python manage.py runserver 0.0.0.0:8000"
+test: ".venv/bin/python manage.py test"
+port: 8000
+open: /
+env_required: [SECRET_KEY, DEBUG, DB_ENGINE, DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, ALLOWED_HOSTS]
+config_files: []
+structure:
+  - {path: core/models.py, role: Data models and campaign categories}
+  - {path: core/views.py, role: Web page logic}
+  - {path: core/urls.py, role: Web routes}
+  - {path: core/services.py, role: Records donations and updates totals}
+  - {path: core/api, role: 'REST API views, serializers and routes'}
+  - {path: core/tasks.py, role: Celery tasks for receipts and alerts}
+  - {path: core/templates/core, role: Page and email templates}
+  - {path: templates, role: Base layout and sign-in pages}
+  - {path: odp/settings.py, role: 'Database, email, Celery and API settings'}
+  - {path: core/management/commands/seed_demo.py, role: 'Demo user, campaigns and donations'}
+  - {path: compose.yaml, role: 'Web, PostgreSQL, Redis, worker and scheduler'}
+customize:
+  - {what: 'Site name, navigation and page layout', where: templates/base.html}
+  - {what: Theme colors and styles (then run npm run build), where: core/static/src/app.css}
+  - {what: Home page headline and listing, where: core/templates/core/home.html}
+  - {what: Campaign categories (needs a migration), where: core/models.py}
+  - {what: Real payment gateway, where: core/payments.py}
+  - {what: Preset donation amounts, where: core/templates/core/donate.html}
+  - {what: Notification and receipt email texts, where: core/templates/core/emails}
+  - {what: 'Database, email and hosts (set in a .env copy)', where: ".env.example"}
+known_issues: [The commands were tested with redis at 127.0.0.1. Use your own values., 'Posting an update notifies nobody: the task is never called', Uploaded images need Nginx or similar to be served, 'compose.yaml runs the author''s image, not local code', Django and Pillow have critical advisories (4)]
+source: https://github.com/miketorreno/donation-platform
+commit: "5d1630faf31e68b3c98951b2ed86d98ee83e90a4"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "23cfbcd9a8cb0302cd5743c528ede49ea7cc2b8ae2c8c62e8fa340915d39b8dc"}
+copyright: Copyright (c) 2025 Mike
+stars: 0
+last_upstream_commit: "2026-09-15"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

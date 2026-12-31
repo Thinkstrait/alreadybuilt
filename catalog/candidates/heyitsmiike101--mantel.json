@@ -1,0 +1,125 @@
+{
+ "category": "calendar",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "heyitsmiike101--mantel",
+  "backing_services": [],
+  "size": {
+   "files": 151,
+   "loc": 19921,
+   "tokens": 302384
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "pip install -e './backend[dev]'",
+   "npm --prefix frontend ci",
+   "mkdir -p data"
+  ],
+  "build": "npm --prefix frontend run build && cp -r frontend/dist static",
+  "run": "python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8080",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "DATA_DIR",
+   "SECRET_KEY",
+   "STATIC_DIR"
+  ],
+  "config_files": [],
+  "source": "https://github.com/heyitsmiike101/mantel",
+  "commit": "d87a4e05baffa7a7a5b2de94d2b124e898b24978",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "59692eaae66ecdb25dd236d84d698aa1931fe0129959bc6d4930ae3a1934a1cf"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Mantel contributors",
+  "stars": 10,
+  "last_upstream_commit": "2026-10-06",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted family calendar web app that runs on SQLite, and Google, iCloud and weather access are optional.",
+  "category": "calendar",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "sqlite:///./data/family.db"
+   },
+   {
+    "name": "DATA_DIR",
+    "value": "./data"
+   },
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key"
+   },
+   {
+    "name": "STATIC_DIR",
+    "value": "static"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -e './backend[dev]'",
+   "npm --prefix frontend ci",
+   "mkdir -p data"
+  ],
+  "build": "npm --prefix frontend run build && cp -r frontend/dist static",
+  "run": "python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8080",
+  "test": "python -m pytest backend",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/calendar/today",
+  "title": "Family Calendar",
+  "elements": 27
+ },
+ "page_text": "Thursday, December 31\nToday\n‹\n›\n+\nTHU\n31\n7a\n8a\n9a\n10a\n11a\n12p\n1p\n2p\n3p\n4p\n5p\n6p\n7p\n8p\n9p\nToday\n3 Day\nWeek\nMonth\nDashboard\nLists\nSettings\nv0.5.12",
+ "attempts": 3,
+ "usage": {
+  "input": 45353,
+  "output": 4840,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1391
+ }
+}

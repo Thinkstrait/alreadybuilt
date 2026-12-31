@@ -1,0 +1,112 @@
+{
+ "category": "email-client",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "eshanized--openmail",
+  "backing_services": [],
+  "size": {
+   "files": 286,
+   "loc": 36223,
+   "tokens": 630117
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 22"
+  ],
+  "setup": [
+   "composer install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "npm ci --legacy-peer-deps"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "php artisan test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/eshanized/OpenMail",
+  "commit": "cf867d713194ff43102873ec3e11e27f003de5cb",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f71ffb2c0cd68c6072514896b70e15611b7f256548e4faae0121ad4287bd8fba"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Eshan Roy",
+  "stars": 0,
+  "last_upstream_commit": "2026-10-18",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted webmail app that starts with SQLite and shows its setup wizard; a real IMAP/SMTP server is only needed for mail features.",
+  "category": "email-client",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "intl",
+   "bcmath",
+   "pdo_mysql",
+   "zip"
+  ],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "composer install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "npm ci --legacy-peer-deps"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "php artisan test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/install",
+  "title": "OpenMail — Setup",
+  "elements": 6
+ },
+ "page_text": "OpenMail\nSetup\nv1.0.0\n1\nWelcome\n2\nRequirements\n3\nDatabase\n4\nMail Server\n5\nApplication\n6\nAdmin\n7\nSecurity\n8\nVerify\nWelcome to OpenMail\n\nA self-hosted webmail application for organizations. This wizard connects OpenMail to your existing mail infrastructure and database in a few minutes.\n\nExisting configuration detected\n\nA partial installation was detected. You can resume or start over.\n\nWHAT YOU WILL NEED\n1. MySQL Database\n\nHost, port, database name, username and password.\n\n2. Mail Server\n\nIMAP (incoming) and SMTP (outgoing) hosts and ports.\n\n3. Admin Account\n\nOrganization name and administrator email credentials.\n\nAPPLICATION NAME\nGet Started →\n\nOpenMail · Self-hosted webmail\n\nTonmoy Infrastructure",
+ "attempts": 1,
+ "usage": {
+  "input": 25533,
+  "output": 1162,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06269
+ }
+}

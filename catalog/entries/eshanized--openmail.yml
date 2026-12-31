@@ -1,0 +1,72 @@
+schema_version: 1
+id: eshanized--openmail
+name: OpenMail
+description: Self-hosted webmail for organizations using their own IMAP and SMTP server.
+category: email-client
+keywords: [email, webmail, inbox, mail client, company mail]
+stack: [php, laravel, livewire, mysql, alpinejs, tailwindcss]
+app_type: web
+features:
+  - text: IMAP mailbox with threads
+    evidence: [app/Services/ImapMailboxService.php, app/Services/ThreadBuilder.php]
+  - text: Rich text compose with attachments
+    evidence: [app/Livewire/Mailbox/Composer.php]
+  - text: Scheduled send
+    evidence: [app/Console/Commands/ProcessPendingSends.php]
+  - text: Search with filters, saved searches
+    evidence: [app/Services/SearchService.php]
+  - text: Message labels
+    evidence: [app/Livewire/Mailbox/LabelSidebar.php]
+  - text: Contacts with vCard import
+    evidence: [app/Services/VCardService.php]
+  - text: Snooze and follow-up reminders
+    evidence: [app/Services/SnoozedMessageService.php, app/Services/FollowUpReminderService.php]
+  - text: Sanitizes HTML email
+    evidence: [app/Services/MessageSanitizer.php]
+  - text: Browser setup wizard
+    evidence: [app/Livewire/SetupWizard.php]
+not_included: [Multiple accounts per user, 'OAuth, SSO or LDAP sign-in', Two-factor login, PGP or S/MIME, Mail filter rules, Calendar]
+good_for: Team webmail on an existing mail server
+not_for: Hosting the mail server itself
+data_model: [User, MessageMetadata, Label, Contact, PendingSend, Signature, EmailTemplate]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 286, loc: 36223, tokens: 630117}
+requires: [php 8.4, composer, php extensions in composer.json, node 22]
+setup: [composer install, cp .env.example .env, 'php artisan key:generate', php artisan migrate --force, npm ci --legacy-peer-deps]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: php artisan test
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: app/Livewire/Mailbox, role: Mailbox UI components}
+  - {path: app/Services, role: 'IMAP, SMTP, search, sanitizing and other logic'}
+  - {path: app/Install, role: Setup wizard backend}
+  - {path: app/Models, role: Database models}
+  - {path: database/migrations, role: Database schema}
+  - {path: resources/views, role: Blade pages and component templates}
+  - {path: routes/web.php, role: Page routes}
+  - {path: routes/console.php, role: Scheduled tasks}
+customize:
+  - {what: 'App name, mail server hosts and ports (copy to .env)', where: ".env.example"}
+  - {what: Total attachment size limit, where: config/openmail.php}
+  - {what: Colors and styling, where: resources/css/app.css}
+known_issues: ['Old passwords may still sign in: a local hash is tried if IMAP fails', Scheduled sends need cron]
+source: https://github.com/eshanized/OpenMail
+commit: cf867d713194ff43102873ec3e11e27f003de5cb
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f71ffb2c0cd68c6072514896b70e15611b7f256548e4faae0121ad4287bd8fba}
+copyright: Copyright (c) 2026 Eshan Roy
+stars: 0
+last_upstream_commit: "2026-10-18"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

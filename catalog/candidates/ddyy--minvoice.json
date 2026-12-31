@@ -1,0 +1,118 @@
+{
+ "category": "invoicing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ddyy--minvoice",
+  "backing_services": [],
+  "size": {
+   "files": 83,
+   "loc": 13387,
+   "tokens": 208519
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npm run db:migrate:local"
+  ],
+  "build": null,
+  "run": "npm run dev -- --ip 0.0.0.0 --port 8787",
+  "test": "npm test",
+  "port": 8787,
+  "open": "/admin",
+  "env_required": [
+   "WRANGLER_SEND_METRICS"
+  ],
+  "config_files": [
+   {
+    "path": ".dev.vars",
+    "purpose": "Local secrets for wrangler dev; sets the admin login password."
+   }
+  ],
+  "source": "https://github.com/ddyy/minvoice",
+  "commit": "0607ff206183901bf7e81c4f347d6b7315daa11f",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f7b66e096e2a6ef3eb15fe8f9323279f770efdcc765a1f73ac406054b07cd34d"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Daniel Yang",
+  "stars": 52,
+  "last_upstream_commit": "2026-11-05",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "public/fonts/LICENSE is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete invoicing web app that runs locally with Wrangler and a local D1 database; Stripe, PayPal and email accounts are only needed for optional features.",
+  "category": "invoicing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "WRANGLER_SEND_METRICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [
+   {
+    "path": ".dev.vars",
+    "content": "ADMIN_PASSWORD=test-password\n",
+    "purpose": "Local secrets for wrangler dev; sets the admin login password."
+   }
+  ],
+  "setup": [
+   "npm ci",
+   "npm run db:migrate:local"
+  ],
+  "build": null,
+  "run": "npm run dev -- --ip 0.0.0.0 --port 8787",
+  "test": "npm test",
+  "example": null,
+  "port": 8787,
+  "open": "/admin",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8787",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8787/admin/login",
+  "title": "Sign in",
+  "elements": 2
+ },
+ "page_text": "Sign in\nADMIN PASSWORD\nThe ADMIN_PASSWORD secret. For stronger, phishing-resistant auth, configure Cloudflare Access — it takes over automatically and disables this login.\nSign in",
+ "attempts": 1,
+ "usage": {
+  "input": 12028,
+  "output": 1116,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03522
+ }
+}
