@@ -1,0 +1,123 @@
+{
+ "category": "media-library",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "smilyorg--photofield",
+  "backing_services": [],
+  "size": {
+   "files": 252,
+   "loc": 36891,
+   "tokens": 394418
+  },
+  "requires": [
+   "go 1.27",
+   "node 22",
+   "apt ffmpeg libimage-exiftool-perl",
+   "apt libjpeg-turbo-progs"
+  ],
+  "setup": [
+   "go mod download",
+   "npm ci --prefix ui"
+  ],
+  "build": "npm run build --prefix ui && go build -tags embedui -o photofield .",
+  "run": "./photofield",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "PHOTOFIELD_API_PREFIX"
+  ],
+  "config_files": [
+   {
+    "path": "data/configuration.yaml",
+    "purpose": "Creates the data directory the server expects and defines one collection using the sample images in the repository."
+   }
+  ],
+  "source": "https://github.com/SmilyOrg/photofield",
+  "commit": "d99b15726f1b1f49f181cd8f41253c800d0575db",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "56816d3e992ab0a4b70631fa2d47b1aa833898a63b49973cb14c1fafcdcb1839"
+   }
+  ],
+  "copyright": "Copyright (c) 2020-2026 Miha Lunar",
+  "stars": 633,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted photo gallery (Go server with Vue UI) that runs locally with embedded SQLite, and AI search and face detection are optional.",
+  "category": "media-library",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [
+   "libimage-exiftool-perl",
+   "ffmpeg",
+   "libjpeg-turbo-progs"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "PHOTOFIELD_API_PREFIX",
+    "value": "/api"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "data/configuration.yaml",
+    "content": "collections:\n  - name: Sample Photos\n    dirs:\n      - ./docs/assets\n",
+    "purpose": "Creates the data directory the server expects and defines one collection using the sample images in the repository."
+   }
+  ],
+  "setup": [
+   "go mod download",
+   "npm ci --prefix ui"
+  ],
+  "build": "npm run build --prefix ui && go build -tags embedui -o photofield .",
+  "run": "./photofield",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Photos",
+  "elements": 18
+ },
+ "page_text": "home\nPhotos\nNo background tasks running.\nLayout\nAlbum*\nSort\nOldest First*\nphoto_size_select_small\nphoto_size_select_large\nphoto_size_select_actual\nbrightness_auto\nexpand_more\nbrightness_auto\nhelp_outline\nSample Photos",
+ "attempts": 3,
+ "usage": {
+  "input": 71868,
+  "output": 6265,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.20639
+ }
+}

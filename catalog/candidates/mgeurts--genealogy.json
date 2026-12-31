@@ -1,0 +1,173 @@
+{
+ "category": "crm",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mgeurts--genealogy",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 605,
+   "loc": 46196,
+   "tokens": 873197
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 22"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install --no-interaction",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force",
+   "php artisan storage:link",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "DB_CONNECTION",
+   "DB_HOST",
+   "DB_PORT",
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "APP_URL",
+   "SESSION_SECURE_COOKIE",
+   "CACHE_STORE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/MGeurts/genealogy",
+  "commit": "bb35f78fac34feced3d9bd945e9cb950439b4492",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0388007ef41f386d95d98b096c31d1097701d75166a22ee64aefc4da732711b2"
+   }
+  ],
+  "copyright": "Copyright (c) : 2024 Kreaweb.be",
+  "stars": 382,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.bunny.net",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel family tree web application that needs only PHP, Node.js and a MySQL database, with no external accounts.",
+  "category": "crm",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "pdo_mysql",
+   "gd",
+   "exif",
+   "intl",
+   "xsl",
+   "zip",
+   "bcmath"
+  ],
+  "node": "22",
+  "services": [
+   "mysql"
+  ],
+  "env": [
+   {
+    "name": "DB_CONNECTION",
+    "value": "mysql"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "3306"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "APP_URL",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "SESSION_SECURE_COOKIE",
+    "value": "false"
+   },
+   {
+    "name": "CACHE_STORE",
+    "value": "file"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "composer install --no-interaction",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force",
+   "php artisan storage:link",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "php artisan test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.bunny.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Genealogy | Home",
+  "elements": 54
+ },
+ "page_text": "Home\nSearch\nBirthdays\nHelp\nLogin\nRegister\nEN\nHome\nDecember 31, 2026\nWelcome ...\n\nGenealogy is a free and open-source family tree application to record family members and their relationships.\n\nDemo\n\nhttps://genealogy.kreaweb.be/\n\nThis demo has 2 family trees implemented, BRITISH ROYALS and KENNEDY.\n\nCredentials\tPurpose\nadministrator@genealogy.test\npassword\tto view teams BRITISH ROYALS and KENNEDY as team owner\nmanager@genealogy.test\npassword\tto view team BRITISH ROYALS as manager\neditor@genealogy.test\npassword\tto view team KENNEDY as editor\nmember_1@genealogy.test\npassword\tto view team BRITISH ROYALS as normal member\nmember_4@genealogy.test\npassword\tto view team KENNEDY as normal member\ndeveloper@genealogy.test\npassword\tto view options reserved for the developer, like the user management and access to persons in all teams\nGithub Repository\n\nhttps://github.com/MGeurts/genealogy\n\nGet connected with us on social networks:\nUSEFUL LINKS\n\nAbout\n\nHelp\n\nPassword Generator\n\nIMPRESSUM\n\nTerms of s",
+ "attempts": 2,
+ "usage": {
+  "input": 91524,
+  "output": 5195,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.235
+ }
+}

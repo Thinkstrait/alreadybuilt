@@ -1,0 +1,72 @@
+schema_version: 1
+id: getshlink--shlink
+name: Shlink
+description: Self-hosted URL shortener with a REST API and CLI, for short links on your own domain.
+category: url-shortener
+keywords: [short links, link shortener, link tracking, click stats, branded links, marketing]
+stack: [php, mezzio, doctrine]
+app_type: api
+features:
+  - text: Create, edit, list and delete short links, with custom slugs
+    evidence: [config/autoload/routes.config.php]
+  - text: Link validity by date range and visit limit
+    evidence: [module/Core/src/ShortUrl/ShortUrlResolver.php]
+  - text: Conditional redirect rules per link
+    evidence: [module/Core/src/RedirectRule/ShortUrlRedirectionResolver.php]
+  - text: Visit tracking with IP anonymization
+    evidence: [module/Core/src/Visit/VisitsTracker.php]
+  - text: Tags and multiple short domains
+    evidence: [module/Core/src/Tag/TagService.php, module/Core/src/Domain/DomainService.php]
+  - text: API key management from the command line
+    evidence: [module/CLI/config/cli.config.php]
+  - text: Import of links from other sources
+    evidence: [module/Core/src/Importer/ImportedLinksProcessor.php]
+  - text: Publishes events to Mercure, RabbitMQ or Redis; visits to Matomo
+    evidence: [module/Core/config/event_dispatcher.config.php]
+not_included: [Web dashboard, User accounts and login, QR codes, Webhooks]
+good_for: Short links on your own domain, driven by API or scripts
+not_for: Users who need a built-in web interface
+data_model: [ShortUrl, Visit, Domain, Tag, ShortUrlRedirectRule, ApiKey]
+auth: [api-key]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 668, loc: 40028, tokens: 620392}
+requires: [php 8.5, composer, php extensions in composer.json, apt git libgmp-dev libicu-dev libpng-dev, apt libpq-dev libzip-dev unzip]
+setup: [composer install --no-interaction, SHELL_VERBOSITY=3 php vendor/bin/shlink-installer init --no-interaction --skip-download-geolite]
+build: null
+run: php -S 0.0.0.0:8080 -t public
+test: null
+port: 8080
+open: /rest/health
+env_required: [DEFAULT_DOMAIN, IS_HTTPS_ENABLED, DB_DRIVER, DB_HOST, DB_NAME, DB_USER, DB_PASSWORD]
+config_files: []
+structure:
+  - {path: module/Core/src, role: 'Shortening, redirects, visits, tags and domains'}
+  - {path: module/Rest, role: 'REST API, authentication and API keys'}
+  - {path: module/CLI, role: Command-line commands}
+  - {path: config/autoload, role: 'Routes, middleware, database and service settings'}
+  - {path: module/Core/config/entities-mappings, role: Database table mappings}
+  - {path: module/Core/migrations, role: Database migrations}
+  - {path: docs/swagger/swagger.json, role: REST API specification}
+customize:
+  - {what: Not-found page text and look, where: module/Core/templates/404.html}
+  - {what: Invalid short link page, where: module/Core/templates/invalid-short-code.html}
+  - {what: Environment settings and their defaults, where: module/Core/src/Config/EnvVars.php}
+  - {what: Default code length and redirect constants, where: config/constants.php}
+  - {what: HTTP routes, where: config/autoload/routes.config.php}
+  - {what: API authentication, where: module/Rest/src/Middleware/AuthenticationMiddleware.php}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', GeoLite2 location needs a MaxMind license key]
+source: https://github.com/getshlink/shlink
+commit: "010f4595f4eaaab8a0fa387edb812eea989b00da"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "881c10771416c0123a19edcadf8968a61e2fba7f1eb3c70c0886ec7a2102db35"}
+copyright: Copyright (c) 2016-2026 Alejandro Celaya
+stars: 5510
+last_upstream_commit: "2026-12-20"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

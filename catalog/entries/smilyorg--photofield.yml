@@ -1,0 +1,82 @@
+schema_version: 1
+id: smilyorg--photofield
+name: Photofield
+description: Self-hosted gallery for people who keep photos and videos in folders, shown in zoomable layouts.
+category: media-library
+keywords: [photo gallery, albums, timeline, photo map, nas]
+stack: [go, vuejs, sqlite]
+app_type: web
+features:
+  - text: Folders on disk become photo collections
+    evidence: [internal/collection/collection.go]
+  - text: Album, timeline, wall, flex and map layouts
+    evidence: [internal/layout/timeline.go]
+  - text: Zoomable views from server-rendered tiles
+    evidence: [internal/render/scene.go]
+  - text: Search by date, filename or tag
+    evidence: [internal/search/expression.go]
+  - text: Semantic search through an AI server
+    evidence: [internal/ai/client.go]
+  - text: Optional tags and favorites
+    evidence: [internal/tag/tag.go]
+  - text: Face crops view and face search (alpha)
+    evidence: [internal/layout/faces.go]
+  - text: Offline place names from GPS data
+    evidence: [internal/geo/geo.go]
+  - text: Read-only MCP endpoint for AI agents
+    evidence: [internal/mcp/mcp.go]
+  - text: Video playback
+    evidence: [ui/src/components/VideoPlayer.vue]
+not_included: [User accounts and login, Photo upload, Deleting or editing photos, Public share links]
+good_for: Browsing large photo folders on a home server or NAS
+not_for: Multi-user or public hosting, or uploading and editing photos
+data_model: [infos, dirs, clip_emb, tag, face]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 252, loc: 36891, tokens: 394418}
+requires: [go 1.27, node 22, apt ffmpeg libimage-exiftool-perl, apt libjpeg-turbo-progs]
+setup: [go mod download, npm ci --prefix ui]
+build: npm run build --prefix ui && go build -tags embedui -o photofield .
+run: "./photofield"
+test: go test ./...
+port: 8080
+open: /
+env_required: [PHOTOFIELD_API_PREFIX]
+config_files:
+  - {path: data/configuration.yaml, purpose: Creates the data directory the server expects and defines one collection using the sample images in the repository.}
+structure:
+  - {path: main.go, role: 'Server entry point, API handlers and tile serving'}
+  - {path: config.go, role: Loads configuration and expands collections}
+  - {path: api.yaml, role: OpenAPI description of the HTTP API}
+  - {path: internal/image, role: 'Indexing, metadata, database and search queries'}
+  - {path: internal/layout, role: Layout algorithms}
+  - {path: internal/render, role: Scene and tile drawing}
+  - {path: internal/io, role: Image and thumbnail sources}
+  - {path: internal/mcp, role: MCP server for agents}
+  - {path: db/migrations, role: Database schema}
+  - {path: ui/src, role: Vue web interface}
+  - {path: e2e, role: Playwright browser tests}
+customize:
+  - {what: 'Default settings, file types and thumbnail sources', where: defaults.yaml}
+  - {what: Installed app name and icons list, where: ui/public/manifest.webmanifest}
+  - {what: Main app shell and toolbar, where: ui/src/App.vue}
+  - {what: Collection page and empty-state texts, where: ui/src/components/CollectionView.vue}
+  - {what: Page routes, where: ui/src/router/index.js}
+  - {what: Search query syntax, where: internal/search}
+  - {what: Database schema changes, where: db/migrations}
+known_issues: ['No sign-in: visitors can view photos and start scans', /debug exposes the Go profiler, AI search and face detection need a photofield-ai server, Built UI run from the repo root needs PHOTOFIELD_API_PREFIX=/api, Place names need the embedgeo build tag or a GeoPackage]
+source: https://github.com/SmilyOrg/photofield
+commit: d99b15726f1b1f49f181cd8f41253c800d0575db
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "56816d3e992ab0a4b70631fa2d47b1aa833898a63b49973cb14c1fafcdcb1839"}
+copyright: Copyright (c) 2020-2026 Miha Lunar
+stars: 633
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

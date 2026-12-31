@@ -1,0 +1,78 @@
+schema_version: 1
+id: hyeonsangjeon--youtube-dl-nas
+name: youtube-dl-nas
+description: Download queue and library that saves online video, audio and subtitles to a home NAS.
+category: media-library
+keywords: [video downloader, youtube, nas, save videos, mp3, subtitles]
+stack: [python, bottle, yt-dlp, javascript, nginx]
+app_type: web
+features:
+  - text: Queues video, audio or subtitle downloads from a URL
+    evidence: [youtube-dl-server.py]
+  - text: Submits up to 20 pasted links
+    evidence: [static/logical_js/link-list.js]
+  - text: Previews saved video and audio in the browser
+    evidence: [static/logical_js/media-ui.js]
+  - text: Searches saved subtitle text by phrase
+    evidence: [library_search.py]
+  - text: Compares a subtitle file with a reference transcript
+    evidence: [youtube-dl-server.py]
+  - text: Groups links and saved files into named collections
+    evidence: [collections_backend.py, static/template/collections.tpl]
+  - text: MCP server for AI clients
+    evidence: [mcp_server.py]
+  - text: Optional sign-in limit to registered browsers
+    evidence: [trusted_devices.py]
+  - text: Webhook notifications
+    evidence: [webhooks.py]
+not_included: [Multiple user accounts or roles, Scheduled channel subscriptions, Speech-to-text transcription, Keyword search of video sites]
+good_for: One person or household saving online media to their own NAS or Docker host.
+not_for: Multi-user services or a public download site.
+data_model: [download_history, queue, collections]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, ko-KR, zh-CN, pl-PL]
+size: {files: 95, loc: 32284, tokens: 522339}
+requires: [python 3.12, node 22, apt ffmpeg nginx]
+setup: [pip install -r requirements-dev.txt, mkdir -p downloads/.incomplete metadata]
+build: null
+run: python youtube-dl-server.py
+test: null
+port: 8080
+open: /
+env_required: [MY_ID, MY_PW, TERMS_ACCEPTED, DOWNLOAD_DIR, STATE_DIR, YTDLP_AUTO_UPDATE, NLPTUTTI_AUTO_UPDATE]
+config_files: []
+structure:
+  - {path: youtube-dl-server.py, role: 'Web server, routes, download queue and worker'}
+  - {path: collections_backend.py, role: 'Collections, preview plans, batches and media files'}
+  - {path: queue_runtime.py, role: Interface between the server and collections code}
+  - {path: library_search.py, role: Subtitle search and media matching}
+  - {path: mcp_server.py, role: MCP service that calls the web API}
+  - {path: trusted_devices.py, role: Registered browser sign-in}
+  - {path: runtime.py, role: 'Starts and supervises the web, MCP, nginx and updater processes'}
+  - {path: static/template, role: HTML page templates}
+  - {path: static/logical_js, role: Browser scripts}
+  - {path: static/i18n, role: Interface translations}
+  - {path: tests, role: Test suite}
+customize:
+  - {what: 'Login ID and password, set in a copy of this example', where: ".env.example"}
+  - {what: Interface texts and translations, where: static/i18n}
+  - {what: Main page layout, where: static/template/index.tpl}
+  - {what: Sign-in page, where: static/template/login.tpl}
+  - {what: Installed app name and icons, where: static/pwa/manifest.webmanifest}
+  - {what: Accepted yt-dlp options and filename template fields, where: download_options.py}
+known_issues: ['runtime.py fills {{...}} placeholders in Auth.json from environment variables and saves them in plain text.', By default yt-dlp and nlptutti are updated from the internet at run time., README.md is under CC-BY-3.0; the DM Sans and Fraunces fonts are under OFL.]
+source: https://github.com/hyeonsangjeon/youtube-dl-nas
+commit: c0056e378ab3e81be8a8c21e235cc966aa5f9062
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "78c073cd3c61f3649522a0fb29a1f841afba32e4f5615d4ac77d14a79bd7f7a6"}
+copyright: Copyright (c) 2015 Kevin Brey
+stars: 207
+last_upstream_commit: "2026-12-27"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,76 @@
+schema_version: 1
+id: mgeurts--genealogy
+name: Genealogy
+description: Records family members and their relationships as family trees shared in teams.
+category: crm
+keywords: [family tree, genealogy, ancestry, ancestors, descendants, relatives, family history, gedcom]
+stack: [php, laravel, livewire, mysql, tailwindcss]
+app_type: web
+features:
+  - text: Records of people and their partnerships
+    evidence: [app/Models/Person.php, app/Models/Couple.php]
+  - text: Ancestor and descendant trees
+    evidence: [app/Queries/MySqlAncestorsQuery.php]
+  - text: GEDCOM import and export
+    evidence: [app/Gedcom/Import/Import.php, app/Gedcom/Export/Export.php]
+  - text: Timeline of life events
+    evidence: [app/Models/PersonEvent.php]
+  - text: Photo and document uploads per person
+    evidence: [app/PersonPhotos.php, resources/views/components/livewire/people/edit/⚡files/files.php]
+  - text: Team-separated trees with member roles
+    evidence: [app/Providers/JetstreamServiceProvider.php]
+  - text: Name search and birthday list
+    evidence: [app/Http/Controllers/Back/PeopleController.php]
+  - text: Change log for people and couples
+    evidence: [app/Models/Person.php]
+not_included: [DNA data, PDF reports, Source citations, Merging duplicate persons, Public tree pages without login]
+good_for: Families or researchers keeping private family trees with several editors.
+not_for: DNA matching or searching historical records.
+data_model: [Person, Couple, PersonEvent, PersonMetadata, Team, User]
+auth: [email-password]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en, de, es, fr, hi, id, nl, pt, tr, vi, zh-CN]
+size: {files: 605, loc: 46196, tokens: 873197}
+requires: [php 8.4, composer, php extensions in composer.json, node 22]
+setup: [cp .env.example .env, composer install --no-interaction, 'php artisan key:generate', php artisan migrate --seed --force, 'php artisan storage:link', npm ci]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /
+env_required: [DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD, APP_URL, SESSION_SECURE_COOKIE, CACHE_STORE]
+config_files: []
+structure:
+  - {path: app/Models, role: 'People, couples, events, teams and users'}
+  - {path: app/Gedcom, role: GEDCOM import and export}
+  - {path: app/Queries, role: Recursive tree queries per database}
+  - {path: resources/views/components/livewire, role: Interactive pages and forms}
+  - {path: resources/views/back, role: People and developer page views}
+  - {path: routes/web.php, role: Page routes}
+  - {path: app/Providers, role: 'Roles, sign-in setup and app boot'}
+  - {path: database, role: 'Migrations, factories and seeders'}
+  - {path: lang, role: Translations}
+customize:
+  - {what: Roles and permissions, where: app/Providers/JetstreamServiceProvider.php}
+  - {what: Registration and two-factor sign-in, where: config/fortify.php}
+  - {what: Upload file types and backup times, where: config/app.php}
+  - {what: Life event types, where: app/Models/PersonEvent.php}
+  - {what: 'Home, help and other page texts', where: resources/markdown}
+  - {what: 'Database and mail settings, copied to .env', where: ".env.example"}
+  - {what: Footer links, where: resources/views/layouts/partials/footer.blade.php}
+  - {what: Data loaded when seeding, where: database/seeders/DatabaseSeeder.php}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', 'Seeding adds demo accounts with password ''password'', one a developer; the home page lists them.', Email verification is not enforced.]
+source: https://github.com/MGeurts/genealogy
+commit: bb35f78fac34feced3d9bd945e9cb950439b4492
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0388007ef41f386d95d98b096c31d1097701d75166a22ee64aefc4da732711b2"}
+copyright: 'Copyright (c) : 2024 Kreaweb.be'
+stars: 382
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
