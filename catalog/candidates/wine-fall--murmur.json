@@ -1,0 +1,106 @@
+{
+ "category": "music-player",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "wine-fall--murmur",
+  "backing_services": [],
+  "size": {
+   "files": 230,
+   "loc": 61260,
+   "tokens": 1112819
+  },
+  "requires": [
+   "node 24",
+   "apt libasound2"
+  ],
+  "setup": [
+   "cp asoundrc.null ~/.asoundrc",
+   "corepack enable --install-directory ~/.local/bin 2>/dev/null || npm config get prefix",
+   "npx --yes pnpm@10 install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "node src/main.ts --brain stub --voice stub --no-music --no-bed --plain",
+  "test": "npx --yes pnpm@10 test",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "asoundrc.null",
+    "purpose": "Points ALSA's default device at a silent sink on machines without a sound card, as the project's CI does."
+   }
+  ],
+  "source": "https://github.com/wine-fall/murmur",
+  "commit": "22d1df724748eefa380d3853d1240e226ff91952",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f706568134603d693f30fb28470760acce22498cb62368ea72512413ae3f9912"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 wine-fall",
+  "stars": 5,
+  "last_upstream_commit": "2026-12-14",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 4,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/pnpm GHSA-jg5c-8mvg-5wph, npm/proxy-addr GHSA-jqcg-44mw-7w3h, npm/shell-quote GHSA-pqg4-j6r4-53mv"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete terminal radio app with a documented offline mode (stub brain and voice) that needs no account, and a null ALSA device replaces the sound card.",
+  "category": "music-player",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "node:24-bookworm",
+  "packages": [
+   "libasound2"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "asoundrc.null",
+    "content": "pcm.!default { type null }\nctl.!default { type null }\n",
+    "purpose": "Points ALSA's default device at a silent sink on machines without a sound card, as the project's CI does."
+   }
+  ],
+  "setup": [
+   "cp asoundrc.null ~/.asoundrc",
+   "corepack enable --install-directory ~/.local/bin 2>/dev/null || npm config get prefix",
+   "npx --yes pnpm@10 install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "node src/main.ts --brain stub --voice stub --no-music --no-bed --plain",
+  "test": "npx --yes pnpm@10 test",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "┌─ murmur ─────────────────────────────────────────────────────\n\n│ brain: stub   voice: stub   v0.3.5\n\n│ persona: murmur\n\n│ it speaks on its own. Type to talk back; /quit or Ctrl-C to stop.\n\n└──────────────────────────────────────────────────────────────\n\n·  /sources · your NetEase or Spotify likes make better picks\n\n\n\n🎙  It's late, and it's just you and me on the air tonight. Let's talk about nothing in particular.\n\n\n\n🎙  A thought drifted past just now -- the older we get, the more we swallow the things we meant to say.\n\n\n\n🎙  I'm half in the mood to drop a song here, but music's still a little ways off. Voice will keep you company for now.\n\n\n\n🎙  Nothing's stirring outside. This kind of quiet is actually nice -- like the world set you down gently.\n\n\n\n🎙  I keep thinking company is really just this: a voice that stays, that does not rush you or ask anything of you.\n\n\n\n🎙  It's late, and it's just you and me on the air tonight. Let's talk about nothing in particular.\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 17694,
+  "output": 1630,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05169
+ }
+}

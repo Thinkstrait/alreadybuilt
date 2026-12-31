@@ -1,0 +1,117 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mostafa-wahied--portracker",
+  "backing_services": [],
+  "size": {
+   "files": 205,
+   "loc": 35624,
+   "tokens": 542569
+  },
+  "requires": [
+   "node 22",
+   "apt iproute2 iputils-ping procps"
+  ],
+  "setup": [
+   "npm ci",
+   "npm ci --prefix backend",
+   "npm ci --prefix frontend"
+  ],
+  "build": "npm --prefix frontend run build && cp -r frontend/dist/. backend/public",
+  "run": "node backend/index.js",
+  "test": "npm test -- --runInBand",
+  "port": 4999,
+  "open": "/",
+  "env_required": [
+   "DATABASE_PATH",
+   "PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/mostafa-wahied/portracker",
+  "commit": "d356529f4c6cb80ca79ee9f8b43a37e2bf3a83ef",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "65b7065d29bfc3651c0f627ac09f71b2f98a8a4db5410fb7612e6ea5a713cccc"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 mwahied",
+  "stars": 2551,
+  "last_upstream_commit": "2026-12-26",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted port monitoring dashboard with an embedded SQLite database, and Docker and TrueNAS access are only needed for some features.",
+  "category": "uptime-monitoring",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [
+   "iproute2",
+   "iputils-ping",
+   "procps"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DATABASE_PATH",
+    "value": "portracker.db"
+   },
+   {
+    "name": "PORT",
+    "value": "4999"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npm ci --prefix backend",
+   "npm ci --prefix frontend"
+  ],
+  "build": "npm --prefix frontend run build && cp -r frontend/dist/. backend/public",
+  "run": "node backend/index.js",
+  "test": "npm test -- --runInBand",
+  "example": null,
+  "port": 4999,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4999",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4999/?server=local",
+  "title": "portracker",
+  "elements": 73
+ },
+ "page_text": "portracker\nCtrl+K\nDocker\nSystem\nDashboard\n\nServer Overview\n\nSERVERS (1)\nLocal Server\n\nlocalhost:4999\n\nNaN undefined\nN/A\n3 ports\n3 Services\n\nUpdated just now\n\nOrder: Custom\nAdd Server\n\nHeads up — sidebar has knobs.\n\nDrag the edge to resize. Ctrl+B folds it away. Ctrl+K jumps into search.\n\nStop reminding me\nGot it\nNot now\nLocal Server\nOnline\n\nlocalhost:4999\n\nSystem Information\nHostname\nbe3797c21a3e\nCPU Model\nAMD EPYC 9V74 80-Core Processor\nMemory\nTotal: NaN undefined\nUptime\nN/A\nServices\n(0)\nGenerate port\nInternal: Off\nSort By: \nDefault\nNo services detected or all ports are hidden.",
+ "attempts": 1,
+ "usage": {
+  "input": 24338,
+  "output": 1090,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05958
+ }
+}

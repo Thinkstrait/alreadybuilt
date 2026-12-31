@@ -1,0 +1,117 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "alerta--alerta",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 216,
+   "loc": 32508,
+   "tokens": 572421
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt -r requirements-dev.txt",
+   ".venv/bin/pip install -e '.[postgres,mcp]'"
+  ],
+  "build": null,
+  "run": ".venv/bin/alertad run --host 0.0.0.0 --port 8080",
+  "test": ".venv/bin/pytest tests/*.py",
+  "port": 8080,
+  "open": "/alerts",
+  "env_required": [
+   "DATABASE_URL",
+   "DATABASE_NAME",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/alerta/alerta",
+  "commit": "7ff606266354c91f548b2ee8d231f0c7598cc4da",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "ceefe101070e1e46d65c7e15805ec7993b96c917cbcf858fa45b314ef954dab4"
+   }
+  ],
+  "copyright": "Copyright 2012-2019 Nick Satterly",
+  "stars": 2539,
+  "last_upstream_commit": "2026-12-28",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Alerta is a complete alert monitoring API server that only needs PostgreSQL or MongoDB, and PostgreSQL is available.",
+  "category": "uptime-monitoring",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "DATABASE_NAME",
+    "value": "app"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt -r requirements-dev.txt",
+   ".venv/bin/pip install -e '.[postgres,mcp]'"
+  ],
+  "build": null,
+  "run": ".venv/bin/alertad run --host 0.0.0.0 --port 8080",
+  "test": ".venv/bin/pytest tests/*.py",
+  "example": null,
+  "port": 8080,
+  "open": "/alerts",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"alerts\": [], \"autoRefresh\": true, \"lastTime\": \"2026-12-31T18:23:29.456Z\", \"message\": \"not found\", \"more\": false, \"page\": 1, \"pageSize\": 50, \"pages\": 0, \"severityCounts\": {}, \"status\": \"ok\", \"statusCounts\": {}, \"total\": 0}",
+ "attempts": 2,
+ "usage": {
+  "input": 45584,
+  "output": 2856,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11973
+ }
+}

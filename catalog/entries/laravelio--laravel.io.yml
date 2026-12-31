@@ -1,0 +1,77 @@
+schema_version: 1
+id: laravelio--laravel.io
+name: Laravel.io
+description: Question forum and reviewed articles for Laravel and PHP developers.
+category: forum
+keywords: [forum, community, q&a, articles, tech blog]
+stack: [php, laravel, livewire, filament, mysql]
+app_type: web
+features:
+  - text: Forum threads with tags, replies and solutions
+    evidence: [app/Http/Controllers/Forum/ThreadsController.php]
+  - text: Articles submitted for approval, with pinning
+    evidence: [app/Http/Controllers/Admin/ArticlesController.php]
+  - text: Reply notifications
+    evidence: [app/Listeners/SendNewReplyNotification.php]
+  - text: GitHub sign-in
+    evidence: [app/Http/Controllers/Auth/GitHubController.php]
+  - text: AI screening of spam and articles
+    evidence: [app/Services/ModerateForumContent.php, app/Services/ReviewArticle.php]
+  - text: Admin panel with statistics
+    evidence: [app/Providers/Filament/AdminPanelProvider.php]
+  - text: Article API with tokens
+    evidence: [routes/api.php]
+  - text: Posts articles to Bluesky and X
+    evidence: [app/Console/Commands/PostArticleToSocialMedia.php]
+not_included: [Comments on articles, Private messages, Two-factor login, Tag management in admin]
+good_for: Developer communities wanting a forum and curated articles
+not_for: Those wanting an unbranded forum
+data_model: [User, Thread, Reply, Article, Tag, Like, Subscription]
+auth: [email-password, oauth, api-key]
+external_services: ['GitHub OAuth app, needed to register']
+backing_services: [mysql, smtp]
+ui_languages: [en]
+size: {files: 487, loc: 21718, tokens: 330939}
+requires: [php 8.5, composer, php extensions in composer.json, node 24, apt default-mysql-client git unzip]
+setup: [cp .env.example .env, composer install --no-interaction, 'php artisan key:generate', php artisan migrate --seed --force, npm ci]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /
+env_required: [DB_CONNECTION, DB_COLLATION, DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD, MAIL_PORT, SCOUT_DRIVER, VITE_ALGOLIA_APP_ID, VITE_ALGOLIA_SECRET]
+config_files: []
+structure:
+  - {path: routes/web.php, role: Page and form routes}
+  - {path: app/Models, role: 'Users, threads, replies, articles, tags'}
+  - {path: app/Http/Controllers, role: Request handlers}
+  - {path: app/Jobs, role: Actions such as creating and updating posts}
+  - {path: app/Livewire, role: 'Editor, likes, notifications, image picker'}
+  - {path: app/Filament, role: Admin resources and dashboard widgets}
+  - {path: app/Policies, role: Permission rules}
+  - {path: app/Services, role: AI moderation}
+  - {path: resources/views, role: Blade pages and emails}
+  - {path: database, role: 'Schema dump, migrations and seeders'}
+customize:
+  - {what: Navigation and header, where: resources/views/layouts/_nav.blade.php}
+  - {what: Home page text, where: resources/views/home.blade.php}
+  - {what: Sponsor logos, where: resources/views/layouts/_sponsors.blade.php}
+  - {what: Community rules, where: resources/views/rules.blade.php}
+  - {what: Forum and article tags, where: database/seeders/TagSeeder.php}
+  - {what: Spam filter instructions, where: app/Services/ModerateForumContent.php}
+  - {what: Article review criteria, where: app/Services/ReviewArticle.php}
+  - {what: 'Service keys, set in a .env copy of this file', where: ".env.example"}
+known_issues: ['The commands were tested with mysql and smtp at 127.0.0.1, mysql with users app and root, password app. Use your own values.', X posting accepts only the @laravelio account, 'AI review is tuned to Laravel/PHP, can auto-decline articles', 'Seeding adds user ''testing'', password ''password''']
+source: https://github.com/laravelio/laravel.io
+commit: "5d0181aa92380db0d16c90c01a76ffccf5699881"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "8d204e1298b82927f9a397b941df0fa53826fb14d876c7d2cd99965cbe3735b6"}
+copyright: Copyright (c) Dries Vints
+stars: 2492
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

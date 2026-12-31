@@ -1,0 +1,86 @@
+{
+ "category": "chat",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "lucinate-ai--lucinate",
+  "backing_services": [],
+  "size": {
+   "files": 242,
+   "loc": 71659,
+   "tokens": 939298
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o lucinate .",
+  "run": "./lucinate",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/lucinate-ai/lucinate",
+  "commit": "5d8a06d1106ac044c84ccdee99099cc27e1e138b",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ebc425f4f9e654c7bc3333d6e0fd9a54ffd91048930325a344febf3ab86b9511"
+   }
+  ],
+  "copyright": "Copyright 2026 Pete Cornish",
+  "stars": 14,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete terminal chat client that starts on a connections picker without any backend or account; only chatting needs a server.",
+  "category": "chat",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o lucinate .",
+  "run": "./lucinate",
+  "test": "go test ./...",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "[>4m[>4;2m[>3u\n  Connections  \n\n\n  No connections yet.\n\n  Press n to add one.\n\n\n  n: new · s: settings · q: quit[>4m[<1u\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 20959,
+  "output": 775,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04967
+ }
+}

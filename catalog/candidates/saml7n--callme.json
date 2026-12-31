@@ -1,0 +1,116 @@
+{
+ "category": "chatbot-rag",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "saml7n--callme",
+  "backing_services": [],
+  "size": {
+   "files": 123,
+   "loc": 22338,
+   "tokens": 346887
+  },
+  "requires": [
+   "python 3.14",
+   "node 22"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "cd server && python -m uv sync",
+   "cd web && npm ci"
+  ],
+  "build": null,
+  "run": "(cd server && .venv/bin/uvicorn app.main:app --port 3000) & cd web && npm run dev -- --host 0.0.0.0",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "CALLME_API_KEY",
+   "SEED_DEMO"
+  ],
+  "config_files": [],
+  "source": "https://github.com/saml7n/callme",
+  "commit": "1cfb34069a542972c078a30e6f15664e4aa78d6b",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "121d4be4f5e1e1aa9b01c90b4869e3f781b58668849cbdce1da7261d2b61187c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Sam Leighton",
+  "stars": 0,
+  "last_upstream_commit": "2026-05-16",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 5,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: PyPI/aiohttp GHSA-63hf-3vf5-4wqf, PyPI/anyio GHSA-82r6-8w77-94w6, PyPI/certifi GHSA-6q48-6c7w-9gw2, PyPI/cryptography GHSA-p423-j2cm-9vmq"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete AI phone receptionist with a web dashboard that starts without the external service accounts, which are only needed for real calls.",
+  "category": "chatbot-rag",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.14-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "CALLME_API_KEY",
+    "value": "test-admin-password"
+   },
+   {
+    "name": "SEED_DEMO",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install --user uv",
+   "cd server && python -m uv sync",
+   "cd web && npm ci"
+  ],
+  "build": null,
+  "run": "(cd server && .venv/bin/uvicorn app.main:app --port 3000) & cd web && npm run dev -- --host 0.0.0.0",
+  "test": "cd server && .venv/bin/python -m pytest -q",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/login",
+  "title": "Pronto",
+  "elements": 5
+ },
+ "page_text": "Pronto\n\nSign in to your account\n\nEmail\nPassword\nSign In\nUse API key instead\n\nDon't have an account? Sign up",
+ "attempts": 1,
+ "usage": {
+  "input": 13920,
+  "output": 1410,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04194
+ }
+}

@@ -1,0 +1,76 @@
+schema_version: 1
+id: brandawg93--peanut
+name: PeaNUT
+description: Dashboard to monitor and control UPS devices on Network UPS Tools (NUT) servers.
+category: analytics-dashboard
+keywords: [ups, battery backup, power monitoring, power outage, homelab]
+stack: [typescript, nextjs, react, nodejs, tailwindcss]
+app_type: web
+features:
+  - text: Shows status and readings of UPS devices from several NUT servers
+    evidence: [src/server/devices.ts]
+  - text: Device page with key readings, charts, variables, outlets and clients
+    evidence: [src/client/components/device-wrapper.tsx]
+  - text: Runs UPS commands and saves writable variables
+    evidence: [src/app/actions.ts]
+  - text: Settings to hide or reorder device page sections
+    evidence: [src/client/components/settings-wrapper.tsx]
+  - text: Writes readings to InfluxDB and can load them into charts
+    evidence: [src/server/scheduler.ts, src/server/influxdb.ts]
+  - text: REST API and Prometheus metrics
+    evidence: [src/app/api/v1/devices/route.ts, src/app/api/v1/metrics/route.ts]
+  - text: Browser terminal to a NUT server
+    evidence: [src/app/api/ws/route.ts]
+  - text: Single-user login with first-run setup page
+    evidence: [src/auth.ts, src/app/setup/actions.ts]
+not_included: [Alerts or notifications, Multiple users or roles, Automatic host shutdown on power loss, OAuth or SSO login, Built-in history database]
+good_for: Homelabs and small server rooms that already run a NUT server
+not_for: Setups without NUT, or needing built-in alerting
+data_model: [server, AuthUserInfo, SettingsType]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en, ar, de, es, fr, id, it, ja, ko, ro, ru]
+size: {files: 225, loc: 21213, tokens: 312597}
+requires: [node 24]
+setup: [pnpm install --frozen-lockfile]
+build: pnpm run build:local
+run: pnpm run start:local
+test: pnpm test
+port: 8080
+open: /
+env_required: [PORT, HOSTNAME, NEXT_TELEMETRY_DISABLED, NODE_USE_ENV_PROXY]
+config_files: []
+structure:
+  - {path: src/app, role: 'Pages, server actions and API routes'}
+  - {path: src/app/actions.ts, role: Server actions called by the UI}
+  - {path: src/app/api/v1, role: REST and Prometheus endpoints}
+  - {path: src/client/components, role: React interface components}
+  - {path: src/server, role: 'NUT client, settings, InfluxDB and scheduler'}
+  - {path: src/common, role: Shared constants and types}
+  - {path: src/auth.config.ts, role: Access rules for pages and API}
+  - {path: src/client/i18n/locales, role: Translation files}
+  - {path: config, role: NUT config and dummy devices for development}
+  - {path: helm/pea-nut, role: Helm chart for Kubernetes}
+customize:
+  - {what: Logo and app icon, where: src/app/icon.svg}
+  - {what: Colors and global styles, where: src/app/globals.css}
+  - {what: English interface texts, where: src/client/i18n/locales/en/translation.json}
+  - {what: Default settings and dashboard sections, where: src/server/settings.ts}
+  - {what: Top navigation bar, where: src/client/components/navbar.tsx}
+  - {what: NUT protocol commands, where: src/server/nut.ts}
+  - {what: Login check, where: src/auth.ts}
+known_issues: [REST API cannot resolve composite device IDs that use a server alias, API Basic auth fails for passwords with a colon or non-ASCII characters]
+source: https://github.com/Brandawg93/PeaNUT
+commit: "81f0b6a608544897f6e089f785f05a9fd1d918b4"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 1782
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

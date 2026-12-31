@@ -1,0 +1,74 @@
+schema_version: 1
+id: saml7n--callme
+name: CallMe (Pronto)
+description: AI phone receptionist that answers business calls and follows editable call flows.
+category: chatbot-rag
+keywords: [receptionist, phone answering, voice bot, call center, clinic, booking]
+stack: [python, fastapi, react, typescript, sqlite]
+app_type: web
+features:
+  - text: Answers Twilio calls with a spoken AI conversation
+    evidence: [server/app/pipeline.py]
+  - text: Visual builder for call flow graphs
+    evidence: [web/src/pages/WorkflowBuilder.tsx]
+  - text: Publishes a workflow to a phone number
+    evidence: [server/app/api/workflows.py]
+  - text: Call history with logged events
+    evidence: [server/app/api/calls.py]
+  - text: Live call view with transfer to a human
+    evidence: [server/app/api/live.py]
+  - text: Google Calendar and webhook actions
+    evidence: [server/app/workflow/engine.py]
+  - text: Stores service API keys encrypted per user
+    evidence: [server/app/api/settings.py]
+not_included: [Outbound calls, Call audio recording, SMS or email messages, Password reset, Billing or payments, Request rate limiting]
+good_for: Small businesses or clinics wanting an AI phone receptionist with editable call flows
+not_for: Offline use, text chat bots or answering from uploaded documents
+data_model: [User, Workflow, PhoneNumber, Integration, Call, CallEvent, Setting]
+auth: [email-password, api-key]
+external_services: [Twilio, Deepgram, ElevenLabs, OpenAI]
+backing_services: []
+ui_languages: [en]
+size: {files: 123, loc: 22338, tokens: 346887}
+requires: [python 3.14, node 22]
+setup: [pip install --user uv, cd server && python -m uv sync, cd web && npm ci]
+build: null
+run: (cd server && .venv/bin/uvicorn app.main:app --port 3000) & cd web && npm run dev -- --host 0.0.0.0
+test: null
+port: 5173
+open: /
+env_required: [CALLME_API_KEY, SEED_DEMO]
+config_files: []
+structure:
+  - {path: server/app/main.py, role: 'FastAPI entry point, routers and startup'}
+  - {path: server/app/api, role: REST and live WebSocket endpoints}
+  - {path: server/app/pipeline.py, role: 'Per-call speech, LLM and voice pipeline'}
+  - {path: server/app/workflow, role: Call flow schema and engine}
+  - {path: server/app/twilio, role: Incoming call webhook and audio stream}
+  - {path: server/app/integrations, role: Google Calendar and webhook clients}
+  - {path: server/app/db/models.py, role: Database tables}
+  - {path: web/src/pages, role: UI screens}
+  - {path: web/src/lib/api.ts, role: Frontend API client}
+customize:
+  - {what: Ready-made call flow templates, where: server/schemas/templates}
+  - {what: Flow used when no workflow is active, where: server/schemas/examples/reception_flow.json}
+  - {what: Language model calls, where: server/app/llm/openai.py}
+  - {what: Voice synthesis, where: server/app/tts/elevenlabs.py}
+  - {what: Speech recognition, where: server/app/stt/deepgram.py}
+  - {what: 'API keys and server settings, in a copy of the example', where: ".env.example"}
+  - {what: Demo data, where: server/app/seed.py}
+  - {what: Colors and global styles, where: web/src/index.css}
+known_issues: [/twilio/media-stream has no authentication, Live calls and transfer are not limited to the owning user, Calls to unmatched numbers can run another user's workflow, Sign-up is disabled unless CALLME_INVITE_CODE is set, Calls need a public URL that Twilio can reach, "4 packages have critical vulnerabilities"]
+source: https://github.com/saml7n/callme
+commit: "1cfb34069a542972c078a30e6f15664e4aa78d6b"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "121d4be4f5e1e1aa9b01c90b4869e3f781b58668849cbdce1da7261d2b61187c"}
+copyright: Copyright (c) 2026 Sam Leighton
+stars: 0
+last_upstream_commit: "2026-05-16"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 5, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

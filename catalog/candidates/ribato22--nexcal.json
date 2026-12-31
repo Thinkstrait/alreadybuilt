@@ -1,0 +1,133 @@
+{
+ "category": "appointment-queue",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ribato22--nexcal",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 355,
+   "loc": 43527,
+   "tokens": 935064
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npx prisma generate",
+   "npx prisma migrate deploy",
+   "npx prisma db seed"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm run test:calendar",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "AUTH_SECRET",
+   "AUTH_TRUST_HOST",
+   "NEXT_PUBLIC_APP_URL",
+   "SEED_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ribato22/nexcal",
+  "commit": "23233ada26ac2155d5fe624f2b449182c639a490",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3085b4547c1bb5f26e1c6a2e56fd476e0d4d25d4377bbcacd640f302ea581206"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 NexCal Contributors",
+  "stars": 13,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete clinic booking and payment web app that needs only PostgreSQL; Midtrans, Google Calendar and WhatsApp are optional.",
+  "category": "appointment-queue",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app?schema=public"
+   },
+   {
+    "name": "AUTH_SECRET",
+    "value": "test-secret-test-secret-test-secret-1234"
+   },
+   {
+    "name": "AUTH_TRUST_HOST",
+    "value": "true"
+   },
+   {
+    "name": "NEXT_PUBLIC_APP_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "SEED_PASSWORD",
+    "value": "test-password-123"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npx prisma generate",
+   "npx prisma migrate deploy",
+   "npx prisma db seed"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm run test:calendar",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "NexCal",
+  "elements": 7
+ },
+ "page_text": "NexCal\nKlinik Sehat Utama\nMasuk staf\nBuat janji temu.\n\nPilih praktisi, layanan, dan waktu kunjungan yang sesuai untuk Anda.\n\n1\nLayanan\n2\nJadwal\n3\nData diri\nPilih praktisi\nBS\nBidan Sari Dewi\nKlinik Sehat Utama\nDB\nDr. Budi Santoso\nKlinik Sehat Utama\nRingkasan reservasi\nPraktisi\nBelum dipilih\nLayanan\nBelum dipilih\nJadwal\nBelum dipilih",
+ "attempts": 1,
+ "usage": {
+  "input": 24962,
+  "output": 1281,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06273
+ }
+}

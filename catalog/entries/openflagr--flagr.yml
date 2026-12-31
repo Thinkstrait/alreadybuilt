@@ -1,0 +1,74 @@
+schema_version: 1
+id: openflagr--flagr
+name: Flagr
+description: Feature flag and A/B testing server with a web UI and REST API for developers.
+category: feature-flags
+keywords: [feature flags, feature toggle, a/b testing, rollout, remote config, kill switch]
+stack: [go, vuejs, typescript, sqlite, postgresql, mysql]
+app_type: web
+features:
+  - text: Create, delete and restore flags in a web UI
+    evidence: [browser/flagr-ui/src/components/Flags.vue, pkg/handler/crud.go]
+  - text: Variants with JSON attachments and percentage splits
+    evidence: [browser/flagr-ui/src/components/VariantsSection.vue]
+  - text: Segments with targeting constraints and rollout percentage
+    evidence: [pkg/entity/constraint.go, pkg/entity/distribution.go]
+  - text: REST evaluation, single or batch, from an in-memory cache
+    evidence: [pkg/handler/eval.go, pkg/handler/eval_cache.go]
+  - text: Flag change history
+    evidence: [pkg/entity/flag_snapshot.go]
+  - text: Webhooks on flag changes
+    evidence: [pkg/notification/webhook.go]
+  - text: Records results to Kafka, Kinesis, Pub/Sub or database counts
+    evidence: [pkg/handler/data_recorder.go]
+  - text: Read-only mode from a JSON file or URL
+    evidence: [pkg/handler/eval_cache_fetcher.go]
+  - text: Optional JWT or basic auth
+    evidence: [pkg/config/middleware.go]
+not_included: [User roles and permissions, A/B test statistics, Separate projects or environments]
+good_for: Teams self-hosting feature flags and A/B tests
+not_for: Teams needing experiment analysis
+data_model: [Flag, Segment, Constraint, Variant, Distribution, Tag, FlagSnapshot, HourlyEvent]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 195, loc: 32279, tokens: 406943}
+requires: [go 1.27, node 26]
+setup: [go mod download, cd browser/flagr-ui && npm install]
+build: make build flagr-ui-dist
+run: "./flagr"
+test: go test ./pkg/...
+port: 18000
+open: /
+env_required: [PORT]
+config_files: []
+structure:
+  - {path: pkg/handler, role: 'API handlers, evaluation and cache'}
+  - {path: pkg/entity, role: Database models and rollout logic}
+  - {path: pkg/config, role: Environment settings and middleware}
+  - {path: pkg/notification, role: Webhook delivery}
+  - {path: browser/flagr-ui/src, role: Vue web UI}
+  - {path: swagger, role: API definition}
+  - {path: swagger_gen, role: Generated server code}
+  - {path: cmd/flagr-server/main.go, role: Server entry point}
+customize:
+  - {what: Header name and links, where: browser/flagr-ui/src/App.vue}
+  - {what: UI theme colors, where: browser/flagr-ui/src/styles/element/index.scss}
+  - {what: Constraint operator hints in the UI, where: browser/flagr-ui/src/operators.json}
+  - {what: Rollout and bucketing rules, where: pkg/entity/distribution.go}
+  - {what: API endpoint definitions, where: swagger}
+known_issues: [Authentication is off by default, pprof endpoints are on by default]
+source: https://github.com/openflagr/flagr
+commit: df6ddc58b2cf2fff554627a9d3acf8e92f010ab3
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: bec9831aa6b0963d4e885138d86eb65adbfb4610abbf50ea1f2f470b50895b04}
+copyright: null
+stars: 2622
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

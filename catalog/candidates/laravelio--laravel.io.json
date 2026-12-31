@@ -1,0 +1,184 @@
+{
+ "category": "forum",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "laravelio--laravel.io",
+  "backing_services": [
+   "mysql",
+   "smtp"
+  ],
+  "size": {
+   "files": 487,
+   "loc": 21718,
+   "tokens": 330939
+  },
+  "requires": [
+   "php 8.5",
+   "composer",
+   "php extensions in composer.json",
+   "node 24",
+   "apt default-mysql-client git unzip"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install --no-interaction",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "DB_CONNECTION",
+   "DB_COLLATION",
+   "DB_HOST",
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "MAIL_PORT",
+   "SCOUT_DRIVER",
+   "VITE_ALGOLIA_APP_ID",
+   "VITE_ALGOLIA_SECRET"
+  ],
+  "config_files": [],
+  "source": "https://github.com/laravelio/laravel.io",
+  "commit": "5d0181aa92380db0d16c90c01a76ffccf5699881",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "8d204e1298b82927f9a397b941df0fa53826fb14d876c7d2cd99965cbe3735b6"
+   }
+  ],
+  "copyright": "Copyright (c) Dries Vints",
+  "stars": 2492,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.bunny.net, avatars.githubusercontent.com",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is the complete Laravel.io community portal, and it runs locally with MySQL while GitHub, Algolia and other accounts are only needed for optional features.",
+  "category": "forum",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.5-cli-bookworm",
+  "packages": [
+   "default-mysql-client",
+   "unzip",
+   "git"
+  ],
+  "php_extensions": [
+   "pdo_mysql",
+   "gd",
+   "zip",
+   "intl",
+   "pcntl",
+   "exif",
+   "bcmath"
+  ],
+  "node": "24",
+  "services": [
+   "mysql",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "DB_CONNECTION",
+    "value": "mysql"
+   },
+   {
+    "name": "DB_COLLATION",
+    "value": "utf8mb4_unicode_ci"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "MAIL_PORT",
+    "value": "1025"
+   },
+   {
+    "name": "SCOUT_DRIVER",
+    "value": "collection"
+   },
+   {
+    "name": "VITE_ALGOLIA_APP_ID",
+    "value": "test"
+   },
+   {
+    "name": "VITE_ALGOLIA_SECRET",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "composer install --no-interaction",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "vendor/bin/pest",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.bunny.net",
+   "avatars.githubusercontent.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Laravel.io - The Laravel Community Portal",
+  "elements": 294
+ },
+ "page_text": "Support the ongoing development of Laravel.io →\nForum\nArticles\nPastebin\nRegister\nLogin\nThe Laravel Community Portal\n\nThe Laravel portal for problem solving, knowledge sharing and community building. Join 302\n other artisans.\n\nJoin the community\n \nVisit the forum\nLatest articles\n\nHave a look a the latest shared articles by our community members\n\nDecember 31st 2026\nEnim est aut repellat perferendis ex porro ut cum.\n\nOfficiis quo qui esse commodi vel. Necessitatibus quo adipisci facere non. Dolores veniam nostrum vo...\n\nRead article\nDecember 31st 2026 Sponsored\nQui ut nihil aut impedit est earum sit.\n\nEt et aut voluptas sint animi asperiores ex temporibus. Numquam aut quaerat nisi corrupti. Est adipi...\n\nRead article\nDecember 31st 2026 Sponsored\nNulla excepturi aut recusandae nemo aspernatur cum nostrum.\n\nEsse velit cumque pariatur hic ratione iusto dolor veniam. Veritatis unde quia qui ullam ipsam inven...\n\nRead article\nDecember 31st 2026\nQui iste eos et sapiente autem.\n\nEst incidunt asp",
+ "attempts": 2,
+ "usage": {
+  "input": 38160,
+  "output": 4033,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11665
+ }
+}

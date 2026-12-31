@@ -1,0 +1,106 @@
+{
+ "category": "feature-flags",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "openflagr--flagr",
+  "backing_services": [],
+  "size": {
+   "files": 195,
+   "loc": 32279,
+   "tokens": 406943
+  },
+  "requires": [
+   "go 1.27",
+   "node 26"
+  ],
+  "setup": [
+   "go mod download",
+   "cd browser/flagr-ui && npm install"
+  ],
+  "build": "make build flagr-ui-dist",
+  "run": "./flagr",
+  "test": "go test ./pkg/...",
+  "port": 18000,
+  "open": "/",
+  "env_required": [
+   "PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/openflagr/flagr",
+  "commit": "df6ddc58b2cf2fff554627a9d3acf8e92f010ab3",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "bec9831aa6b0963d4e885138d86eb65adbfb4610abbf50ea1f2f470b50895b04"
+   }
+  ],
+  "copyright": null,
+  "stars": 2622,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Flagr is a complete feature flag server with a web UI that runs on embedded SQLite without external accounts.",
+  "category": "feature-flags",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "26",
+  "services": [],
+  "env": [
+   {
+    "name": "PORT",
+    "value": "18000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "cd browser/flagr-ui && npm install"
+  ],
+  "build": "make build flagr-ui-dist",
+  "run": "./flagr",
+  "test": "go test ./pkg/...",
+  "example": null,
+  "port": 18000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:18000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:18000/#/",
+  "title": "Flagr",
+  "elements": 11
+ },
+ "page_text": "Flagr\nv1.3.0\nAPI\nDocs\nCreate Flag\n\nNo flags yet\n\nCreate a flag to start targeting. Use a boolean flag for a ready-made on/off setup.\n\nCreate Flag\nDeleted Flags\nView deleted flags",
+ "attempts": 1,
+ "usage": {
+  "input": 28122,
+  "output": 1049,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06673
+ }
+}

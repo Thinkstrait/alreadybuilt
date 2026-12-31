@@ -1,0 +1,115 @@
+{
+ "category": "chat",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ariaprism--morrow",
+  "backing_services": [],
+  "size": {
+   "files": 97,
+   "loc": 39515,
+   "tokens": 887754
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "pip install -r requirements.txt",
+   "npm ci"
+  ],
+  "build": null,
+  "run": "python app.py",
+  "test": "python -m unittest discover -s tests -p \"test_*.py\"",
+  "port": 5151,
+  "open": "/",
+  "env_required": [
+   "AUTH_PASSWORD",
+   "SECRET_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ariaprism/Morrow",
+  "commit": "076a9532a6939f1076436cf897ec43aa5b5f7f75",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b09866e707830fedc83712fbc7d9703da0cc43e3fb21ab2a12e2a3e4be37b1f0"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Morrow contributors",
+  "stars": 38,
+  "last_upstream_commit": "2026-12-11",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Flask web app for chatting with an AI companion that starts with SQLite, and only chatting and some extras need external API keys.",
+  "category": "chat",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "AUTH_PASSWORD",
+    "value": "test-password-only"
+   },
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-only"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt",
+   "npm ci"
+  ],
+  "build": null,
+  "run": "python app.py",
+  "test": "python -m unittest discover -s tests -p \"test_*.py\"",
+  "example": null,
+  "port": 5151,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5151",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5151/",
+  "title": "Morrow",
+  "elements": 120
+ },
+ "page_text": "A LETTER TO YOURSELF\nmorrow\n\nA little room for today.\n\nCome in\nJUST FOR YOU\nWelcome home\ntogether\nrecently played\n还没有一起听过的歌\n还没有放唱片\n从上面选一首吧\n0:00\n当前队列\n⌄\nnotes\nour song\n正在翻歌词…\nWORDS LEFT WITH THIS SONG\n还没有写下什么\n模型提示词\n取消\n保存\n修改标题\n取消\n保存\n删除对话\n确定删掉「」吗？\n聊过的话也会一起没掉哦。\n取消\n删除\n删除待办\n要把这件事从清单里拿掉吗？\n删掉以后就找不回来啦。\n再留一会\n删除\n取消\n确定\n今天有什么不舒服？\n取消\n保存\n记录亲密时间\n碎碎念（可不写）\n取消\n添加\n周期设置\n经期周期\n从这次来潮到下次来潮\n−\n天\n＋\n经期长度\n通常会持续多少天\n−\n天\n＋\n取消\n保存\n留下一页\nlight\nthoughts\nanchor\n收好\n留一句话\n你的留言\n放进去\n这一页\n收藏\n修改\n删除\n整理对话历史\n正在看看小本本…\n目标摘要大小\n500\n1000\n2000\n3000\n保留最近消息\n0\n20\n30\n60\n附加说明（可选）\n取消\n开始整理\n✦\nA LITTLE VOICE, JUST FOR YOU\n0:00 / 0:00\nMorrow的行李\n最近一次摘要\n正在翻小本本…\n随身带走最近消息\n10\n20\n30\n60\n从这里开始\n正在看看…\n到这里为止\n正在看看…\n正在整理行李范围…\n整理好再走\n把中间的记录收进行李摘要\n轻装出发\n只带旧摘要和最近消息\n取消\n确认换窗\n导出对话\n导出范围\n当前对话\n尚未选择对话\n选择多个对话\n从历史记录中选择\n包含 think...\n包含图片和附件\n导出格式\nMarkdown\n取消\n导出\n确认恢复\n0\n个对话\n0\n条消息\n0\n条记忆\n0\n个附件\n恢复会替换当前的对话、记忆、设置和附件。开始前会自动保存当前服务器数据。\n取消\n恢复\n从 RikkaHub 导入\n0\n条消息\n0\n段思考\n0\n张图片\n1\n个新对话\nRikkaHub 没有逐条消息时间。导入后会统一使用文件里的导出时间，不会改动 Morrow 现有对话。\n取消\n导入\n完成\npreview0\n×\nhistoryWHERE WE'VE BEEN\n×\nmoments ALL O",
+ "attempts": 2,
+ "usage": {
+  "input": 27940,
+  "output": 1970,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07558
+ }
+}

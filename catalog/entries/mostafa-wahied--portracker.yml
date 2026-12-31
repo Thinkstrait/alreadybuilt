@@ -1,0 +1,74 @@
+schema_version: 1
+id: mostafa-wahied--portracker
+name: portracker
+description: Self-hosted dashboard that finds ports and containers running on your servers.
+category: uptime-monitoring
+keywords: [port scanner, open ports, homelab, server monitor, nas, port conflict]
+stack: [javascript, nodejs, react, express, sqlite]
+app_type: web
+features:
+  - text: Finds listening ports of processes on the host
+    evidence: [backend/collectors/system_collector.js]
+  - text: Lists published and internal Docker ports
+    evidence: [backend/collectors/docker_collector.js]
+  - text: Reads TrueNAS apps and VMs with an API key
+    evidence: [backend/collectors/truenas_collector.js]
+  - text: Adds peer servers, nested and reorderable
+    evidence: [backend/routes/servers.js]
+  - text: Checks health of Docker services
+    evidence: [backend/lib/health/service-health.js]
+  - text: Saves port notes and hidden ports
+    evidence: [backend/index.js]
+  - text: Optional admin login with setup token
+    evidence: [backend/routes/auth.js]
+  - text: Connects to an autoxpose server for URLs
+    evidence: [backend/routes/autoxpose.js]
+not_included: [Alerts by email or webhook, Uptime history or charts, Adding more user accounts, Single sign-on, Starting or stopping containers]
+good_for: Homelab and NAS owners tracking which ports are in use
+not_for: Uptime alerting or watching public websites
+data_model: [servers, notes, ignores, custom_service_names, users, component_overrides, user_settings]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 205, loc: 35624, tokens: 542569}
+requires: [node 22, apt iproute2 iputils-ping procps]
+setup: [npm ci, npm ci --prefix backend, npm ci --prefix frontend]
+build: npm --prefix frontend run build && cp -r frontend/dist/. backend/public
+run: node backend/index.js
+test: npm test -- --runInBand
+port: 4999
+open: /
+env_required: [DATABASE_PATH, PORT]
+config_files: []
+structure:
+  - {path: backend/index.js, role: Express server and main API routes}
+  - {path: backend/collectors, role: 'Port discovery for system, Docker and TrueNAS'}
+  - {path: backend/routes, role: 'Auth, server, service, settings and autoxpose routes'}
+  - {path: backend/lib, role: 'Health checks, Docker and TrueNAS clients, settings'}
+  - {path: backend/db.js, role: SQLite schema and migrations}
+  - {path: frontend/src/components, role: Interface components}
+  - {path: Dockerfile, role: Builds frontend and backend into one image}
+customize:
+  - {what: Logo shown in the interface, where: frontend/src/components/Logo.jsx}
+  - {what: Browser page title, where: frontend/index.html}
+  - {what: CSS theme color variables and global styles, where: frontend/src/index.css}
+  - {what: Container port mapping and commented environment variables, where: docker-compose.yml}
+  - {what: Names of well-known ports, where: backend/index.js}
+  - {what: Default user settings, where: backend/lib/settings-schema.js}
+  - {what: Rules for service health roles, where: backend/lib/health/classify.js}
+  - {what: Database tables, where: backend/db.js}
+known_issues: [Login is off unless ENABLE_AUTH=true, Test run without Docker showed memory as NaN and uptime as N/A, TrueNAS certificate is unchecked unless a fingerprint or CA file is set]
+source: https://github.com/mostafa-wahied/portracker
+commit: d356529f4c6cb80ca79ee9f8b43a37e2bf3a83ef
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "65b7065d29bfc3651c0f627ac09f71b2f98a8a4db5410fb7612e6ea5a713cccc"}
+copyright: Copyright (c) 2025 mwahied
+stars: 2551
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

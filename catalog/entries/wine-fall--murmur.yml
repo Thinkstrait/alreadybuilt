@@ -1,0 +1,81 @@
+schema_version: 1
+id: wine-fall--murmur
+name: murmur
+description: 'A terminal radio for one listener: an AI host talks, plays songs and answers typed messages aloud.'
+category: music-player
+keywords: [radio, ai dj, companion, talk show, music, virtual host]
+stack: [typescript, nodejs, claude-agent-sdk, bun]
+app_type: cli
+features:
+  - text: AI host talks on its own between songs
+    evidence: [src/director/director.ts]
+  - text: Typed chat can switch songs or change settings
+    evidence: [src/brain/steer-tools.ts]
+  - text: Streams songs through yt-dlp
+    evidence: [src/music/music.ts]
+  - text: Lowers music while the host speaks
+    evidence: [src/audio/engine.ts]
+  - text: Stores a memory of the listener
+    evidence: [src/memory/memory.ts]
+  - text: Reads music taste from opt-in linked accounts
+    evidence: [src/music/sources/taste.ts]
+  - text: Schedules themed programs
+    evidence: [src/programs/schedule.ts, src/programs/catalogue.ts]
+  - text: Fetches real-world topics by web search
+    evidence: [src/brain/rwt.ts]
+  - text: Runs a setup conversation on first launch
+    evidence: [src/setup/first-run.ts, src/app.ts]
+  - text: Has a full-screen terminal interface
+    evidence: [tui/src/main.tsx, tui/src/app.tsx]
+not_included: [Voice input, Web or mobile interface, Built-in local speech model, Spotify playback, Playing local music files]
+good_for: One listener wanting a talking AI radio in a terminal, with a Claude Code or Codex login.
+not_for: Broadcasting to an audience, or building a web or mobile app.
+data_model: [Turn, profile, sources, ProgramRecord, RwtTopic, Settings]
+auth: [none]
+external_services: [Claude Code or Codex, fish.audio]
+backing_services: []
+ui_languages: [en]
+size: {files: 230, loc: 61260, tokens: 1112819}
+requires: [node 24, apt libasound2]
+setup: [cp asoundrc.null ~/.asoundrc, corepack enable --install-directory ~/.local/bin 2>/dev/null || npm config get prefix, npx --yes pnpm@10 install --frozen-lockfile]
+build: null
+run: node src/main.ts --brain stub --voice stub --no-music --no-bed --plain
+test: npx --yes pnpm@10 test
+port: null
+open: null
+env_required: []
+config_files:
+  - {path: asoundrc.null, purpose: 'Points ALSA''s default device at a silent sink on machines without a sound card, as the project''s CI does.'}
+structure:
+  - {path: src/main.ts, role: Entry point}
+  - {path: src/app.ts, role: Wires the parts together}
+  - {path: src/director/director.ts, role: Main program loop}
+  - {path: src/brain, role: Claude and Codex sessions and agent tools}
+  - {path: src/music, role: 'Song search, picking and account sources'}
+  - {path: src/audio, role: 'Mixer, ducking and background bed'}
+  - {path: src/memory, role: 'History, listener profile and recall'}
+  - {path: src/prompts, role: Prompts for the host and setup}
+  - {path: tui/src, role: Terminal UI source code}
+  - {path: src/contracts.ts, role: Interfaces between the parts}
+customize:
+  - {what: Starting host persona, where: src/prompts/persona-seed.md}
+  - {what: Default settings and command-line flags, where: src/config.ts}
+  - {what: Song-picking instructions, where: src/prompts/music.ts}
+  - {what: Program types, where: src/programs/catalogue.ts}
+  - {what: Voice presets, where: assets/voice-presets.json}
+  - {what: Background bed tracks, where: assets/bed_sources.txt}
+  - {what: Terminal UI colors, where: tui/src/palette.ts}
+known_issues: ["4 dependency packages have critical vulnerabilities", Music needs ffmpeg and yt-dlp; full-screen UI needs bun, 'AI, voice and music need internet']
+source: https://github.com/wine-fall/murmur
+commit: "22d1df724748eefa380d3853d1240e226ff91952"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f706568134603d693f30fb28470760acce22498cb62368ea72512413ae3f9912}
+copyright: Copyright (c) 2026 wine-fall
+stars: 5
+last_upstream_commit: "2026-12-14"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 4, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

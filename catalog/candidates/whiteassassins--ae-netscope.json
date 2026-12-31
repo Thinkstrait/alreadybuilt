@@ -1,0 +1,146 @@
+{
+ "category": "asset-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "whiteassassins--ae-netscope",
+  "backing_services": [
+   "redis"
+  ],
+  "size": {
+   "files": 215,
+   "loc": 36792,
+   "tokens": 517101
+  },
+  "requires": [
+   "python 3.12",
+   "node 24"
+  ],
+  "setup": [
+   "python -m pip install -e \"api[dev,mcp]\"",
+   "npm --prefix web ci",
+   "mkdir -p api/var",
+   "cd api && python -m alembic upgrade head"
+  ],
+  "build": "npm --prefix web run build",
+  "run": "cd api && python -m uvicorn app.main:app --host 127.0.0.1 --port 8000",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "APP_ENV",
+   "DATABASE_URL",
+   "APP_WEB_DIST_DIR",
+   "VITE_API_BASE_URL",
+   "APP_URL",
+   "API_CORS_ORIGINS",
+   "SESSION_SECRET"
+  ],
+  "config_files": [],
+  "source": "https://github.com/WhiteAssassins/AE-NetScope",
+  "commit": "5bf7cc3e458c9063023aa6f28d5e061f503a9b9e",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "e645df81f1dbc98a4e15a32298ff20ef96c4e3f8af0c249c0cc7149daa678843"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Christopher David Alberto Roque",
+  "stars": 14,
+  "last_upstream_commit": "2026-12-08",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted LAN inventory web app that runs locally with SQLite and Redis and needs no external account.",
+  "category": "asset-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "APP_ENV",
+    "value": "local"
+   },
+   {
+    "name": "DATABASE_URL",
+    "value": "sqlite+aiosqlite:///./var/ae_netscope.local.db"
+   },
+   {
+    "name": "APP_WEB_DIST_DIR",
+    "value": "../web/dist"
+   },
+   {
+    "name": "VITE_API_BASE_URL",
+    "value": "/api"
+   },
+   {
+    "name": "APP_URL",
+    "value": "http://127.0.0.1:8000"
+   },
+   {
+    "name": "API_CORS_ORIGINS",
+    "value": "http://127.0.0.1:8000"
+   },
+   {
+    "name": "SESSION_SECRET",
+    "value": "test-session-secret-at-least-32-bytes-long"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m pip install -e \"api[dev,mcp]\"",
+   "npm --prefix web ci",
+   "mkdir -p api/var",
+   "cd api && python -m alembic upgrade head"
+  ],
+  "build": "npm --prefix web run build",
+  "run": "cd api && python -m uvicorn app.main:app --host 127.0.0.1 --port 8000",
+  "test": "python -m pytest api",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "AE NetScope",
+  "elements": 7
+ },
+ "page_text": "AE NetScope\nInitial setup\n\nCreate the initial administrator to protect this installation.\n\nAdministrator email\nUsername\nPassword\nConfirm password\n\nThis flow is available only when no users exist and requires the installation token when configured.\n\nCreate administrator",
+ "attempts": 2,
+ "usage": {
+  "input": 56004,
+  "output": 2965,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14166
+ }
+}

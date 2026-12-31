@@ -1,0 +1,77 @@
+schema_version: 1
+id: getcoinio--coinio
+name: Coinio
+description: Self-hosted tracker for subscriptions and recurring bills, for people and households.
+category: personal-finance
+keywords: [subscriptions, bills, renewals, reminders, recurring payments, family]
+stack: [typescript, nodejs, express, react, sqlite]
+app_type: web
+features:
+  - text: Weekly, monthly or yearly bills; mark paid, skip, pause
+    evidence: [src/server/services/subscriptions.ts]
+  - text: Payment calendar
+    evidence: [src/web/routes/Calendar.tsx]
+  - text: Reminders by email, Telegram, webhooks and others
+    evidence: [src/server/services/notify/adapters.ts]
+  - text: Currency conversion
+    evidence: [src/server/services/fx.ts]
+  - text: Past and forecast 12-month reports
+    evidence: [src/server/domain/report.ts]
+  - text: Households with shared cost splits
+    evidence: [src/server/services/family.ts]
+  - text: Wallos import, CSV or JSON export
+    evidence: [src/server/services/wallosImport.ts, src/server/routes/export.ts]
+  - text: Two-way Firefly III sync
+    evidence: [src/server/services/firefly/sync.ts]
+  - text: MCP server for AI assistants
+    evidence: [src/server/mcp/server.ts]
+not_included: [Bank account sync, Online payments, Password reset, TOTP two-factor codes, iCal calendar feed]
+good_for: Self-hosters tracking renewals and bills, alone or as a household
+not_for: Bookkeeping or full budgeting
+data_model: [users, subscriptions, payments, households, householdMembers, subscriptionSplits]
+auth: [email-password, other, api-key, oauth]
+external_services: []
+backing_services: []
+ui_languages: [en, tr, de, fr, es, pt-BR, zh-CN, ja]
+size: {files: 323, loc: 28573, tokens: 534441}
+requires: [node 22]
+setup: [npx -y pnpm@12.18.0 install --frozen-lockfile]
+build: npx -y pnpm@12.18.0 build
+run: node dist/server/index.js
+test: node_modules/.bin/vitest run
+port: 8080
+open: /
+env_required: [COINIO_DATA_DIR, PORT]
+config_files: []
+structure:
+  - {path: src/server/app.ts, role: Express app and route mounting}
+  - {path: src/server/db/schema.ts, role: Database tables}
+  - {path: src/server/services, role: Business logic}
+  - {path: src/server/routes, role: HTTP API endpoints}
+  - {path: src/shared, role: 'Types, money, schedule and service catalog'}
+  - {path: src/web/routes, role: React pages and settings}
+  - {path: src/web/dashboard, role: Dashboard cards}
+  - {path: src/server/scheduler.ts, role: 'Autopay, rates, notifications and sync jobs'}
+  - {path: tests, role: Server tests}
+customize:
+  - {what: English interface texts, where: src/web/i18n/en.json}
+  - {what: Logo and wordmark in the layout, where: src/web/layout/Wordmark.tsx}
+  - {what: Main menu items, where: src/web/layout/nav.tsx}
+  - {what: Known services list, where: src/shared/catalog.ts}
+  - {what: 'Default currency, time zone and reminder time', where: src/server/services/settings.ts}
+  - {what: Default notification message templates, where: src/shared/notify/defaults}
+  - {what: 'Public URL and Telegram, in a copy of .env.example', where: ".env.example"}
+known_issues: ['Sign-in uses a username, not an email', Exchange rates and logos need internet, "1 package has a critical vulnerability"]
+source: https://github.com/getcoinio/coinio
+commit: "090381e98206b48119aac880072d4747277c59c7"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ee470724e913b368583a81410b01c7d75813bd6cc8f7cf69d63262adc70cd3fd}
+copyright: Copyright (c) 2026 Yakup Emre Yerli
+stars: 10
+last_upstream_commit: "2026-12-06"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

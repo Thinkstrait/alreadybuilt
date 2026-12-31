@@ -1,0 +1,76 @@
+schema_version: 1
+id: alerta--alerta
+name: Alerta
+description: API server that collects, deduplicates and tracks monitoring alerts for operations teams.
+category: uptime-monitoring
+keywords: [alerts, monitoring, alarms, incidents, operations, devops, sysadmin]
+stack: [python, flask, postgresql, mongodb]
+app_type: api
+features:
+  - text: Takes in alerts, merging duplicates and correlated ones
+    evidence: [alerta/models/alert.py]
+  - text: Acknowledge, shelve, close and annotate alerts
+    evidence: [alerta/views/alerts.py]
+  - text: Webhooks for Prometheus, Grafana and other tools
+    evidence: [alerta/webhooks/prometheus.py]
+  - text: Blackout periods and heartbeats
+    evidence: [alerta/views/blackouts.py, alerta/views/heartbeats.py]
+  - text: API keys, users, groups and permissions
+    evidence: [alerta/views/keys.py, alerta/views/permissions.py]
+  - text: Login by password, LDAP, OIDC, SAML2 or CAS
+    evidence: [alerta/auth/__init__.py]
+  - text: MCP server for AI assistants
+    evidence: [alerta/mcp/server.py]
+not_included: [Web console (a separate project), 'Email, SMS or chat notifications', On-call schedules and escalation policies, Active checks of sites or hosts]
+good_for: Teams gathering alerts from several monitoring tools into one API
+not_for: Those wanting a ready dashboard or uptime checker
+data_model: [Alert, History, Note, Blackout, Heartbeat, User, Group, ApiKey, Customer]
+auth: [api-key, email-password, oauth, sso]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 216, loc: 32508, tokens: 572421}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -r requirements.txt -r requirements-dev.txt", ".venv/bin/pip install -e '.[postgres,mcp]'"]
+build: null
+run: ".venv/bin/alertad run --host 0.0.0.0 --port 8080"
+test: ".venv/bin/pytest tests/*.py"
+port: 8080
+open: /alerts
+env_required: [DATABASE_URL, DATABASE_NAME, PIP_USER]
+config_files: []
+structure:
+  - {path: alerta/app.py, role: Application factory and startup}
+  - {path: alerta/views, role: REST API endpoints}
+  - {path: alerta/models, role: Alert logic and other domain objects}
+  - {path: alerta/database/backends, role: PostgreSQL and MongoDB storage}
+  - {path: alerta/webhooks, role: Incoming integrations from other tools}
+  - {path: alerta/plugins, role: Hooks that process or forward alerts}
+  - {path: alerta/auth, role: Login providers and permission checks}
+  - {path: alerta/management, role: 'Management, metrics and housekeeping routes'}
+  - {path: alerta/mcp, role: MCP server and its tools}
+  - {path: alerta/commands.py, role: 'alertad command line: run, admin users, API keys'}
+  - {path: tests, role: Test suite}
+customize:
+  - {what: 'Default settings: environments, timeouts, CORS, login', where: alerta/settings.py}
+  - {what: Severity levels and alert state rules, where: alerta/models/alarms/alerta.py}
+  - {what: Incoming webhook parsers, where: alerta/webhooks}
+  - {what: Processing rules and outbound integrations, where: alerta/plugins}
+  - {what: Registration of new plugins and webhooks, where: setup.py}
+  - {what: PostgreSQL tables, where: alerta/sql/schema.sql}
+  - {what: API endpoints, where: alerta/views}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'AUTH_REQUIRED is off by default: API is open', SECRET_KEY must be changed when auth is on, Sign-up is open to any e-mail domain by default, 'Bulk actions need Celery, not in requirements.txt']
+source: https://github.com/alerta/alerta
+commit: "7ff606266354c91f548b2ee8d231f0c7598cc4da"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1}
+  - {path: NOTICE, sha256: ceefe101070e1e46d65c7e15805ec7993b96c917cbcf858fa45b314ef954dab4}
+copyright: Copyright 2012-2019 Nick Satterly
+stars: 2539
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

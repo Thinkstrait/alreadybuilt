@@ -1,0 +1,70 @@
+schema_version: 1
+id: chafficui--kody
+name: Kody
+description: Embeddable AI chat widget for websites, with server and admin dashboard for site owners.
+category: chatbot-rag
+keywords: [chatbot, chat widget, website assistant, customer support, faq bot, support tickets]
+stack: [typescript, nodejs, express, sqlite, react]
+app_type: web
+features:
+  - text: Script-tag chat widget, branded per site, with streamed replies
+    evidence: [packages/widget/src/kody.ts, packages/server/src/routes/chat.ts]
+  - text: Prompt injection filter for incoming messages
+    evidence: [packages/server/src/services/guardrails/input-filter.ts]
+  - text: Text, FAQ, URL and file knowledge in the prompt
+    evidence: [packages/server/src/services/knowledge/index.ts]
+  - text: Server ticket API for Jira, GitHub, Linear or webhook; the widget form does not send to it
+    evidence: [packages/server/src/routes/tickets.ts, packages/server/src/services/tickets/index.ts, packages/widget/src/kody.ts]
+  - text: Model tool calls to custom HTTP endpoints
+    evidence: [packages/server/src/services/tools/executor.ts]
+  - text: Admin pages for sites, users and logs
+    evidence: [packages/admin/src/App.tsx]
+not_included: [File upload for knowledge, Chat transcripts saved in the server database, Handoff to a live human, Admin password reset]
+good_for: Self-hosted support bots on a chosen model server
+not_for: Teams needing live agent chat or chat history
+data_model: [sites, admin_users, admin_sessions, scrape_results, feedback]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 139, loc: 14752, tokens: 194406}
+requires: [node 22]
+setup: [npx --yes pnpm@10 install --frozen-lockfile]
+build: npx --yes pnpm@10 build
+run: node packages/server/dist/index.js
+test: npx vitest run
+port: 3456
+open: /admin/
+env_required: [ADMIN_EMAIL, ADMIN_PASSWORD]
+config_files: []
+structure:
+  - {path: packages/server/src/app.ts, role: Express routes and demo page}
+  - {path: packages/server/src/index.ts, role: Startup and demo site seed}
+  - {path: packages/server/src/routes, role: 'Chat, ticket, feedback and admin API'}
+  - {path: packages/server/src/services, role: 'Guardrails, knowledge, tickets and tools'}
+  - {path: packages/server/src/db/migrate.ts, role: SQLite schema}
+  - {path: packages/shared/src/validators, role: Zod schemas for site settings and requests}
+  - {path: packages/widget/src, role: Embeddable chat widget}
+  - {path: packages/admin/src/pages, role: Admin dashboard pages}
+customize:
+  - {what: 'Demo site branding, model and topics', where: packages/server/src/index.ts}
+  - {what: 'Default colors, texts and limits', where: packages/shared/src/validators/site-config.ts}
+  - {what: System prompt wording, where: packages/server/src/services/guardrails/system-prompt.ts}
+  - {what: Widget styling, where: packages/widget/src/styles/base.ts}
+  - {what: Demo landing page, where: packages/server/src/app.ts}
+  - {what: Ticket providers, where: packages/server/src/services/tickets}
+  - {what: Default admin email and password in Docker, where: docker-compose.yml}
+known_issues: ['Demo site calls Ollama on localhost, not the compose service', Email ticket option sends no mail, 'Indexing never runs, so vector search is empty', Admin login has no rate limit, Origin check is skipped without Origin or Referer headers, "1 package with a critical vulnerability"]
+source: https://github.com/Chafficui/kody
+commit: "616e9725c82246463414e7fdc465b4d9b42dbb32"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "86e3a824dedebfbe2c291605a465467cf6c67909720872dd6bc36b8fed11a069"}
+copyright: Copyright (c) 2026 Felix Beinßen
+stars: 1
+last_upstream_commit: "2026-06-17"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,73 @@
+schema_version: 1
+id: whiteassassins--ae-netscope
+name: AE NetScope
+description: Self-hosted inventory of LAN devices, IP addresses and VLANs for sysadmins.
+category: asset-management
+keywords: [network inventory, ip address, ipam, homelab, sysadmin, subnets]
+stack: [python, fastapi, react, typescript, postgresql, redis]
+app_type: web
+features:
+  - text: Devices with hardware details, interfaces and notes
+    evidence: [web/src/views/DevicesView.tsx]
+  - text: IP, MAC, subnet and VLAN records with usage figures
+    evidence: [api/app/services/inventory.py]
+  - text: Services per device with port and protocol
+    evidence: [web/src/views/ServicesView.tsx]
+  - text: Inventory quality checks and score
+    evidence: [web/src/views/QualityView.tsx]
+  - text: Topology view of subnets and VLANs
+    evidence: [web/src/views/TopologyView.tsx]
+  - text: JSON backup and restore, CSV export
+    evidence: [api/app/api/routes/inventory.py]
+  - text: Admin, operator and viewer roles; audit log
+    evidence: [api/app/core/permissions.py, api/app/services/audit.py]
+  - text: Passkey sign-in and TOTP authenticator codes
+    evidence: [api/app/api/routes/security.py, api/app/services/mfa.py]
+not_included: [Network scanning or auto-discovery, SNMP or ping monitoring, Email or webhook alerts, 'Single sign-on (OIDC, LDAP)']
+good_for: Homelabs and small IT teams documenting a network
+not_for: Live network monitoring or discovery
+data_model: [Device, NetworkInterface, IpAddress, Network, Vlan, Service, User]
+auth: [email-password, api-key, other]
+external_services: []
+backing_services: [redis]
+ui_languages: [en, es]
+size: {files: 215, loc: 36792, tokens: 517101}
+requires: [python 3.12, node 24]
+setup: ['python -m pip install -e "api[dev,mcp]"', npm --prefix web ci, mkdir -p api/var, cd api && python -m alembic upgrade head]
+build: npm --prefix web run build
+run: cd api && python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+test: null
+port: 8000
+open: /
+env_required: [APP_ENV, DATABASE_URL, APP_WEB_DIST_DIR, VITE_API_BASE_URL, APP_URL, API_CORS_ORIGINS, SESSION_SECRET]
+config_files: []
+structure:
+  - {path: api/app/api/routes, role: REST endpoints}
+  - {path: api/app/services, role: 'Inventory, sign-in and backup logic'}
+  - {path: api/app/models, role: Database tables}
+  - {path: api/app/schemas, role: Request validation and response shapes}
+  - {path: api/migrations/versions, role: Alembic database migrations}
+  - {path: api/app/mcp/server.py, role: MCP tools}
+  - {path: web/src/views, role: React screens}
+  - {path: web/src/App.tsx, role: App shell and navigation}
+  - {path: compose.yaml, role: 'Docker Compose services: ae-netscope, postgres, redis'}
+customize:
+  - {what: English interface texts, where: web/src/i18n/locales/en.json}
+  - {what: Colors and layout styles, where: web/src/App.css}
+  - {what: Role permissions, where: api/app/core/permissions.py}
+  - {what: 'Session secret and database URL, set in a copy', where: ".env.example"}
+  - {what: GitHub repository used for update checks, where: api/app/api/routes/version.py}
+known_issues: [The commands were tested with redis at 127.0.0.1. Use your own values., 'README calls it an early preview, not production ready']
+source: https://github.com/WhiteAssassins/AE-NetScope
+commit: "5bf7cc3e458c9063023aa6f28d5e061f503a9b9e"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e645df81f1dbc98a4e15a32298ff20ef96c4e3f8af0c249c0cc7149daa678843}
+copyright: Copyright (c) 2026 Christopher David Alberto Roque
+stars: 14
+last_upstream_commit: "2026-12-08"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

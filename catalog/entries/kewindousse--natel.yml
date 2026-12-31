@@ -1,0 +1,72 @@
+schema_version: 1
+id: kewindousse--natel
+name: Natel
+description: Web app to search, edit and group the contacts stored on a self-hosted CardDAV server.
+category: crm
+keywords: [contacts, address book, phone book, directory, contact manager, self-hosted]
+stack: [typescript, react, vite, go, caddy]
+app_type: web
+features:
+  - text: Search by name, phone, email or organisation
+    evidence: [src/lib/contact-list.ts]
+  - text: Create, edit and delete contacts
+    evidence: [src/components/contact-page.tsx]
+  - text: Shows edit conflicts with changes made elsewhere
+    evidence: [src/components/conflict-dialog.tsx]
+  - text: Move contacts between address books
+    evidence: [src/queries/moveContact.ts]
+  - text: Filter by group and edit group membership
+    evidence: [src/components/group-filter.tsx, src/queries/groupChanges.ts]
+  - text: ".vcf import with preview, and export"
+    evidence: [src/queries/vcfImport.ts, src/queries/vcfExport.ts]
+  - text: Optional sign-in through an SSO proxy header
+    evidence: [session/sso.go]
+not_included: [Hosting of address books, Creating or deleting address books, 'Calendars, tasks or mail', Offline mode, Merging duplicate contacts, Bulk actions on several contacts]
+good_for: People with a CardDAV server who want to edit contacts in a browser.
+not_for: Sales teams needing a CRM, or anyone without a CardDAV server.
+data_model: [Contact, DavAddressBook]
+auth: [email-password, sso]
+external_services: []
+backing_services: []
+ui_languages: [en, fr]
+size: {files: 375, loc: 56899, tokens: 867580}
+requires: [node 24]
+setup: [npx --yes pnpm@11.28.5 install --frozen-lockfile]
+build: npm run build
+run: npm run preview -- --host 0.0.0.0 --port 4173
+test: VITE_DEMO=0 npm test
+port: 4173
+open: /contacts
+env_required: [VITE_DEMO]
+config_files: []
+structure:
+  - {path: src/routes, role: Page routes}
+  - {path: src/components, role: 'Contact list, contact page, editor and dialogs'}
+  - {path: src/dav, role: CardDAV client and in-memory demo stand-in}
+  - {path: src/vcard, role: vCard parsing and writing}
+  - {path: src/model/contact.ts, role: Contact data model}
+  - {path: src/queries, role: 'Data hooks, import, export and move'}
+  - {path: src/lib, role: 'Search, edit drafts and display formatting'}
+  - {path: session, role: Go sign-in session service that runs Caddy}
+  - {path: natel.caddy, role: Proxy rules and security headers}
+  - {path: Dockerfile, role: Container image build}
+customize:
+  - {what: CardDAV server address (CARDDAV_URL), where: compose.yaml}
+  - {what: English interface texts, where: src/i18n/en.json}
+  - {what: Installed app name and icons, where: public/manifest.webmanifest}
+  - {what: Contact edit form, where: src/components/contact-editor.tsx}
+  - {what: Demo sample contacts, where: src/dav/demo-seed.ts}
+known_issues: [Real use needs the Go session service and a CardDAV server.]
+source: https://github.com/KewinDousse/natel
+commit: "622273ec2daa50d2c3c3677a634deef2d6d6585d"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5b5596a9287b8582180a3fd999b4f3dbae798542e2855ab5819f9f916baae9e5"}
+copyright: Copyright (c) 2026 Kewin Dousse
+stars: 47
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

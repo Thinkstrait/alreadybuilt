@@ -1,0 +1,80 @@
+schema_version: 1
+id: soollabs--holdmydocs
+name: Hold My Docs
+description: Self-hosted wiki that keeps Markdown pages in a Git repository, for individuals and teams.
+category: wiki
+keywords: [wiki, knowledge base, documentation, docs, team notes, markdown, handbook, runbooks]
+stack: [go, javascript, bleve, git]
+app_type: web
+features:
+  - text: Pages are Markdown, saved as Git commits
+    evidence: [internal/store/store.go]
+  - text: Git remote sync and read-only mode
+    evidence: [internal/store/store.go]
+  - text: Page history and revert
+    evidence: [internal/api/history.go]
+  - text: Namespaces with own visibility and look
+    evidence: [internal/api/namespaces.go]
+  - text: Wiki-links, backlinks, tags and page search
+    evidence: [internal/search/index.go]
+  - text: Attachment search using Apache Tika
+    evidence: [internal/search/documents.go]
+  - text: Editor with preview and attachments
+    evidence: [internal/web/web/templates/edit.html]
+  - text: Password and OIDC login, access tokens
+    evidence: [internal/auth/auth.go, internal/auth/oidc.go]
+  - text: MCP server for AI agents
+    evidence: [internal/mcp/server.go]
+  - text: Static site export of a namespace
+    evidence: [internal/export/namespace.go]
+not_included: [Real-time co-editing, Page comments, Email notifications, Two-factor authentication, WYSIWYG editor]
+good_for: Self-hosted docs for a person or small team, kept as files in Git
+not_for: Teams that need live co-editing or page comments
+data_model: [Page, NamespaceConfig, WikiConfig, Attachment, users, sessions, tokens, nsPolicies]
+auth: [email-password, sso, api-key, oauth]
+external_services: []
+backing_services: []
+ui_languages: [en-GB]
+size: {files: 327, loc: 61098, tokens: 852874}
+requires: [go 1.27.5]
+setup: [go mod download]
+build: go build -o hmd ./cmd/hmd
+run: "./hmd"
+test: null
+port: 8080
+open: /
+env_required: [HMD_SERVER_BIND, HMD_SERVER_REPO_DIR, HMD_APP_DIR, HMD_ADMIN_USER, HMD_ADMIN_PASSWORD]
+config_files: []
+structure:
+  - {path: cmd/hmd/main.go, role: Program entry point}
+  - {path: internal/app, role: 'Startup, command flags and route assembly'}
+  - {path: internal/api, role: Shared operations and permission checks}
+  - {path: internal/web, role: Server-rendered pages and settings screens}
+  - {path: internal/web/web/templates, role: HTML templates}
+  - {path: internal/web/web/static, role: Stylesheets and browser scripts}
+  - {path: internal/httpapi, role: JSON and upload endpoints}
+  - {path: internal/store, role: Git-backed page and attachment storage}
+  - {path: internal/auth, role: 'Users, sessions, tokens and OIDC'}
+  - {path: internal/search, role: Page and attachment search index}
+  - {path: internal/mcp, role: MCP server for AI agents}
+  - {path: internal/config, role: Settings loading and JSON schemas}
+customize:
+  - {what: Interface texts, where: internal/i18n/locales/en-GB.json}
+  - {what: Page layout and header, where: internal/web/web/templates/base.html}
+  - {what: Skin styles, where: internal/web/web/static/skins.css}
+  - {what: Colour palettes, where: internal/presentation/palettes.go}
+  - {what: MCP tool definitions, where: internal/mcp/schema/tools.json}
+known_issues: [Data folders must be private (mode 0700), internal/export/icons.go is CC-BY-4.0; mermaid.min.js is MPL-2.0, Attachment search needs a Tika server and a model download]
+source: https://github.com/soollabs/holdmydocs
+commit: a6b57c0b43c84497301835e8235bb65548919682
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "61bd89129032e187658bdfcdfc77143ccec00c61225734dc9db8d0d105707c73"}
+copyright: Copyright (c) 2026 Sool Labs
+stars: 40
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

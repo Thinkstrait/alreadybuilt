@@ -1,0 +1,120 @@
+{
+ "category": "file-sharing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "dynamicsninja--privatepaste",
+  "backing_services": [],
+  "size": {
+   "files": 453,
+   "loc": 61702,
+   "tokens": 1141873
+  },
+  "requires": [
+   "dotnet sdk 10.0"
+  ],
+  "setup": [
+   "dotnet restore PrivatePaste.slnx"
+  ],
+  "build": "dotnet build src/PrivatePaste.Server -c Release --no-restore",
+  "run": "dotnet run --project src/PrivatePaste.Server -c Release --no-build --no-launch-profile",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "PP_DB_KEY",
+   "PP_PASSWORD",
+   "PP_DATA_DIR",
+   "ASPNETCORE_HTTP_PORTS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/DynamicsNinja/privatepaste",
+  "commit": "3b6172654abd47497fbbc355bca4dad5f2d6e740",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f818aa32fbb87b1296ad0140130ce5745f14c0bfee88df68ea80113bf7b96b0d"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Ivan Ficko",
+  "stars": 1,
+  "last_upstream_commit": "2026-11-17",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a self-hosted clipboard sync server with a web UI, using embedded SQLite and needing no external account.",
+  "category": "file-sharing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PP_DB_KEY",
+    "value": "dGVzdHRlc3R0ZXN0dGVzdHRlc3R0ZXN0dGVzdHRlc3Q="
+   },
+   {
+    "name": "PP_PASSWORD",
+    "value": "test-password-123"
+   },
+   {
+    "name": "PP_DATA_DIR",
+    "value": "data"
+   },
+   {
+    "name": "ASPNETCORE_HTTP_PORTS",
+    "value": "8080"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore PrivatePaste.slnx"
+  ],
+  "build": "dotnet build src/PrivatePaste.Server -c Release --no-restore",
+  "run": "dotnet run --project src/PrivatePaste.Server -c Release --no-build --no-launch-profile",
+  "test": "dotnet test -c Release --filter \"FullyQualifiedName!~PrivatePaste.Tests.Client\"",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login?ReturnUrl=%2F",
+  "title": "Sign in - PrivatePaste",
+  "elements": 4
+ },
+ "page_text": "privatepaste\n\nSign in\nName\nPassword\nSign in",
+ "attempts": 1,
+ "usage": {
+  "input": 30808,
+  "output": 1822,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07984
+ }
+}
