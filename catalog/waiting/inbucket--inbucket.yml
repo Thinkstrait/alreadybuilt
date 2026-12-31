@@ -1,0 +1,75 @@
+schema_version: 1
+id: inbucket--inbucket
+name: Inbucket
+description: Email testing server that catches mail for any address so developers and testers can read it.
+category: developer-tool
+keywords: [email testing, fake smtp, mail catcher, test inbox, disposable email, qa]
+stack: [go, elm, lua]
+app_type: web
+features:
+  - text: SMTP intake for any address, with domain accept and discard rules
+    evidence: [pkg/server/smtp/handler.go, pkg/policy/address.go]
+  - text: Web mailbox with list filter, text, HTML, source and attachments
+    evidence: [ui/src/Page/Mailbox.elm]
+  - text: Live monitor of incoming messages over WebSocket
+    evidence: [pkg/rest/socket_controller.go]
+  - text: REST API to list, read, mark seen, delete and purge mail
+    evidence: [pkg/rest/apiv1_controller.go]
+  - text: POP3 access to mailboxes
+    evidence: [pkg/server/pop3/handler.go]
+  - text: Lua scripts hook mail events to reject, reroute or label mail
+    evidence: [pkg/extension/luahost/lua.go]
+  - text: Memory or file storage with retention period and mailbox cap
+    evidence: [pkg/storage/retention.go, pkg/storage/file/fstore.go]
+not_included: [User accounts or login, Sending or relaying outgoing mail, Composing or replying to mail, IMAP access, SQL database storage, Spam or DKIM checks]
+good_for: Developers and QA checking the email an app sends, on a trusted network
+not_for: Real mail hosting or use on a public or untrusted network
+data_model: [Message, Label]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 146, loc: 20743, tokens: 244207}
+requires: [go 1.25, node 22]
+setup: [go mod download, npx --yes yarn@1.22.22 --cwd ui install --frozen-lockfile, node elm-cache.js]
+build: npx --yes yarn@1.22.22 --cwd ui build && go build ./cmd/inbucket
+run: "./inbucket"
+test: go test ./...
+port: 9000
+open: /
+env_required: []
+config_files:
+  - {path: elm-cache.js, purpose: 'Fills the Elm package cache from GitHub, so the web UI builds without access to package.elm-lang.org.'}
+structure:
+  - {path: cmd/inbucket/main.go, role: 'Server entry point, flags and logging'}
+  - {path: pkg/server, role: 'SMTP, POP3 and web servers, service wiring'}
+  - {path: pkg/message, role: Message delivery and management}
+  - {path: pkg/storage, role: 'Memory and file stores, retention scanner'}
+  - {path: pkg/rest, role: 'REST API, WebSocket monitor, Go client'}
+  - {path: pkg/webui, role: Handlers for the web UI and HTML sanitizer}
+  - {path: pkg/extension, role: Event hooks and Lua scripting host}
+  - {path: ui/src, role: Elm web interface and styles}
+  - {path: doc/config.md, role: Configuration reference}
+customize:
+  - {what: Home page greeting text (non-Docker default), where: ui/greeting.html}
+  - {what: 'Header, navigation and page frame', where: ui/src/Layout.elm}
+  - {what: Colors and page styles, where: ui/src/main.css}
+  - {what: 'Settings, ports and default limits', where: pkg/config/config.go}
+  - {what: Address acceptance and mailbox naming rules, where: pkg/policy/address.go}
+  - {what: REST API endpoints, where: pkg/rest/routes.go}
+  - {what: Register another storage backend, where: cmd/inbucket/main.go}
+  - {what: Docker default settings, where: Dockerfile}
+known_issues: ['No authentication: anyone with network access can read and delete mail', Raw message HTML and attachments are served unsanitized from the app's origin, cmd/client builds its server URL with a stray %s, "2 npm packages in ui have critical vulnerabilities"]
+source: https://github.com/inbucket/inbucket
+commit: "7e3e9c8be0391a467b21048ea741f39b63943099"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "542446ad97bc2ce9c4417c5e85c0ef82a7123d8428a52deaec24483d737bddaa"}
+copyright: Copyright (c) 2012 James Hillyerd, All Rights Reserved
+stars: 2319
+last_upstream_commit: "2026-12-12"
+verification: run
+verified_at: "2026-12-26"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-26"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

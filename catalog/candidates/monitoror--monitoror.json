@@ -1,0 +1,101 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "monitoror--monitoror",
+  "backing_services": [],
+  "size": {
+   "files": 467,
+   "loc": 30844,
+   "tokens": 409776
+  },
+  "requires": [
+   "go 1.23",
+   "node 16"
+  ],
+  "setup": [
+   "go mod download",
+   "npm ci --prefix ui"
+  ],
+  "build": "npm run build --prefix ui && go run github.com/GeertJohan/go.rice/rice@v1.0.3 embed-go -i ./service && go build -o monitoror ./cmd/monitoror",
+  "run": "./monitoror",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/monitoror/monitoror",
+  "commit": "afefc649ccebaf882ffd8f43d238d90c70b226d4",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "00c9be539851cc87e5eeb2b8bb1abd488e3e8a755dd1002837cb85e9fb42e4ae"
+   }
+  ],
+  "copyright": "Copyright (c) 2017-2020 Alexandre Demode (Alex-D) and Jean-Sébastien Didierlaurent (jsdidierlaurent)",
+  "stars": 4397,
+  "last_upstream_commit": "2026-11-04",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 9,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/github.com/labstack/echo/v4 GHSA-cxf3-9h37-7rr8, Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Monitoror is a complete wallboard monitoring server with a web UI that starts without any account; tokens are only needed for some monitored services.",
+  "category": "uptime-monitoring",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.23-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "16",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "npm ci --prefix ui"
+  ],
+  "build": "npm run build --prefix ui && go run github.com/GeertJohan/go.rice/rice@v1.0.3 embed-go -i ./service && go build -o monitoror ./cmd/monitoror",
+  "run": "./monitoror",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Monitoror",
+  "elements": 3
+ },
+ "page_text": "Welcome\nYou're almost there!\nSTEP 1 OF 3\nCreate your UI configuration\n\nAs a starting point, save this in a config.json file next to monitoror binary:\n\n{\n  \"version\": \"2.1\",\n  \"columns\": 2,\n  \"tiles\": [\n    { \"type\": \"PORT\", \"label\": \"Welcome config example\", \"params\": { \"hostname\": \"127.0.0.1\", \"port\": 8080 } },\n    { \"type\": \"HTTP-RAW\", \"label\": \"Monitoror stars\", \"params\": { \"url\": \"https://github.com/monitoror/monitoror\", \"regex\": \"(\\\\d+) users starred\" } }\n  ]\n}\n\nHey, what's that \"UI configuration\"?\nIt's a JSON file where you will define what you want to display.\n\nNext step ",
+ "attempts": 2,
+ "usage": {
+  "input": 43613,
+  "output": 4882,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13605
+ }
+}

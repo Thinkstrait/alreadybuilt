@@ -1,0 +1,77 @@
+schema_version: 1
+id: monitoror--monitoror
+name: Monitoror
+description: Wallboard that shows server checks and CI build status as tiles, for development and operations teams.
+category: uptime-monitoring
+keywords: [monitoring, wallboard, dashboard, uptime, server status, ci builds, tv screen]
+stack: [go, vuejs, typescript]
+app_type: web
+features:
+  - text: 'Tile wallboard set by a JSON file: columns, zoom, spans, groups'
+    evidence: [api/config/models/config.go]
+  - text: Ping, TCP port and HTTP response checks
+    evidence: [monitorables/http/http.go]
+  - text: Build status from Jenkins, GitLab, Azure DevOps, Travis CI and GitHub checks
+    evidence: [monitorables/jenkins/jenkins.go]
+  - text: GitHub and GitLab merge request tiles; GitHub, GitLab, YouTrack counts
+    evidence: [monitorables/gitlab/gitlab.go, monitorables/youtrack/youtrack.go]
+  - text: Monitor status from Pingdom, Uptime.com and OneUptime
+    evidence: [monitorables/pingdom/pingdom.go]
+  - text: Named configs from files or URLs, chosen by a query parameter
+    evidence: [api/config/usecase/getconfig.go]
+  - text: Configuration errors are explained on screen
+    evidence: [api/config/usecase/verify.go, ui/src/components/Errors.vue]
+  - text: Cached reply is used when a monitored service times out
+    evidence: [service/handlers/error.go]
+not_included: [User login, 'Alerts by email, Slack or SMS', Uptime history and charts, Dashboard editor in the browser]
+good_for: Teams showing CI and server status on an office screen
+not_for: Alerting, history reports or private dashboards on the open internet
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 467, loc: 30844, tokens: 409776}
+requires: [go 1.23, node 16]
+setup: [go mod download, npm ci --prefix ui]
+build: npm run build --prefix ui && go run github.com/GeertJohan/go.rice/rice@v1.0.3 embed-go -i ./service && go build -o monitoror ./cmd/monitoror
+run: "./monitoror"
+test: go test ./...
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/monitoror/monitoror.go, role: Program entry point and root command}
+  - {path: service, role: 'HTTP server, API routes, cache and UI serving'}
+  - {path: monitorables, role: One folder per monitored service}
+  - {path: registry/registry.go, role: Registry of tile types and tile generators}
+  - {path: api/config, role: 'Loads, verifies and expands dashboard configs'}
+  - {path: models, role: 'Tile, status and build types'}
+  - {path: pkg, role: Helpers and clients for service APIs}
+  - {path: cli, role: Commands and startup messages}
+  - {path: ui/src, role: Vue wallboard interface}
+  - {path: ui/src/store.ts, role: Fetches the config and refreshes tiles}
+customize:
+  - {what: Dashboard tiles and layout (sample config), where: config-example.json}
+  - {what: Service URLs and tokens (copy to .env), where: ".env.example"}
+  - {what: Register a new service integration, where: monitorables/monitorables.go}
+  - {what: 'Default port, cache times and start delay', where: config/config.go}
+  - {what: Tile appearance, where: ui/src/components/Tile.vue}
+  - {what: Welcome page texts, where: ui/src/components/Welcome.vue}
+  - {what: Tile and config refresh intervals, where: ui/src/store.ts}
+  - {what: Page title and HTML shell, where: ui/index.html}
+known_issues: [Anyone reaching the server can make it fetch any URL via the config parameter, "2 Go packages have critical vulnerabilities", UI must be embedded with go.rice before go build]
+source: https://github.com/monitoror/monitoror
+commit: afefc649ccebaf882ffd8f43d238d90c70b226d4
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "00c9be539851cc87e5eeb2b8bb1abd488e3e8a755dd1002837cb85e9fb42e4ae"}
+copyright: Copyright (c) 2017-2020 Alexandre Demode (Alex-D) and Jean-Sébastien Didierlaurent (jsdidierlaurent)
+stars: 4397
+last_upstream_commit: "2026-11-04"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 9, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
