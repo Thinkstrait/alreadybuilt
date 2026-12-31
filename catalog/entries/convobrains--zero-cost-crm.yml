@@ -1,0 +1,77 @@
+schema_version: 1
+id: convobrains--zero-cost-crm
+name: Zero Cost CRM
+description: Sales CRM for small B2B teams to track leads, deals, follow-ups and rep activity.
+category: crm
+keywords: [sales, leads, pipeline, follow-up, contacts, deals, sdr]
+stack: [typescript, react, express, postgresql, nodejs]
+app_type: web
+features:
+  - text: Kanban pipeline of companies by stage
+    evidence: [src/components/Pipeline.tsx]
+  - text: Contacts with status, champion and follow-up
+    evidence: [src/components/Contacts.tsx]
+  - text: Settings map champion statuses to pipeline stages for auto-move
+    evidence: [src/components/ChampionMapEditor.tsx, src/components/SettingsPage.tsx]
+  - text: Lead import from pasted tables or files
+    evidence: [src/components/ImportLeads.tsx]
+  - text: Dashboard of follow-ups and pipeline counts
+    evidence: [src/components/Dashboard.tsx]
+  - text: SDR active time, call counts, targets, alerts
+    evidence: [server/activityRoutes.ts]
+  - text: Call recording uploads stored in S3
+    evidence: [server/conversations.ts]
+  - text: Settings form saves brand name, logo, stage list and contact status list
+    evidence: [src/components/SettingsPage.tsx]
+not_included: [Email sending or sync, Calendar sync, Password reset, Editing or deleting users]
+good_for: Small B2B teams tracking sales reps on their own server
+not_for: SaaS for many companies; per-rep record privacy
+data_model: [users, companies, contacts, conversations, app_settings, user_sessions, activity_events, sdr_daily_targets]
+auth: [email-password]
+external_services: ['AWS S3 (optional, call recordings)']
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 117, loc: 17736, tokens: 244697}
+requires: [node 22, apt postgresql-client]
+setup: [npm ci, 'npm run db:migrate']
+build: npm run build
+run: npm run start
+test: npm test
+port: 4000
+open: /
+env_required: [DATABASE_URL, DB_SSL, JWT_SECRET, ALLOWED_EMAIL_DOMAIN]
+config_files: []
+structure:
+  - {path: server/app.ts, role: Main Express API file}
+  - {path: server/activityRoutes.ts, role: 'Activity, targets, history and call log endpoints'}
+  - {path: server/conversations.ts, role: Call recording endpoints}
+  - {path: sql/schema.sql, role: PostgreSQL schema and default settings}
+  - {path: src/App.tsx, role: 'Root React component: sign-in gate, page switching, layout'}
+  - {path: src/components, role: React pages and forms}
+  - {path: src/lib, role: 'Client logic for views, dates, import and progress'}
+  - {path: src/hooks, role: 'Auth, data store and idle session hooks'}
+  - {path: testing, role: 'Unit, API and browser tests'}
+customize:
+  - {what: 'Default brand, logo, stages, statuses for a new database', where: sql/schema.sql}
+  - {what: 'Database, JWT secret, email domain (copy of example file)', where: ".env.example"}
+  - {what: Menu items and page titles, where: src/lib/nav.ts}
+  - {what: Sign-in page, where: src/components/LoginPage.tsx}
+  - {what: Global styles and colour variables, where: src/index.css}
+  - {what: Contact list views, where: src/lib/views.ts}
+  - {what: ConvoBrains promotion block, where: src/components/ConvobrainsBridge.tsx}
+  - {what: Call metrics and manager alert rules, where: server/activity.ts}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Schema creates no user; seed or insert the first admin, Import and metrics API use fixed stage names]
+source: https://github.com/ConvoBrains/zero-cost-crm
+commit: "99e9ca02fdc9cfef5632db4a78b376124c2eaf8b"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ccad9a71291df2fff773c8b3f10cb5c66be3448bbf9e4551f754d21911e46a21}
+  - {path: NOTICE, sha256: "8d71ba7df4658a5dda002771b074ac891842037e86e199bd6726418c1c7b0fdc"}
+copyright: Copyright (c) 2026 ConvoBrains
+stars: 15
+last_upstream_commit: "2026-11-02"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

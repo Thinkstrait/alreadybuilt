@@ -1,0 +1,135 @@
+{
+ "category": "crm",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "convobrains--zero-cost-crm",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 117,
+   "loc": 17736,
+   "tokens": 244697
+  },
+  "requires": [
+   "node 22",
+   "apt postgresql-client"
+  ],
+  "setup": [
+   "npm ci",
+   "npm run db:migrate"
+  ],
+  "build": "npm run build",
+  "run": "npm run start",
+  "test": "npm test",
+  "port": 4000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "DB_SSL",
+   "JWT_SECRET",
+   "ALLOWED_EMAIL_DOMAIN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ConvoBrains/zero-cost-crm",
+  "commit": "99e9ca02fdc9cfef5632db4a78b376124c2eaf8b",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ccad9a71291df2fff773c8b3f10cb5c66be3448bbf9e4551f754d21911e46a21"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "8d71ba7df4658a5dda002771b074ac891842037e86e199bd6726418c1c7b0fdc"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 ConvoBrains",
+  "stars": 15,
+  "last_upstream_commit": "2026-11-02",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted CRM (React and Express) that needs only PostgreSQL, with S3 optional for call recordings.",
+  "category": "crm",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "DB_SSL",
+    "value": "false"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-jwt-secret-for-local-checks-only-0123456789"
+   },
+   {
+    "name": "ALLOWED_EMAIL_DOMAIN",
+    "value": "*"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npm run db:migrate"
+  ],
+  "build": "npm run build",
+  "run": "npm run start",
+  "test": "npm test",
+  "example": null,
+  "port": 4000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4000/",
+  "title": "Zero Cost CRM",
+  "elements": 4
+ },
+ "page_text": "Zero Cost CRM\n\nTrack what happens. ConvoBrains explains why.\n\nWelcome back\n\nSign in to Zero Cost CRM.\n\nEmail\nPassword\nSign in",
+ "attempts": 2,
+ "usage": {
+  "input": 39249,
+  "output": 2715,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10565
+ }
+}
