@@ -583,3 +583,14 @@ application offers, and it does not find texts in other formats. Then the models
 The 6 applications were removed from `rejected.jsonl`, because a card that failed is not written again for the same commit.
 
 Rejected: deleting the field when it is not confirmed (the card would lose a fact that people choose by), and telling the auditor to accept incomplete lists.
+
+## D38. A run for approved suggestions uses up to four machines (2026-12-31)
+
+The scans and the installing and starting of the applications went one by one. In a run of 65 minutes they took about 53. `suggestion-add.yml` now splits both steps
+over up to four machines, in the same way as `collect.yml`. A new first job chooses the applications once, so that all machines have the same list and no application is
+checked twice or forgotten. If a machine fails, only its applications stay open.
+
+The checks, the number of attempts and the audit are the same. Still only one run works at a time, because two runs would write to the same catalog.
+Writing the start instructions and the cards was already done for several applications at once.
+
+Rejected: more machines (the number of jobs at the same time is limited for the whole organization, and new suggestions need machines as well), and several runs at the same time.
