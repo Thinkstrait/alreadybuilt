@@ -1,0 +1,76 @@
+schema_version: 1
+id: codebar--planner
+name: codebar planner
+description: Manages members, workshops, event RSVPs and sponsors for a volunteer coding community.
+category: event-ticketing
+keywords: [workshops, events, rsvp, meetup, community, check-in, nonprofit]
+stack: [ruby, ruby-on-rails, postgresql, haml, bootstrap]
+app_type: web
+features:
+  - text: Chapter subscriptions as student or coach
+    evidence: [app/controllers/subscriptions_controller.rb]
+  - text: Workshop RSVP by token link
+    evidence: [app/controllers/workshop_invitation_controller.rb]
+  - text: Waiting list with auto-promotion
+    evidence: [app/models/waiting_list.rb]
+  - text: Emails invitations to members
+    evidence: [app/services/invitation_manager.rb]
+  - text: Self check-in by event code
+    evidence: [app/controllers/check_ins_controller.rb]
+  - text: Member admin and bans
+    evidence: [app/controllers/admin/members_controller.rb, app/models/ban.rb]
+  - text: Sponsor and venue records
+    evidence: [app/models/sponsor.rb]
+  - text: Stats page with CSV export
+    evidence: [app/controllers/admin/stats_controller.rb]
+not_included: [Online payments or paid tickets, Built-in password login, SMS or push notifications, Recurring events]
+good_for: Volunteer groups running free workshops with students and coaches
+not_for: Selling paid tickets
+data_model: [Member, Chapter, Subscription, Workshop, WorkshopInvitation, WaitingList, Event, Invitation, Meeting, Sponsor]
+auth: [oauth]
+external_services: [SMTP email service, AWS S3, GitHub OAuth app]
+backing_services: [postgresql]
+ui_languages: [en, fr, de]
+size: {files: 782, loc: 36955, tokens: 597384}
+requires: [ruby 4.0.10, node 22, apt imagemagick libpq-dev]
+setup: [bundle install, 'bundle exec rails db:prepare']
+build: null
+run: bundle exec rails server -p 3000
+test: null
+port: 3000
+open: /
+env_required: [DATABASE_URL, PLANNER_SECRET, GITHUB_KEY, GITHUB_SECRET]
+config_files: []
+structure:
+  - {path: config/routes.rb, role: 'Public, check-in and admin URLs'}
+  - {path: app/models, role: Data model and business rules}
+  - {path: app/controllers, role: 'Public pages, with admin pages under admin/'}
+  - {path: app/services, role: 'Invitation batches, mailing lists and follow-up emails'}
+  - {path: app/mailers, role: Outgoing email}
+  - {path: app/views, role: HAML pages and email templates}
+  - {path: app/policies, role: Permission rules for admins and organisers}
+  - {path: app/queries, role: Dashboard and event listing queries}
+  - {path: lib, role: 'Flodesk client, sign-in strategy and rake tasks'}
+  - {path: db, role: 'Schema, migrations and seed data'}
+customize:
+  - {what: Home page donation banner, where: app/views/dashboard/show.html.haml}
+  - {what: 'English texts, including home, volunteer and policy pages', where: config/locales/en.yml}
+  - {what: Sign-in providers and auth server address, where: config/initializers/omniauth.rb}
+  - {what: Mail server and site domain, where: config/environments/production.rb}
+  - {what: 'Page templates, such as the donation page', where: app/views/pages}
+  - {what: Member fields rules and dietary options, where: app/models/member.rb}
+  - {what: Seed data, where: db/seeds.rb}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Login needs a separate codebar auth server (CODEBAR_AUTH_URL), not in this repo', 'Ticket webhook (event rsvp) keeps CSRF checks, so outside calls fail']
+source: https://github.com/codebar/planner
+commit: "62c6a19dca815e592d54292b8000099c39c6105f"
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7ac8fabfd2fa311e97cf6b65d791b6abaa898d8fe4739794d6b7000e712327bb"}
+copyright: Copyright (c) 2018 codebar
+stars: 108
+last_upstream_commit: "2026-12-27"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

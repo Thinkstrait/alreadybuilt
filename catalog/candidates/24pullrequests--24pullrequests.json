@@ -1,0 +1,137 @@
+{
+ "category": "social-network",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "24pullrequests--24pullrequests",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 303,
+   "loc": 11424,
+   "tokens": 155459
+  },
+  "requires": [
+   "ruby 4.0.10",
+   "node 24",
+   "apt libpq-dev"
+  ],
+  "setup": [
+   "bundle install",
+   "bundle exec rails db:schema:load"
+  ],
+  "build": null,
+  "run": "bundle exec rails server -p 3000",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "TFPULLREQUESTS_DATABASE_HOST",
+   "TFPULLREQUESTS_DATABASE_USER",
+   "TFPULLREQUESTS_DATABASE_PASSWORD",
+   "TFPULLREQUESTS_DATABASE_NAME",
+   "BUNDLE_PATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/24pullrequests/24pullrequests",
+  "commit": "aa8e13999e64ece1104b7db4e1d95a9a8d95d361",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "070f0e9846d69fc0eb392bba28c4d77bb33548572bedfd09c017214b46f84162"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 Andrew Nesbitt",
+  "stars": 1721,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Rails website that starts with PostgreSQL; only GitHub login and syncing need a GitHub account.",
+  "category": "social-network",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:4.0.10-bookworm",
+  "packages": [
+   "libpq-dev"
+  ],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "TFPULLREQUESTS_DATABASE_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "TFPULLREQUESTS_DATABASE_USER",
+    "value": "app"
+   },
+   {
+    "name": "TFPULLREQUESTS_DATABASE_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "TFPULLREQUESTS_DATABASE_NAME",
+    "value": "app"
+   },
+   {
+    "name": "BUNDLE_PATH",
+    "value": "vendor/bundle"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle install",
+   "bundle exec rails db:schema:load"
+  ],
+  "build": null,
+  "run": "bundle exec rails server -p 3000",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Home | 24 Pull Requests",
+  "elements": 35
+ },
+ "page_text": "Happy Holidays!\n24 Pull Requests is finished for 2026\n\nIn 2026, over 24 days, 0 contributors submitted 0 contributions to 0 different open source projects.\n\nHappy Holidays and see you all next year when we do it all again!\n\nWant to help out with open source projects in the meantime? Check out these other great initiatives:\n\nCodeTriage\n\nGive back to open source, one issue at a time, with CodeTriage. You’ll get one issue from your favorite repo per day to help you dig deeper, learn more, and stay involved with the code you rely on.\n\nContrib\n\nBrowse open source projects with issues for beginners.\n\nSee you on December 1st, 2027, Happy Hacking!\n’TIS THE SEASON\n\nYou’ve been benefiting from the use of open source projects all year. Now is the time to say thanks to the maintainers of those projects, and a little birdy tells me that they love receiving contributions!\n\nGET INVOLVED\n\nThere are lots of ways to get involved in an open source project: improving docs, designs or existing code, suppor",
+ "attempts": 1,
+ "usage": {
+  "input": 34803,
+  "output": 1566,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08527
+ }
+}

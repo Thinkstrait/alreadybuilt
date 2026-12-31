@@ -1,0 +1,72 @@
+schema_version: 1
+id: rubycentral--cfp-app
+name: CFP App
+description: Runs a conference call for proposals, talk review and scheduling for organizers and speakers.
+category: event-ticketing
+keywords: [conference, call for papers, talk submissions, speakers, abstracts, agenda]
+stack: [ruby, ruby-on-rails, postgresql]
+app_type: web
+features:
+  - text: Speakers submit and edit talk proposals
+    evidence: [app/controllers/proposals_controller.rb]
+  - text: Co-speaker invitations
+    evidence: [app/controllers/invitations_controller.rb]
+  - text: Team ratings and comments, optional blind review
+    evidence: [app/controllers/staff/proposal_reviews_controller.rb, app/policies/speaker_policy.rb]
+  - text: Accept, waitlist or reject talks, with emails
+    evidence: [app/controllers/staff/proposals_controller.rb]
+  - text: Schedule grid of rooms and time slots
+    evidence: [app/controllers/staff/grids_controller.rb]
+  - text: Program export as JSON
+    evidence: [app/controllers/staff/program_sessions_controller.rb]
+  - text: Team invites with reviewer and organizer roles
+    evidence: [app/controllers/staff/teammates_controller.rb]
+not_included: [Ticket sales, Online payments, Public API]
+good_for: Conferences choosing talks and building a schedule
+not_for: Selling tickets
+data_model: [Event, Proposal, Speaker, Rating, ProgramSession, TimeSlot, Teammate, User]
+auth: [email-password, oauth]
+external_services: [SMTP email service]
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 692, loc: 28334, tokens: 411529}
+requires: [ruby 4.1.0, node 26, apt libpq-dev]
+setup: [bundle install, yarn config set ignore-engines true, yarn install --frozen-lockfile, 'bin/rails db:prepare']
+build: yarn build && yarn build:css
+run: bin/rails server -p 3000
+test: null
+port: 3000
+open: /
+env_required: [DATABASE_URL, NODE_USE_ENV_PROXY, COREPACK_DEFAULT_TO_LATEST]
+config_files: []
+structure:
+  - {path: app/models, role: Records and state transitions}
+  - {path: app/controllers/staff, role: 'Review, selection, program and schedule'}
+  - {path: app/controllers/proposals_controller.rb, role: Speaker proposal flow}
+  - {path: app/views, role: HAML pages and mail templates}
+  - {path: app/javascript/controllers, role: Stimulus front-end behavior}
+  - {path: config/routes.rb, role: URL map}
+  - {path: engines/cfp_website, role: Optional public website}
+customize:
+  - {what: App name in navigation bar, where: app/views/layouts/_navbar.html.haml}
+  - {what: Colors, where: app/assets/stylesheets/base/css-colors.css}
+  - {what: Title and abstract length limits, where: app/models/proposal.rb}
+  - {what: Proposal form fields and texts, where: app/views/proposals/_form.html.haml}
+  - {what: Speaker demographic choices, where: app/models/speaker.rb}
+  - {what: Mail server and time zone, where: config/environments/production.rb}
+  - {what: OAuth sign-in provider setup, where: config/initializers/omniauth.rb}
+  - {what: Demo data and seeded admin, where: db/seeds.rb}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', db/seeds.rb creates an admin and demo users with a password stored in the repository, Needs Ruby 4.1.0; the README's 3.4.2 is outdated]
+source: https://github.com/rubycentral/cfp-app
+commit: "89746b0ea55f0f136446e508dd5b0b05e23022ea"
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a92ff2425ccf94b2c8e733cffa9da658472b8d44b74d32ea46421d7edde8e84d}
+copyright: Copyright (c) 2014 Ruby Central, Inc.
+stars: 238
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,73 @@
+schema_version: 1
+id: "24pullrequests--24pullrequests"
+name: "24 Pull Requests"
+description: Website to log December open source contributions and find projects.
+category: developer-tool
+keywords: [open source, advent calendar, coding challenge, developers, leaderboard]
+stack: [ruby, ruby-on-rails, postgresql]
+app_type: web
+features:
+  - text: Imports public December pull requests from GitHub
+    evidence: [app/models/pull_request_downloader.rb]
+  - text: Manual entry of other contributions
+    evidence: [app/controllers/contributions_controller.rb]
+  - text: 'Calendar: one contribution per December day'
+    evidence: [app/models/gift.rb]
+  - text: Project list filtered by language and label
+    evidence: [app/models/project_search.rb]
+  - text: User rankings by contribution count
+    evidence: [app/controllers/users_controller.rb]
+  - text: Daily or weekly reminder emails
+    evidence: [app/services/notification.rb, app/mailers/reminder_mailer.rb]
+  - text: Admins edit, feature and deactivate projects
+    evidence: [app/controllers/admin/projects_controller.rb]
+not_included: [Password sign-up, GitLab or Bitbucket tracking, Comments or direct messages]
+good_for: Running a December open source contribution event
+not_for: Year-round challenges
+data_model: [User, Contribution, Project, Gift, Skill, Organisation, Label]
+auth: [oauth]
+external_services: [GitHub]
+backing_services: [postgresql]
+ui_languages: [en, cs, de, el, es, fi, fr, hi, it, ja, nb, pl, pt-BR, ru, ta, th, tr, uk, zh-Hans, zh-Hant]
+size: {files: 303, loc: 11424, tokens: 155459}
+requires: [ruby 4.0.10, node 24, apt libpq-dev]
+setup: [bundle install, 'bundle exec rails db:schema:load']
+build: null
+run: bundle exec rails server -p 3000
+test: null
+port: 3000
+open: /
+env_required: [TFPULLREQUESTS_DATABASE_HOST, TFPULLREQUESTS_DATABASE_USER, TFPULLREQUESTS_DATABASE_PASSWORD, TFPULLREQUESTS_DATABASE_NAME, BUNDLE_PATH]
+config_files: []
+structure:
+  - {path: config/routes.rb, role: URL routes}
+  - {path: app/models, role: Data models and contribution rules}
+  - {path: app/controllers, role: Page and JSON request handling}
+  - {path: app/services, role: 'GitHub client, import and notifications'}
+  - {path: app/views, role: Page and email templates}
+  - {path: config/locales, role: Translated interface texts}
+  - {path: db/schema.rb, role: Database schema}
+  - {path: lib/tasks, role: 'Rake tasks for imports, emails and project scoring'}
+customize:
+  - {what: English interface texts, where: config/locales/en.yml}
+  - {what: GitHub organisation for admins and contributor list, where: app/models/user.rb}
+  - {what: Social meta tags and icons, where: app/views/application/_header.html.erb}
+  - {what: Home page content, where: app/views/static/homepage.html.erb}
+  - {what: Main site styles, where: app/assets/stylesheets/site.scss}
+  - {what: Mail link host and SMTP settings, where: config/environments/production.rb}
+  - {what: Reminder email sender, where: app/mailers/reminder_mailer.rb}
+  - {what: Calendar days that accept a contribution, where: app/models/gift.rb}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Anyone can unsubscribe another user by nickname at /unsubscribe, Admin rights come from 24pullrequests GitHub organisation membership, Non-production has a passwordless developer login]
+source: https://github.com/24pullrequests/24pullrequests
+commit: aa8e13999e64ece1104b7db4e1d95a9a8d95d361
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "070f0e9846d69fc0eb392bba28c4d77bb33548572bedfd09c017214b46f84162"}
+copyright: Copyright (c) 2021 Andrew Nesbitt
+stars: 1721
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

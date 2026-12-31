@@ -1,0 +1,132 @@
+{
+ "category": "event-ticketing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "rubycentral--cfp-app",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 692,
+   "loc": 28334,
+   "tokens": 411529
+  },
+  "requires": [
+   "ruby 4.1.0",
+   "node 26",
+   "apt libpq-dev"
+  ],
+  "setup": [
+   "bundle install",
+   "yarn config set ignore-engines true",
+   "yarn install --frozen-lockfile",
+   "bin/rails db:prepare"
+  ],
+  "build": "yarn build && yarn build:css",
+  "run": "bin/rails server -p 3000",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "NODE_USE_ENV_PROXY",
+   "COREPACK_DEFAULT_TO_LATEST"
+  ],
+  "config_files": [],
+  "source": "https://github.com/rubycentral/cfp-app",
+  "commit": "89746b0ea55f0f136446e508dd5b0b05e23022ea",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a92ff2425ccf94b2c8e733cffa9da658472b8d44b74d32ea46421d7edde8e84d"
+   }
+  ],
+  "copyright": "Copyright (c) 2014 Ruby Central, Inc.",
+  "stars": 238,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Rails app for managing conference proposals that needs only PostgreSQL; the GitHub and Twitter logins and SendGrid are optional.",
+  "category": "event-ticketing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:4.1.0-bookworm",
+  "packages": [
+   "libpq-dev"
+  ],
+  "php_extensions": [],
+  "node": "26",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   },
+   {
+    "name": "COREPACK_DEFAULT_TO_LATEST",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle install",
+   "yarn config set ignore-engines true",
+   "yarn install --frozen-lockfile",
+   "bin/rails db:prepare"
+  ],
+  "build": "yarn build && yarn build:css",
+  "run": "bin/rails server -p 3000",
+  "test": "RAILS_ENV=test bin/rails db:schema:load && bundle exec rspec --exclude-pattern \"spec/system/**/*_spec.rb\"",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/events/augustconf",
+  "title": "CFPApp",
+  "elements": 9
+ },
+ "page_text": "August Conf CFP\nLog in\nAugust Conf  Aug 31 - Sep 02, 2027  http://watsica.example/enriqueta_rogahn  info@seed.event\nAugust Conf CFP\nCFP OPEN\nCFP closes:\nJun 30, 2027 at 12:40pm PDT\n6 months left to submit your proposal\nSubmit a proposal\nCFP Stats\n8 proposals\nSeedConf wants you!\n\nThe first annual conference about seed data is happening\nin sunny Phoenix, Arizona on December 1st, 2016!\n\nIf your talk is about seed data in Rails apps, we want to hear about it!\n\nKogi bitters muggle magic vhs ennui.\n\nRoof post-ironic bitters put a bird on it. Seitan pork belly venmo chambray schlitz lo-fi kitsch ethical. Squid hammock typewriter microdosing. Selfies fashion axe meh. Cred direct trade before they sold out. Shoreditch authentic vice. Umami 8-bit vegan waistcoat swag. Butcher tacos fashion axe messenger bag tousled try-hard 90's. Skateboard diy portland.\n\nHeirloom fixie knausgaard. Echo gentrify semiotics. Raw denim art party narwhal mixtape. Godard hoodie pork belly diy kitsch. Readymade leggin",
+ "attempts": 3,
+ "usage": {
+  "input": 57596,
+  "output": 5243,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.16763
+ }
+}
