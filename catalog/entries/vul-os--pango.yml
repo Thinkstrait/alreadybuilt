@@ -1,0 +1,79 @@
+schema_version: 1
+id: vul-os--pango
+name: Pango
+description: Building maintenance jobs and unit inspections for property managers and landlords.
+category: real-estate
+keywords: [property, maintenance, repairs, landlord, inspection, work orders, facilities, move-out, rental]
+stack: [go, react, typescript, sqlite, chi]
+app_type: web
+features:
+  - text: Raise jobs per building and unit, with priority
+    evidence: [web/src/pages/RaiseJobPage.tsx]
+  - text: Job status workflow and assignment
+    evidence: [backend/internal/repo/job.go]
+  - text: Append-only cost and time entries per job
+    evidence: [backend/internal/api/jobs.go]
+  - text: Job notes marked internal or tenant-visible
+    evidence: [web/src/components/job/EventThread.tsx]
+  - text: Inspections with a condition rating per item
+    evidence: [web/src/pages/InspectionDetailPage.tsx]
+  - text: Move-in versus move-out comparison
+    evidence: [backend/internal/inspect/compare.go]
+  - text: Spend and hours reports per building and unit
+    evidence: [backend/internal/report/report.go]
+  - text: Optional sync between nodes or via shared folder
+    evidence: [backend/internal/sync/sync.go]
+not_included: [Tenant portal or tenant logins, Adding user accounts after the first, Recurring maintenance, Email or SMS notifications, Photo file upload and storage, 'Rent, lease and payment handling']
+good_for: Self-hosted use by small property teams
+not_for: Teams needing several logins
+data_model: [Organisation, User, Party, Building, Unit, Job, JobEvent, CostEntry, TimeEntry, Inspection, InspectionTemplate, Finding]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 157, loc: 30080, tokens: 437891}
+requires: [go 1.25, node 22]
+setup: [cd web && npm ci, cd backend && go mod download]
+build: cd web && npm run build && cd .. && bash scripts/build-embedded.sh
+run: "./backend/pango --demo --addr 127.0.0.1:8099"
+test: cd backend && go test ./...
+port: 8099
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: backend/cmd/pango, role: 'Entry point, command flags and demo data'}
+  - {path: backend/internal/api, role: HTTP routes and session auth}
+  - {path: backend/internal/domain, role: Entities and validation rules}
+  - {path: backend/internal/repo, role: Database reads and writes}
+  - {path: backend/internal/store, role: 'SQLite setup, migrations and change log'}
+  - {path: backend/internal/inspect, role: Inspection comparison logic}
+  - {path: backend/internal/report, role: Report totals}
+  - {path: backend/internal/sync, role: Peer and shared folder sync}
+  - {path: web/src/pages, role: Application screens}
+  - {path: web/src/lib, role: 'API client, auth state and formatting'}
+  - {path: scripts/build-embedded.sh, role: Builds the binary with the web app inside}
+customize:
+  - {what: Colour values for light and dark themes, where: web/src/index.css}
+  - {what: Navigation and app header, where: web/src/components/layout/AppShell.tsx}
+  - {what: Job statuses and validation rules on the server, where: backend/internal/domain/domain.go}
+  - {what: Status and priority definitions in the interface, where: web/src/lib/domain.ts}
+  - {what: Money formatting and parsing, where: web/src/lib/money.ts}
+  - {what: Unit label normalisation, where: backend/internal/domain/unit.go}
+  - {what: Database schema, where: backend/internal/store/migrations}
+  - {what: API routes, where: backend/internal/api/api.go}
+known_issues: [Only the first account can be registered; no way to add users, golang.org/x/crypto has critical vulnerabilities, Bundled mermaid.min.js is MPL-2.0]
+source: https://github.com/vul-os/pango
+commit: ba1e0853c82e039fd30100a2fbc5086b39622039
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE-MIT, sha256: "5dcff7a727db11453b91662953e9d2278c6947580d8d8853867647306a7b7748"}
+  - {path: LICENSE-APACHE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: Copyright (c) 2026 VulOS (https://github.com/vul-os)
+stars: 5
+last_upstream_commit: "2026-08-10"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

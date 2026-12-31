@@ -1,0 +1,78 @@
+schema_version: 1
+id: ctfd--ctfd
+name: CTFd
+description: Runs capture-the-flag contests where players or teams solve security challenges for points.
+category: giveaway-contest
+keywords: [ctf, capture the flag, cybersecurity, hacking contest, security training, scoreboard]
+stack: [python, flask, sqlalchemy, mysql, vuejs]
+app_type: web
+features:
+  - text: Challenges with categories, hints and static or regex flags
+    evidence: [CTFd/api/v1/challenges.py]
+  - text: Individual or team play with invite codes
+    evidence: [CTFd/teams.py]
+  - text: Scoreboard with score freeze
+    evidence: [CTFd/utils/scores/__init__.py]
+  - text: Dynamic scoring that lowers values as solves grow
+    evidence: [CTFd/plugins/challenges/decay.py]
+  - text: Modules restricted to chosen audiences
+    evidence: [CTFd/utils/modules/__init__.py]
+  - text: Sign-up, email confirmation and password reset
+    evidence: [CTFd/auth.py]
+  - text: Markdown or HTML pages edited by admins
+    evidence: [CTFd/api/v1/pages.py]
+  - text: Backup export and import, and CSV import
+    evidence: [CTFd/admin/__init__.py]
+  - text: File uploads to local disk or S3
+    evidence: [CTFd/utils/uploads/uploaders.py]
+not_included: [Per-player challenge containers, Online payments, Two-factor authentication, SAML or LDAP sign-in]
+good_for: Security clubs, classes and events hosting their own CTF
+not_for: General courses with lessons and graded coursework
+data_model: [Users, Teams, Challenges, Submissions, Awards]
+auth: [email-password, api-key, oauth]
+external_services: []
+backing_services: []
+ui_languages: [en, de, pl, es, ar, zh-CN, zh-TW, fr, ko, ru, pt-BR, sk, ja, it, vi, ca, el, fi, ro, sl, sv, he, uz, sr, 'no', hr, cs, id]
+size: {files: 678, loc: 82570, tokens: 1127385}
+requires: [python 3.11]
+setup: [pip install -r requirements.txt, pip install pytest==8.4.2 pytest-randomly==4.1.0 pytest-xdist==3.8.0 psycopg2-binary==2.9.13 moto==4.2.14 flask_profiler==1.8.1 flask-debugtoolbar==0.15.1 Faker==4.18.0]
+build: null
+run: python serve.py --port 4000
+test: AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test TESTING_DATABASE_URL=sqlite:// python -m pytest -n auto tests
+port: 4000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: CTFd/__init__.py, role: 'App factory, theme loading and blueprint registration'}
+  - {path: CTFd/models/__init__.py, role: Database models}
+  - {path: CTFd/api/v1, role: REST API endpoints}
+  - {path: CTFd/auth.py, role: 'Registration, login, password reset and OAuth'}
+  - {path: CTFd/admin, role: Admin panel routes}
+  - {path: CTFd/themes/core, role: Player-facing theme}
+  - {path: CTFd/themes/admin, role: Admin panel theme}
+  - {path: CTFd/plugins, role: 'Challenge types, flag types and plugin loader'}
+  - {path: CTFd/utils, role: 'Scoring, email, uploads, export and other helpers'}
+  - {path: migrations/versions, role: Database schema migrations}
+customize:
+  - {what: 'Database, Redis, email, upload and OAuth setting loading', where: CTFd/config.py}
+  - {what: Player page layout and texts, where: CTFd/themes/core/templates}
+  - {what: New challenge types and other plugins, where: CTFd/plugins}
+  - {what: Score decay formulas of standard challenges, where: CTFd/plugins/challenges/decay.py}
+  - {what: Ranking and standings rules, where: CTFd/utils/scores/__init__.py}
+  - {what: Default email texts, where: CTFd/constants/email.py}
+  - {what: Stored data and fields, where: CTFd/models/__init__.py}
+known_issues: ["1 npm package has a critical vulnerability", Fonts in the core-deprecated theme are under CC-BY-4.0 and OFL-1.1]
+source: https://github.com/CTFd/CTFd
+commit: "177ba66725994b20b470f11370f35f1454a64427"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: dcaf3b3bff458b6b715ea9c18d16dee2cd69e19a4c31055327e77a0317f4ca69}
+copyright: null
+stars: 6961
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

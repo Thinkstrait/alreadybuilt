@@ -1,0 +1,134 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "theomeunier--uptime-kotlin",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 1173,
+   "loc": 72307,
+   "tokens": 1083564
+  },
+  "requires": [
+   "gradle 9",
+   "java 25",
+   "node 24"
+  ],
+  "setup": [
+   "npm --prefix apps/app ci"
+  ],
+  "build": "npm --prefix apps/app run build -- --outDir ../../backend/api/src/main/resources/META-INF/resources && gradle :backend:api:assemble --no-daemon",
+  "run": "java -jar backend/api/build/quarkus-app/quarkus-run.jar",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "QUARKUS_DATASOURCE_USERNAME",
+   "QUARKUS_DATASOURCE_PASSWORD",
+   "QUARKUS_DATASOURCE_JDBC_URL",
+   "ENCRYPTION_MASTER_KEY",
+   "MP_JWT_VERIFY_ISSUER",
+   "SCHEDULER_STRATEGY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/TheoMeunier/uptime-kotlin",
+  "commit": "fc592d9a207ab6fc64c25c2accb639a4cba6fe2c",
+  "main_language": "kotlin",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a38b7fe0995e4615dd550ac9e14e151ec9f27c0acc758ef715786c073671e41c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Theo Meunier",
+  "stars": 80,
+  "last_upstream_commit": "2026-12-28",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted uptime monitoring web application (Quarkus backend and React frontend) that needs only PostgreSQL.",
+  "category": "uptime-monitoring",
+  "app_type": "web",
+  "verify": "web",
+  "image": "gradle:9-jdk25",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "QUARKUS_DATASOURCE_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "QUARKUS_DATASOURCE_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "QUARKUS_DATASOURCE_JDBC_URL",
+    "value": "jdbc:postgresql://localhost:5432/app"
+   },
+   {
+    "name": "ENCRYPTION_MASTER_KEY",
+    "value": "dGVzdHRlc3R0ZXN0dGVzdHRlc3R0ZXN0dGVzdHRlc3Q="
+   },
+   {
+    "name": "MP_JWT_VERIFY_ISSUER",
+    "value": "https://issuer.uptime-kotlin.com"
+   },
+   {
+    "name": "SCHEDULER_STRATEGY",
+    "value": "database"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm --prefix apps/app ci"
+  ],
+  "build": "npm --prefix apps/app run build -- --outDir ../../backend/api/src/main/resources/META-INF/resources && gradle :backend:api:assemble --no-daemon",
+  "run": "java -jar backend/api/build/quarkus-app/quarkus-run.jar",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/setup",
+  "title": "Uptime Kotlin",
+  "elements": 8
+ },
+ "page_text": "Uptime Kotlin\nCreate your account\nEnter your email address to create the first user and initialize the application.\nFull Name\nEmail\nPassword\nConfirmation Password\n\nMust be at least 8 characters long\n\nCreate first account",
+ "attempts": 1,
+ "usage": {
+  "input": 62410,
+  "output": 3570,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.16052
+ }
+}

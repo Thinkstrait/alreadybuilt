@@ -1,0 +1,77 @@
+schema_version: 1
+id: dnote--dnote
+name: Dnote
+description: Command line notebook for developers and AI agents, with an optional self-hosted sync server.
+category: notes
+keywords: [notes, notebook, knowledge base, snippets, cheat sheet, terminal, command line, sync, agent memory]
+stack: [go, sqlite, gorm]
+app_type: cli
+features:
+  - text: Add, view, edit and remove notes in books
+    evidence: [pkg/cli/cmd/add/add.go, pkg/cli/cmd/edit/note.go]
+  - text: Full-text search, including partial words
+    evidence: [pkg/cli/cmd/find/find.go]
+  - text: Browse and search notes in a local web page
+    evidence: [pkg/cli/cmd/view/browser.go]
+  - text: Sync between devices via a self-hosted server
+    evidence: [pkg/cli/cmd/sync/sync.go]
+  - text: REST API with scoped API tokens
+    evidence: [pkg/server/controllers/routes.go]
+  - text: MCP endpoint for AI clients
+    evidence: [pkg/server/controllers/mcp.go]
+  - text: Web sign-up, login, password reset and settings
+    evidence: [pkg/server/controllers/users.go]
+  - text: Web pages for note counts and API tokens
+    evidence: [pkg/server/controllers/home.go, pkg/server/controllers/tokens.go]
+not_included: [Reading notes in the server web UI, Sharing notes between users, File attachments, Note tags, Note encryption, Two-factor login, Mobile apps]
+good_for: Developers and AI agents keeping text notes, with optional sync to their own server.
+not_for: People wanting a graphical editor, mobile app or shared team notes.
+data_model: [User, Book, Note, Session, APIToken, Token]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 284, loc: 42848, tokens: 608204}
+requires: [go 1.27, node 22]
+setup: [go mod download, npm ci --prefix pkg/server/assets, cd pkg/server/assets && ./styles/build.sh && ./js/build.sh]
+build: go build -tags fts5 -ldflags "-X github.com/dnote/dnote/pkg/server/buildinfo.CSSFiles=main.css -X github.com/dnote/dnote/pkg/server/buildinfo.JSFiles=main.js" -o build/dnote-server ./pkg/server
+run: "./build/dnote-server start"
+test: go test -tags fts5 -p 1 ./pkg/server/...
+port: 3001
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: pkg/cli/main.go, role: CLI entry point and command registration}
+  - {path: pkg/cli/cmd, role: CLI commands}
+  - {path: pkg/cli/database, role: Local SQLite models and queries}
+  - {path: pkg/cli/migrate, role: Local database migrations}
+  - {path: pkg/server/cmd, role: 'Server commands: start, user, token'}
+  - {path: pkg/server/controllers, role: 'Web, API and MCP handlers and routes'}
+  - {path: pkg/server/app, role: Server business logic}
+  - {path: pkg/server/database, role: Server models and migrations}
+  - {path: pkg/server/views/templates, role: Web page templates}
+  - {path: pkg/server/assets, role: 'Styles, scripts and icons'}
+customize:
+  - {what: Web page texts and layout, where: pkg/server/views/templates}
+  - {what: Web styles, where: pkg/server/assets/styles/src}
+  - {what: Logo on web pages, where: pkg/server/views/templates/icons}
+  - {what: Email texts, where: pkg/server/mailer/templates}
+  - {what: Sender email address, where: pkg/server/app/email.go}
+  - {what: Web and API routes, where: pkg/server/controllers/routes.go}
+  - {what: MCP tools for AI clients, where: pkg/server/controllers/mcp.go}
+  - {what: 'Server port, URL and database path defaults', where: pkg/server/config/config.go}
+known_issues: [Sign-up is open to anyone unless DisableRegistration=true]
+source: https://github.com/dnote/dnote
+commit: c92135b98cbd49609f0cab0a568c7f35930e7618
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac"}
+copyright: null
+stars: 3114
+last_upstream_commit: "2026-11-29"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

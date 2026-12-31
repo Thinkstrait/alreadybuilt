@@ -1,0 +1,70 @@
+schema_version: 1
+id: voxray-ai--voxray
+name: Voxray
+description: Server that runs spoken AI agents over WebSocket, WebRTC or phone streams, for developers.
+category: chatbot-rag
+keywords: [voice assistant, voice bot, voice agent, phone bot, call center, speech to speech, talking ai]
+stack: [go, webrtc, websocket, react]
+app_type: api
+features:
+  - text: 'Voice chat pipeline: speech-to-text, LLM reply, text-to-speech'
+    evidence: [cmd/voxray/main.go, pkg/services/factory.go]
+  - text: Audio over WebSocket or WebRTC
+    evidence: [pkg/server/server.go]
+  - text: Optional session audio recording uploaded to S3
+    evidence: [pkg/recording/uploader.go, cmd/voxray/main.go]
+  - text: Optional transcript storage in Postgres or MySQL
+    evidence: [pkg/transcripts/sqlstore.go]
+  - text: Browser page for talking to the agent
+    evidence: [web/app.jsx]
+  - text: Prometheus metrics, health and readiness endpoints
+    evidence: [pkg/server/server.go]
+not_included: [Document search (RAG), User accounts, Rate limiting, API or screen to browse past transcripts]
+good_for: Developers adding a self-hosted voice bot to a web or phone product.
+not_for: Non-developers wanting a no-code bot builder or a ready multi-user product.
+data_model: [Session, call_transcripts]
+auth: [api-key]
+external_services: [Speech and LLM provider APIs]
+backing_services: []
+ui_languages: [en]
+size: {files: 317, loc: 29961, tokens: 373492}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o voxray ./cmd/voxray
+run: "./voxray -config config.json"
+test: go test ./...
+port: 8080
+open: /metrics
+env_required: []
+config_files:
+  - {path: config.json, purpose: Server configuration with providers and a placeholder API key.}
+structure:
+  - {path: cmd/voxray/main.go, role: Entry point and voice pipeline assembly}
+  - {path: pkg/server/server.go, role: 'HTTP routes, API key check, telephony and Daily'}
+  - {path: pkg/services, role: AI provider clients and factory}
+  - {path: pkg/processors, role: 'Pipeline stages such as STT, LLM, TTS and turns'}
+  - {path: pkg/pipeline, role: Pipeline runner and processor registry}
+  - {path: pkg/transport, role: 'WebSocket, WebRTC and other transports'}
+  - {path: web, role: Browser page served at the root path}
+customize:
+  - {what: System prompt (hardcoded), where: cmd/voxray/main.go}
+  - {what: 'Providers, models, voice (in config.json copied from this)', where: config.example.json}
+  - {what: Add an AI provider, where: pkg/services/factory.go}
+  - {what: Browser page texts and look, where: web/app.jsx}
+  - {what: HTTP routes and access rules, where: pkg/server/server.go}
+  - {what: New settings and env overrides, where: pkg/config/config.go}
+known_issues: [Voice mode needs both provider and model in config; otherwise no AI pipeline runs., system_prompt in config is ignored., Open by default; /telephony/ws and /metrics have no API key check., "2 dependencies (pion/dtls v2, v3) have critical vulnerabilities."]
+source: https://github.com/Voxray-AI/Voxray
+commit: "4747b666177a0ae9f05fe276ba6671202628e270"
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+  - {path: NOTICE, sha256: "2069c70190cd6992f518a061038916cfc8facef79519c5b1957893703b3d393a"}
+copyright: Copyright 2026 Voxray-AI
+stars: 4
+last_upstream_commit: "2026-06-15"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 12, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

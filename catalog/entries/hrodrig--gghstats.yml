@@ -1,0 +1,79 @@
+schema_version: 1
+id: hrodrig--gghstats
+name: gghstats
+description: Dashboard and CLI that keeps GitHub repository traffic history beyond 14 days for maintainers.
+category: analytics-dashboard
+keywords: [github traffic, repo stats, clones, page views, stars, open source, analytics]
+stack: [go, sqlite, chart.js]
+app_type: web
+features:
+  - text: Scheduled sync of GitHub views, clones, referrers and stars
+    evidence: [internal/sync/sync.go]
+  - text: Repository list with search, sorting and totals
+    evidence: [internal/server/server.go]
+  - text: Per-repository traffic and star charts
+    evidence: [web/templates/repo.html]
+  - text: Head-to-head score comparing two repositories
+    evidence: [internal/server/h2h.go]
+  - text: SVG badges for READMEs
+    evidence: [internal/server/badge.go]
+  - text: Alerts to Slack, webhook, Loki or email
+    evidence: [internal/alert/sender.go]
+  - text: CLI report, CSV export, backup and restore
+    evidence: [cmd/gghstats/export.go, cmd/gghstats/backup.go]
+  - text: JSON API protected by a token
+    evidence: [internal/server/server.go]
+  - text: MCP server over the stored data
+    evidence: [cmd/gghstats/mcp.go]
+not_included: [Dashboard user accounts or login, GitHub OAuth or App sign-in, GitLab or other code hosts, PostgreSQL or MySQL storage]
+good_for: Maintainers hosting their own long-term GitHub traffic history.
+not_for: General website analytics or per-user access control.
+data_model: [repos, views, clones, referrers, paths, stars, pins, featured]
+auth: [api-key]
+external_services: [GitHub]
+backing_services: []
+ui_languages: [en, es, de, fr, pt-BR, bg, ru]
+size: {files: 222, loc: 36921, tokens: 458881}
+requires: [go 1.27.5]
+setup: [go mod download]
+build: go build -o gghstats ./cmd/gghstats
+run: "./gghstats serve --demo"
+test: go test ./...
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/gghstats, role: 'CLI commands, server startup and MCP server'}
+  - {path: internal/server, role: 'HTTP routes, page handlers, JSON API and badges'}
+  - {path: internal/sync, role: 'Sync cycle, repository filter and coordinator'}
+  - {path: internal/github, role: GitHub API client}
+  - {path: internal/store, role: SQLite schema and queries}
+  - {path: internal/alert, role: Alert rules and delivery}
+  - {path: internal/h2h, role: Comparison scoring and momentum}
+  - {path: internal/i18n, role: Translations and number formatting}
+  - {path: web/templates, role: HTML pages}
+  - {path: web/static, role: CSS and browser JavaScript}
+customize:
+  - {what: 'Name, sidebar and page layout', where: web/templates/layout.html}
+  - {what: Styles and colors, where: web/static/app.css}
+  - {what: English interface texts, where: internal/i18n/locales/en.json}
+  - {what: 'Token, repo filter, sync interval (copy to .env)', where: ".env.example"}
+  - {what: Head-to-head scoring formula, where: internal/h2h/score.go}
+  - {what: Database schema, where: internal/store/store.go}
+  - {what: Favicons and app icons, where: assets/favicons}
+  - {what: Page and API routes, where: internal/server/server.go}
+known_issues: [Dashboard pages are public; the API token does not guard them., /metrics has no authentication., Pages load scripts and fonts from public CDNs., Real data needs GGHSTATS_GITHUB_TOKEN; --demo works without.]
+source: https://github.com/hrodrig/gghstats
+commit: "0f3e19cd5f9c6d57c2ffbb71473447030e34c3eb"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7ac5cee0ef02b2d9de2a3b011b06b52cf49c5eca3a1bcd2708dba7e97a9675bb"}
+copyright: Copyright (c) 2026 hrodrig
+stars: 9
+last_upstream_commit: "2026-12-11"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

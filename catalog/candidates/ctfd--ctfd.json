@@ -1,0 +1,102 @@
+{
+ "category": "learning-lms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ctfd--ctfd",
+  "backing_services": [],
+  "size": {
+   "files": 678,
+   "loc": 82570,
+   "tokens": 1127385
+  },
+  "requires": [
+   "python 3.11"
+  ],
+  "setup": [
+   "pip install -r requirements.txt",
+   "pip install pytest==8.4.2 pytest-randomly==4.1.0 pytest-xdist==3.8.0 psycopg2-binary==2.9.13 moto==4.2.14 flask_profiler==1.8.1 flask-debugtoolbar==0.15.1 Faker==4.18.0"
+  ],
+  "build": null,
+  "run": "python serve.py --port 4000",
+  "test": "AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test TESTING_DATABASE_URL=sqlite:// python -m pytest -n auto tests",
+  "port": 4000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/CTFd/CTFd",
+  "commit": "177ba66725994b20b470f11370f35f1454a64427",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "dcaf3b3bff458b6b715ea9c18d16dee2cd69e19a4c31055327e77a0317f4ca69"
+   }
+  ],
+  "copyright": null,
+  "stars": 6961,
+  "last_upstream_commit": "2026-12-25",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "CTFd/themes/core-deprecated/static/css/fonts.dev.css is under CC-BY-4.0",
+  "CTFd/themes/core-deprecated/static/css/fonts.dev.css is under OFL-1.1",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "CTFd is a complete Capture The Flag web platform that runs with SQLite and a filesystem cache, needing no external accounts.",
+  "category": "learning-lms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt",
+   "pip install pytest==8.4.2 pytest-randomly==4.1.0 pytest-xdist==3.8.0 psycopg2-binary==2.9.13 moto==4.2.14 flask_profiler==1.8.1 flask-debugtoolbar==0.15.1 Faker==4.18.0"
+  ],
+  "build": null,
+  "run": "python serve.py --port 4000",
+  "test": "AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test TESTING_DATABASE_URL=sqlite:// python -m pytest -n auto tests",
+  "example": null,
+  "port": 4000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4000/setup",
+  "title": "CTFd",
+  "elements": 18
+ },
+ "page_text": "CTFd\nUsers\nScoreboard\nChallenges\n Register\n Login\n \nSetup\nGeneral\nMode\nSettings\nAdministration\nStyle\nDate & Time\nIntegrations\nEvent Name\nThe name of your CTF event/workshop\nEvent Description\nDescription for the CTF\nNext\nPowered by CTFd",
+ "attempts": 2,
+ "usage": {
+  "input": 57493,
+  "output": 3217,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14716
+ }
+}

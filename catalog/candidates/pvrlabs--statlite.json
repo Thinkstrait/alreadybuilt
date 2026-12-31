@@ -1,0 +1,98 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "pvrlabs--statlite",
+  "backing_services": [],
+  "size": {
+   "files": 318,
+   "loc": 47599,
+   "tokens": 699676
+  },
+  "requires": [
+   "go 1.27"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o statlite ./cmd/statlite",
+  "run": "./statlite --config statlite.yaml",
+  "test": "go test ./...",
+  "port": 9090,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/PVRLabs/statlite",
+  "commit": "2d22847d48c3421891fe6da199c22d8aa4548ed4",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8aa65be8f59fd56c1b1bfa546c566a3c625acbf3309c7b4e69fb26b74838e431"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 PVRLabs",
+  "stars": 401,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 8,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc, Go/golang.org/x/crypto GHSA-jppx-rxg9-jmrx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "StatLite is a complete self-hosted monitoring server with a web dashboard, using embedded SQLite and needing no external accounts or services.",
+  "category": "uptime-monitoring",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o statlite ./cmd/statlite",
+  "run": "./statlite --config statlite.yaml",
+  "test": "go test ./...",
+  "example": null,
+  "port": 9090,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:9090",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:9090/?target=statlite-self&range=1h",
+  "title": "StatLite",
+  "elements": 25
+ },
+ "page_text": "StatLite\n1h\n24h\n7d\n30d\n90d\nTARGET:\n●\nstatlite-self\nhttp://127.0.0.1:9090/statlite/metrics\nStatLite self-monitoring · Metrics v1\ni\nAPP STATUS\ni\nUP\nDB HEALTH\ni\nUP\nSTARTED\nDec 31, 07:18:43 PM\nRESTART\ni\nNone\nPOLL FAILURES\n0\nLAST POLL\nSuccessful\nDec 31, 07:18:46 PM\nApplication\nRequests\ni\nHTTP errors\ni\nAverage latency (ms)\ni\nProcess runtime\ni\nHost resources\nHost runtime\ni\nDisk (GB)\ni\nDisk — 511.4 MB / 13.7 GB · 3.7%\nRecent events\nNo recent events\nLatest snapshot\n{\n  \"poll_id\": 2,\n  \"app_run_id\": 1,\n  \"status\": \"ok\",\n  \"result\": {\n    \"target_name\": \"statlite-self\",\n    \"poll_started_at\": \"2026-12-31T19:18:46.803358297Z\",\n    \"poll_finished_at\": \"2026-12-31T19:18:46.803903501Z\",\n    \"health_status\": \"UP\",\n    \"db_health_status\": \"UP\",\n    \"process_start_time\": \"2026-12-31T19:18:43.797289703Z\",\n    \"samples\": [\n      {\n        \"key\": \"process_start_time\",\n        \"kind\": \"gauge\",\n        \"value\": 1798744723.7972896,\n        \"unit\": \"unix_seconds\"\n      },\n      {\n        \"key\": \"http_requests_",
+ "attempts": 1,
+ "usage": {
+  "input": 21067,
+  "output": 1064,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05277
+ }
+}

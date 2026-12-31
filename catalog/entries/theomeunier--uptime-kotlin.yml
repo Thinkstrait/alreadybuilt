@@ -1,0 +1,67 @@
+schema_version: 1
+id: theomeunier--uptime-kotlin
+name: Uptime Kotlin
+description: Self-hosted uptime monitoring and status pages for teams.
+category: uptime-monitoring
+keywords: [uptime, monitoring, status page, downtime, alerts, incidents, server health]
+stack: [kotlin, quarkus, react, typescript, postgresql]
+app_type: web
+features:
+  - text: HTTP, network, database, queue, Docker and heartbeat checks
+    evidence: [apps/app/src/features/probes/enums/probe-enum.ts]
+  - text: Alerts by email, Slack, Telegram, webhook and more
+    evidence: [apps/app/src/features/notifications/enums/notification-type-enum.ts]
+  - text: Incident history with notes and CSV export
+    evidence: [apps/app/src/features/incidents/services/incident-service.ts]
+  - text: Status pages with custom domains, plus announcements
+    evidence: [apps/app/src/features/status-pages/services/status-page-service.ts]
+  - text: One-off and recurring maintenance windows
+    evidence: [apps/app/src/features/maintenances/services/maintenance-service.ts]
+  - text: Admin and read-only roles, two-factor login
+    evidence: [apps/app/src/features/auth/lib/permissions.ts, apps/app/src/features/two-factor/services/two-factor-service.ts]
+not_included: [SSO or LDAP login, SMS alerts, Status page subscribers, Separate organizations, On-call escalation, API keys]
+good_for: Teams that self-host service monitoring and status pages
+not_for: A multi-customer SaaS without adding tenancy
+data_model: [Probe, Incident, Notification, Maintenance, StatusPage, Announcement, Tag, User]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en, fr, de, es]
+size: {files: 1173, loc: 72307, tokens: 1083564}
+requires: [gradle 9, java 25, node 24]
+setup: [npm --prefix apps/app ci]
+build: npm --prefix apps/app run build -- --outDir ../../backend/api/src/main/resources/META-INF/resources && gradle :backend:api:assemble --no-daemon
+run: java -jar backend/api/build/quarkus-app/quarkus-run.jar
+test: null
+port: 8080
+open: /
+env_required: [QUARKUS_DATASOURCE_USERNAME, QUARKUS_DATASOURCE_PASSWORD, QUARKUS_DATASOURCE_JDBC_URL, ENCRYPTION_MASTER_KEY, MP_JWT_VERIFY_ISSUER, SCHEDULER_STRATEGY]
+config_files: []
+structure:
+  - {path: backend/api, role: HTTP API}
+  - {path: backend/worker, role: Separate check worker}
+  - {path: libs/core, role: 'Checks, alerts and scheduled jobs'}
+  - {path: libs/databases, role: Entities and repositories}
+  - {path: apps/app/src/features, role: Interface code by feature}
+  - {path: apps/app/src/main.tsx, role: Interface routes}
+  - {path: docker, role: Image builds}
+customize:
+  - {what: Colors and theme, where: apps/app/src/assets/index.css}
+  - {what: API server settings, where: backend/api/src/main/resources/application.properties}
+  - {what: Monitor form fields per protocol, where: apps/app/src/features/probes/components/config/probe-type.ts}
+  - {what: Check execution, where: libs/core/src/main/kotlin/fr/tmenier/core/probes}
+  - {what: Alert delivery, where: libs/core/src/main/kotlin/fr/tmenier/core/notifications}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', The /status page of enabled monitors is public unless set to private]
+source: https://github.com/TheoMeunier/uptime-kotlin
+commit: fc592d9a207ab6fc64c25c2accb639a4cba6fe2c
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a38b7fe0995e4615dd550ac9e14e151ec9f27c0acc758ef715786c073671e41c}
+copyright: Copyright (c) 2026 Theo Meunier
+stars: 80
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

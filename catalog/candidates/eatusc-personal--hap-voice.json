@@ -1,0 +1,116 @@
+{
+ "category": "helpdesk",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "eatusc-personal--hap-voice",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 101,
+   "loc": 6670,
+   "tokens": 112343
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npm run db:setup",
+   "npm run db:seed"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "port": 3010,
+  "open": "/login",
+  "env_required": [
+   "DATABASE_URL",
+   "DASHBOARD_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/eatusc-personal/hap-voice",
+  "commit": "4224b5d0b1be1dda17d2c3f7a6a59f3f2c3e7f16",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "870672344e9c43b85e405a366ceb25bcbbbadb4ba109cace79990561ab96b367"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Eric Lai",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete voice receptionist with a dashboard that starts with local Postgres; Twilio and OpenRouter accounts are only needed for calls and AI features.",
+  "category": "helpdesk",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "DASHBOARD_PASSWORD",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npm run db:setup",
+   "npm run db:seed"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": 3010,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3010",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3010/login",
+  "title": "hap-voice — call console",
+  "elements": 10
+ },
+ "page_text": "●\nhap-voice\nCalls\nTexts\nPotential spam\nBlocked\nKnowledge\nHow it works\nSettings\n●\nhap-voice\nSign in\nDashboard password\nSign in",
+ "attempts": 1,
+ "usage": {
+  "input": 13303,
+  "output": 1032,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03693
+ }
+}
