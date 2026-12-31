@@ -1,0 +1,78 @@
+schema_version: 1
+id: drehelis--gcp-emulator-ui
+name: GCP Emulator UI
+description: Web UI for developers to browse and edit data in local Google Cloud emulators.
+category: developer-tool
+keywords: [gcp, emulator, local testing, message queue, file storage, database viewer]
+stack: [vuejs, typescript, vite, pinia]
+app_type: web
+features:
+  - text: 'Pub/Sub topics: create, view, manage'
+    evidence: [src/views/topics/TopicsListView.vue]
+  - text: Pull and push subscriptions
+    evidence: [src/components/forms/SubscriptionFormFields.vue]
+  - text: Publish messages with attributes and variables
+    evidence: [src/components/modals/PublishMessageModal.vue]
+  - text: Reusable message templates
+    evidence: [src/stores/messageTemplates.ts]
+  - text: Cloud Storage emulator API client for buckets and objects
+    evidence: [src/api/storage.ts]
+  - text: Firestore emulator API client for documents
+    evidence: [src/api/firestore.ts]
+  - text: Firestore query screen
+    evidence: [src/views/firestore/QueryView.vue, src/utils/firestorePipeline.ts]
+  - text: Datastore-mode emulator API client for entities
+    evidence: [src/api/datastore.ts]
+  - text: Import and export of emulator data
+    evidence: [src/views/ImportExportView.vue]
+not_included: [User sign-in, Pub/Sub schema screens, Bigtable or Spanner emulators]
+good_for: Developers inspecting and seeding GCP emulators they run themselves
+not_for: Managing real Google Cloud projects or public hosting
+data_model: [MessageTemplate, pubsub-projects, firestore-databases]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 207, loc: 53004, tokens: 746676}
+requires: [bun 1, node 24]
+setup: [bun install, cp .env.example .env]
+build: null
+run: bun run dev
+test: bun run test --run
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/views, role: Pages for each emulator service}
+  - {path: src/components, role: 'Modals, forms, editors and import/export panels'}
+  - {path: src/api, role: HTTP clients for the emulator APIs}
+  - {path: src/stores, role: 'Pinia state for projects, topics, storage and data'}
+  - {path: src/composables, role: 'Form, navigation and import/export logic'}
+  - {path: src/router/index.ts, role: Routes and navigation guards}
+  - {path: src/utils, role: 'Template storage, converters and helpers'}
+  - {path: deployments, role: 'Dockerfile, nginx proxy and runtime config script'}
+  - {path: docker-compose.yml, role: Runs the emulators together with the UI}
+customize:
+  - {what: HTML metadata and initial page title, where: index.html}
+  - {what: Logo image used by the auth and fullscreen layouts, where: public/logo.svg}
+  - {what: Default page layout, where: src/layouts/DefaultLayout.vue}
+  - {what: Pages and routes, where: src/router/index.ts}
+  - {what: Emulator health checks and labels, where: src/composables/useServiceConnections.ts}
+  - {what: Production proxy to the emulators, where: deployments/nginx.conf}
+  - {what: Emulator addresses and ports in Docker, where: docker-compose.yml}
+  - {what: 'Installable app name, colors and dev server', where: vite.config.ts}
+known_issues: ['No access control: the route auth check always passes.', 'Schema, consume, login and 404 pages say ''Coming soon''.', 'Datastore import/export uses a file server endpoint, set by VITE_FILE_SERVER_BASE_URL.', "2 packages have critical vulnerabilities."]
+source: https://github.com/drehelis/gcp-emulator-ui
+commit: "072e06b38ca294082bcc1c5dd471fed8bd12780b"
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1fd2ce150912007690c2b9552845508b2be6a01e443848959dad167c1203e244"}
+copyright: Copyright (c) 2025 Danny Rehelis
+stars: 48
+last_upstream_commit: "2026-12-27"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

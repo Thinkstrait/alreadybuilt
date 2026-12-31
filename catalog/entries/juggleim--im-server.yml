@@ -1,0 +1,74 @@
+schema_version: 1
+id: juggleim--im-server
+name: JuggleIM
+description: Self-hosted chat server for developers adding private and group messaging to their own apps.
+category: chat
+keywords: [instant messaging, messenger, group chat, in-app chat, private messaging]
+stack: [go, gin, mysql, websocket, protobuf]
+app_type: api
+features:
+  - text: WebSocket client connections with token login
+    evidence: [services/connectmanager/server/imlistener.go]
+  - text: Send private, group and broadcast messages by API
+    evidence: [services/apigateway/apis/msg.go]
+  - text: Message history query, recall and edit
+    evidence: [services/apigateway/apis/hismsg.go]
+  - text: Conversation unread counts, pins and tags
+    evidence: [services/conversation/starter.go]
+  - text: Group members and muting
+    evidence: [services/apigateway/apis/group.go]
+  - text: Push notifications
+    evidence: [services/pushmanager/starter.go]
+  - text: Call room signaling
+    evidence: [services/rtcroom/starter.go]
+not_included: [Web chat and admin console source, Multi-node clustering, Live chat rooms, Message search API, End-to-end encryption]
+good_for: Adding chat to your product; needs MySQL
+not_for: A finished chat app to restyle from this code alone
+data_model: [apps, users, groupinfos, groupmembers, conversations, p_hismsgs, g_hismsgs, inboxmsgs]
+auth: [api-key, email-password]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en, zh]
+size: {files: 734, loc: 72163, tokens: 903311}
+requires: [go 1.26, apt default-mysql-client]
+setup: [go mod download, mysql --force -h 127.0.0.1 -u app -papp app < sql/imserver.sql, mysql -h 127.0.0.1 -u app -papp app < local/inboxmsgs_split.sql, mysql -h 127.0.0.1 -u app -papp app < docker/mysql-init/02-connect-address.sql]
+build: go build -o local/imserver ./launcher
+run: cd local && ./imserver
+test: go test ./simulator/benchmark ./services/commonservices/... ./commons/metrics/...
+port: 8090
+open: /
+env_required: []
+config_files:
+  - {path: local/conf/config.yml, purpose: Local server config with the MySQL connection and listening ports.}
+  - {path: local/inboxmsgs_split.sql, purpose: Creates the one table that the repository's schema file fails to create because of a stray '+' character.}
+structure:
+  - {path: launcher/main.go, role: Entry point that loads the services}
+  - {path: services/apigateway, role: Server REST API}
+  - {path: services/connectmanager, role: WebSocket gateway and client login}
+  - {path: services/message, role: Private and system message delivery}
+  - {path: services/group, role: Group messages and members}
+  - {path: services/conversation, role: Conversation lists and unread counts}
+  - {path: services/historymsg, role: Message history}
+  - {path: commons/pbdefines, role: Protocol message definitions}
+  - {path: sql/imserver.sql, role: Initial database schema}
+customize:
+  - {what: Server API routes, where: services/apigateway/routers/router.go}
+  - {what: Client login rules, where: services/connectmanager/services/logincheck.go}
+  - {what: Docker configuration from variables, where: launcher/scripts/run.sh}
+  - {what: Database migrations, where: commons/dbcommons/sqls}
+  - {what: File storage providers, where: services/fileplugin/fileengine}
+  - {what: Client connection address, where: docker/mysql-init/02-connect-address.sql}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', 'sql/imserver.sql has a stray ''+'', so table inboxmsgs_split is not created', 'pprof is served without login on port 6060, which Docker Compose publishes', Admin console default login is admin/123456, Clients need a connect_address row in table globalconfs, pion/dtls has critical vulnerabilities]
+source: https://github.com/juggleim/im-server
+commit: c3f7c7f933121aa84f0cb836da9bf0ad6fbdb4ee
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 3561
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

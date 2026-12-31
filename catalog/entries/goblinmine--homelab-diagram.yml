@@ -1,0 +1,72 @@
+schema_version: 1
+id: goblinmine--homelab-diagram
+name: Homelab Diagram
+description: Browser editor for homelab owners to draw network diagrams with switch ports, VLANs and VMs.
+category: whiteboard-diagrams
+keywords: [network diagram, homelab, topology, network map, vlan, rack]
+stack: [c#, blazor, aspnet-core]
+app_type: web
+features:
+  - text: Drag-and-drop editor for devices, VMs and apps
+    evidence: [src/HomelabDiagram.App/Components/Canvas.razor.cs]
+  - text: Port-to-port cables routed automatically
+    evidence: [src/HomelabDiagram.Core/Routing/CableRouter.cs]
+  - text: Inventory list with CSV or Markdown export
+    evidence: [src/HomelabDiagram.App/Components/InventoryExportDialog.razor]
+  - text: PNG/SVG export with private details redacted
+    evidence: [src/HomelabDiagram.Core/Model/Redactor.cs]
+  - text: CSV or JSON device list import
+    evidence: [src/HomelabDiagram.Core/Import/DeviceList.cs]
+  - text: Autosave in the browser; save and open project files
+    evidence: [src/HomelabDiagram.App/Services/ProjectFiles.cs]
+  - text: MCP tools let an AI assistant edit the open diagram
+    evidence: [src/HomelabDiagram.Core/Mcp/McpTools.cs]
+not_included: [Network scanning or discovery, Live status monitoring, User accounts, Real-time collaboration]
+good_for: Documenting a home or small lab network
+not_for: Monitoring or team-managed enterprise networks
+data_model: [Project, Node, Link, Vlan, Port]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, vi, zh, zh-Hant]
+size: {files: 248, loc: 44745, tokens: 951872}
+requires: [dotnet sdk 11.0]
+setup: [dotnet restore]
+build: dotnet build --no-restore
+run: dotnet run --no-build --project src/HomelabDiagram.Server -- --hosted --port 4780
+test: dotnet test --no-build
+port: 4780
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/HomelabDiagram.Core, role: 'Model, commands, layout, routing, SVG renderer'}
+  - {path: src/HomelabDiagram.App, role: Blazor WebAssembly editor}
+  - {path: src/HomelabDiagram.Server, role: 'ASP.NET Core host, MCP endpoint, export API'}
+  - {path: src/HomelabDiagram.Core/Commands, role: 'Project changes, with undo history'}
+  - {path: src/HomelabDiagram.Core/Mcp, role: AI assistant tools}
+  - {path: src/HomelabDiagram.App/wwwroot/js/editor.js, role: 'Pan/zoom, input, files, browser storage'}
+  - {path: tests, role: xUnit tests for Core and server}
+customize:
+  - {what: Device and card templates, where: src/HomelabDiagram.Core/Templates/builtin.templates.json}
+  - {what: Diagram theme colours, where: src/HomelabDiagram.Core/Themes/dark.json}
+  - {what: Editor styling, where: src/HomelabDiagram.App/wwwroot/css/app.css}
+  - {what: Offered interface languages, where: src/HomelabDiagram.App/Services/Languages.cs}
+  - {what: HTML page shell, where: src/HomelabDiagram.App/wwwroot/index.html}
+  - {what: Project data model, where: src/HomelabDiagram.Core/Model}
+  - {what: Bundled example labs, where: examples}
+  - {what: AI tool names and descriptions, where: src/HomelabDiagram.Core/Mcp/McpTools.Catalogue.cs}
+known_issues: ['Test run: editor did not start with browser locale en-us@posix (culture error).', Dashboard icons are downloaded from the internet.]
+source: https://github.com/Goblinmine/homelab-diagram
+commit: "024bc8e23d3a3eb82da3b9579666fb820d4a6d21"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1d31f675eafccff441595b8233849ca3249c38a5f556b0db5bdd146ec12c5948"}
+copyright: Copyright (c) 2026 Goblinmine
+stars: 4046
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

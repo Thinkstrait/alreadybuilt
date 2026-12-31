@@ -1,0 +1,76 @@
+schema_version: 1
+id: fredriknoren--ungit
+name: ungit
+description: Browser-based Git client that shows history as a graph, for developers.
+category: developer-tool
+keywords: [git client, git gui, version control, source control, commit history, visual git, repository]
+stack: [javascript, nodejs, express, knockout]
+app_type: web
+features:
+  - text: Commit history graph with branches and tags
+    evidence: [components/graph/graph.js]
+  - text: Stage, commit, amend and discard changes with diffs
+    evidence: [components/staging/staging.js]
+  - text: Merge, rebase, cherry-pick, revert, reset and squash
+    evidence: [components/graph/git-graph-actions.js]
+  - text: Clone or init repositories
+    evidence: [components/path/path.js]
+  - text: Fetch, push and manage remotes
+    evidence: [components/remotes/remotes.js]
+  - text: Stashes and submodules
+    evidence: [components/stash/stash.js, components/submodules/submodules.js]
+  - text: Optional username and password login, off by default
+    evidence: [source/server.js]
+  - text: Loads UI and server plugins from a folder
+    evidence: [source/ungit-plugin.js]
+not_included: [Commit search, Blame view, Interactive rebase, Pull requests and code review]
+good_for: A visual Git client used in a browser, locally or on your own remote machine.
+not_for: Repository hosting or teams needing per-user permissions.
+data_model: [repositories]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 133, loc: 15119, tokens: 197208}
+requires: [node 22]
+setup: [npm ci, git config --global user.email test@example.com, git config --global user.name test, git config --global protocol.file.allow always]
+build: npm run build
+run: npm start -- --no-launchBrowser --port=8448
+test: null
+port: 8448
+open: /
+env_required: [PUPPETEER_SKIP_DOWNLOAD, ELECTRON_SKIP_BINARY_DOWNLOAD]
+config_files: []
+structure:
+  - {path: source/server.js, role: 'Express server, login, sockets and plugin loading'}
+  - {path: source/git-api.js, role: REST routes for Git actions and folder watching}
+  - {path: source/git-promise.js, role: Runs git commands}
+  - {path: source/git-parser.js, role: Parses git output}
+  - {path: components, role: 'UI parts, each with its view model, template and manifest'}
+  - {path: public/source, role: 'Browser helpers: server calls, routing, storage'}
+  - {path: bin/ungit, role: Command line launcher}
+  - {path: public/main.js, role: Electron desktop wrapper}
+  - {path: scripts/build.js, role: Builds browser bundles and CSS}
+  - {path: test, role: Server and parser tests}
+  - {path: clicktests, role: Browser click tests}
+customize:
+  - {what: 'Default port, login, users and other settings', where: source/config.js}
+  - {what: Style variables such as colors, where: public/less/variables.less}
+  - {what: Logo image, where: public/images/logo.png}
+  - {what: Header bar layout, where: components/header/header.html}
+  - {what: Home screen text, where: components/home/home.html}
+  - {what: Actions offered on the commit graph, where: components/graph/git-graph-actions.js}
+known_issues: [Needs git installed on the machine running the server., Login passwords are plain text in config; the session secret is hardcoded., Logout route calls req.logout() without the callback passport 0.7 requires., 'With login off (default), anyone who reaches the port can run Git actions.', "2 npm packages have critical vulnerabilities."]
+source: https://github.com/FredrikNoren/ungit
+commit: b1df1a168b9208766342070ebd42782036dfd18d
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "8a3aeaff7a08624b66e2b34fbf4f07bdad83050d8b2fcbfd8a566156d50a58bd"}
+copyright: Copyright (c) 2013-2026 Fredrik Norén
+stars: 10621
+last_upstream_commit: "2026-06-25"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

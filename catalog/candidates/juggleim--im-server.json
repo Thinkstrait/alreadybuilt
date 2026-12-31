@@ -1,0 +1,131 @@
+{
+ "category": "chat",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "juggleim--im-server",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 734,
+   "loc": 72163,
+   "tokens": 903311
+  },
+  "requires": [
+   "go 1.26",
+   "apt default-mysql-client"
+  ],
+  "setup": [
+   "go mod download",
+   "mysql --force -h 127.0.0.1 -u app -papp app < sql/imserver.sql",
+   "mysql -h 127.0.0.1 -u app -papp app < local/inboxmsgs_split.sql",
+   "mysql -h 127.0.0.1 -u app -papp app < docker/mysql-init/02-connect-address.sql"
+  ],
+  "build": "go build -o local/imserver ./launcher",
+  "run": "cd local && ./imserver",
+  "test": "go test ./simulator/benchmark ./services/commonservices/... ./commons/metrics/...",
+  "port": 8090,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "local/conf/config.yml",
+    "purpose": "Local server config with the MySQL connection and listening ports."
+   },
+   {
+    "path": "local/inboxmsgs_split.sql",
+    "purpose": "Creates the one table that the repository's schema file fails to create because of a stray '+' character."
+   }
+  ],
+  "source": "https://github.com/juggleim/im-server",
+  "commit": "c3f7c7f933121aa84f0cb836da9bf0ad6fbdb4ee",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 3561,
+  "last_upstream_commit": "2026-12-28",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/github.com/pion/dtls/v3 GHSA-7c2r-jhm9-43vf, Go/github.com/pion/dtls/v3 GHSA-hhpj-h56m-9f2p"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted instant messaging server with an admin console, and it only needs MySQL to start.",
+  "category": "chat",
+  "app_type": "api",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [
+   "default-mysql-client"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mysql"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": "local/conf/config.yml",
+    "content": "defaultPort: 9003\nnodeName: testNode\nnodeHost: 127.0.0.1\nmsgStoreEngine: mysql\n\nlog:\n  logPath: ./logs\n  logName: jim-info\n  visual: false\n\nmysql:\n  user: app\n  password: app\n  address: 127.0.0.1:3306\n  name: app\n\napiGateway:\n  httpPort: 9001\n\nnavGateway:\n  httpPort: 9002\n\nconnectManager:\n  wsPort: 9003\n\nadminGateway:\n  httpPort: 8090\n",
+    "purpose": "Local server config with the MySQL connection and listening ports."
+   },
+   {
+    "path": "local/inboxmsgs_split.sql",
+    "content": "CREATE TABLE IF NOT EXISTS `inboxmsgs_split` (\n  `id` bigint NOT NULL AUTO_INCREMENT,\n  `user_id` varchar(32) DEFAULT NULL,\n  `send_time` bigint NOT NULL,\n  `msg_id` varchar(20) DEFAULT NULL,\n  `channel_type` tinyint DEFAULT NULL,\n  `msg_body` mediumblob,\n  `app_key` varchar(20) DEFAULT NULL,\n  `target_id` varchar(32) DEFAULT NULL,\n  `msg_type` varchar(50) DEFAULT NULL,\n  PRIMARY KEY (`id`,`send_time`),\n  KEY `IDX_USERID_MSG` (`app_key`,`user_id`,`send_time`),\n  KEY `idx_msg_id` (`app_key`,`user_id`,`msg_id`),\n  KEY `idx_appkey` (`app_key`,`send_time`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci\nPARTITION BY RANGE (`send_time`) (\n  PARTITION `p_future` VALUES LESS THAN MAXVALUE\n);\n",
+    "purpose": "Creates the one table that the repository's schema file fails to create because of a stray '+' character."
+   }
+  ],
+  "setup": [
+   "go mod download",
+   "mysql --force -h 127.0.0.1 -u app -papp app < sql/imserver.sql",
+   "mysql -h 127.0.0.1 -u app -papp app < local/inboxmsgs_split.sql",
+   "mysql -h 127.0.0.1 -u app -papp app < docker/mysql-init/02-connect-address.sql"
+  ],
+  "build": "go build -o local/imserver ./launcher",
+  "run": "cd local && ./imserver",
+  "test": "go test ./simulator/benchmark ./services/commonservices/... ./commons/metrics/...",
+  "example": null,
+  "port": 8090,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8090",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8090/login",
+  "title": "IM 管理后台",
+  "elements": 4
+ },
+ "page_text": "English\nA New Generation of Messaging Cloud\nSimple Integration\nReliable Service\nHands-on Support\nLightweight Product\nFlexible Features\nPractical Pricing\nSign In to JuggleIM Admin\nSign In",
+ "attempts": 3,
+ "usage": {
+  "input": 100302,
+  "output": 8153,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.28214
+ }
+}

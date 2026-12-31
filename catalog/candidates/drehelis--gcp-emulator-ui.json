@@ -1,0 +1,104 @@
+{
+ "category": "developer-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "drehelis--gcp-emulator-ui",
+  "backing_services": [],
+  "size": {
+   "files": 207,
+   "loc": 53004,
+   "tokens": 746676
+  },
+  "requires": [
+   "bun 1",
+   "node 24"
+  ],
+  "setup": [
+   "bun install",
+   "cp .env.example .env"
+  ],
+  "build": null,
+  "run": "bun run dev",
+  "test": "bun run test --run",
+  "port": 5173,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/drehelis/gcp-emulator-ui",
+  "commit": "072e06b38ca294082bcc1c5dd471fed8bd12780b",
+  "main_language": "vue",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1fd2ce150912007690c2b9552845508b2be6a01e443848959dad167c1203e244"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Danny Rehelis",
+  "stars": 48,
+  "last_upstream_commit": "2026-12-27",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/protobufjs GHSA-xq3m-2v4x-88gg"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete web UI for managing GCP emulators; the interface starts without them, and only the data features need the emulators running.",
+  "category": "developer-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "oven/bun:1",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "bun install",
+   "cp .env.example .env"
+  ],
+  "build": null,
+  "run": "bun run dev",
+  "test": "bun run test --run",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/",
+  "title": "Home - GCP Emulator UI",
+  "elements": 19
+ },
+ "page_text": "GCP Emulator UI\nSelect project...\nVersion 0.0.24\nHome\n⌘K\nThe app has been cached and is ready to work offline\n×",
+ "attempts": 1,
+ "usage": {
+  "input": 25958,
+  "output": 961,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06153
+ }
+}

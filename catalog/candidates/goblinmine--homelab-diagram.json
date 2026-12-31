@@ -1,0 +1,96 @@
+{
+ "category": "whiteboard-diagrams",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "goblinmine--homelab-diagram",
+  "backing_services": [],
+  "size": {
+   "files": 248,
+   "loc": 44745,
+   "tokens": 951872
+  },
+  "requires": [
+   "dotnet sdk 11.0"
+  ],
+  "setup": [
+   "dotnet restore"
+  ],
+  "build": "dotnet build --no-restore",
+  "run": "dotnet run --no-build --project src/HomelabDiagram.Server -- --hosted --port 4780",
+  "test": "dotnet test --no-build",
+  "port": 4780,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Goblinmine/homelab-diagram",
+  "commit": "024bc8e23d3a3eb82da3b9579666fb820d4a6d21",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1d31f675eafccff441595b8233849ca3249c38a5f556b0db5bdd146ec12c5948"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Goblinmine",
+  "stars": 4046,
+  "last_upstream_commit": "2026-12-26",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete network diagram editor served by its own small ASP.NET Core server, and it needs no account or external service.",
+  "category": "whiteboard-diagrams",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:11.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "dotnet restore"
+  ],
+  "build": "dotnet build --no-restore",
+  "run": "dotnet run --no-build --project src/HomelabDiagram.Server -- --hosted --port 4780",
+  "test": "dotnet test --no-build",
+  "example": null,
+  "port": 4780,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4780",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4780/",
+  "title": "Homelab Diagram",
+  "elements": 1
+ },
+ "page_text": "The editor couldn't start\n\nYour last autosave is kept. If reloading doesn't help, please report the message below.\n\nError: AggregateException_ctor_DefaultMessage (Argument_CultureNotSupported Arg_ParamName_Name, name\nArgument_CultureInvalidIdentifier, en-us@posix)\n    at ln (http://localhost:4780/_framework/dotnet.runtime.er77secmon.js:3:27814)\n    at en.resolve_or_reject (http://localhost:4780/_framework/dotnet.runtime.er77secmon.js:3:27370)\n    at http://localhost:4780/_framework/dotnet.runtime.er77secmon.js:3:177446\n    at http://localhost:4780/_framework/dotnet.runtime.er77secmon.js:3:177505\n    at Xr (http://localhost:4780/_framework/dotnet.runtime.er77secmon.js:3:64741)\n    at jc (http://localhost:4780/_framework/dotnet.runtime.er77secmon.js:3:177090)\n    at http://localhost:4780/_framework/dotnet.native.qdg56jaw05.wasm:wasm-function[285]:0x1f72f\n    at http://localhost:4780/_framework/dotnet.native.qdg56jaw05.wasm:wasm-function[209]:0x1c8ed\n    at http://localhost:4780/_framewor",
+ "attempts": 1,
+ "usage": {
+  "input": 30186,
+  "output": 1282,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07319
+ }
+}
