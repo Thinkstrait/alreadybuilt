@@ -1,0 +1,120 @@
+{
+ "category": "developer-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "iib0011--omni-tools",
+  "backing_services": [],
+  "size": {
+   "files": 671,
+   "loc": 51090,
+   "tokens": 614689
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "git init && git -c user.name=test -c user.email=test@example.com commit --allow-empty -m init",
+   "npx -y pnpm@10 import",
+   "npx -y pnpm@10 install --no-frozen-lockfile"
+  ],
+  "build": null,
+  "run": "npm run dev -- --host 0.0.0.0 --port 5173",
+  "test": "npm run test -- --run",
+  "port": 5173,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "pnpm-workspace.yaml",
+    "purpose": "Gets xlsx from the npm registry and pins a working @swc/core."
+   }
+  ],
+  "source": "https://github.com/iib0011/omni-tools",
+  "commit": "22bb40c208db6d41f4916387cd963e9b98e958ab",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ba790e88e02c246eb5f59837cc1746c06fde5c511c109747615d15adbe59c7b0"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Ibrahima Gaye Coulibaly",
+  "stars": 11029,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 4,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The page loads files from ghbtns.com, api.iconify.design, api.unisvg.com, api.simplesvg.com",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/jspdf GHSA-f8cm-6447-x5h2, npm/jspdf GHSA-wfv2-pwc8-crg5, npm/tar GHSA-23hp-3jrh-7fpw",
+  "Runs scripts during installation: package.json: prepare: husky install"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete client-side web app of everyday tools that needs no account or external service to start.",
+  "category": "developer-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "pnpm-workspace.yaml",
+    "content": "overrides:\n  xlsx: '0.18.5'\n  '@swc/core': '1.13.5'\nsupportedArchitectures:\n  os: [current]\n  cpu: [current]\n  libc: [glibc]\nshamefullyHoist: true\ndangerouslyAllowAllBuilds: true\n",
+    "purpose": "Gets xlsx from the npm registry and pins a working @swc/core."
+   }
+  ],
+  "setup": [
+   "git init && git -c user.name=test -c user.email=test@example.com commit --allow-empty -m init",
+   "npx -y pnpm@10 import",
+   "npx -y pnpm@10 install --no-frozen-lockfile"
+  ],
+  "build": null,
+  "run": "npm run dev -- --host 0.0.0.0 --port 5173",
+  "test": "npm run test -- --run",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "ghbtns.com",
+   "api.iconify.design",
+   "api.unisvg.com",
+   "api.simplesvg.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/",
+  "title": "OmniTools",
+  "elements": 50
+ },
+ "page_text": "v0.7.0 (66d3d49)\nEnglish\n​\nHelp translate\n\nGet Things Done Quickly with \n\nOmniTools\n\nBoost your productivity with OmniTools, the ultimate toolkit for getting things done quickly! Access thousands of user-friendly utilities for editing images, text, lists, and data, all directly from your browser.\n\n​\n\nCreate a transparent image\n\nPrettify JSON\n\nChange GIF speed\n\nSort a list\n\nDownsample PNG\n\nSplit a text\n\nSplit PDF\n\nTrim video\n\nCalculate number sum\n\nGeneral users\nDevelopers\nImage Tools\n\nTools for working with pictures – compress, resize, crop, convert to JPG, rotate, remove background and much more.\n\nSee all Image Tools\nTry Image Editor\nPDF Tools\n\nTools for working with PDF files - extract text from PDFs, convert PDFs to other formats, manipulate PDFs, and much more.\n\nSee all PDF Tools\nTry PDF Editor\nText Tools\n\nTools for working with text – convert text to images, find and replace text, split text into fragments, join text lines, repeat text, and much more.\n\nSee all Text Tools\nTry Split\n",
+ "attempts": 3,
+ "usage": {
+  "input": 105188,
+  "output": 10131,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.31169
+ }
+}

@@ -1,0 +1,76 @@
+schema_version: 1
+id: iib0011--omni-tools
+name: OmniTools
+description: Web toolbox for image, PDF, video, audio, text and data tasks in the browser.
+category: file-converter
+keywords: [online tools, toolbox, converter, pdf, image editor, video trimmer, utilities]
+stack: [typescript, react, vite, mui, nginx]
+app_type: web
+features:
+  - text: Tool search, category listing and bookmarks
+    evidence: [src/components/Hero.tsx]
+  - text: Image editing, compression, background removal, OCR, QR codes
+    evidence: [src/pages/tools/image/generic/index.ts]
+  - text: PDF editing, merging, splitting, compression, password protection
+    evidence: [src/pages/tools/pdf/index.ts]
+  - text: Video and audio trimming, merging and speed change
+    evidence: [src/pages/tools/video/index.ts, src/pages/tools/audio/index.ts]
+  - text: Text, list and number utilities
+    evidence: [src/pages/tools/string/index.ts, src/pages/tools/list/index.ts]
+  - text: JSON, CSV and XML tools
+    evidence: [src/pages/tools/json/index.ts, src/pages/tools/csv/index.ts]
+  - text: Date, time and crontab tools
+    evidence: [src/pages/tools/time/index.ts]
+  - text: Light and dark theme, language selector
+    evidence: [src/components/App.tsx, src/components/Navbar/index.tsx]
+not_included: [User accounts, Server-side API, Offline service worker, Saved history of results]
+good_for: Self-hosting a set of file and data utilities as a static site with no backend.
+not_for: Automation through an API, or storing and sharing files between users.
+data_model: [bookmarkedTools, selectedUserTypes]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, de, es, fr, pt, ja, hi, nl, ru, uk, zh]
+size: {files: 671, loc: 51090, tokens: 614689}
+requires: [node 22]
+setup: [git init && git -c user.name=test -c user.email=test@example.com commit --allow-empty -m init, npx -y pnpm@10 import, npx -y pnpm@10 install --no-frozen-lockfile]
+build: null
+run: npm run dev -- --host 0.0.0.0 --port 5173
+test: npm run test -- --run
+port: 5173
+open: /
+env_required: []
+config_files:
+  - {path: pnpm-workspace.yaml, purpose: Gets xlsx from the npm registry and pins a working @swc/core.}
+structure:
+  - {path: src/pages/tools, role: 'One folder per tool with UI, metadata and logic, grouped by category'}
+  - {path: src/tools/index.ts, role: 'Tool registry, categories, search and filtering'}
+  - {path: src/tools/defineTool.tsx, role: Tool definition type and page wrapper}
+  - {path: src/components, role: 'Shared inputs, results, options, navbar and layout'}
+  - {path: src/pages/home, role: Home page and category cards}
+  - {path: src/lib, role: FFmpeg and Ghostscript loading and workers}
+  - {path: public/locales, role: Interface and tool texts per language}
+  - {path: Dockerfile, role: Builds the static site and serves it with nginx}
+customize:
+  - {what: 'Logo, header links and language list', where: src/components/Navbar/index.tsx}
+  - {what: English home page and shared texts, where: public/locales/en/translation.json}
+  - {what: Theme colors, where: src/config/muiConfig.ts}
+  - {what: Example tools on the home page, where: src/components/Hero.tsx}
+  - {what: 'Category list, order and user type mapping', where: src/tools/index.ts}
+  - {what: Scaffold a new tool, where: scripts/create-tool.mjs}
+  - {what: Favicons and initial title before the app loads, where: index.html}
+  - {what: Source of the FFmpeg core files, where: src/lib/ffmpeg.ts}
+known_issues: [Build and dev server need a git repository with a commit, 'FFmpeg, Ghostscript and icons load from other sites and need internet', "3 packages have critical vulnerabilities, including jspdf"]
+source: https://github.com/iib0011/omni-tools
+commit: "22bb40c208db6d41f4916387cd963e9b98e958ab"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ba790e88e02c246eb5f59837cc1746c06fde5c511c109747615d15adbe59c7b0}
+copyright: Copyright (c) 2024 Ibrahima Gaye Coulibaly
+stars: 11029
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 4, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
