@@ -1,0 +1,149 @@
+{
+ "category": "media-library",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "arnoulddw--transcriber",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 286,
+   "loc": 55166,
+   "tokens": 1015162
+  },
+  "requires": [
+   "python 3.14",
+   "apt ffmpeg"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   "PIP_USER=0 .venv/bin/pip install -r requirements-dev.txt",
+   ".venv/bin/flask bootstrap"
+  ],
+  "build": null,
+  "run": ".venv/bin/flask run --host 0.0.0.0 --port 5004",
+  "test": ".venv/bin/python -m pytest tests/unit -q",
+  "port": 5004,
+  "open": "/",
+  "env_required": [
+   "MYSQL_HOST",
+   "MYSQL_PORT",
+   "MYSQL_USER",
+   "MYSQL_PASSWORD",
+   "MYSQL_DB",
+   "FLASK_APP",
+   "SECRET_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/arnoulddw/transcriber",
+  "commit": "811173e8a690114e99eb163404741df4b7e60682",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "2aebaa3eab1a2499147da6f499ff43aefc5b0bf48658229d11d77d4e2536b7a4"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Arnould de Wasseige",
+  "stars": 15,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net, fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Flask transcription web app that starts with only MySQL; provider API keys are needed just for the transcription and LLM features.",
+  "category": "media-library",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.14-bookworm",
+  "packages": [
+   "ffmpeg"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mysql"
+  ],
+  "env": [
+   {
+    "name": "MYSQL_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "MYSQL_PORT",
+    "value": "3306"
+   },
+   {
+    "name": "MYSQL_USER",
+    "value": "app"
+   },
+   {
+    "name": "MYSQL_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "MYSQL_DB",
+    "value": "app"
+   },
+   {
+    "name": "FLASK_APP",
+    "value": "app"
+   },
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-for-local-check"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   "PIP_USER=0 .venv/bin/pip install -r requirements-dev.txt",
+   ".venv/bin/flask bootstrap"
+  ],
+  "build": null,
+  "run": ".venv/bin/flask run --host 0.0.0.0 --port 5004",
+  "test": ".venv/bin/python -m pytest tests/unit -q",
+  "example": null,
+  "port": 5004,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5004",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net",
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 2,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5004/",
+  "title": "Transcriber",
+  "elements": 8
+ },
+ "page_text": "Transcriber\ngraphic_eq\nLive\nOpen user menu\nAD\nadmin\nexpand_more\nUpload audio file\nAudio file\nmusic_note\nSelect an audio file (mp3, wav, m4a...)\nChoose file\n\nChoose a file or drag and drop it here. Max file size: 200 MB. Supported formats: MP3, M4A, WAV, OGG, WEBM, MPGA, MPEG.\n\nTranscription model\n\nTranscription language\nAutomatic Detection\nEnglish\nDutch\nFrench\nSpanish\nwarning\n\nNo transcription models configured\n\nAdd a model in Manage API keys to start transcribing.\n\nadd_circle_outline\nApply workflow\ngraphic_eq\nTranscribe\n\nTranscription history\nNo transcriptions found.\nTranscriber - © 2026",
+ "attempts": 3,
+ "usage": {
+  "input": 96781,
+  "output": 6694,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.2605
+ }
+}

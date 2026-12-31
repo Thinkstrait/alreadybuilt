@@ -1,0 +1,77 @@
+schema_version: 1
+id: alfredfrancis--ai-chatbot-framework
+name: AI Chatbot Framework
+description: Self-hosted AI agent for teams; each user gets files, a sandbox and tasks.
+category: chatbot-rag
+keywords: [ai assistant, chatbot, agent, automation, scheduled tasks]
+stack: [python, fastapi, react, typescript, postgresql]
+app_type: web
+features:
+  - text: Agent chat with file tools and commands
+    evidence: [backend/acf/agent/loop.py]
+  - text: Docker or Kubernetes sandbox per user
+    evidence: [backend/acf/sandbox.py]
+  - text: Memory files updated from chats
+    evidence: [backend/acf/agent/review.py]
+  - text: One-off and recurring tasks
+    evidence: [backend/acf/scheduler.py]
+  - text: Connects to MCP tool servers
+    evidence: [backend/acf/mcp_client.py]
+  - text: App screens made by the agent, shown in the menu
+    evidence: [backend/acf/apps.py]
+  - text: Agent skills, including built-in ones
+    evidence: [backend/acf/skills.py]
+  - text: Monthly budgets per user
+    evidence: [backend/acf/budget.py]
+  - text: Invites and OIDC single sign-on
+    evidence: [backend/acf/invites.py, backend/acf/oidc.py]
+not_included: [Vector search (RAG), 'Slack, Telegram or WhatsApp bots', Two-factor sign-in, Forgot-password emails, Interface translations, Intent and entity training]
+good_for: Teams self-hosting an agent that works with their files and apps
+not_for: Customer-facing website bots or scripted intent flows
+data_model: [User, Chat, Message, Task, Project, Invite, usage_events]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 219, loc: 41070, tokens: 822774}
+requires: [python 3.12, node 22]
+setup: ['pip install -e "backend[dev]"', cd frontend && npm ci]
+build: cd frontend && npm run build
+run: python -m uvicorn acf.main:app --app-dir backend --host 0.0.0.0 --port 8000
+test: null
+port: 8000
+open: /
+env_required: [ACF_SECRET_KEY, ACF_DB_URL, ACF_SANDBOX, ACF_DATA_DIR, ACF_FRONTEND_DIST, OPENUI_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: backend/acf/main.py, role: FastAPI app setup and serving of the built web app}
+  - {path: backend/acf/api/routes.py, role: JSON API routes}
+  - {path: backend/acf/acp.py, role: Chat protocol over WebSocket}
+  - {path: backend/acf/agent, role: 'Agent loop, prompt, tools and sub-agents'}
+  - {path: backend/acf/db.py, role: Database setup and storage}
+  - {path: backend/acf/migrations/versions, role: Database migrations}
+  - {path: frontend/src/pages, role: Web app pages}
+  - {path: frontend/src/openui/library.tsx, role: Components for agent-built apps and chat views}
+  - {path: deploy, role: 'Caddy, Helm, Kubernetes and firewall files'}
+customize:
+  - {what: Agent instructions (system prompt), where: backend/acf/agent/prompt.py}
+  - {what: BUILTIN model list and PRICES table, where: backend/acf/models.py}
+  - {what: Built-in skills, where: backend/acf/builtin_skills}
+  - {what: One-click app connections, where: backend/acf/mcp_presets.py}
+  - {what: Colors and design tokens, where: design/tokens.json}
+  - {what: Installed app name and colors, where: frontend/public/manifest.webmanifest}
+  - {what: 'Domain, keys and model, in .env copied from this file', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'ACF_SANDBOX=local, used in the test run, does not isolate agent commands.', Version is a beta.]
+source: https://github.com/alfredfrancis/ai-chatbot-framework
+commit: dd58733d6f09f5ce02dd69dc21750db5866991be
+main_language: python
+license: MIT
+license_files:
+  - {path: License.txt, sha256: f57360c3227676dd2d9b1f1374a1637e6484a208e8bc1c0b745d283e53eaa7fb}
+copyright: Copyright (c) 2017 Alfred Francis
+stars: 2195
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

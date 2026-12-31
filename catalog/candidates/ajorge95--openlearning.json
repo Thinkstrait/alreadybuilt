@@ -1,0 +1,110 @@
+{
+ "category": "learning-lms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ajorge95--openlearning",
+  "backing_services": [],
+  "size": {
+   "files": 490,
+   "loc": 52592,
+   "tokens": 1198531
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "SESSION_SECRET",
+   "SETUP_TOKEN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/AJorge95/OpenLearning",
+  "commit": "1a670924b26c1d0364b4e4a5b8e4bdda5547b301",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4c7e89771e0a5a4e011de44490c00812b00421b12ad0d803ece53008c1fbb774"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 António Jorge",
+  "stars": 3,
+  "last_upstream_commit": "2026-11-27",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: prepare: node scripts/install-git-hooks.js"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted learning platform that runs from one Node.js process with embedded SQLite and needs no external services.",
+  "category": "learning-lms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SESSION_SECRET",
+    "value": "test-session-secret-0000000000000000"
+   },
+   {
+    "name": "SETUP_TOKEN",
+    "value": "test-setup-token-00000000000000000000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/",
+  "title": "Set up your learning platform | OpenLearning",
+  "elements": 21
+ },
+ "page_text": "Set up your learning platform\nSTEP 1 OF 2\nSet up your learning platform\n\nCreate the administrator account and choose a name for this installation.\n\nPlatform name\nRequired\nPlatform icon\nPNG, JPG, or WebP · up to 512 KB · 1024 × 1024 px max\nUpload icon\nColor palette\nChoose the accent colors used across the platform.\nViolet\nOcean\nForest\nRose\nAmber\nAdmin email\nRequired\nFirst name\nRequired\nLast name\nRequired\nAdmin username\nRequired\nLetters, numbers, dots, underscores, and hyphens.\nPassword\nRequired\nShow\nUse at least 12 characters.\nConfirm password\nRequired\nShow\nOne-time setup token\nRequired\nEnter the private bootstrap credential configured by the server operator.\nContinue to access settings",
+ "attempts": 1,
+ "usage": {
+  "input": 17692,
+  "output": 992,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0453
+ }
+}

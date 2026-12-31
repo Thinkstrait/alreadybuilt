@@ -1,0 +1,77 @@
+schema_version: 1
+id: ajorge95--openlearning
+name: OpenLearning
+description: Self-hosted platform for teams to run video courses and quizzes.
+category: learning-lms
+keywords: [lms, e-learning, training, online courses, onboarding, certificates]
+stack: [javascript, typescript, react, express, sqlite, nodejs]
+app_type: web
+features:
+  - text: Course modules with video lessons, captions and documents
+    evidence: [server/routes-media.js]
+  - text: Module quizzes and final exams
+    evidence: [server/routes-courses.js]
+  - text: Video watch progress checked by the server
+    evidence: [server/lesson-watch.js]
+  - text: Learning paths with course prerequisites
+    evidence: [server/routes-programs.js]
+  - text: Competencies and a deadline calendar
+    evidence: [server/routes-programs.js]
+  - text: Course completion certificates
+    evidence: [server/certificate-service.js]
+  - text: Course versions and review before publishing
+    evidence: [server/course-versioning.js]
+  - text: Admin, moderator and learner roles, sign-up approval and custom fields
+    evidence: [server/routes-auth.js]
+  - text: Scheduled backups and restore
+    evidence: [server/backup-scheduler.js]
+  - text: Audit and system logs
+    evidence: [server/routes-admin.js]
+not_included: [Online payments, Email sending or password reset by email, Single sign-on, SCORM or xAPI import, Live classes, Translated interface]
+good_for: Internal team training on your own server
+not_for: Selling courses or running several app replicas
+data_model: [users, courses, lessons, quizzes, enrollments, learning_paths, competencies]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 490, loc: 52592, tokens: 1198531}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: npm test
+port: 5173
+open: /
+env_required: [SESSION_SECRET, SETUP_TOKEN]
+config_files: []
+structure:
+  - {path: server/index.js, role: Express entry point and route mounting}
+  - {path: server/db.js, role: SQLite schema and migrations}
+  - {path: server/routes-courses.js, role: 'Course, lesson, quiz and progress API'}
+  - {path: server/routes-programs.js, role: 'Learning path, competency and calendar API'}
+  - {path: server/routes-auth.js, role: 'Setup, sign-up, sign-in and account API'}
+  - {path: src/App.tsx, role: Client routes and access guards}
+  - {path: src/pages-learner.tsx, role: Learner pages}
+  - {path: src/pages-manage.tsx, role: Course editor and admin pages}
+customize:
+  - {what: Colors and page styles, where: src/styles.css}
+  - {what: 'Sign-in, sign-up and setup screens', where: src/pages-auth.tsx}
+  - {what: Database tables, where: server/db.js}
+  - {what: 'Secrets, port and data paths, set in a .env copy', where: ".env.example"}
+  - {what: Certificate issuing rules, where: server/certificate-service.js}
+  - {what: 'Docker image, ports and volumes', where: compose.yaml}
+known_issues: [compose.yaml pulls the original author's image by default; build locally to run changes.]
+source: https://github.com/AJorge95/OpenLearning
+commit: "1a670924b26c1d0364b4e4a5b8e4bdda5547b301"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4c7e89771e0a5a4e011de44490c00812b00421b12ad0d803ece53008c1fbb774"}
+copyright: Copyright (c) 2026 António Jorge
+stars: 3
+last_upstream_commit: "2026-11-27"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

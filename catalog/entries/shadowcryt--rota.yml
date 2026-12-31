@@ -1,0 +1,74 @@
+schema_version: 1
+id: shadowcryt--rota
+name: Rota
+description: Android shift scheduling app with an API server for small teams.
+category: scheduling
+keywords: [rota, roster, shifts, shift swap, staff schedule, work schedule, restaurant, retail, employees]
+stack: [typescript, react-native, expo, express, postgresql, redis]
+app_type: mobile
+features:
+  - text: Email and Google sign-in
+    evidence: [server/src/modules/auth/routes.ts]
+  - text: Teams with owner, manager, staff roles and invites
+    evidence: [server/src/modules/teams/routes.ts]
+  - text: Shift schedule; owners and managers edit shifts
+    evidence: [server/src/modules/shifts/routes.ts]
+  - text: Shift swaps with approval
+    evidence: [server/src/modules/swaps/service.ts]
+  - text: Team activity feed
+    evidence: [server/src/modules/activity/service.ts]
+  - text: Push notices with quiet hours and type toggles
+    evidence: [server/src/modules/notifications/service.ts]
+  - text: Seat-based subscriptions via Flutterwave (API)
+    evidence: [server/src/modules/billing/service.ts]
+  - text: Offline copy of shifts
+    evidence: [app/src/features/offline/shiftsCache.ts]
+not_included: [Billing screens in the app, Recurring shifts, Availability or time off, Payroll or time clock, iOS push]
+good_for: Small teams wanting an Android rota app
+not_for: Web-first teams or payroll needs
+data_model: [users, teams, memberships, shifts, swapRequests]
+auth: [email-password, oauth]
+external_services: [Flutterwave (payments only), Expo (push and builds), Google OAuth (sign-in only), Firebase (Android push)]
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 306, loc: 31520, tokens: 410918}
+requires: [node 24]
+setup: [npm ci --prefix server, 'npm --prefix server run db:migrate']
+build: npm --prefix server run build
+run: npm --prefix server start
+test: npm --prefix server test
+port: 3000
+open: /health/ready
+env_required: [DATABASE_URL, DATABASE_URL_DIRECT, REDIS_URL, JWT_ACCESS_SECRET, PORT, NODE_ENV]
+config_files: []
+structure:
+  - {path: app/src/app, role: Mobile screens and navigation}
+  - {path: app/src/features, role: App logic grouped by feature}
+  - {path: app/src/api, role: API client and authenticated requests}
+  - {path: server/src/index.ts, role: Server wiring and background workers}
+  - {path: server/src/modules, role: API routes and business rules by feature}
+  - {path: server/src/db/schema, role: Global and per-team shard tables}
+  - {path: server/drizzle, role: SQL migrations}
+  - {path: server/src/providers, role: 'Email, payment and push adapters'}
+customize:
+  - {what: 'App name, package id and Expo project', where: app/app.config.js}
+  - {what: 'Colors, spacing and text styles', where: app/src/theme/tokens.ts}
+  - {what: Add a real email sender, where: server/src/providers/email.ts}
+  - {what: Payment provider, where: server/src/providers/payments/flutterwave.ts}
+  - {what: 'Secrets and database URLs, set in a copy named .env', where: ".env.example"}
+  - {what: 'Hosting settings, public URL and currency', where: render.yaml}
+  - {what: Shift rules, where: server/src/modules/shifts/service.ts}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', No real email sender for reset links, Push and Google sign-in need an Android dev build]
+source: https://github.com/ShaDowCRYT/rota
+commit: "9eb0544e1fb3672e7dac8ca13b0a2cf1363c7fac"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6cbe1fb6e5854b698f7db60f169c6e7831f6aeba2c70f0bebe000cfda49282ca"}
+copyright: Copyright (c) 2026 ShaDowCRYT
+stars: 0
+last_upstream_commit: "2026-12-05"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,75 @@
+schema_version: 1
+id: arnoulddw--transcriber
+name: Transcriber
+description: Turns audio or live speech into searchable text, for individuals and teams.
+category: file-converter
+keywords: [transcription, speech to text, dictation, meeting notes, interviews]
+stack: [python, flask, mysql, javascript]
+app_type: web
+features:
+  - text: Transcribes uploaded audio, splitting large files
+    evidence: [app/services/transcription_service.py, app/services/file_service.py]
+  - text: Live microphone transcription
+    evidence: [app/services/live_transcription_service.py]
+  - text: Runs custom LLM prompts on transcripts
+    evidence: [app/services/workflow_service.py]
+  - text: Searchable history with filters and pinning
+    evidence: [app/models/transcription_utils/history_filters.py, app/static/js/history/actions.js]
+  - text: Team mode with roles and usage limits
+    evidence: [app/models/role.py]
+  - text: Admin cost and usage analytics
+    evidence: [app/admin_panel/routes.py]
+  - text: Token-based REST API for transcription
+    evidence: [app/api/transcriptions.py]
+not_included: [SRT or VTT subtitle export, Online payments, Two-factor authentication]
+good_for: Self-hosted transcription with your own AI keys
+not_for: Offline use without a cloud AI provider
+data_model: [users, roles, transcriptions, llm_operations, user_api_keys]
+auth: [email-password, oauth, api-key]
+external_services: ['OpenAI, Gemini, AssemblyAI or OpenRouter']
+backing_services: [mysql]
+ui_languages: [en, es, fr, nl]
+size: {files: 286, loc: 55166, tokens: 1015162}
+requires: [python 3.14, apt ffmpeg]
+setup: [python -m venv .venv, PIP_USER=0 .venv/bin/pip install -r requirements-dev.txt, ".venv/bin/flask bootstrap"]
+build: null
+run: ".venv/bin/flask run --host 0.0.0.0 --port 5004"
+test: ".venv/bin/python -m pytest tests/unit -q"
+port: 5004
+open: /
+env_required: [MYSQL_HOST, MYSQL_PORT, MYSQL_USER, MYSQL_PASSWORD, MYSQL_DB, FLASK_APP, SECRET_KEY]
+config_files: []
+structure:
+  - {path: app/__init__.py, role: 'App factory, request hooks, security headers'}
+  - {path: app/api, role: JSON endpoints and public API}
+  - {path: app/main/routes.py, role: 'Main, live and prompt pages'}
+  - {path: app/admin_panel, role: Admin pages}
+  - {path: app/services, role: Business logic and AI provider clients}
+  - {path: app/models, role: MySQL tables and queries}
+  - {path: app/tasks, role: 'Background queue, worker, cleanup, titles'}
+  - {path: app/templates, role: Jinja page templates}
+  - {path: app/static/js, role: Browser code}
+  - {path: migrations, role: Database migrations}
+customize:
+  - {what: Colors and design tokens, where: tailwind.config.js}
+  - {what: Shared component styles, where: app/static/css/tailwind_input.css}
+  - {what: Page layout and header, where: app/templates/base.html}
+  - {what: Settings and defaults, where: app/config.py}
+  - {what: 'Provider keys, set in a .env copy', where: ".env.example"}
+  - {what: AI provider clients, where: app/services/api_clients}
+  - {what: Interface translations, where: app/translations}
+  - {what: Role permissions and limits, where: app/models/role.py}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', Sign-in is off by default in personal mode., Add a provider key and model before transcribing., Needs internet for AI providers and CDN scripts.]
+source: https://github.com/arnoulddw/transcriber
+commit: "811173e8a690114e99eb163404741df4b7e60682"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2aebaa3eab1a2499147da6f499ff43aefc5b0bf48658229d11d77d4e2536b7a4"}
+copyright: Copyright (c) 2025 Arnould de Wasseige
+stars: 15
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

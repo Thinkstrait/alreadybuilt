@@ -1,0 +1,137 @@
+{
+ "category": "chatbot-rag",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "alfredfrancis--ai-chatbot-framework",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 219,
+   "loc": 41070,
+   "tokens": 822774
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "pip install -e \"backend[dev]\"",
+   "cd frontend && npm ci"
+  ],
+  "build": "cd frontend && npm run build",
+  "run": "python -m uvicorn acf.main:app --app-dir backend --host 0.0.0.0 --port 8000",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "ACF_SECRET_KEY",
+   "ACF_DB_URL",
+   "ACF_SANDBOX",
+   "ACF_DATA_DIR",
+   "ACF_FRONTEND_DIST",
+   "OPENUI_TELEMETRY_DISABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/alfredfrancis/ai-chatbot-framework",
+  "commit": "dd58733d6f09f5ce02dd69dc21750db5866991be",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "License.txt",
+    "sha256": "f57360c3227676dd2d9b1f1374a1637e6484a208e8bc1c0b745d283e53eaa7fb"
+   }
+  ],
+  "copyright": "Copyright (c) 2017 Alfred Francis",
+  "stars": 2195,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted AI agent web app that starts without a model key or Docker using the local sandbox; only chatting needs a model.",
+  "category": "chatbot-rag",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "ACF_SECRET_KEY",
+    "value": "test-only-secret-key-not-for-production-use"
+   },
+   {
+    "name": "ACF_DB_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "ACF_SANDBOX",
+    "value": "local"
+   },
+   {
+    "name": "ACF_DATA_DIR",
+    "value": "data"
+   },
+   {
+    "name": "ACF_FRONTEND_DIST",
+    "value": "frontend/dist"
+   },
+   {
+    "name": "OPENUI_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -e \"backend[dev]\"",
+   "cd frontend && npm ci"
+  ],
+  "build": "cd frontend && npm run build",
+  "run": "python -m uvicorn acf.main:app --app-dir backend --host 0.0.0.0 --port 8000",
+  "test": "cd backend && python -m pytest -q -m \"not docker\"",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "AI Chatbot Framework",
+  "elements": 6
+ },
+ "page_text": "AI Chatbot Framework\nCreate your account\n\nYour own agent, with a private computer, your files and your skills.\n\nName\nEmail\nPassword\nAt least 8 characters.\nCreate account\nAlready have an account? Sign in",
+ "attempts": 2,
+ "usage": {
+  "input": 64615,
+  "output": 2828,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15751
+ }
+}
