@@ -56,7 +56,7 @@ Anyone can suggest a repository with the issue form. The label of an issue says 
 | Label | Meaning | What a maintainer can do |
 | --- | --- | --- |
 | [`ready to approve`](https://github.com/thinkstrait/alreadybuilt/issues?q=is%3Aissue+is%3Aopen+label%3A%22ready+to+approve%22) | Size, license and security are fine | Add `approved`, or close the issue to decline |
-| `approved` | Waits for its turn, at most 3 a day (`APPS_PER_DAY` in `suggest.py`) | |
+| `approved` | Waits for its turn, at most 6 a day (`APPS_PER_DAY` in `suggest.py`) | |
 | `adding` | Is built, started and described | |
 | `added` | The entry is in the catalog, or in `catalog/waiting/` | |
 | `not accepted` | A check failed. The issue says which one | |
