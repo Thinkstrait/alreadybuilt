@@ -179,6 +179,7 @@ class SuggestTest(unittest.TestCase):
         self.github.passed(1)  # approved before the check
         self.assertEqual(suggest.pick(), [])
 
+    @mock.patch.object(suggest, "APPS_PER_DAY", 3)
     def test_daily_limit(self):
         for number in range(1, 6):
             self.github.suggest(number)

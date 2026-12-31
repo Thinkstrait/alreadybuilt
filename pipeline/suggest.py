@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-APPS_PER_DAY = 3  # that may use the Claude plan. Approved ones above it wait for the next day
+APPS_PER_DAY = 6  # that may use the Claude plan. Approved ones above it wait for the next day
 CHECKS_PER_PERSON, CHECKS_PER_DAY = 5, 30
 SUGGESTION, PASSED, APPROVED, ADDING, ADDED, REFUSED, AGAIN = (
     "suggestion", "ready to approve", "approved", "adding", "added", "not accepted", "check again")

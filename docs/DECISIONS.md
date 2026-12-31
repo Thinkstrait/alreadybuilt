@@ -428,7 +428,7 @@ The form has one field, a GitHub link. [pipeline/README.md](../pipeline/README.m
 | No minimum of stars, and the rules about names and descriptions only give a remark | They are guesses for a search with thousands of results. Here a person decides |
 | The approval is for one commit | Otherwise the code could be exchanged between the check and the approval |
 | The label counts only if an admin or maintainer set it after the last check, and if the title was not changed since | Whoever opens an issue can change its text and could show the maintainer another project |
-| At most 3 approved applications a day | The Claude plan is shared with other work. What is above the limit starts by itself on a later day |
+| At most 6 approved applications a day (3 until 31 December 2026) | The Claude plan is shared with other work. What is above the limit starts by itself on a later day |
 | At most 5 suggestions a day for each person and 30 in total are checked | So that nobody can keep the machines busy |
 | Results are committed directly to `main` | The approval is the decision. The workflow runs the validator and the secret scan itself, because its push starts no CI |
 
