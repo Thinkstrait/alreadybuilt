@@ -28,12 +28,13 @@ import collect  # noqa: E402
 import copyable  # noqa: E402
 import entries  # noqa: E402
 import llm  # noqa: E402
+import translations  # noqa: E402
 import validate  # noqa: E402
 from code_view import CodeView  # noqa: E402
 from sandbox import SERVICES  # noqa: E402
 
 PROMPTS = Path(__file__).parent / "prompts"
-PROMPT_VERSION = 5
+PROMPT_VERSION = 6
 VERIFIER = "claude-opus-5-6"
 MARK = re.compile(r"-[0-9a-f]{12}\b")
 MIN_NOTICED = 0.9  # of the false statements in a sample
@@ -130,6 +131,11 @@ def object_schema(**properties):
 
 TEXT = {"type": "string"}
 LOOK_AT = object_schema(files={"type": "array", "items": TEXT}, searches={"type": "array", "items": TEXT})
+
+
+def overview(view, readme=True):
+    """What the models see of the whole repository, with how complete each translation is. File names alone made them guess."""
+    return "\n\n".join(filter(None, [view.overview(readme=readme), translations.table(view.texts)]))
 
 
 def record(candidate):
@@ -250,7 +256,9 @@ def judge(steps, name, prompt, view, candidate, asked, model, effort, first=(), 
     schema = object_schema(verdicts={"type": "array", "items": object_schema(id=TEXT, verdict={"type": "string", "enum": list(VERDICTS)}, reason=TEXT)},
                            look_at=LOOK_AT)
     for number in range(method.looks + 1):
-        parts = [block("repository", mark, view.overview(readme=not method.short_audits)), block("code", mark, code)]
+        readme = not method.short_audits
+        shown = overview(view, readme) if "ui_languages" in asked else view.overview(readme=readme)
+        parts = [block("repository", mark, shown), block("code", mark, code)]
         parts += [block("searches", mark, found)] if found else []
         parts += [block("record", mark, record(candidate)), listed]
         parts += ["All source code is shown above." if everything else "Only a part of the code is shown. The searches covered all files."]
@@ -277,7 +285,7 @@ def describe(steps, candidate, view, writer, verifier, method=FULL):
     categories, schema, mark = entries.load_categories(), writer_schema(), secrets.token_hex(6)
     code, found = code_for(steps, "write", view, "The task is to write a catalog entry: what the application does, what it lacks, how it is built and where to change it.",
                            writer, mark=mark, method=method)
-    material = [block("repository", mark, view.overview()), block("code", mark, code)]
+    material = [block("repository", mark, overview(view)), block("code", mark, code)]
     material += [block("searches", mark, found)] if found else []
     material += [block("record", mark, record(candidate)), limits_text(candidate)]
     approved, history, previous = {}, [], None
@@ -288,7 +296,7 @@ def describe(steps, candidate, view, writer, verifier, method=FULL):
             parts = list(material)
             if complaints:
                 # A correction needs only the files that it is about, not the whole code again.
-                parts = [block("repository", mark, view.overview()), block("code", mark, view.read(files, view.budget // 3)[0]), *material[-2:]]
+                parts = [block("repository", mark, overview(view)), block("code", mark, view.read(files, view.budget // 3)[0]), *material[-2:]]
                 parts += ["Your last answer:\n" + json.dumps(previous, ensure_ascii=False),
                           "Correct only what is wrong with it and keep the rest word for word. Do not add new statements unless a list became too short:\n- "
                           + "\n- ".join(complaints)]

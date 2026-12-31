@@ -566,3 +566,20 @@ The other steps were checked for the same size:
 154 repositories in `rejected.jsonl` were rejected only for a size between the two limits. They can be picked again the next time somebody starts a collection. Nothing starts by itself.
 
 Rejected: an exception for single applications (the rule would no longer say what is in the catalog), and no limit at all (412 rejected repositories are still above the new one).
+
+## D37. A program counts how complete each translation is (2026-12-31)
+
+6 of the 13 cards that failed the audit failed only because of `ui_languages`. The writer and the auditor saw the names of the translation files, but
+rarely their content, so both guessed. The refused card of one application left out Japanese, where 81% of the texts are translated. It also named Korean, Latvian and
+Bengali, where 1% to 8% are translated, and the auditor did not object to those.
+
+`pipeline/translations.py` now compares every translation file with the English one. The result, how many texts are there and how many differ, is part of what
+both models see. The writer names a language if more than half of its texts are translated. The prompt of the auditor and the rules for
+what counts as confirmed did not change, so a card with a wrong list is still refused.
+
+The program reads JSON, YAML, PO, XLIFF, PHP, JavaScript, TypeScript, Python and simple `name = text` files with plain patterns. It does not know which languages the
+application offers, and it does not find texts in other formats. Then the models have to look at the code, as before.
+
+The 6 applications were removed from `rejected.jsonl`, because a card that failed is not written again for the same commit.
+
+Rejected: deleting the field when it is not confirmed (the card would lose a fact that people choose by), and telling the auditor to accept incomplete lists.

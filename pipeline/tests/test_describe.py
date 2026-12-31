@@ -62,6 +62,20 @@ class DescribeTest(unittest.TestCase):
         (self.catalog / "candidates").mkdir(parents=True)
         self.candidate = self.make("example--booking")
 
+    def test_both_models_see_how_complete_a_translation_is(self):
+        folder = self.repo / "locales"
+        folder.mkdir()
+        for tag, own in (("en", ""), ("de", "de "), ("ko", "")):
+            (folder / f"{tag}.json").write_text(json.dumps({f"k{number}": f"{own}text {number}" for number in range(20)}))
+        models = Models([CARD], wrong=["Languages of the interface"])
+        with mock.patch.object(llm, "ask", models.ask), redirect_stdout(StringIO()):
+            describe.describe(describe.Steps(self.work / "cards" / "x"), self.candidate, code_view.CodeView(self.repo), "writer", "verifier")
+        for model in ("writer", "verifier"):
+            questions = [question for used, question in models.questions if used == model and ("Write the entry." in question or "Languages of the interface" in question)]
+            self.assertTrue(questions)
+            for question in questions:
+                self.assertIn("ko: 100% there, 0% differ from en", question)
+
     def make(self, key, **changes):
         import hashlib
         fields = {"schema_version": 1, "id": key, "backing_services": ["postgresql"], "size": measure(self.repo), "requires": ["python 3.12"], "setup": [],
