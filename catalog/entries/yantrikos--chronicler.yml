@@ -1,0 +1,79 @@
+schema_version: 1
+id: yantrikos--chronicler
+name: Chronicler
+description: Self-hosted AI roleplay and character chat with long-term memory, for a single user.
+category: chatbot-rag
+keywords: [roleplay, ai companion, character chat, storytelling, chatbot, game master]
+stack: [typescript, react, nodejs, vite, yantrikdb]
+app_type: web
+features:
+  - text: Import of PNG or JSON character cards
+    evidence: [src/lib/cards/parser.ts]
+  - text: Chat with Ollama, OpenAI-style, Claude or Gemini
+    evidence: [src/lib/providers/index.ts]
+  - text: Tiered long-term memory recalled each turn
+    evidence: [src/lib/orchestrator/index.ts]
+  - text: Group scenes with per-character memory visibility
+    evidence: [src/lib/orchestrator/scene.ts]
+  - text: Keyword-triggered lorebooks
+    evidence: [src/lib/orchestrator/lorebook.ts]
+  - text: MCP server tool calls
+    evidence: [src/lib/orchestrator/tool-loop.ts]
+  - text: Vision model describes shared images
+    evidence: [src/lib/vision/describe.ts]
+  - text: Optional generated portraits and backdrops
+    evidence: [src/lib/images/service.ts]
+  - text: Server copy of chats and characters
+    evidence: [server/storage.mjs]
+not_included: [User accounts or login, Voice input or text-to-speech, Chat between human users]
+good_for: One person running private AI roleplay, companion or story chat
+not_for: Public or multi-user hosting
+data_model: [Character, SessionMeta, ChatTurn, SceneState, World, Chronicle, Memory, LorebookEntry]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 280, loc: 48795, tokens: 774878}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: npm test
+port: 3001
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server/index.mjs, role: 'HTTP server, static files, model and memory proxy'}
+  - {path: server/storage.mjs, role: 'Durable storage for chats, characters, images'}
+  - {path: server/grimoire-plugins.mjs, role: Loader for external plugins}
+  - {path: src/App.tsx, role: Main screen and app state}
+  - {path: src/components, role: 'Chat, library, settings and inspector panels'}
+  - {path: src/lib/orchestrator, role: 'Per-turn recall, prompt building, model call, writes'}
+  - {path: src/lib/providers, role: Model provider clients}
+  - {path: src/lib/yantrikdb, role: Memory server client}
+  - {path: src/lib/session/store.ts, role: Chats and characters in localStorage}
+  - {path: docker-compose.yml, role: App and memory server stack}
+customize:
+  - {what: Page title, where: index.html}
+  - {what: Themes and colors, where: src/themes.css}
+  - {what: Demo characters, where: src/lib/cards/demos.ts}
+  - {what: Grounding rules in the system prompt, where: src/lib/orchestrator/anti-confabulation.ts}
+  - {what: Default providers and settings, where: src/lib/config.ts}
+  - {what: Scene intensity prompts, where: src/lib/intensity/registry.ts}
+  - {what: Sampling presets, where: src/lib/sampling/presets.ts}
+  - {what: Token and timeout limits, where: src/lib/limits.ts}
+known_issues: ['No sign-in: storage and model proxy are open to anyone who can reach the server', Memory needs a YantrikDB MCP server; docker-compose.yml starts one, Model API keys are kept in browser localStorage, "2 npm packages have critical vulnerabilities"]
+source: https://github.com/yantrikos/chronicler
+commit: "10228065714cd2513328c438c92cacf0bde717b5"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e7fa4e2d6981eeda647d7fcbc99a5fe8a5b15d8227a1673fa55ef142caea467f}
+copyright: Copyright (c) 2026 Pranab Sarkar
+stars: 23
+last_upstream_commit: "2026-12-16"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

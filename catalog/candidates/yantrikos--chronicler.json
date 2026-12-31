@@ -1,0 +1,101 @@
+{
+ "category": "chat",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "yantrikos--chronicler",
+  "backing_services": [],
+  "size": {
+   "files": 280,
+   "loc": 48795,
+   "tokens": 774878
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "port": 3001,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/yantrikos/chronicler",
+  "commit": "10228065714cd2513328c438c92cacf0bde717b5",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "e7fa4e2d6981eeda647d7fcbc99a5fe8a5b15d8227a1673fa55ef142caea467f"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Pranab Sarkar",
+  "stars": 23,
+  "last_upstream_commit": "2026-12-16",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /api/llm 502",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A self-hosted roleplay chat web app whose Node server and UI start without a model or account; long-term memory (YantrikDB) and LLM replies need extra services.",
+  "category": "chat",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": 3001,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3001",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/llm 502"
+  ],
+  "url": "http://localhost:3001/",
+  "title": "Chronicler — local-first roleplay with living memory",
+  "elements": 39
+ },
+ "page_text": "Chronicler\nscene:\nCustom (was: Slow Burn)\n▾\nsaved\nAurora\nsettings\n⋯\nNo model is connected on this browser yet, so characters can't really reply. Your chats are here, but the connection to a model (Ollama, OpenAI, Anthropic…) is set up per browser and isn't carried over.\nconnect a model\nChronicler\n\nLocal-first roleplay with living memory. Import a card or try one of the demos below — characters survive across sessions, machine restarts, anything.\n\nImport a character card (PNG / JSON)\n\nOR TRY A DEMO — ONE FOR EACH MAJOR ROLEPLAY STYLE\n\nRen\nSLOW BURN\n\ncalm bookseller — comfortable banter, gentle pacing\n\nAdira\nHIGH HEAT\n\nwandering musician with established chemistry — intimate scenes\n\nCoach Marcus\nCOMPANION\n\ninterview / difficult-conversation rehearsal partner\n\nBrennan (GM)\nGAME MASTER\n\ntabletop GM running a small dungeon — try /dice and /init\n\nWhitstable\nSTORYTELLER\n\nwriting partner for long-form fiction — pairs with Storyteller preset\n\nVex Volkov\nCANON KEEPER\n\nnoir-style detective with a",
+ "attempts": 1,
+ "usage": {
+  "input": 25381,
+  "output": 907,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05983
+ }
+}

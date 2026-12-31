@@ -1,0 +1,79 @@
+schema_version: 1
+id: ohugonnot--sharebox
+name: ShareBox
+description: Self-hosted file browser that creates share links and streams video, audio and books.
+category: file-sharing
+keywords: [share links, media server, streaming, movies, series, seedbox, nas, audiobooks, comics]
+stack: [php, javascript, sqlite, ffmpeg]
+app_type: web
+features:
+  - text: Share links for files and folders with optional password, expiry and download limit
+    evidence: [ctrl.php, download.php]
+  - text: ZIP download of shared folders
+    evidence: [download.php]
+  - text: 'Video streaming: direct play, opt-in remux or ffmpeg transcode'
+    evidence: [handlers/stream_native.php, handlers/stream_remux.php, handlers/stream_transcode.php]
+  - text: Subtitle and audio track choice in the player
+    evidence: [player.js]
+  - text: PDF and comic reader
+    evidence: [reader.js, comic.php]
+  - text: Album and audiobook player for audio folders
+    evidence: [audiobook.js, media_kinds.php]
+  - text: Poster grid with TMDB artwork
+    evidence: [handlers/tmdb.php]
+  - text: Users with admin role and optional private folder
+    evidence: [admin.php, ctrl.php]
+  - text: Admin dashboard for CPU, RAM, disk, network and optional torrent activity
+    evidence: [dashboard.php, api/sysinfo.php, api/active_torrents.php]
+not_included: [Uploading files from the browser, Two-factor authentication]
+good_for: Sharing files and video by link from a home server, NAS or seedbox
+not_for: People who need browser uploads, TV apps or a non-French interface
+data_model: [links, users, folder_posters, watch_history, download_logs, activity_logs]
+auth: [email-password, other]
+external_services: []
+backing_services: []
+ui_languages: [fr]
+size: {files: 176, loc: 44627, tokens: 841883}
+requires: [php 8.3, composer, php extensions gd, apt ffmpeg unzip]
+setup: [composer install --no-interaction, cp config.example.php config.php, mkdir -p data]
+build: null
+run: php -S 0.0.0.0:8080
+test: null
+port: 8080
+open: /login.php
+env_required: []
+config_files: []
+structure:
+  - {path: index.php, role: 'Signed-in page: file browser, plus share links and dashboard for admins'}
+  - {path: ctrl.php, role: 'JSON API for browsing, links, search and passwords'}
+  - {path: download.php, role: 'Public share pages, downloads and streaming entry'}
+  - {path: admin.php, role: Admin panel}
+  - {path: auth.php, role: 'Sessions, access checks and first admin account'}
+  - {path: db.php, role: SQLite schema and migrations}
+  - {path: functions.php, role: Shared helpers}
+  - {path: handlers, role: 'Streaming, probe, subtitle and poster handlers'}
+  - {path: player.js, role: Video player}
+  - {path: api, role: Dashboard data endpoints}
+  - {path: docker, role: Container web server config and entrypoint}
+  - {path: tools/tmdb-worker.php, role: Background poster matching}
+customize:
+  - {what: 'Media folder and options, set in a config.php copy', where: config.example.php}
+  - {what: Name and logo in the signed-in header, where: header.php}
+  - {what: Login page texts and look, where: login.php}
+  - {what: Colors and layout of the main pages, where: style.css}
+  - {what: Video player appearance, where: player.css}
+  - {what: Database tables and migrations, where: db.php}
+known_issues: [/dl/ share links need web server rewrite rules, Chart library and fonts load from public sites, Bundled pdf.js has its own license]
+source: https://github.com/ohugonnot/sharebox
+commit: f29ff6fe37f77bc96fb073326f763ff4a4312ffb
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2df3064e040c3729a6b3c4e9ce29a8f159a3356147fa88dde51ab556629b9497"}
+copyright: Copyright (c) 2026 ShareBox
+stars: 32
+last_upstream_commit: "2026-12-20"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

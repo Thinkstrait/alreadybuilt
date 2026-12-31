@@ -1,0 +1,113 @@
+{
+ "category": "file-sharing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ohugonnot--sharebox",
+  "backing_services": [],
+  "size": {
+   "files": 176,
+   "loc": 44627,
+   "tokens": 841883
+  },
+  "requires": [
+   "php 8.3",
+   "composer",
+   "php extensions gd",
+   "apt ffmpeg unzip"
+  ],
+  "setup": [
+   "composer install --no-interaction",
+   "cp config.example.php config.php",
+   "mkdir -p data"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8080",
+  "test": null,
+  "port": 8080,
+  "open": "/login.php",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/ohugonnot/sharebox",
+  "commit": "f29ff6fe37f77bc96fb073326f763ff4a4312ffb",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "2df3064e040c3729a6b3c4e9ce29a8f159a3356147fa88dde51ab556629b9497"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 ShareBox",
+  "stars": 32,
+  "last_upstream_commit": "2026-12-20",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted PHP media sharing and streaming app that needs only PHP, SQLite and ffmpeg, with TMDB posters optional.",
+  "category": "file-sharing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.3-cli-bookworm",
+  "packages": [
+   "ffmpeg",
+   "unzip"
+  ],
+  "php_extensions": [
+   "gd"
+  ],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "composer install --no-interaction",
+   "cp config.example.php config.php",
+   "mkdir -p data"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8080",
+  "test": "vendor/bin/phpunit",
+  "example": null,
+  "port": 8080,
+  "open": "/login.php",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login.php",
+  "title": "ShareBox",
+  "elements": 6
+ },
+ "page_text": "ShareBox\nPRIVATE STREAMING & SHARING\nUTILISATEUR\nMOT DE PASSE\nConnexion\n\nAccès restreint — membres uniquement",
+ "attempts": 1,
+ "usage": {
+  "input": 18562,
+  "output": 1336,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05048
+ }
+}
