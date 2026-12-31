@@ -1,0 +1,75 @@
+schema_version: 1
+id: jamesugbanu--ai-voice-assistant
+name: AI Voice Assistant
+description: Adds spoken conversation to a web app's existing chat backend.
+category: chatbot-rag
+keywords: [voice assistant, voice chat, speech to text, text to speech, dictation]
+stack: [python, fastapi, sqlite, faster-whisper, pocket-tts]
+app_type: api
+features:
+  - text: Voice calls over WebSocket with spoken replies
+    evidence: [app/main.py, app/pipeline.py]
+  - text: Partial transcripts while the user speaks
+    evidence: [app/partial_stt.py]
+  - text: Gets answers from your own HTTP/SSE backend
+    evidence: [app/responder.py]
+  - text: Interrupt replies or type messages in a call
+    evidence: [app/main.py]
+  - text: Dictation and read-aloud endpoints
+    evidence: [app/main.py]
+  - text: Call time limits and daily quotas
+    evidence: [app/store.py, app/main.py]
+  - text: Preset or cloned speaking voice
+    evidence: [app/tts.py]
+  - text: Ends the call after a clear goodbye
+    evidence: [app/conversation_end.py, app/main.py]
+not_included: [Browser widget or microphone frontend, Built-in language model or document search, Non-English speech recognition, Phone network calls, Saved transcripts (except opt-in diagnostics), Admin dashboard]
+good_for: Developers adding voice to a website chatbot who run their own answer backend.
+not_for: Anyone wanting a ready-made chat app with a user interface.
+data_model: [sessions, attempts]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 82, loc: 12929, tokens: 221672}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install fastapi 'uvicorn[standard]' httpx"]
+build: null
+run: ".venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000"
+test: null
+port: 8000
+open: /healthz
+env_required: [PIP_USER, VOICE_USE_STUBS, VOICE_HMAC_SECRET, VOICE_RESPONDER, VOICE_RESPONDER_URL, VOICE_PUBLIC_BASE_URL, VOICE_ALLOWED_ORIGINS]
+config_files: []
+structure:
+  - {path: app/main.py, role: 'HTTP and WebSocket endpoints, call handling'}
+  - {path: app/pipeline.py, role: 'One turn: transcription, answer, speech'}
+  - {path: app/protocol.py, role: Message types and validation}
+  - {path: app/stt.py, role: Speech recognition}
+  - {path: app/tts.py, role: Speech synthesis}
+  - {path: app/store.py, role: 'SQLite sessions, attempts and quotas'}
+  - {path: app/config.py, role: Environment settings and defaults}
+  - {path: examples, role: Echo backend and command-line voice client}
+  - {path: tests, role: Unit tests}
+  - {path: infra, role: Terraform and deploy scripts}
+customize:
+  - {what: 'Backend URL, secret, origins (in a copy of this file)', where: ".env.example"}
+  - {what: 'Speech hints, call limits, quotas, closing line defaults', where: app/config.py}
+  - {what: Request format sent to your backend, where: app/responder.py}
+  - {what: Greeting and small-talk replies, where: app/greeting.py}
+  - {what: Rules for detecting a goodbye, where: app/conversation_end.py}
+  - {what: Reverse proxy setup, where: Caddyfile}
+known_issues: [Needs internet on first start to download speech models., 'Dictation and read-aloud skip widget token checks, even in required mode.', Defaults such as allowed origin and speech hints target the author's site., The metrics endpoint has no authentication., IP limits trust X-Forwarded-For; needs a proxy that overwrites it.]
+source: https://github.com/JamesUgbanu/ai-voice-assistant
+commit: "2272c76abc834cac7a452a1a8cc0d2c67949452a"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e324c404ae2a5272e30a8d95adee9da07dd69947304c0c00d8fc2b09338a0e81}
+copyright: Copyright (c) 2026 James Ugbanu
+stars: 0
+last_upstream_commit: "2026-11-06"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
