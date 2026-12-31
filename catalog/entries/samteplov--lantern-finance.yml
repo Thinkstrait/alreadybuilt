@@ -1,0 +1,78 @@
+schema_version: 1
+id: samteplov--lantern-finance
+name: Lantern
+description: Tracks a household's net worth, budgets, investments and rental properties.
+category: personal-finance
+keywords: [budget, money, net worth, expenses, investments, rental, forecast]
+stack: [python, fastapi, postgresql, htmx, celery]
+app_type: web
+features:
+  - text: Net worth and balances dashboard
+    evidence: [app/routers/dashboard.py]
+  - text: SimpleFIN bank sync
+    evidence: [app/services/sync.py]
+  - text: Transaction search, bulk edit, CSV export
+    evidence: [app/routers/transactions.py]
+  - text: Budgets per category
+    evidence: [app/routers/budgets.py]
+  - text: Reports with cash-flow Sankey
+    evidence: [app/routers/reports.py]
+  - text: Holdings priced from Yahoo Finance and TSP
+    evidence: [app/services/stock_prices.py]
+  - text: Rental income, expenses, receipts
+    evidence: [app/routers/rental_details.py]
+  - text: Cash forecast and net-worth plan
+    evidence: [app/routers/forecast.py, app/routers/plan.py]
+  - text: Military vs civilian career comparison
+    evidence: [app/services/military_career.py]
+not_included: [Multiple users, Two-factor login, Multiple currencies, Split transactions, Email or push alerts]
+good_for: One household on its own server
+not_for: Teams or business bookkeeping
+data_model: [Account, Transaction, Category, Budget, Holding, Property]
+auth: [email-password]
+external_services: [SimpleFIN Bridge (optional)]
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 351, loc: 39692, tokens: 748786}
+requires: [python 3.12, node 22]
+setup: [pip install -r requirements.txt pytest==9.2.0 pytest-asyncio==1.5.0 aiosqlite==0.22.1, python -m alembic upgrade head, PYTHONPATH=. python scripts/seed_demo.py]
+build: null
+run: python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+test: null
+port: 8000
+open: /
+env_required: [DATABASE_URL, REDIS_URL, SECRET_KEY, ENCRYPTION_KEY, AUTH_USERNAME, AUTH_PASSWORD, APP_HOST]
+config_files: []
+structure:
+  - {path: app/main.py, role: 'App setup, middleware, routers, health checks'}
+  - {path: app/routers, role: Page routes}
+  - {path: app/services, role: 'Sync, forecast, planning, prices and other logic'}
+  - {path: app/services/calc, role: Financial totals}
+  - {path: app/models, role: Database models}
+  - {path: app/templates, role: Jinja2 pages and HTMX fragments}
+  - {path: app/static, role: JavaScript and built CSS and libraries}
+  - {path: tasks, role: Celery schedule and jobs}
+  - {path: alembic/versions, role: Database migrations}
+  - {path: scripts, role: 'Deploy, backup and demo data'}
+  - {path: tests, role: Python and JavaScript tests}
+customize:
+  - {what: App name and branding, where: app/brand.py}
+  - {what: Sidebar navigation and page layout, where: app/templates/base.html}
+  - {what: Theme colors (rebuild assets after), where: frontend/tailwind.config.cjs}
+  - {what: Default categories, where: app/services/categorizer.py}
+  - {what: 'Host, login and keys, set in a copy of this file', where: ".env.example"}
+  - {what: Military pay data, where: app/services/military_pay.py}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', Login cookie needs HTTPS, Needs Redis and one Celery worker, ENCRYPTION_KEY must be a Fernet key, Compose needs scripts/setup_dozzle_auth.py run first]
+source: https://github.com/samteplov/lantern-finance
+commit: "8325d0a2ecefbd88ef73473c346cddd80e557acc"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a58fbfb90fe7414aef2e01ff7fe56528fdc684b1d2134fff1e850c0ccc87a5c2}
+copyright: Copyright (c) 2026 Sam Teplov
+stars: 2
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

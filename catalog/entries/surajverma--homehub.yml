@@ -1,0 +1,78 @@
+schema_version: 1
+id: surajverma--homehub
+name: HomeHub
+description: Self-hosted family dashboard for a household's calendar, lists, chores and expenses.
+category: todo-list
+keywords: [family organizer, household, chores, grocery list, budget, reminders]
+stack: [python, flask, sqlite, htmx, tailwindcss]
+app_type: web
+features:
+  - text: Calendar with repeating reminders and an ICS feed
+    evidence: [app/blueprints/calendar_page.py, app/blueprints/calendar_feed.py]
+  - text: Shopping list and one-off or repeating chores
+    evidence: [app/blueprints/shopping.py, app/blueprints/chores.py]
+  - text: Expense tracking with CSV file import
+    evidence: [app/blueprints/expenses.py, app/blueprints/expense_import.py]
+  - text: Pages for notes, recipes and expiry dates
+    evidence: [app/blueprints/notes.py, app/blueprints/recipes.py, app/blueprints/expiry.py]
+  - text: Shared file uploads
+    evidence: [app/blueprints/uploads.py]
+  - text: Restore deleted items from a 7-day trash
+    evidence: [app/trash.py]
+  - text: HTTP API with access tokens, and an MCP endpoint
+    evidence: [app/api/tokens.py, app/api/mcp.py]
+  - text: Zip backup and restore
+    evidence: [app/backup.py]
+  - text: Optional media downloader, PDF compressor, QR codes
+    evidence: [app/blueprints/media_pdfs.py, app/blueprints/qr.py]
+not_included: [Separate password per family member, Push or email notifications]
+good_for: Families sharing chores, plans and spending on a home network
+not_for: Public internet hosting or private per-person accounts
+data_model: [Reminder, Chore, ShoppingItem, Recipe, ExpenseEntry]
+auth: [other, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, hi, th, tr, vi, zh]
+size: {files: 177, loc: 31342, tokens: 655697}
+requires: [python 3.15, node 24, apt ffmpeg ghostscript]
+setup: [python -m venv .venv, ".venv/bin/pip install -r requirements-dev.txt", npm install]
+build: npm run build:css && .venv/bin/pybabel compile -d translations
+run: ".venv/bin/gunicorn wsgi:app -w 1 -k gthread --threads 4 -b 0.0.0.0:5000"
+test: ".venv/bin/python -m pytest"
+port: 5000
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: app/__init__.py, role: Creates the Flask app and defines command-line commands}
+  - {path: app/blueprints, role: 'Web page routes, mostly one file per feature'}
+  - {path: app/api, role: 'JSON API, API tokens and MCP endpoint'}
+  - {path: app/models.py, role: Database models}
+  - {path: app/migrations.py, role: Database upgrade steps for SQLite}
+  - {path: app/settings.py, role: 'Saved settings, site login and first-run setup'}
+  - {path: templates, role: Page templates}
+  - {path: static, role: 'CSS source, page scripts and icons'}
+  - {path: translations, role: Interface translations}
+  - {path: tests, role: pytest suite}
+customize:
+  - {what: Household settings (copy to config.yml), where: config-example.yml}
+  - {what: Fallback values for unset settings, where: app/config.py}
+  - {what: Styles, where: static/input.css}
+  - {what: Logo in the pages, where: templates/_logo.html}
+  - {what: App icons, where: static/icons}
+  - {what: Sidebar menu and feature paths, where: app/pages.py}
+  - {what: Database tables, where: app/models.py}
+known_issues: ['Before setup, anyone on the network can claim it']
+source: https://github.com/surajverma/homehub
+commit: "848757908f29f5ebeee59ee5228f68da045bd820"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4d3f0e270e554568784594cba63a9db475606199442b5460f13acca1425fc11e"}
+copyright: Copyright (c) 2025 Suraj Verma
+stars: 1269
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

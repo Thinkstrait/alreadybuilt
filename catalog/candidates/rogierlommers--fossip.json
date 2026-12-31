@@ -1,0 +1,99 @@
+{
+ "category": "media-library",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "rogierlommers--fossip",
+  "backing_services": [],
+  "size": {
+   "files": 236,
+   "loc": 40802,
+   "tokens": 717843
+  },
+  "requires": [
+   "go 1.27",
+   "node 24"
+  ],
+  "setup": [
+   "npm ci --prefix clients/web",
+   "go mod download"
+  ],
+  "build": "npm --prefix clients/web run build && go build -o bin/fossip ./cmd/fossip",
+  "run": "./bin/fossip",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/rogierlommers/fossip",
+  "commit": "dae9b1674c1ba8f2fb044e5d7f80f0b9713d4e87",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "46bb39461df370766e91298579213662d526ba8c1650834a79dc331b8c29598a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Rogier Lommers",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A self-hosted podcast library and web player that runs as one Go binary with SQLite and needs no account or external service to start.",
+  "category": "media-library",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci --prefix clients/web",
+   "go mod download"
+  ],
+  "build": "npm --prefix clients/web run build && go build -o bin/fossip ./cmd/fossip",
+  "run": "./bin/fossip",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Listen — Fossip",
+  "elements": 8
+ },
+ "page_text": "Skip to content\nFossip\nListen\nLibrary\nPlay History\nDiscover\nSystem\nSign out\n\nFOSSIP\n\nListen\n\nInbox · 0\nInbox zero\nUp Next · 0\nNothing queued\nLast refreshed: Dec 31, 2026, 4:17:46 PM",
+ "attempts": 1,
+ "usage": {
+  "input": 24175,
+  "output": 966,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05801
+ }
+}

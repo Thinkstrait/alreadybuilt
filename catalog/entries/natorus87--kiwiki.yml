@@ -1,0 +1,76 @@
+schema_version: 1
+id: natorus87--kiwiki
+name: kiwiki
+description: Self-hosted Markdown wiki with an MCP server, so people and AI agents can keep and search notes.
+category: wiki
+keywords: [wiki, notes, knowledge base, documentation, second brain, agent memory, ai assistant]
+stack: [python, fastapi, sqlite, htmx]
+app_type: web
+features:
+  - text: Markdown notes in folders with YAML frontmatter, kept as files
+    evidence: [app/storage.py]
+  - text: Browser editor for writing notes
+    evidence: [app/templates/editor.html]
+  - text: Full-text search with a tag filter
+    evidence: [app/search.py]
+  - text: MCP server lets AI agents read and edit notes
+    evidence: [app/mcp_server.py]
+  - text: Separate workspace for each user
+    evidence: [app/tenancy.py]
+  - text: Read, write and admin roles with user management
+    evidence: [app/user_store.py]
+  - text: REST API for files, search and users
+    evidence: [app/main.py]
+  - text: Optional graph view of documents, tags and links
+    evidence: [app/static/knowledge-graph.js]
+not_included: [Shared note space between users, Attachment or image file uploads, Images shown in the note view, Real-time co-editing, Single sign-on, Public pages or share links]
+good_for: One person or a few users keeping private notes that their AI agents can read and write
+not_for: Teams that need separate accounts to edit the same pages
+data_model: [users, sessions, documents, entities, relations, document_links]
+auth: [api-key, oauth]
+external_services: []
+backing_services: []
+ui_languages: [de, en]
+size: {files: 97, loc: 26263, tokens: 446303}
+requires: [python 3.12, node 22]
+setup: [pip install -r requirements-dev.txt, npm ci]
+build: npm run build:motion
+run: python -m uvicorn app.main:app --host 0.0.0.0 --port 8080
+test: null
+port: 8080
+open: /
+env_required: [KIWIKI_DATA_DIR, KIWIKI_USERS, KIWIKI_OAUTH_TOKEN_SECRET]
+config_files: []
+structure:
+  - {path: app/main.py, role: 'Web pages, REST API and middleware'}
+  - {path: app/mcp_server.py, role: 'MCP endpoint, OAuth flow and tool definitions'}
+  - {path: app/mcp_tools, role: MCP tool handlers}
+  - {path: app/storage.py, role: Markdown file storage and quotas}
+  - {path: app/search.py, role: SQLite full-text index}
+  - {path: app/knowledge, role: Optional knowledge index and background worker}
+  - {path: app/user_store.py, role: Users and roles}
+  - {path: app/templates, role: Jinja2 pages and HTMX partials}
+  - {path: app/static, role: 'Styles, browser scripts and bundled libraries'}
+  - {path: charts/kiwiki, role: Helm chart}
+customize:
+  - {what: Interface texts and translations, where: app/i18n.py}
+  - {what: Main colors and styling, where: app/static/kiwiki.css}
+  - {what: Login page branding, where: app/templates/login.html}
+  - {what: Starter notes and default folders, where: app/tenancy.py}
+  - {what: 'Users and API keys, set in a copy of .env.example', where: ".env.example"}
+  - {what: HTML allowed in rendered notes, where: app/constants.py}
+  - {what: 'Port, base URL and proxy settings', where: docker-compose.yml}
+known_issues: ['docker-compose.yml fixes the base URL and proxy settings, ignoring .env values for them', Bundled editor script includes MPL-2.0 code; bundled fonts are OFL-1.1]
+source: https://github.com/natorus87/kiwiki
+commit: ee63f7e8c659e787da9bf4bf6bc3945f830b1540
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b84f565095b12de4fb2eff38780c55013b4b3d19a3377992e05582b5735e897d}
+copyright: Copyright (c) 2026 natorus87
+stars: 3
+last_upstream_commit: "2026-11-30"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

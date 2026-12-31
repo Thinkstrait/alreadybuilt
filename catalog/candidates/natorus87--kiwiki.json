@@ -1,0 +1,120 @@
+{
+ "category": "wiki",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "natorus87--kiwiki",
+  "backing_services": [],
+  "size": {
+   "files": 97,
+   "loc": 26263,
+   "tokens": 446303
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "pip install -r requirements-dev.txt",
+   "npm ci"
+  ],
+  "build": "npm run build:motion",
+  "run": "python -m uvicorn app.main:app --host 0.0.0.0 --port 8080",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "KIWIKI_DATA_DIR",
+   "KIWIKI_USERS",
+   "KIWIKI_OAUTH_TOKEN_SECRET"
+  ],
+  "config_files": [],
+  "source": "https://github.com/natorus87/kiwiki",
+  "commit": "ee63f7e8c659e787da9bf4bf6bc3945f830b1540",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b84f565095b12de4fb2eff38780c55013b4b3d19a3377992e05582b5735e897d"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 natorus87",
+  "stars": 3,
+  "last_upstream_commit": "2026-11-30",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "app/static/vendor/toastui-editor-3.2.3.min.js is under MPL-2.0",
+  "app/static/vendor/LICENSE-bricolage-grotesque.txt is under OFL-1.1",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a self-hosted Markdown wiki with a web UI and MCP server that runs on Python and SQLite without any external account.",
+  "category": "wiki",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "KIWIKI_DATA_DIR",
+    "value": "./data"
+   },
+   {
+    "name": "KIWIKI_USERS",
+    "value": "admin:test-admin-key-1234567890:admin"
+   },
+   {
+    "name": "KIWIKI_OAUTH_TOKEN_SECRET",
+    "value": "test-oauth-secret-1234567890"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements-dev.txt",
+   "npm ci"
+  ],
+  "build": "npm run build:motion",
+  "run": "python -m uvicorn app.main:app --host 0.0.0.0 --port 8080",
+  "test": "python -m pytest -q",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login",
+  "title": "Anmelden – kiwiki",
+  "elements": 6
+ },
+ "page_text": "kiwiki\nDein persönlicher Wissensspeicher\nAPI-KEY\n Anmelden\n\nDen API-Key bekommst du von der Person, die dieses kiwiki betreibt.\n\nDE\n/\nEN",
+ "attempts": 2,
+ "usage": {
+  "input": 40039,
+  "output": 2103,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10111
+ }
+}
