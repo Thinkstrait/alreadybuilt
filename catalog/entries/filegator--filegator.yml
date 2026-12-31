@@ -1,0 +1,80 @@
+schema_version: 1
+id: filegator--filegator
+name: FileGator
+description: Web file manager for local, SFTP or S3 storage, with user accounts and permissions.
+category: file-sharing
+keywords: [file manager, file sharing, cloud storage, upload, documents, team drive, ftp alternative]
+stack: [go, javascript]
+app_type: web
+features:
+  - text: Chunked, resumable uploads
+    evidence: [internal/api/upload.go]
+  - text: Rename, move, copy and delete files
+    evidence: [internal/api/write.go]
+  - text: Zip selected files and extract archives
+    evidence: [internal/api/archive.go]
+  - text: Expiring public links to single files
+    evidence: [internal/api/shares.go]
+  - text: Admin manages users, home folders and permissions
+    evidence: [internal/api/admin/users.go]
+  - text: Local disk, SFTP or S3 storage
+    evidence: [internal/app/storage.go]
+  - text: Accounts in a JSON file, LDAP or SQL database
+    evidence: [internal/app/auth.go]
+  - text: TOTP two-factor login
+    evidence: [internal/api/mfa.go]
+  - text: Edit text files in the browser
+    evidence: [internal/api/edit.go]
+  - text: Image gallery
+    evidence: [internal/app/frontend/js/views/gallery.js]
+not_included: [Trash or recycle bin, File versioning, Per-user storage quotas, Folder share links, WebDAV access]
+good_for: Teams, classes or families needing browser access to files on their own server or storage.
+not_for: Those needing device sync, document co-editing or recovery of deleted files.
+data_model: [User, Config]
+auth: [email-password, sso]
+external_services: []
+backing_services: []
+ui_languages: [en, ar, az, bg, zh, cs, da, nl, et, fr, gl, de, he, hu, id, it, ja, ko, lt, fa, pl, pt, pt-BR, ro, ru, sr, sr-Latn, sk, sl, es, sv, tg, tr, uk]
+size: {files: 263, loc: 57730, tokens: 727686}
+requires: [go 1.27]
+setup: [go mod download]
+build: go build -o bin/filegator .
+run: "./bin/filegator -init -addr 0.0.0.0:8080 -config private/config.json"
+test: go test ./...
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: Command-line flags and startup}
+  - {path: internal/app/app.go, role: Server wiring and static file serving}
+  - {path: internal/app/routes.go, role: List of API route groups}
+  - {path: internal/api, role: 'File, sign-in, upload and share handlers'}
+  - {path: internal/api/admin, role: Administrator API}
+  - {path: internal/storage, role: 'Local, SFTP and S3 backends'}
+  - {path: internal/auth, role: 'Users file, LDAP and SQL account providers'}
+  - {path: internal/config/config.go, role: Settings and their validation}
+  - {path: internal/app/frontend, role: 'Interface in plain HTML, CSS and JavaScript'}
+  - {path: docs/content, role: Documentation}
+customize:
+  - {what: Default logo images, where: internal/app/frontend/img}
+  - {what: Colors and styles, where: internal/app/frontend/css}
+  - {what: Page markup, where: internal/app/frontend/index.html}
+  - {what: English interface texts, where: internal/app/frontend/translations/english.json}
+  - {what: Default settings, where: internal/config/config.go}
+  - {what: Roles and permissions, where: internal/auth/auth.go}
+  - {what: File browser screen, where: internal/app/frontend/js/views/browser.js}
+known_issues: [New installs use the default login admin / admin123, The MySQL driver dependency is licensed MPL-2.0]
+source: https://github.com/filegator/filegator
+commit: "605f3e7d268059e8746d7d91c751d5669db80e13"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "615060598a90d7646aab78d647531135f8ce43023a37ed2827ab52e6f398e138"}
+copyright: Copyright (c) 2026 Milos Stojanovic and contributors
+stars: 3117
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

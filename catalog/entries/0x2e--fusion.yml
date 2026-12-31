@@ -1,0 +1,78 @@
+schema_version: 1
+id: "0x2e--fusion"
+name: Fusion
+description: Self-hosted RSS and Atom reader with a web interface for a single user.
+category: rss-reader
+keywords: [rss, feed reader, news reader, blogs, aggregator, subscriptions, articles]
+stack: [go, typescript, react, sqlite, gin]
+app_type: web
+features:
+  - text: RSS/Atom feeds organized in groups
+    evidence: [backend/internal/handler/feed.go]
+  - text: Scheduled and manual feed refresh
+    evidence: [backend/internal/pull/puller.go]
+  - text: Read/unread tracking
+    evidence: [backend/internal/handler/item.go]
+  - text: Bookmarks kept after feed deletion
+    evidence: [backend/internal/handler/bookmark.go]
+  - text: Feed and article search
+    evidence: [backend/internal/handler/search.go]
+  - text: 'Title regex rules: read, bookmark, drop'
+    evidence: [backend/internal/filter/filter.go]
+  - text: OPML import and export
+    evidence: [frontend/src/lib/opml.ts]
+  - text: Google Reader and Fever sync APIs
+    evidence: [backend/internal/handler/greader.go, backend/internal/handler/fever.go]
+  - text: Password or OIDC sign-in
+    evidence: [backend/internal/handler/session.go, backend/internal/auth/oidc.go]
+not_included: [Multiple user accounts, Full article text fetching, Podcast or audio playback, Custom article tags, Push or email alerts]
+good_for: One person who wants to self-host a simple RSS reader
+not_for: Teams or multi-user hosted services
+data_model: [Group, Feed, Item, Bookmark, FilterRule, Settings]
+auth: [other, sso, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, zh, de, fr, es, ru, pt, sv]
+size: {files: 281, loc: 48874, tokens: 651847}
+requires: [go 1.27, node 24]
+setup: [npm install -g --prefix "$HOME/.local" pnpm@10, 'cd frontend && PATH="$HOME/.local/bin:$PATH" pnpm install --frozen-lockfile', cd backend && go mod download]
+build: PATH="$HOME/.local/bin:$PATH" ./scripts.sh build
+run: "./build/fusion"
+test: "./scripts.sh test-backend"
+port: 8080
+open: /
+env_required: [FUSION_PASSWORD]
+config_files: []
+structure:
+  - {path: backend/cmd/fusion/main.go, role: Server entry point}
+  - {path: backend/internal/handler, role: 'HTTP routes, web API, Fever and Google Reader APIs'}
+  - {path: backend/internal/pull, role: 'Feed fetching, parsing and scheduler'}
+  - {path: backend/internal/store, role: SQLite queries and migrations}
+  - {path: backend/internal/model/model.go, role: Data types}
+  - {path: frontend/src/routes, role: Web pages}
+  - {path: frontend/src/components, role: Interface components}
+  - {path: frontend/src/lib/api, role: Frontend API client}
+  - {path: scripts.sh, role: Build and test commands}
+customize:
+  - {what: Interface texts and translations, where: frontend/src/lib/i18n/messages}
+  - {what: Colors and theme, where: frontend/src/index.css}
+  - {what: Installed app name and icon list, where: frontend/public/manifest.json}
+  - {what: Browser page title and head tags, where: frontend/index.html}
+  - {what: Database schema, where: backend/internal/store/migrations}
+  - {what: API routes, where: backend/internal/handler/handler.go}
+  - {what: Environment variables and defaults, where: backend/internal/config/config.go}
+  - {what: Feed refresh scheduling rules, where: backend/internal/pullpolicy/schedule.go}
+known_issues: ['Without FUSION_OIDC_ALLOWED_USER, any account at the OIDC provider can sign in', OIDC-only setups disable the Fever and Google Reader APIs]
+source: https://github.com/0x2E/fusion
+commit: "13c5fc1c09a74dee7918a043a15365c7c6cae5ca"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "717c5420ecfc9a254703fe9cdf665797ca90584e2e002cbfdbe00a5781162c78"}
+copyright: Copyright (c) 2024 Rook1e
+stars: 2489
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

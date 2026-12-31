@@ -1,0 +1,118 @@
+{
+ "category": "uptime-monitoring",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "healthchecks--healthchecks",
+  "backing_services": [],
+  "size": {
+   "files": 929,
+   "loc": 63715,
+   "tokens": 925114
+  },
+  "requires": [
+   "python 3.13",
+   "apt libcurl4-openssl-dev libssl-dev"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt -r requirements-dev.txt",
+   ".venv/bin/python manage.py migrate"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/python manage.py test",
+  "port": 8000,
+  "open": "/accounts/login/",
+  "env_required": [
+   "SECRET_KEY",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/healthchecks/healthchecks",
+  "commit": "5be35706cf0a054fab1aff4d52ec3aa1e9a97ebc",
+  "main_language": "python",
+  "license": "BSD-3-Clause",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "2151fd0e0678bea30d9d16230713a470a127d7b8c34999c17dbebbb0a3485f18"
+   }
+  ],
+  "copyright": "Copyright (c) 2015, Pēteris Caune and other contributors",
+  "stars": 10686,
+  "last_upstream_commit": "2026-12-28",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "static/js/purify.min.js is under MPL-2.0"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Healthchecks is a complete Django cron monitoring web app that runs with its default SQLite database and needs no external accounts.",
+  "category": "uptime-monitoring",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.13-bookworm",
+  "packages": [
+   "libcurl4-openssl-dev",
+   "libssl-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SECRET_KEY",
+    "value": "test"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt -r requirements-dev.txt",
+   ".venv/bin/python manage.py migrate"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/python manage.py test",
+  "example": null,
+  "port": 8000,
+  "open": "/accounts/login/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/accounts/login/",
+  "title": "Log In - Mychecks",
+  "elements": 10
+ },
+ "page_text": "Running in debug mode, do not use in production.\nDocs\nSign Up\nLog In to Mychecks\n\nEnter your email address and password.\n\nLost your password?\n\nLog In\nHealthchecks v5.2-dev (github, healthchecks.io)",
+ "attempts": 2,
+ "usage": {
+  "input": 41945,
+  "output": 2067,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10456
+ }
+}

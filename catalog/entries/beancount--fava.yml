@@ -1,0 +1,78 @@
+schema_version: 1
+id: beancount--fava
+name: Fava
+description: Web interface for people who keep double-entry books in Beancount text files.
+category: accounting
+keywords: [bookkeeping, accounting, ledger, finance, budget, expenses, balance sheet, net worth]
+stack: [python, flask, svelte, typescript, beancount]
+app_type: web
+features:
+  - text: Income statement, balance sheet, trial balance
+    evidence: [src/fava/json_api.py]
+  - text: Journal filtered by time, account or tag
+    evidence: [src/fava/core/filters.py]
+  - text: Forms to add transactions, balances, notes
+    evidence: [frontend/src/modals/AddEntry.svelte]
+  - text: Ledger file editor in the browser
+    evidence: [frontend/src/reports/editor/Editor.svelte]
+  - text: BQL queries with result download
+    evidence: [src/fava/core/query_shell.py]
+  - text: Import files via Python importers
+    evidence: [src/fava/core/ingest.py]
+  - text: Document upload, move and delete
+    evidence: [src/fava/json_api.py]
+  - text: Budgets per account
+    evidence: [src/fava/core/budgets.py]
+  - text: Read-only and number-hiding modes
+    evidence: [src/fava/application.py]
+not_included: [User accounts and login, Automatic bank connection, Invoicing, Payroll]
+good_for: Personal or small business bookkeeping kept in plain text files
+not_for: Teams needing logins and roles, or users avoiding text files
+data_model: [Open, Close, Transaction, Balance, Note, Price, Document, Event]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, bg, ca, da, de, es, fa, fi, fr, hu, ja, ko, nl, pt, pt-BR, ru, sk, sv, uk, zh, zh-Hant-TW]
+size: {files: 413, loc: 39305, tokens: 488318}
+requires: [python 3.13, node 24]
+setup: [npm --prefix frontend ci, python -m venv .venv, ".venv/bin/pip install -e '.[excel]' pytest typeguard"]
+build: npm --prefix frontend run build
+run: ".venv/bin/fava --port 5000 ledger.beancount"
+test: null
+port: 5000
+open: /
+env_required: [SETUPTOOLS_SCM_PRETEND_VERSION, PIP_USER]
+config_files:
+  - {path: ledger.beancount, purpose: Small sample Beancount ledger for Fava to display.}
+structure:
+  - {path: src/fava/application.py, role: Flask app and page routes}
+  - {path: src/fava/json_api.py, role: JSON API used by the browser interface}
+  - {path: src/fava/core, role: 'Ledger loading, filters, reports, editing, import'}
+  - {path: src/fava/cli.py, role: Command line options and server start}
+  - {path: frontend/src/reports, role: Svelte report pages}
+  - {path: frontend/src/sidebar, role: 'Header, sidebar and filter inputs'}
+  - {path: frontend/css, role: Stylesheets}
+  - {path: contrib/examples, role: Sample ledger files}
+  - {path: tests, role: Python tests}
+customize:
+  - {what: Colors and theme, where: frontend/css/style.css}
+  - {what: Sidebar links, where: frontend/src/sidebar/AsideContents.svelte}
+  - {what: Page HTML shell, where: src/fava/templates/_layout.html}
+  - {what: User options and their defaults, where: src/fava/core/fava_options.py}
+  - {what: Register report pages in the frontend, where: frontend/src/reports/routes.ts}
+  - {what: API endpoints, where: src/fava/json_api.py}
+  - {what: Budget rules, where: src/fava/core/budgets.py}
+known_issues: ['No login: whoever reaches the server can change data unless --read-only is set', 'Needs a Beancount file, given as argument or in BEANCOUNT_FILE', Python importer and extension files named in the ledger are run]
+source: https://github.com/beancount/fava
+commit: "2d6154d4dcfb6e27befc808cd40ec21bfd399011"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "143ab9400e5ecf3fe1ec07725e1781ec60c24fa2765a6bd22c6a0eda6770d567"}
+copyright: Copyright (c) 2015-2016 Dominik Aumayr
+stars: 2659
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

@@ -1,0 +1,99 @@
+{
+ "category": "file-sharing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "filegator--filegator",
+  "backing_services": [],
+  "size": {
+   "files": 263,
+   "loc": 57730,
+   "tokens": 727686
+  },
+  "requires": [
+   "go 1.27"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/filegator .",
+  "run": "./bin/filegator -init -addr 0.0.0.0:8080 -config private/config.json",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/filegator/filegator",
+  "commit": "605f3e7d268059e8746d7d91c751d5669db80e13",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "615060598a90d7646aab78d647531135f8ce43023a37ed2827ab52e6f398e138"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Milos Stojanovic and contributors",
+  "stars": 3117,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "vendor/github.com/go-sql-driver/mysql/LICENSE is under MPL-2.0",
+  "docs/content/license.md is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "FileGator is a complete self-hosted web file manager that runs as a single Go binary on local disk storage without any external services or accounts.",
+  "category": "file-sharing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/filegator .",
+  "run": "./bin/filegator -init -addr 0.0.0.0:8080 -config private/config.json",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "FileGator",
+  "elements": 5
+ },
+ "page_text": "Username\nPassword\nLog in\n🌐\nLanguage",
+ "attempts": 1,
+ "usage": {
+  "input": 22970,
+  "output": 1130,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05724
+ }
+}

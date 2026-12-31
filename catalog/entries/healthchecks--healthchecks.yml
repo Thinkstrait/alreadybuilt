@@ -1,0 +1,76 @@
+schema_version: 1
+id: healthchecks--healthchecks
+name: Healthchecks
+description: Monitors cron jobs via pings and alerts developers when one is late or fails.
+category: uptime-monitoring
+keywords: [cron monitor, heartbeat, scheduled tasks, alerts, dead man switch]
+stack: [python, django, sqlite, postgresql]
+app_type: web
+features:
+  - text: Receives job pings over HTTP, including start and fail
+    evidence: [hc/api/views.py]
+  - text: Receives pings by email via an SMTP listener
+    evidence: [hc/api/management/commands/smtpd.py]
+  - text: Period, cron or OnCalendar schedules with grace time
+    evidence: [hc/api/models.py]
+  - text: Down and up alerts by email, Slack, Telegram, webhook and more
+    evidence: [hc/api/management/commands/sendalerts.py]
+  - text: Check details page shows logged events and downtimes
+    evidence: [templates/front/details.html]
+  - text: Projects with invited team members who have roles
+    evidence: [hc/accounts/models.py]
+  - text: REST API for checks with read-only keys
+    evidence: [hc/api/views.py]
+  - text: Periodic email reports and reminders
+    evidence: [hc/api/management/commands/sendreports.py]
+  - text: Two-factor login with TOTP or WebAuthn
+    evidence: [hc/accounts/views.py]
+not_included: ['Probing websites, ports or SSL certificates', Public status pages, Working pricing or billing pages]
+good_for: Teams self-hosting monitoring of cron jobs and backups
+not_for: Checking from outside that a site or server responds
+data_model: [Check, Ping, Channel, Project, Profile, Member, Credential]
+auth: [email-password, api-key, other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 929, loc: 63715, tokens: 925114}
+requires: [python 3.13, apt libcurl4-openssl-dev libssl-dev]
+setup: [python -m venv .venv, ".venv/bin/pip install -r requirements.txt -r requirements-dev.txt", ".venv/bin/python manage.py migrate"]
+build: null
+run: ".venv/bin/python manage.py runserver 0.0.0.0:8000"
+test: ".venv/bin/python manage.py test"
+port: 8000
+open: /accounts/login/
+env_required: [SECRET_KEY, PIP_USER]
+config_files: []
+structure:
+  - {path: hc/api, role: 'Ping endpoints, REST API, core models, worker commands'}
+  - {path: hc/front, role: 'Dashboard, check and integration pages'}
+  - {path: hc/accounts, role: 'Sign-in, profiles, projects and teams'}
+  - {path: hc/integrations, role: One app per notification service}
+  - {path: hc/settings.py, role: Configuration read from environment variables}
+  - {path: templates, role: 'Page, email and documentation templates'}
+  - {path: static, role: 'CSS, JavaScript and images'}
+  - {path: docker, role: 'Dockerfile, compose file and env example'}
+customize:
+  - {what: 'SITE_NAME, SITE_LOGO_URL, SITE_ROOT (in .env copy)', where: docker/.env.example}
+  - {what: Default settings and database choice, where: hc/settings.py}
+  - {what: Page layout and navigation, where: templates/base.html}
+  - {what: Color variables for light and dark themes, where: static/css/variables.css}
+  - {what: Alert and account email wording, where: templates/emails}
+  - {what: 'Default period, grace time and rate limits', where: hc/api/models.py}
+  - {what: Pricing and billing pages, where: hc/payments/views.py}
+known_issues: [Alerts are sent only while manage.py sendalerts runs, Login links and email alerts need SMTP settings, DEBUG defaults to True and SECRET_KEY to ---, static/js/purify.min.js is under MPL-2.0]
+source: https://github.com/healthchecks/healthchecks
+commit: "5be35706cf0a054fab1aff4d52ec3aa1e9a97ebc"
+main_language: python
+license: BSD-3-Clause
+license_files:
+  - {path: LICENSE, sha256: "2151fd0e0678bea30d9d16230713a470a127d7b8c34999c17dbebbb0a3485f18"}
+copyright: Copyright (c) 2015, Pēteris Caune and other contributors
+stars: 10686
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

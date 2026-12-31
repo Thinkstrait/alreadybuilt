@@ -1,0 +1,108 @@
+{
+ "category": "rss-reader",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "0x2e--fusion",
+  "backing_services": [],
+  "size": {
+   "files": 281,
+   "loc": 48874,
+   "tokens": 651847
+  },
+  "requires": [
+   "go 1.27",
+   "node 24"
+  ],
+  "setup": [
+   "npm install -g --prefix \"$HOME/.local\" pnpm@10",
+   "cd frontend && PATH=\"$HOME/.local/bin:$PATH\" pnpm install --frozen-lockfile",
+   "cd backend && go mod download"
+  ],
+  "build": "PATH=\"$HOME/.local/bin:$PATH\" ./scripts.sh build",
+  "run": "./build/fusion",
+  "test": "./scripts.sh test-backend",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "FUSION_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/0x2E/fusion",
+  "commit": "13c5fc1c09a74dee7918a043a15365c7c6cae5ca",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "717c5420ecfc9a254703fe9cdf665797ca90584e2e002cbfdbe00a5781162c78"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Rook1e",
+  "stars": 2489,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Fusion is a complete self-hosted RSS reader that uses embedded SQLite and needs no external accounts.",
+  "category": "rss-reader",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "FUSION_PASSWORD",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm install -g --prefix \"$HOME/.local\" pnpm@10",
+   "cd frontend && PATH=\"$HOME/.local/bin:$PATH\" pnpm install --frozen-lockfile",
+   "cd backend && go mod download"
+  ],
+  "build": "PATH=\"$HOME/.local/bin:$PATH\" ./scripts.sh build",
+  "run": "./build/fusion",
+  "test": "./scripts.sh test-backend",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login",
+  "title": "Fusion",
+  "elements": 3
+ },
+ "page_text": "Fusion\n\nEnter your password to continue\n\nSign in",
+ "attempts": 2,
+ "usage": {
+  "input": 46039,
+  "output": 3277,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.12485
+ }
+}
