@@ -1,0 +1,142 @@
+{
+ "category": "personal-finance",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "tratt0re--boring_balance",
+  "backing_services": [],
+  "size": {
+   "files": 495,
+   "loc": 61162,
+   "tokens": 834618
+  },
+  "requires": [
+   "node 24",
+   "apt build-essential libasound2",
+   "apt libatk-bridge2.0-0 libatk1.0-0",
+   "apt libatspi2.0-0 libcairo2 libcups2",
+   "apt libdbus-1-3 libdrm2 libgbm1",
+   "apt libgtk-3-0 libnspr4 libnss3",
+   "apt libpango-1.0-0 libx11-xcb1",
+   "apt libxcomposite1 libxdamage1"
+  ],
+  "setup": [
+   "npm ci --ignore-scripts",
+   "npm rebuild better-sqlite3",
+   "npx install-electron"
+  ],
+  "build": "npm run build:prod",
+  "run": "npx electron . --prod",
+  "test": "npm run test:electron",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "ELECTRON_DISABLE_SANDBOX",
+   "NODE_USE_ENV_PROXY",
+   "npm_config_nodedir"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Tratt0re/boring_balance",
+  "commit": "1bd9c3f4bb5aeece8ad5eb05c21e140cf21281d7",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "71c0a59e6dd843cab9031d1518d2efe08769434cb7240bbbc7be9cb621c0316b"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Salvatore De Luca",
+  "stars": 25,
+  "last_upstream_commit": "2026-11-16",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: postinstall: electron-rebuild -f -w better-sqlite3"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Electron personal finance app that works offline with a local SQLite database and needs no account.",
+  "category": "personal-finance",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "node:24-bookworm",
+  "packages": [
+   "build-essential",
+   "python3",
+   "libgtk-3-0",
+   "libnss3",
+   "libnspr4",
+   "libasound2",
+   "libgbm1",
+   "libxss1",
+   "libxtst6",
+   "libatk1.0-0",
+   "libatk-bridge2.0-0",
+   "libcups2",
+   "libdrm2",
+   "libxkbcommon0",
+   "libxcomposite1",
+   "libxdamage1",
+   "libxfixes3",
+   "libxrandr2",
+   "libpango-1.0-0",
+   "libcairo2",
+   "libatspi2.0-0",
+   "libdbus-1-3",
+   "libx11-xcb1"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ELECTRON_DISABLE_SANDBOX",
+    "value": "1"
+   },
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   },
+   {
+    "name": "npm_config_nodedir",
+    "value": "/usr/local"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci --ignore-scripts",
+   "npm rebuild better-sqlite3",
+   "npx install-electron"
+  ],
+  "build": "npm run build:prod",
+  "run": "npx electron . --prod",
+  "test": "npm run test:electron",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"Boring Balance\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 3,
+ "usage": {
+  "input": 55728,
+  "output": 5895,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1704
+ }
+}

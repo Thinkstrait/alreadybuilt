@@ -1,0 +1,77 @@
+schema_version: 1
+id: moshiur-hridoy--ododash
+name: OdoDash
+description: Self-hosted log of vehicle fuel, costs, maintenance and trips for households and small fleets.
+category: asset-management
+keywords: [car, fuel log, mileage, service, fleet, motorbike, garage]
+stack: [python, flask, sqlite, postgresql, htmx, tailwindcss]
+app_type: web
+features:
+  - text: Fuel and EV charging logs
+    evidence: [app/routes/fuel.py, app/routes/charging.py]
+  - text: Expenses and recurring payments
+    evidence: [app/routes/expenses.py, app/routes/recurring.py]
+  - text: Maintenance schedules
+    evidence: [app/routes/maintenance.py]
+  - text: Reminders by email, webhook, push or Telegram
+    evidence: [app/services/notifications.py]
+  - text: Trips, tire sets and documents
+    evidence: [app/routes/trips.py, app/routes/tires.py, app/routes/documents.py]
+  - text: REST API and Home Assistant
+    evidence: [app/routes/api.py, app/routes/homeassistant.py]
+  - text: Fill-ups logged by Telegram bot
+    evidence: [app/services/telegram_bot.py]
+  - text: CSV and aCar import, backup restore
+    evidence: [app/routes/api.py]
+not_included: [Two-factor login, Automatic GPS trip tracking, OBD-II dongle input, Receipt scanning (OCR), Native mobile apps]
+good_for: Households or small fleets logging vehicle costs on their own server.
+not_for: Live fleet tracking or driver dispatch.
+data_model: [User, Vehicle, FuelLog, Expense, Reminder, Trip]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, ar, cs, da, de, es, fi, fr, hu, it, ja, ko, nl, 'no', pl, pt, ru, sv, tr, zh]
+size: {files: 311, loc: 58137, tokens: 1134462}
+requires: [python 3.12, apt gir1.2-gdkpixbuf-2.0, apt gir1.2-pango-1.0 libpango-1.0-0, apt libpangoft2-1.0-0]
+setup: [python -m venv .venv, ".venv/bin/pip install -r requirements.txt", ".venv/bin/pybabel compile -d app/translations"]
+build: ".venv/bin/python scripts/build_css.py"
+run: ".venv/bin/gunicorn --bind 0.0.0.0:5050 --threads 4 run:app"
+test: null
+port: 5050
+open: /auth/login
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: app/__init__.py, role: 'App factory, startup schema updates and background jobs'}
+  - {path: app/models.py, role: Database models and category lists}
+  - {path: app/routes, role: 'Pages and API, one blueprint per area'}
+  - {path: app/services, role: 'Imports, backups, notifications, price feeds'}
+  - {path: app/templates, role: Jinja page templates}
+  - {path: app/translations, role: Gettext translation catalogues}
+  - {path: app/permissions.py, role: Role-based write checks}
+  - {path: config.py, role: Settings read from the environment}
+  - {path: migrations/versions, role: Database migrations}
+  - {path: tests, role: pytest suite}
+customize:
+  - {what: 'Database, secret key and sign-in (copy of .env.example)', where: ".env.example"}
+  - {what: Default app name and branding, where: app/models.py}
+  - {what: Expense categories and vehicle spec types, where: app/models.py}
+  - {what: Styles and design classes, where: app/static/css/src/app.css}
+  - {what: Page layout and navigation, where: app/templates/base.html}
+  - {what: What each role may change, where: app/permissions.py}
+  - {what: Notification channels, where: app/services/notifications.py}
+  - {what: List of offered languages and date formats, where: app/__init__.py}
+known_issues: [A fresh install shows a Register link to any visitor]
+source: https://github.com/moshiur-hridoy/OdoDash
+commit: f9a7405ca96ce0acb260863763be11a02ccf5faf
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e4624d831022a8f950ad8e37a154c0ebbef73421b867638244499384c175bf33}
+copyright: Copyright (c) 2026 Danny McClelland
+stars: 133
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}
