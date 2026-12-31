@@ -1,0 +1,74 @@
+schema_version: 1
+id: muatasim-aswad--job-tracker
+name: Job Tracker
+description: Self-hosted tracker for a job seeker's applications, with a Kanban board and browser extension.
+category: job-board
+keywords: [job search, job hunt, job applications, career, job seeker]
+stack: [typescript, python, fastapi, react, sqlite]
+app_type: web
+features:
+  - text: Kanban board of job stages with filters and sorting
+    evidence: [apps/web/src/app/App.tsx]
+  - text: Extension captures LinkedIn and Indeed postings
+    evidence: [apps/extension/src/adapters/builtin/linkedin/web.ts]
+  - text: Fills saved answers into LinkedIn Easy Apply
+    evidence: [apps/extension/src/form-fill/linkedin.ts]
+  - text: Suggests duplicate or reposted jobs
+    evidence: [apps/api/app/modules/jobs/match_evidence.py]
+  - text: Status history with notes and corrections
+    evidence: [apps/api/app/modules/events/router.py]
+  - text: Reminders, stale-application alerts, web push
+    evidence: [apps/api/app/modules/notifications/router.py]
+  - text: Tracks CV and cover letter records per job
+    evidence: [apps/api/app/modules/documents/router.py]
+  - text: Keyword highlights on job pages
+    evidence: [apps/extension/src/engine/keywords.ts]
+not_included: [User accounts or login, Fetching new openings from job boards, Automatic application submission, AI writing of CVs or letters, CV file uploads, Email notifications, CSV import or export]
+good_for: One job seeker tracking applications on their own computer
+not_for: Employers hiring, or shared hosted use
+data_model: [jobs, listings, events, documents, blocked_companies, Notification, form_answers, form_questions]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 606, loc: 70555, tokens: 1088024}
+requires: [python 3.14, node 24]
+setup: [pip install uv, python -m uv sync --directory apps/api --frozen, npx --yes pnpm@11 install --frozen-lockfile]
+build: node_modules/.bin/vp build apps/web
+run: apps/api/.venv/bin/uvicorn app.main:app --app-dir apps/api --host 127.0.0.1 --port 3456
+test: apps/api/.venv/bin/python -m pytest -c apps/api/pyproject.toml apps/api/tests -q -m "not turso and not wheel"
+port: 3456
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: apps/api/app/main.py, role: 'API setup, routers and dashboard hosting'}
+  - {path: apps/api/app/modules, role: 'API features: routers, services, repositories'}
+  - {path: apps/api/app/core/schema.sql, role: Baseline database schema}
+  - {path: apps/web/src, role: React dashboard}
+  - {path: apps/extension/src/adapters, role: Per-site page capture}
+  - {path: apps/extension/src/engine, role: 'In-page controls, matching and highlights'}
+  - {path: apps/extension/src/form-fill, role: Application form scanning and filling}
+  - {path: packages/shared/src, role: API client and rules shared by web and extension}
+customize:
+  - {what: 'Server settings, set in a copy of this example', where: apps/api/.env.example}
+  - {what: 'Extension name, permissions and ID key', where: apps/extension/manifest.config.ts}
+  - {what: Default highlight keywords, where: apps/api/app/modules/preferences/schemas.py}
+  - {what: Default inactivity days for stale applications, where: apps/api/app/config.py}
+  - {what: Job platform names and posting links, where: packages/shared/src/platforms/index.ts}
+  - {what: Dashboard title and shell texts, where: apps/web/src/app/copy.ts}
+  - {what: Database migrations, where: apps/api/app/infra/database.py}
+known_issues: [No login; meant for localhost only, Dashboard and extension do not send the optional API key, Capture depends on LinkedIn and Indeed page layouts]
+source: https://github.com/Muatasim-Aswad/job-tracker
+commit: b324ade58a0bd575a4522bd5ee3d203c808153e3
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0c68a80cd063842cf37c4891e5abc488f221d1afce7b90f040f64d58b9722be6"}
+copyright: Copyright (c) 2026 muatAsim
+stars: 42
+last_upstream_commit: "2026-12-16"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 5, verifier_model: claude-opus-5-6}

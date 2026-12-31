@@ -1,0 +1,146 @@
+{
+ "category": "feature-flags",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "replane-dev--replane",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 428,
+   "loc": 75816,
+   "tokens": 1022799
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx --yes pnpm@10.7.0 install --frozen-lockfile",
+   "npm run migrate:migrate"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "BASE_URL",
+   "SECRET_KEY",
+   "PASSWORD_AUTH_ENABLED",
+   "REPLICA_STORAGE_PATH",
+   "PORT",
+   "HOSTNAME",
+   "NEXT_TELEMETRY_DISABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/replane-dev/replane",
+  "commit": "b4be475c80c97cce712e44c3465b49c8b0e498cc",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1bd47a8ad50905f286e6001a3662f0c90d92c1536dcf28369cbfd2e143e697c6"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Dmitry Tilyupo",
+  "stars": 95,
+  "last_upstream_commit": "2026-12-11",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Replane is a complete configuration management web app that needs only PostgreSQL, with password sign-in and no external accounts.",
+  "category": "feature-flags",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "BASE_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-for-local-run-only"
+   },
+   {
+    "name": "PASSWORD_AUTH_ENABLED",
+    "value": "true"
+   },
+   {
+    "name": "REPLICA_STORAGE_PATH",
+    "value": "./data/replica/replica.db"
+   },
+   {
+    "name": "PORT",
+    "value": "3000"
+   },
+   {
+    "name": "HOSTNAME",
+    "value": "0.0.0.0"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@10.7.0 install --frozen-lockfile",
+   "npm run migrate:migrate"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/auth/signup?callbackUrl=http%3A%2F%2Flocalhost%3A3000%2Fapp",
+  "title": "Replane",
+  "elements": 12
+ },
+ "page_text": "Replane\n\nDynamic configuration for apps and services\n\nCreate an account\nEnter your details to get started\nName (optional)\nEmail\nPassword\nShow password\n\nMust be at least 8 characters\n\nCreate account\nAlready have an account? Sign in\nBy clicking continue, you agree to our Terms of Service and Privacy Policy.",
+ "attempts": 2,
+ "usage": {
+  "input": 59809,
+  "output": 3503,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15465
+ }
+}

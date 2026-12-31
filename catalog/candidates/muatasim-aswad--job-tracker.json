@@ -1,0 +1,103 @@
+{
+ "category": "job-board",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "muatasim-aswad--job-tracker",
+  "backing_services": [],
+  "size": {
+   "files": 606,
+   "loc": 70555,
+   "tokens": 1088024
+  },
+  "requires": [
+   "python 3.14",
+   "node 24"
+  ],
+  "setup": [
+   "pip install uv",
+   "python -m uv sync --directory apps/api --frozen",
+   "npx --yes pnpm@11 install --frozen-lockfile"
+  ],
+  "build": "node_modules/.bin/vp build apps/web",
+  "run": "apps/api/.venv/bin/uvicorn app.main:app --app-dir apps/api --host 127.0.0.1 --port 3456",
+  "test": "apps/api/.venv/bin/python -m pytest -c apps/api/pyproject.toml apps/api/tests -q -m \"not turso and not wheel\"",
+  "port": 3456,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Muatasim-Aswad/job-tracker",
+  "commit": "b324ade58a0bd575a4522bd5ee3d203c808153e3",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0c68a80cd063842cf37c4891e5abc488f221d1afce7b90f040f64d58b9722be6"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 muatAsim",
+  "stars": 42,
+  "last_upstream_commit": "2026-12-16",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: prepare: uv run --directory apps/api pre-commit install || true"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a self-hosted job tracker (FastAPI server with web dashboard and browser extension) that runs locally on SQLite without any external account.",
+  "category": "job-board",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.14-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install uv",
+   "python -m uv sync --directory apps/api --frozen",
+   "npx --yes pnpm@11 install --frozen-lockfile"
+  ],
+  "build": "node_modules/.bin/vp build apps/web",
+  "run": "apps/api/.venv/bin/uvicorn app.main:app --app-dir apps/api --host 127.0.0.1 --port 3456",
+  "test": "apps/api/.venv/bin/python -m pytest -c apps/api/pyproject.toml apps/api/tests -q -m \"not turso and not wheel\"",
+  "example": null,
+  "port": 3456,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3456",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3456/",
+  "title": "Job Tracker",
+  "elements": 22
+ },
+ "page_text": "Job Tracker\nJobs\nForm Fill\n0\nNEW\n0\n«\n—\nSEEN\n0\n«\nDrop here\nTO APPLY\n0\n«\nDrop here\nAPPLIED\n0\n«\nDrop here\nIN PROCESS\n0\n«\nDrop here\nOFFERED\n0\n«\nDrop here\nCLOSED OUT\n0\n«\n—",
+ "attempts": 2,
+ "usage": {
+  "input": 61235,
+  "output": 3437,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15684
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "category": "inventory",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "donkie--spoolman",
+  "backing_services": [],
+  "size": {
+   "files": 430,
+   "loc": 68538,
+   "tokens": 1002148
+  },
+  "requires": [
+   "python 3.12",
+   "node 24"
+  ],
+  "setup": [
+   "pip install -r requirements.txt pytest pytest-asyncio",
+   "npm --prefix client ci"
+  ],
+  "build": "npm --prefix client run build",
+  "run": "python -m uvicorn spoolman.main:app --host 0.0.0.0 --port 7912",
+  "test": "python -m pytest tests",
+  "port": 7912,
+  "open": "/",
+  "env_required": [
+   "SPOOLMAN_LEGACY_CLIENT"
+  ],
+  "config_files": [
+   {
+    "path": "client/.env.production",
+    "purpose": "Tells the web client where the API is when building, as the project's CI does."
+   }
+  ],
+  "source": "https://github.com/Donkie/Spoolman",
+  "commit": "b6f64589a6b8bb6051b167a1ab4e78225d902c0f",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cf3df3be715594e4aa388b88689cc8663a69d69fdbffa8a716f2187d9852541d"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Daniel Hultgren",
+  "stars": 3259,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Spoolman is a complete self-hosted filament inventory web service that runs on SQLite without any external account.",
+  "category": "inventory",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "SPOOLMAN_LEGACY_CLIENT",
+    "value": "TRUE"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "client/.env.production",
+    "content": "VITE_APIURL=/api/v1\n",
+    "purpose": "Tells the web client where the API is when building, as the project's CI does."
+   }
+  ],
+  "setup": [
+   "pip install -r requirements.txt pytest pytest-asyncio",
+   "npm --prefix client ci"
+  ],
+  "build": "npm --prefix client run build",
+  "run": "python -m uvicorn spoolman.main:app --host 0.0.0.0 --port 7912",
+  "test": "python -m pytest tests",
+  "example": null,
+  "port": 7912,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:7912",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:7912/",
+  "title": "Home | Spoolman",
+  "elements": 44
+ },
+ "page_text": "Spoolman\nHome\nSpools\nFilaments\nManufacturers\nLocations\nSettings\nHelp\nEnglish\nSpoolman\nSpools\n0\nFilaments\n0\nManufacturers\n0\n\nWelcome to your Spoolman instance!\n\nIt looks like you haven't added any spools yet. See the Help page for help getting started.\n\nVersion 0.27.1\nSponsor me on GitHub",
+ "attempts": 3,
+ "usage": {
+  "input": 96875,
+  "output": 5023,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.24398
+ }
+}
