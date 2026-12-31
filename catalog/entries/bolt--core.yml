@@ -1,0 +1,76 @@
+schema_version: 1
+id: bolt--core
+name: Bolt CMS
+description: Content management system for developers building websites, with content types set in YAML and an admin panel.
+category: blog-cms
+keywords: [cms, website, blog, news site, content editor, publishing, headless]
+stack: [php, symfony, doctrine, twig, vuejs, sqlite]
+app_type: web
+features:
+  - text: Content types and fields set in YAML
+    evidence: [src/Configuration/Parser/ContentTypesParser.php]
+  - text: Record editor with publish status
+    evidence: [src/Controller/Backend/ContentEditController.php]
+  - text: Taxonomies such as tags
+    evidence: [src/Entity/Taxonomy.php]
+  - text: Role permissions per content type
+    evidence: [src/Security/ContentVoter.php]
+  - text: File manager with uploads
+    evidence: [src/Controller/Backend/FilemanagerController.php]
+  - text: Translatable content fields
+    evidence: [src/Entity/FieldTranslation.php]
+  - text: Public record pages and search in Twig
+    evidence: [src/Controller/Frontend/DetailController.php, src/Controller/Frontend/SearchController.php]
+  - text: 'REST and GraphQL API: read, update, delete'
+    evidence: [src/Entity/Content.php]
+not_included: [Creating records via the API, Content revision history, Two-factor login, Public user sign-up]
+good_for: Developers building multilingual websites with custom content types
+not_for: Online shops, or owners who want a no-code page builder
+data_model: [Content, Field, FieldTranslation, Relation, Taxonomy, Media, User]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en, cs, de, es, fr, hu, nl, ru, sk]
+size: {files: 709, loc: 50038, tokens: 728031}
+requires: [php 8.4, composer, 'php extensions exif, gd, intl, zip', node 24, apt git unzip]
+setup: [composer install --no-interaction, npm ci, mkdir -p var/data, 'php -d memory_limit=1G bin/console doctrine:schema:create', 'php -d memory_limit=1G bin/console doctrine:fixtures:load --group=without-images -n']
+build: npm run build
+run: php -S 0.0.0.0:8000 -t public
+test: null
+port: 8000
+open: /
+env_required: [CYPRESS_INSTALL_BINARY, PUPPETEER_SKIP_DOWNLOAD]
+config_files: []
+structure:
+  - {path: src/Controller/Backend, role: Admin panel controllers}
+  - {path: src/Controller/Frontend, role: Public site controllers}
+  - {path: src/Entity, role: Database entities and API resources}
+  - {path: src/Configuration/Parser, role: Reads the YAML configuration}
+  - {path: src/Security, role: Login and permission voters}
+  - {path: templates, role: Admin panel and system Twig templates}
+  - {path: assets, role: 'Admin JavaScript, Vue and SCSS sources'}
+  - {path: config/bolt, role: 'Site, content type, menu and permission settings'}
+  - {path: translations, role: Interface texts}
+customize:
+  - {what: Content types and fields, where: config/bolt/contenttypes.yaml}
+  - {what: 'Site name, theme and general settings', where: config/bolt/config.yaml}
+  - {what: Tags and categories, where: config/bolt/taxonomy.yaml}
+  - {what: Navigation menus, where: config/bolt/menu.yaml}
+  - {what: Role and API permissions, where: config/bolt/permissions.yaml}
+  - {what: Public theme templates (skeleton theme), where: public/theme/skeleton}
+  - {what: Admin panel styles and colors, where: assets/scss}
+  - {what: Database connection, where: ".env"}
+known_issues: [Demo fixtures create known logins such as admin with password admin%1, The read API is open without sign-in by default, "1 npm package has a critical vulnerability"]
+source: https://github.com/bolt/core
+commit: "57b7e92067a9fefdd844c59860a69393b6b1a5a6"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fa765b445f581003d192457b6e84ea81411f055072282030f06bdf4519f12aa8}
+copyright: Copyright (c) 2015-2021 Bob den Otter
+stars: 590
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

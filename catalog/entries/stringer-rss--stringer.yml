@@ -1,0 +1,75 @@
+schema_version: 1
+id: stringer-rss--stringer
+name: Stringer
+description: Self-hosted RSS reader for people who want to follow website feeds.
+category: rss-reader
+keywords: [rss, feed reader, news reader, blogs, news aggregator]
+stack: [ruby, ruby-on-rails, postgresql, hotwire, typescript]
+app_type: web
+features:
+  - text: Subscribe by URL with feed discovery
+    evidence: [app/utils/feed_discovery.rb]
+  - text: Scheduled feed fetching
+    evidence: [app/commands/feed/fetch_all.rb]
+  - text: Star, keep unread, keyboard shortcuts
+    evidence: [app/controllers/stories_controller.rb, app/components/shortcuts.rb]
+  - text: Title search in archived and starred stories
+    evidence: [app/repositories/story_repository.rb]
+  - text: Feed folders (groups)
+    evidence: [app/controllers/groups_controller.rb]
+  - text: OPML import and export
+    evidence: [app/commands/feed/import_from_opml.rb, app/controllers/exports_controller.rb]
+  - text: Google Reader and Fever sync APIs
+    evidence: [config/routes.rb]
+  - text: Multiple users; admin can open or close signup
+    evidence: [app/models/setting/user_signup.rb]
+not_included: [Full-text search of story bodies, Tags on stories]
+good_for: Self-hosting a personal or small-group news reader
+not_for: Social sharing or recommendations
+data_model: [User, Feed, Story, Group]
+auth: [email-password, api-key]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en, de, el-GR, eo, es, fr, he, it, ja, nl, pt, pt-BR, ru, sv, tr, zh-CN, zh-TW]
+size: {files: 481, loc: 19491, tokens: 253330}
+requires: [ruby 4.0.10, node 26]
+setup: [bundle install, pnpm install --frozen-lockfile, 'bin/rails db:prepare']
+build: pnpm build && pnpm build:css
+run: bin/rails server -p 3000
+test: pnpm vitest run
+port: 3000
+open: /
+env_required: [DATABASE_URL, NODE_USE_ENV_PROXY]
+config_files: []
+structure:
+  - {path: config/routes.rb, role: 'Web, Fever and Google Reader API routes'}
+  - {path: app/controllers, role: Request handling}
+  - {path: app/commands, role: 'Feed fetching, OPML and sync API logic'}
+  - {path: app/repositories, role: Database queries}
+  - {path: app/models, role: Data models}
+  - {path: app/views, role: Pages written as Phlex Ruby classes}
+  - {path: app/components, role: Reusable interface parts}
+  - {path: app/javascript, role: Stimulus controllers and service worker}
+  - {path: db/migrate, role: Database migrations}
+customize:
+  - {what: Colors for light and dark themes, where: app/assets/stylesheets/colors.css}
+  - {what: Interface texts and translations, where: config/locales}
+  - {what: 'Page head, app icon links and frame', where: app/views/layouts/application.rb}
+  - {what: Footer links, where: app/components/footer.rb}
+  - {what: Default fetch and cleanup schedule in Docker, where: docker/start.sh}
+  - {what: Video sites allowed as embeds in stories, where: app/utils/content_scrubber.rb}
+  - {what: Rules and user agent for fetching feeds, where: app/utils/safe_fetch.rb}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Needs internet to fetch feeds, Feeds on private network addresses are refused, 'Outside Docker, schedule rake fetch_feeds', Production needs SECRET_KEY_BASE and ENCRYPTION_ keys, Fonts are SIL OFL 1.1]
+source: https://github.com/stringer-rss/stringer
+commit: df383b2b7718ebdf0354ef89c4922c52972e8a36
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c5252657153356c2205de5aff7a5c4988a058349d77f01857060b29c3da9b965}
+copyright: Copyright (c) 2013 Matt Swanson
+stars: 4124
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,131 @@
+{
+ "category": "blog-cms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "bolt--core",
+  "backing_services": [],
+  "size": {
+   "files": 709,
+   "loc": 50038,
+   "tokens": 728031
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions exif, gd, intl, zip",
+   "node 24",
+   "apt git unzip"
+  ],
+  "setup": [
+   "composer install --no-interaction",
+   "npm ci",
+   "mkdir -p var/data",
+   "php -d memory_limit=1G bin/console doctrine:schema:create",
+   "php -d memory_limit=1G bin/console doctrine:fixtures:load --group=without-images -n"
+  ],
+  "build": "npm run build",
+  "run": "php -S 0.0.0.0:8000 -t public",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "CYPRESS_INSTALL_BINARY",
+   "PUPPETEER_SKIP_DOWNLOAD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/bolt/core",
+  "commit": "57b7e92067a9fefdd844c59860a69393b6b1a5a6",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "fa765b445f581003d192457b6e84ea81411f055072282030f06bdf4519f12aa8"
+   }
+  ],
+  "copyright": "Copyright (c) 2015-2021 Bob den Otter",
+  "stars": 590,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: npm/minimist GHSA-xvch-5gv4-984h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "This is the Bolt CMS itself, which SETUP.md says can be run from a checkout, and it works with SQLite without any external account.",
+  "category": "blog-cms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [
+   "git",
+   "unzip"
+  ],
+  "php_extensions": [
+   "intl",
+   "gd",
+   "zip",
+   "exif"
+  ],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "CYPRESS_INSTALL_BINARY",
+    "value": "0"
+   },
+   {
+    "name": "PUPPETEER_SKIP_DOWNLOAD",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "composer install --no-interaction",
+   "npm ci",
+   "mkdir -p var/data",
+   "php -d memory_limit=1G bin/console doctrine:schema:create",
+   "php -d memory_limit=1G bin/console doctrine:fixtures:load --group=without-images -n"
+  ],
+  "build": "npm run build",
+  "run": "php -S 0.0.0.0:8000 -t public",
+  "test": "vendor/bin/phpunit",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Voluptas quia voluptas. | Bolt Core Git Clone",
+  "elements": 47
+ },
+ "page_text": "Bolt Core Git Clone\n\nThe amazing payoff goes here\n\nHome About All pages The Bolt site \n🇬🇧 English\n🇳🇱 Nederlands\n🇯🇵 日本語\n🇳🇴 norsk bokmål\nVoluptas quia voluptas.\nQuis exercitationem consequatur explicabo et qui qui aut. Est voluptate distinctio quod. Nisi in cum et quas. Officiis architecto delectus quis. Vero esse rerum mollitia ipsum amet minima. Ea quidem nihil voluptate. Dolores architecto et in odio dolores. Perspiciatis consectetur…\nQui ea ut ab et.\n\nTemporibus et facere accusamus veritatis velit nobis. Recusandae sed officia corporis sed. Reprehenderit aliquid quia voluptatem quaerat sit dolorum voluptatem rerum. Doloribus veritatis ipsam officia ipsam nemo voluptatem placeat.\n\nExercitationem ipsam excepturi animi ratione.\nAnimi laudantium et officia doloremque.\nQuo qui et magnam rerum vel.\n\nWritten by Admin on Sunday January 18, 2026.\n\nAbout This Site\n\nIn qui rerum qui voluptatem. Quibusdam quas mollitia quasi saepe minus vel. Sit sint et beatae et asperiores.\n\nDignissimos quas cu",
+ "attempts": 1,
+ "usage": {
+  "input": 30636,
+  "output": 1899,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08026
+ }
+}
