@@ -1,0 +1,76 @@
+schema_version: 1
+id: quentinclyy--ocppd
+name: ocppd
+description: Simulates OCPP 1.6J and 2.0.1 EV charging stations for developers testing a charging management system.
+category: developer-tool
+keywords: [ev charging, charge point, simulator, ocpp, csms, charger, emobility, load test]
+stack: [rust, tokio, go, bubbletea]
+app_type: cli
+features:
+  - text: Runs many simulated OCPP 1.6 or 2.0.1 stations against a CSMS
+    evidence: [ocppd/src/shell/commands.rs]
+  - text: Plug in, authorize, meter and stop charging sessions
+    evidence: [ocppd-core/src/station/charge.rs, ocppd-core/src/api/intent.rs]
+  - text: Injects faults, power cuts and disconnects
+    evidence: [ocppd-core/src/api/intent.rs]
+  - text: Terminal UI to control the fleet and read its log
+    evidence: [ocppd-tui/ui/model.go]
+  - text: JSON-lines commands on stdin, events on stdout
+    evidence: [ocppd/src/clients/stdio.rs]
+  - text: Daemon on a Unix socket or token-protected TCP
+    evidence: [ocppd/src/clients/listen.rs]
+  - text: TLS, Basic auth and client certificates to the CSMS
+    evidence: [ocppd/src/csms/tls.rs, ocppd/src/csms/link.rs]
+  - text: Reservations, charging profiles and firmware updates
+    evidence: [ocppd-core/src/protocol/v16/charge_point/csms_call.rs]
+not_included: [Web or graphical interface, A CSMS server to manage stations, OCPP 2.1, ISO 15118 certificate requests (Plug & Charge), Scenario files or pass/fail test runs, Windows support]
+good_for: Developers testing or load testing their own CSMS from a terminal or scripts
+not_for: Operating real chargers or managing a charging network
+data_model: [Csms]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 490, loc: 44850, tokens: 598277}
+requires: [rust 1, apt golang-go]
+setup: [cargo fetch --locked, go -C ocppd-tui mod download]
+build: cargo build --release --locked && go -C ocppd-tui build -o ../target/release/ocppd-tui .
+run: "./target/release/ocppd"
+test: cargo test && go -C ocppd-tui test ./...
+port: null
+open: null
+env_required: [GOTOOLCHAIN, GOPROXY, GOSUMDB]
+config_files: []
+structure:
+  - {path: ocppd/src/main.rs, role: 'Entry point: daemon, terminal UI or JSON mode'}
+  - {path: ocppd/src/shell, role: Command parsing and dispatch}
+  - {path: ocppd/src/csms, role: WebSocket and TLS link to the CSMS}
+  - {path: ocppd/src/clients, role: 'Stdio, daemon sockets and event feed'}
+  - {path: ocppd-core/src/protocol/v16, role: OCPP 1.6 station behavior}
+  - {path: ocppd-core/src/protocol/v201, role: OCPP 2.0.1 station behavior}
+  - {path: ocppd-core/src/station, role: Electrical and charging model}
+  - {path: ocppd-core/src/api, role: Command and event types}
+  - {path: ocppd-tui/ui, role: Go terminal interface}
+customize:
+  - {what: 'Default station vendor, model and power ratings', where: ocppd/src/shell/model.rs}
+  - {what: Default simulated EV battery and charging power, where: ocppd-core/src/api/intent.rs}
+  - {what: Command-line options and help text, where: ocppd/src/cli.rs}
+  - {what: OCPP 1.6 configuration keys and defaults, where: ocppd-core/src/protocol/v16/charge_point/provisioning/configuration.rs}
+  - {what: OCPP 2.0.1 device model variables, where: ocppd-core/src/protocol/v201/charging_station/device_model}
+  - {what: Handling of CSMS calls in OCPP 2.0.1, where: ocppd-core/src/protocol/v201/charging_station/csms_call.rs}
+  - {what: OCPP 1.6 reconnect delays, where: ocppd/src/csms/link.rs}
+  - {what: Terminal UI styling, where: ocppd-tui/ui/draw/style.go}
+known_issues: [Needs a running CSMS to connect to, 'TCP daemon has no TLS, so OCPPD_TOKEN is sent in clear text', 'The terminal UI is a separate Go binary, placed beside ocppd or on PATH']
+source: https://github.com/QuentinClyy/ocppd
+commit: a7904dec3abca3fb381ead67386403bb3371857e
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "9c00dc693e2beff4b7fb4bbd93060031f69dc1964c397b2615e04d764672ec58"}
+copyright: Copyright 2026 QuentinClyy
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

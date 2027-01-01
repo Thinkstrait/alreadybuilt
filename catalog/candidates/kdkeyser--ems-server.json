@@ -1,0 +1,113 @@
+{
+ "category": "home-automation",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "kdkeyser--ems-server",
+  "backing_services": [],
+  "size": {
+   "files": 346,
+   "loc": 28900,
+   "tokens": 563677
+  },
+  "requires": [
+   "java 25",
+   "node 24"
+  ],
+  "setup": [],
+  "build": "./gradlew --no-daemon shadowJar testClasses",
+  "run": "java -jar build/libs/ems-server-all.jar",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "EMS_CONFIG"
+  ],
+  "config_files": [
+   {
+    "path": "config.local.yaml",
+    "purpose": "Server configuration with placeholder device addresses and a test admin account."
+   }
+  ],
+  "source": "https://github.com/kdkeyser/ems-server",
+  "commit": "e9b8f2502f2b2d26412e935c08113ab44e2713c4",
+  "main_language": "kotlin",
+  "license": "BSD-3-Clause",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "53e4ce676100ffff56bf35581e6221bd2d82d720ddb04a5033543b65e6545b4a"
+   }
+  ],
+  "copyright": "Copyright (c) 2025, Koen De Keyser",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete home energy management server with a web app, and it can start without the physical devices, which only supply live data.",
+  "category": "home-automation",
+  "app_type": "web",
+  "verify": "web",
+  "image": "eclipse-temurin:25-jdk",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "EMS_CONFIG",
+    "value": "config.local.yaml"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "config.local.yaml",
+    "content": "ocpp:\n  enabled: true\n  heartbeatInterval: 300\n  connectionTimeout: 60\n\ndatabase:\n  path: ems.db\n\nclickhouse:\n  enabled: false\n\nwebsocket:\n  username: admin\n  password: test-password-123\n\ngrid:\n  type: P1HomeWizard\n  host: 127.0.0.1\n\ndevices:\n  solar:\n    - type: SMA_Sunny_Boy\n      name: Sunny Boy 4\n      host: 127.0.0.1\n  battery:\n    - type: SMA_Sunny_Boy_Storage\n      name: Home Battery\n      host: 127.0.0.1\n  charger:\n    - type: OCPP\n      name: Garage\n      chargePointId: CP01\n      chargingCurrent:\n        min: 6.0\n        max: 32.0\n  heatPump:\n    - type: DaikinHomeHub\n      name: Daikin Altherma 3\n      host: 127.0.0.1\n  car: []\n",
+    "purpose": "Server configuration with placeholder device addresses and a test admin account."
+   }
+  ],
+  "setup": [],
+  "build": "./gradlew --no-daemon shadowJar testClasses",
+  "run": "java -jar build/libs/ems-server-all.jar",
+  "test": "./gradlew --no-daemon --offline test",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "EMS",
+  "elements": 4
+ },
+ "page_text": "⚡ EMS\nUsername *\nUsername *\nPassword *\nShow\nPassword *\nSign in",
+ "attempts": 1,
+ "usage": {
+  "input": 22756,
+  "output": 2102,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06653
+ }
+}

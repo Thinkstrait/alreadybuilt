@@ -1,0 +1,74 @@
+schema_version: 1
+id: raunakdey-07--fin-alysis
+name: Fin-alysis
+description: Shows prices, scores and news for NSE-listed Indian companies to investors.
+category: personal-finance
+keywords: [stocks, shares, investing, stock market, india, stock research, valuation, nifty]
+stack: [typescript, nextjs, react, redis]
+app_type: web
+features:
+  - text: Search companies by ticker or name, with a sector filter
+    evidence: [app/api/nse/search/route.ts]
+  - text: Share price with the time it was recorded
+    evidence: [lib/yahoo/index.ts]
+  - text: Drag a figure to see how the score changes
+    evidence: [components/home/figure-scales.tsx]
+  - text: Headlines with tone read by a model on the server
+    evidence: [lib/sentiment/tone-model.ts]
+  - text: Nifty 50, Sensex, gainers, losers and market news
+    evidence: [components/market/market-page.tsx]
+  - text: Lists companies in the same industry
+    evidence: [lib/peers.ts]
+  - text: Job saves closing prices to Redis as a fallback
+    evidence: [app/api/cron/update-prices/route.ts]
+not_included: [User accounts, Watchlists, Portfolio tracking, Price alerts, Company price history charts, Debt figures]
+good_for: Read-only stock research where each score shows how it was added up.
+not_for: Trading, portfolio management or markets outside India.
+data_model: [StoredQuote]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 187, loc: 20977, tokens: 335183}
+requires: [node 24]
+setup: [pnpm install --frozen-lockfile]
+build: pnpm build
+run: pnpm start
+test: pnpm test
+port: 3000
+open: /
+env_required: [NODE_USE_ENV_PROXY, COREPACK_ENABLE_DOWNLOAD_PROMPT]
+config_files: []
+structure:
+  - {path: app/page.tsx, role: Single page showing the market or one company}
+  - {path: app/api, role: 'API routes for price, figures, market, news and search'}
+  - {path: components/home, role: 'Company page, search, header and footer'}
+  - {path: components/market, role: Front page market view}
+  - {path: lib/metrics, role: Scores and sector bands}
+  - {path: lib/sentiment, role: Headlines and tone model}
+  - {path: lib/fundamentals, role: Company figures from Screener.in}
+  - {path: lib/yahoo, role: Prices from Yahoo Finance}
+  - {path: data, role: Stock list and Nifty index members}
+  - {path: deploy, role: 'Kubernetes, Helm, Terraform and monitoring'}
+customize:
+  - {what: Scoring rules and sector bands, where: lib/metrics/index.ts}
+  - {what: Colours and styles, where: app/globals.css}
+  - {what: Footer text and links, where: components/home/site-footer.tsx}
+  - {what: Covered companies, where: data/stocks.json}
+  - {what: 'Site address, set in a copy of this file', where: ".env.example"}
+  - {what: Request limits per minute, where: lib/rate-limit/index.ts}
+  - {what: Closing-price job schedule, where: vercel.json}
+known_issues: ['Needs internet access to Yahoo Finance, Screener.in and Google News.', 'Data comes from public pages, not a licensed feed.', The Sensex is about 15 minutes late while the market trades., 'Outside Vercel, readers share one rate limit unless TRUSTED_PROXY_HOPS is set.']
+source: https://github.com/raunakdey-07/fin-alysis
+commit: e0d504a0cace3fcc900b358020068a82ca4ebe95
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fff56309d34fea0d431dfd21d9a21dc3a371c1cc2a4586cd543ee49f2e45a373}
+copyright: Copyright (c) 2026 Raunak Dey
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

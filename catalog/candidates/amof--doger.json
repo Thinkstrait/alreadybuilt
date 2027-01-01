@@ -1,0 +1,128 @@
+{
+ "category": "inventory",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "amof--doger",
+  "backing_services": [],
+  "size": {
+   "files": 265,
+   "loc": 16505,
+   "tokens": 371479
+  },
+  "requires": [
+   "python 3.15",
+   "apt gettext"
+  ],
+  "setup": [
+   "pip install uv",
+   "python -m uv sync --locked",
+   "mkdir -p data",
+   "DOGER_DATA_DIR=data .venv/bin/python manage.py migrate"
+  ],
+  "build": ".venv/bin/python manage.py collectstatic --noinput",
+  "run": ".venv/bin/gunicorn doger.wsgi --bind 0.0.0.0:8000 --no-control-socket",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "DOGER_SECRET_KEY",
+   "DOGER_BASE_URL",
+   "DOGER_DATA_DIR"
+  ],
+  "config_files": [],
+  "source": "https://github.com/amof/Doger",
+  "commit": "f5f73a52aa397269b73b6a4c418e42e1a035ac6b",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "e8c4efa6a9dbc08082b88bf6faf4b69ce5eec703f649248b59e935ac0ab8182a"
+   }
+  ],
+  "copyright": "Copyright 2026 Julien Delvaux",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Doger is a complete self-hosted Django gear tracker that runs with an embedded database, and single sign-on is optional.",
+  "category": "inventory",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.15-bookworm",
+  "packages": [
+   "gettext"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DOGER_SECRET_KEY",
+    "value": "test-secret-key-for-local-run-only-0123456789abcdefghij"
+   },
+   {
+    "name": "DOGER_BASE_URL",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "DOGER_DATA_DIR",
+    "value": "data"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install uv",
+   "python -m uv sync --locked",
+   "mkdir -p data",
+   "DOGER_DATA_DIR=data .venv/bin/python manage.py migrate"
+  ],
+  "build": ".venv/bin/python manage.py collectstatic --noinput",
+  "run": ".venv/bin/gunicorn doger.wsgi --bind 0.0.0.0:8000 --no-control-socket",
+  "test": ".venv/bin/pytest",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/setup/",
+  "title": "Set up Doger · Doger",
+  "elements": 10
+ },
+ "page_text": "Doger\nWelcome to Doger\n\nOne-time setup: create the local admin account and choose the time zone.\n\nSETUP CODE\n\nTo prove you are the one installing Doger, enter the code printed in its logs:\ndocker compose logs doger | grep -A2 \"setup code\"\nor get a new one with docker compose exec doger python manage.py setup_code.\n\nSetup code\n\nLOCAL ADMIN\n\nThis account signs in with a password, so you can always get in, even if authentik is down. Others join with an invitation from you, or through authentik.\n\nUsername\nPassword\nPassword again\n\nAt least 12 characters.\n\nTIME ZONE\n\nTime zone\nAfrica/Abidjan\nAfrica/Accra\nAfrica/Addis Ababa\nAfrica/Algiers\nAfrica/Asmara\nAfrica/Asmera\nAfrica/Bamako\nAfrica/Bangui\nAfrica/Banjul\nAfrica/Bissau\nAfrica/Blantyre\nAfrica/Brazzaville\nAfrica/Bujumbura\nAfrica/Cairo\nAfrica/Casablanca\nAfrica/Ceuta\nAfrica/Conakry\nAfrica/Dakar\nAfrica/Dar es Salaam\nAfrica/Djibouti\nAfrica/Douala\nAfrica/El Aaiun\nAfrica/Freetown\nAfrica/Gaborone\nAfrica/Harare\nAfrica/Johannesburg\nAfrica/Juba\nAfrica/",
+ "attempts": 1,
+ "usage": {
+  "input": 15795,
+  "output": 1444,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04603
+ }
+}

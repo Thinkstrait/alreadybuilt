@@ -1,0 +1,74 @@
+schema_version: 1
+id: timothyoesch--votometer
+name: Votometer
+description: Shared vote count for Swiss Federal Assembly votes, for coalitions of lobbyists, NGOs and MPs.
+category: polls-voting
+keywords: [vote count, whip count, lobbying, advocacy, ngo, alliance, parliament]
+stack: [php, laravel, vuejs, postgresql, redis]
+app_type: web
+features:
+  - text: Expected vote count with majority rules
+    evidence: [app/Tally/TallyCalculator.php]
+  - text: Live shared stances with undo
+    evidence: [app/Tally/AssessmentService.php]
+  - text: Vote scenarios with locking
+    evidence: [app/Tally/ScenarioService.php]
+  - text: Imports parliament affairs
+    evidence: [app/Parliament/Import/OfficialAffairImporter.php]
+  - text: Comments and contact logs
+    evidence: [app/Comments/CommentService.php]
+  - text: Guest links to one affair
+    evidence: [app/Guests/GuestService.php]
+  - text: E-mail alerts on public affairs
+    evidence: [app/Console/Commands/NotifySubscribersCommand.php]
+not_included: [Public sign-up, Other parliaments, Non-German interface, CSV or Excel export]
+good_for: NGO and lobby coalitions tracking Swiss federal votes
+not_for: General polls or elections
+data_model: [Workspace, Affair, Vote, Scenario, Assessment, Comment, Task, Guest, Person]
+auth: [email-password, other]
+external_services: []
+backing_services: [postgresql, redis, smtp]
+ui_languages: [de]
+size: {files: 881, loc: 70052, tokens: 1096446}
+requires: [php 8.4, composer, php extensions in composer.json, node 24]
+setup: [cp .env.example .env, composer install --no-interaction, 'php artisan key:generate', php artisan migrate --force, npm ci]
+build: npm run build -- --config vite.offline.config.ts
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /
+env_required: [APP_URL, DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD, REDIS_HOST, REVERB_APP_ID, REVERB_APP_KEY, REVERB_APP_SECRET, REVERB_PUBLIC_HOST, REVERB_PUBLIC_SCHEME]
+config_files:
+  - {path: vite.offline.config.ts, purpose: 'Frontend build without the web font download, for offline builds.'}
+structure:
+  - {path: app/Tally, role: 'Vote count, scenarios and assessments'}
+  - {path: app/Parliament, role: Parliament data sync and import}
+  - {path: app/Http, role: 'Controllers, middleware and page data'}
+  - {path: app/Models, role: Database models}
+  - {path: resources/js, role: Vue and TypeScript interface}
+  - {path: routes/web.php, role: Main web routes}
+  - {path: database/migrations, role: Database schema}
+  - {path: deploy/docker-compose.yml, role: Production containers}
+customize:
+  - {what: Interface texts of Vue pages, where: resources/js/locales/de.json}
+  - {what: Server and e-mail texts, where: lang/de}
+  - {what: Logo icon, where: resources/js/components/AppLogoIcon.vue}
+  - {what: Colors and theme, where: resources/css/app.css}
+  - {what: Parliament data sources and council sizes, where: config/votometer.php}
+  - {what: Terms of use and committee agreement, where: resources/agreements}
+  - {what: 'Mail, database and URL, set in the .env copy', where: ".env.example"}
+  - {what: 'Sync, backup and digest times', where: routes/console.php}
+known_issues: ['The commands were tested with postgresql and redis and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', 'First user: artisan votometer:user:create --super-admin.', 'Member data needs internet and artisan votometer:parliament:sync.', PDF downloads need a Gotenberg server., 'OpenParlData data is CC BY 4.0, Lobbywatch data CC BY-SA 4.0.', Owners and admins must set up 2FA by default., Live updates need Reverb; syncs need Horizon and the scheduler.]
+source: https://github.com/timothyoesch/votometer
+commit: "9f5a39b47fbbd4a274157c7a6cfc0712c7a10fa3"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "857943d6587c4c727bb3db2ac98d5dec21c01fe74db3c20128111e80038b65a3"}
+copyright: Copyright (c) 2026 Timothy Justin Oesch
+stars: 0
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

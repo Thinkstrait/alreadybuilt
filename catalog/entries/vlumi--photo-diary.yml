@@ -1,0 +1,75 @@
+schema_version: 1
+id: vlumi--photo-diary
+name: Photo Diary
+description: Self-hosted photo gallery arranged by shooting date, with camera statistics and an admin area.
+category: media-library
+keywords: [photo gallery, photo diary, photoblog, calendar, album]
+stack: [typescript, react, fastify, sqlite, nodejs]
+app_type: web
+features:
+  - text: Year, month and photo calendar views per gallery
+    evidence: [react-app/src/components/Gallery/index.tsx]
+  - text: Inbox watcher reads EXIF, resizes JPEGs and stores them
+    evidence: [converter/process-file.ts]
+  - text: Filters on photo data such as gear and exposure
+    evidence: [react-app/src/lib/filter.ts]
+  - text: Statistics on dates, gear and places
+    evidence: [react-app/src/lib/stats/general.tsx]
+  - text: Admin pages for galleries, users, groups and photos
+    evidence: [react-app/src/components/Manage/index.tsx]
+  - text: Gallery access per user or group, with private photos
+    evidence: [server/lib/authorizer.ts]
+  - text: Maps of where photos were taken
+    evidence: [react-app/src/components/MapContainer.tsx]
+  - text: Optional place lookup from GPS coordinates
+    evidence: [converter/reverse-geocode/index.ts]
+  - text: Virtual galleries from other galleries or saved filters
+    evidence: [server/db/sqlite3/virtual-galleries.ts]
+not_included: [Photo upload in the browser, Video files, 'PNG, HEIC or RAW import', Self-service sign-up, Password reset by email]
+good_for: Photographers self-hosting a date-based photo diary
+not_for: People who want to upload and share from a phone or browser
+data_model: [photo, gallery, user, group, user_gallery, meta]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en, fi, ja]
+size: {files: 406, loc: 69355, tokens: 880487}
+requires: [node 24]
+setup: [npm install]
+build: npm run build
+run: npm start --workspace=server
+test: npm test --workspace=server
+port: 4200
+open: /
+env_required: [SECRET, PORT, DB_DRIVER, DB_OPTS]
+config_files: []
+structure:
+  - {path: react-app/src/components/Gallery, role: 'Calendar, photo, filter and statistics views'}
+  - {path: react-app/src/components/Manage, role: Admin pages}
+  - {path: server/app.ts, role: 'Fastify setup, API registration and static files'}
+  - {path: server/controllers, role: REST API routes under /api/v1}
+  - {path: server/db/sqlite3, role: SQLite queries and migrations}
+  - {path: server/models, role: Server logic between routes and database}
+  - {path: converter, role: Watches the inbox and processes new photos}
+  - {path: server/bin, role: Command-line admin scripts}
+customize:
+  - {what: Interface texts and translations, where: react-app/src/lib/translations}
+  - {what: Built-in defaults such as theme and language, where: react-app/src/lib/config.ts}
+  - {what: Thumbnail and display image settings, where: converter/lib/constants.ts}
+  - {what: Statistics topics, where: react-app/src/lib/stats}
+  - {what: View and edit access rules, where: server/lib/authorizer.ts}
+  - {what: Database schema changes, where: server/db/sqlite3/migrations}
+known_issues: [Photo import needs the converter process running besides the server, Map tiles need internet]
+source: https://github.com/vlumi/photo-diary
+commit: a4bd8a58212b9d459f3abac0bc980866d3b3c2be
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: abe12da00ab852e72b65dc822e56c1c356c1adea1ca7aadba6387cf360c52071}
+copyright: Copyright (c) 2020-2022 Ville Misaki
+stars: 3
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

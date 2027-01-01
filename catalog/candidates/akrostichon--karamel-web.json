@@ -1,0 +1,105 @@
+{
+ "category": "music-player",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "akrostichon--karamel-web",
+  "backing_services": [],
+  "size": {
+   "files": 202,
+   "loc": 38074,
+   "tokens": 599202
+  },
+  "requires": [
+   "dotnet sdk 10.0"
+  ],
+  "setup": [
+   "dotnet restore Karamel-Web.sln"
+  ],
+  "build": "dotnet build Karamel-Web.sln --no-restore",
+  "run": "dotnet run --no-build --project Karamel.Backend & dotnet run --no-build --project Karamel.Web --urls http://localhost:8080",
+  "test": "dotnet test Karamel-Web.sln --no-restore",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "Cors__AllowedOrigins__0"
+  ],
+  "config_files": [],
+  "source": "https://github.com/akrostichon/Karamel-Web",
+  "commit": "c0a403e7ddb77f65c0c191f930c4c715069ffc74",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0ea1f39eb9ef285d8c56ba2b0844365b575b4b0b9aa0e63853c651d66cdee013"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Dominik Damerow (akrostichon)",
+  "stars": 1,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Karamel.Web/Pages/About.razor is under LGPL-3.0-only"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete karaoke web application (Blazor WebAssembly frontend and ASP.NET backend with SQLite) that starts without any external account.",
+  "category": "music-player",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "Cors__AllowedOrigins__0",
+    "value": "http://localhost:8080"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore Karamel-Web.sln"
+  ],
+  "build": "dotnet build Karamel-Web.sln --no-restore",
+  "run": "dotnet run --no-build --project Karamel.Backend & dotnet run --no-build --project Karamel.Web --urls http://localhost:8080",
+  "test": "dotnet test Karamel-Web.sln --no-restore",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Karamel - Karaoke Session Setup",
+  "elements": 11
+ },
+ "page_text": "Karaoke Session Setup\n Privacy & Local Processing\n\nYour karaoke files stay on your device. We only upload song metadata (artist, title) to let Singers search your library — no filenames or media. All data auto-deletes 30 minutes after your session ends. Each session is isolated and private.\n\nSupported files include MP3 with CDG or KaraXML (.kara.xml), video and MP3+CDG ZIP archives. Access is read-only.\n\n1. Select Karaoke Library\n📁 Select Library Folder\n2. Configure Settings\nRequire singer name\nSingers must enter their name before adding songs\nAllow singers to reorder playlist\nLet singers rearrange the queue order\nPause between songs (seconds)\nTime to display \"Next Song\" screen (0-60 seconds)\nFilename parsing pattern\nUse %artist and %title placeholders to parse filenames\nTheme\nLight\nDark\nChoose a theme now. Once the session is started this choice is locked for all participants.\n3. Start Session\n🎤 Start Karaoke Session\nKaramel Karaoke System v1.0\nImpressum\n|\nDatenschutz\n|\nAbout ",
+ "attempts": 1,
+ "usage": {
+  "input": 18193,
+  "output": 1780,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05419
+ }
+}

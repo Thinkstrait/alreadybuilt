@@ -1,0 +1,96 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "vedoma--dailyscout",
+  "backing_services": [],
+  "size": {
+   "files": 206,
+   "loc": 36791,
+   "tokens": 624945
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "pip install uv",
+   "python -m uv sync --all-extras"
+  ],
+  "build": null,
+  "run": ".venv/bin/dailyscout --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Vedoma/dailyscout",
+  "commit": "925fbde6607961fffc720a1d99d5735476199b56",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d35e70abe6317b488249d533b660f5f3a097e5837961b6ee72b520b0fedebc84"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "d545345f55e4b26e3ff2bfeaf94c8e6ced1c32eba9dfcc12a4e6f66f4145172c"
+   }
+  ],
+  "copyright": "Copyright 2024 Vedoma",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line news digest tool; model keys and webhooks are only needed for actual runs, while help and reports on the local store work without them.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install uv",
+   "python -m uv sync --all-extras"
+  ],
+  "build": null,
+  "run": ".venv/bin/dailyscout --help",
+  "test": ".venv/bin/python -m pytest tests/",
+  "example": ".venv/bin/dailyscout report --since 1d --config config.example.json",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "Usage: dailyscout [OPTIONS] COMMAND [ARGS]...\n\n  Daily Scout — reads ahead, reports back.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  check     Validate a config file without running the pipeline.\n  cost      Show what Daily Scout cost over a past period, at your prices.\n  discover  Find the RSS or Atom feeds a page announces, as feed-file...\n  impact    Show what has affected your stakes, and what was checked.\n  init      Scaffold a starter ``config.json`` in the current directory.\n  kb        Build, ask and serve the knowledge base of what has been...\n  prices    Prices for the models you use, so each run states its cost.\n  report    Report what was delivered over a past period.\n  run       Execute the full pipeline: fetch → filter → summarise → deliver.\n  validate  Alias for ``check``.\n",
+  "example_output": "# Daily Scout report: 2026-12-31 to 2027-01-01\n\nNothing was delivered in this period.\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 29935,
+  "output": 1402,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07389
+ }
+}

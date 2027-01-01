@@ -1,0 +1,108 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "quentinclyy--ocppd",
+  "backing_services": [],
+  "size": {
+   "files": 490,
+   "loc": 44850,
+   "tokens": 598277
+  },
+  "requires": [
+   "rust 1",
+   "apt golang-go"
+  ],
+  "setup": [
+   "cargo fetch --locked",
+   "go -C ocppd-tui mod download"
+  ],
+  "build": "cargo build --release --locked && go -C ocppd-tui build -o ../target/release/ocppd-tui .",
+  "run": "./target/release/ocppd",
+  "test": "cargo test && go -C ocppd-tui test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "GOTOOLCHAIN",
+   "GOPROXY",
+   "GOSUMDB"
+  ],
+  "config_files": [],
+  "source": "https://github.com/QuentinClyy/ocppd",
+  "commit": "a7904dec3abca3fb381ead67386403bb3371857e",
+  "main_language": "rust",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9c00dc693e2beff4b7fb4bbd93060031f69dc1964c397b2615e04d764672ec58"
+   }
+  ],
+  "copyright": "Copyright 2026 QuentinClyy",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete OCPP charging station simulator with a daemon and terminal UI, and it starts without any external account or CSMS.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "rust:1-trixie",
+  "packages": [
+   "golang-go"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "GOTOOLCHAIN",
+    "value": "auto"
+   },
+   {
+    "name": "GOPROXY",
+    "value": "https://proxy.golang.org,direct"
+   },
+   {
+    "name": "GOSUMDB",
+    "value": "sum.golang.org"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked",
+   "go -C ocppd-tui mod download"
+  ],
+  "build": "cargo build --release --locked && go -C ocppd-tui build -o ../target/release/ocppd-tui .",
+  "run": "./target/release/ocppd",
+  "test": "cargo test && go -C ocppd-tui test ./...",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "[>4m[>4;2m[>1u  csms   where new stations connectWhat is the address of the CSMS?\n{ocpp} becomes the station's version, and its id is added at the end\n\n\n │ ws            >  \nwss           > the same address over wss://PROFILE       OCPP    CONNECTS TO\n0, 1          1.6     —\n2.0.1   —\n2, 3          1.6     —\n2.0.1   —\n\nstations already running keep their addressenter next · ^s save · esc close  csms   where new stations connectWhat is the address of the CSMS?\n{ocpp} becomes the station's version, and its id is added at the end\n\n\n │ ws            >  \nwss           > the same address over wss://PROFILE       OCPP    CONNECTS TO\n0, 1          1.6     —\n2.0.1   —\n2, 3          1.6     —\n2.0.1   —\n\nstations already running keep their addressenter next · ^s save · esc close[>4m[<1u\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 18625,
+  "output": 1817,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05542
+ }
+}

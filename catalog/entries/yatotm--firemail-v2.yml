@@ -1,0 +1,80 @@
+schema_version: 1
+id: yatotm--firemail-v2
+name: FireMail
+description: Self-hosted webmail that gathers many mailboxes into one inbox and picks out verification codes.
+category: email-client
+keywords: [email, webmail, unified inbox, mail client, otp codes]
+stack: [typescript, nodejs, react, fastify, sqlite]
+app_type: web
+features:
+  - text: One inbox across Outlook, Gmail, QQ and IMAP
+    evidence: [apps/server/src/http/messageQuery.ts]
+  - text: Bulk account import from text lines
+    evidence: [apps/server/src/services/accounts.ts]
+  - text: Scheduled background mail sync
+    evidence: [apps/server/src/sync/scheduler.ts]
+  - text: Read, star, move and delete mail
+    evidence: [apps/server/src/routes/messages.ts]
+  - text: Send, reply and forward with attachments
+    evidence: [apps/server/src/services/send.ts]
+  - text: Verification code view and copy
+    evidence: [apps/web/src/components/mail/otp-chip.tsx]
+  - text: Full-text mail search
+    evidence: [apps/server/src/services/search.ts]
+  - text: Proxies remote email images through signed URLs
+    evidence: [apps/server/src/http/imageProxy.ts]
+  - text: User management by admins
+    evidence: [apps/server/src/routes/users.ts]
+not_included: [Scheduled sending, Mail filter rules, Contacts or address book, Two-factor login]
+good_for: One person self-hosting many mailboxes that receive signup mail and codes
+not_for: Shared team inboxes or users who cannot read Chinese
+data_model: [users, accounts, folders, messages, attachments, sessions, settings, logs]
+auth: [email-password]
+external_services: [Mail provider accounts]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 426, loc: 58704, tokens: 780726}
+requires: [node 22]
+setup: [pnpm install --frozen-lockfile, pnpm --filter @firemail/shared build]
+build: null
+run: pnpm dev
+test: pnpm test
+port: 5173
+open: /
+env_required: [FIREMAIL_DATA_DIR, FIREMAIL_CORS_ORIGINS, NODE_USE_ENV_PROXY]
+config_files: []
+structure:
+  - {path: apps/server/src/index.ts, role: 'Process entry: startup and graceful shutdown'}
+  - {path: apps/server/src/http/app.ts, role: Builds the Fastify app and registers API routes}
+  - {path: apps/server/src/routes, role: REST API endpoints}
+  - {path: apps/server/src/services, role: 'Accounts, messages, search, sending, users'}
+  - {path: apps/server/src/sync, role: IMAP sync engine and scheduler}
+  - {path: apps/server/src/providers, role: Per-provider mail connections}
+  - {path: apps/server/src/db/schema.ts, role: Database tables}
+  - {path: apps/web/src/routes, role: Pages and router}
+  - {path: apps/web/src/components, role: Interface components}
+  - {path: packages/shared/src, role: 'Request, response and event schemas'}
+  - {path: tools/migrate-legacy/src/cli.ts, role: CLI to migrate data from FireMail v1}
+customize:
+  - {what: Mail server hosts and ports per provider, where: apps/server/src/providers/defaults.ts}
+  - {what: Colors and theme, where: apps/web/src/styles/globals.css}
+  - {what: Sidebar views and their labels, where: apps/web/src/lib/nav.ts}
+  - {what: Login page text, where: apps/web/src/routes/login-page.tsx}
+  - {what: 'Defaults for remote images, thread view, time format', where: packages/shared/src/settings.ts}
+  - {what: Sync retry and timing rules, where: apps/server/src/sync/policy.ts}
+  - {what: Encryption key and sync variables (copy to .env), where: ".env.example"}
+  - {what: Database tables (migrations in apps/server/drizzle), where: apps/server/src/db/schema.ts}
+known_issues: [Losing the encryption key makes stored mail credentials unreadable, Dev mode needs the web origin in FIREMAIL_CORS_ORIGINS]
+source: https://github.com/yatotm/firemail-v2
+commit: "0e98815c9ff3ba933b4a61d75ee3a9a81f1da973"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "7d6bcd3fe9d478eb316889137cdc22b415f4c1b078b5eb6bfe330c4f940518c4"}
+copyright: Copyright 2025 yatotm
+stars: 7
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

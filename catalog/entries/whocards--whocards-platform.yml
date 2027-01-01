@@ -1,0 +1,73 @@
+schema_version: 1
+id: whocards--whocards-platform
+name: WhoCards
+description: Conversation card game for web and mobile, with live paired games run at events.
+category: game
+keywords: [icebreaker, questions, cards, party game, team building]
+stack: [typescript, astro, react, react-native, postgresql]
+app_type: web
+features:
+  - text: Draw question cards in the browser
+    evidence: [apps/website/src/pages/play.astro]
+  - text: iOS/Android card player app
+    evidence: [apps/mobile/src/components/unified-player.tsx]
+  - text: Daily question notifications
+    evidence: [apps/mobile/src/lib/notification-store.ts]
+  - text: Live event games with paired turns
+    evidence: [packages/game/src/views.ts]
+  - text: Transcribes spoken answers in live games
+    evidence: [apps/website/src/pages/api/game/answer.ts]
+  - text: Admin app with email-link sign-in and roles
+    evidence: [apps/app/src/routes/_authed.tsx]
+  - text: Printable card sheets
+    evidence: [apps/website/src/components/Print.tsx]
+not_included: [Online checkout or payments, Player accounts, Scores or leaderboards]
+good_for: Guided icebreaker conversations for events, teams and groups.
+not_for: Scored or competitive games.
+data_model: [Answer, EmailConsent, deck, deckQuestion, questionReview, appUser, hostedGame, gamePlayer, gameRound, gamePair, gameTurn, gameResponse]
+auth: [other, oauth]
+external_services: [Resend, Cloudflare Turnstile, Google Sheets webhook]
+backing_services: [postgresql]
+ui_languages: [en, da, de, es, fr, he, hu, ja, pl, pt, pt-BR, ro, sr, zh]
+size: {files: 727, loc: 67870, tokens: 1034046}
+requires: [node 24]
+setup: [npx --yes pnpm@12.10.1 install --frozen-lockfile, 'npx --yes pnpm@12.10.1 db:push --force']
+build: null
+run: npx --yes pnpm@12.10.1 --filter website dev
+test: npx --yes pnpm@12.10.1 --filter website test
+port: 4321
+open: /
+env_required: [DB_URL, CONTACTS_SHEET_URL, PUBLIC_TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY, RESEND_API_KEY, RESEND_FROM_EMAIL, RESEND_SEGMENT_NEWSLETTER_ID, RESEND_SEGMENT_APP_WAITLIST_ID, RESEND_WEBHOOK_SECRET, ASTRO_TELEMETRY_DISABLED, npm_config_prefer_offline]
+config_files: []
+structure:
+  - {path: apps/website, role: 'Astro site, web play and API host'}
+  - {path: apps/mobile, role: Expo app for iOS and Android}
+  - {path: apps/app, role: TanStack Start admin and game host app}
+  - {path: apps/emails, role: Email templates and sending}
+  - {path: packages/api, role: tRPC router}
+  - {path: packages/decks, role: 'Question pool, decks and play engine'}
+  - {path: packages/game, role: Live game rules and database schema}
+  - {path: packages/tokens, role: 'Shared colors, fonts and spacing'}
+customize:
+  - {what: Questions and decks, where: packages/decks/src}
+  - {what: Brand colors, where: packages/tokens/src/colors.ts}
+  - {what: Website navigation and footer links, where: apps/website/src/constants/navigation.ts}
+  - {what: Card order pricing rules, where: apps/website/src/constants/card-order.ts}
+  - {what: Contact form sender and inbox address, where: apps/website/src/server/contact.ts}
+  - {what: Mobile app interface texts, where: apps/mobile/src/i18n}
+  - {what: Email branding, where: apps/emails/src/brand.ts}
+  - {what: 'Database, email and owner values, set in a copy named .env', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'OWNER_EMAIL, the owner account, defaults to the author''s email.', apps/mobile/eas.json holds the author's PostHog key., Release mobile builds default to whocards.cc's API., "1 npm package has a critical vulnerability."]
+source: https://github.com/whocards/whocards-platform
+commit: "7373d701da12307cd96825d862148684c4967eff"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d1b118f88d5ae6138dc2b7544c9795e9712504981620d4b473969b9bbaf8c112}
+copyright: Copyright (c) 2023-2026 WhoCards
+stars: 0
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

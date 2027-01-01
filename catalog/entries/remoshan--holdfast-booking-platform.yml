@@ -1,0 +1,70 @@
+schema_version: 1
+id: remoshan--holdfast-booking-platform
+name: Holdfast
+description: API for booking desks and rooms in shared workspaces, with simulated payments.
+category: scheduling
+keywords: [coworking, room booking, desk booking, meeting rooms, reservations]
+stack: [python, fastapi, postgresql, rabbitmq, redis]
+app_type: api
+features:
+  - text: Books desks and rooms; database blocks overlaps
+    evidence: [services/bookings/src/holdfast/bookings/repositories/records.py]
+  - text: Organisations with member, admin, owner roles
+    evidence: [services/bookings/src/holdfast/bookings/api/memberships.py]
+  - text: Availability lookup for a resource by day
+    evidence: [services/bookings/src/holdfast/bookings/api/resources.py]
+  - text: Expiring holds, simulated charges and refunds
+    evidence: [services/bookings/src/holdfast/bookings/domain/bookings.py]
+  - text: Booking, reminder and refund emails
+    evidence: [services/notifications/src/holdfast/notifications/handlers.py]
+  - text: Sign-up, email verification, refresh tokens
+    evidence: [services/bookings/src/holdfast/bookings/api/auth.py]
+not_included: [Web or mobile interface, Real payment gateway, Password reset, Recurring bookings, Waitlist, Calendar sync]
+good_for: A coworking or office booking backend that will get its own front end.
+not_for: Anyone needing a ready-made web app or real payments as is.
+data_model: [User, Organisation, Membership, Location, Resource, Booking, ChargeRecord]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 201, loc: 19091, tokens: 331810}
+requires: [python 3.14, apt postgresql-client]
+setup: [pip install --user uv, python -m uv sync --locked --all-packages, 'psql postgresql://app:app@localhost:5432/app -v ON_ERROR_STOP=1 -f uuidv7.sql', cd services/bookings && ../../.venv/bin/alembic upgrade head]
+build: null
+run: ".venv/bin/python -m holdfast.bookings.server"
+test: null
+port: 8000
+open: /health
+env_required: [DATABASE_URL, JWT_SECRET, REDIS_URL, PUBLIC_URL]
+config_files:
+  - {path: uuidv7.sql, purpose: 'Defines uuidv7() for PostgreSQL servers older than version 18, which the migrations rely on.'}
+structure:
+  - {path: services/bookings/src/holdfast/bookings/api, role: HTTP routes}
+  - {path: services/bookings/src/holdfast/bookings/domain, role: Booking rules and entities}
+  - {path: services/bookings/src/holdfast/bookings/services, role: Use cases and permissions}
+  - {path: services/bookings/src/holdfast/bookings/repositories, role: Tables and queries}
+  - {path: services/payments/src/holdfast/payments, role: Payment worker and ledger}
+  - {path: services/notifications/src/holdfast/notifications, role: Email worker}
+  - {path: libs/messaging, role: 'Job queue, outbox and inbox'}
+  - {path: compose.yaml, role: Local full stack}
+customize:
+  - {what: 'Hold time, booking horizon and cap', where: services/bookings/src/holdfast/bookings/domain/bookings.py}
+  - {what: Booking time grid, where: services/bookings/src/holdfast/bookings/domain/periods.py}
+  - {what: Email texts, where: services/notifications/src/holdfast/notifications/emails.py}
+  - {what: Replace the simulated payment provider, where: services/payments/src/holdfast/payments/provider.py}
+  - {what: Rate limits, where: services/bookings/src/holdfast/bookings/api/rate_limits.py}
+  - {what: Local mail sender and SMTP server, where: compose.yaml}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', Migrations need PostgreSQL 18 for uuidv7(), 'Booking needs a verified email, so workers, RabbitMQ and a mail server must run']
+source: https://github.com/remoshan/holdfast-booking-platform
+commit: "3584135d7927a6341717e7ab134a4fa2cef52e44"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6e3428f5b72db4ae2bdf15f6a08c528fcec48eed7efe48255b4b0ba7e595d8b0"}
+copyright: Copyright (c) 2026 Francis Remoshan
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

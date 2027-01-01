@@ -1,0 +1,76 @@
+schema_version: 1
+id: gmalewicz--golf-web
+name: DGNG
+description: Golf web frontend for scorecards, handicaps, tournaments and leagues; the backend is separate.
+category: fitness
+keywords: [golf, scorecard, handicap, tournament, golf club, match play]
+stack: [typescript, angular, bootstrap]
+app_type: web
+features:
+  - text: Scorecard entry with strokes and putts
+    evidence: [src/app/add-scorecard/add-scorecard.component.ts]
+  - text: Live online scorecards over WebSocket
+    evidence: [src/app/scorecard/_helpers/online-round-base.ts]
+  - text: Course handicap and score calculations
+    evidence: [src/app/_helpers/whs.routines.ts]
+  - text: Stroke play, Texas Scramble, Four Ball tournaments
+    evidence: [src/app/tournament/_helpers/tournament-type.registry.ts]
+  - text: Match play leagues
+    evidence: [src/app/mp-league/league/league.component.ts]
+  - text: Tournament cycles with results
+    evidence: [src/app/cycles/_services/cycleHttp.service.ts]
+  - text: Adding courses with holes and tees
+    evidence: [src/app/course/add-course/add-course.component.ts]
+  - text: 'Admin: password reset, players, round fixes'
+    evidence: [src/app/admin/admin.component.ts]
+not_included: [Backend server and database, Online payments, GPS course distances, Self-service password reset]
+good_for: Golf groups or clubs that have or will build the matching backend
+not_for: Anyone needing a ready full-stack app
+data_model: [Player, Course, Tee, Round, ScoreCard, OnlineRound, Tournament, League, Cycle]
+auth: [email-password, oauth]
+external_services: [Google reCAPTCHA, Google sign-in, Facebook Login]
+backing_services: []
+ui_languages: [en, pl]
+size: {files: 433, loc: 35709, tokens: 574283}
+requires: [node 24, apt chromium]
+setup: [npm ci --legacy-peer-deps]
+build: null
+run: npm start -- --host 0.0.0.0 --port 4200
+test: null
+port: 4200
+open: /
+env_required: [CYPRESS_INSTALL_BINARY, NG_CLI_ANALYTICS, CHROME_BIN, CHROMIUM_FLAGS]
+config_files: []
+structure:
+  - {path: src/app/app.routing.ts, role: Screen routes and guards}
+  - {path: src/app/_services/http.service.ts, role: Main REST calls to the backend}
+  - {path: src/app/scorecard, role: Live online scorecards}
+  - {path: src/app/round, role: Round views by game format}
+  - {path: src/app/tournament, role: 'Tournaments, teams and tee times'}
+  - {path: src/app/mp-league, role: Match play leagues}
+  - {path: src/app/cycles, role: Tournament cycles and results}
+  - {path: src/app/_helpers, role: 'Handicap rules, guards and HTTP interceptors'}
+  - {path: golf-site.conf, role: Apache proxy to the backend}
+customize:
+  - {what: Brand name and logo in the top bar, where: src/app/navigation/navigation.component.html}
+  - {what: Club logo on the login page, where: src/app/login/login.component.html}
+  - {what: Colors and themes, where: src/style.scss}
+  - {what: reCAPTCHA on the registration form, where: src/app/registration/registration.component.html}
+  - {what: Backend address for social sign-in in production, where: src/environments/environment.prod.ts}
+  - {what: Fallback live scoring WebSocket address, where: src/app/scorecard/_services/rx-stomp.service.ts}
+  - {what: Handicap calculation rules, where: src/app/_helpers/whs.routines.ts}
+  - {what: Tournament types and allowances, where: src/app/tournament/_helpers/tournament-type.registry.ts}
+known_issues: [The golf-app backend is not in this repository; sign-in and data need it, 'Sign-in uses a username, not an email', Production addresses point to dgng.pl]
+source: https://github.com/gmalewicz/golf-web
+commit: bfe4ee4cd58926181559b52ad22f7915ea49a7fc
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9d71476825acc8ca039bfe10bcb6ec5df77c44f73a3a7e9f3d39aa41e64acd57"}
+copyright: Copyright (c) 2021 Grzegorz Malewicz
+stars: 5
+last_upstream_commit: "2026-12-27"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

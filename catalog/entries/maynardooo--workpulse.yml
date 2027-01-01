@@ -1,0 +1,75 @@
+schema_version: 1
+id: maynardooo--workpulse
+name: WorkPulse
+description: Records app use on office Windows PCs and shows administrators productivity reports.
+category: time-tracking
+keywords: [employee monitoring, productivity, activity tracker, office, staff, idle time]
+stack: [c#, aspnet-core, sqlite, javascript]
+app_type: web
+features:
+  - text: Records foreground app, window title and idle time
+    evidence: [src/WorkPulse.Agent/WindowsActivityCollector.cs]
+  - text: Logs lock, sleep and shutdown periods
+    evidence: [src/WorkPulse.Service/StateMachine.cs]
+  - text: Dashboard of PC status and productivity score
+    evidence: [server/src/WorkPulse.Server/wwwroot/app.js]
+  - text: Activity reports with CSV download
+    evidence: [server/src/WorkPulse.Server/wwwroot/laporan.js]
+  - text: Sorts apps into productivity categories
+    evidence: [server/src/WorkPulse.Server/Endpoints/RulesEndpoints.cs]
+  - text: Enrolls PCs with a 6-digit pairing code
+    evidence: [server/src/WorkPulse.Server/Endpoints/PairingEndpoints.cs]
+  - text: Skips excluded apps and window titles
+    evidence: [src/WorkPulse.Core/Privacy/ExclusionFilter.cs]
+  - text: Uploads agent updates, with rollback
+    evidence: [server/src/WorkPulse.Server/Endpoints/UpdateEndpoints.cs]
+not_included: [Screenshots, Keystroke logging, Website URL tracking, Email alerts, Built-in HTTPS, macOS or Linux agents]
+good_for: Offices checking how staff Windows PCs are used, on a private network.
+not_for: Internet-facing use or project time billing.
+data_model: [activity_lines, admin_accounts, app_rules, client_last_seen, discovered_clients]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [id]
+size: {files: 218, loc: 46370, tokens: 816597}
+requires: [dotnet sdk 10.0]
+setup: [dotnet restore server/WorkPulse.Server.sln]
+build: dotnet build server/WorkPulse.Server.sln -c Release --no-restore
+run: dotnet run --project server/src/WorkPulse.Server -c Release --no-build
+test: dotnet test server/WorkPulse.Server.sln -c Release --no-build
+port: 5199
+open: /
+env_required: [ASPNETCORE_URLS]
+config_files: []
+structure:
+  - {path: server/src/WorkPulse.Server/Program.cs, role: 'Server startup, settings and routes'}
+  - {path: server/src/WorkPulse.Server/Endpoints, role: HTTP API handlers}
+  - {path: server/src/WorkPulse.Server/Storage, role: JSONL files and SQLite read model}
+  - {path: server/src/WorkPulse.Server/wwwroot, role: Dashboard pages and scripts}
+  - {path: src/WorkPulse.Agent, role: Activity collector in the Windows user session}
+  - {path: src/WorkPulse.Service, role: 'Windows service, uploader and updater'}
+  - {path: src/WorkPulse.Core, role: Shared state types and privacy filter}
+  - {path: installer/WorkPulse, role: WiX installer for the Windows client}
+customize:
+  - {what: 'Default app categories, seeded into an empty database', where: server/src/WorkPulse.Server/Storage/ProductivitySeed.cs}
+  - {what: Category and score calculation, where: server/src/WorkPulse.Server/wwwroot/category.js}
+  - {what: Default privacy exclusions, where: server/exclusions.default.json}
+  - {what: Dashboard colors and layout, where: server/src/WorkPulse.Server/wwwroot/styles.css}
+  - {what: Login page branding and text, where: server/src/WorkPulse.Server/wwwroot/login.html}
+  - {what: 'Server image, port and data volumes', where: docker-compose.yml}
+  - {what: Database schema, where: server/src/WorkPulse.Server/Storage/SqliteStorage.cs}
+  - {what: Installer product and manufacturer name, where: installer/WorkPulse/Package.wxs}
+known_issues: ['Default website domain rules need browser URLs, which the agent does not collect.', 'Until setup is done, anyone reaching the server can create the first admin.']
+source: https://github.com/maynardooo/workpulse
+commit: "9674bf34e8ef1134ab959b4f7ed4d278c9d0c3c1"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ddc4c7df85f98057e1c5f6534fc320a1940730e73d4ea898607fd9433c1d5bb1}
+copyright: Copyright (c) 2026 Adalbert Mayhard Tiwa
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

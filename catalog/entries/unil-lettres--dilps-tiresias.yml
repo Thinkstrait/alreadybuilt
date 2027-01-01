@@ -1,0 +1,73 @@
+schema_version: 1
+id: unil-lettres--dilps-tiresias
+name: Dilps/Tiresias
+description: Image database with metadata and collections for art history teaching.
+category: media-library
+keywords: [image bank, art history, slides, archive, museum, university]
+stack: [php, angular, mariadb]
+app_type: web
+features:
+  - text: Image records with art-history metadata
+    evidence: [server/Application/Model/Card.php]
+  - text: Nested collections with responsibles and readers
+    evidence: [server/Application/Model/Collection.php]
+  - text: Bulk image import with Excel metadata
+    evidence: [server/Application/Service/Importer.php]
+  - text: ZIP and PowerPoint export
+    evidence: [server/Application/Enum/ExportFormat.php]
+  - text: Suggested changes accepted or rejected
+    evidence: [server/Application/Api/MutationType.php]
+  - text: Image quiz
+    evidence: [client/app/quizz/quizz.component.ts]
+  - text: Role-based permissions
+    evidence: [server/Application/Acl/Acl.php]
+not_included: [Password sign-up, Password reset by email, IIIF image API, Interface translations]
+good_for: University departments sharing an image bank for teaching
+not_for: Browsing the Dilps site publicly without login
+data_model: [Card, Collection, User, Artist, Change, Export]
+auth: [sso, email-password]
+external_services: []
+backing_services: [mariadb]
+ui_languages: [fr]
+size: {files: 710, loc: 42011, tokens: 601983}
+requires: [php 8.5, composer, php extensions in composer.json, node 24, apt git imagemagick mariadb-client unzip, apt webp]
+setup: [cp example.env .env, cp config/autoload/local.php.dist config/autoload/local.php, composer install --no-interaction, npx -y pnpm@12.3.4 install --frozen-lockfile, php bin/load-test-data.php --no-interaction]
+build: npx -y pnpm@12.3.4 prod
+run: php -S 0.0.0.0:8080 -t htdocs router.php
+test: "./vendor/bin/phpunit"
+port: 8080
+open: /
+env_required: [MYSQL_HOST, MYSQL_DATABASE, MYSQL_USER, MYSQL_PASSWORD, NODE_USE_ENV_PROXY]
+config_files:
+  - {path: router.php, purpose: Replaces the Apache or nginx rewrite rules when using the PHP built-in server.}
+structure:
+  - {path: client/app, role: Angular client}
+  - {path: server/Application/Model, role: Database entities}
+  - {path: server/Application/Api, role: GraphQL queries and mutations}
+  - {path: server/Application/Acl, role: Access rules}
+  - {path: server/Application/Service, role: 'Import, export, dating and mail services'}
+  - {path: server/Application/Migration, role: Database migrations}
+  - {path: config, role: 'Routes, middleware and settings'}
+customize:
+  - {what: Sign-in options and identity providers, where: client/app/login/login.component.html}
+  - {what: Colors and theme of each site, where: client/styles/tokens}
+  - {what: Pages and navigation guards, where: client/app/app.routes.ts}
+  - {what: Role permissions, where: server/Application/Acl/Acl.php}
+  - {what: Search filters, where: client/app/shared/natural-search-facets.ts}
+  - {what: Excel import template, where: server/Application/Handler/TemplateHandler.php}
+  - {what: 'Database connection, in a local.php copy', where: config/autoload/local.php.dist}
+  - {what: Email templates, where: server/templates/emails}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', SSO needs Shibboleth and links to Swiss universities, Test data adds login administrator/administrator, "1 npm package has a critical vulnerability"]
+source: https://github.com/unil-lettres/dilps-tiresias
+commit: fce9a6f91a6b27e3ce1243a8d6b164841b66fbb7
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "9ea8a12deea1b232d639881e35b0540f8678315ebcc27053a9d8359bd78ad040"}
+copyright: Copyright (c) 2018
+stars: 3
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

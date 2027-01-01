@@ -1,0 +1,76 @@
+schema_version: 1
+id: pilascat--cinema-watch
+name: Cinema Watch
+description: Watches Italian cinema showings and alerts filmgoers when good seats open up.
+category: event-ticketing
+keywords: [cinema, movie tickets, seat alerts, showtimes, film, sold out, italy]
+stack: [typescript, nodejs, hono, tailwindcss]
+app_type: web
+features:
+  - text: Hunts a film by cinema, format, date and time
+    evidence: [src/runner.ts]
+  - text: Alerts on new, moved or cancelled showings and freed seats
+    evidence: [src/round.ts]
+  - text: Sends alerts through Apprise or browser push
+    evidence: [src/apprise.ts, src/web-push.ts]
+  - text: Seat maps showing the best seats in a chosen zone
+    evidence: [src/hall-svg.ts, src/seats.ts]
+  - text: Cinema list sortable by distance from home
+    evidence: [src/web/routes/browse.tsx]
+  - text: Turns UCI order PDFs into ticket cards
+    evidence: [src/tickets/uci.ts, src/web/routes/tickets.tsx]
+  - text: Google Calendar links and .ics files
+    evidence: [src/calendar.ts]
+  - text: Password and passkey sign-in
+    evidence: [src/access/access.ts, src/access/passkeys.ts]
+not_included: [Buying or paying for tickets, Holding or reserving seats, Separate user accounts]
+good_for: One person or household tracking seats at Italian cinemas from their own server
+not_for: Selling tickets, cinemas in other countries or multi-user services
+data_model: [Hunt, HuntState, ShowingState, Ticket, Settings, Passkey, Device]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en, it]
+size: {files: 233, loc: 36133, tokens: 646503}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: node dist/server.js
+test: npm test
+port: 8790
+open: /
+env_required: [DATA_DIR]
+config_files: []
+structure:
+  - {path: src/server.ts, role: Start-up and the 30-second tick}
+  - {path: src/watcher.ts, role: Engine that runs hunts and saves state}
+  - {path: src/circuits, role: One adapter per cinema circuit}
+  - {path: src/round.ts, role: Compares readings and produces alert events}
+  - {path: src/web/app.tsx, role: 'Security headers, session check and route setup'}
+  - {path: src/web/routes, role: Pages and form handlers}
+  - {path: src/tickets, role: 'PDF tickets, cards and Google Wallet'}
+  - {path: src/access, role: Password and passkeys}
+  - {path: src/config.ts, role: 'Configuration schema, defaults and upgrades'}
+customize:
+  - {what: Interface and alert wording in English and Italian, where: src/i18n}
+  - {what: 'Default interval, seat zone and digest time', where: src/config.ts}
+  - {what: 'Alert cooldown, last-seat and cancellation rules', where: src/round.ts}
+  - {what: Alert message layout, where: src/notify.ts}
+  - {what: Colours and styles, where: src/web/styles.css}
+  - {what: Logo, where: assets/logo.svg}
+  - {what: Main lists of allowed outside hosts, where: src/watcher.ts}
+known_issues: [Relies on unofficial cinema APIs that may change, First visitor sets the password unless UI_PASSWORD is set, 'Without Docker, Apprise must be installed separately', Browser push and passkeys need HTTPS, Google Wallet needs your own issuer ID and service key, Fonts are OFL-1.1; the resvg renderer is MPL-2.0]
+source: https://github.com/PilaScat/cinema-watch
+commit: "63b7827c1f620d4117f8b1b2193007be99dbaa72"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "05199b112b77fb507ec3da16bcfc80b846915d07c9fa361e03c6c6865f90d8b3"}
+  - {path: NOTICE, sha256: bf4ce7e4754de83af8f0d367a7bf95a68e640e3151df1f0eb0787e277c66f42c}
+copyright: Copyright (c) 2026 Filippo Scatigna (PilaScat)
+stars: 6
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

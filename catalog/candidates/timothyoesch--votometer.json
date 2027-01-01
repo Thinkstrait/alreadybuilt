@@ -1,0 +1,196 @@
+{
+ "category": "polls-voting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "timothyoesch--votometer",
+  "backing_services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "size": {
+   "files": 881,
+   "loc": 70052,
+   "tokens": 1096446
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 24"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install --no-interaction",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "npm ci"
+  ],
+  "build": "npm run build -- --config vite.offline.config.ts",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "APP_URL",
+   "DB_HOST",
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "REDIS_HOST",
+   "REVERB_APP_ID",
+   "REVERB_APP_KEY",
+   "REVERB_APP_SECRET",
+   "REVERB_PUBLIC_HOST",
+   "REVERB_PUBLIC_SCHEME"
+  ],
+  "config_files": [
+   {
+    "path": "vite.offline.config.ts",
+    "purpose": "Frontend build without the web font download, for offline builds."
+   }
+  ],
+  "source": "https://github.com/timothyoesch/votometer",
+  "commit": "9f5a39b47fbbd4a274157c7a6cfc0712c7a10fa3",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "857943d6587c4c727bb3db2ac98d5dec21c01fe74db3c20128111e80038b65a3"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Timothy Justin Oesch",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "app/Parliament/OpenParlDataClient.php is under CC-BY-4.0",
+  "app/Models/Parliament/LobbywatchGuest.php is under CC-BY-SA-4.0",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Laravel and Vue web app that runs on PostgreSQL and Redis; only some features need external services.",
+  "category": "polls-voting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "pdo_pgsql",
+   "redis",
+   "intl",
+   "exif",
+   "gd",
+   "bcmath",
+   "zip",
+   "pcntl"
+  ],
+  "node": "24",
+  "services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "APP_URL",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "REDIS_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "REVERB_APP_ID",
+    "value": "test"
+   },
+   {
+    "name": "REVERB_APP_KEY",
+    "value": "test"
+   },
+   {
+    "name": "REVERB_APP_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "REVERB_PUBLIC_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "REVERB_PUBLIC_SCHEME",
+    "value": "http"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "vite.offline.config.ts",
+    "content": "import inertia from '@inertiajs/vite';\nimport { wayfinder } from '@laravel/vite-plugin-wayfinder';\nimport tailwindcss from '@tailwindcss/vite';\nimport vue from '@vitejs/plugin-vue';\nimport laravel from 'laravel-vite-plugin';\nimport { defineConfig } from 'vite-plus';\n\n// Same build as vite.config.ts, without the web font download from fonts.bunny.net.\nexport default defineConfig({\n    plugins: [\n        laravel({\n            input: ['resources/css/app.css', 'resources/js/app.ts'],\n        }),\n        inertia(),\n        tailwindcss(),\n        vue({\n            template: {\n                transformAssetUrls: {\n                    base: null,\n                    includeAbsolute: false,\n                },\n            },\n        }),\n        wayfinder({\n            formVariants: true,\n        }),\n    ],\n});\n",
+    "purpose": "Frontend build without the web font download, for offline builds."
+   }
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install --no-interaction",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "npm ci"
+  ],
+  "build": "npm run build -- --config vite.offline.config.ts",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "php artisan test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Stimmenzählung für Allianzen - Votometer",
+  "elements": 45
+ },
+ "page_text": "Votometer\nHandbuch\nAnmelden\nDie Stimmenzählung deiner Allianz – gemeinsam statt in Excel\n\nVotometer zeigt für jede Abstimmung im National- und Ständerat, wie die Ratsmitglieder voraussichtlich stimmen, wer schon kontaktiert wurde und wo die Mehrheit noch fehlt. Alle in deiner Allianz arbeiten an derselben Liste, und jede Änderung ist sofort bei allen sichtbar.\n\nAnmelden\nHandbuch lesen\nNationalrat, 200 Sitze\nBeispiel\nDafür\n96\nOffen\n21\nEnt.\n4\nDagegen\n79\nEin Geschäft nachschlagen\n\nTexte, Verlauf und alle Resultate jedes Geschäfts, mit dem Stimmverhalten der Ratsmitglieder – ohne Anmeldung.\n\nGeschäftsnummer\nGeschäft suchen\nAlle Ratsmitglieder\nEin Blick in Votometer\n\nVon der ersten Einschätzung bis zum Vergleich mit dem Resultat: So sieht die Arbeit mit Votometer aus.\n\nZählung\nSitzplan\nKontakte\nSzenarien\nResultat\nGäste\nWissen, ob es reicht\n\nDie Zählung zeigt, welches Ergebnis du erwartest und wie viele Stimmen noch fehlen. Sie rechnet bei jeder Änderung neu.\n\nDer ganze Saal auf einen Blick\n",
+ "attempts": 2,
+ "usage": {
+  "input": 85966,
+  "output": 7931,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.25124
+ }
+}

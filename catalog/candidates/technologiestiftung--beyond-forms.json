@@ -1,0 +1,101 @@
+{
+ "category": "chatbot-rag",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "technologiestiftung--beyond-forms",
+  "backing_services": [],
+  "size": {
+   "files": 534,
+   "loc": 69075,
+   "tokens": 1028729
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "cd services/wallet-frontend && npm install"
+  ],
+  "build": null,
+  "run": "cd services/wallet-frontend && npm run dev -- --host 0.0.0.0 --port 3000 --strictPort",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/technologiestiftung/beyond-forms",
+  "commit": "9b6f80194910a3189b233744392903951df9c670",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "339fceb66022ec840855c61d2df78c4173a7bb9bf1229c8a2b39843cbc1b5705"
+   }
+  ],
+  "copyright": "Copyright (c) 2022 Technologiestiftung Berlin",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete application for applying for public services, and its web frontend starts on its own, while login, chat and document extraction need Authentik and Google Cloud services that are not available.",
+  "category": "chatbot-rag",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cd services/wallet-frontend && npm install"
+  ],
+  "build": null,
+  "run": "cd services/wallet-frontend && npm run dev -- --host 0.0.0.0 --port 3000 --strictPort",
+  "test": "cd services/wallet-frontend && npx vitest run",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "BeyondForms | Berechtigungsprüfung",
+  "elements": 18
+ },
+ "page_text": "Willkommen auf der Startseite\nSkip to main content\nSchnell und einfach Deinen Anspruch auf Sozialleistungen prüfen\n\nMit Klaro findest Du heraus, welche Sozialleistungen für Dich infrage kommen. Danach begleitet Dich Klaro Schritt für Schritt durch den Antrag.\n\nErste Einschätzung in wenigen Minuten\nEinfach und verständlich erklärt\nKostenlos für Berliner Bürger:innen\nJetzt Anspruch prüfen\nDirekt zum Antrag\n\nDu weißt schon, was Du brauchst? Melde Dich an und arbeite direkt in Deinem Profil weiter.\n\nJetzt anmelden\nSo funktioniert Klaro\nTippen, um die nächste Karte anzuzeigen\nWillkommen bei Klaro\n\nKlaro ist ein kostenloses Angebot. Klaro hilft Dir dabei, soziale Unterstützung besser zu verstehen.\n\nDu musst Dich nicht auskennen\n\nEs gibt viele Sozialleistungen. Klaro hilft Dir, die zu finden, die zu Deiner Situation passen.\n\nBeantworte ein paar kurze Fragen\n\nMit einigen Fragen prüft Klaro Deine Situation. So bekommst Du eine erste Orientierung.\n\nStarte jetzt die Prüfung\n\nDie Prüfung dauert nu",
+ "attempts": 1,
+ "usage": {
+  "input": 30834,
+  "output": 1126,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07293
+ }
+}

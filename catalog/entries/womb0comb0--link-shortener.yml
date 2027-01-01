@@ -1,0 +1,74 @@
+schema_version: 1
+id: womb0comb0--link-shortener
+name: Links
+description: URL shortener with user accounts, link safety checks and click analytics.
+category: url-shortener
+keywords: [short links, link shortener, click tracking, vanity url, redirects, link stats]
+stack: [typescript, nuxtjs, vuejs, postgresql, hasura, redis]
+app_type: web
+features:
+  - text: Short links with random code or custom alias, optional expiry
+    evidence: [server/api/links/create.post.ts]
+  - text: Redirects, with 410 for paused or expired links
+    evidence: [server/utils/redirect.ts]
+  - text: URL safety checks for SSRF, SSL, phishing and malware
+    evidence: [server/security/verification-pipeline.ts]
+  - text: Per-link click analytics without stored IPs
+    evidence: [server/api/links/analytics.get.ts]
+  - text: Dashboard to search, edit, pause and delete links
+    evidence: [app/pages/dashboard.vue]
+  - text: Opt-in public feed of links
+    evidence: [server/api/links/public.get.ts]
+  - text: API keys for creating links from scripts
+    evidence: [server/api/keys/create.post.ts]
+  - text: Rate limiting, and IP ban enforcement with no route or screen to add bans
+    evidence: [lib/api-guard.ts]
+not_included: [Password reset, Email verification, Social login, QR codes, Custom domains, Teams, CSV export]
+good_for: A self-run link shortener with safety checks and click statistics
+not_for: Teams sharing links, or setups without Hasura
+data_model: [users, short_links, clicks, api_keys]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 261, loc: 38658, tokens: 468010}
+requires: [bun 1, node 22]
+setup: [bun install --frozen-lockfile]
+build: bun run build
+run: node .output/server/index.mjs
+test: null
+port: 3000
+open: /auth
+env_required: [HASURA_GRAPHQL_ENDPOINT, HASURA_GRAPHQL_ADMIN_SECRET, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN, JWT_SECRET, BASE_URL]
+config_files:
+  - {path: ".nuxtrc", purpose: Disables remote font providers so the build works without Google Fonts.}
+structure:
+  - {path: app/pages, role: 'Home, sign-in, create, dashboard and API key pages'}
+  - {path: app/components, role: 'Link cards, analytics, edit dialogs, navigation'}
+  - {path: server/api, role: 'Auth, link, API key and health endpoints'}
+  - {path: server/middleware, role: 'Redirect, rate limit and auth checks'}
+  - {path: server/security, role: URL verification pipeline}
+  - {path: lib/graphql/operations.ts, role: Main Hasura queries and mutations}
+  - {path: migrations, role: PostgreSQL schema}
+customize:
+  - {what: 'Site name, URL and description', where: app/constants/app.ts}
+  - {what: 'Analytics script, fonts and meta tags', where: nuxt.config.ts}
+  - {what: Colors and styling, where: app/assets/css/main.css}
+  - {what: Code length and reserved aliases, where: server/constants/index.ts}
+  - {what: Rate limit rules, where: lib/rate-limit.ts}
+  - {what: Link safety rules, where: server/security/verification-pipeline.ts}
+  - {what: Installable app settings, where: app/config/pwa.ts}
+known_issues: ['Needs Hasura on PostgreSQL: run migrations/ in order, then track tables and relationships', Author's Umami analytics script and domain are hardcoded, The ADMIN_BYPASS_SECRET placeholder in .env.example is accepted; change or remove it, docker/Dockerfile holds no build steps]
+source: https://github.com/WomB0ComB0/link-shortener
+commit: "4ce5137c2933d2631c1a488d770ba816861be4e4"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 5
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

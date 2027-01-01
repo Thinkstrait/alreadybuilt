@@ -1,0 +1,70 @@
+schema_version: 1
+id: mustafakurtt-archived--uniclub-backend
+name: UniClub
+description: API for student clubs, events and approvals across universities.
+category: school-management
+keywords: [student clubs, university, college, campus, societies, events]
+stack: [typescript, bun, hono, postgresql, redis, drizzle]
+app_type: api
+features:
+  - text: Sign-up by university email domain, with email verification
+    evidence: [src/features/auth/auth.service.ts]
+  - text: Club founding applications with approvals and committee votes
+    evidence: [src/features/admin/admin.routes.ts]
+  - text: Events with RSVP, capacity and QR check-in
+    evidence: [src/features/activities/activities.service.ts]
+  - text: Announcements with scheduled publishing
+    evidence: [src/features/announcements/announcements.service.ts]
+  - text: Roles and permissions with per-user overrides
+    evidence: [src/features/auth/auth.routes.ts]
+  - text: Notifications delivered over WebSockets
+    evidence: [src/features/notifications/notifications.gateway.ts]
+  - text: Report downloads on clubs, members, activities and meeting minutes
+    evidence: [src/features/exports/exports.service.ts]
+not_included: [Web or mobile frontend, Online payments or dues, SSO or social login]
+good_for: University club backends; needs own frontend and SMTP server
+not_for: Teams wanting a ready-to-use website
+data_model: [universities, users, clubs, clubMembers, clubApplications, activities, announcements]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql, redis, smtp]
+ui_languages: [tr, en]
+size: {files: 519, loc: 44043, tokens: 712143}
+requires: [bun 1]
+setup: [bun install --frozen-lockfile, 'bun run db:migrate', 'bun run db:seed']
+build: null
+run: bun run start
+test: null
+port: 3000
+open: /health
+env_required: [PORT, NODE_ENV, DATABASE_URL, REDIS_URL, JWT_SECRET, SMTP_HOST, SMTP_PORT]
+config_files: []
+structure:
+  - {path: src/index.ts, role: 'App wiring, route mounting and server start'}
+  - {path: src/features, role: 'Routes, services and repositories by feature'}
+  - {path: src/core, role: 'Reusable auth, RBAC, cache and HTTP toolkit'}
+  - {path: src/shared, role: 'Project-bound cache, mail, Redis and i18n helpers'}
+  - {path: src/middlewares, role: 'Rate limits, club access and locale checks'}
+  - {path: src/db/schema, role: Database table definitions}
+  - {path: tests, role: Integration and unit tests}
+customize:
+  - {what: 'Default role names, ranks and role permission lists', where: src/db/rbac-catalog.ts}
+  - {what: 'Environment values, set in a .env copy', where: ".env.example"}
+  - {what: Per-university settings and feature flags, where: src/features/tenant-settings/tenant-settings.catalog.ts}
+  - {what: 'Verification, password reset and admin invite email texts', where: src/features/auth/auth.email.ts}
+  - {what: 'Sample universities, users and clubs', where: src/db/seed.ts}
+  - {what: Database tables, where: src/db/schema}
+known_issues: ['The commands were tested with postgresql and redis and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', CORS allows any origin unless CORS_ORIGINS is set, Messages default to Turkish, 'db:seed adds sample accounts']
+source: https://github.com/mustafakurtt-archived/uniclub-backend
+commit: e6fa221ba335a1e0cd2e65d33c68f45f2a2a9a78
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ef4a63ba1632e1032f0646d16946ec541d993c9967834930093cbca8549b4ea4}
+copyright: Copyright (c) 2026 Mustafa Kurt
+stars: 0
+last_upstream_commit: "2026-08-02"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

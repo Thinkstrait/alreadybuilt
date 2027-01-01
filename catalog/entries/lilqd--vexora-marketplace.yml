@@ -1,0 +1,69 @@
+schema_version: 1
+id: lilqd--vexora-marketplace
+name: Vexora Marketplace
+description: API backend for a multi-seller marketplace with shops, orders and reviews.
+category: ecommerce
+keywords: [marketplace, online store, multi-vendor, sellers, orders]
+stack: [typescript, nestjs, postgresql, drizzle]
+app_type: api
+features:
+  - text: Email-verified accounts, sessions, password reset, admin role
+    evidence: [backend/src/modules/iam/iam.module.ts]
+  - text: Shop applications that admins approve or reject
+    evidence: [backend/src/modules/vendor/application/review-shop.ts]
+  - text: Products, categories, stock and public listing
+    evidence: [backend/src/modules/catalog/catalog.module.ts]
+  - text: Cart checkout per shop that reserves stock
+    evidence: [backend/src/modules/order/application/place-order.ts]
+  - text: Order cancelling, expiry, fulfilment and receipt
+    evidence: [backend/src/modules/order/order.module.ts]
+  - text: Simulated payments, refunds and seller wallet
+    evidence: [backend/src/modules/payment/payment.module.ts]
+  - text: Product reviews, seller replies, admin moderation
+    evidence: [backend/src/modules/engagement/engagement.module.ts]
+not_included: [Web or mobile frontend, Real payment gateway, Product images, Product variants, Product search, Discounts or vouchers, Shipping fees]
+good_for: Backend for a multi-seller marketplace in Vietnam
+not_for: A ready-made storefront or other currencies
+data_model: [User, Shop, Product, Category, Order, Payment, Withdrawal, Review]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql, smtp]
+ui_languages: [en]
+size: {files: 346, loc: 26008, tokens: 444370}
+requires: [node 26]
+setup: [cd backend && npx --yes pnpm@12.15.0 install --frozen-lockfile, cd backend && node_modules/.bin/nest build && node dist/migrate.js]
+build: cd backend && node_modules/.bin/nest build
+run: cd backend && node dist/main.js
+test: null
+port: 8080
+open: /healthz
+env_required: [DATABASE_URL, PAYMENT_WEBHOOK_SECRET, HTTP_ADDR, SMTP_ADDR, SMTP_FROM, SMTP_TLS]
+config_files: []
+structure:
+  - {path: backend/src/app.module.ts, role: Wires the feature modules together}
+  - {path: backend/src/modules, role: 'iam, vendor, catalog, cart, order, payment, engagement'}
+  - {path: backend/src/shared, role: 'Config, database, HTTP, email, logging, money'}
+  - {path: backend/migrations, role: 'SQL migrations, one folder per module'}
+  - {path: contract-tests, role: Tests that call the running HTTP API}
+  - {path: docs/openapi.yaml, role: API contract}
+  - {path: deployments/docker-compose.yml, role: 'Local PostgreSQL, Mailpit and Redis'}
+customize:
+  - {what: Commission percent and minimum withdrawal, where: backend/src/modules/payment/domain/wallet.ts}
+  - {what: 'Payment and receipt time limits, phone number rule', where: backend/src/modules/order/domain/order.ts}
+  - {what: Reserved shop slugs and shop field rules, where: backend/src/modules/vendor/domain/shop.ts}
+  - {what: Replace the simulated payment provider and bank, where: backend/src/modules/payment/infrastructure/provider}
+  - {what: Account email texts, where: backend/src/modules/iam/infrastructure/email/smtp-mailer.ts}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', Payment provider and bank are simulated, Needs an SMTP server for email, 'Rate limits are in memory, by peer IP']
+source: https://github.com/LiLQD/vexora-marketplace
+commit: fdd41bda85c46373eb29ce13ef0e705263eccd9d
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "292ac4fe8ee61602eab1cc5b4336eed6e4a869f482c3b91fe2fafa2a77813fce"}
+copyright: Copyright (c) 2026 LiLQD
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

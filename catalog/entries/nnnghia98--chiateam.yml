@@ -1,0 +1,71 @@
+schema_version: 1
+id: nnnghia98--chiateam
+name: chiateam
+description: 'Vietnamese chat bot and API for a weekly football group: sign-ups, team splits and match fees.'
+category: discord-telegram-bot
+keywords: [football, soccer, team split, match fees, attendance, sports club, lineup]
+stack: [javascript, nodejs, postgresql]
+app_type: bot
+features:
+  - text: Attendance polls in chat
+    evidence: [core/use-cases/management/taovote-command.js]
+  - text: Bench sign-up for yourself and named guests
+    evidence: [core/use-cases/bench/add-command.js]
+  - text: Splits players into two or three teams
+    evidence: [core/use-cases/teams/chiateam-command.js]
+  - text: Match fee split and payment checklist
+    evidence: [core/use-cases/management/thanhtoan-command.js]
+  - text: VietQR codes; bank alerts mark players paid
+    evidence: [api/services/payment-qr-service.js, api/services/payment-session-service.js]
+  - text: Player records and match results
+    evidence: [api/routes/matches.js]
+  - text: Confirmed broadcasts to Zalo subscribers
+    evidence: [platforms/zalo/broadcast-service.js]
+not_included: [Web or mobile user interface, Card checkout payments, Scheduled reminders, Several groups in one install]
+good_for: Vietnamese amateur football groups that chat on Telegram and pay by bank transfer
+not_for: Leagues with many clubs or users wanting a web app
+data_model: [players, matches, match_players, payment_sessions, storage]
+auth: [other, api-key]
+external_services: [Telegram]
+backing_services: [postgresql]
+ui_languages: [vi]
+size: {files: 356, loc: 71699, tokens: 844432}
+requires: [node 22, apt postgresql-client]
+setup: [npm install, psql "$DATABASE_URL" -c 'CREATE ROLE anon NOLOGIN' -c 'CREATE ROLE authenticated NOLOGIN' -c 'CREATE ROLE postgres NOLOGIN' -c 'GRANT postgres TO app', psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f api/db/postgres-schema.sql, npm run init-db]
+build: null
+run: npm run api
+test: npm test
+port: 8787
+open: /healthz
+env_required: [DATABASE_URL, INTERNAL_API_AUTH_TOKEN, API_PORT]
+config_files: []
+structure:
+  - {path: bot/index.js, role: 'Telegram bot entry point, uses polling'}
+  - {path: api/index.js, role: HTTP API entry point}
+  - {path: api/routes/server.js, role: HTTP routes and access checks}
+  - {path: api/services, role: 'Payment, match media and image storage logic'}
+  - {path: api/db/postgres-schema.sql, role: Database schema for an empty database}
+  - {path: core/use-cases, role: Command logic shared across chat platforms}
+  - {path: core/commands, role: Command list and router}
+  - {path: platforms, role: 'Telegram, Zalo and Messenger adapters'}
+  - {path: runtime, role: Connects adapters to commands and API clients}
+customize:
+  - {what: 'Command list entries: usage and description texts', where: core/commands/command-manifest.js}
+  - {what: Team splitting rules, where: core/use-cases/teams/team-assignment.js}
+  - {what: Labels on the Telegram reply keyboard buttons, where: platforms/telegram/reply-keyboard.js}
+  - {what: Bank transfer alert parsing, where: api/services/bank-notification-parser.js}
+  - {what: 'Tokens, database and bank account, set in a .env copy', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Schema expects roles postgres, anon and authenticated', 'Dockerfile starts only the bot, not the API', 'Outside production, a public default API token is accepted']
+source: https://github.com/nnnghia98/chiateam
+commit: c3dda7ecbf52c7174924e579c2e6c7d4a1aeb21d
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5ef4e7a4b90487fbb20a0cd01d6aaa7a5ffd5ab3546d627d6f3be7a615058807"}
+copyright: Copyright (c) 2026 Nghia Nguyen
+stars: 2
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

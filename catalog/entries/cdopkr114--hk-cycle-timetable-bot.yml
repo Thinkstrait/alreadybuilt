@@ -1,0 +1,81 @@
+schema_version: 1
+id: cdopkr114--hk-cycle-timetable-bot
+name: HK Cycle Timetable Bot
+description: Discord bot showing students their Hong Kong school cycle-day timetable.
+category: discord-telegram-bot
+keywords: [timetable, class schedule, school, cycle day, hong kong, reminder]
+stack: [python, discord.py, sqlite]
+app_type: bot
+features:
+  - text: Timetable views by day or week
+    evidence: [src/schedule_query.py, src/bot_commands.py]
+  - text: Calendars from .ics feeds, day cycles or A/B weeks
+    evidence: [src/calendar_service.py]
+  - text: Timetable import from PDF or JSON
+    evidence: [src/timetable_parser.py]
+  - text: Editing of single lessons
+    evidence: [src/lesson_service.py]
+  - text: Nightly DM with the next day's timetable
+    evidence: [src/reminder_dispatcher.py]
+  - text: Cycle day correction after school closures
+    evidence: [src/calibration.py]
+  - text: Class timetable publishing and sync to members
+    evidence: [src/class_sync_service.py]
+  - text: Share codes to copy a timetable
+    evidence: [src/_ui_sharing.py]
+  - text: Deletion of a user's stored data
+    evidence: [src/db.py]
+  - text: Optional invitations across bot instances
+    evidence: [src/network_service.py]
+not_included: [Web dashboard, OCR of scanned timetables, Reminders before each lesson, Homework tracking, Automatic timetable generation]
+good_for: Hong Kong students and class reps on Discord with cycle-day or weekly timetables
+not_for: School administration or staff timetabling; groups not on Discord
+data_model: [schools, users, share_codes, calendar_snapshots, managed_classes]
+auth: [other, api-key]
+external_services: [Discord]
+backing_services: []
+ui_languages: [zh-Hant, zh-Hans, en]
+size: {files: 169, loc: 41212, tokens: 770203}
+requires: [python 3.12]
+setup: [python3 -m venv .venv, ".venv/bin/python -m pip install -r requirements.txt"]
+build: ".venv/bin/python -m compileall -q src"
+run: null
+test: ".venv/bin/python -m unittest discover -s tests -t . -v"
+port: null
+open: null
+env_required: [DISCORD_BOT_TOKEN, PIP_USER]
+config_files: []
+structure:
+  - {path: src/bot.py, role: 'Entry point, Discord client and background workers'}
+  - {path: src/bot_commands.py, role: The five slash commands}
+  - {path: src/ui_setup.py, role: 'Setup panels, with the _ui_*.py modules'}
+  - {path: src/ui_embeds.py, role: Timetable and dashboard cards}
+  - {path: src/schedule_engine.py, role: Public schedule API and legacy single-JSON calendar sync}
+  - {path: src/timetable_parser.py, role: PDF and JSON import entry point}
+  - {path: src/db.py, role: 'SQLite schema, migrations and backup'}
+  - {path: src/class_sync_service.py, role: Managed class syncing}
+  - {path: src/network_node.py, role: Optional hub or peer server for invitations}
+  - {path: tests, role: Unit tests}
+  - {path: deploy, role: systemd service and timer templates}
+customize:
+  - {what: 'Bot token, set in a .env copy of this file', where: ".env.example"}
+  - {what: 'Policy and share links, timezone (in the .env copy)', where: ".env.example"}
+  - {what: Slash command names and Chinese descriptions, where: src/bot_commands.py}
+  - {what: English slash command descriptions, where: src/bot.py}
+  - {what: Timetable card layout and texts, where: src/ui_embeds.py}
+  - {what: Fictional sample timetable, where: examples/timetable.example.json}
+  - {what: Database tables and migrations, where: src/db.py}
+known_issues: ['PDF import needs selectable text, up to 2 MiB and 3 pages', Default privacy and terms links point to the original project's documents]
+source: https://github.com/cdopkr114/hk-cycle-timetable-bot
+commit: bb538864a550a6391c2d086860432e0c627f4228
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fd5ff115d95c3238493f9654bbd462d26b3b93d20195a683f88f3301ece011fa}
+copyright: Copyright (c) 2026 HK Cycle Timetable Bot Contributors
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: build
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

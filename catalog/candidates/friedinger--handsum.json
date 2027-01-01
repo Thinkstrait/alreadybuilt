@@ -1,0 +1,104 @@
+{
+ "category": "game",
+ "app_type": "game",
+ "fields": {
+  "schema_version": 1,
+  "id": "friedinger--handsum",
+  "backing_services": [],
+  "size": {
+   "files": 245,
+   "loc": 17256,
+   "tokens": 216527
+  },
+  "requires": [
+   "php 8.5",
+   "composer",
+   "node 24",
+   "apt git unzip"
+  ],
+  "setup": [
+   "npm ci",
+   "composer install -d server --no-interaction --no-progress"
+  ],
+  "build": "npm run client:build",
+  "run": "php -S 0.0.0.0:8080 -t client/dist",
+  "test": "npm run client:test && cd server && vendor/bin/phpunit",
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Friedinger/handsum",
+  "commit": "2a8c4ee6b0bf74bd5d582cd06f7d9064b6595476",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f461d72db44c5aadfd47155fcbe7c6b223c7be7b92309e3e7d9341d98bbfff00"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Friedinger",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete multiplayer card game with a Vue client and a small PHP server that stores data in plain files, needing no external accounts.",
+  "category": "game",
+  "app_type": "game",
+  "verify": "web",
+  "image": "php:8.5-cli-bookworm",
+  "packages": [
+   "unzip",
+   "git"
+  ],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "composer install -d server --no-interaction --no-progress"
+  ],
+  "build": "npm run client:build",
+  "run": "php -S 0.0.0.0:8080 -t client/dist",
+  "test": "npm run client:test && cd server && vendor/bin/phpunit",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Handsum",
+  "elements": 6
+ },
+ "page_text": "Handsum\n0\n0\n◆\n5\n5\n◆\n9\n9\n◆\nView other card\n13\n13\n◆\n\nA card game for 2 to 8 players in the browser.\n\nCreate a room\nJoin\nTutorial\n\nUnofficial fan project, not affiliated with the original publisher.\n\nRules\nDeutsch",
+ "attempts": 1,
+ "usage": {
+  "input": 14771,
+  "output": 1343,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04297
+ }
+}

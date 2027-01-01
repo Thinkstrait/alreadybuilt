@@ -1,0 +1,73 @@
+schema_version: 1
+id: leodyversemilla07--procuchain
+name: ProcuChain
+description: Manages Philippine government procurement documents, recorded on a blockchain.
+category: document-management
+keywords: [procurement, bidding, government, tender, audit trail]
+stack: [rust, typescript, react, laravel-rust, postgresql, multichain]
+app_type: web
+features:
+  - text: Starts procurements by mode and budget
+    evidence: [src/http/handlers/procurement_initiation.rs]
+  - text: Staged workflow with skip and repeat steps
+    evidence: [src/http/handlers/procurement_stage_actions.rs]
+  - text: Stage document uploads with checklists
+    evidence: [src/http/handlers/procurement_documents.rs]
+  - text: Publishes records and files to MultiChain
+    evidence: [src/jobs/publish_procurement_document.rs]
+  - text: Tamper checks against the chain, with repair
+    evidence: [src/services/integrity_repairs.rs]
+  - text: Editable stages and required documents
+    evidence: [src/http/handlers/workflow_configs.rs, src/http/handlers/stage_document_configs.rs]
+  - text: Reports with search and export
+    evidence: [src/http/handlers/reports.rs]
+  - text: User invitations and two-factor login
+    evidence: [src/http/handlers/user_invitations.rs, src/http/handlers/two_factor.rs]
+not_included: [Supplier accounts or online bid submission, PhilGEPS integration]
+good_for: Bids and awards offices needing tamper-evident records
+not_for: Teams unable to run a MultiChain node
+data_model: [Procurement, ProcurementStage, ProcurementDocument, User]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 443, loc: 69470, tokens: 1192597}
+requires: [rust 1.99.0, node 24]
+setup: [cp .env.example .env, npm ci, cargo build, 'cargo run -- key:generate', cargo run -- migrate --seed]
+build: npm run build
+run: cargo run -- serve
+test: null
+port: 8000
+open: /login
+env_required: [DATABASE_URL, RUSTUP_TOOLCHAIN, CARGO_HOME, CARGO_BUILD_BUILD_DIR]
+config_files: []
+structure:
+  - {path: src/routes/web.rs, role: HTTP routes}
+  - {path: src/http/handlers, role: Request handlers and default workflow data}
+  - {path: src/services, role: 'Workflow, blockchain, integrity and report logic'}
+  - {path: src/jobs, role: Queued blockchain publishing}
+  - {path: src/models, role: Database models and access policies}
+  - {path: database/migrations, role: Database schema}
+  - {path: resources/js/pages, role: React pages}
+  - {path: src/console, role: 'Node setup, sync, audit and cleanup commands'}
+customize:
+  - {what: 'Procurement modes, stages and default documents', where: src/http/handlers/workflow-defaults.json}
+  - {what: Document type catalog, where: src/http/handlers/document-types.json}
+  - {what: Categories and budget ceilings per mode, where: src/http/handlers/procurement_initiation.rs}
+  - {what: Roles and permissions, where: database/seeders/permissions.rs}
+  - {what: Sidebar menu, where: resources/js/lib/navigation.ts}
+  - {what: Theme colors, where: resources/css/app.css}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Needs a self-run MultiChain node and queue:work', Seeding adds demo accounts with password 'password']
+source: https://github.com/leodyversemilla07/procuchain
+commit: "7cd1931e2a5f6a23e25b3ae7c82afe293c40dbc6"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "8dc33a1dfd97d26a534e6f361750da0666b2371684d2e266dace5ef5520d3d56"}
+copyright: Copyright (c) Laravel Holdings Inc.
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

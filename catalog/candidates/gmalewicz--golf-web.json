@@ -1,0 +1,123 @@
+{
+ "category": "fitness",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "gmalewicz--golf-web",
+  "backing_services": [],
+  "size": {
+   "files": 433,
+   "loc": 35709,
+   "tokens": 574283
+  },
+  "requires": [
+   "node 24",
+   "apt chromium"
+  ],
+  "setup": [
+   "npm ci --legacy-peer-deps"
+  ],
+  "build": null,
+  "run": "npm start -- --host 0.0.0.0 --port 4200",
+  "test": null,
+  "port": 4200,
+  "open": "/",
+  "env_required": [
+   "CYPRESS_INSTALL_BINARY",
+   "NG_CLI_ANALYTICS",
+   "CHROME_BIN",
+   "CHROMIUM_FLAGS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/gmalewicz/golf-web",
+  "commit": "bfe4ee4cd58926181559b52ad22f7915ea49a7fc",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9d71476825acc8ca039bfe10bcb6ec5df77c44f73a3a7e9f3d39aa41e64acd57"
+   }
+  ],
+  "copyright": "Copyright (c) 2021 Grzegorz Malewicz",
+  "stars": 5,
+  "last_upstream_commit": "2026-12-27",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Angular web app for golf scoring that serves its pages on its own, though data features need a separate backend that is not in this repository.",
+  "category": "fitness",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [
+   "chromium"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "CYPRESS_INSTALL_BINARY",
+    "value": "0"
+   },
+   {
+    "name": "NG_CLI_ANALYTICS",
+    "value": "false"
+   },
+   {
+    "name": "CHROME_BIN",
+    "value": "/usr/bin/chromium"
+   },
+   {
+    "name": "CHROMIUM_FLAGS",
+    "value": "--no-sandbox"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci --legacy-peer-deps"
+  ],
+  "build": null,
+  "run": "npm start -- --host 0.0.0.0 --port 4200",
+  "test": "npm test -- --watch=false --browsers=ChromeHeadless",
+  "example": null,
+  "port": 4200,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4200",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4200/",
+  "title": "DGNG.PL",
+  "elements": 8
+ },
+ "page_text": "DGNG v3.28.0\nLanguage\nEN\nPL\n\n",
+ "attempts": 1,
+ "usage": {
+  "input": 16043,
+  "output": 1377,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04586
+ }
+}

@@ -1,0 +1,73 @@
+schema_version: 1
+id: oceanspacedev--helpdesk-web
+name: Helpdesk
+description: Ticket system with a public report form and a staff panel for internal support divisions.
+category: helpdesk
+keywords: [support, ticket, complaint, it support, service desk]
+stack: [php, laravel, filament, vuejs, mysql]
+app_type: web
+features:
+  - text: Public ticket form by WhatsApp number, with attachments
+    evidence: [app/Http/Controllers/PublicTicketController.php]
+  - text: Division staff process, close or cancel tickets
+    evidence: [app/Services/TicketWorkflowService.php]
+  - text: Ticket comments with notifications
+    evidence: [app/Models/Comment.php]
+  - text: SLA per unit and priority, with warnings
+    evidence: [app/Console/Commands/CheckSlaWarningCommand.php]
+  - text: WhatsApp OTP, email code or magic link sign-in
+    evidence: [app/Services/WhatsAppOtpService.php, app/Services/EmailOtpService.php]
+  - text: MCP ticket intake and staff commands
+    evidence: [routes/ai.php]
+  - text: Sends tickets of linked units to external systems
+    evidence: [app/Services/Integrations/External/ExternalTicketService.php]
+not_included: [Knowledge base or FAQ, Tickets from inbound email]
+good_for: Internal helpdesk across several divisions
+not_for: Teams needing an English interface
+data_model: [Ticket, Comment, Unit, ProblemCategory, UnitSla, User]
+auth: [email-password, other, api-key]
+external_services: [WhatsApp gateway (only OTP and notices)]
+backing_services: [mysql, redis, smtp]
+ui_languages: [id]
+size: {files: 375, loc: 51654, tokens: 851587}
+requires: [php 8.4, composer, php extensions in composer.json, node 22, apt git unzip]
+setup: [composer install, cp .env.example .env, 'php artisan key:generate', php artisan migrate --seed --force, 'php artisan storage:link', npm ci]
+build: npm run build
+run: php artisan serve --no-reload --host=0.0.0.0 --port=8000
+test: null
+port: 8000
+open: /
+env_required: [DB_DATABASE, DB_USERNAME, DB_PASSWORD, MAIL_HOST, APP_URL]
+config_files: []
+structure:
+  - {path: app/Filament, role: 'Staff panel resources, pages and widgets'}
+  - {path: app/Http/Controllers, role: 'Public form, dashboard feed and integration webhook'}
+  - {path: app/Models, role: Data models and ticket rules}
+  - {path: app/Services, role: 'Ticket workflow, OTP, intake and integrations'}
+  - {path: app/Mcp, role: MCP servers and tools}
+  - {path: resources/js, role: Vue public report form}
+  - {path: database/migrations, role: Database schema}
+  - {path: routes, role: 'Web, API, MCP routes and scheduled jobs'}
+customize:
+  - {what: 'Panel brand name, colors and sign-in setup', where: app/Providers/Filament/AdminPanelProvider.php}
+  - {what: Public form texts and layout, where: resources/js/pages/PublicTickets/Create.vue}
+  - {what: 'Database, mail and WhatsApp gateway, set in a .env copy', where: ".env.example"}
+  - {what: WhatsApp ticket notification texts, where: app/Support/HelpdeskWhatsAppMessage.php}
+  - {what: Seeded priorities, where: database/seeders/PrioritySeeder.php}
+  - {what: Seeded divisions, where: database/seeders/UnitSeeder.php}
+  - {what: Roles and their permissions, where: database/seeders/RoleSeeder.php}
+  - {what: Keyword rules that classify MCP tickets, where: app/Services/Integrations/HelpdeskOperationalClassifier.php}
+known_issues: ['The commands were tested with mysql and redis and smtp at 127.0.0.1, mysql with users app and root, password app. Use your own values.', Public form does not verify ownership of the WhatsApp number., 'Seeded accounts, including Super Admin, use the password ''password''.', ".env.example settings show a debug bar on the public page."]
+source: https://github.com/oceanspacedev/helpdesk-web
+commit: b816d412334e81525e2234826484eb5b8f0632e6
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a889e04511659d044b2f2b92368d14ef3c6be3e7486b446bfcc52187196c2ecd}
+copyright: Copyright (c) 2023 Ruswandi, S.T.
+stars: 0
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

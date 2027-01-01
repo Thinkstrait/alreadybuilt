@@ -1,0 +1,74 @@
+schema_version: 1
+id: yshmarov--moneygun
+name: Moneygun
+description: Multi-tenant SaaS base app with organizations, roles, sign-in and Stripe subscriptions.
+category: admin-panel
+keywords: [saas, team accounts, subscriptions, organizations, boilerplate, b2b]
+stack: [ruby, ruby-on-rails, postgresql, hotwire]
+app_type: web
+features:
+  - text: Organizations with admin, member and viewer roles
+    evidence: [app/models/membership.rb]
+  - text: Email invitations with expiry and resend
+    evidence: [app/models/invitation.rb]
+  - text: Emailed-code sign-in, optional two-factor
+    evidence: [app/controllers/concerns/authentication.rb]
+  - text: SAML single sign-on and SCIM provisioning
+    evidence: [app/models/sso_connection.rb]
+  - text: Stripe subscriptions
+    evidence: [app/models/stripe_price.rb]
+  - text: Append-only audit log
+    evidence: [app/models/audit_log.rb]
+  - text: Token API and webhooks
+    evidence: [app/controllers/concerns/api_access.rb]
+  - text: MCP server for AI assistants
+    evidence: [config/routes/mcp.rb]
+not_included: [Password sign-in, Passkeys]
+good_for: Starting a B2B SaaS with team accounts and billing
+not_for: Consumer apps or a ready-made business product
+data_model: [User, Organization, Membership, Invitation, AuditLog, 'ProjectManagement::Project']
+auth: [other, sso, api-key, oauth]
+external_services: [Email delivery, S3-compatible storage (by default), Stripe (only for billing)]
+backing_services: [postgresql]
+ui_languages: [en, fr]
+size: {files: 843, loc: 33508, tokens: 692833}
+requires: [ruby 4.1, apt libimage-exiftool-perl libpq-dev, apt libvips libyaml-dev qpdf]
+setup: [bundle install, 'bin/rails db:prepare']
+build: bin/rails tailwindcss:build
+run: bin/rails server -p 3000
+test: null
+port: 3000
+open: /
+env_required: [BUNDLE_PATH, PGHOST, PGUSER, PGPASSWORD]
+config_files: []
+structure:
+  - {path: app/models, role: 'Business rules for accounts, organizations, billing'}
+  - {path: app/controllers/organizations, role: Screens and actions scoped to one organization}
+  - {path: config/routes.rb, role: 'Top-level routes, loads files in config/routes'}
+  - {path: app/models/project_management.rb, role: Namespace of the removable example module}
+  - {path: config/openapi.json, role: 'API description, also the source of assistant tools'}
+  - {path: app/avo, role: Operator admin resources and actions}
+  - {path: lib/doctor.rb, role: Check for settings still left to configure}
+  - {path: website, role: Separate Hugo marketing site}
+customize:
+  - {what: 'Site name, plans and prices', where: config/settings.yml}
+  - {what: Email delivery (the host comes from the HOST variable), where: config/environments/production.rb}
+  - {what: Add organization features, where: config/routes/organizations.rb}
+  - {what: Theme and styles, where: app/assets/tailwind/application.css}
+  - {what: Offered languages, where: config/application.rb}
+  - {what: Webhook events and user agent, where: app/models/webhook_endpoint.rb}
+  - {what: Database, where: config/database.yml}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Needs JavaScript from ga.jspm.io and esm.sh, SMTP settings are commented out in production, 'Links use HOST, absent from .env.example', French is only partly translated (a little over half), uk and pl are selectable but untranslated]
+source: https://github.com/yshmarov/moneygun
+commit: "403b361ebd7694d74cfbdb23f8c7eb8e15ce2cba"
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENCE.md, sha256: f9c851ad6c3669c857e8b7e1c59a8bd22ebfb2b3f9a71946fe90b2baf1a87c2a}
+copyright: Copyright 2024 Yaroslav Shmarov
+stars: 254
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

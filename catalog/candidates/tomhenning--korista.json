@@ -1,0 +1,118 @@
+{
+ "category": "calendar",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "tomhenning--korista",
+  "backing_services": [],
+  "size": {
+   "files": 316,
+   "loc": 37524,
+   "tokens": 524630
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev -- --host 0.0.0.0 --port 5173",
+  "test": "npm test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "VITE_SUPABASE_URL",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
+   "VITE_FILES_API_URL",
+   "VITE_VAPID_PUBLIC_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/TomHenning/korista",
+  "commit": "83e2c2441b30c550ec148e107402d4db98f3a462",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "16a8b6d6f141b2fadb0d0d3f9b26dd144a3a9738f6be94c1a05da1fb3e343cca"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Tom-Henning",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-28",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete choir web app; the front end starts with placeholder settings, while sign-in and data need hosted Supabase and Cloudflare accounts.",
+  "category": "calendar",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "VITE_SUPABASE_URL",
+    "value": "http://localhost:54321"
+   },
+   {
+    "name": "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "value": "sb_publishable_test"
+   },
+   {
+    "name": "VITE_FILES_API_URL",
+    "value": "http://localhost:8787"
+   },
+   {
+    "name": "VITE_VAPID_PUBLIC_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev -- --host 0.0.0.0 --port 5173",
+  "test": "npm test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/login",
+  "title": "Koret",
+  "elements": 9
+ },
+ "page_text": "Koret\n\nWelcome! Log in to access the choir.\n\nLog in with Google\nLog in with Microsoft\nOR\nEmail address\nSend magic link\n\nPowered by Korista\n\nNorsk",
+ "attempts": 1,
+ "usage": {
+  "input": 20775,
+  "output": 1124,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05279
+ }
+}

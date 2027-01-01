@@ -1,0 +1,74 @@
+schema_version: 1
+id: akrostichon--karamel-web
+name: Karamel
+description: Karaoke app where a host plays local song files and singers queue songs from their phones.
+category: music-player
+keywords: [karaoke, sing along, party, bar, song requests, singer queue, kj]
+stack: [c#, blazor, aspnet-core, signalr, sqlite]
+app_type: web
+features:
+  - text: Scans a local folder for CDG, KaraXML, ZIP and video songs
+    evidence: [Karamel.Web/wwwroot/js/fileAccess.js]
+  - text: Player view for karaoke song playback
+    evidence: [Karamel.Web/Pages/PlayerView.razor, Karamel.Web/wwwroot/js/player.js]
+  - text: Singers add songs from their own device
+    evidence: [Karamel.Web/Pages/SingerView.razor]
+  - text: Next-singer screen with countdown and QR code
+    evidence: [Karamel.Web/Pages/NextSongView.razor]
+  - text: Typo-tolerant song search
+    evidence: [Karamel.Backend/Services/FuzzySearchService.cs]
+  - text: Playlist page for the song queue
+    evidence: [Karamel.Web/Pages/Playlist.razor]
+  - text: Admin panel to pause, resume, go to the next song and save session settings
+    evidence: [Karamel.Web/Components/SessionControls.razor]
+  - text: Exports artist, title and duplicate lists as CSV
+    evidence: [Karamel.Web/Pages/Export.razor]
+not_included: [User accounts, Online song catalog, Key or tempo change, Singer scoring, Favorites]
+good_for: Karaoke nights at home or in a bar using your own song files
+not_for: Hosts without Chrome or Edge, or anyone needing saved history
+data_model: [Session, Playlist, PlaylistItem, Song]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 202, loc: 38074, tokens: 599202}
+requires: [dotnet sdk 10.0]
+setup: [dotnet restore Karamel-Web.sln]
+build: dotnet build Karamel-Web.sln --no-restore
+run: dotnet run --no-build --project Karamel.Backend & dotnet run --no-build --project Karamel.Web --urls http://localhost:8080
+test: dotnet test Karamel-Web.sln --no-restore
+port: 8080
+open: /
+env_required: [Cors__AllowedOrigins__0]
+config_files: []
+structure:
+  - {path: Karamel.Web/Pages, role: 'Blazor screens: home, singer, player, playlist, export'}
+  - {path: Karamel.Web/Components, role: 'Library search, session controls, up-next list'}
+  - {path: Karamel.Web/wwwroot/js, role: 'File scanning, playback and SignalR bridge'}
+  - {path: Karamel.Web/Store, role: Client state with Fluxor}
+  - {path: Karamel.Web/Services, role: Backend API and SignalR clients}
+  - {path: Karamel.Backend/Program.cs, role: 'Startup: SQLite, CORS, rate limiting and SignalR setup'}
+  - {path: Karamel.Backend/Controllers, role: Session and library REST API}
+  - {path: Karamel.Backend/Hubs/PlaylistHub.cs, role: Real-time playlist}
+  - {path: Karamel.Backend/Data/BackendDbContext.cs, role: Database model}
+customize:
+  - {what: Colors and design tokens, where: Karamel.Web/wwwroot/css/tokens.css}
+  - {what: Start page texts and session setup form, where: Karamel.Web/Pages/Home.razor}
+  - {what: Backend address for the published frontend, where: Karamel.Web/wwwroot/appsettings.Production.json}
+  - {what: Legal notice, where: Karamel.Web/Pages/Impressum.razor}
+  - {what: Privacy policy, where: Karamel.Web/Pages/Privacy.razor}
+  - {what: Allowed frontend origin and hosting settings, where: render.yaml}
+known_issues: [Host needs Chrome or Edge, Server deletes and recreates its database at startup, Bundled jsmediatags library is LGPL-3.0]
+source: https://github.com/akrostichon/Karamel-Web
+commit: c0a403e7ddb77f65c0c191f930c4c715069ffc74
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0ea1f39eb9ef285d8c56ba2b0844365b575b4b0b9aa0e63853c651d66cdee013"}
+copyright: Copyright (c) 2025 Dominik Damerow (akrostichon)
+stars: 1
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

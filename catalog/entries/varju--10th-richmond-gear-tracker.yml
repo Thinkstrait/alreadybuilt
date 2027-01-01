@@ -1,0 +1,81 @@
+schema_version: 1
+id: varju--10th-richmond-gear-tracker
+name: Gear Tracker
+description: Offline-capable gear inventory and check-out tracker for a Scout group.
+category: asset-management
+keywords: [equipment, lending, check out, scouts, camping]
+stack: [typescript, react, python, sqlite]
+app_type: web
+features:
+  - text: Offline use with later sync
+    evidence: [client/src/lib/sync.ts]
+  - text: Camera QR scanning
+    evidence: [client/src/lib/scanner.ts]
+  - text: Gear check-out and check-in
+    evidence: [client/src/lib/movement.ts]
+  - text: Event reservations with stock conflicts
+    evidence: [client/src/lib/reservations.ts]
+  - text: Repair tickets
+    evidence: [client/src/lib/repairs.ts]
+  - text: Printable QR sticker sheets
+    evidence: [src/gear_tracker/labels.py]
+  - text: Invites, join links, roles
+    evidence: [src/gear_tracker/accounts.py]
+  - text: CSV import and export
+    evidence: [src/gear_tracker/inventory_csv.py]
+  - text: MCP access for AI assistants
+    evidence: [src/gear_tracker/assistant.py]
+  - text: Found-gear reports from the public
+    evidence: [src/gear_tracker/app.py]
+not_included: [Online payments, Two-factor sign-in, Multiple groups per server, Non-QR barcodes, Push notifications]
+good_for: Scout groups or clubs lending shared gear, self-hosted
+not_for: Paid rental businesses or several organisations
+data_model: [item, reservation, repair, code, found_report, user]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 328, loc: 67342, tokens: 1163209}
+requires: [python 3.14, node 26]
+setup: [pip install uv, python -m uv sync --locked, npm --prefix client ci, ".venv/bin/gear-migrate --db gear.db"]
+build: npm --prefix client run build
+run: ".venv/bin/gear-serve --db gear.db --static client/dist"
+test: ".venv/bin/pytest"
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/gear_tracker/app.py, role: HTTP API and serving of the built client}
+  - {path: src/gear_tracker/sync.py, role: Server side of device sync}
+  - {path: src/gear_tracker/accounts.py, role: 'Sign-in, invites, roles, devices'}
+  - {path: src/gear_tracker/assistant.py, role: MCP endpoint for assistants}
+  - {path: client/src/App.tsx, role: Chooses the screen for each URL path; shows sign-in when signed out}
+  - {path: client/src/ui, role: Screens}
+  - {path: client/src/lib, role: 'Offline store, sync and gear rules'}
+  - {path: migrations, role: SQLite schema}
+  - {path: vectors, role: Shared test cases for server and client logic}
+  - {path: ios, role: iPhone app wrapper}
+customize:
+  - {what: 'First Admin, group and mail (copy to seed.toml)', where: seed.example.toml}
+  - {what: Colours and layout, where: client/src/styles.css}
+  - {what: Web app build and install settings, where: client/vite.config.ts}
+  - {what: QR sticker sheet layouts, where: src/gear_tracker/labels.py}
+  - {what: Invite and reset email text, where: src/gear_tracker/mail.py}
+  - {what: Privacy policy text, where: src/gear_tracker/privacy.py}
+  - {what: In-app help guide, where: docs/guide}
+  - {what: 'Form fields for group name, contact and overdue days', where: client/src/ui/SettingsGroup.tsx}
+known_issues: [No account at start; create one with gear-admin create-admin.]
+source: https://github.com/varju/10th-richmond-gear-tracker
+commit: f3d5a67d64b78c561d8f9387829ad405f8d18658
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: da7f2e8f4a3694fd7e41cd42b592d9c6549583a7a610cccad8d1cffcf6a4991b}
+copyright: Copyright (c) 2026 Alex Varju
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

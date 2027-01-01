@@ -1,0 +1,71 @@
+schema_version: 1
+id: joshua0209--intelligent-ongoing-telehealth-release
+name: Intelligent ongoing Telehealth
+description: Shows sensor, Garmin data and heart rate forecasts to researchers.
+category: health-tracking
+keywords: [elderly, heart rate, wearable, sensor, air quality]
+stack: [python, fastapi, timescaledb, grafana]
+app_type: other
+features:
+  - text: UNO reads temperature, humidity, light, dust, CO, sound
+    evidence: [track-a/firmware/src/main.cpp]
+  - text: Pi buffers readings and uploads over mTLS
+    evidence: [track-a/edge/telehealth_edge/uplink.py]
+  - text: Pi pairing and certificate renewal
+    evidence: [track-a/cloud/telehealth_cloud/provisioning.py]
+  - text: Receives and loads Garmin watch data
+    evidence: [track-a/cloud/telehealth_cloud/garmin_receiver.py, track-a/cloud/telehealth_cloud/wearable_loader.py]
+  - text: Resting heart rate forecast
+    evidence: [track-a/cloud/telehealth_cloud/risk/predict.py]
+  - text: Grafana dashboards
+    evidence: [track-a/cloud/grafana/Dockerfile]
+  - text: Token query API per tenant
+    evidence: [track-a/cloud/telehealth_cloud/query_app.py]
+not_included: [Alert notifications, Mobile app, Admin web interface, Calibrated pollutant units]
+good_for: Health research teams pairing home-built sensors with Garmin watches
+not_for: Medical diagnosis or safety alarms
+data_model: [reporter, device, deployment, telemetry point, metric catalog, wearable summary, wearable sample]
+auth: [email-password, api-key, other]
+external_services: [Garmin Health API, AWS for Garmin intake]
+backing_services: []
+ui_languages: [zh-TW]
+size: {files: 264, loc: 37687, tokens: 791618}
+requires: [python 3.12]
+setup: [python -m venv track-a/edge/.venv, 'track-a/edge/.venv/bin/pip install -e ''track-a/edge[dev]''']
+build: null
+run: cd track-a/edge && .venv/bin/telehealth-edge --help
+test: cd track-a/edge && .venv/bin/python -m pytest
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: track-a/firmware, role: Arduino UNO sensor firmware and simulation}
+  - {path: track-a/edge/telehealth_edge, role: 'Raspberry Pi collect, upload and heartbeat agent'}
+  - {path: track-a/cloud/telehealth_cloud, role: 'Cloud services, admin CLI, Garmin intake, forecast'}
+  - {path: track-a/cloud/grafana, role: Dashboards and alert rules}
+  - {path: track-a/cloud/compose.yaml, role: Local server stack}
+  - {path: track-a/cloud/deploy, role: AWS and Garmin deployment}
+  - {path: track-b, role: Resting heart rate forecast research}
+customize:
+  - {what: 'Sensor pins, readings and sampling interval', where: track-a/firmware/src/main.cpp}
+  - {what: 'Telemetry and wearable schema, metric catalog', where: track-a/cloud/telehealth_cloud/migrations}
+  - {what: Dashboard text and panels, where: track-a/cloud/grafana}
+  - {what: Alert rules, where: track-a/cloud/grafana/provisioning/alerting/telehealth.yaml}
+  - {what: Default passwords and ports of the local stack, where: track-a/cloud/compose.yaml}
+  - {what: Forecast features and prediction, where: track-a/cloud/telehealth_cloud/risk}
+  - {what: AWS deployment settings, where: track-a/cloud/deploy/aws/variables.tf}
+known_issues: [Any Grafana user sees all participants' data, Local stack defaults to Grafana login admin/admin, Raw sensor points are deleted after 30 days, Only a synthetic demo forecast model is included]
+source: https://github.com/Joshua0209/Intelligent-ongoing-Telehealth-release
+commit: "07b14ed22d3f18575f234f1542be9caccea6c6a7"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "84d070ad9d7b9519d1696613983c7c597284c9bfd92a03ff117f09e2e33508c2"}
+copyright: Copyright (c) 2026 劉仲楷 (Joshua0209), 傅學惟 (WeiFu3024)
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

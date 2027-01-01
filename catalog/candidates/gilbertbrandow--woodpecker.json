@@ -1,0 +1,139 @@
+{
+ "category": "learning-lms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "gilbertbrandow--woodpecker",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 490,
+   "loc": 58597,
+   "tokens": 906529
+  },
+  "requires": [
+   "python 3.15",
+   "node 26"
+  ],
+  "setup": [
+   "pip install uv",
+   "python -m uv sync --locked --project backend",
+   "cd backend && .venv/bin/alembic -c migrations/alembic.ini upgrade head",
+   "npm --prefix frontend ci"
+  ],
+  "build": null,
+  "run": "backend/.venv/bin/flask --app backend/app run --port 8000 & npm --prefix frontend run dev -- --host 0.0.0.0 --port 5173",
+  "test": "npm --prefix frontend run test:run",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "SECRET_KEY",
+   "LICHESS_CLIENT_ID",
+   "LICHESS_REDIRECT_URI",
+   "APP_ORIGIN",
+   "SESSION_COOKIE_SECURE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/gilbertbrandow/woodpecker",
+  "commit": "802080922a496f66fdc98606ca6f71b905038f16",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "87fef8289b17a97623d8f6b65c893bcbd379a48b4160ec9daedb2af179a279e5"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Simon Gustafsson",
+  "stars": 5,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete chess puzzle training web app (Flask, React, PostgreSQL) that starts locally; only Lichess sign-in needs internet and an account.",
+  "category": "learning-lms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.15-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "26",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "SECRET_KEY",
+    "value": "test"
+   },
+   {
+    "name": "LICHESS_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "LICHESS_REDIRECT_URI",
+    "value": "http://localhost:5173/api/auth/callback"
+   },
+   {
+    "name": "APP_ORIGIN",
+    "value": "http://localhost:5173"
+   },
+   {
+    "name": "SESSION_COOKIE_SECURE",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install uv",
+   "python -m uv sync --locked --project backend",
+   "cd backend && .venv/bin/alembic -c migrations/alembic.ini upgrade head",
+   "npm --prefix frontend ci"
+  ],
+  "build": null,
+  "run": "backend/.venv/bin/flask --app backend/app run --port 8000 & npm --prefix frontend run dev -- --host 0.0.0.0 --port 5173",
+  "test": "npm --prefix frontend run test:run",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/",
+  "title": "Woodpecker",
+  "elements": 5
+ },
+ "page_text": "Open source — view on GitHub\nWelcome to Woodpecker\n\nWoodpecker is a free training tool for Lichess players where you build a custom puzzle set from tactics, positional puzzles, and decoys. Create a Schedule and compete with others training the same Woodpecker cycles. Sign in with your Lichess account to get started.\n\nSign in with Lichess",
+ "attempts": 2,
+ "usage": {
+  "input": 68613,
+  "output": 3504,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.17226
+ }
+}

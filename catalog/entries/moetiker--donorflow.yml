@@ -1,0 +1,76 @@
+schema_version: 1
+id: moetiker--donorflow
+name: DonorFlow
+description: Tracks donations, patrons and yearly targets for clubs and associations.
+category: petitions-fundraising
+keywords: [donations, fundraising, patrons, sponsors, club, association, nonprofit, donor letter]
+stack: [typescript, nextjs, prisma, sqlite, react]
+app_type: web
+features:
+  - text: Members, groups and patrons with several recipients
+    evidence: [lib/sponsor-assignments.ts]
+  - text: Money and in-kind donations per member or group
+    evidence: [components/DonationModal.tsx]
+  - text: Yearly targets per member
+    evidence: [app/targets/page.tsx]
+  - text: Performance reports with PDF export
+    evidence: [app/reports/performance/page.tsx]
+  - text: Public progress pages via secret links
+    evidence: [lib/status-data.ts]
+  - text: Emails members a donor letter or reminder
+    evidence: [lib/mailing-runner.ts]
+  - text: Patron lists as CSV, Excel or PDF
+    evidence: [app/api/sponsors/export/route.ts]
+  - text: CSV import of members and patrons
+    evidence: [app/api/import/route.ts]
+not_included: [Online payments, Tax donation receipts, Recurring donations or pledges, User roles or permissions, Bank statement import, Choice of currency (amounts are in CHF)]
+good_for: Clubs whose members each collect from their own patrons
+not_for: Taking payments online or fundraising in other currencies
+data_model: [Member, Group, Sponsor, SponsorAssignment, Donation, FiscalYear, MemberTarget, DonorLetter, MailJob, User, Setting]
+auth: [email-password, sso]
+external_services: []
+backing_services: []
+ui_languages: [en, de, fr, it]
+size: {files: 154, loc: 18551, tokens: 259742}
+requires: [node 26]
+setup: [cp .env.example .env, npx --yes pnpm@11.4.0 install --frozen-lockfile, npx prisma generate, 'npx prisma db push --url file:./dev.db', 'npm run db:seed']
+build: null
+run: npm run dev
+test: npm test
+port: 7526
+open: /
+env_required: [DATABASE_URL]
+config_files: []
+structure:
+  - {path: app, role: Pages and API routes}
+  - {path: 'app/s/[token]/page.tsx', role: Public status page}
+  - {path: components, role: 'Dialogs, navigation bar and login form'}
+  - {path: lib, role: 'Login, crediting, reports, mail and export logic'}
+  - {path: prisma/schema.prisma, role: Database model}
+  - {path: prisma/seed-demo.ts, role: Demo data}
+  - {path: messages, role: Interface texts in four languages}
+  - {path: deploy, role: Build and server configuration templates}
+  - {path: test, role: Automated tests}
+customize:
+  - {what: Interface texts, where: messages}
+  - {what: Member email wording and layout, where: lib/email-template.ts}
+  - {what: Colours and styles, where: app/globals.css}
+  - {what: Menu and header, where: components/Navbar.tsx}
+  - {what: Database model, where: prisma/schema.prisma}
+  - {what: Rules for which donations count where, where: lib/crediting.ts}
+  - {what: Money and date formats, where: lib/i18n/formatters.ts}
+  - {what: 'URL, secret and OpenID login, set in a copy', where: ".env.example"}
+known_issues: [Member emails are always in German., 'Anyone with a status link sees patrons'' phone, email and amounts.', SMTP password is stored unencrypted in the database., 'db:seed replaces data and adds login demo/demo1234.']
+source: https://github.com/moetiker/DonorFlow
+commit: c456b48382477949022e7af1e7be29a90ceb47f8
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6030e33d5aaf5d5dac2f3bc1ddc9da6983ad746765935aa84509f12926bed828"}
+copyright: Copyright (c) 2025 Manuel Oetiker
+stars: 1
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

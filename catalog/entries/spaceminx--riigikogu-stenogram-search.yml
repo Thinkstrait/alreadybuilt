@@ -1,0 +1,75 @@
+schema_version: 1
+id: spaceminx--riigikogu-stenogram-search
+name: Riigivaade
+description: Public site for searching Estonian Parliament speeches, votes and bills.
+category: analytics-dashboard
+keywords: [parliament, transcripts, speeches, votes, politicians, bills, attendance]
+stack: [python, fastapi, react, sqlite]
+app_type: web
+features:
+  - text: Word-form-aware speech search with AND/OR word groups, phrases and filters
+    evidence: [src/api/search.py]
+  - text: Sitting transcripts with votes and speech video
+    evidence: [src/frontend/src/routes/SessionView.jsx]
+  - text: Profile page for a member of parliament
+    evidence: [src/frontend/src/routes/PersonView.jsx]
+  - text: Attendance tables for members and factions
+    evidence: [src/frontend/src/routes/AttendanceView.jsx, src/frontend/src/components/AttendanceMembersTable.jsx]
+  - text: Vote list and single-vote pages
+    evidence: [src/frontend/src/routes/VotingsView.jsx, src/frontend/src/routes/VotingView.jsx]
+  - text: Bill list filtered by term, type, status, committee or text, with reading counts
+    evidence: [src/api/drafts.py]
+  - text: Faction member lists per parliament term
+    evidence: [src/api/factions.py]
+  - text: Daily data pipeline from the Riigikogu API
+    evidence: [scripts/daily_pipeline.py]
+not_included: [User accounts and login, Email or push alerts, Committee meeting transcripts]
+good_for: Parliament transcript search and transparency sites
+not_for: Other parliaments without new fetchers and lemmatizer
+data_model: [Speech, Person, Voting, Vote, Attendance, Draft, AgendaItem, Lemma]
+auth: [none]
+external_services: [Backblaze B2]
+backing_services: []
+ui_languages: [et]
+size: {files: 260, loc: 59760, tokens: 887718}
+requires: [python 3.13]
+setup: [python -m venv .venv, ".venv/bin/pip install -r requirements-dev.txt", ".venv/bin/python -m nltk.downloader punkt_tab", mkdir -p database data/processed]
+build: null
+run: ".venv/bin/uvicorn src.api.main:app --host 0.0.0.0 --port 8000"
+test: ".venv/bin/pytest"
+port: 8000
+open: /
+env_required: [PIP_USER, NLTK_ALLOW_PROXIED_URLOPEN]
+config_files: []
+structure:
+  - {path: src/api, role: 'FastAPI routes, search and statistics queries'}
+  - {path: src/load, role: 'Database models, migrations and data loader'}
+  - {path: src/transform, role: Estonian lemmatizer and search term index}
+  - {path: scripts, role: 'Data fetchers, daily pipeline, backups and releases'}
+  - {path: src/frontend/src/routes, role: Page views of the web app}
+  - {path: src/frontend/src/components, role: Shared interface components}
+  - {path: src/frontend/middleware.js, role: Link preview tags for bots on Vercel}
+  - {path: tests, role: Backend and pipeline tests}
+customize:
+  - {what: Site owner name and contact email, where: src/frontend/src/lib/siteInfo.js}
+  - {what: 'Name mark, icons and share image', where: src/frontend/public}
+  - {what: Design tokens, where: src/frontend/src/styles/tokens.css}
+  - {what: API address used by the web app, where: src/frontend/src/lib/api.js}
+  - {what: Sitemap rewrite and allowed API host, where: src/frontend/vercel.json}
+  - {what: 'START_DATE, fallback term dates and STOPWORDS', where: config.py}
+  - {what: List of governments and their coalitions, where: src/data/governments.json}
+  - {what: Text of the privacy page, where: src/frontend/src/routes/PrivacyView.jsx}
+known_issues: [A new database is empty; the daily pipeline stops if the Backblaze B2 download fails, README excludes the site name and its icons in src/frontend/public from the MIT license]
+source: https://github.com/spaceminx/riigikogu-stenogram-search
+commit: "4a4a78b5f1dbce76707db5ed6a2f5f94fc123b03"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "3db5b066ed9c8019a5a10755270b13761c2a3af80cef75c24ac1c54de6f39e5a"}
+copyright: Copyright (c) 2024-2026 Spaceminx
+stars: 2
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

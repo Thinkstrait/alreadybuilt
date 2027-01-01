@@ -1,0 +1,71 @@
+schema_version: 1
+id: martincostello--alexa-london-travel-site
+name: London Travel Site
+description: Account site for a London travel Alexa skill where riders pick favourite lines.
+category: travel-planning
+keywords: [london, tube, commute, alexa, voice skill, favourite lines]
+stack: [c#, aspnet-core, cosmos-db, typescript]
+app_type: web
+features:
+  - text: Sign-in via Amazon, Apple, GitHub, Google, Microsoft or Twitter
+    evidence: [src/LondonTravel.Site/Identity/AuthenticationBuilderExtensions.cs]
+  - text: Link and remove extra sign-in accounts
+    evidence: [src/LondonTravel.Site/Pages/Manage/Index.cshtml]
+  - text: Pick favourite lines from the TfL line list
+    evidence: [src/LondonTravel.Site/Pages/Manage/UpdateLinePreferences.cshtml.cs]
+  - text: Alexa account linking that issues an access token
+    evidence: [src/LondonTravel.Site/Services/AlexaService.cs]
+  - text: Bearer token API returning a user's favourite lines
+    evidence: [src/LondonTravel.Site/ApiModule.cs]
+  - text: Unlink Alexa or delete the account
+    evidence: [src/LondonTravel.Site/Pages/Manage/RemoveAlexaLink.cshtml.cs, src/LondonTravel.Site/Pages/Manage/DeleteAccount.cshtml.cs]
+not_included: [Live line status or disruption display, Journey planning, Email and password accounts, Alexa skill voice code]
+good_for: A companion account site for a voice skill that needs account linking
+not_for: Riders wanting trip planning or live status in a browser
+data_model: [LondonTravelUser, LondonTravelLoginInfo, LondonTravelRole]
+auth: [oauth, api-key]
+external_services: [Azure Cosmos DB, OAuth sign-in provider apps, Transport for London API]
+backing_services: []
+ui_languages: [en]
+size: {files: 249, loc: 15863, tokens: 254155}
+requires: [dotnet sdk 11.0, node 24]
+setup: [git init, 'git remote add origin https://github.com/martincostello/alexa-london-travel-site.git', git -c user.name=test -c user.email=test@localhost commit --allow-empty -m test, npm ci --prefix src/LondonTravel.Site, npm run build --prefix src/LondonTravel.Site, 'dotnet restore src/LondonTravel.Site --source https://api.nuget.org/v3/index.json']
+build: dotnet build src/LondonTravel.Site --no-restore
+run: dotnet run --project src/LondonTravel.Site --no-build --no-launch-profile
+test: null
+port: 5000
+open: /
+env_required: [ASPNETCORE_ENVIRONMENT, ASPNETCORE_URLS, ConnectionStrings__AzureCosmos]
+config_files:
+  - {path: Directory.Build.targets, purpose: 'Skips the translation build tool, whose package feed is unreachable here.'}
+structure:
+  - {path: src/LondonTravel.Site/LondonTravelSiteBuilder.cs, role: Services and request pipeline}
+  - {path: src/LondonTravel.Site/Pages, role: Razor pages}
+  - {path: src/LondonTravel.Site/Identity, role: User store and sign-in providers}
+  - {path: src/LondonTravel.Site/Services, role: 'Alexa linking, TfL client, Cosmos DB'}
+  - {path: src/LondonTravel.Site/assets, role: TypeScript and CSS}
+  - {path: src/LondonTravel.Site.AppHost, role: Local run with Azure emulators}
+  - {path: tests/LondonTravel.Site.Tests, role: Tests}
+customize:
+  - {what: 'Site name, author and domain (Site:Metadata)', where: src/LondonTravel.Site/appsettings.json}
+  - {what: Sign-in client IDs and secrets, where: src/LondonTravel.Site/appsettings.json}
+  - {what: Alexa client ID and redirect URLs, where: src/LondonTravel.Site/appsettings.json}
+  - {what: TfL keys and transport modes, where: src/LondonTravel.Site/appsettings.json}
+  - {what: Allowed hosts and content security origins, where: src/LondonTravel.Site/appsettings.json}
+  - {what: Colours and styles, where: src/LondonTravel.Site/assets/styles/main.css}
+  - {what: UI text source (xlf files also need updating), where: src/LondonTravel.Site/SiteResources.resx}
+  - {what: Preferences API response, where: src/LondonTravel.Site/ApiModule.cs}
+known_issues: [Sign-in client IDs and secrets are "_" placeholders, AllowedHosts lists only the author's domains, Alexa RedirectUrls is empty and must be set, Pages load files from cdnjs and the author's CDN]
+source: https://github.com/martincostello/alexa-london-travel-site
+commit: "505407010ecfd106a509ae290b68d07508bbf57c"
+main_language: c#
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "5c5821af163024a2dc638a9376585c0803f467bc6296032a172ada49b73a61e1"}
+copyright: Copyright 2017 Martin Costello
+stars: 22
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

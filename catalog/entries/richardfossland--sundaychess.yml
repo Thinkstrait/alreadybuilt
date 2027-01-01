@@ -1,0 +1,77 @@
+schema_version: 1
+id: richardfossland--sundaychess
+name: SundayChess
+description: 'Chess tournaments for school classes: pupils join with a PIN and play while the teacher shows standings.'
+category: game
+keywords: [chess, tournament, school, classroom, teacher, league]
+stack: [typescript, nextjs, supabase, postgresql]
+app_type: web
+features:
+  - text: Set up a league with optional playoff, or a knockout cup
+    evidence: [app/arranger/Wizard.tsx]
+  - text: Pupils join a tournament with a PIN and name
+    evidence: [app/api/join/route.ts]
+  - text: Online games with moves checked on the server
+    evidence: [app/api/move/route.ts]
+  - text: Organiser screen for lobby, standings and bracket
+    evidence: ['app/host/[tournamentId]/BoardClient.tsx']
+  - text: Run over-the-board tournaments with results entered by hand
+    evidence: [lib/physical/reducer.ts]
+  - text: Public read-only page for a published board tournament
+    evidence: ['app/f/[id]/PublicView.tsx']
+  - text: Export board tournaments to files, including TRF16
+    evidence: [lib/export/trf16.ts]
+  - text: Chess lessons and practice against a bot
+    evidence: [app/solo/page.tsx]
+not_included: [Interface languages other than Norwegian, Chat between players, User accounts for players]
+good_for: Norwegian-speaking teachers or clubs running a chess tournament for a group
+not_for: Rated online chess, public matchmaking or long-running ladders
+data_model: [tournaments, players, rounds, games, moves]
+auth: [other, oauth]
+external_services: [Supabase]
+backing_services: []
+ui_languages: [nb]
+size: {files: 499, loc: 62473, tokens: 960557}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: npm run start
+test: npm run test
+port: 3000
+open: /
+env_required: [NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, NEXT_PUBLIC_SUNDAY_AUTH_URL, NEXT_PUBLIC_SUNDAY_AUTH_ANON_KEY]
+config_files: []
+structure:
+  - {path: app/api, role: 'Server routes for tournaments, games and reviews'}
+  - {path: app/arranger, role: Tournament wizard and offline board-tournament screens}
+  - {path: app/host, role: 'Organiser dashboard, lobby, standings and bracket'}
+  - {path: app/play, role: 'Player join, waiting room and game screens'}
+  - {path: lib/server, role: 'Database access, auth, league and playoff logic'}
+  - {path: lib/tournament, role: 'Pairing, scoring, brackets and tiebreaks'}
+  - {path: lib/physical, role: 'Board-tournament state, storage and cloud sync'}
+  - {path: lib/chess, role: 'Move validation, bot, analysis and variants'}
+  - {path: lib/client, role: Shared interface components and hooks}
+  - {path: supabase/migrations, role: Database schema and SQL functions}
+customize:
+  - {what: 'Interface texts, all in Norwegian', where: lib/locale/no.ts}
+  - {what: Colours and styling, where: app/globals.css}
+  - {what: Front page layout and brand name in the heading, where: app/page.tsx}
+  - {what: Default tournament settings and team names, where: app/arranger/Wizard.tsx}
+  - {what: Start positions for game variants, where: lib/chess/variants.ts}
+  - {what: Chess lesson content, where: lib/coach/lessons.ts}
+  - {what: AI review model and prompt, where: lib/server/llm.ts}
+  - {what: 'Supabase keys, organiser emails, URL (copy to .env.local)', where: ".env.example"}
+known_issues: ['Anyone can create tournaments without signing in, limited only by rate']
+source: https://github.com/richardfossland/sundaychess
+commit: "6a83dd77bdabf368b08252648d9492ea49e15da6"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0a589cb4d02ea3436641f591ead9c1fc31d89dd965ff848bcf8aeba3bc158d0b"}
+copyright: Copyright (c) 2026 Richard Fossland
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,77 @@
+schema_version: 1
+id: pursite--serviceflow
+name: ServiceFlow
+description: Multi-business appointment booking for Iranian salons, barbershops and massage studios.
+category: scheduling
+keywords: [booking, appointments, salon, barbershop, spa, reservations]
+stack: [python, django, postgresql, react, redis]
+app_type: web
+features:
+  - text: Email sign-up; phone-code sign-up only in the API
+    evidence: [backend/apps/accounts/services/registration.py, frontend/src/features/auth/availability.ts]
+  - text: Business signup, review and team invites
+    evidence: [backend/apps/tenants/services.py]
+  - text: Provider services, prices, durations
+    evidence: [backend/apps/catalog/offerings.py]
+  - text: Working hours and free time slots
+    evidence: [backend/apps/scheduling/engine.py]
+  - text: Booking holds, cancel and reschedule
+    evidence: [backend/apps/bookings/services.py]
+  - text: Wallet top-ups and booking deposits
+    evidence: [backend/apps/payments/services.py]
+  - text: Support tickets with replies
+    evidence: [backend/apps/tickets/services.py]
+  - text: Reports for customers and businesses
+    evidence: [backend/apps/reports/api.py]
+not_included: [Bank withdrawals, Customer reviews]
+good_for: Iran-focused salon booking marketplace
+not_for: Use outside Iran without rework
+data_model: [User, Tenant, StaffService, Booking, Wallet, PaymentIntent, Ticket]
+auth: [email-password, other]
+external_services: [ZarinPal (live payments), Twilio (live SMS)]
+backing_services: [postgresql, redis]
+ui_languages: [en, fa]
+size: {files: 458, loc: 58775, tokens: 1026615}
+requires: [python 3.14]
+setup: [python -m venv .venv, ".venv/bin/pip install --require-hashes -r requirements.txt", ".venv/bin/python backend/manage.py migrate --noinput"]
+build: null
+run: ".venv/bin/python backend/manage.py runserver 127.0.0.1:8001"
+test: null
+port: 8001
+open: /en/
+env_required: [PIP_USER, SERVICEFLOW_ENV, DEBUG, SECRET_KEY, ALLOWED_HOSTS, DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, CELERY_BROKER_URL]
+config_files: []
+structure:
+  - {path: backend/apps, role: 'Django apps, one per business domain'}
+  - {path: backend/config/settings/base.py, role: Settings and environment validation}
+  - {path: backend/config/urls.py, role: Top-level routes}
+  - {path: backend/apps/bookings, role: 'Holds, appointments and change requests'}
+  - {path: backend/apps/tenants, role: 'Businesses, staff and invitations'}
+  - {path: backend/apps/payments, role: Payment gateways and checkout}
+  - {path: backend/apps/notifications, role: Email and SMS outbox and delivery}
+  - {path: backend/templates, role: Public landing pages}
+  - {path: frontend/src/features, role: React screens by feature}
+  - {path: frontend/src/app/AppRouter.tsx, role: Front-end routes}
+customize:
+  - {what: Landing page layout and content, where: backend/templates/landing.html}
+  - {what: Brand shown in the React app, where: frontend/src/components/ui/Brand.tsx}
+  - {what: React interface texts, where: frontend/src/i18n/locales}
+  - {what: Starter business categories and services, where: backend/apps/catalog/data/starter_catalog.json}
+  - {what: Payment gateway adapters, where: backend/apps/payments/adapters}
+  - {what: SMS and email sending adapters, where: backend/apps/notifications/adapters}
+  - {what: Email subjects and English wallet notice texts, where: backend/apps/notifications/rendering.py}
+  - {what: 'Database, Redis and keys, set in a .env copy', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', React app needs its own Vite server; the run command starts only Django, 'Twilio, the only real SMS sender, excludes Iran', 'Payments are off by default, so bookings cannot be confirmed']
+source: https://github.com/Pursite/ServiceFlow
+commit: "4c5876f46e00e3a865cdead8fe0883be625cee4a"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ca0d21f851171a328203645caae0e124e415a1c512576759265ffadac97dd40d}
+copyright: Copyright (c) 2026 Pursite
+stars: 1
+last_upstream_commit: "2026-12-17"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

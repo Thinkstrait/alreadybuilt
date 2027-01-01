@@ -1,0 +1,79 @@
+schema_version: 1
+id: kdkeyser--ems-server
+name: EMS Server
+description: Steers a home battery, car charger and heat pump using surplus solar power.
+category: home-automation
+keywords: [solar panels, home battery, ev charging, heat pump, energy]
+stack: [kotlin, ktor, react, typescript, sqlite]
+app_type: web
+features:
+  - text: Steers battery, car charger and heat pump on solar surplus
+    evidence: [src/main/kotlin/ems/EnergyManager.kt]
+  - text: OCPP 1.6J server with charger allow-list and ID tags
+    evidence: [src/main/kotlin/ocpp/OcppService.kt]
+  - text: Web page with live energy flow and charging controls
+    evidence: [web/src/pages/HomePage.tsx]
+  - text: Energy history by day to year, using ClickHouse
+    evidence: [src/main/kotlin/history/HistoryApi.kt]
+  - text: User-built chart dashboards
+    evidence: [src/main/kotlin/dashboards/DashboardApi.kt]
+  - text: Device and settings editing by admins
+    evidence: [src/main/kotlin/config/ConfigApi.kt]
+  - text: Accounts with admin and user roles
+    evidence: [src/main/kotlin/users/UserApi.kt]
+  - text: Optional BMW battery level via CarData
+    evidence: [src/main/kotlin/cardata/CarDataService.kt]
+  - text: Android companion app
+    evidence: [android/app/src/main/kotlin/io/konektis/ems/ui/NavHost.kt]
+not_included: [Electricity price tariffs, Solar forecasting, Scheduled charging, Two-factor login]
+good_for: Homes with SMA solar and battery, HomeWizard P1, OCPP charger, Daikin pump
+not_for: Other meter or inverter brands without new drivers
+data_model: [User, ChargePoint, IdTag, Transaction, Dashboard]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en, nl]
+size: {files: 346, loc: 28900, tokens: 563677}
+requires: [java 25, node 24]
+setup: []
+build: "./gradlew --no-daemon shadowJar testClasses"
+run: java -jar build/libs/ems-server-all.jar
+test: null
+port: 8080
+open: /
+env_required: [EMS_CONFIG]
+config_files:
+  - {path: config.local.yaml, purpose: Server configuration with placeholder device addresses and a test admin account.}
+structure:
+  - {path: src/main/kotlin/Application.kt, role: 'Startup, control loop and server wiring'}
+  - {path: src/main/kotlin/ems, role: Energy control logic and strategies}
+  - {path: src/main/kotlin/devices, role: 'Meter, inverter, battery, charger and heat pump drivers'}
+  - {path: src/main/kotlin/ocpp, role: OCPP server for car chargers}
+  - {path: src/main/kotlin/config, role: 'Configuration model, storage and API'}
+  - {path: src/main/kotlin/users, role: 'Accounts, sessions and roles'}
+  - {path: src/main/kotlin/history, role: ClickHouse writing and history queries}
+  - {path: src/main/kotlin/dashboards, role: User-built dashboards backend}
+  - {path: web/src, role: React web app}
+  - {path: android/app/src/main, role: Android companion app}
+  - {path: deploy, role: 'Container build, ClickHouse and Grafana files'}
+customize:
+  - {what: 'Device addresses, first login; copy to config.yaml', where: deploy/config.yaml.template}
+  - {what: Solar surplus rules and mains voltage, where: src/main/kotlin/ems/SurplusPriorityStrategy.kt}
+  - {what: Device drivers for other hardware, where: src/main/kotlin/devices}
+  - {what: Web app texts and translations, where: web/src/i18n.ts}
+  - {what: What each role may do, where: src/main/kotlin/users/Permission.kt}
+  - {what: Android app colors, where: android/app/src/main/kotlin/io/konektis/ems/ui/theme/Color.kt}
+known_issues: [/status-ws shows live readings without sign-in, Assumes single-phase 230 V, 'Web config editing needs configSource: database', docker-compose.yml requires a Cloudflare TUNNEL_TOKEN]
+source: https://github.com/kdkeyser/ems-server
+commit: e9b8f2502f2b2d26412e935c08113ab44e2713c4
+main_language: kotlin
+license: BSD-3-Clause
+license_files:
+  - {path: LICENSE, sha256: "53e4ce676100ffff56bf35581e6221bd2d82d720ddb04a5033543b65e6545b4a"}
+copyright: Copyright (c) 2025, Koen De Keyser
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

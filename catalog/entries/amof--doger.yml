@@ -1,0 +1,77 @@
+schema_version: 1
+id: amof--doger
+name: Doger
+description: Self-hosted web app where hikers track their gear, its weight, pack lists and treks.
+category: travel-planning
+keywords: [hiking, backpacking, camping, pack list, gear weight, equipment]
+stack: [python, django, sqlite]
+app_type: web
+features:
+  - text: Gear with weight, price, photo and labels
+    evidence: [gear/models.py, gear/views/items.py]
+  - text: Fill gear details from a product page
+    evidence: [gear/autofill.py]
+  - text: Pack lists with base, worn and consumable weight
+    evidence: [packing/views/lists.py]
+  - text: Treks with packing checklist and gear usage
+    evidence: [packing/views/treks.py, packing/usage.py]
+  - text: Pack list statistics and lighter swaps
+    evidence: [packing/statistics.py]
+  - text: LighterPack import and CSV export
+    evidence: [packing/lighterpack.py]
+  - text: Read-only share links
+    evidence: [packing/views/share.py]
+  - text: Invitations and user management
+    evidence: [accounts/views/users.py]
+  - text: Per-user data export and import
+    evidence: [accounts/archive.py]
+not_included: [Email sending, REST API, GPS tracks or maps, Gear jointly owned by several users, Two-factor sign-in]
+good_for: Hikers who want a private record of their gear and pack weights.
+not_for: Business stock control or shared team inventory.
+data_model: [User, GearItem, Category, Label, PackList, PackListEntry, Trek, TrekEntry]
+auth: [email-password, sso]
+external_services: []
+backing_services: []
+ui_languages: [en, de, es, fr, it, nl, pt]
+size: {files: 265, loc: 16505, tokens: 371479}
+requires: [python 3.15, apt gettext]
+setup: [pip install uv, python -m uv sync --locked, mkdir -p data, DOGER_DATA_DIR=data .venv/bin/python manage.py migrate]
+build: ".venv/bin/python manage.py collectstatic --noinput"
+run: ".venv/bin/gunicorn doger.wsgi --bind 0.0.0.0:8000 --no-control-socket"
+test: null
+port: 8000
+open: /
+env_required: [DOGER_SECRET_KEY, DOGER_BASE_URL, DOGER_DATA_DIR]
+config_files: []
+structure:
+  - {path: gear, role: 'Gear items, categories, labels, photos, autofill'}
+  - {path: packing, role: 'Pack lists, treks, statistics, sharing, LighterPack'}
+  - {path: accounts, role: 'Users, sign-in, profile, data archive'}
+  - {path: instance, role: 'First-run setup, instance settings, backup'}
+  - {path: doger, role: 'Settings, units, URL fetcher, middleware'}
+  - {path: templates, role: Base layouts and shared partials}
+  - {path: static/doger, role: 'Stylesheet, script and logo files'}
+  - {path: locale, role: Translation catalogues}
+customize:
+  - {what: Colors and styling, where: static/doger/doger.css}
+  - {what: Logo shown in pages, where: templates/_logo.html}
+  - {what: Default gear categories, where: gear/models.py}
+  - {what: 'Password rules, languages, photo size limit', where: doger/settings.py}
+  - {what: 'Secret key, address and authentik (copy to .env)', where: ".env.example"}
+  - {what: 'Hourly registration limit, default photo storage', where: instance/models.py}
+  - {what: Weight units and their formatting, where: doger/units.py}
+known_issues: [First-run setup needs a code from the server logs or manage.py setup_code., docker compose pull fetches the upstream image; use bin/build for changed code., Port 8000 must only be reachable through a reverse proxy.]
+source: https://github.com/amof/Doger
+commit: f5f73a52aa397269b73b6a4c418e42e1a035ac6b
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+  - {path: NOTICE, sha256: e8c4efa6a9dbc08082b88bf6faf4b69ce5eec703f649248b59e935ac0ab8182a}
+copyright: Copyright 2026 Julien Delvaux
+stars: 1
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

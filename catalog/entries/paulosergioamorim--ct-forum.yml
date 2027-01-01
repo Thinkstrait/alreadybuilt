@@ -1,0 +1,73 @@
+schema_version: 1
+id: paulosergioamorim--ct-forum
+name: CT Forum
+description: University forum where students post by category, comment in threads and vote.
+category: forum
+keywords: [forum, university, college, students, discussion board, community]
+stack: [kotlin, spring-boot, react, postgresql, keycloak]
+app_type: web
+features:
+  - text: Markdown posts in categories, with file attachments
+    evidence: [packages/web/src/pages/NewPostPage.tsx]
+  - text: Threaded comments and up/down votes
+    evidence: [packages/web/src/pages/PostPage.tsx]
+  - text: Feed by category, sorted new, top or hot
+    evidence: [packages/web/src/pages/Feed.tsx]
+  - text: Post search
+    evidence: [packages/web/src/pages/SearchPage.tsx]
+  - text: Reports and a moderation queue
+    evidence: [packages/web/src/pages/ModerationPage.tsx]
+  - text: In-app reply and mention notices
+    evidence: [packages/web/src/pages/NotificationsPage.tsx]
+  - text: Admin screens for categories and courses
+    evidence: [packages/web/src/features/admin/CategoriesScreen.tsx]
+  - text: Data export and account deletion
+    evidence: [packages/web/src/pages/Profile.tsx]
+not_included: [Private messages, Saved posts, Following users or topics, Live push updates]
+good_for: Campuses that can run Keycloak, PostgreSQL 18, SMTP and S3 storage
+not_for: Users who need a non-Portuguese interface
+data_model: [post, comment, category, course, user_profile, attachment, report, notification]
+auth: [sso]
+external_services: []
+backing_services: [postgresql, smtp]
+ui_languages: [pt-BR]
+size: {files: 642, loc: 58730, tokens: 973093}
+requires: [java 26, apt postgresql-client]
+setup: [PGPASSWORD=app psql -h localhost -U app -d app -v ON_ERROR_STOP=1 -f uuidv7.sql]
+build: cd packages/api && ./gradlew --no-daemon bootJar
+run: java -jar packages/api/build/libs/forum-api-0.0.1-SNAPSHOT.jar
+test: null
+port: 8080
+open: /health
+env_required: [DB_URL, DB_USERNAME, DB_PASSWORD, SPRING_FLYWAY_BASELINE_ON_MIGRATE, SPRING_FLYWAY_BASELINE_VERSION]
+config_files:
+  - {path: uuidv7.sql, purpose: 'Adds uuidv7(), used by the migrations, on PostgreSQL older than 18.'}
+structure:
+  - {path: packages/api/src/main/kotlin/br/edu/ctforum, role: 'API code, split into feature slices'}
+  - {path: packages/api/src/main/resources/db/migration, role: Database schema migrations}
+  - {path: packages/web/src/pages, role: Screens}
+  - {path: packages/web/src/features, role: Interface logic by feature}
+  - {path: packages/web/src/router.tsx, role: Routes}
+  - {path: packages/infra, role: 'Compose stack, Keycloak realm and theme, storage setup'}
+customize:
+  - {what: Brand shown in the header, where: packages/web/src/layouts/Brand.tsx}
+  - {what: Colors and global styles, where: packages/web/src/index.css}
+  - {what: Navigation menu, where: packages/web/src/layouts/AppShell.tsx}
+  - {what: Roles that open moderation and admin screens, where: packages/web/src/features/auth/access.ts}
+  - {what: Login page style, where: packages/infra/keycloak/theme/forum/login/resources/css/forum.css}
+  - {what: 'Development users, roles and login clients', where: packages/infra/keycloak/forum-realm.json}
+  - {what: API database and server settings, where: packages/api/src/main/resources/application.yaml}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', 'Migrations need uuidv7(), built into PostgreSQL 18', 'Dev realm seeds student, moderator, admin with password = login']
+source: https://github.com/paulosergioamorim/ct-forum
+commit: "66000e8b5b7e8fd0dd0da5c1ffee5456ad5b2e5e"
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9f2548c3137f1a274779860ada44ec5b8704436ca35ce216ef78679557e245fe"}
+copyright: Copyright (c) 2026 Paulo Sérgio
+stars: 0
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

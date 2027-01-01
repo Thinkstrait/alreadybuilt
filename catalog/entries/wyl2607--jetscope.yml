@@ -1,0 +1,78 @@
+schema_version: 1
+id: wyl2607--jetscope
+name: JetScope
+description: Dashboard on when cleaner fuel and energy beat fossil options on cost in Europe.
+category: analytics-dashboard
+keywords: [aviation, airline, jet fuel, fuel prices, carbon price, energy transition]
+stack: [typescript, nextjs, python, fastapi, sqlite]
+app_type: web
+features:
+  - text: Jet fuel, Brent and carbon price tracking
+    evidence: [apps/api/app/services/market.py]
+  - text: SAF vs fossil jet tipping point
+    evidence: [apps/web/components/tipping-point-workbench.tsx]
+  - text: Heuristic airline decision matrix
+    evidence: [apps/web/components/airline-decision-matrix.tsx]
+  - text: Grid and heat pump cost parity
+    evidence: [apps/web/app/grid/page.tsx, apps/web/app/heat/page.tsx]
+  - text: EU reserve stress level from stored stock-days data
+    evidence: [apps/api/app/services/reserves.py]
+  - text: Saved scenarios
+    evidence: [apps/web/components/scenario-registry.tsx]
+  - text: Data sources page
+    evidence: [apps/web/components/sources-page.tsx]
+  - text: AI news signals, off by default
+    evidence: [apps/web/components/research-page.tsx]
+  - text: Page on jet fuel prices in Germany
+    evidence: [apps/web/components/germany-jet-fuel-page.tsx]
+not_included: [User accounts, Email or push price alerts, CSV or PDF export, Fuel ordering or trading]
+good_for: Fuel and energy analysts exploring when SAF pays off against jet fuel
+not_for: Investment-grade advice or buying fuel
+data_model: [Scenario, MarketSnapshot, ReservesCoverage, TippingEvent, ESGSignal, Workspace]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [zh, de, en]
+size: {files: 519, loc: 67327, tokens: 1044999}
+requires: [python 3.13, node 22]
+setup: [npm ci, python -m venv apps/api/.venv, apps/api/.venv/bin/pip install -r apps/api/requirements.txt, mkdir -p apps/api/data]
+build: null
+run: npm run dev
+test: null
+port: 3000
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: apps/web/app, role: Pages and API proxy routes}
+  - {path: apps/web/components, role: 'Page views, charts and workbenches'}
+  - {path: apps/web/lib, role: Data read models and navigation}
+  - {path: apps/web/src/locales, role: Interface texts in three languages}
+  - {path: apps/api/app/main.py, role: API startup and background refresh loop}
+  - {path: apps/api/app/api/router.py, role: API route registry}
+  - {path: apps/api/app/services, role: 'Market data, analysis and research logic'}
+  - {path: apps/api/app/models/tables.py, role: Database tables}
+  - {path: apps/api/migrations, role: Alembic database migrations}
+customize:
+  - {what: Part of the interface texts; others are in components, where: apps/web/src/locales}
+  - {what: Menu labels; allowedIds picks the entries shown, where: apps/web/lib/navigation.ts}
+  - {what: Default site metadata; pages can override it, where: apps/web/app/layout.tsx}
+  - {what: Color tokens in the @theme block, where: apps/web/app/globals.css}
+  - {what: SAF pathway cost assumptions, where: apps/api/app/services/analysis/pathway_costs.py}
+  - {what: 'DEFAULT_POLICY_TARGETS: SAF share targets by year', where: apps/api/app/services/bootstrap.py}
+  - {what: Market data sources, where: apps/api/app/services/market.py}
+  - {what: Database URL and admin token; copy to apps/api/.env, where: ".env.example"}
+known_issues: [Grid and heat pages have Chinese routes only, 'Top menu omits scenarios, research, grid, heat and admin', Author's domain is hardcoded in layout and sitemap, Live market data needs internet access]
+source: https://github.com/wyl2607/jetscope
+commit: "3b3c56a39902ca0d1c0082d74f77cda3b9391379"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "46b748beea7298b72ad9eee7eb88b3f3b9667f2800ea62dc006373443d88c233"}
+copyright: Copyright (c) 2026 JetScope Contributors
+stars: 0
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

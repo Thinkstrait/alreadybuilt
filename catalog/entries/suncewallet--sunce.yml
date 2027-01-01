@@ -1,0 +1,79 @@
+schema_version: 1
+id: suncewallet--sunce
+name: Sunce Wallet
+description: Wallet for Stellar users to send payments, trade assets and use multisignature accounts.
+category: personal-finance
+keywords: [wallet, crypto, stellar, payments, xlm, exchange, multisig]
+stack: [typescript, react, vite, electron, cordova]
+app_type: web
+features:
+  - text: Create or import accounts, mainnet or testnet
+    evidence: [src/AccountCreation/hooks/useAccountCreation.ts]
+  - text: Password-encrypted keys stored on device
+    evidence: [src/Platform/ipc/web.ts]
+  - text: Send payments and receive by address or QR code
+    evidence: [src/Payment/components/PaymentForm.tsx, src/Payment/components/ReceivePaymentDialog.tsx]
+  - text: Trade and swap assets on the Stellar exchange
+    evidence: [src/Trading/components/SwapForm.tsx]
+  - text: Add and remove asset trustlines
+    evidence: [src/Assets/components/AddAssetDialog.tsx]
+  - text: Edit signers and thresholds for multisig
+    evidence: [src/ManageSigners/components/ManageSignersDialog.tsx]
+  - text: Co-sign requests via a multisig service
+    evidence: [src/App/contexts/signatureDelegation.tsx]
+  - text: Connect to apps through WalletConnect
+    evidence: [src/App/contexts/walletConnect.tsx]
+  - text: Review and sign pasted transaction XDR
+    evidence: [src/Account/components/SignTransactionDialog.tsx]
+not_included: [Other blockchains, Recovery phrase backup, Hardware wallet support]
+good_for: A Stellar wallet to rebrand or extend
+not_for: Wallets for other blockchains
+data_model: [PublicKeyData, PrivateKeyData, SettingsData]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, de, es, it, ru, sr-Cyrl, sr-Latn]
+size: {files: 478, loc: 48362, tokens: 713920}
+requires: [node 22]
+setup: [npm install --no-package-lock --ignore-scripts]
+build: null
+run: npm run dev:web
+test: npm run test:unit
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/App, role: 'Startup, routes, shared state and theme'}
+  - {path: src/Account, role: Account screens and transaction history}
+  - {path: src/Payment, role: Sending and receiving payments}
+  - {path: src/Trading, role: Trade and swap forms}
+  - {path: src/ManageSigners, role: Multisignature signer editor}
+  - {path: src/Platform, role: 'Web, desktop and phone adapters, including key store'}
+  - {path: src/Workers, role: Network worker for Stellar server requests}
+  - {path: electron/src, role: Desktop shell and key storage}
+  - {path: cordova, role: Android and iOS wrapper}
+  - {path: i18n/locales, role: Interface translations}
+  - {path: e2e, role: Playwright tests with a fake Stellar server}
+customize:
+  - {what: Colors and component styling, where: src/App/theme.ts}
+  - {what: Interface texts, where: i18n/locales}
+  - {what: Installable web app manifest, where: pwa-manifest.ts}
+  - {what: Default Stellar Horizon servers, where: src/Generic/lib/horizon-servers.ts}
+  - {what: Built-in test accounts and web default settings, where: src/Platform/ipc/web.ts}
+  - {what: Multisig service default (or VITE_MULTISIG_SERVICE), where: src/App/contexts/settings.tsx}
+  - {what: Third-party co-signing services, where: src/Generic/lib/third-party-security.ts}
+known_issues: [Web build preloads 3 testnet test accounts, WalletConnect needs VITE_WALLETCONNECT_PROJECT_ID, Deposit and withdraw are hidden from the account menu]
+source: https://github.com/SunceWallet/sunce
+commit: dd3289181aaf73dc9e3dacce40b5c4f2587bc880
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "77a7f622e84ecbf37fe328d41e356c905d877e527715f6b36fb638aeadabdff3"}
+copyright: Copyright (c) 2019 SatoshiPay Ltd
+stars: 14
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

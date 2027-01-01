@@ -1,0 +1,73 @@
+schema_version: 1
+id: nocoo--surety
+name: Surety
+description: Tracks a household's insurance policies, coverage, premium payments and medical visits.
+category: personal-finance
+keywords: [insurance, policy tracker, family, premium, coverage, renewal, medical]
+stack: [typescript, react, hono, cloudflare-workers, drizzle]
+app_type: web
+features:
+  - text: Policy records for people or assets, with lapse and surrender status
+    evidence: [apps/worker/src/routes/policies.ts]
+  - text: Coverage lookup by member or asset
+    evidence: [apps/worker/src/routes/coverage-lookup.ts]
+  - text: Payment records and schedule generation
+    evidence: [packages/db/src/lib/generate-payments.ts]
+  - text: Dashboard and renewal calendar
+    evidence: [packages/api/src/dashboard.ts, packages/api/src/renewal-calendar.ts]
+  - text: Medical visits with hospitals and doctors
+    evidence: [apps/worker/src/routes/medical-visits.ts]
+  - text: JSON export and Backy backup push
+    evidence: [apps/worker/src/routes/backup.ts, apps/worker/src/routes/settings.ts]
+  - text: CLI with browser login and API tokens
+    evidence: [apps/cli/src/index.ts]
+not_included: [Automatic renewal reminders, Separate data per user or family, Editing beneficiaries]
+good_for: A Chinese-speaking household with a Cloudflare account
+not_for: Insurance agents or several families sharing one install
+data_model: [members, policies, insurers, assets, payments, coverageItems, medicalVisits]
+auth: [sso, api-key]
+external_services: [Cloudflare]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 251, loc: 34744, tokens: 434327}
+requires: [bun 1.5.0, node 22]
+setup: [bun install --frozen-lockfile]
+build: bun run build
+run: bun run dev:built
+test: bun run test
+port: 7012
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: apps/web/src/app, role: React pages}
+  - {path: apps/web/src/components, role: Shared and policy detail UI components}
+  - {path: apps/worker/src/routes, role: Hono API routes}
+  - {path: apps/worker/src/middleware, role: 'Access, token, origin and database middleware'}
+  - {path: packages/api/src, role: 'Dashboard, coverage and renewal calculations'}
+  - {path: packages/db/src, role: 'Schema, repositories and backup'}
+  - {path: apps/worker/migrations, role: D1 SQL migrations}
+  - {path: apps/cli/src, role: Command-line client}
+  - {path: apps/web/local, role: Local development launcher and checks}
+customize:
+  - {what: 'Domains, D1 database ID and R2 bucket', where: apps/worker/cloudflare.config.ts}
+  - {what: Hard-coded API host that skips Cloudflare Access, where: apps/worker/src/middleware/access-auth.ts}
+  - {what: Database tables (also needs a migration), where: packages/db/src/schema.ts}
+  - {what: Sidebar menu labels, where: apps/web/src/lib/navigation.ts}
+  - {what: Policy category settings, where: packages/api/src/lib/category-config.ts}
+  - {what: 'Attachment types, size and count limits', where: packages/api/src/lib/attachment-validation.ts}
+  - {what: Page title and meta tags, where: apps/web/index.html}
+known_issues: [GET /api/settings returns the Backy API key unmasked., Production config omits CF_ACCESS_TEAM_DOMAIN and CF_ACCESS_AUD; set them on the Worker.]
+source: https://github.com/nocoo/surety
+commit: "55baf7723922077b2db2f1aeee7a42d120a84559"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4bd1de59e976f86422fbc5e08e3377823d6445db6854e20b737b777d0b7b2cb9"}
+copyright: Copyright (c) 2026 Zheng Li
+stars: 4
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

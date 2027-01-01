@@ -1,0 +1,76 @@
+schema_version: 1
+id: tietokilta--rekisteri
+name: rekisteri
+description: Membership registry where members pay fees and a board manages members and meetings.
+category: crm
+keywords: [membership, club, association, guild, society, dues, member list, attendance]
+stack: [typescript, sveltekit, postgresql, drizzle, stripe]
+app_type: web
+features:
+  - text: Sign-in by emailed code or passkey
+    evidence: [src/lib/server/auth/email.ts, src/lib/server/auth/passkey.ts]
+  - text: Membership purchase through Stripe
+    evidence: [src/lib/server/payment/session.ts]
+  - text: Automatic approval of eligible renewals
+    evidence: [src/lib/server/payment/auto-approval.ts]
+  - text: CSV member import
+    evidence: [src/lib/server/member-import.ts]
+  - text: CSV and mailing list export
+    evidence: [src/lib/utils/export.ts]
+  - text: Meeting attendance with QR scanning
+    evidence: [src/lib/server/attendance/meeting.ts]
+  - text: OpenID Connect provider, off by default
+    evidence: [src/lib/server/oidc/provider.ts]
+  - text: Editable branding and organization details
+    evidence: [src/lib/server/customization/utils.ts]
+not_included: [Recurring card billing, Invoices or bank transfer, Refunds, Newsletters or bulk email, Renewal reminder emails, Password login]
+good_for: Student guilds and associations with fees and board-approved members
+not_for: Sales CRM, or clubs collecting fees without Stripe
+data_model: [user, member, membership, membershipType, userGroup, meeting, meetingAttendee, oidcClient]
+auth: [other]
+external_services: [Stripe]
+backing_services: [postgresql, smtp]
+ui_languages: [fi, en]
+size: {files: 582, loc: 50974, tokens: 803988}
+requires: [node 26]
+setup: [cp .env.example .env, npm install --prefix "$HOME/pnpm" --ignore-scripts pnpm@12.9.0, '"$HOME/pnpm/node_modules/.bin/pnpm" install --frozen-lockfile --ignore-scripts', node_modules/.bin/svelte-kit sync, node_modules/.bin/typesafe-i18n --no-watch, node_modules/.bin/drizzle-kit migrate, node_modules/.bin/tsx --env-file=.env src/lib/server/db/seed.ts]
+build: null
+run: node_modules/.bin/vite dev --host --port 5173
+test: null
+port: 5173
+open: /
+env_required: [DATABASE_URL, SMTP_HOST, SMTP_PORT, NODE_USE_ENV_PROXY]
+config_files: []
+structure:
+  - {path: 'src/routes/[locale=locale]/(app)', role: Signed-in member and admin pages}
+  - {path: 'src/routes/[locale=locale]/(public)', role: Pages open without sign-in}
+  - {path: src/routes/api, role: 'Health, image and Stripe webhook endpoints'}
+  - {path: src/lib/server, role: 'Auth, payments, groups, meetings and OIDC logic'}
+  - {path: src/lib/api, role: Remote functions called by the pages}
+  - {path: src/lib/components, role: Svelte interface components}
+  - {path: src/lib/server/db, role: 'Database schema, seed data and cleanup'}
+  - {path: src/hooks.server.ts, role: 'Sessions, locale, admin guard and cron jobs'}
+  - {path: drizzle, role: Database migrations}
+customize:
+  - {what: 'Stripe, SMTP, database, passkey domain (copy to .env)', where: ".env.example"}
+  - {what: Interface texts in Finnish and English, where: src/lib/i18n}
+  - {what: Hard-coded mailing list addresses, where: src/lib/shared/mailing-lists.ts}
+  - {what: Email templates, where: src/lib/server/emails}
+  - {what: Renewal auto-approval rules, where: src/lib/server/payment/auto-approval.ts}
+  - {what: Data retention periods, where: src/lib/server/db/cleanup.ts}
+  - {what: Global styles and theme, where: src/app.css}
+  - {what: 'Seeded membership types, periods and Stripe price IDs', where: src/lib/server/db/seed.ts}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', One dependency has a critical vulnerability]
+source: https://github.com/Tietokilta/rekisteri
+commit: aa7bd1bad39aadf0f52d7d6a405832b076cedbeb
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e69c0dabcb8e805c9855b8d6ec885ef35cd0c227dada9255d9a341b71a4b84e1}
+copyright: Copyright (c) 2026 Tietokilta ry
+stars: 3
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

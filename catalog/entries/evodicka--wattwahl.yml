@@ -1,0 +1,76 @@
+schema_version: 1
+id: evodicka--wattwahl
+name: Wattwahl
+description: Compares electric car buy and lease offers by range and total cost, for households with a petrol car.
+category: personal-finance
+keywords: [electric car, ev, car buying, leasing, running costs, commute]
+stack: [typescript, react, redux, vite]
+app_type: web
+features:
+  - text: Records the petrol car, two workplaces and extra mileage
+    evidence: [src/ui/areas/FahrprofilPage.tsx]
+  - text: Car candidates with purchase price and lease tiers
+    evidence: [src/ui/areas/kandidaten/CandidateForm.tsx]
+  - text: Checks commute range month by month
+    evidence: [src/core/calc/suitability.ts]
+  - text: Splits trips between both cars to lower cost
+    evidence: [src/core/optimizer/optimize.ts]
+  - text: Compares total cost in three price cases, plus a price slider
+    evidence: [src/core/compute.ts, src/ui/areas/ergebnis/PriceSlider.tsx]
+  - text: Shows the calculation steps for an offer
+    evidence: [src/ui/areas/ergebnis/TraceSection.tsx]
+  - text: Saves and compares several scenarios
+    evidence: [src/ui/areas/szenarien/ScenarioComparison.tsx]
+  - text: JSON export and import
+    evidence: [src/storage/exportImport.ts]
+  - text: Installable offline web app
+    evidence: [vite.config.ts]
+not_included: ['Insurance, vehicle tax and subsidies in costs', Loan or interest calculation, Car model database or online price lookup, User accounts or cloud sync]
+good_for: German speakers with two workplaces adding an electric car to a petrol car
+not_for: One workplace, no petrol car to keep, or business fleets
+data_model: [Scenario, IceVehicle, Workplace, Candidate, LeaseTier, Parameters]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [de]
+size: {files: 270, loc: 35939, tokens: 474780}
+requires: [node 26]
+setup: [npm ci]
+build: npm run build
+run: npm run dev -- --host 0.0.0.0 --port 5173
+test: npm test
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/domain, role: 'Schemas, defaults, migrations and validation'}
+  - {path: src/core, role: 'Cost, range and battery formulas and the optimizer'}
+  - {path: src/worker, role: Web Worker that runs the core}
+  - {path: src/state, role: 'Redux store, autosave and thunks'}
+  - {path: src/storage, role: 'IndexedDB repository, export and import'}
+  - {path: src/ui, role: 'React pages, components, charts and theme'}
+  - {path: src/i18n, role: German texts and number formatting}
+  - {path: e2e, role: Playwright end-to-end tests}
+  - {path: docs, role: Specification and architecture in German; developer guide in English}
+customize:
+  - {what: Interface texts, where: src/i18n/de.json}
+  - {what: Default assumptions for new scenarios, where: src/domain/defaults.ts}
+  - {what: Cost formulas, where: src/core/calc/costs.ts}
+  - {what: Stored fields; changes also need a migration, where: src/domain/schema.ts}
+  - {what: Colors and theme, where: src/ui/theme.css}
+  - {what: 'Installed app name, manifest colors and base path', where: vite.config.ts}
+known_issues: ['Base path is fixed to /, for hosting at a domain root']
+source: https://github.com/evodicka/wattwahl
+commit: "1fea27ad4a1ca833e1c3f592ce4d900d31e50dd5"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "371a727e7fa195e7fe722c3ee993a0a45edab002ac067b9104c33365f595aad0"}
+copyright: Copyright (c) 2026 Eduard Vodicka
+stars: 0
+last_upstream_commit: "2026-11-17"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

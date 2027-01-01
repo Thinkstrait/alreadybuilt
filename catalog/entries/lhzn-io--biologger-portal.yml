@@ -1,0 +1,70 @@
+schema_version: 1
+id: lhzn-io--biologger-portal
+name: Biologger Portal
+description: Catalogs marine animal tag deployments and shows their tracks in 3D for researchers.
+category: analytics-dashboard
+keywords: [animal tracking, marine biology, telemetry, tag data, ocean]
+stack: [typescript, react, python, fastapi, sqlite]
+app_type: web
+features:
+  - text: Tag deployment catalog with metadata and file grid
+    evidence: [server/src/biologger_portal/routes/catalog.py]
+  - text: "3D track playback over seafloor terrain"
+    evidence: [web/src/viewer/Scene3D.tsx]
+  - text: Checks tag files for sample rates, gaps and units
+    evidence: [server/src/biologger_portal/validation/checks.py]
+  - text: Queues simulation runs for runner programs
+    evidence: [server/src/biologger_portal/sim_jobs.py]
+  - text: Writes a static read-only viewer snapshot
+    evidence: [server/src/biologger_portal/publish.py]
+  - text: Copies view images and a prompt for an AI assistant
+    evidence: [web/src/collect/collect.tsx]
+not_included: [Deleting deployments or files, Password accounts, Built-in AI chatbot]
+good_for: Marine research labs reviewing archival animal tag data
+not_for: Live GPS tracking or general asset tracking
+data_model: [deployment, file, validation_run, track, sim_job, site_visit]
+auth: [sso, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 200, loc: 27667, tokens: 491394}
+requires: [python 3.12, node 24]
+setup: [mkdir -p datasets, pip install --user uv, cd server && python -m uv sync --frozen, cd web && npm ci]
+build: cd web && npm run build
+run: cd server && .venv/bin/biologger-portal serve --host 0.0.0.0 --port 8797
+test: cd server && .venv/bin/pytest
+port: 8797
+open: /
+env_required: [PORTAL_DATASETS_ROOT, PORTAL_WEB_DIST, PORTAL_SIM_PROFILES_DIR]
+config_files: []
+structure:
+  - {path: server/src/biologger_portal, role: 'FastAPI API, catalog logic and command line'}
+  - {path: server/src/biologger_portal/migrations, role: SQLite schema}
+  - {path: web/src/routes, role: Web pages}
+  - {path: web/src/viewer, role: "3D scene, charts and track logic"}
+  - {path: runner/src/biologger_portal_runner, role: Simulation job runner}
+  - {path: deploy/cloudflare, role: Published viewer Worker and publish script}
+  - {path: deploy/compose.yaml, role: Hub container setup}
+customize:
+  - {what: Header title text and navigation links, where: web/src/App.tsx}
+  - {what: Colors and theme, where: web/src/index.css}
+  - {what: Deployment metadata fields, where: server/src/biologger_portal/metadata.py}
+  - {what: Data validation checks, where: server/src/biologger_portal/validation/checks.py}
+  - {what: Simulation run profiles, where: configs/sim-profiles}
+  - {what: AI assistant prompt text, where: configs/prompts/portal_prompt.txt}
+  - {what: 'Editors and tokens, set in a copy of this file', where: deploy/portal.env.example}
+  - {what: 'Published domain, database and Access IDs', where: deploy/cloudflare/wrangler.toml}
+known_issues: ["3D tracks need biologger-sim bundles; seafloor needs a topobathykit server", 'Cloudflare is needed for Access sign-in, the tunnel and the published viewer', Editing without Cloudflare Access needs PORTAL_DEV_USER, Legend.tsx is CC-BY-4.0; vendored vantagekit is MIT]
+source: https://github.com/lhzn-io/biologger-portal
+commit: d4f471e8aae8e246687afd24d706af902e9aedc5
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "6edb371218da87c7c1a4a10483c2bb80b40a984aca32e813be2d9b5a11b1eb21"}
+copyright: null
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

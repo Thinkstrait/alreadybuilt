@@ -1,0 +1,74 @@
+schema_version: 1
+id: mason-cao--freshtrack
+name: FreshTrack
+description: Pantry tracker for households that flags expiring food and suggests recipes.
+category: inventory
+keywords: [pantry, fridge, food waste, expiry dates, groceries]
+stack: [typescript, nextjs, postgresql]
+app_type: web
+features:
+  - text: Pantry list with search, filter and sort
+    evidence: [src/app/(protected)/pantry/pantry-view.tsx]
+  - text: Barcode scanning and product lookup
+    evidence: [src/components/pantry/barcode-scanner.tsx, 'src/app/api/products/[barcode]/route.ts']
+  - text: Mark items used or wasted, with undo
+    evidence: [src/db/items.ts]
+  - text: Recipes ranked by expiring ingredients
+    evidence: [src/db/recipes.ts]
+  - text: Daily email about expiring items
+    evidence: [src/db/reminders.ts]
+  - text: Monthly used, wasted and savings stats
+    evidence: [src/db/stats.ts]
+  - text: Public food storage guides
+    evidence: [src/lib/foods.ts]
+  - text: Admin traffic and sign-up analytics
+    evidence: [src/db/admin-analytics.ts]
+not_included: [Shared household pantries, Push notifications, Offline mode, Shopping lists, Adding your own recipes]
+good_for: Households that want to waste less food
+not_for: Shop or warehouse stock control
+data_model: [users, items, categories, recipes, recipeIngredients, wasteLog, analyticsEvents]
+auth: [oauth]
+external_services: [Google OAuth]
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 303, loc: 21032, tokens: 320346}
+requires: [node 22]
+setup: [npm ci, 'npm run db:migrate', 'npm run db:seed:categories', 'npm run db:seed:recipes']
+build: null
+run: npm run dev
+test: npm run test
+port: 3000
+open: /
+env_required: [DATABASE_URL, AUTH_SECRET, AUTH_URL, NEXT_PUBLIC_SITE_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET]
+config_files: []
+structure:
+  - {path: src/app, role: Pages and API routes}
+  - {path: src/components, role: Interface components}
+  - {path: src/db, role: 'Schema, queries and seed scripts'}
+  - {path: src/lib, role: 'Matching, validation, email and barcode logic'}
+  - {path: drizzle, role: SQL migrations}
+  - {path: src/proxy.ts, role: Sign-in gate and security headers}
+  - {path: src/instrumentation.ts, role: Starts the reminder scheduler}
+customize:
+  - {what: Colors and styles, where: src/app/globals.css}
+  - {what: Landing page text and sections, where: src/components/landing}
+  - {what: Sign-in providers, where: src/auth.config.ts}
+  - {what: Database tables, where: src/db/schema.ts}
+  - {what: Reminder email wording, where: src/lib/reminder-email.ts}
+  - {what: Food storage guide content, where: src/lib/foods.ts}
+  - {what: 'Recipe catalog import (db:import:recipes)', where: src/db/import-mealdb.ts}
+  - {what: 'Admin emails, set in a copy of this file', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Sentry address is hardcoded in src/lib/sentry.ts; production errors go to the author's project, Barcode lookup needs internet; the fallback is a limited trial API]
+source: https://github.com/mason-cao/freshtrack
+commit: "30e3803075884a6324aa030b2333806d67cc27e8"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6a1f78bcea769bd43791d3877d076754334f985959431558962bfe4dfc1d1807"}
+copyright: Copyright (c) 2026 Mason Cao
+stars: 2
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

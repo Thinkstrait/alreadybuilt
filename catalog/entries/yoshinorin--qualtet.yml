@@ -1,0 +1,69 @@
+schema_version: 1
+id: yoshinorin--qualtet
+name: Qualtet
+description: REST API backend for a blog, serving posts and pages to a separately built website.
+category: blog-cms
+keywords: [blog, headless cms, articles, publishing, website backend, content api]
+stack: [scala, http4s, mariadb, doobie, flyway]
+app_type: api
+features:
+  - text: Create, update and delete posts and pages over REST
+    evidence: [src/main/scala/net/yoshinorin/qualtet/http/routes/v1/ContentRoute.scala]
+  - text: Author password login that returns a JWT
+    evidence: [src/main/scala/net/yoshinorin/qualtet/auth/AuthService.scala]
+  - text: Tags and series for grouping posts
+    evidence: [src/main/scala/net/yoshinorin/qualtet/domains/series/SeriesService.scala]
+  - text: Full-text search returning text snippets
+    evidence: [src/main/scala/net/yoshinorin/qualtet/domains/search/SearchService.scala]
+  - text: Article lists, archives, feed and sitemap data as JSON
+    evidence: [src/main/scala/net/yoshinorin/qualtet/http/Router.scala]
+  - text: Command-line task to create authors
+    evidence: [src/main/scala/net/yoshinorin/qualtet/tasks/CreateOrUpdateAuthor.scala]
+not_included: [Reader website or admin editor, Markdown to HTML conversion, Image or file uploads, Comments, Draft status, 'RSS, Atom or XML sitemap output', Roles or per-author permissions]
+good_for: A self-hosted blog whose front end is built separately
+not_for: People who want a ready-made website or editor
+data_model: [Content, Author, ContentType, Tag, Series, Robots, ExternalResource, Version]
+auth: [email-password]
+external_services: []
+backing_services: [mariadb]
+ui_languages: [en]
+size: {files: 266, loc: 15266, tokens: 236294}
+requires: [sbt, java 25]
+setup: [sbt update]
+build: sbt assembly
+run: java -Dcats.effect.trackFiberContext=true -jar target/out/jvm/scala-3.9.0/qualtet/qualtet-assembly-v3.5.0.jar
+test: null
+port: 9001
+open: /v1/content-types
+env_required: [QUALTET_DB_DATASOURCE_URL, QUALTET_DB_USER, QUALTET_DB_PASSWORD, QUALTET_HTTP_BIND_ADDRESS, QUALTET_HTTP_PORT, QUALTET_JWT_ISS, QUALTET_JWT_AUD, QUALTET_OTEL_ENABLED]
+config_files: []
+structure:
+  - {path: src/main/scala/net/yoshinorin/qualtet/http/routes, role: REST endpoint handlers}
+  - {path: src/main/scala/net/yoshinorin/qualtet/domains, role: 'Services, models and queries per entity'}
+  - {path: src/main/scala/net/yoshinorin/qualtet/auth, role: 'Login, JWT and signing keys'}
+  - {path: src/main/scala/net/yoshinorin/qualtet/Modules.scala, role: Wiring of services and routes}
+  - {path: src/main/resources/db/migration, role: Database schema migrations}
+  - {path: docs/rest-api, role: OpenAPI description of the endpoints}
+  - {path: docker, role: Dockerfile and compose examples}
+customize:
+  - {what: 'Database, port, JWT and CORS values, set in a copy', where: ".env.example"}
+  - {what: Database tables and columns, where: src/main/resources/db/migration}
+  - {what: URL prefixes and new endpoints, where: src/main/scala/net/yoshinorin/qualtet/http/Router.scala}
+  - {what: Post fields and input checks, where: src/main/scala/net/yoshinorin/qualtet/domains/contents/models/ContentRequestModel.scala}
+  - {what: Reserved content paths, where: src/main/scala/net/yoshinorin/qualtet/domains/contents/models/Content.scala}
+  - {what: Search word rules and snippets, where: src/main/scala/net/yoshinorin/qualtet/domains/search/SearchService.scala}
+  - {what: Post description length, where: src/main/scala/net/yoshinorin/qualtet/domains/contents/ContentService.scala}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', 'With the default in-memory signing keys, tokens stop working after a restart', The feed name in the URL is ignored]
+source: https://github.com/yoshinorin/qualtet
+commit: "61b75cb6ce484570ea421cbb9c63da5fc8887757"
+main_language: scala
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "72dad4e56ab0e8f6f7e4a225ff295f38f4af990265d5cdc0856cbcb71cb22d41"}
+copyright: Copyright 2024 yoshinorin
+stars: 14
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,74 @@
+schema_version: 1
+id: pixelnaitik--pathomitra
+name: PathoMitra
+description: Offline app for pathology labs to record patients, test reports and bills.
+category: health-tracking
+keywords: [pathology lab, diagnostic center, blood test, lab reports, lab billing]
+stack: [typescript, react, electron, capacitor, sqlite]
+app_type: desktop
+features:
+  - text: Patient register with archiving and dues
+    evidence: [src/pages/dashboard/PatientsPage.tsx]
+  - text: Test result entry and reports
+    evidence: [src/components/ReportResultsEditor.tsx, src/pages/dashboard/ReportsPage.tsx]
+  - text: Generates PDF files of lab reports
+    evidence: [src/lib/report-pdf.ts]
+  - text: Bills with payments and refunds
+    evidence: [src/pages/dashboard/BillsPage.tsx]
+  - text: Panel for managing lab tests
+    evidence: [src/components/ManageTestsPanel.tsx, src/pages/dashboard/SettingsPage.tsx]
+  - text: Referring doctor records
+    evidence: [src/pages/dashboard/DoctorsPage.tsx, src/lib/doctor-registry.ts]
+  - text: Encrypted data backup
+    evidence: [src/lib/backup-crypto.ts, src/components/DataBackupPanel.tsx]
+  - text: Passcode and biometric app lock
+    evidence: [src/contexts/AuthContext.tsx]
+not_included: [Sync between devices, Multiple staff logins, Online payments, Patient portal, Lab analyzer integration]
+good_for: A small independent pathology lab keeping records on one PC or Android device
+not_for: Labs with several staff or branches that need shared records
+data_model: [users, patients, doctors, reports, reportVersions, invoices, labSettings, notificationState]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 265, loc: 59656, tokens: 930947}
+requires: [node 26]
+setup: [npm ci]
+build: null
+run: npm run dev -- --port 3000 --host 0.0.0.0
+test: null
+port: 3000
+open: /
+env_required: [ELECTRON_SKIP_BINARY_DOWNLOAD]
+config_files: []
+structure:
+  - {path: src/pages/dashboard, role: 'Main screens: patients, reports, bills, doctors, settings'}
+  - {path: src/components, role: 'Panels, dialogs, landing page sections and UI parts'}
+  - {path: src/lib, role: 'Domain rules, PDF output, backup, settings and local account'}
+  - {path: src/data, role: 'Storage adapters for Android, desktop and browser'}
+  - {path: src/App.tsx, role: URL routing and switching between dashboard pages}
+  - {path: electron, role: 'Windows desktop shell, encrypted database and printing'}
+  - {path: android, role: Android project with native plugins}
+  - {path: promotion_website, role: Separate marketing website}
+customize:
+  - {what: Default lab name and settings, where: src/lib/settings.ts}
+  - {what: Pathology test definitions, where: src/lib/pathology-tests.ts}
+  - {what: Price list rules, where: src/lib/price-list.ts}
+  - {what: Contents of the generated report PDF, where: src/lib/report-pdf.ts}
+  - {what: Bill PDF layout, where: src/lib/invoice-pdf.ts}
+  - {what: Colors and styling, where: src/index.css}
+  - {what: Wording of the terms of use, where: src/lib/terms.ts}
+known_issues: ['Without your own keystore, Android release builds are unsigned and cannot be installed.', Building needs Node 26 or newer.]
+source: https://github.com/pixelnaitik/PathoMitra
+commit: a524f1141b68d50742428e94c30f3fb8bb5159d2
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a0b2b74a23ade5b79e9ece1cdda2d37bf0e9fcf9488475ab6248d7f81ff872e6}
+copyright: Copyright (c) 2026 Naitik Raj
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

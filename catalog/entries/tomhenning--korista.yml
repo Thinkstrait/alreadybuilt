@@ -1,0 +1,77 @@
+schema_version: 1
+id: tomhenning--korista
+name: Korista
+description: Choir app for attendance, sheet music, rehearsal tracks and messages.
+category: calendar
+keywords: [choir, chorus, ensemble, rehearsal, sheet music, attendance]
+stack: [typescript, react, supabase, cloudflare]
+app_type: web
+features:
+  - text: Events with attendance replies
+    evidence: [src/features/calendar/EventPage.tsx]
+  - text: Attendance report, CSV export
+    evidence: [src/features/calendar/AttendanceReportPage.tsx]
+  - text: Drawn notes on PDF scores
+    evidence: [src/features/scores/AnnotationLayer.tsx]
+  - text: Audio tracks with A-B loop
+    evidence: [src/features/audio/AudioPlayer.tsx]
+  - text: Lyrics coloured by voice part
+    evidence: [src/features/lyrics/markdown.tsx]
+  - text: Concert setlists
+    evidence: [src/features/setlists/api.ts]
+  - text: Group messages and polls
+    evidence: [src/features/messages/api.ts, src/features/polls/api.ts]
+  - text: Web push for messages
+    evidence: [worker/src/push.ts]
+  - text: Invite codes and member roles
+    evidence: [supabase/migrations/0001_schema.sql]
+  - text: Private calendar feed
+    evidence: [worker/src/calendar.ts]
+not_included: [Online payments, Audio recording, Direct messages, MIDI playback]
+good_for: A single choir managing rehearsals and music
+not_for: Many choirs in one install or own servers
+data_model: [profiles, events, attendance, songs, song_files, setlists, messages, polls]
+auth: [oauth, other]
+external_services: [Supabase, Cloudflare]
+backing_services: []
+ui_languages: [en, nb]
+size: {files: 316, loc: 37524, tokens: 524630}
+requires: [node 24]
+setup: [npm ci]
+build: null
+run: npm run dev -- --host 0.0.0.0 --port 5173
+test: npm test
+port: 5173
+open: /
+env_required: [VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_FILES_API_URL, VITE_VAPID_PUBLIC_KEY]
+config_files: []
+structure:
+  - {path: src/features, role: 'Pages and data calls, one folder per area'}
+  - {path: src/routes.tsx, role: Route list and access guards}
+  - {path: src/components, role: Shared interface components}
+  - {path: src/lib, role: 'Sign-in, files, push and formatting helpers'}
+  - {path: supabase/migrations, role: Database schema and row level security}
+  - {path: supabase/functions/send-push, role: Edge function that encrypts and sends push}
+  - {path: worker/src, role: 'Worker for files, avatars, calendar feed, cron'}
+  - {path: scripts/deploy.sh, role: Build and deploy script}
+customize:
+  - {what: Logo and app icons, where: public}
+  - {what: Interface texts in English and Norwegian, where: src/i18n/locales}
+  - {what: Design colours and global styles, where: src/styles/global.css}
+  - {what: 'Worker URLs, keys, bucket and cron time', where: wrangler.toml}
+  - {what: Starting voice parts for a new database, where: supabase/migrations/0001_schema.sql}
+  - {what: Privacy statement template in Norwegian, where: docs/personvern.md}
+known_issues: [Message push needs a database webhook, Report dates use Europe/Oslo time]
+source: https://github.com/TomHenning/korista
+commit: "83e2c2441b30c550ec148e107402d4db98f3a462"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "16a8b6d6f141b2fadb0d0d3f9b26dd144a3a9738f6be94c1a05da1fb3e343cca"}
+copyright: Copyright (c) 2026 Tom-Henning
+stars: 0
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

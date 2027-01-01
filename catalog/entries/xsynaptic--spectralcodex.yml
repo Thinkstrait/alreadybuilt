@@ -1,0 +1,77 @@
+schema_version: 1
+id: xsynaptic--spectralcodex
+name: Spectral Codex
+description: Static site where one author publishes mapped historic places and posts in MDX.
+category: blog-cms
+keywords: [travel blog, digital garden, heritage, urbex, atlas, photo journal]
+stack: [astro, typescript, react, maplibre, tailwindcss]
+app_type: web
+features:
+  - text: Location, post, region, theme and series pages built from MDX files
+    evidence: [src/content.config.ts, 'src/pages/[location].astro']
+  - text: Location pages with map, address, visit dates and nearby places
+    evidence: [src/layouts/location-detail.astro]
+  - text: Full-screen map atlas that stays open beside the page being read
+    evidence: [src/lib/atlas/atlas-mode.ts, src/layouts/atlas.astro]
+  - text: Full-text search in a popup
+    evidence: [src/components/search/search.astro]
+  - text: Chronology by year and month
+    evidence: [src/layouts/chronology-yearly.astro]
+  - text: Related entries computed by a script from text embeddings
+    evidence: [packages/scripts/src/similar-content/index.ts]
+  - text: RSS feed
+    evidence: [src/pages/rss.xml.ts]
+  - text: Can hide coordinates and address of chosen locations
+    evidence: [src/layouts/location-detail.astro]
+not_included: [Web content editor or admin panel, User accounts, Comment form, Interface language switcher]
+good_for: Developers publishing a mapped travel or heritage journal as a static site.
+not_for: Authors who want to write in a browser, or sites where visitors submit content.
+data_model: [locations, posts, pages, regions, themes, series, resources, images, chronology]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 827, loc: 55675, tokens: 756000}
+requires: [node 24]
+setup: [npx --yes pnpm@12.31.0 install, cp .env.example .env]
+build: null
+run: npm run dev
+test: null
+port: 4321
+open: /
+env_required: [ONNXRUNTIME_NODE_INSTALL, ONNXRUNTIME_NODE_INSTALL_CUDA]
+config_files: []
+structure:
+  - {path: src/content.config.ts, role: List of content collections}
+  - {path: src/lib/collections, role: 'Collection schemas, data loading and queries'}
+  - {path: src/pages, role: Routes}
+  - {path: src/layouts, role: Page layouts}
+  - {path: src/components, role: Interface components}
+  - {path: packages/react-map-component, role: Interactive map}
+  - {path: packages/map-codec, role: Map data encoding and selection rules}
+  - {path: packages/scripts, role: 'Validation, image and deploy scripts'}
+  - {path: packages/content-demo, role: Demo content}
+  - {path: deploy, role: 'Server setup with Caddy, Umami and cache warmer'}
+  - {path: astro.config.ts, role: 'Build, integrations and environment settings'}
+customize:
+  - {what: 'Site title, home text and interface texts', where: src/lib/i18n/i18n-translations.ts}
+  - {what: Demo entries to replace with real content, where: packages/content-demo}
+  - {what: 'Content paths and map key, set in a .env copy', where: ".env.example"}
+  - {what: Content fields and rules, where: src/lib/collections}
+  - {what: Fonts, where: astro.config.ts}
+  - {what: Site styles, where: src/styles}
+  - {what: Author's own social URLs for webmention filtering, where: src/components/webmentions/webmentions-data.ts}
+known_issues: [Deployment assumes a self-run server with Caddy and requires Cloudflare, 'In production, resized images need the render-images step, which the deploy script runs']
+source: https://github.com/xsynaptic/spectralcodex
+commit: "0610fe0c9dd59066f8c96537aba855452dcaeef7"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a186d99d14882b586c3eb34c99e13683d14dd4c0fca82f162bc8bd563ba24985}
+copyright: Copyright (c) 2024-2026 Alexander Synaptic (spectralcodex.com)
+stars: 4
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

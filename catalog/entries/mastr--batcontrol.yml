@@ -1,0 +1,80 @@
+schema_version: 1
+id: mastr--batcontrol
+name: batcontrol
+description: Controls when a home solar battery charges or discharges, using power prices and forecasts.
+category: home-automation
+keywords: [solar battery, electricity prices, energy, inverter, peak shaving]
+stack: [python, fastapi, vuejs, mqtt]
+app_type: other
+features:
+  - text: Chooses grid charging or discharging by price and forecast
+    evidence: [src/batcontrol/logic/default.py]
+  - text: Peak shaving limits solar charging of the battery
+    evidence: [src/batcontrol/logic/solar_limit.py]
+  - text: Drives Fronius GEN24 or MQTT batteries
+    evidence: [src/batcontrol/inverter/inverter.py]
+  - text: Prices from Tibber, aWATTar, evcc or fixed zones
+    evidence: [src/batcontrol/dynamictariff/dynamictariff.py]
+  - text: Solar forecasts from Forecast.Solar, Solcast or evcc
+    evidence: [src/batcontrol/forecastsolar/solar.py]
+  - text: Load forecast from CSV or Home Assistant
+    evidence: [src/batcontrol/forecastconsumption/consumption.py]
+  - text: Web dashboard with decision, state of charge and price panels
+    evidence: [frontend/src/App.vue]
+  - text: REST API with GET endpoints for status, prices, forecasts and decisions
+    evidence: [src/batcontrol/web/routes.py]
+  - text: MQTT API for status and control
+    evidence: [src/batcontrol/mqtt_api.py]
+not_included: [Control from the dashboard, User accounts]
+good_for: Homes with solar panels, a battery and time-varying electricity prices
+not_for: General smart home control or homes without a home battery
+data_model: []
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 299, loc: 67135, tokens: 1178420}
+requires: [python 3.12, node 24]
+setup: ['pip install -e ''.[test]''', npm --prefix frontend ci]
+build: npm --prefix frontend run build
+run: python -m batcontrol
+test: python -m pytest tests
+port: 8080
+open: /
+env_required: []
+config_files:
+  - {path: config/batcontrol_config.yaml, purpose: 'Configuration with a dummy inverter, a static zone tariff and the dashboard enabled on port 8080.'}
+structure:
+  - {path: src/batcontrol/__main__.py, role: Entry point and control loop}
+  - {path: src/batcontrol/core.py, role: Main controller}
+  - {path: src/batcontrol/logic, role: 'Charge, discharge and peak shaving decisions'}
+  - {path: src/batcontrol/inverter, role: Inverter drivers}
+  - {path: src/batcontrol/dynamictariff, role: Electricity price providers}
+  - {path: src/batcontrol/forecastsolar, role: Solar forecast providers}
+  - {path: src/batcontrol/forecastconsumption, role: Consumption forecasts}
+  - {path: src/batcontrol/web, role: 'HTTP API code, including its GET routes'}
+  - {path: frontend/src, role: Vue dashboard}
+  - {path: src/batcontrol/evopt, role: Separate experimental optimizer server for evcc}
+  - {path: tests, role: Tests}
+customize:
+  - {what: Settings; copy to config/batcontrol_config.yaml, where: config/batcontrol_config_dummy.yaml}
+  - {what: Charge and discharge rules, where: src/batcontrol/logic/default.py}
+  - {what: Register a new inverter type, where: src/batcontrol/inverter/inverter.py}
+  - {what: Register a new price provider, where: src/batcontrol/dynamictariff/dynamictariff.py}
+  - {what: Household load profile, where: config/load_profile.csv}
+  - {what: Which panels the dashboard shows and their grid layout, where: frontend/src/App.vue}
+  - {what: Dashboard styles, where: frontend/src/style.css}
+known_issues: [API is open unless api.auth_token is set, Needs internet for online prices and forecasts, 'Dashboard needs api.enabled, plus an npm build from source']
+source: https://github.com/MaStr/batcontrol
+commit: "09c4eae09db414357ef52330a358a6316f445568"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ca42dd60c530f131dbee63be1c7f4ab6408f45aea4cb86c2bc838e0bc9211fb2}
+copyright: Copyright (c) 2023 Stephan Mükusch
+stars: 51
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

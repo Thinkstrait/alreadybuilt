@@ -1,0 +1,76 @@
+schema_version: 1
+id: vedoma--dailyscout
+name: Daily Scout
+description: CLI that scores news from feeds with an AI model and sends a digest to a team.
+category: rss-reader
+keywords: [news digest, news monitoring, newsletter, briefing, alerts, research, feeds, summaries]
+stack: [python, sqlite, click]
+app_type: cli
+features:
+  - text: Reads RSS feeds, Hacker News, X and research papers
+    evidence: [src/dailyscout/sources/rss.py, src/dailyscout/sources/papers.py]
+  - text: Scores and summarizes articles with an LLM for a reader profile
+    evidence: [src/dailyscout/pipeline.py]
+  - text: Sends digests to Slack, Teams, Google Chat or email
+    evidence: [src/dailyscout/delivery/slack.py]
+  - text: Daily, weekly or monthly delivery without repeats
+    evidence: [src/dailyscout/schedule.py]
+  - text: Alerts when news affects stakes the reader declared
+    evidence: [src/dailyscout/alerts.py]
+  - text: Builds Markdown knowledge base pages that cite articles
+    evidence: [src/dailyscout/kb/build.py]
+  - text: Answers questions from it and counts trends, also over MCP
+    evidence: [src/dailyscout/kb/ask.py, src/dailyscout/kb/serve.py]
+  - text: Reports past digests and model cost
+    evidence: [src/dailyscout/report/build.py, src/dailyscout/cost.py]
+not_included: [Web interface, User accounts, Reddit source, Telegram or Discord delivery, Built-in scheduler]
+good_for: Individuals or small teams tracking a field who can run a command on a schedule
+not_for: People who want a graphical news reader
+data_model: [NewsArticle, Impact, ImpactCheck, KBMention, delivery run, usage record]
+auth: [none]
+external_services: [LLM API or local model, 'Slack, Teams, Google Chat or SMTP']
+backing_services: []
+ui_languages: [en]
+size: {files: 206, loc: 36791, tokens: 624945}
+requires: [python 3.12, node 22]
+setup: [pip install uv, python -m uv sync --all-extras]
+build: null
+run: ".venv/bin/dailyscout --help"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/dailyscout/cli.py, role: Command-line commands}
+  - {path: src/dailyscout/pipeline.py, role: 'Fetch, score, summarize and deliver run'}
+  - {path: src/dailyscout/sources, role: Source adapters}
+  - {path: src/dailyscout/llm, role: Language model adapters}
+  - {path: src/dailyscout/delivery, role: 'Slack, Teams, Google Chat and email adapters'}
+  - {path: src/dailyscout/store, role: SQLite article store}
+  - {path: src/dailyscout/kb, role: 'Knowledge base build, questions, trends, MCP server'}
+  - {path: src/dailyscout/plugins.py, role: Adapter registries and entry points}
+  - {path: tests, role: Test suite}
+customize:
+  - {what: 'Profile, model and delivery (copy to config.json)', where: config.example.json}
+  - {what: Bundled default RSS feeds, where: src/dailyscout/feeds/default.json}
+  - {what: Default model per provider, where: src/dailyscout/default_models.py}
+  - {what: Scoring and summary prompts, where: src/dailyscout/llm}
+  - {what: Slack message layout, where: src/dailyscout/delivery/slack.py}
+  - {what: Email layout, where: src/dailyscout/delivery/email.py}
+  - {what: Allowed settings and their validation, where: src/dailyscout/config_schema.py}
+known_issues: [Needs internet to fetch sources, 'OpenAI, Gemini, LiteLLM and MCP need optional install extras']
+source: https://github.com/Vedoma/dailyscout
+commit: "925fbde6607961fffc720a1d99d5735476199b56"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: d35e70abe6317b488249d533b660f5f3a097e5837961b6ee72b520b0fedebc84}
+  - {path: NOTICE, sha256: d545345f55e4b26e3ff2bfeaf94c8e6ced1c32eba9dfcc12a4e6f66f4145172c}
+copyright: Copyright 2024 Vedoma
+stars: 1
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}
