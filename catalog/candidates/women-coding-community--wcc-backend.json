@@ -1,0 +1,133 @@
+{
+ "category": "admin-panel",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "women-coding-community--wcc-backend",
+  "backing_services": [
+   "postgresql",
+   "smtp"
+  ],
+  "size": {
+   "files": 778,
+   "loc": 67013,
+   "tokens": 1061275
+  },
+  "requires": [
+   "gradle 8",
+   "java 21"
+  ],
+  "setup": [
+   "gradle testClasses --no-daemon"
+  ],
+  "build": "gradle bootJar --no-daemon",
+  "run": "java -jar build/libs/wcc-backend-0.0.1-SNAPSHOT.jar",
+  "test": null,
+  "port": 8080,
+  "open": "/swagger-ui/index.html",
+  "env_required": [
+   "SPRING_DATASOURCE_URL",
+   "SPRING_DATASOURCE_USERNAME",
+   "SPRING_DATASOURCE_PASSWORD",
+   "SPRING_MAIL_HOST",
+   "SPRING_MAIL_PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Women-Coding-Community/wcc-backend",
+  "commit": "8a37030484bc6e99515b6ea7380ae6fb38dcdb81",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "34ec44a089b13c8843ba4eb9337e1a532014d853852940568baf13151616e8a8"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Women Coding Community",
+  "stars": 25,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Runs scripts during installation: admin-wcc-app/package.json: prepare: cd .. && husky .husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A Spring Boot backend (with an admin portal) for a community platform that runs with PostgreSQL and SMTP; Google Drive is only needed for optional storage.",
+  "category": "admin-panel",
+  "app_type": "api",
+  "verify": "web",
+  "image": "gradle:8-jdk21",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "SPRING_DATASOURCE_URL",
+    "value": "jdbc:postgresql://localhost:5432/app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "SPRING_MAIL_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "SPRING_MAIL_PORT",
+    "value": "1025"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "gradle testClasses --no-daemon"
+  ],
+  "build": "gradle bootJar --no-daemon",
+  "run": "java -jar build/libs/wcc-backend-0.0.1-SNAPSHOT.jar",
+  "test": "gradle test --offline --no-daemon",
+  "example": null,
+  "port": 8080,
+  "open": "/swagger-ui/index.html",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/swagger-ui/index.html",
+  "title": "Swagger UI",
+  "elements": 1030
+ },
+ "page_text": "Select a definition\npublic\nOpenAPI definition\n v0 \nOAS 3.1\n/api-docs/public\nServers\nhttp://localhost:8080 - Configured server\n/ - Current host\nAuthorize\nFeedback\n\nFeedback management APIs\n\nGET\n/api/platform/v1/feedback\nGet all feedback with optional filters\nPOST\n/api/platform/v1/feedback\nCreate feedback\nGET\n/api/platform/v1/feedback/{feedbackId}\nGet feedback by ID\nPUT\n/api/platform/v1/feedback/{feedbackId}\nUpdate feedback\nDELETE\n/api/platform/v1/feedback/{feedbackId}\nDelete feedback\nPATCH\n/api/platform/v1/feedback/{feedbackId}/anonymous-status\nUpdate feedback anonymous status (to hide/show reviewer name)\nPATCH\n/api/platform/v1/feedback/{feedbackId}/approve\nApprove feedback for publication\nPATCH\n/api/platform/v1/feedback/{feedbackId}/unpublish\nMark feedback as Not Published (not pending and not shown on the website)\nGET\n/api/platform/v1/feedback/received\nGet approved mentor feedback received by the currently authenticated mentor\nGET\n/api/platform/v1/feedback/sent\nGet feedback sent by th",
+ "attempts": 1,
+ "usage": {
+  "input": 30619,
+  "output": 1624,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07748
+ }
+}

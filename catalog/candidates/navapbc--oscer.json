@@ -1,0 +1,144 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "navapbc--oscer",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 960,
+   "loc": 60959,
+   "tokens": 991160
+  },
+  "requires": [
+   "ruby 3.4.9",
+   "node 24",
+   "apt libpq-dev libvips libyaml-dev",
+   "apt pkg-config"
+  ],
+  "setup": [
+   "cd reporting-app && cp local.env.example .env",
+   "cd reporting-app && bundle install",
+   "cd reporting-app && npm install",
+   "cd reporting-app && bin/rails db:prepare"
+  ],
+  "build": "cd reporting-app && npm run build:css",
+  "run": "cd reporting-app && bin/rails server -p 3000",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DB_HOST",
+   "DB_PORT",
+   "DB_NAME",
+   "DB_USER",
+   "DB_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/navapbc/oscer",
+  "commit": "eccbedb2932807309446c433428f0dd5744d06b6",
+  "main_language": "ruby",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+   }
+  ],
+  "copyright": null,
+  "stars": 27,
+  "last_upstream_commit": "2026-10-26",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 4,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: RubyGems/activestorage GHSA-f3w6-w445-fwh9, RubyGems/debug GHSA-7r39-x8rp-x2hf, RubyGems/debug GHSA-wg5r-4h8f-3w25, RubyGems/websocket-driver GHSA-pf93-24xc-xgxc",
+  "Runs scripts during installation: reporting-app/package.json: postinstall: mkdir -p vendor/javascript && sed '1s/^\\xEF\\xBB\\xBF//' node_modules/pdfjs-dist/build/pdf.min.mjs > vendor/javascript/pdf"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Rails web application for Medicaid community engagement reporting that runs locally with PostgreSQL and mock authentication, without cloud accounts.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:3.4.9-bookworm",
+  "packages": [
+   "libpq-dev",
+   "libvips",
+   "libyaml-dev",
+   "pkg-config"
+  ],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "DB_NAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_USER",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd reporting-app && cp local.env.example .env",
+   "cd reporting-app && bundle install",
+   "cd reporting-app && npm install",
+   "cd reporting-app && bin/rails db:prepare"
+  ],
+  "build": "cd reporting-app && npm run build:css",
+  "run": "cd reporting-app && bin/rails server -p 3000",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Get started | Medicaid Work Reporting Portal",
+  "elements": 4
+ },
+ "page_text": "Medicaid Work Reporting Portal\nEspañol\nGet started\n\nCreate an account to use this application.\n\nCreate an account\n\nOr sign into an existing account",
+ "attempts": 1,
+ "usage": {
+  "input": 29166,
+  "output": 1801,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07634
+ }
+}

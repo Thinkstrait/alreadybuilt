@@ -1,0 +1,165 @@
+{
+ "category": "analytics-dashboard",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "scai-bio--pdataviewer",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 279,
+   "loc": 28202,
+   "tokens": 393154
+  },
+  "requires": [
+   "python 3.15",
+   "node 24"
+  ],
+  "setup": [
+   "python -m pip install --user uv",
+   "cd backend && python -m uv sync --locked",
+   "cd frontend && npm ci"
+  ],
+  "build": null,
+  "run": "(cd backend && .venv/bin/uvicorn pdataviewer.api.main:app --port 5000) & cd frontend && npm run dev -- --host 0.0.0.0 --port 5173",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "POSTGRES_HOST",
+   "POSTGRES_PORT",
+   "POSTGRES_DB",
+   "KEYCLOAK_URL",
+   "KEYCLOAK_REALM",
+   "KEYCLOAK_CLIENT_ID",
+   "ALLOWED_ORIGINS",
+   "VITE_API_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/SCAI-BIO/PDataViewer",
+  "commit": "1143412910c7a0ca32216189d4f179f38407f053",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f3b3ad423fdd230d0b848ad9b619c142112acea0fe326ac7ab51cc98ea36398e"
+   }
+  ],
+  "copyright": "Copyright 2024 Fraunhofer SCAI",
+  "stars": 3,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /api/cohorts/ 502, /api/cohorts/metadata 502, /api/cdm/modalities 502",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete React and FastAPI web app with PostgreSQL; Keycloak is only needed for authenticated endpoints.",
+  "category": "analytics-dashboard",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.15-trixie",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "POSTGRES_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "POSTGRES_DB",
+    "value": "app"
+   },
+   {
+    "name": "KEYCLOAK_URL",
+    "value": "http://localhost:8080"
+   },
+   {
+    "name": "KEYCLOAK_REALM",
+    "value": "test"
+   },
+   {
+    "name": "KEYCLOAK_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "ALLOWED_ORIGINS",
+    "value": "[\"http://localhost:5173\"]"
+   },
+   {
+    "name": "VITE_API_URL",
+    "value": "/api"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m pip install --user uv",
+   "cd backend && python -m uv sync --locked",
+   "cd frontend && npm ci"
+  ],
+  "build": null,
+  "run": "(cd backend && .venv/bin/uvicorn pdataviewer.api.main:app --port 5000) & cd frontend && npm run dev -- --host 0.0.0.0 --port 5173",
+  "test": "cd backend && TEST_DATABASE_URL=postgresql+psycopg://app:app@localhost:5432/app .venv/bin/python -m pytest",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/cohorts/ 502",
+   "/api/cohorts/metadata 502",
+   "/api/cdm/modalities 502",
+   "/api/cdm/variables 502"
+  ],
+  "url": "http://localhost:5173/",
+  "title": "PDataViewer | Parkinson's Disease Cohort Explorer",
+  "elements": 46
+ },
+ "page_text": "PDataViewer\nCohorts\nBiomarkers\nStudy Picker\nLongitudinal\nMappings\nRace\nContact Us\n\nABOUT PDATAVIEWER\n\nExplore Parkinson's disease cohort data\n\nFind and compare Parkinson's disease cohort datasets to identify those best suited to your research.\n\nPDataViewer provides an overview of curated cohort studies, including study characteristics, available variables, and longitudinal measurement coverage. Our data-driven approach helps researchers assess dataset availability and interoperability before requesting access.\n\nFind matching cohorts\nBrowse cohorts\nRelated publication\n\nLearn more about our research on language-model-based harmonization of Parkinson's disease cohort data.\n\nCopy citation\n\nSalimi, Y., Adams, T., Ay, M. C., Balabin, H., Jacobs, M., & Hofmann-Apitius, M. (2025). Evaluating language model embeddings for Parkinson's disease cohort harmonization using a novel manually curated variable mapping schema. Scientific Reports, 15(1), 20210.\n\nRead publication\n(opens in a new tab)\n\nPDat",
+ "attempts": 1,
+ "usage": {
+  "input": 28891,
+  "output": 1833,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07611
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "category": "accounting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "junaaid96--orvanta-erp",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 278,
+   "loc": 22382,
+   "tokens": 426596
+  },
+  "requires": [
+   "maven 3",
+   "java 25",
+   "node 24"
+  ],
+  "setup": [
+   "npm --prefix frontend ci"
+  ],
+  "build": "mvn -B -f backend/pom.xml -DskipTests package",
+  "run": "java -jar backend/target/orvanta-erp-0.0.1-SNAPSHOT.jar & npm --prefix frontend start",
+  "test": "npm --prefix frontend test -- --watch=false",
+  "port": 4200,
+  "open": "/",
+  "env_required": [
+   "DB_URL",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "JWT_SECRET",
+   "SEED_DEMO_DATA",
+   "NG_CLI_ANALYTICS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/junaaid96/orvanta-erp",
+  "commit": "e16c1e3808386447f09fd4283ad4e64a0d7e9bd6",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "099b67994256be6e88e8c854105f6655f7a0dde431e59a76215398c0b82c5f80"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Md. Junaidul Islam",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-03",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Maven/org.apache.tomcat.embed:tomcat-embed-core GHSA-hjgg-fgrg-v37h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete ERP web application (Spring Boot API and Angular frontend) that needs only PostgreSQL, and its AI features are optional with a rule-based fallback.",
+  "category": "accounting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-25",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DB_URL",
+    "value": "jdbc:postgresql://localhost:5432/app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-only-jwt-secret-0123456789-abcdefghij"
+   },
+   {
+    "name": "SEED_DEMO_DATA",
+    "value": "true"
+   },
+   {
+    "name": "NG_CLI_ANALYTICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm --prefix frontend ci"
+  ],
+  "build": "mvn -B -f backend/pom.xml -DskipTests package",
+  "run": "java -jar backend/target/orvanta-erp-0.0.1-SNAPSHOT.jar & npm --prefix frontend start",
+  "test": "npm --prefix frontend test -- --watch=false",
+  "example": null,
+  "port": 4200,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:4200",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:4200/login?next=%2Fdashboard",
+  "title": "Sign in · Orvanta",
+  "elements": 19
+ },
+ "page_text": "Orvanta.\n\nAI-NATIVE ERP\n\nRun the whole business from one calm screen.\n\nInventory, sales, purchasing, accounting, people and projects — with a copilot that reads your live books, flags anomalies and forecasts cash.\n\nDouble-entry GL\nAI copilot\nSmart reorder\nCash forecast\nAnomaly radar\nTamper-proof audit\nPOS tills\n\n© 2026 Md. Junaidul Islam · MIT licensed\n\nWelcome back\n\nSign in to your Orvanta workspace.\n\nUsername\nPassword\nSign in\n\nDEMO ACCOUNTS · PASSWORD Orvanta@123\n\nAdmin admin\nEverything\nManager manager\nApprovals & ops\nAccountant accountant\nLedger & payroll\nSales sales\nCustomers & orders\nWarehouse warehouse\nStock & receiving\nCashier cashier\nPOS till & receipts",
+ "attempts": 1,
+ "usage": {
+  "input": 23704,
+  "output": 1798,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06539
+ }
+}

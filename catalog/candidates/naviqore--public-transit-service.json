@@ -1,0 +1,115 @@
+{
+ "category": "maps-delivery",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "naviqore--public-transit-service",
+  "backing_services": [],
+  "size": {
+   "files": 348,
+   "loc": 36025,
+   "tokens": 716091
+  },
+  "requires": [
+   "maven 3",
+   "java 25"
+  ],
+  "setup": [
+   "java SampleFeed.java"
+  ],
+  "build": "mvn -B clean install -DskipTests -pl app -am",
+  "run": "java -jar app/target/naviqore-app-5.0.1.jar",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "NAVIQORE_GTFS_STATIC_URI"
+  ],
+  "config_files": [
+   {
+    "path": "SampleFeed.java",
+    "purpose": "Generates a small sample GTFS feed (sample-gtfs.zip) for the service to load"
+   }
+  ],
+  "source": "https://github.com/naviqore/public-transit-service",
+  "commit": "665f3565b2e8a8d21355403fc5ba00d11e8ab3f3",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b15c439528f7971107d1f36280da4bfe20ab7219b9aa2861f856c0a2d85acfdf"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 Naviqore",
+  "stars": 13,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a Spring Boot REST service with a home page for transit routing, and it starts offline when given a local GTFS feed.",
+  "category": "maps-delivery",
+  "app_type": "api",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-25",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "NAVIQORE_GTFS_STATIC_URI",
+    "value": "sample-gtfs.zip"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "SampleFeed.java",
+    "content": "import java.io.IOException;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.util.Map;\nimport java.util.zip.ZipEntry;\nimport java.util.zip.ZipOutputStream;\n\npublic class SampleFeed {\n    public static void main(String[] args) throws IOException {\n        Map<String, String> files = Map.of(\n                \"agency.txt\", \"\"\"\n                        agency_id,agency_name,agency_url,agency_timezone\n                        A1,Sample Transit,https://example.com,Europe/Zurich\n                        \"\"\",\n                \"stops.txt\", \"\"\"\n                        stop_id,stop_name,stop_lat,stop_lon\n                        S1,Central Station,47.3780,8.5400\n                        S2,Market Square,47.3700,8.5440\n                        S3,Lake Side,47.3660,8.5480\n                        \"\"\",\n                \"routes.txt\", \"\"\"\n                        route_id,agency_id,route_short_name,route_long_name,route_type\n                        R1,A1,1,Station - Lake,3\n                        \"\"\",\n                \"trips.txt\", \"\"\"\n                        route_id,service_id,trip_id,trip_headsign\n                        R1,DAILY,T1,Lake Side\n                        R1,DAILY,T2,Lake Side\n                        \"\"\",\n                \"stop_times.txt\", \"\"\"\n                        trip_id,arrival_time,departure_time,stop_id,stop_sequence\n                        T1,08:00:00,08:00:00,S1,1\n                        T1,08:05:00,08:05:00,S2,2\n                        T1,08:10:00,08:10:00,S3,3\n                        T2,17:00:00,17:00:00,S1,1\n                        T2,17:05:00,17:05:00,S2,2\n                        T2,17:10:00,17:10:00,S3,3\n                        \"\"\",\n                \"calendar.txt\", \"\"\"\n                        service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n                        DAILY,1,1,1,1,1,1,1,20250101,20351231\n                        \"\"\");\n\n        try (ZipOutputStream zip = new ZipOutputStream(Files.newOutputStream(Path.of(\"sample-gtfs.zip\")))) {\n            for (Map.Entry<String, String> file : files.entrySet()) {\n                zip.putNextEntry(new ZipEntry(file.getKey()));\n                zip.write(file.getValue().getBytes(StandardCharsets.UTF_8));\n                zip.closeEntry();\n            }\n        }\n    }\n}\n",
+    "purpose": "Generates a small sample GTFS feed (sample-gtfs.zip) for the service to load"
+   }
+  ],
+  "setup": [
+   "java SampleFeed.java"
+  ],
+  "build": "mvn -B clean install -DskipTests -pl app -am",
+  "run": "java -jar app/target/naviqore-app-5.0.1.jar",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Naviqore | Public Transit Service",
+  "elements": 7
+ },
+ "page_text": "Naviqore\nPUBLIC TRANSIT SERVICE\n\nPublic transit schedule information and connection routing service based on GTFS data and the RAPTOR algorithm\n\nVERSION\n5.0.1\nSTATUS\nUp\nSCHEDULE\n2025-01-01\n–\n2035-12-31\nAPI Console\nOpenAPI\nHealth\nMetrics\n© 2027 Naviqore\nWEBSITE\nGITHUB",
+ "attempts": 1,
+ "usage": {
+  "input": 60680,
+  "output": 5411,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.17547
+ }
+}

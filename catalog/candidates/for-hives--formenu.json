@@ -1,0 +1,141 @@
+{
+ "category": "restaurant",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "for-hives--formenu",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 346,
+   "loc": 33009,
+   "tokens": 520515
+  },
+  "requires": [
+   "node 26"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": null,
+  "port": 3360,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "PAYLOAD_SECRET",
+   "SERVER_URL",
+   "CARTE_HOSTS",
+   "NEXT_PUBLIC_URL",
+   "NEXT_PUBLIC_URL_ALT",
+   "NEXT_TELEMETRY_DISABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/For-Hives/formenu",
+  "commit": "9d3823a63b195ee233c4e8d28ab3e51c8848ed70",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "62462ee9b94b3991d8b160ce4bca33e039362981abe88aee84cb4c5cf98c92cf"
+   }
+  ],
+  "copyright": "Copyright (c) 2023-2026 Andy Cinquin and For-Hives",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from umami.wadefade.fr"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Next.js and Payload restaurant menu app that needs only Postgres; S3 and Resend email are optional.",
+  "category": "restaurant",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "PAYLOAD_SECRET",
+    "value": "test-secret-for-local-development-only"
+   },
+   {
+    "name": "SERVER_URL",
+    "value": "http://localhost:3360"
+   },
+   {
+    "name": "CARTE_HOSTS",
+    "value": "app.localhost"
+   },
+   {
+    "name": "NEXT_PUBLIC_URL",
+    "value": "http://app.localhost:3360"
+   },
+   {
+    "name": "NEXT_PUBLIC_URL_ALT",
+    "value": "http://app.localhost:3360"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": null,
+  "example": null,
+  "port": 3360,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3360",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "umami.wadefade.fr"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3360/",
+  "title": "ForMenu : carte de restaurant gratuite et open source",
+  "elements": 53
+ },
+ "page_text": "Fonctionnalités\nPrix\nBlog\nCommencer maintenant\nUn menu \nnumérique pour une toute nouvelle expérience !\n\nVous voulez apporter quelque chose de nouveau à votre restaurant ? Vous voulez gagner du temps ?\n\nCette application est faite pour vous !\nL'expérience utilisateur est au cœur de votre application !\n\nJe veux une démo\nNous contacter\nGratuit et open source\nLicence MIT, code sur GitHub\nTout ce dont vous avez besoin pour vous démarquer.\n\nDes fonctionnalités qui donneront un nouveau souffle à vos menus !\n\nSur-mesure !\n\nVotre identité visuelle est unique, votre menu doit l'être aussi ! Tout est prévu pour que vous puissiez créer un menu qui vous ressemble.\n\nPratique !\n\nEn cas de rupture de stock d'un aliment, plus besoin de prévenir chaque client, désactivez-le simplement dans vos ingrédients ! Vos clients n'auront plus accès aux plats utilisant ce dernier.\n\nFacile !\n\nUne prise en main rapide et intuitive, vous n'aurez pas besoin de formation pour utiliser ForMenu ! Tout a été pensé pour qu",
+ "attempts": 1,
+ "usage": {
+  "input": 27858,
+  "output": 1716,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07288
+ }
+}

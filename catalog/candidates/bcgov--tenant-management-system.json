@@ -1,0 +1,130 @@
+{
+ "category": "admin-panel",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "bcgov--tenant-management-system",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 383,
+   "loc": 54791,
+   "tokens": 716262
+  },
+  "requires": [
+   "node 26",
+   "apt postgresql-client"
+  ],
+  "setup": [
+   "cp backend/env.sample backend/.env",
+   "cd backend && npm ci",
+   "PGPASSWORD=app psql -h localhost -U app -d app -c 'CREATE SCHEMA IF NOT EXISTS tms'",
+   "cd backend && npm run migrate"
+  ],
+  "build": null,
+  "run": "cd backend && npm start",
+  "test": "cd backend && npm test",
+  "port": 4144,
+  "open": "/v1/health",
+  "env_required": [
+   "POSTGRES_HOST",
+   "POSTGRES_PORT",
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "POSTGRES_DATABASE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/bcgov/tenant-management-system",
+  "commit": "a12346522e7d77251c553baad6b1e56440093650",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "20981a56a1d88e561789d14d062349566cf21eb0e3ea0fccde6855d366ea1785"
+   }
+  ],
+  "copyright": "Copyright 2024 Province of British Columbia",
+  "stars": 6,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/websocket-driver GHSA-v36f-rjg3-3v46"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete tenant management system, and its backend API runs locally with PostgreSQL, although signing in to the web frontend needs an external government Keycloak.",
+  "category": "admin-panel",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:26-bookworm",
+  "packages": [
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "POSTGRES_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "POSTGRES_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_DATABASE",
+    "value": "app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp backend/env.sample backend/.env",
+   "cd backend && npm ci",
+   "PGPASSWORD=app psql -h localhost -U app -d app -c 'CREATE SCHEMA IF NOT EXISTS tms'",
+   "cd backend && npm run migrate"
+  ],
+  "build": null,
+  "run": "cd backend && npm start",
+  "test": "cd backend && npm test",
+  "example": null,
+  "port": 4144,
+  "open": "/v1/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4144",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\"apiStatus\":\"Healthy\",\"time\":\"2027-01-01T09:19:53.417Z\"}",
+ "attempts": 1,
+ "usage": {
+  "input": 30301,
+  "output": 2082,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08142
+ }
+}

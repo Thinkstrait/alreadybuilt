@@ -1,0 +1,102 @@
+{
+ "category": "blog-cms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "abecms--abecms",
+  "backing_services": [],
+  "size": {
+   "files": 627,
+   "loc": 79543,
+   "tokens": 827223
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build:front",
+  "run": "ROOT=\"$PWD/tests/demo\" node src/tasks/nodemon.js",
+  "test": null,
+  "port": 3000,
+  "open": "/abe/editor",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/abecms/abecms",
+  "commit": "4a4fec0f06e255b8770de6a78b7dbc2bd27aebed",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8857c952375b5dd476dca86f890b90a5d6a2769b07334f6a56837d430b53dd9a"
+   }
+  ],
+  "copyright": "Copyright (c) 2015-2018 Grégory Besson",
+  "stars": 182,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "tests/demo/site/assets/css/ie8.css is under CC-BY-3.0",
+  "tests/demo/site/css/icomoon.css is under CC-BY-4.0",
+  "tests/demo/site/assets/css/font-awesome.min.css is under OFL-1.1",
+  "The tests did not pass in the check without internet",
+  "Runs scripts during installation: package.json: prepare: npm run build:front"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "AbeCMS is a complete CMS with a web back office that runs on Node.js using files for storage, and the repository includes a demo site to serve.",
+  "category": "blog-cms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build:front",
+  "run": "ROOT=\"$PWD/tests/demo\" node src/tasks/nodemon.js",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/abe/editor",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/abe/editor/",
+  "title": "AbeCMS",
+  "elements": 53
+ },
+ "page_text": "CONTENT\nManager\nStructure\nDesign a template\nDownload AbeCMS\nNew content\nTemplate\nChoose…\nFolder\nSite root\nURL\n…\nCreate\nBookmark this search\n#\tPath\n\tTemplate\n\tDate\n\tDraft\tPublish\t\nActions\n\n1\t/articles/article-3.html\tsingle\tJan 14, 2017\tdraft\t\n\t\n\n2\t/index.html\tindex\tNov 22, 2016\t\t\n\t\n\n3\t/articles/article-2.html\tsingle\tNov 5, 2016\t\t\n\t\n\n4\t/articles/article-1.html\tsingle\tNov 5, 2016\t\t\n\t\n1–4 of 4 posts\nPage 1 of 1",
+ "attempts": 1,
+ "usage": {
+  "input": 20397,
+  "output": 1390,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05469
+ }
+}

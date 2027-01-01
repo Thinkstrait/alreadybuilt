@@ -1,0 +1,149 @@
+{
+ "category": "media-library",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "jamband--api.plusarchive.com",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 361,
+   "loc": 18240,
+   "tokens": 219722
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions pdo_mysql"
+  ],
+  "setup": [
+   "mkdir -p bootstrap/cache storage/logs storage/framework/{cache/data,sessions,views}",
+   "composer install --no-interaction",
+   "php artisan migrate --force"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t public",
+  "test": null,
+  "port": 8000,
+  "open": "/tracks",
+  "env_required": [
+   "APP_KEY",
+   "DB_CONNECTION",
+   "DB_HOST",
+   "DB_PORT",
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "SESSION_DRIVER",
+   "CACHE_STORE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/jamband/api.plusarchive.com",
+  "commit": "3e2ccb03788b6066dbee2d6dffdd80b835eb5b34",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f45087e66b13ae52b31ff1f3a1ac39fa0a1898256b9412e10fb78d34cb260dbd"
+   }
+  ],
+  "copyright": "Copyright (c) 2019 Tomoki Morita",
+  "stars": 3,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is the complete Laravel backend API of plusarchive.com and needs only PHP and a local database.",
+  "category": "media-library",
+  "app_type": "api",
+  "verify": "api",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "pdo_mysql"
+  ],
+  "node": null,
+  "services": [
+   "mysql"
+  ],
+  "env": [
+   {
+    "name": "APP_KEY",
+    "value": "base64:dGVzdHRlc3R0ZXN0dGVzdHRlc3R0ZXN0dGVzdHRlc3Q="
+   },
+   {
+    "name": "DB_CONNECTION",
+    "value": "mysql"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "3306"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "SESSION_DRIVER",
+    "value": "file"
+   },
+   {
+    "name": "CACHE_STORE",
+    "value": "file"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "mkdir -p bootstrap/cache storage/logs storage/framework/{cache/data,sessions,views}",
+   "composer install --no-interaction",
+   "php artisan migrate --force"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t public",
+  "test": "vendor/bin/phpunit",
+  "example": null,
+  "port": 8000,
+  "open": "/tracks",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"data\":[],\"pagination\":{\"currentPage\":1,\"lastPage\":1,\"perPage\":24,\"total\":0}}",
+ "attempts": 1,
+ "usage": {
+  "input": 13266,
+  "output": 2499,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05152
+ }
+}

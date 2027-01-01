@@ -1,0 +1,108 @@
+{
+ "category": "health-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "dwot--isley",
+  "backing_services": [],
+  "size": {
+   "files": 581,
+   "loc": 80553,
+   "tokens": 1199391
+  },
+  "requires": [
+   "go 1.27"
+  ],
+  "setup": [
+   "go mod download",
+   "mkdir -p data uploads"
+  ],
+  "build": "go build -o isley .",
+  "run": "./isley",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "ISLEY_DB_DRIVER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/dwot/isley",
+  "commit": "bc9bedc3f6cf365d91211ab65d7bcdc5c860be62",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3ce7c49a313cc9b19c617ac2efc680678e99151e08e776f3e8d23db930b17516"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 dwot",
+  "stars": 89,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "web/static/vendor/fontawesome/css/all.min.css is under CC-BY-4.0",
+  "web/static/vendor/fontawesome/css/all.min.css is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Isley is a complete self-hosted grow journal web app that runs with embedded SQLite; sensor and camera integrations are optional.",
+  "category": "health-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ISLEY_DB_DRIVER",
+    "value": "sqlite"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "mkdir -p data uploads"
+  ],
+  "build": "go build -o isley .",
+  "run": "./isley",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login",
+  "title": "Isley",
+  "elements": 6
+ },
+ "page_text": "Login\nUsername\nPassword\nRemember Me\nLogin",
+ "attempts": 1,
+ "usage": {
+  "input": 22583,
+  "output": 979,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05496
+ }
+}

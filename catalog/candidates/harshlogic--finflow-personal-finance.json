@@ -1,0 +1,135 @@
+{
+ "category": "personal-finance",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "harshlogic--finflow-personal-finance",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 96,
+   "loc": 33742,
+   "tokens": 512307
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci --prefix backend",
+   "npm ci --prefix frontend"
+  ],
+  "build": null,
+  "run": "(PORT=5000 npm start --prefix backend) & PORT=3000 npm start --prefix frontend",
+  "test": "npm test --prefix backend",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "MONGO_URI",
+   "MONGODB_URI",
+   "JWT_SECRET",
+   "DEMO_JWT_SECRET",
+   "BROWSER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/HarshLogic/FinFlow-Personal-Finance",
+  "commit": "7a8d277d26ecda58c01b7174f57a0698376b923b",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d3ee6b0089914fd206e9226dd08def2c82f74643e5a4bd89a4eaa1e545403296"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Harshvardhan Sinha",
+  "stars": 13,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 7,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com, accounts.google.com",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/mongodb GHSA-qmhq-mh7j-xr7c, npm/mongoose GHSA-pcrw-h46h-c93h, npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete personal finance web app (Express, MongoDB, React) that starts locally; Google login, stock prices and similar features are optional.",
+  "category": "personal-finance",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "MONGO_URI",
+    "value": "mongodb://localhost:27017/finflow"
+   },
+   {
+    "name": "MONGODB_URI",
+    "value": "mongodb://localhost:27017/finflow"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-jwt-secret-for-local-use-only"
+   },
+   {
+    "name": "DEMO_JWT_SECRET",
+    "value": "test-demo-jwt-secret-for-local-use-only"
+   },
+   {
+    "name": "BROWSER",
+    "value": "none"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci --prefix backend",
+   "npm ci --prefix frontend"
+  ],
+  "build": null,
+  "run": "(PORT=5000 npm start --prefix backend) & PORT=3000 npm start --prefix frontend",
+  "test": "npm test --prefix backend",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com",
+   "accounts.google.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Finance Flow — Personal Financial Operating System",
+  "elements": 33
+ },
+ "page_text": "Product\nHow it works\nPlanning\nLog in\nExplore Demo\nSign up\nPersonal Financial Operating System\nA clearer picture. A better money life.\n\nFinance Flow brings everyday spending, synchronized bank balances, investments, recurring bills, and future goals into one calm, deterministic view.\n\nExplore Demo\nCreate free account\nInstant isolated sandbox\nINR, USD & GBP formatting\nLight & Dark modes\nOVERVIEW PREVIEW\nPersonal Wealth Cockpit\nSample data\nTotal Net Worth (Sample)\n53.3% Savings Rate\n₹2,95,000\nAssets ₹3,35,000 · Liabilities ₹40,000\nLiquid Bank\n₹1,50,000\nInvestments\n₹1,80,000\nSafe-to-Spend\n₹1,833/day\nIllustrative 6-month trajectory\nConsistent ledger\nSynchronized Accounts\nEvery income, expense, transfer, or settlement updates linked balances with reversible edits.\nDeterministic Precision\nExact paise arithmetic governs net worth, Safe-to-Spend allowances, and reducing-balance EMIs.\nMonthly CA Reports\nIncome, spending variance, health scoring, and exportable PDF & formula-safe CSV sheets.\n28 F",
+ "attempts": 1,
+ "usage": {
+  "input": 14213,
+  "output": 809,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03652
+ }
+}

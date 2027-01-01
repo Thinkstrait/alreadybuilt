@@ -1,0 +1,167 @@
+{
+ "category": "admin-panel",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "csvalpha--amber-api",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 997,
+   "loc": 27892,
+   "tokens": 410850
+  },
+  "requires": [
+   "ruby 3.4",
+   "apt ghostscript imagemagick libffi-dev",
+   "apt libjpeg-dev libmagic-dev libpq-dev",
+   "apt libyaml-dev"
+  ],
+  "setup": [
+   "bundle install",
+   "bundle exec rails db:setup"
+  ],
+  "build": null,
+  "run": "bundle exec rails server -b 0.0.0.0 -p 3000",
+  "test": null,
+  "port": 3000,
+  "open": "/v1/static_pages",
+  "env_required": [
+   "POSTGRES_HOST",
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "REDIS_HOST",
+   "HOST",
+   "NOREPLY_EMAIL",
+   "ICT_EMAIL",
+   "PRIVACY_EMAIL",
+   "MAILADMIN_EMAIL",
+   "CAMO_HOST",
+   "CAMO_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/csvalpha/amber-api",
+  "commit": "fad869e6abf452f7af6da61e762ae7fd78403aca",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5b26f16d210be2c0cb12bc7bb6238c63b081244c2e8fc86c7802779497d9fbc2"
+   }
+  ],
+  "copyright": "Copyright (c) 2019 C.S.V. Alpha",
+  "stars": 5,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: RubyGems/activestorage GHSA-f3w6-w445-fwh9"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Rails API for a student association that runs with local PostgreSQL and Redis; external services such as Nextcloud or ImprovMX are only needed for some features.",
+  "category": "admin-panel",
+  "app_type": "api",
+  "verify": "api",
+  "image": "ruby:3.4-bookworm",
+  "packages": [
+   "libmagic-dev",
+   "libjpeg-dev",
+   "imagemagick",
+   "ghostscript",
+   "libpq-dev",
+   "libffi-dev",
+   "libyaml-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "POSTGRES_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "REDIS_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "HOST",
+    "value": "localhost:3000"
+   },
+   {
+    "name": "NOREPLY_EMAIL",
+    "value": "no-reply@example.com"
+   },
+   {
+    "name": "ICT_EMAIL",
+    "value": "ict@example.com"
+   },
+   {
+    "name": "PRIVACY_EMAIL",
+    "value": "privacy@example.com"
+   },
+   {
+    "name": "MAILADMIN_EMAIL",
+    "value": "mailadmin@example.com"
+   },
+   {
+    "name": "CAMO_HOST",
+    "value": "localhost:9090"
+   },
+   {
+    "name": "CAMO_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle install",
+   "bundle exec rails db:setup"
+  ],
+  "build": null,
+  "run": "bundle exec rails server -b 0.0.0.0 -p 3000",
+  "test": "bundle exec rspec",
+  "example": null,
+  "port": 3000,
+  "open": "/v1/static_pages",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "application/vnd.api+json"
+ },
+ "page_text": "{\"data\":[{\"id\":\"4\",\"type\":\"static_pages\",\"links\":{\"self\":\"http://localhost:3000/v1/static_pages/4\"},\"attributes\":{\"created_at\":\"2027-01-01T10:23:25.515+01:00\",\"updated_at\":\"2027-01-01T10:23:25.515+01:00\",\"title\":\"Moab Is My Washpot 4\",\"content\":\"Five dollar toast pickled cred readymade offal keytar thundercats. Chartreuse tote bag scenester hammock williamsburg. Meditation occupy ramps swag dreamcatcher twee craft beer. Church-key umami iphone yuccie small batch heirloom bespoke letterpress.\",\"content_camofied\":\"Five dollar toast pickled cred readymade offal keytar thundercats. Chartreuse tote bag scenester hammock williamsburg. Meditation occupy ramps swag dreamcatcher twee craft beer. Church-key umami iphone yuccie small batch heirloom bespoke letterpress.\",\"slug\":\"moab-is-my-washpot-4\",\"publicly_visible\":true,\"category\":\"documenten\"}},{\"id\":\"5\",\"type\":\"static_pages\",\"links\":{\"self\":\"http://localhost:3000/v1/static_pages/5\"},\"attributes\":{\"created_at\":\"2027-01-01T10:23:25.530+01:00\",",
+ "attempts": 1,
+ "usage": {
+  "input": 22166,
+  "output": 1951,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06384
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "category": "developer-tool",
+ "app_type": "other",
+ "fields": {
+  "schema_version": 1,
+  "id": "mbta--concentrate",
+  "backing_services": [],
+  "size": {
+   "files": 189,
+   "loc": 15490,
+   "tokens": 206497
+  },
+  "requires": [
+   "elixir 1.20"
+  ],
+  "setup": [
+   "mix local.hex --force",
+   "mix local.rebar --force",
+   "mix deps.get"
+  ],
+  "build": "mix compile",
+  "run": "mix run --no-halt",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "BUILD_WITHOUT_QUIC",
+   "CONCENTRATE_JSON"
+  ],
+  "config_files": [],
+  "source": "https://github.com/mbta/concentrate",
+  "commit": "83522445bd399bbbc804e98ebc670ec31def243d",
+  "main_language": "elixir",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "afcfcabcb66b9d870c6ac26c15130291d8c4fd54add6d510c7bf85cf0e9ef859"
+   }
+  ],
+  "copyright": "Copyright (c) 2017 Massachusetts Bay Transportation Authority",
+  "stars": 32,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete service that merges realtime transit feeds into output files, and it starts without any account; live feeds, S3 and MQTT are only needed for some features.",
+  "category": "developer-tool",
+  "app_type": "other",
+  "verify": "terminal",
+  "image": "elixir:1.20",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "BUILD_WITHOUT_QUIC",
+    "value": "1"
+   },
+   {
+    "name": "CONCENTRATE_JSON",
+    "value": "{\"log_level\": \"debug\", \"sources\": {\"gtfs_realtime\": {\"local_tripupdates\": \"http://localhost:9000/TripUpdates.pb\"}}, \"sinks\": {\"filesystem\": {\"directory\": \"/tmp\"}}}"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "mix local.hex --force",
+   "mix local.rebar --force",
+   "mix deps.get"
+  ],
+  "build": "mix compile",
+  "run": "mix run --no-halt",
+  "test": null,
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "uppressed-predictions/suppression_data\" after=0\n\n\n\n09:38:20.201 [error] GenServer :screenplay_stop_prediction_status_producer terminating\n\n** (ArgumentError) host is required for url: http:///api/suppressed-predictions/suppression_data\n\n    (finch 0.25.0) lib/finch/uri.ex:7: Finch.URI.fetch_host!/1\n\n    (finch 0.25.0) lib/finch/request.ex:159: Finch.Request.parse_url/1\n\n    (finch 0.25.0) lib/finch/request.ex:119: Finch.Request.build/5\n\n    (req 0.7.5) lib/req/finch.ex:232: Req.Finch.build/1\n\n    (req 0.7.5) lib/req/finch.ex:248: Req.Finch.run/1\n\n    (req 0.7.5) lib/req/request.ex:1053: Req.Request.run_request/2\n\n    (req 0.7.5) lib/req/request.ex:997: Req.Request.run/1\n\n    (concentrate 0.1.0) lib/concentrate/producer/http/state_machine.ex:128: Concentrate.Producer.HTTP.StateMachine.handle_message/2\n\nLast message: {:fetch, \"/api/suppressed-predictions/suppression_data\"}\n\nState: %Concentrate.Producer.HTTP.State{machine: %Concentrate.Producer.HTTP.StateMachine{url: \"/api/suppressed-predictions/suppression_data\", get_opts: [receive_timeout: 15000, finch: [name: Concentrate.Finch, pool_timeout: 15000]], headers: %{\"x-api-key\" => nil}, fetch_after: 1000, content_warning_timeout: 86400000, last_success: -576460752215, previous_hash: -1, fallback: :undefined, parser: #Function<0.77219293/1 in Concentrate.Producer.HTTP.init/1>}, demand: 1000}\n\n\n\n09:38:20.202 [debug] Elixir.Concentrate.Producer.HTTP.StateMachine scheduling fetch url=\"/api/suppressed-predictions/suppression_data\" after=0\n\n\n\n09:38:20.202 [error] GenServer :screenplay_stop_prediction_status_producer terminating\n\n** (ArgumentError) host is required for url: http:///api/suppressed-predictions/suppression_data\n\n    (finch 0.25.0) lib/finch/uri.ex:7: Finch.URI.fetch_host!/1\n\n    (finch 0.25.0) lib/finch/request.ex:159: Finch.Request.parse_url/1\n\n    (finch 0.25.0) lib/finch/request.ex:119: Finch.Request.build/5\n\n    (req 0.7.5) lib/req/finch.ex:232: Req.Finch.build/1\n\n    (req 0.7.5) lib/req/finch.ex:248: Req.Finch.run/1\n\n    (req 0.7.5) lib/req/request.ex:1053: Req.Request.run_request/2\n\n    (req 0.7.5) lib/req/request.ex:997: Req.Request.run/1\n\n    (concentrate 0.1.0) lib/concentrate/producer/http/state_machine.ex:128: Concentrate.Producer.HTTP.StateMachine.handle_message/2\n\nLast message: {:fetch, \"/api/suppressed-predictions/suppression_data\"}\n\nState: %Concentrate.Producer.HTTP.State{machine: %Concentrate.Producer.HTTP.StateMachine{url: \"/api/suppressed-predictions/suppression_data\", get_opts: [receive_timeout: 15000, finch: [name: Concentrate.Finch, pool_timeout: 15000]], headers: %{\"x-api-key\" => nil}, fetch_after: 1000, content_warning_timeout: 86400000, last_success: -576460752214, previous_hash: -1, fallback: :undefined, parser: #Function<0.77219293/1 in Concentrate.Producer.HTTP.init/1>}, demand: 1000}\n\n\n\n09:38:20.206 [notice] Application concentrate exited: shutdown\n\n\n\n09:38:23.102 [debug] Tzdata polling for update. (httpc)\n\n\n\n09:38:31.398 [notice] SIGTERM received - shutting down\n\n\n\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 32412,
+  "output": 3345,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09827
+ }
+}

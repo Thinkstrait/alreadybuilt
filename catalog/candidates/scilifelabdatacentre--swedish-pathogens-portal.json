@@ -1,0 +1,131 @@
+{
+ "category": "blog-cms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "scilifelabdatacentre--swedish-pathogens-portal",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 419,
+   "loc": 51407,
+   "tokens": 947740
+  },
+  "requires": [
+   "python 3.15"
+  ],
+  "setup": [
+   "pip install uv",
+   "python -m uv sync --locked --group dev",
+   "python -c \"from urllib.request import urlretrieve as get; get('https://github.com/tailwindlabs/tailwindcss/releases/download/v4.3.5/tailwindcss-linux-x64', '.venv/bin/tailwindcss')\"",
+   "chmod +x .venv/bin/tailwindcss",
+   "python -c \"from urllib.request import urlretrieve as get; get('https://github.com/saadeghi/daisyui/releases/download/v5.8.3/daisyui.mjs', 'cms/static/cms/css/daisyui.mjs')\"",
+   "python -c \"from urllib.request import urlretrieve as get; get('https://github.com/saadeghi/daisyui/releases/download/v5.8.3/daisyui-theme.mjs', 'cms/static/cms/css/daisyui-theme.mjs')\"",
+   ".venv/bin/python manage.py migrate --noinput"
+  ],
+  "build": ".venv/bin/tailwindcss --input cms/static/cms/css/base.css --output cms/static/cms/css/portal.css",
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/python manage.py test --settings=core.settings.test --noinput",
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "SECRET_KEY",
+   "MFA_SECRET_KEY",
+   "DATABASE_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ScilifelabDataCentre/swedish-pathogens-portal",
+  "commit": "0994ee65b84a1d81ef41a5025db579f54950ddbe",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9505e8417389377bedccbf81ba6c52f595e0a32a7449f4ccd144cf8d76732728"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 SciLifeLab Data Centre",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-15",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "cms/templates/cms/footer.html is under CC-BY-4.0"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Django and Wagtail portal website that runs with a local PostgreSQL database and needs no external accounts to start.",
+  "category": "blog-cms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.15-trixie",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-not-for-production"
+   },
+   {
+    "name": "MFA_SECRET_KEY",
+    "value": "dGVzdHRlc3R0ZXN0dGVzdHRlc3R0ZXN0dGVzdHRlc3Q="
+   },
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install uv",
+   "python -m uv sync --locked --group dev",
+   "python -c \"from urllib.request import urlretrieve as get; get('https://github.com/tailwindlabs/tailwindcss/releases/download/v4.3.5/tailwindcss-linux-x64', '.venv/bin/tailwindcss')\"",
+   "chmod +x .venv/bin/tailwindcss",
+   "python -c \"from urllib.request import urlretrieve as get; get('https://github.com/saadeghi/daisyui/releases/download/v5.8.3/daisyui.mjs', 'cms/static/cms/css/daisyui.mjs')\"",
+   "python -c \"from urllib.request import urlretrieve as get; get('https://github.com/saadeghi/daisyui/releases/download/v5.8.3/daisyui-theme.mjs', 'cms/static/cms/css/daisyui-theme.mjs')\"",
+   ".venv/bin/python manage.py migrate --noinput"
+  ],
+  "build": ".venv/bin/tailwindcss --input cms/static/cms/css/base.css --output cms/static/cms/css/portal.css",
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/python manage.py test --settings=core.settings.test --noinput",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Welcome to your new Wagtail site!",
+  "elements": 0
+ },
+ "page_text": "Welcome to your new Wagtail site!",
+ "attempts": 1,
+ "usage": {
+  "input": 26012,
+  "output": 2122,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07324
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "category": "accounting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "codemande--payroll-pro",
+  "backing_services": [],
+  "size": {
+   "files": 346,
+   "loc": 38450,
+   "tokens": 738772
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci --prefix server",
+   "npm ci --prefix client"
+  ],
+  "build": null,
+  "run": "node server/src/demoServer.js & npm run dev --prefix client",
+  "test": "npm test --prefix server && npm test --prefix client",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "DEMO_FAKE_DATABASE",
+   "PORT",
+   "NODE_ENV",
+   "CLIENT_URL",
+   "VITE_API_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/codemande/Payroll-Pro",
+  "commit": "f0cbe9f9f1490b625ac1945a03d1934fa06eeca5",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5a0f7aaacd6a7179745dc475faa41aea57ab9c0d916e1a3632c19a90b4c7393c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Jason Ugoh",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-09",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete payroll web app, and its demo server uses an in-memory fake database, so no Supabase account is needed.",
+  "category": "accounting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DEMO_FAKE_DATABASE",
+    "value": "true"
+   },
+   {
+    "name": "PORT",
+    "value": "8000"
+   },
+   {
+    "name": "NODE_ENV",
+    "value": "development"
+   },
+   {
+    "name": "CLIENT_URL",
+    "value": "http://localhost:5173,http://127.0.0.1:5173"
+   },
+   {
+    "name": "VITE_API_URL",
+    "value": "http://localhost:8000/api"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci --prefix server",
+   "npm ci --prefix client"
+  ],
+  "build": null,
+  "run": "node server/src/demoServer.js & npm run dev --prefix client",
+  "test": "npm test --prefix server && npm test --prefix client",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/login",
+  "title": "Sign in | PayrollPro",
+  "elements": 14
+ },
+ "page_text": "Skip to main content\nPayrollPro\n\nPayroll management for your team\n\nSign in to your account\nEmail\nPassword\nSign In\nOR\nTry the demo\nTry the employee portal\n\nRead-only tours with sample data. No sign-up needed. The demo shows what an admin sees, or what an employee sees.\n\nEmployees: sign in with the email and temporary password your administrator gave you.\nFirst time here? Create the first admin account",
+ "attempts": 1,
+ "usage": {
+  "input": 22438,
+  "output": 1252,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0574
+ }
+}

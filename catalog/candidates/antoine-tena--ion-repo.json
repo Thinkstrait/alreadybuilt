@@ -1,0 +1,95 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "antoine-tena--ion-repo",
+  "backing_services": [],
+  "size": {
+   "files": 626,
+   "loc": 67755,
+   "tokens": 1184948
+  },
+  "requires": [
+   "python 3.14"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync"
+  ],
+  "build": null,
+  "run": ".venv/bin/ion-repo --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/antoine-tena/ion-repo",
+  "commit": "36e8c5d8b9a5007d151d289525006383fa9a4c80",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE-MIT",
+    "sha256": "762127dc7558135e24f7fed911e045bc46fbc815d475d37734c78220f252b34a"
+   },
+   {
+    "path": "LICENSE-APACHE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 antoine-tena and contributors",
+  "stars": 5,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line tool that creates and checks repositories, and it needs no account or AI key to start.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.14-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync"
+  ],
+  "build": null,
+  "run": ".venv/bin/ion-repo --help",
+  "test": ".venv/bin/pytest -q",
+  "example": ".venv/bin/ion-repo standard pinned-actions",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "ion-repo v0.4.17 · build unknown · Claude Code's workshop · /work/app\n  Usage  ion-repo <command> [options]\n\n  PROJECT\n    new            Generate a complete new project\n    adopt          Bring an existing repo under ion-repo\n    install        Set up this machine after a clone\n    publish        Create the private GitHub repo and protect its branches\n    update         Update the template and dependencies\n    set            Show or change the repo's settings (outside a repo: this machine's)\n    tickets        Write the repo's ticket IDs as <repo>#T-NN, shown before writing\n    waive          Waive a rule of ion-repo, or freeze a file (no argument: list)\n\n  DAY TO DAY\n    dev            Run the project locally\n    open           Open a page, file or folder on the person's desktop (WSL included)\n    check          Run the project's checks\n    test           Run the project's tests\n    preview        Fleet repo: upload one site as a preview of its Worker\n    clones         The duplicated code the branch brought, beside the original to reuse\n    ci             Replay a commit's CI on this machine\n    contract       Regenerate openapi.json and the frontend types\n    doctor         Diagnose this machine and the repo, with the fixes\n    backlog        The map of docs/backlog/: production, each release's tickets, the rest\n    session        The line that opens a Claude Code session on backlog tickets\n    worktree       Create a work branch in a ready worktree; see, merge or remove several\n    cleanup        Classify worktrees and branches, remove safe ones, or undo\n    pause          Keep this Claude Code session's place, listed at the next start\n    token          Paste a secret hidden (or generate one) into .<service>/token or a tool\n    frame          Print the two rules that frame an Ion tool's skill answer\n    eval-skills    Check that the repo plugin's skills fire (asks three ok first)\n    completion     Shell completion script (bash, zsh, or fish)\n\n  THE ION STANDARD\n    standard       The Ion standard: the rules ion-repo holds as the best, with sources\n    score          Any repo measured against the Ion standard, in seconds, no token\n    fix            Close by script every gap a script can close, on a branch, with proof\n    modernize      The roadmap's gaps: worked unattended, kept in scope, their cost measured\n    bot            Ion-repo-bot's run: ion repo update and ion repo fix on ion-repo/bot, for one pull request\n\n  ALL REPOS\n    status         State of the ion-repo repos of the code folder\n    update --all   Update every ion-repo repo, merged straight away\n    version        Versions of ion-repo: public, candidates, next\n\n  EXAMPLES\n    $ ion repo new atelier --size small --backend fastapi\n    $ ion repo update --major\n    $ ion repo set podman=true\n    $ ion repo set --global             # this machine's settings\n\n  ion-repo <command> --help for the options · ion-repo -V the version · github.com/antoine-tena/ion-repo\n\n",
+  "example_output": "\n  PINNED-ACTIONS  GitHub Actions and reusable workflows pinned to a full commit SHA\n  A tag can be moved to other code at any time; a full commit SHA cannot.\n\n  theme      supply-chain\n  scope      tool: github-actions\n  level      adopt\n  regime     strict\n  profiles   solo, association, company, university, enterprise\n  detected   regex\n  fixed      ion repo fix (pin_actions)\n  source     https://docs.github.com/en/actions/reference/security/secure-use (docs, checked 2026-10-19)\n  waive      ion repo waive PINNED-ACTIONS --reason \"why this repo differs\"\n"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 29986,
+  "output": 1308,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07305
+ }
+}

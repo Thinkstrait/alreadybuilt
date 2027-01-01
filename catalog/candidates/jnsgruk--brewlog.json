@@ -1,0 +1,124 @@
+{
+ "category": "recipes",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "jnsgruk--brewlog",
+  "backing_services": [],
+  "size": {
+   "files": 283,
+   "loc": 47037,
+   "tokens": 631183
+  },
+  "requires": [
+   "rust 1",
+   "node 22",
+   "apt clang cmake libssl-dev mold",
+   "apt pkg-config"
+  ],
+  "setup": [
+   "npm install --no-save tailwindcss @tailwindcss/cli",
+   "cargo fetch --locked"
+  ],
+  "build": "PATH=\"$PWD/node_modules/.bin:$PATH\" cargo build --locked",
+  "run": "./target/debug/brewlog serve",
+  "test": "PATH=\"$PWD/node_modules/.bin:$PATH\" cargo test --locked",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "BREWLOG_OPENROUTER_API_KEY",
+   "BREWLOG_BIND_ADDRESS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/jnsgruk/brewlog",
+  "commit": "eb9c9ae24132cfd3b1f292e7053df84af3c99e6c",
+  "main_language": "rust",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1e453d3082a30059d8f67e6ae4f12bd53da1c3485c9e2557ccb19ef376e0ddf2"
+   }
+  ],
+  "copyright": null,
+  "stars": 18,
+  "last_upstream_commit": "2026-12-19",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "static/js/components/world-map.js is under CC-BY-SA-3.0",
+  "The page loads files from cdn.jsdelivr.net"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A self-hosted coffee logging web app with SQLite that starts with a placeholder OpenRouter key; only the AI bag scanning needs a real account.",
+  "category": "recipes",
+  "app_type": "web",
+  "verify": "web",
+  "image": "rust:1-bookworm",
+  "packages": [
+   "pkg-config",
+   "libssl-dev",
+   "cmake",
+   "mold",
+   "clang"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "BREWLOG_OPENROUTER_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "BREWLOG_BIND_ADDRESS",
+    "value": "0.0.0.0:3000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm install --no-save tailwindcss @tailwindcss/cli",
+   "cargo fetch --locked"
+  ],
+  "build": "PATH=\"$PWD/node_modules/.bin:$PATH\" cargo build --locked",
+  "run": "./target/debug/brewlog serve",
+  "test": "PATH=\"$PWD/node_modules/.bin:$PATH\" cargo test --locked",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Brewlog",
+  "elements": 11
+ },
+ "page_text": "B{REW}LOG\nRecent Brews\nView all brews →\nNo brews yet\nOpen Bags\nView all bags →\nNo open bags\nRecent Activity\nView full timeline →\nNo activity yet\nStats\nView all stats →\nNo stats yet\nData\nView all data →\nNo data yet\n\nB{rew}log by jnsgruk ·",
+ "attempts": 1,
+ "usage": {
+  "input": 52848,
+  "output": 3257,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13827
+ }
+}

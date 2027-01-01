@@ -1,0 +1,129 @@
+{
+ "category": "admin-panel",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "city-of-helsinki--open-city-profile",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 231,
+   "loc": 21564,
+   "tokens": 318106
+  },
+  "requires": [
+   "python 3.12",
+   "apt libpq-dev"
+  ],
+  "setup": [
+   "python -m pip install uv",
+   "python -m uv sync --locked",
+   "python -m uv run manage.py migrate"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/pytest",
+  "port": 8000,
+  "open": "/admin/",
+  "env_required": [
+   "DEBUG",
+   "DATABASE_URL",
+   "FIELD_ENCRYPTION_KEYS",
+   "SALT_NATIONAL_IDENTIFICATION_NUMBER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/City-of-Helsinki/open-city-profile",
+  "commit": "66fcf4ce220fdd0c17ec88f7ba80aa5e745c1b00",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5ec6203cccffeac1b7d85d9bb61e7941795b372deb6e751ad85ab8a93d69c142"
+   }
+  ],
+  "copyright": "Copyright (c) 2018, City of Helsinki",
+  "stars": 8,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Django profile service with a GraphQL API and admin that starts with PostgreSQL; only Keycloak-related features need an external service.",
+  "category": "admin-panel",
+  "app_type": "api",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "libpq-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DEBUG",
+    "value": "1"
+   },
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "FIELD_ENCRYPTION_KEYS",
+    "value": "0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   {
+    "name": "SALT_NATIONAL_IDENTIFICATION_NUMBER",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m pip install uv",
+   "python -m uv sync --locked",
+   "python -m uv run manage.py migrate"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/pytest",
+  "example": null,
+  "port": 8000,
+  "open": "/admin/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/admin/login/?next=/admin/",
+  "title": "Kirjaudu sisään | Django-sivuston ylläpito",
+  "elements": 6
+ },
+ "page_text": "Siirry pääsisältöön\nexample.com admin\n\nKirjaudu sisään Helsingin kaupungin työntekijän tunnuksella:\n\nJos sinulla on erilliset ylläpitotunnukset, kirjaudu sisään käyttäjätunnuksella ja salasanalla.\n\nKäyttäjätunnus:\nSalasana:\n\n",
+ "attempts": 1,
+ "usage": {
+  "input": 16898,
+  "output": 1746,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05126
+ }
+}
