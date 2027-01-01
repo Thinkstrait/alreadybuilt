@@ -1,0 +1,74 @@
+schema_version: 1
+id: aaronpk--meetable
+name: Meetable
+description: Community events website with RSVPs and calendar feeds.
+category: event-ticketing
+keywords: [events, meetup, calendar, rsvp, community, conference, date poll]
+stack: [php, laravel, mysql]
+app_type: web
+features:
+  - text: Event lists, archive and tag pages
+    evidence: [app/Http/Controllers/Controller.php]
+  - text: Event editing, recurring events, history
+    evidence: [app/Http/Controllers/EventController.php]
+  - text: RSVPs and voting on proposed dates
+    evidence: [app/Http/Controllers/EventResponseController.php, app/Http/Controllers/EventDateVoteController.php]
+  - text: Webmention replies and photos
+    evidence: [app/Http/Controllers/WebmentionController.php]
+  - text: iCal feeds
+    evidence: [app/Http/Controllers/ICSController.php]
+  - text: Event import from a URL
+    evidence: [app/Services/EventParser.php]
+  - text: Discord event reminders
+    evidence: [app/Services/Discord.php]
+  - text: Zoom meetings
+    evidence: [app/Services/Zoom.php]
+  - text: MCP event search
+    evidence: [app/MCP/Server.php]
+not_included: [Ticket sales, RSVP limits, Search box on site, Email reminders]
+good_for: Communities publishing meetups and conferences
+not_for: Selling tickets
+data_model: [Event, Response, Tag, User]
+auth: [other, oauth, sso, api-key]
+external_services: []
+backing_services: [mariadb]
+ui_languages: [en]
+size: {files: 349, loc: 82487, tokens: 1072514}
+requires: [php 8.4, composer, php extensions in composer.json]
+setup: [cp .env.example .env, composer install --no-interaction, php artisan migrate --force, 'php artisan storage:link']
+build: null
+run: php artisan serve --no-reload --host=0.0.0.0 --port=8000
+test: vendor/bin/phpunit
+port: 8000
+open: /
+env_required: [APP_KEY, APP_URL, DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD]
+config_files: []
+structure:
+  - {path: routes/web.php, role: Web and setup routes}
+  - {path: app/Http/Controllers, role: 'Page, API and sign-in handlers'}
+  - {path: app/Event.php, role: Event model and display logic}
+  - {path: app/Services, role: 'Sign-in guards, Discord, Zoom, import'}
+  - {path: resources/views, role: Blade page templates}
+  - {path: database/migrations, role: Database schema}
+  - {path: app/Console/Kernel.php, role: Scheduled tasks}
+customize:
+  - {what: 'Name, URL, database, sign-in method (copy to .env)', where: ".env.example"}
+  - {what: Interface texts, where: resources/lang/en}
+  - {what: Page layout and navigation, where: resources/views/layouts/main.blade.php}
+  - {what: Styles, where: public/assets/style.css}
+  - {what: Who can manage events and the site, where: app/Providers/AuthServiceProvider.php}
+  - {what: Admin settings form, where: resources/views/settings.blade.php}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', By default signed-in users can edit any event, Reminders and recurrence need a cron job, Bundled icons are licensed CC BY 4.0]
+source: https://github.com/aaronpk/Meetable
+commit: ca9423208ce3c582133e3eb35aadaf6d32a12ad3
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: ebdab51e91d0f782bd7fc353821b821f156f417f8a51d51c28d40d6204b7a5b6}
+copyright: Copyright (c) 2020 Aaron Parecki
+stars: 171
+last_upstream_commit: "2026-11-28"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

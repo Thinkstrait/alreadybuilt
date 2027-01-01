@@ -1,0 +1,130 @@
+{
+ "category": "file-sharing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "chibisafe--chibisafe",
+  "backing_services": [],
+  "size": {
+   "files": 670,
+   "loc": 69144,
+   "tokens": 988376
+  },
+  "requires": [
+   "node 26",
+   "apt ffmpeg libimage-exiftool-perl"
+  ],
+  "setup": [
+   "npm install --global --prefix \"$HOME/.local\" pnpm@12.16.1",
+   "PATH=\"$HOME/.local/bin:$PATH\" pnpm install --frozen-lockfile",
+   "PATH=\"$HOME/.local/bin:$PATH\" pnpm db:migrate"
+  ],
+  "build": null,
+  "run": "PATH=\"$HOME/.local/bin:$PATH\" pnpm dev",
+  "test": null,
+  "port": 24424,
+  "open": "/",
+  "env_required": [
+   "VP_GIT_HOOKS",
+   "BASE_API_URL"
+  ],
+  "config_files": [
+   {
+    "path": "apps/api/.env.development",
+    "purpose": "Local development settings for the API, based on apps/api/.env.example, with test credentials."
+   }
+  ],
+  "source": "https://github.com/chibisafe/chibisafe",
+  "commit": "2714d02ce868c3ae012dd14f95ab2f6ec61497b1",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "983c3814af2a187d12c0df4aa747540d824320bcf885d875d16779b12085ec67"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 chibisafe",
+  "stars": 2831,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Runs scripts during installation: package.json: prepare: vp config --hooks-dir .vite-hooks --no-agent"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a self-hosted file library with a web frontend and API that runs locally with SQLite and local file storage.",
+  "category": "file-sharing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:26-bookworm",
+  "packages": [
+   "ffmpeg",
+   "libimage-exiftool-perl"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "VP_GIT_HOOKS",
+    "value": "0"
+   },
+   {
+    "name": "BASE_API_URL",
+    "value": "http://127.0.0.1:3001"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "apps/api/.env.development",
+    "content": "API_HOST=127.0.0.1\nAPI_PORT=3001\nTRUSTED_ORIGINS=http://localhost:24424,http://127.0.0.1:24424,http://localhost:3001,http://127.0.0.1:3001\nINSTANCE_ADMIN_USERNAME=admin\nINSTANCE_ADMIN_PASSWORD=test-admin-password-123\nJWT_SECRET=test-secret-test-secret-test-secret-test\nUPLOAD_STORAGE=local\n",
+    "purpose": "Local development settings for the API, based on apps/api/.env.example, with test credentials."
+   }
+  ],
+  "setup": [
+   "npm install --global --prefix \"$HOME/.local\" pnpm@12.16.1",
+   "PATH=\"$HOME/.local/bin:$PATH\" pnpm install --frozen-lockfile",
+   "PATH=\"$HOME/.local/bin:$PATH\" pnpm db:migrate"
+  ],
+  "build": null,
+  "run": "PATH=\"$HOME/.local/bin:$PATH\" pnpm dev",
+  "test": "PATH=\"$HOME/.local/bin:$PATH\" pnpm test:unit",
+  "example": null,
+  "port": 24424,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:24424",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:24424/",
+  "title": "change me | A home for your files",
+  "elements": 26
+ },
+ "page_text": "change me\nGitHub\nDiscord\nPatreon\nSign in\n\nOPEN SOURCE. SELF HOSTED. YOURS.\n\nchange me is a beautiful home for all your files.\n\nA fast, open-source vault to upload, organize, and share anything you want to keep. Self hosted, built around your files, and ready to make your corner of the cloud feel like home.\n\nOpen your dashboard\nExplore the source\nDrop it. Keep it.\n\nImages, videos, documents, and everything in between. Drop your files into your library and keep creating.\n\nA little more organized.\n\nBring related files together in folders. Add tags to find the right thing, even when it belongs in more than one place.\n\nGood things are shared.\n\nSend a file link or share a folder. Give your files a home, then let them go places.\n\nBig files. Small chunks.\n\nChunked uploads split large files into manageable pieces, with progress and retries to keep things moving.\n\nYour server. Your rules.\n\nRun your own instance with Docker. Keep your files on infrastructure you control and make chibisafe your ow",
+ "attempts": 2,
+ "usage": {
+  "input": 56335,
+  "output": 5611,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.16878
+ }
+}

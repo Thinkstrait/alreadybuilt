@@ -1,0 +1,121 @@
+{
+ "category": "blog-cms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "isso-comments--isso",
+  "backing_services": [],
+  "size": {
+   "files": 209,
+   "loc": 14612,
+   "tokens": 214324
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . pytest",
+   "npm install --omit=optional"
+  ],
+  "build": "make js",
+  "run": ".venv/bin/isso -c local.cfg run",
+  "test": ".venv/bin/pytest isso/",
+  "port": 8080,
+  "open": "/demo/index.html",
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [
+   {
+    "path": "local.cfg",
+    "purpose": "Local server configuration with a SQLite database and allowed hosts"
+   }
+  ],
+  "source": "https://github.com/isso-comments/isso",
+  "commit": "fd83c24f280c0198decf5b26e2f51b2db110b3c1",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "aaf78cc6c59f0997bd86fbc31b7ad97712d16c25ca227f8e9d3d151ce4882486"
+   }
+  ],
+  "copyright": "Copyright (c) 2012-2022 Martin Zimmermann.",
+  "stars": 5314,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Isso is a complete self-hosted commenting server that uses SQLite and needs no external accounts.",
+  "category": "blog-cms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "local.cfg",
+    "content": "[general]\ndbpath = comments.db\nhost =\n    http://localhost:8080/\n    http://127.0.0.1:8080/\n\n[server]\nlisten = http://0.0.0.0:8080\n",
+    "purpose": "Local server configuration with a SQLite database and allowed hosts"
+   }
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e . pytest",
+   "npm install --omit=optional"
+  ],
+  "build": "make js",
+  "run": ".venv/bin/isso -c local.cfg run",
+  "test": ".venv/bin/pytest isso/",
+  "example": null,
+  "port": 8080,
+  "open": "/demo/index.html",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/demo/index.html",
+  "title": "Isso Demo",
+  "elements": 7
+ },
+ "page_text": "Isso Demo\n\nThis is a link to a thead, which will display a comment counter: 0 Comments\n\nBelow is the actual comment field.\n\nNo Comments Yet\n\nName (optional)\n\nE-mail (optional)\n\nWebsite (optional)",
+ "attempts": 3,
+ "usage": {
+  "input": 78265,
+  "output": 3842,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.19495
+ }
+}

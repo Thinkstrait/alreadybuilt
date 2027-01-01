@@ -1,0 +1,160 @@
+{
+ "category": "kanban",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "dkorecko--ticky",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 359,
+   "loc": 38238,
+   "tokens": 692101
+  },
+  "requires": [
+   "dotnet sdk 10.0"
+  ],
+  "setup": [
+   "dotnet restore"
+  ],
+  "build": "dotnet build Ticky.Web --no-restore",
+  "run": "dotnet run --project Ticky.Web --no-build --no-launch-profile",
+  "test": "dotnet test Ticky.Units --no-restore",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "ASPNETCORE_ENVIRONMENT",
+   "ASPNETCORE_URLS",
+   "ConnectionStrings__Development",
+   "ConnectionStrings__Production",
+   "DB_HOST",
+   "DB_NAME",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "SMTP_ENABLED",
+   "FULLY_OFFLINE",
+   "BASE_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/dkorecko/Ticky",
+  "commit": "a9bf76a78a2cbd384ff55712eac66d001a932456",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.txt",
+    "sha256": "ef717d2466a9bd6152086e89ae6ec617ad9bf5ab3607f1f6949eb85bd553a4ca"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Dávid Korečko",
+  "stars": 312,
+  "last_upstream_commit": "2026-12-13",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "Ticky.Web/wwwroot/font-awesome/css/fontawesome.min.css is under CC-BY-4.0",
+  "Ticky.Web/wwwroot/font-awesome/css/fontawesome.min.css is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Ticky is a complete Blazor Kanban web app that needs only MySQL, with SMTP and single sign-on optional.",
+  "category": "kanban",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mysql"
+  ],
+  "env": [
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   },
+   {
+    "name": "ASPNETCORE_URLS",
+    "value": "http://localhost:8080"
+   },
+   {
+    "name": "ConnectionStrings__Development",
+    "value": "Server=localhost;Database=app;Uid=app;Pwd=app;"
+   },
+   {
+    "name": "ConnectionStrings__Production",
+    "value": "Server=localhost;Database=app;Uid=app;Pwd=app;"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "DB_NAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "SMTP_ENABLED",
+    "value": "false"
+   },
+   {
+    "name": "FULLY_OFFLINE",
+    "value": "true"
+   },
+   {
+    "name": "BASE_URL",
+    "value": "http://localhost:8080"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore"
+  ],
+  "build": "dotnet build Ticky.Web --no-restore",
+  "run": "dotnet run --project Ticky.Web --no-build --no-launch-profile",
+  "test": "dotnet test Ticky.Units --no-restore",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/auth/login?returnUrl=%2F",
+  "title": "Auth - Ticky [DEV]",
+  "elements": 6
+ },
+ "page_text": "Organize. Share. Collaborate.\nHey, there 👋\n\nUse your credentials to log in\n\nUsername or e-mail address\nPassword\nForgotten password?\nLog in\nor\nCreate one!",
+ "attempts": 1,
+ "usage": {
+  "input": 27512,
+  "output": 1789,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07291
+ }
+}

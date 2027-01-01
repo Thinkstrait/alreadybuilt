@@ -1,0 +1,73 @@
+schema_version: 1
+id: dkorecko--ticky
+name: Ticky
+description: Self-hosted Kanban boards where individuals and teams manage projects, tasks and tracked time.
+category: kanban
+keywords: [kanban, task board, to-do, project management, time tracking, trello alternative]
+stack: [c#, blazor, aspnet-core, mysql, tailwindcss]
+app_type: web
+features:
+  - text: Kanban boards in projects, drag and drop
+    evidence: [Ticky.Web/Components/Pages/BoardView.razor]
+  - text: Cards with assignees, labels, deadlines, subtasks and comments
+    evidence: [Ticky.Web/Components/Dialogs/EditCardModal.razor]
+  - text: Time tracking and board statistics
+    evidence: [Ticky.Internal/Services/CardService.cs, Ticky.Web/Components/Elements/BoardStats.razor]
+  - text: Repeating cards
+    evidence: [Ticky.Internal/Services/Hosted/RepeatHostedService.cs]
+  - text: REST API with scoped tokens
+    evidence: [Ticky.Web/Controllers/Api/CardsController.cs]
+  - text: Trello import
+    evidence: [Ticky.Internal/Services/TrelloImportService.cs]
+  - text: Project export and import
+    evidence: [Ticky.Internal/Services/ProjectImportService.cs]
+not_included: [Calendar or Gantt views, Two-factor sign-in, Webhooks, UI translations]
+good_for: Teams wanting a self-hosted Trello-like board
+not_for: Gantt planning or non-English users
+data_model: [Project, Board, Column, Card, Subtask, Comment, Label, TimeRecord, User]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 359, loc: 38238, tokens: 692101}
+requires: [dotnet sdk 10.0]
+setup: [dotnet restore]
+build: dotnet build Ticky.Web --no-restore
+run: dotnet run --project Ticky.Web --no-build --no-launch-profile
+test: dotnet test Ticky.Units --no-restore
+port: 8080
+open: /
+env_required: [ASPNETCORE_ENVIRONMENT, ASPNETCORE_URLS, ConnectionStrings__Development, ConnectionStrings__Production, DB_HOST, DB_NAME, DB_USERNAME, DB_PASSWORD, SMTP_ENABLED, FULLY_OFFLINE, BASE_URL]
+config_files: []
+structure:
+  - {path: Ticky.Web/Program.cs, role: 'Startup, environment settings, sign-in and services'}
+  - {path: Ticky.Web/Components/Pages, role: Blazor pages and sign-in Razor pages}
+  - {path: Ticky.Web/Components/Dialogs, role: 'Modal dialogs, including the card editor'}
+  - {path: Ticky.Web/Controllers/Api, role: REST API controllers}
+  - {path: Ticky.Internal/Services, role: Business logic and background jobs}
+  - {path: Ticky.Internal/Data, role: Database context and seeding}
+  - {path: Ticky.Internal/Migrations, role: MySQL database migrations}
+  - {path: Ticky.Base/Entities, role: Stored entities}
+  - {path: Ticky.Units, role: Unit tests}
+customize:
+  - {what: 'App name, default admin login and upload limits', where: Ticky.Base/Constants.cs}
+  - {what: 'Theme styles; rebuild with npm run build:css', where: Ticky.Web/app.css}
+  - {what: Logo images, where: Ticky.Web/wwwroot/assets}
+  - {what: Email texts and layout, where: Ticky.Web/wwwroot/emails}
+  - {what: 'Database connection, password and lockout rules', where: Ticky.Web/Program.cs}
+  - {what: Home page greeting and texts, where: Ticky.Web/Components/Pages/Home.razor}
+  - {what: Card actions and rules, where: Ticky.Internal/Services/CardService.cs}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', Seeds admin@ticky.com with password abc123; change at first sign-in., Password reset by email and reminders need SMTP., Bundled icon font is under CC BY 4.0 and OFL 1.1.]
+source: https://github.com/dkorecko/Ticky
+commit: a9bf76a78a2cbd384ff55712eac66d001a932456
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: ef717d2466a9bd6152086e89ae6ec617ad9bf5ab3607f1f6949eb85bd553a4ca}
+copyright: Copyright (c) 2025 Dávid Korečko
+stars: 312
+last_upstream_commit: "2026-12-13"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

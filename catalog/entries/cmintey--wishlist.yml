@@ -1,0 +1,77 @@
+schema_version: 1
+id: cmintey--wishlist
+name: Wishlist
+description: Self-hosted gift wishlists that family and friends share and claim from.
+category: todo-list
+keywords: [wishlist, gift list, gift registry, christmas, birthday, presents, baby shower]
+stack: [typescript, sveltekit, svelte, sqlite, prisma, tailwindcss]
+app_type: web
+features:
+  - text: Fill in item details from a product URL
+    evidence: [src/lib/server/fetch/scrape.ts]
+  - text: Claim items and mark them purchased
+    evidence: [src/lib/components/wishlists/ItemCard/ClaimButtons.svelte]
+  - text: Guests claim on public lists without an account
+    evidence: ['src/routes/api/lists/[listId]/items/[itemId]/claims/+server.ts']
+  - text: 'Suggestions: approval, auto or surprise'
+    evidence: [src/lib/server/list.ts]
+  - text: Multiple groups with group managers
+    evidence: [src/routes/api/groups/+server.ts]
+  - text: 'Registry mode: one user and one list'
+    evidence: ['src/routes/admin/groups/[groupId]/settings/+page.server.ts']
+  - text: Invite and password reset links, email by SMTP
+    evidence: [src/lib/server/email.ts]
+  - text: Admin settings for signup, SMTP and OpenID Connect
+    evidence: [src/routes/admin/settings/+page.server.ts]
+not_included: [Online payments or group gift funds, Event date reminders, Two-factor login]
+good_for: Families and friends self-hosting gift lists or a registry
+not_for: Shops or gift funds that need to collect money
+data_model: [User, Group, List, Item, ListItem, ItemClaim, SystemConfig]
+auth: [email-password, oauth, other]
+external_services: []
+backing_services: []
+ui_languages: [en, cs, da, de, es, fr, nb, nl, pl, pt, ru, sv, uk]
+size: {files: 358, loc: 21580, tokens: 314615}
+requires: [node 24]
+setup: [cp .env.example .env, npx --yes pnpm@12.30.1 install --frozen-lockfile, mkdir -p uploads, npx svelte-kit sync, npx prisma generate, npx prisma migrate deploy, npx prisma db seed, 'npm run db:patch']
+build: npm run build
+run: npm start
+test: null
+port: 3280
+open: /
+env_required: [DATABASE_URL, ORIGIN, PORT, VERSION, SHA, NODE_USE_ENV_PROXY, CHECKPOINT_DISABLE]
+config_files: []
+structure:
+  - {path: src/routes, role: Pages and server actions}
+  - {path: src/routes/api, role: 'HTTP endpoints for items, claims, lists, groups, users'}
+  - {path: src/lib/server, role: 'Auth, config, email, list logic, product fetching'}
+  - {path: src/lib/components, role: Svelte interface components}
+  - {path: prisma/schema.prisma, role: SQLite data model}
+  - {path: prisma/patches, role: Data patch scripts run after migrations}
+  - {path: src/i18n, role: Translation files}
+  - {path: templates, role: Email templates in MJML and HTML}
+  - {path: tests, role: Playwright interface tests}
+  - {path: Dockerfile, role: Container image with Caddy and curl-impersonate}
+customize:
+  - {what: Name and description in the installable app manifest, where: vite.config.ts}
+  - {what: Colors and theme, where: src/wishlist.css}
+  - {what: English interface and email texts, where: src/i18n/en.json}
+  - {what: Email layout and design, where: templates}
+  - {what: 'Default signup, suggestion, claim and currency settings', where: src/lib/server/config.ts}
+  - {what: Database entities, where: prisma/schema.prisma}
+  - {what: Product data read from shop pages, where: src/lib/server/fetch/scrape.ts}
+  - {what: 'ORIGIN, token lifetime, image size (copy to .env)', where: ".env.example"}
+known_issues: ['Icons load from code.iconify.design, so browsers need internet', 'DATABASE_URL, not in .env.example, is needed outside Docker', Public signup is on by default]
+source: https://github.com/cmintey/wishlist
+commit: "0068c3569913f6a8f628c11b06df24170c0fd70c"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "963c0b62b27a3d18747ee51f1e2174dc14e172efa9d4f976ceeaef5dd037225c"}
+copyright: Copyright (c) 2023 Carter Mintey
+stars: 736
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

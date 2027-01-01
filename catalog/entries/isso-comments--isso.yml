@@ -1,0 +1,75 @@
+schema_version: 1
+id: isso-comments--isso
+name: Isso
+description: Self-hosted comment server with an embeddable widget for blogs and websites.
+category: blog-cms
+keywords: [comments, comment box, blog, disqus alternative, discussion, reader feedback, moderation, replies]
+stack: [python, javascript, werkzeug, sqlite]
+app_type: web
+features:
+  - text: Embeddable comment widget with replies
+    evidence: [isso/js/embed.js]
+  - text: Markdown comments with HTML sanitizing
+    evidence: [isso/html/__init__.py]
+  - text: Authors edit or delete own comments for a limited time
+    evidence: [isso/views/comments.py]
+  - text: Likes and dislikes on comments
+    evidence: [isso/views/comments.py]
+  - text: Moderation queue and password-protected admin page
+    evidence: [isso/views/comments.py]
+  - text: Rate limits and optional honeypot field against spam
+    evidence: [isso/db/spam.py, isso/views/comments.py]
+  - text: Email alerts, reply notifications and webhook
+    evidence: [isso/ext/notifications.py]
+  - text: Import from Disqus and WordPress
+    evidence: [isso/migrate.py]
+not_included: [CAPTCHA, Commenter accounts or social login, Content-based spam filter, Image uploads, Live updates, PostgreSQL or MySQL]
+good_for: Blogs and static sites that want self-hosted comments
+not_for: Forums or teams needing user accounts or several moderators
+data_model: [comments, threads, preferences]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en, bg, ca, cs, da, de, el-GR, eo, es, fa, fi, fr, gl, hr, hu, id, it, ja, ko, nl, oc, pl, pt-BR, pt-PT, ru, sk, sv, tr, uk, vi, zh-CN, zh-TW]
+size: {files: 209, loc: 14612, tokens: 214324}
+requires: [python 3.12, node 22]
+setup: [python -m venv .venv, ".venv/bin/pip install -e . pytest", npm install --omit=optional]
+build: make js
+run: ".venv/bin/isso -c local.cfg run"
+test: ".venv/bin/pytest isso/"
+port: 8080
+open: /demo/index.html
+env_required: [PIP_USER]
+config_files:
+  - {path: local.cfg, purpose: Local server configuration with a SQLite database and allowed hosts}
+structure:
+  - {path: isso/__init__.py, role: App setup and command line}
+  - {path: isso/views/comments.py, role: 'HTTP API, login and admin routes'}
+  - {path: isso/db, role: 'SQLite storage, migrations and spam guard'}
+  - {path: isso/js/app, role: Comment widget source}
+  - {path: isso/ext/notifications.py, role: 'Email, stdout and webhook notifications'}
+  - {path: isso/templates, role: 'Admin, login and disabled pages'}
+  - {path: isso/migrate.py, role: Comment importers}
+customize:
+  - {what: 'Defaults to override in own config: site, moderation, SMTP', where: isso/isso.cfg}
+  - {what: Widget texts and translations, where: isso/js/app/i18n}
+  - {what: Widget styles, where: isso/css/isso.css}
+  - {what: Comment form layout, where: isso/js/app/templates/postbox.js}
+  - {what: Widget default options, where: isso/js/app/default_config.js}
+  - {what: Spam and required-field rules, where: isso/db/spam.py}
+  - {what: Notification messages, where: isso/ext/notifications.py}
+  - {what: Admin page markup, where: isso/templates/admin.html}
+known_issues: ['Needs a config file with the site URL under [general] host', Browser scripts must be built with make js, Admin login has no attempt limit, "1 npm package has a critical vulnerability"]
+source: https://github.com/isso-comments/isso
+commit: fd83c24f280c0198decf5b26e2f51b2db110b3c1
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: aaf78cc6c59f0997bd86fbc31b7ad97712d16c25ca227f8e9d3d151ce4882486}
+copyright: Copyright (c) 2012-2022 Martin Zimmermann.
+stars: 5314
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

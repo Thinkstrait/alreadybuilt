@@ -1,0 +1,80 @@
+schema_version: 1
+id: chibisafe--chibisafe
+name: chibisafe
+description: Self-hosted file library for people and groups to upload, organize and share files.
+category: file-sharing
+keywords: [file hosting, upload, share links, screenshots, gallery, cloud storage, image host]
+stack: [typescript, react, fastify, sqlite]
+app_type: web
+features:
+  - text: Resumable chunked uploads
+    evidence: [apps/api/src/routes/v1/uploadSessions.ts]
+  - text: Folders and nested tags
+    evidence: [apps/api/src/util/tagRelations.ts]
+  - text: Expiring folder share links with ZIP
+    evidence: [apps/frontend/src/routes/_default.share.$shareIdentifier.tsx]
+  - text: Roles, quotas and invites
+    evidence: [apps/api/src/services/role.ts, apps/api/src/services/invite.ts]
+  - text: Passkeys and authenticator 2FA
+    evidence: [apps/api/src/services/passkey.ts, apps/api/src/services/twoFactor.ts]
+  - text: API keys and ShareX config
+    evidence: [apps/api/src/services/apiKey.ts, apps/frontend/src/utils/sharex.ts]
+  - text: Webhook notifications
+    evidence: [apps/api/src/services/webhooks.ts]
+  - text: File quarantine and IP bans
+    evidence: [apps/api/src/util/quarantine.ts, apps/api/src/middlewares/ipBan.ts]
+  - text: Optional S3 storage
+    evidence: [apps/api/src/util/s3Storage.ts]
+  - text: MCP server for AI clients
+    evidence: [apps/api/src/routes/mcp.ts]
+not_included: [Password reset by email, Single sign-on or social login, Online payments, Virus scanning, Translated interface]
+good_for: Individuals or groups hosting their own files
+not_for: Paid hosting businesses needing billing
+data_model: [users, files, folders, tags, folder_share, roles, api_keys, webhooks]
+auth: [email-password, other, api-key, oauth]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 670, loc: 69144, tokens: 988376}
+requires: [node 26, apt ffmpeg libimage-exiftool-perl]
+setup: [npm install --global --prefix "$HOME/.local" pnpm@12.16.1, 'PATH="$HOME/.local/bin:$PATH" pnpm install --frozen-lockfile', 'PATH="$HOME/.local/bin:$PATH" pnpm db:migrate']
+build: null
+run: PATH="$HOME/.local/bin:$PATH" pnpm dev
+test: null
+port: 24424
+open: /
+env_required: [VP_GIT_HOOKS, BASE_API_URL]
+config_files:
+  - {path: apps/api/.env.development, purpose: 'Local development settings for the API, based on apps/api/.env.example, with test credentials.'}
+structure:
+  - {path: apps/api/src/routes, role: 'HTTP API, MCP and OAuth routes'}
+  - {path: apps/api/src/services, role: 'Sessions, passkeys, roles, invites, webhooks'}
+  - {path: apps/api/src/util, role: 'File processing, storage and permissions'}
+  - {path: apps/api/src/schemas, role: Request and response schemas}
+  - {path: apps/api/src/server.ts, role: Startup and first admin account}
+  - {path: apps/api/drizzle, role: SQL migrations}
+  - {path: apps/frontend/src/routes, role: Web pages}
+  - {path: apps/frontend/src/components, role: Interface components}
+  - {path: docker, role: Container image and compose setup}
+customize:
+  - {what: 'Home page text, feature cards and project links', where: apps/frontend/src/routes/_default.index.tsx}
+  - {what: 'Default site name, upload limits, quota, signup', where: apps/api/src/schemas/settings.ts}
+  - {what: Colors and global styles, where: apps/frontend/src/styles/globals.css}
+  - {what: Logo component, where: apps/frontend/src/components/SiteLogo.tsx}
+  - {what: Dashboard menu, where: apps/frontend/src/components/Sidebar.tsx}
+  - {what: Database tables, where: apps/api/src/db/schema}
+  - {what: 'Admin login, secret, storage; copy to .env.development', where: apps/api/.env.example}
+known_issues: ['Sign-in uses a username, not an email.']
+source: https://github.com/chibisafe/chibisafe
+commit: "2714d02ce868c3ae012dd14f95ab2f6ec61497b1"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "983c3814af2a187d12c0df4aa747540d824320bcf885d875d16779b12085ec67"}
+copyright: Copyright (c) 2023 chibisafe
+stars: 2831
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2026-12-31"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2026-12-31"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

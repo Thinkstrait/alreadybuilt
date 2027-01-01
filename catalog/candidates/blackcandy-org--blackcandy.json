@@ -1,0 +1,110 @@
+{
+ "category": "music-player",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "blackcandy-org--blackcandy",
+  "backing_services": [],
+  "size": {
+   "files": 404,
+   "loc": 12747,
+   "tokens": 178757
+  },
+  "requires": [
+   "ruby 4.0",
+   "node 20",
+   "apt ffmpeg libvips42"
+  ],
+  "setup": [
+   "bundle install",
+   "npm ci",
+   "bin/rails db:prepare",
+   "bin/rails db:seed"
+  ],
+  "build": "npm run build",
+  "run": "bin/rails server -b 0.0.0.0 -p 3000",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/blackcandy-org/blackcandy",
+  "commit": "a3b2a4c10b57c2bdf8866e62ce599ae9439d2ef3",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "96dc39558674f10c2f217e010bd4c6b51b69c6644336782dc71d9a94925a4530"
+   }
+  ],
+  "copyright": null,
+  "stars": 4464,
+  "last_upstream_commit": "2026-11-19",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: RubyGems/debug GHSA-7r39-x8rp-x2hf, RubyGems/debug GHSA-wg5r-4h8f-3w25, RubyGems/websocket-driver GHSA-pf93-24xc-xgxc"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted music streaming server that runs with SQLite and needs no external accounts.",
+  "category": "music-player",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:4.0-bookworm",
+  "packages": [
+   "libvips42",
+   "ffmpeg"
+  ],
+  "php_extensions": [],
+  "node": "20",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "bundle install",
+   "npm ci",
+   "bin/rails db:prepare",
+   "bin/rails db:seed"
+  ],
+  "build": "npm run build",
+  "run": "bin/rails server -b 0.0.0.0 -p 3000",
+  "test": "bin/rails test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "application/json; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/sessions/new",
+  "title": "Black Candy",
+  "elements": 3
+ },
+ "page_text": "Email\nPassword",
+ "attempts": 1,
+ "usage": {
+  "input": 19521,
+  "output": 1116,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0502
+ }
+}

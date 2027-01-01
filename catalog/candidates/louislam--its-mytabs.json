@@ -1,0 +1,112 @@
+{
+ "category": "media-library",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "louislam--its-mytabs",
+  "backing_services": [],
+  "size": {
+   "files": 73,
+   "loc": 11508,
+   "tokens": 169537
+  },
+  "requires": [
+   "deno"
+  ],
+  "setup": [
+   "deno task setup",
+   "deno install",
+   "deno cache backend/*.ts test/*.ts"
+  ],
+  "build": null,
+  "run": "deno task start",
+  "test": "deno test --allow-all backend test",
+  "port": 47777,
+  "open": "/",
+  "env_required": [
+   "DENO_DIR",
+   "MYTABS_LAUNCH_BROWSER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/louislam/its-mytabs",
+  "commit": "2e2e4b90ebbee21117d4f47aa4226ac200ab20b3",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3c6f940a31942cc302250c3ea95065970ae9607c9a2a37ad92fddf8c2a732cb2"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Louis Lam",
+  "stars": 627,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2026-12-31",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2026-12-31"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted guitar and bass tab viewer with a web UI, using an embedded database and needing no external account.",
+  "category": "media-library",
+  "app_type": "web",
+  "verify": "web",
+  "image": "denoland/deno:debian-2.9.5",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DENO_DIR",
+    "value": "../.deno-dir"
+   },
+   {
+    "name": "MYTABS_LAUNCH_BROWSER",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "deno task setup",
+   "deno install",
+   "deno cache backend/*.ts test/*.ts"
+  ],
+  "build": null,
+  "run": "deno task start",
+  "test": "deno test --allow-all backend test",
+  "example": null,
+  "port": 47777,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:47777",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:47777/register",
+  "title": "It's MyTabs",
+  "elements": 5
+ },
+ "page_text": "It's MyTabs\n\nCreate your admin account\n\nEmail\nPassword\nRepeat Password\nCreate\nIt's MyTabs 1.8.0GitHub",
+ "attempts": 1,
+ "usage": {
+  "input": 17317,
+  "output": 1714,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05177
+ }
+}
