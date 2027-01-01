@@ -1,0 +1,111 @@
+{
+ "category": "crm",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "moetiker--donorflow",
+  "backing_services": [],
+  "size": {
+   "files": 154,
+   "loc": 18551,
+   "tokens": 259742
+  },
+  "requires": [
+   "node 26"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "npx --yes pnpm@11.4.0 install --frozen-lockfile",
+   "npx prisma generate",
+   "npx prisma db push --url file:./dev.db",
+   "npm run db:seed"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "port": 7526,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/moetiker/DonorFlow",
+  "commit": "c456b48382477949022e7af1e7be29a90ceb47f8",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6030e33d5aaf5d5dac2f3bc1ddc9da6983ad746765935aa84509f12926bed828"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Manuel Oetiker",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted donation management web app that runs on SQLite, with OpenID Connect and mail as optional features.",
+  "category": "crm",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "file:./dev.db"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "npx --yes pnpm@11.4.0 install --frozen-lockfile",
+   "npx prisma generate",
+   "npx prisma db push --url file:./dev.db",
+   "npm run db:seed"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "example": null,
+  "port": 7526,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:7526",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:7526/login?callbackUrl=http%3A%2F%2Flocalhost%3A7526%2F",
+  "title": "Gönnerverwaltung",
+  "elements": 4
+ },
+ "page_text": "DonorFlow\nMusikverein Alpenklang\n\nPlease sign in\n\nUsername\nPassword\nSign In\nVersion 1.3.0",
+ "attempts": 2,
+ "usage": {
+  "input": 36183,
+  "output": 4299,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11535
+ }
+}

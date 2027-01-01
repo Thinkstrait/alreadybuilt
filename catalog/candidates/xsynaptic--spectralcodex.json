@@ -1,0 +1,115 @@
+{
+ "category": "blog-cms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "xsynaptic--spectralcodex",
+  "backing_services": [],
+  "size": {
+   "files": 827,
+   "loc": 55675,
+   "tokens": 756000
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npx --yes pnpm@12.31.0 install",
+   "cp .env.example .env"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": null,
+  "port": 4321,
+  "open": "/",
+  "env_required": [
+   "ONNXRUNTIME_NODE_INSTALL",
+   "ONNXRUNTIME_NODE_INSTALL_CUDA"
+  ],
+  "config_files": [],
+  "source": "https://github.com/xsynaptic/spectralcodex",
+  "commit": "0610fe0c9dd59066f8c96537aba855452dcaeef7",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a186d99d14882b586c3eb34c99e13683d14dd4c0fca82f162bc8bd563ba24985"
+   }
+  ],
+  "copyright": "Copyright (c) 2024-2026 Alexander Synaptic (spectralcodex.com)",
+  "stars": 4,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /__astro-font-devtools/catalog 502",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Astro website that runs on the included demo content, and only extras such as map tiles and analytics need external accounts.",
+  "category": "blog-cms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ONNXRUNTIME_NODE_INSTALL",
+    "value": "skip"
+   },
+   {
+    "name": "ONNXRUNTIME_NODE_INSTALL_CUDA",
+    "value": "skip"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@12.31.0 install",
+   "cp .env.example .env"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test -- --run",
+  "example": null,
+  "port": 4321,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:4321",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/__astro-font-devtools/catalog 502"
+  ],
+  "url": "http://[::1]:4321/",
+  "title": "Spectral Codex",
+  "elements": 71
+ },
+ "page_text": "SKIP TO CONTENT\nSpectral Codex\nAtlas\nLocations\nPosts\nRegions\nThemes\nSeries\nAbout\nAlexander Synaptic\nCurator, Spectral Codex\n\nWelcome to Spectral Codex, a digital garden, a travel journal, photography portfolio, and geospatial database curated by Alexander Synaptic. This site is completely ad-free and features no sponsored content, though you’re welcome to support my work via Patreon if you like what you find here. Read a little more about my background and motivations, or start browsing the collection!\n\nCurrently this project features 4 locations (0 with images), 6 posts, 4 regions, 1 themes, 1 images, 4 outbound links, and 1,244 words, mostly covering topics related to Taiwan. Gathered below are some of the better and more recent links from around the site to get you started…\n\nRECENT UPDATES\nExample Post 1\nExample Region 1\nExample Region 2\nDecember 6th, 2022\nExample Post 2\nExample Region 1\nExample Region 2\nDecember 6th, 2022\nExample Post 3\nExample Region 1\nExample Region 2\nDecember 6t",
+ "attempts": 3,
+ "usage": {
+  "input": 77161,
+  "output": 5504,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.20936
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "category": "pos",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "levimbraga--charity-bazaar-pos",
+  "backing_services": [],
+  "size": {
+   "files": 299,
+   "loc": 39998,
+   "tokens": 596437
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx --yes pnpm@12.3.4 install --frozen-lockfile",
+   "cp apps/api/.dev.vars.example apps/api/.dev.vars",
+   "npx --yes pnpm@12.3.4 --filter @charity-bazaar-pos/api db:migrate:local"
+  ],
+  "build": "npx --yes pnpm@12.3.4 build",
+  "run": "npx --yes pnpm@12.3.4 --filter @charity-bazaar-pos/api dev",
+  "test": "npx --yes pnpm@12.3.4 test",
+  "port": 8787,
+  "open": "/",
+  "env_required": [
+   "WRANGLER_SEND_METRICS",
+   "npm_config_prefer_offline"
+  ],
+  "config_files": [],
+  "source": "https://github.com/levimbraga/charity-bazaar-pos",
+  "commit": "02c8b6fd6a57c7351c216b9a0c2c2ccc8c957aaa",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "18a52dacf04b8bd339138457e77a31a06aa102b9272c6a1e867559b368cad0d3"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Levi Braga",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-17",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/pnpm GHSA-jg5c-8mvg-5wph"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete point-of-sale web app with an admin panel, and its Cloudflare Worker and D1 database run locally through wrangler without an account.",
+  "category": "pos",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "WRANGLER_SEND_METRICS",
+    "value": "false"
+   },
+   {
+    "name": "npm_config_prefer_offline",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@12.3.4 install --frozen-lockfile",
+   "cp apps/api/.dev.vars.example apps/api/.dev.vars",
+   "npx --yes pnpm@12.3.4 --filter @charity-bazaar-pos/api db:migrate:local"
+  ],
+  "build": "npx --yes pnpm@12.3.4 build",
+  "run": "npx --yes pnpm@12.3.4 --filter @charity-bazaar-pos/api dev",
+  "test": "npx --yes pnpm@12.3.4 test",
+  "example": null,
+  "port": 8787,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8787",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8787/",
+  "title": "Caixa do Bazar",
+  "elements": 5
+ },
+ "page_text": "Caixa do Bazar\n\n?\nLigar este computador ao bazar\n\nPeça à responsável um código de 6 números (ela cria no painel, em “Computadores”). Isso é feito uma vez só, com internet.\n\nCódigo de 6 números\nNome deste computador\n\nAparece no alto da tela e nos relatórios. Ex.: Caixa 1, Caixa 2, Caixa da entrada.\n\nLigar este computador\n\nÉ a responsável pelo bazar? Abrir o painel",
+ "attempts": 2,
+ "usage": {
+  "input": 40093,
+  "output": 4018,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.12037
+ }
+}

@@ -1,0 +1,73 @@
+schema_version: 1
+id: alexofrhodes--guide
+name: Guide
+description: Turns Markdown notes into a static website, set up here as a demo of interactive widgets.
+category: blog-cms
+keywords: [notes, digital garden, blog, wiki, documentation, knowledge base]
+stack: [typescript, nodejs, preact]
+app_type: web
+features:
+  - text: Builds a static site from Markdown files
+    evidence: [quartz/build.ts]
+  - text: Quiz, flashcard, map and panorama widgets from code blocks
+    evidence: [plugins/hotspots/hotspots-hydrate.js]
+  - text: Search, explorer, graph view and backlinks
+    evidence: [quartz.config.yaml]
+  - text: Obsidian-style links and callouts, math, diagrams
+    evidence: [quartz.config.yaml]
+  - text: Password-encrypted pages
+    evidence: [quartz.config.yaml]
+  - text: Sitemap and RSS feed
+    evidence: [quartz/plugins/builtins/contentIndex.ts]
+  - text: Watches files and rebuilds on change
+    evidence: [quartz/build.ts]
+  - text: Offline build that opens from disk
+    evidence: [quartz/util/offline.ts]
+not_included: [Browser-based content editor, User accounts and login, Database]
+good_for: Publishing Markdown or Obsidian notes as a static docs site or digital garden
+not_for: Sites that need online editing, accounts or server-side logic
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, ar, ca, cs, de, es, fa, fi, fr, he, hu, id, it, ja, kk, ko, lt, nb, nl, pl, pt-BR, ro, ru, th, tr, uk, vi, zh-CN, zh-TW]
+size: {files: 246, loc: 45606, tokens: 643620}
+requires: [node 22]
+setup: [npm ci, npx quartz plugin install]
+build: null
+run: npx quartz build --serve
+test: npm test
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: content, role: Markdown pages and widget demo data}
+  - {path: quartz.config.yaml, role: 'Site settings, theme, plugins and layout'}
+  - {path: plugins/hotspots, role: Local plugin for the interactive widgets}
+  - {path: quartz/build.ts, role: Build and watch pipeline}
+  - {path: quartz/cli, role: Command-line commands}
+  - {path: quartz/components, role: Page rendering and frames}
+  - {path: quartz/plugins, role: 'Plugin loader, built-ins and emitters'}
+customize:
+  - {what: Pages and notes, where: content}
+  - {what: 'Title, base URL, colors, fonts and analytics', where: quartz.config.yaml}
+  - {what: Footer links and enabled plugins, where: quartz.config.yaml}
+  - {what: Extra site styles, where: quartz/styles/custom.scss}
+  - {what: Widget behavior, where: plugins/hotspots/hotspots-hydrate.js}
+  - {what: Widget styles; loaded after hotspots.css, where: plugins/hotspots/plugin-styles.css}
+  - {what: GitHub Pages deployment, where: ".github/workflows/deploy.yml"}
+known_issues: [Graph view and web fonts need the internet, The widget plugin refers to a vendor folder that is not in the repository, Home page is titled index]
+source: https://github.com/alexofrhodes/guide
+commit: beeb9fd307a49d598967df58eb24f4ca3ae2539d
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: "3553b1bda6785a2fdb0ccb5f1c93ea0b7969ae1456d0bb734964ae73ef02a1dc"}
+copyright: Copyright (c) 2021 jackyzha0
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

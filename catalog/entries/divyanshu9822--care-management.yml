@@ -1,0 +1,73 @@
+schema_version: 1
+id: divyanshu9822--care-management
+name: Care Management
+description: Helps Medicare ACO teams find, follow up and evaluate patients who return to hospital.
+category: health-tracking
+keywords: [nurse, hospital, medicare, case management, readmission]
+stack: [python, fastapi, postgresql, react]
+app_type: web
+features:
+  - text: Downloads claims from Medicare BCDA
+    evidence: [server/src/care_management/medicare/bcda.py]
+  - text: Finds patients with an approved rule
+    evidence: [server/src/care_management/finder/rule.py]
+  - text: Urgency-ordered nurse work list
+    evidence: [server/src/care_management/finder/work_list.py]
+  - text: Calls, consent, goals, tasks, medicine review
+    evidence: [server/src/care_management/careplan/plan.py, server/src/care_management/outreach/actions.py]
+  - text: Random draw for limited places
+    evidence: [server/src/care_management/program/drawing.py]
+  - text: Compares stays, ER visits and payments
+    evidence: [server/src/care_management/results/comparing.py]
+  - text: Phone-code sign-in and tamper-evident log
+    evidence: [server/src/care_management/access/sign_in.py, server/src/care_management/audit/chain.py]
+not_included: ['Diagnosis, risk scores or AI', Appointment scheduling, Texting or dialing patients, EHR or hospital alert feeds, More than one ACO per install]
+good_for: Medicare ACO nurse programs for heart failure or COPD
+not_for: Clinics without Medicare claims
+data_model: [patient, claim, stay, program, candidate, enrollment, draw, task]
+auth: [email-password]
+external_services: [Medicare BCDA API]
+backing_services: [postgresql, smtp]
+ui_languages: [en]
+size: {files: 409, loc: 40181, tokens: 691930}
+requires: [python 3.15, node 26]
+setup: [pip install uv, cd server && python -m uv sync --frozen --no-dev, cd medicare-stand-in && python -m uv sync --frozen --no-dev, cd ui && npm ci, server/.venv/bin/python make_keys.py, server/.venv/bin/python make_database.py, server/.venv/bin/care-management migrate, server/.venv/bin/care-management load-demo]
+build: cd ui && npm run build
+run: sh start.sh
+test: null
+port: 8080
+open: /
+env_required: [CARE_MODE, CARE_SITE_URL, CARE_DATABASE_HOST, CARE_OWNER_KEYS, CARE_APP_KEYS, CARE_API_KEYS, CARE_WORKER_KEYS, CARE_DOWNLOADER_KEYS, CARE_MAIL_KEYS, CARE_INBOX_KEYS, CARE_INBOX_DIR, CARE_MAIL_HOST, CARE_DEMO_PATIENTS, STAND_IN_PATIENTS, CARE_STAND_IN_URL, CARE_NPI_REGISTRY_URL, CARE_MEDICINE_LIST_URL]
+config_files:
+  - {path: make_keys.py, purpose: 'Creates the app''s keys as a normal user, without changing file ownership.'}
+  - {path: make_database.py, purpose: Creates the database and the owner account that the PostgreSQL container would otherwise provide.}
+  - {path: start.sh, purpose: 'Starts the Medicare stand-in, API, background workers and web interface.'}
+structure:
+  - {path: server/src/care_management, role: 'API, workers and logic by area'}
+  - {path: server/migrations/sql, role: 'Tables, rules and access rights'}
+  - {path: ui/src, role: React screens}
+  - {path: medicare-stand-in, role: Fake Medicare service for the demo}
+  - {path: compose.yaml, role: Real deployment}
+  - {path: compose.demo.yaml, role: Demo with made-up patients}
+customize:
+  - {what: Default finding rule, where: server/src/care_management/finder/rule.py}
+  - {what: Assessment questions, where: server/src/care_management/careplan/questions.py}
+  - {what: Goals suggested from answers, where: server/src/care_management/careplan/suggestions.py}
+  - {what: Side menu by role, where: ui/src/app/menu.ts}
+  - {what: Colors, where: ui/src/styles/tokens.css}
+  - {what: Email wording, where: server/src/care_management/mail/words.py}
+  - {what: Made-up demo data, where: server/src/care_management/demo}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', Untested against Medicare's real service, Needs Python 3.15 and Node 26]
+source: https://github.com/Divyanshu9822/care-management
+commit: "33aaf7f20dbd6de844b0088020354c8a07bfc096"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: null
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

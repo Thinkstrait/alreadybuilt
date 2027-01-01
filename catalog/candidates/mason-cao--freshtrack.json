@@ -1,0 +1,146 @@
+{
+ "category": "inventory",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mason-cao--freshtrack",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 303,
+   "loc": 21032,
+   "tokens": 320346
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npm run db:migrate",
+   "npm run db:seed:categories",
+   "npm run db:seed:recipes"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm run test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "AUTH_SECRET",
+   "AUTH_URL",
+   "NEXT_PUBLIC_SITE_URL",
+   "GOOGLE_CLIENT_ID",
+   "GOOGLE_CLIENT_SECRET"
+  ],
+  "config_files": [],
+  "source": "https://github.com/mason-cao/freshtrack",
+  "commit": "30e3803075884a6324aa030b2333806d67cc27e8",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6a1f78bcea769bd43791d3877d076754334f985959431558962bfe4dfc1d1807"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Mason Cao",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /_next/image 500, /_next/image 500, /_next/image 500"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Next.js pantry tracker; it starts with a local PostgreSQL, and Google sign-in and email are only needed for some features.",
+  "category": "inventory",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "AUTH_SECRET",
+    "value": "test-secret-test-secret-test-secret-test"
+   },
+   {
+    "name": "AUTH_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "NEXT_PUBLIC_SITE_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "GOOGLE_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "GOOGLE_CLIENT_SECRET",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npm run db:migrate",
+   "npm run db:seed:categories",
+   "npm run db:seed:recipes"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm run test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/_next/image 500",
+   "/_next/image 500",
+   "/_next/image 500",
+   "/_next/image 500",
+   "/_next/image 500"
+  ],
+  "url": "http://localhost:3000/",
+  "title": "FreshTrack: pantry, fridge and freezer tracker",
+  "elements": 84
+ },
+ "page_text": "Skip to main content\nWhy it matters\nHow it works\nGuides\nFAQ\nPricing\nSign in\nStop throwing out groceries.\n\nFreshTrack is a free pantry tracker that shows what's about to expire, suggests recipes to use it up, and tracks the estimated value you've saved. Built for busy households.\n\nSign in with Google\nSee how it works\n\nUSED TONIGHT\n\nYogurt, spinach, salmon\n\n$24 added to this month's savings.\n\nTHE PROBLEM\n\nA household of four can lose about $2,913 in food each year.\n\nOften it's produce that got pushed to the back of the fridge, or something you meant to cook and forgot you had.\n\n30-40%\nof the U.S. food supply goes uneaten\nUSDA\n$2,913\nestimated annual cost for a household of four\nU.S. EPA, 2025\n58%\nof fugitive methane from U.S. landfills comes from food waste\nU.S. EPA\n\nHOW IT WORKS\n\nScan, check, cook, log.\n\nScan groceries as you unpack, check what's about to expire, cook with it, and log what you used or threw out.\n\n01 · SCAN\n\nAdd groceries with your camera.\n\nPoint your phone at a barcode.",
+ "attempts": 1,
+ "usage": {
+  "input": 18877,
+  "output": 1105,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0488
+ }
+}

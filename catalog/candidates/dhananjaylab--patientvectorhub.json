@@ -1,0 +1,175 @@
+{
+ "category": "chatbot-rag",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "dhananjaylab--patientvectorhub",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 224,
+   "loc": 22843,
+   "tokens": 383215
+  },
+  "requires": [
+   "python 3.11",
+   "node 22"
+  ],
+  "setup": [
+   "pip install -r api-gateway/requirements.txt",
+   "pip install -r rag-engine/requirements.txt",
+   "pip install -r vector-store/requirements.txt",
+   "cd api-gateway && python -m alembic upgrade head",
+   "python infra/scripts/seed_data.py",
+   "npm ci --prefix dashboard"
+  ],
+  "build": null,
+  "run": "(cd api-gateway && python -m uvicorn src.main:app --port 8000) & npm --prefix dashboard run dev",
+  "test": "npm --prefix dashboard test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "DATABASE_URL_SYNC",
+   "REDIS_URL",
+   "AUTH_ENABLED",
+   "VITE_AUTH_ENABLED",
+   "VITE_API_BASE_URL",
+   "OPENAI_API_KEY",
+   "ANTHROPIC_API_KEY",
+   "GEMINI_API_KEY",
+   "PYTHONPATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/dhananjaylab/PatientVectorHub",
+  "commit": "b659f6b365f81ab0819efbef665d59e5eb7a52ad",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "63a451741bdb0a97d2969351cf72edaf56030251910244d6142b738de14dffae"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Dhananjay Lokhande",
+  "stars": 0,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /v1/ingest/jobs 500, /v1/admin/vector-store/namespaces 500, /v1/ingest/jobs 500",
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete patient document RAG platform whose dashboard and API can start with local PostgreSQL and Redis, while querying and ingestion need external LLM, vector store and Kafka services.",
+  "category": "chatbot-rag",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql+asyncpg://app:app@localhost:5432/app"
+   },
+   {
+    "name": "DATABASE_URL_SYNC",
+    "value": "postgresql+psycopg2://app:app@localhost:5432/app"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://localhost:6379/0"
+   },
+   {
+    "name": "AUTH_ENABLED",
+    "value": "false"
+   },
+   {
+    "name": "VITE_AUTH_ENABLED",
+    "value": "false"
+   },
+   {
+    "name": "VITE_API_BASE_URL",
+    "value": "/v1"
+   },
+   {
+    "name": "OPENAI_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "ANTHROPIC_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "GEMINI_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "PYTHONPATH",
+    "value": "."
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -r api-gateway/requirements.txt",
+   "pip install -r rag-engine/requirements.txt",
+   "pip install -r vector-store/requirements.txt",
+   "cd api-gateway && python -m alembic upgrade head",
+   "python infra/scripts/seed_data.py",
+   "npm ci --prefix dashboard"
+  ],
+  "build": null,
+  "run": "(cd api-gateway && python -m uvicorn src.main:app --port 8000) & npm --prefix dashboard run dev",
+  "test": "npm --prefix dashboard test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/v1/ingest/jobs 500",
+   "/v1/admin/vector-store/namespaces 500",
+   "/v1/ingest/jobs 500",
+   "/v1/admin/vector-store/namespaces 500"
+  ],
+  "url": "http://[::1]:5173/dashboard",
+  "title": "PatientVectorHub",
+  "elements": 9
+ },
+ "page_text": "PatientVectorHub\nDashboard\nIngestion\nQuery\nAudit Logs\nMonitoring\nAdmin\ntenant: default…\ndev@localhost\nADMIN\nOverview\nACTIVE INGESTION JOBS\n0\nView all →\nVECTOR STORE\n—\nRAG QUERY\nRun a query →",
+ "attempts": 3,
+ "usage": {
+  "input": 103456,
+  "output": 6695,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.27386
+ }
+}

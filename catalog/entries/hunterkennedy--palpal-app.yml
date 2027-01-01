@@ -1,0 +1,74 @@
+schema_version: 1
+id: hunterkennedy--palpal-app
+name: palpal
+description: Searches podcast transcripts and shows listeners matching clips with timestamps and episode links.
+category: media-library
+keywords: [podcast, transcript search, quote finder, episodes, clips]
+stack: [python, nextjs, fastapi, postgresql]
+app_type: web
+features:
+  - text: Transcript search with highlighting and query correction
+    evidence: [palpal-conductor/routers/search.py]
+  - text: Show and date filters, grouping by show or episode
+    evidence: [palpal-frontend/src/components/SearchPage.tsx]
+  - text: Read the transcript around a result
+    evidence: [palpal-conductor/routers/public.py]
+  - text: Saved clips page without an account
+    evidence: [palpal-frontend/src/components/SavedPage.tsx]
+  - text: Scheduled discovery jobs for YouTube, Patreon and RSS
+    evidence: [palpal-conductor/scheduler.py]
+  - text: Job queue API for a transcription worker
+    evidence: [palpal-conductor/routers/worker.py]
+  - text: Admin API for podcasts and episodes
+    evidence: [palpal-conductor/routers/admin_podcasts.py, palpal-conductor/routers/admin_episodes.py]
+  - text: Aggregate search analytics
+    evidence: [palpal-conductor/analytics.py]
+not_included: [Built-in transcription, Listener accounts, Audio or video player, Speaker labels]
+good_for: Running a transcript search site for chosen podcasts
+not_for: Users who cannot run a separate transcription worker
+data_model: [podcasts, sources, episodes, transcript_chunks, jobs]
+auth: [other, api-key]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 303, loc: 44945, tokens: 645413}
+requires: [python 3.15, node 26]
+setup: [cd palpal-conductor && python -m venv .venv && .venv/bin/pip install --require-hashes -r requirements.lock, cd palpal-frontend && npm ci]
+build: cd palpal-frontend && npm run build
+run: (cd palpal-conductor && .venv/bin/python main.py) & sleep 8; cd palpal-frontend && ADMIN_PASSWORD_HASH=$(printf %s test-admin-password | npm run --silent hash-password) npm start -- -p 3001
+test: null
+port: 3001
+open: /
+env_required: [PIP_USER, DATABASE_URL, CONDUCTOR_URL, CONDUCTOR_ADMIN_KEY, BLURB_API_KEY, JWT_SECRET, SOURCE_URL_ENCRYPTION_KEY, TRUSTED_PROXY_HEADER, NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: palpal-conductor/routers, role: 'API routes for search, admin and worker'}
+  - {path: palpal-conductor/migrations, role: PostgreSQL schema and seed data}
+  - {path: palpal-conductor/job_queue.py, role: Job creation and queueing}
+  - {path: palpal-conductor/handlers.py, role: Completion and failure handlers for discover and process jobs}
+  - {path: palpal-frontend/src/app, role: Pages and API proxy routes}
+  - {path: palpal-frontend/src/components, role: 'Search, saved and admin screens'}
+  - {path: docker-compose.yml, role: Service and secret setup}
+customize:
+  - {what: Site title and metadata, where: palpal-frontend/src/app/layout.tsx}
+  - {what: 'Navigation links, including Ko-fi', where: palpal-frontend/src/components/Navbar.tsx}
+  - {what: Colors and styles, where: palpal-frontend/src/app/globals.css}
+  - {what: About page text, where: palpal-frontend/src/components/AboutPage.tsx}
+  - {what: Privacy policy text, where: palpal-frontend/src/components/PrivacyPage.tsx}
+  - {what: Terms of service text, where: palpal-frontend/src/components/TermsPage.tsx}
+  - {what: 'Ports and URLs, set in .env copied from this file', where: ".env.example"}
+  - {what: Search behavior, where: palpal-conductor/routers/search.py}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Needs the separate blurb worker, not in this repository', Docker needs a Compose override for keep-id]
+source: https://github.com/hunterkennedy/palpal-app
+commit: "151527c9c7371ddd3ab4f98d5d0944de07e79ea2"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "4f79898c7941ea39d397d8ea876c109cb0d9009dafaa88047a338b96046c350c"}
+copyright: Copyright 2026 Hunter Kennedy
+stars: 4
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,71 @@
+schema_version: 1
+id: ai-cfia--fertiscan
+name: FertiScan
+description: Reads fertilizer label photos with AI and checks them against regulations, for inspectors.
+category: document-management
+keywords: [fertilizer, label check, compliance, inspection, agriculture]
+stack: [python, fastapi, react, tanstack-start, postgresql]
+app_type: web
+features:
+  - text: Upload label photos
+    evidence: [backend/app/routes/labels/label_image.py]
+  - text: AI extraction of label fields
+    evidence: [backend/app/services/extraction.py]
+  - text: Form to review and correct label data
+    evidence: [frontend/src/routes/_layout/$productType/labels/$labelId/edit.tsx]
+  - text: AI compliance check per requirement
+    evidence: [backend/app/services/compliance.py]
+  - text: Saved compliance results with notes
+    evidence: [backend/app/controllers/compliance.py]
+  - text: Product catalog
+    evidence: [backend/app/routes/products.py]
+  - text: Admin user management
+    evidence: [frontend/src/components/Admin/AdminUsersDataGrid.tsx]
+not_included: [Animal feed label analysis, Registration number lookup in a registry, Report export to PDF or CSV]
+good_for: Reviewing English and French fertilizer labels; needs MinIO or S3 storage.
+not_for: Production use without work on sign-up and email.
+data_model: [Label, LabelImage, LabelData, FertilizerLabelData, NonComplianceDataItem, Product, Requirement, Legislation, Provision, User]
+auth: [email-password]
+external_services: [Azure OpenAI]
+backing_services: [postgresql]
+ui_languages: [en, fr]
+size: {files: 312, loc: 33451, tokens: 497303}
+requires: [python 3.13]
+setup: [pip install uv, cd backend && python -m uv sync, cd backend && .venv/bin/alembic upgrade head, cd backend && .venv/bin/python -m app.db.init_db]
+build: null
+run: cd backend && .venv/bin/fastapi dev app/main.py --port 8000
+test: null
+port: 8000
+open: /docs
+env_required: [ENVIRONMENT, SECRET_KEY, POSTGRES_SERVER, POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB, FIRST_SUPERUSER, FIRST_SUPERUSER_PASSWORD, FRONTEND_HOST, BACKEND_CORS_ORIGINS, STORAGE_ENDPOINT, STORAGE_BUCKET_NAME, STORAGE_REGION, MINIO_ROOT_USER, MINIO_ROOT_PASSWORD]
+config_files: []
+structure:
+  - {path: backend/app/routes, role: API endpoints}
+  - {path: backend/app/controllers, role: Business and database logic}
+  - {path: backend/app/services, role: AI extraction and compliance calls}
+  - {path: backend/app/db/models, role: Database tables}
+  - {path: backend/app/data, role: Legislation and requirement seed data}
+  - {path: frontend/src/routes, role: Web pages}
+  - {path: frontend/src/server, role: Server functions that call the API}
+customize:
+  - {what: Requirements that labels are checked against, where: backend/app/data/requirements.json}
+  - {what: Compliance check prompt, where: backend/app/prompt_templates/compliance_verification.md}
+  - {what: Fields extracted from labels, where: backend/app/schemas/label_data.py}
+  - {what: 'AI endpoint, key and model (set in a copy of this file)', where: backend/.env.example}
+  - {what: Interface texts, where: frontend/src/locales}
+  - {what: Colors and theme, where: frontend/src/components/ThemeProvider.tsx}
+  - {what: Sidebar menu, where: frontend/src/components/Common/SidebarItems.tsx}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Without SMTP settings, password recovery sends no email', "3 Python packages have critical vulnerabilities", Web UI is a separate server needing SESSION_SECRET]
+source: https://github.com/ai-cfia/fertiscan
+commit: "08fee77f5c9696c2de04d17ee024d771860f90c3"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0d055739ab952197c6d9e88dae9c5f6965ac867edcfd6aa59f881601752958cf"}
+copyright: Copyright (c) 2024 AI @ Canadian Food Inspection Agency (CFIA)
+stars: 5
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

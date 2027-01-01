@@ -1,0 +1,74 @@
+schema_version: 1
+id: bmmoskow--learn-ivrit
+name: Learn Ivrit
+description: Hebrew learners translate texts, save words and take quizzes.
+category: flashcards
+keywords: [hebrew, language learning, vocabulary, translation, flashcards, quiz, tanakh, bible]
+stack: [typescript, react, supabase, postgresql]
+app_type: web
+features:
+  - text: Translate between Hebrew and English
+    evidence: [supabase/functions/gemini-translate/translate.ts]
+  - text: Get Hebrew text from images or web pages
+    evidence: [supabase/functions/gemini-translate/ocr.ts, supabase/functions/gemini-translate/extract-url.ts]
+  - text: Load Tanakh chapters from Sefaria
+    evidence: [supabase/functions/sefaria-fetch/index.ts]
+  - text: Generate Hebrew passages with AI
+    evidence: [supabase/functions/generate-hebrew-passage/index.ts]
+  - text: Define a clicked word and save it
+    evidence: [supabase/functions/gemini-translate/define.ts]
+  - text: Bookmark passages
+    evidence: [src/hooks/useBookmarks/useBookmarks.ts]
+  - text: Vocabulary tests with adaptive word selection
+    evidence: [src/components/TestPanel/useTestPanel.ts, src/utils/adaptiveAlgorithm/selectAdaptiveWords.ts]
+  - text: Progress dashboard
+    evidence: [src/components/Dashboard/useDashboard.ts]
+not_included: [Audio pronunciation, Review due dates, Social sign-in, Offline use]
+good_for: Hebrew learners who study vocabulary from texts they read
+not_for: Learning other languages, or use without Supabase and Gemini
+data_model: [profiles, vocabulary_words, word_statistics, user_tests, bookmarks]
+auth: [email-password]
+external_services: [Supabase, Google Gemini]
+backing_services: []
+ui_languages: [en]
+size: {files: 415, loc: 53586, tokens: 805702}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev -- --config vite.local.config.mjs --port 5173
+test: null
+port: 5173
+open: /
+env_required: [VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_SUPABASE_PUBLISHABLE_KEY]
+config_files:
+  - {path: vite.local.config.mjs, purpose: 'Vite config without the SWC plugin, whose native addon fails to load here.'}
+structure:
+  - {path: src/App.tsx, role: Routes and page layout}
+  - {path: src/components, role: Feature screens with their hooks and helpers}
+  - {path: src/contexts/AuthContext/AuthContext.tsx, role: 'Email sign-in and sign-up, sign-out and guest mode'}
+  - {path: src/utils/adaptiveAlgorithm, role: Word selection and confidence scoring}
+  - {path: supabase/functions, role: 'Server functions for Gemini, Sefaria and email'}
+  - {path: supabase/migrations, role: Database schema and changes}
+  - {path: tests, role: Playwright browser tests}
+customize:
+  - {what: App name and client settings, where: src/config/app.ts}
+  - {what: 'Supabase URL and key, in a copy of this file', where: ".env.example"}
+  - {what: Gemini model, where: supabase/functions/_shared/gemini.ts}
+  - {what: Server limits for word definitions and image OCR, where: supabase/functions/gemini-translate/config.ts}
+  - {what: Email sender addresses and domain, where: supabase/functions/_shared/resend.ts}
+  - {what: Starter words for guests, where: src/data/defaultVocabulary.ts}
+  - {what: Navigation bar items and labels, where: src/components/Navigation/Navigation.tsx}
+known_issues: [The passage function sends any caller's prompt to Gemini, Web page extraction needs no sign-in and has no rate limit]
+source: https://github.com/bmmoskow/Learn-Ivrit
+commit: "12c1a1881c507d1ad91c8e950b4e65436130d014"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "23bfc431adff496d85dc70fbed25575511e892b1cca3ea115bb566e794c1ed3c"}
+copyright: Copyright (c) 2025 Benjamin Moskowitz
+stars: 3
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

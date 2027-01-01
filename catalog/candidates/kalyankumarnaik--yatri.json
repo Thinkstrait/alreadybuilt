@@ -1,0 +1,159 @@
+{
+ "category": "maps-delivery",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "kalyankumarnaik--yatri",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 318,
+   "loc": 31148,
+   "tokens": 414288
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx -y pnpm@12.15.0 install --frozen-lockfile",
+   "npx -y pnpm@12.15.0 db:generate",
+   "npx -y pnpm@12.15.0 --filter @yatri/database db:push",
+   "npx -y pnpm@12.15.0 --filter \"@yatri/database^...\" build",
+   "npx -y pnpm@12.15.0 db:seed"
+  ],
+  "build": "npx -y pnpm@12.15.0 build",
+  "run": "npx -y pnpm@12.15.0 --parallel --filter @yatri/web --filter @yatri/api start",
+  "test": "npx -y pnpm@12.15.0 test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "REDIS_URL",
+   "JWT_ACCESS_SECRET",
+   "JWT_REFRESH_SECRET",
+   "FARELOCK_HMAC_SECRET",
+   "DEMO_SEED_PASSWORD",
+   "NEXT_TELEMETRY_DISABLED",
+   "npm_config_prefer_offline"
+  ],
+  "config_files": [],
+  "source": "https://github.com/kalyankumarnaik/YATRI",
+  "commit": "616cd498485dee70cb87471ab6054ab317e1906a",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "79ee66a65eadb730c218994946ba01d69b1f86ed03912a38b5a923674f2f32be"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 YATRI Contributors",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from c.tile.openstreetmap.org, a.tile.openstreetmap.org, b.tile.openstreetmap.org",
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete ride-hailing platform with web portals and an API that runs locally with PostgreSQL and Redis, using sandbox and mock providers instead of paid accounts.",
+  "category": "maps-delivery",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app?schema=public"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://localhost:6379"
+   },
+   {
+    "name": "JWT_ACCESS_SECRET",
+    "value": "test-access-secret-minimum-32-characters"
+   },
+   {
+    "name": "JWT_REFRESH_SECRET",
+    "value": "test-refresh-secret-minimum-32-characters"
+   },
+   {
+    "name": "FARELOCK_HMAC_SECRET",
+    "value": "test-farelock-secret-minimum-32-characters"
+   },
+   {
+    "name": "DEMO_SEED_PASSWORD",
+    "value": "TestPassword123!"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   },
+   {
+    "name": "npm_config_prefer_offline",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx -y pnpm@12.15.0 install --frozen-lockfile",
+   "npx -y pnpm@12.15.0 db:generate",
+   "npx -y pnpm@12.15.0 --filter @yatri/database db:push",
+   "npx -y pnpm@12.15.0 --filter \"@yatri/database^...\" build",
+   "npx -y pnpm@12.15.0 db:seed"
+  ],
+  "build": "npx -y pnpm@12.15.0 build",
+  "run": "npx -y pnpm@12.15.0 --parallel --filter @yatri/web --filter @yatri/api start",
+  "test": "npx -y pnpm@12.15.0 test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "c.tile.openstreetmap.org",
+   "a.tile.openstreetmap.org",
+   "b.tile.openstreetmap.org"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "YATRI — Your Journey, Our Priority.",
+  "elements": 114
+ },
+ "page_text": "Skip to main content\nYATRI\nHome\nBook a Ride\nServices\nSafety\nBecome a Captain\nYATRI Campus\nYATRI Plus\nAbout Us\nContact\nLogin\nRegister\nSmarter • Safer • Greener\nUrban mobility engineered for clarity and safety.\n\nYour Journey, Our Priority. Lock transparent integer-verified fares with YATRI FareLock, match faster with SmartMatch, and ride with YATRI Shield & EV-first options.\n\nInstant Route & Fare Estimator\nBengaluru • 5.4 km • ~18 min\nQuick sample corridor\nBLR: MG Road Metro Station → Indiranagar 100ft Road\nHYD: HITEC City Mindspace → Secunderabad Railway Station\nPUN: Shivajinagar Plaza → Hinjewadi Phase 2 Tech Park\nPickup\nDestination\nFareLock estimate for YATRI EV: ₹153.30\nBook Ride\n+\n−\n Leaflet | © OpenStreetMap contributors\nOpenStreetMap\nSimulated GPS (1)\nYATRI Bike\n\nAffordable two-wheeler transportation for rapid urban hops.\n\n₹75.80\n1 seats\n~3 min ETA\n~42 gCO2/km est.\nYATRI Auto\n\nConvenient three-wheeler auto-rickshaw transportation.\n\n₹116.40\n3 seats\n~4 min ETA\n~68 gCO2/km est.\nYATRI",
+ "attempts": 2,
+ "usage": {
+  "input": 68881,
+  "output": 5806,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.19582
+ }
+}

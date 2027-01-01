@@ -1,0 +1,139 @@
+{
+ "category": "school-management",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "mustafakurtt-archived--uniclub-backend",
+  "backing_services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "size": {
+   "files": 519,
+   "loc": 44043,
+   "tokens": 712143
+  },
+  "requires": [
+   "bun 1"
+  ],
+  "setup": [
+   "bun install --frozen-lockfile",
+   "bun run db:migrate",
+   "bun run db:seed"
+  ],
+  "build": null,
+  "run": "bun run start",
+  "test": null,
+  "port": 3000,
+  "open": "/health",
+  "env_required": [
+   "PORT",
+   "NODE_ENV",
+   "DATABASE_URL",
+   "REDIS_URL",
+   "JWT_SECRET",
+   "SMTP_HOST",
+   "SMTP_PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/mustafakurtt-archived/uniclub-backend",
+  "commit": "e6fa221ba335a1e0cd2e65d33c68f45f2a2a9a78",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ef4a63ba1632e1032f0646d16946ec541d993c9967834930093cbca8549b4ea4"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Mustafa Kurt",
+  "stars": 0,
+  "last_upstream_commit": "2026-08-02",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete multi-tenant university club management API that needs only PostgreSQL, Redis and SMTP, all of which are available.",
+  "category": "school-management",
+  "app_type": "api",
+  "verify": "api",
+  "image": "oven/bun:1",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "PORT",
+    "value": "3000"
+   },
+   {
+    "name": "NODE_ENV",
+    "value": "development"
+   },
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://localhost:6379"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "local-test-only-jwt-value-0123456789-abcdefgh"
+   },
+   {
+    "name": "SMTP_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "SMTP_PORT",
+    "value": "1025"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bun install --frozen-lockfile",
+   "bun run db:migrate",
+   "bun run db:seed"
+  ],
+  "build": null,
+  "run": "bun run start",
+  "test": "bun run test:all",
+  "example": null,
+  "port": 3000,
+  "open": "/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"status\":\"ok\",\"environment\":\"development\",\"checks\":{\"database\":\"up\",\"cache\":\"up\"},\"timestamp\":\"2027-01-01T13:22:07.631Z\"}",
+ "attempts": 1,
+ "usage": {
+  "input": 31323,
+  "output": 1444,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07709
+ }
+}

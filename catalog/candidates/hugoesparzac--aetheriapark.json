@@ -1,0 +1,170 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "hugoesparzac--aetheriapark",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 365,
+   "loc": 52182,
+   "tokens": 742707
+  },
+  "requires": [
+   "dotnet sdk 10.0",
+   "node 22"
+  ],
+  "setup": [
+   "dotnet restore backend/AetheriaPark.slnx",
+   "npm --prefix frontend ci"
+  ],
+  "build": "dotnet build backend/src/AetheriaPark.API",
+  "run": "dotnet run --project backend/src/AetheriaPark.API --no-build & npm --prefix frontend start",
+  "test": "dotnet test backend/tests/AetheriaPark.UnitTests",
+  "port": 4200,
+  "open": "/",
+  "env_required": [
+   "ASPNETCORE_ENVIRONMENT",
+   "ASPNETCORE_URLS",
+   "ConnectionStrings__DefaultConnection",
+   "Jwt__Issuer",
+   "Jwt__Audience",
+   "Jwt__SigningKey",
+   "BootstrapAdmin__FirstName",
+   "BootstrapAdmin__LastName",
+   "BootstrapAdmin__DocumentNumber",
+   "BootstrapAdmin__Email",
+   "BootstrapAdmin__Username",
+   "BootstrapAdmin__Password",
+   "NG_CLI_ANALYTICS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/hugoesparzac/AetheriaPark",
+  "commit": "8d005a988199808c577a4861d9c2031a537a3392",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8390e14a97817a645f9db85d786e00331984e6ea41d24d1f97ff116612c90f8c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Hugo Esparza Castañeda",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-17",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete amusement park management system (.NET API and Angular frontend) that needs only PostgreSQL.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   },
+   {
+    "name": "ASPNETCORE_URLS",
+    "value": "http://localhost:5000"
+   },
+   {
+    "name": "ConnectionStrings__DefaultConnection",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "Jwt__Issuer",
+    "value": "AetheriaPark"
+   },
+   {
+    "name": "Jwt__Audience",
+    "value": "AetheriaParkPortal"
+   },
+   {
+    "name": "Jwt__SigningKey",
+    "value": "test-signing-key-test-signing-key-test-signing-key-test-signing-key"
+   },
+   {
+    "name": "BootstrapAdmin__FirstName",
+    "value": "Ada"
+   },
+   {
+    "name": "BootstrapAdmin__LastName",
+    "value": "Lovelace"
+   },
+   {
+    "name": "BootstrapAdmin__DocumentNumber",
+    "value": "ADMIN-001"
+   },
+   {
+    "name": "BootstrapAdmin__Email",
+    "value": "admin@aetheria.park"
+   },
+   {
+    "name": "BootstrapAdmin__Username",
+    "value": "admin"
+   },
+   {
+    "name": "BootstrapAdmin__Password",
+    "value": "Test-Passw0rd!"
+   },
+   {
+    "name": "NG_CLI_ANALYTICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore backend/AetheriaPark.slnx",
+   "npm --prefix frontend ci"
+  ],
+  "build": "dotnet build backend/src/AetheriaPark.API",
+  "run": "dotnet run --project backend/src/AetheriaPark.API --no-build & npm --prefix frontend start",
+  "test": "dotnet test backend/tests/AetheriaPark.UnitTests",
+  "example": null,
+  "port": 4200,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:4200",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:4200/login",
+  "title": "Frontend",
+  "elements": 3
+ },
+ "page_text": "AETHERIAPARK\n\nPortal interno\n\nAcceso exclusivo para personal del parque.\n\nUsuario\nContraseña\nIngresar",
+ "attempts": 1,
+ "usage": {
+  "input": 29543,
+  "output": 2425,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08334
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "category": "inventory",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "jacksonfergusondev--star-ground",
+  "backing_services": [],
+  "size": {
+   "files": 245,
+   "loc": 55204,
+   "tokens": 829368
+  },
+  "requires": [
+   "python 3.14",
+   "node 24",
+   "apt libgl1 libglib2.0-0"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --locked --no-dev",
+   "npx --yes pnpm@12.16.1 --dir web install --frozen-lockfile"
+  ],
+  "build": "npm --prefix web run build",
+  "run": ".venv/bin/uvicorn star_ground.server:app --host 0.0.0.0 --port 8000",
+  "test": null,
+  "port": 8000,
+  "open": "/app/",
+  "env_required": [
+   "STAR_GROUND_SITE_DIR",
+   "PUBLIC_API_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/JacksonFergusonDev/star-ground",
+  "commit": "d8e4c944a14140835a58adf805f8a98b0a45cd40",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "da1497fd76ebd74facfc10ab157cd9865a3b7af6bc2767f469aff06910fa8f35"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Jackson Ferguson",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete web app (FastAPI API plus Astro site) for building parts shopping lists, and it runs locally without accounts or external services.",
+  "category": "inventory",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.14-bookworm",
+  "packages": [
+   "libgl1",
+   "libglib2.0-0"
+  ],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "STAR_GROUND_SITE_DIR",
+    "value": "web/dist"
+   },
+   {
+    "name": "PUBLIC_API_URL",
+    "value": ""
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --locked --no-dev",
+   "npx --yes pnpm@12.16.1 --dir web install --frozen-lockfile"
+  ],
+  "build": "npm --prefix web run build",
+  "run": ".venv/bin/uvicorn star_ground.server:app --host 0.0.0.0 --port 8000",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/app/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/app/",
+  "title": "Projects | Star Ground",
+  "elements": 25
+ },
+ "page_text": "Skip to content\nStar Ground\n\nWORKSPACE\n\nProjects\n0\nShopping list\nStock\nExport\n\nBROWSE\n\nCircuit catalog\nBefore your first build\nIt doesn't work\n\nYour projects stay in this browser.\n\nAbout Star Ground\nGitHub\njacksonferguson.me\nProjects\n\nAdd each pedal you're building. The shopping list merges their parts and updates as you go.\n\nBrowse the catalog\nYOUR PROJECTS\nNothing on the bench yet\n\nSearch the catalog for your pedal: its parts lists are already read. Or add a build document, a link to one or a parts list.\n\nAdd a project\nCATALOG\nUPLOAD\nLINK\nPASTE\nSEARCH THE CATALOG\n\nThe catalog's parts lists are already read and checked, so a build from it is ready at once.\n\nBrowse the whole catalog",
+ "attempts": 2,
+ "usage": {
+  "input": 60838,
+  "output": 3390,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15557
+ }
+}

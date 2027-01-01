@@ -1,0 +1,147 @@
+{
+ "category": "inventory",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "achraf99sik--stockflow",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 437,
+   "loc": 44218,
+   "tokens": 537513
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "pnpm install --frozen-lockfile",
+   "pnpm --filter @stockflow/contracts build",
+   "pnpm --filter api exec prisma generate",
+   "pnpm --filter api exec prisma migrate deploy",
+   "pnpm --filter api db:seed"
+  ],
+  "build": null,
+  "run": "pnpm dev",
+  "test": "pnpm test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "NODE_USE_ENV_PROXY",
+   "CHECKPOINT_DISABLE",
+   "TURBO_TELEMETRY_DISABLED"
+  ],
+  "config_files": [
+   {
+    "path": ".env",
+    "purpose": "API configuration for the local PostgreSQL and Redis servers, with test secrets."
+   },
+   {
+    "path": "apps/web/.env",
+    "purpose": "Tells the web app where the API is."
+   }
+  ],
+  "source": "https://github.com/achraf99sik/StockFlow",
+  "commit": "58d9488c03b096023f4e8ba16c1c7186379a6f97",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d6752a098dd878d3d52ba98b462784cd7aa77f45021fbe06c06526d3d1ab90c3"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Achraf Sikal",
+  "stars": 0,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "StockFlow is a complete inventory management web app with a NestJS API and React frontend that needs only PostgreSQL and Redis.",
+  "category": "inventory",
+  "app_type": "web",
+  "verify": "web",
+  "image": "buildpack-deps:bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   },
+   {
+    "name": "CHECKPOINT_DISABLE",
+    "value": "1"
+   },
+   {
+    "name": "TURBO_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [
+   {
+    "path": ".env",
+    "content": "DATABASE_URL=postgresql://app:app@localhost:5432/app\nJWT_ACCESS_SECRET=test-access-secret-for-local-use-only-0123456789\nJWT_REFRESH_SECRET=test-refresh-secret-for-local-use-only-0123456789\nJWT_ISSUER=stockflow\nJWT_AUDIENCE=stockflow-api\nJWT_ACCESS_TTL_SECONDS=900\nJWT_REFRESH_TTL_SECONDS=2592000\nCORS_ORIGINS=http://localhost:5173\nREDIS_URL=redis://localhost:6379\nCACHE_ENABLED=true\n",
+    "purpose": "API configuration for the local PostgreSQL and Redis servers, with test secrets."
+   },
+   {
+    "path": "apps/web/.env",
+    "content": "VITE_API_BASE_URL=http://localhost:3000\n",
+    "purpose": "Tells the web app where the API is."
+   }
+  ],
+  "setup": [
+   "pnpm install --frozen-lockfile",
+   "pnpm --filter @stockflow/contracts build",
+   "pnpm --filter api exec prisma generate",
+   "pnpm --filter api exec prisma migrate deploy",
+   "pnpm --filter api db:seed"
+  ],
+  "build": null,
+  "run": "pnpm dev",
+  "test": "pnpm test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/",
+  "title": "StockFlow",
+  "elements": 36
+ },
+ "page_text": "Skip to main content\nStockFlow\nINVENTORY STUDIO\nFeatures\nModules\nHow it works\nSign in\nGet started\nINVENTORY, COMPOSED\nClarity for every\nshelf, every\nmovement.\n\nStockFlow brings products, warehouses, movements, counts, and reports into one calm workspace your whole team can trust.\n\nCreate your account\nSign in\n\nFREE TO SET UP · READY IN MINUTES\n\nONE QUIET SOURCE OF TRUTH\nSee the whole floor at a glance.\n\nLive balances, careful counts, and a record of every movement — gathered into one calm view your team can act on.\n\nLive balances by product and warehouse\nCounts, transfers, and adjustments in one trail\nOffline-ready flows that sync when signal returns\nExplore the modules\n\nTODAY'S OVERVIEW\n\nMain warehouse\n\nIn sync\n\nActive products\n\n1,248\n\nOpen counts\n\n3\n\nMovements today\n\n86\n\nLow stock alerts\n\n7\n\nStock movement this week\n\n+18%\nReceipt\nPaper stock · 240 units\nTransfer\nMain → East · 36 units\nLive stock visibility\nStructured counts\nOffline-ready flows\nComplete audit trail\nLive stock visibilit",
+ "attempts": 3,
+ "usage": {
+  "input": 67621,
+  "output": 6705,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.20229
+ }
+}

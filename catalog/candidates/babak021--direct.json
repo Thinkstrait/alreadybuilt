@@ -1,0 +1,168 @@
+{
+ "category": "crm",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "babak021--direct",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 189,
+   "loc": 19161,
+   "tokens": 486320
+  },
+  "requires": [
+   "python 3.12",
+   "apt ffmpeg rsync"
+  ],
+  "setup": [
+   "pip install -r requirements.txt",
+   "python manage.py migrate --noinput",
+   "python manage.py createcachetable"
+  ],
+  "build": null,
+  "run": "python manage.py runserver 0.0.0.0:8000",
+  "test": null,
+  "port": 8000,
+  "open": "/setup/?t=test",
+  "env_required": [
+   "DJANGO_SETTINGS_MODULE",
+   "SECRET_KEY",
+   "FERNET_KEY",
+   "DB_HOST",
+   "DB_PASSWORD",
+   "DEBUG",
+   "PUBLIC_URL",
+   "SETUP_TOKEN",
+   "TIME_ZONE"
+  ],
+  "config_files": [
+   {
+    "path": "local_settings.py",
+    "purpose": "Local development settings: use the local PostgreSQL account, writable media folders and plain HTTP."
+   }
+  ],
+  "source": "https://github.com/babak021/direct",
+  "commit": "3e2a333254c44f18b2fe757f1ba4db39ebab599c",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "767e0c53b748ece8f950904389127933e5b878dc266d32e480dc14df2b1de1ad"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Direct Panel contributors",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "static/js/studio/chunk-62N64UPP.js is under MPL-2.0"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted Django panel that starts with PostgreSQL, and external accounts are needed only for the Instagram, WhatsApp, Telegram and AI features.",
+  "category": "crm",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "ffmpeg",
+   "rsync"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DJANGO_SETTINGS_MODULE",
+    "value": "local_settings"
+   },
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-not-for-production-0123456789"
+   },
+   {
+    "name": "FERNET_KEY",
+    "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+   },
+   {
+    "name": "DB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "DEBUG",
+    "value": "1"
+   },
+   {
+    "name": "PUBLIC_URL",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "SETUP_TOKEN",
+    "value": "test"
+   },
+   {
+    "name": "TIME_ZONE",
+    "value": "UTC"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "local_settings.py",
+    "content": "from pathlib import Path\n\nfrom direct.settings import *  # noqa: F401,F403\n\nBASE = Path(__file__).resolve().parent\n\n# The project settings expect the Docker Compose database and /srv volumes.\nDATABASES[\"default\"].update(USER=\"app\", NAME=\"app\", PASSWORD=\"app\", HOST=\"localhost\")\nMEDIA_ROOT = BASE / \".local\" / \"media\"\nSTATIC_ROOT = BASE / \".local\" / \"static\"\n\n# Plain HTTP on localhost, with static files served by runserver (no Caddy).\nALLOWED_HOSTS = [\"localhost\", \"127.0.0.1\"]\nSECURE_SSL_REDIRECT = False\nSESSION_COOKIE_SECURE = False\nCSRF_COOKIE_SECURE = False\nif \"django.contrib.staticfiles\" not in INSTALLED_APPS:\n    INSTALLED_APPS = [*INSTALLED_APPS, \"django.contrib.staticfiles\"]\nif not globals().get(\"STATICFILES_DIRS\"):\n    STATICFILES_DIRS = [BASE / \"static\"]\n",
+    "purpose": "Local development settings: use the local PostgreSQL account, writable media folders and plain HTTP."
+   }
+  ],
+  "setup": [
+   "pip install -r requirements.txt",
+   "python manage.py migrate --noinput",
+   "python manage.py createcachetable"
+  ],
+  "build": null,
+  "run": "python manage.py runserver 0.0.0.0:8000",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/setup/?t=test",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/setup/?t=test",
+  "title": "سوپرادمین · دایرکت",
+  "elements": 10
+ },
+ "page_text": "نام کاربری\nفقط حروف انگلیسی، عدد و . _ -\nرمز عبور\nحداقل ۸ کاراکتر\nحرف بزرگ انگلیسی\nحرف کوچک انگلیسی\nعدد\nکاراکتر خاص مثل ! @ # $\nفقط انگلیسی، بدون فاصله\nتکرار رمز عبور\nذخیره و ادامه\nپیشگامانان فناوری وارنا (webva)\nwebva.ir",
+ "attempts": 3,
+ "usage": {
+  "input": 66530,
+  "output": 5296,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.18602
+ }
+}

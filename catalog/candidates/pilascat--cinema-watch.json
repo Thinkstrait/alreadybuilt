@@ -1,0 +1,110 @@
+{
+ "category": "event-ticketing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "pilascat--cinema-watch",
+  "backing_services": [],
+  "size": {
+   "files": 233,
+   "loc": 36133,
+   "tokens": 646503
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "node dist/server.js",
+  "test": "npm test",
+  "port": 8790,
+  "open": "/",
+  "env_required": [
+   "DATA_DIR"
+  ],
+  "config_files": [],
+  "source": "https://github.com/PilaScat/cinema-watch",
+  "commit": "63b7827c1f620d4117f8b1b2193007be99dbaa72",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "05199b112b77fb507ec3da16bcfc80b846915d07c9fa361e03c6c6865f90d8b3"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "bf4ce7e4754de83af8f0d367a7bf95a68e640e3151df1f0eb0787e277c66f42c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Filippo Scatigna (PilaScat)",
+  "stars": 6,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "NOTICE is under MPL-2.0",
+  "NOTICE is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted web app that hunts for cinema tickets, and it starts with no account or database; only live cinema data and alerts need internet.",
+  "category": "event-ticketing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DATA_DIR",
+    "value": "./data"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "node dist/server.js",
+  "test": "npm test",
+  "example": null,
+  "port": 8790,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8790",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8790/setup",
+  "title": "Create the password · cinema-watch",
+  "elements": 6
+ },
+ "page_text": "cinema-watch\nCreate the password\n\nNeeded to sign in, on every device.\n\nNew password\n\nAt least 10 characters\n\nRepeat the password\nCreate password\nVersion dev",
+ "attempts": 1,
+ "usage": {
+  "input": 24063,
+  "output": 892,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05705
+ }
+}

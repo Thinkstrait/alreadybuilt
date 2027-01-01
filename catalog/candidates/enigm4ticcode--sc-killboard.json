@@ -1,0 +1,130 @@
+{
+ "category": "game",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "enigm4ticcode--sc-killboard",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 547,
+   "loc": 59367,
+   "tokens": 1151055
+  },
+  "requires": [
+   "php 8.6",
+   "composer",
+   "php extensions in composer.json",
+   "node 24"
+  ],
+  "setup": [
+   "composer install --no-interaction",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force",
+   "npm ci --ignore-scripts"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "vendor/bin/pest --compact",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "purpose": "Local settings based on .env.example, pointing at the local PostgreSQL server instead of Laravel Sail."
+   }
+  ],
+  "source": "https://github.com/enigm4ticcode/sc-killboard",
+  "commit": "512e4ab1f4bbd15d7ccd91049bdfe276de9df234",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6f5ba00488a56b1dd133b16844123a2655667f99f01b61fb31596e4c2b74d11a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 enigm4ticcode and contributors",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "lang/de/site.php is under CC-BY-SA-4.0"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel killboard website that runs on Postgres; only Discord sign-in and pictures need outside accounts.",
+  "category": "game",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.6-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "pdo_pgsql",
+   "pgsql",
+   "gd",
+   "intl",
+   "mbstring",
+   "pcntl",
+   "zip"
+  ],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "content": "APP_NAME=\"SC Killboard\"\nAPP_ENV=local\nAPP_KEY=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\nLOG_STACK=single\nLOG_LEVEL=debug\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=app\nDB_USERNAME=app\nDB_PASSWORD=app\n\nSESSION_DRIVER=database\nSESSION_SECURE_COOKIE=false\nCACHE_STORE=database\nQUEUE_CONNECTION=database\n\nDISCORD_CLIENT_ID=\nDISCORD_CLIENT_SECRET=\n\nKILLBOARD_CACHE_STORE=file\nNIGHTWATCH_ENABLED=false\n",
+    "purpose": "Local settings based on .env.example, pointing at the local PostgreSQL server instead of Laravel Sail."
+   }
+  ],
+  "setup": [
+   "composer install --no-interaction",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force",
+   "npm ci --ignore-scripts"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "vendor/bin/pest --compact",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Star Citizen killboard: latest ship kills | SC Killboard",
+  "elements": 15
+ },
+ "page_text": "Skip to the content\nSC Killboard\nKills\nLeaderboards\nGet the app\nSign in\nScore the first kill\n\nSC Killboard records Star Citizen ship kills while you play. Install the Windows app once and your kills show up here by themselves.\n\nThe app isn’t ready to download yet. Please check back soon.\n\nHow it works\n1\nDownload and install\n2\nConnect it to your account\n3\nPlay\n\nIt sends only finished kills: who, which ship, where and when, and whether you had just been at the controls of that ship yourself. Your log file never leaves your PC.\n\nAn unofficial Star Citizen fan site, made by ENIGM4, a player. Not affiliated with Cloud Imperium Games.\n\nThis site is not endorsed by or affiliated with the Cloud Imperium or Roberts Space Industries group of companies. All game content and materials are copyright Cloud Imperium Rights LLC and Cloud Imperium Rights Ltd. Star Citizen®, Squadron 42®, Roberts Space Industries®, and Cloud Imperium® are registered trademarks of Cloud Imperium Rights LLC. All rights re",
+ "attempts": 1,
+ "usage": {
+  "input": 29392,
+  "output": 2447,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08325
+ }
+}

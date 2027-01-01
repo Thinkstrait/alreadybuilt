@@ -1,0 +1,178 @@
+{
+ "category": "document-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ai-cfia--fertiscan",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 312,
+   "loc": 33451,
+   "tokens": 497303
+  },
+  "requires": [
+   "python 3.13"
+  ],
+  "setup": [
+   "pip install uv",
+   "cd backend && python -m uv sync",
+   "cd backend && .venv/bin/alembic upgrade head",
+   "cd backend && .venv/bin/python -m app.db.init_db"
+  ],
+  "build": null,
+  "run": "cd backend && .venv/bin/fastapi dev app/main.py --port 8000",
+  "test": null,
+  "port": 8000,
+  "open": "/docs",
+  "env_required": [
+   "ENVIRONMENT",
+   "SECRET_KEY",
+   "POSTGRES_SERVER",
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "POSTGRES_DB",
+   "FIRST_SUPERUSER",
+   "FIRST_SUPERUSER_PASSWORD",
+   "FRONTEND_HOST",
+   "BACKEND_CORS_ORIGINS",
+   "STORAGE_ENDPOINT",
+   "STORAGE_BUCKET_NAME",
+   "STORAGE_REGION",
+   "MINIO_ROOT_USER",
+   "MINIO_ROOT_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ai-cfia/fertiscan",
+  "commit": "08fee77f5c9696c2de04d17ee024d771860f90c3",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0d055739ab952197c6d9e88dae9c5f6965ac867edcfd6aa59f881601752958cf"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 AI @ Canadian Food Inspection Agency (CFIA)",
+  "stars": 5,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: PyPI/anyio GHSA-82r6-8w77-94w6, PyPI/certifi GHSA-6q48-6c7w-9gw2, PyPI/pyjwt GHSA-ffc3-869f-jxw9"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete application whose FastAPI backend starts with PostgreSQL, but the web frontend answered HTTP 500 (`inputValidator is not a function`), so only the API is checked; uploads and AI extraction also need MinIO and Azure OpenAI.",
+  "category": "document-management",
+  "app_type": "web",
+  "verify": "api",
+  "image": "python:3.13-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "ENVIRONMENT",
+    "value": "local"
+   },
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-min-32-chars-long-for-testing"
+   },
+   {
+    "name": "POSTGRES_SERVER",
+    "value": "localhost"
+   },
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_DB",
+    "value": "app"
+   },
+   {
+    "name": "FIRST_SUPERUSER",
+    "value": "admin@example.com"
+   },
+   {
+    "name": "FIRST_SUPERUSER_PASSWORD",
+    "value": "testpassword123"
+   },
+   {
+    "name": "FRONTEND_HOST",
+    "value": "http://localhost:5173"
+   },
+   {
+    "name": "BACKEND_CORS_ORIGINS",
+    "value": "http://localhost:5173"
+   },
+   {
+    "name": "STORAGE_ENDPOINT",
+    "value": "localhost:9000"
+   },
+   {
+    "name": "STORAGE_BUCKET_NAME",
+    "value": "fertiscan"
+   },
+   {
+    "name": "STORAGE_REGION",
+    "value": "ca-central-1"
+   },
+   {
+    "name": "MINIO_ROOT_USER",
+    "value": "test"
+   },
+   {
+    "name": "MINIO_ROOT_PASSWORD",
+    "value": "testpassword"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install uv",
+   "cd backend && python -m uv sync",
+   "cd backend && .venv/bin/alembic upgrade head",
+   "cd backend && .venv/bin/python -m app.db.init_db"
+  ],
+  "build": null,
+  "run": "cd backend && .venv/bin/fastapi dev app/main.py --port 8000",
+  "test": "cd backend && ENVIRONMENT=testing USE_MOCKED_STORAGE=true .venv/bin/pytest tests/",
+  "example": null,
+  "port": 8000,
+  "open": "/docs",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8"
+ },
+ "page_text": "\n    <!DOCTYPE html>\n    <html>\n    <head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css\">\n    <link rel=\"shortcut icon\" href=\"https://fastapi.tiangolo.com/img/favicon.png\">\n    <title>FertiScan - Swagger UI</title>\n    </head>\n    <body>\n    <div id=\"swagger-ui\">\n    </div>\n    <script src=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js\"></script>\n    <!-- `SwaggerUIBundle` is now available on the page -->\n    <script>\n    const ui = SwaggerUIBundle({\n        url: '/api/v1/openapi.json',\n    \"dom_id\": \"#swagger-ui\",\n\"layout\": \"BaseLayout\",\n\"deepLinking\": true,\n\"showExtensions\": true,\n\"showCommonExtensions\": true,\noauth2RedirectUrl: window.location.origin + '/docs/oauth2-redirect',\n    presets: [\n        SwaggerUIBundle.presets.apis,\n        SwaggerUIBundle.SwaggerUIStandalonePreset\n        ],\n    })\n    </script>\n    </body>\n ",
+ "attempts": 2,
+ "usage": {
+  "input": 95782,
+  "output": 7861,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.27017
+ }
+}

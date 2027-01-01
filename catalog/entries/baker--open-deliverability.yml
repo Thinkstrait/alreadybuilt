@@ -1,0 +1,75 @@
+schema_version: 1
+id: baker--open-deliverability
+name: Open Deliverability
+description: Checks IPs and domains on blocklists and whether mail lands in inbox or spam.
+category: uptime-monitoring
+keywords: [deliverability, blacklist check, spam test, inbox placement, email sender]
+stack: [go, laravel-go, react, inertia, sqlite]
+app_type: web
+features:
+  - text: Blocklist checks of IPs and domains, every 30 minutes or on demand
+    evidence: [actions/blocklists.go]
+  - text: Dashboard and listing history
+    evidence: [handlers/dashboard/dashboard.go, actions/listings.go]
+  - text: CSV import with a review step
+    evidence: [actions/monitor_imports.go]
+  - text: Groups of IPs and domains
+    evidence: [handlers/groups/groups.go]
+  - text: Seed tests record where mail lands, read over IMAP
+    evidence: [actions/seeds.go, mailboxes/imap.go]
+  - text: Teams with invitations and roles
+    evidence: [actions/teams.go]
+  - text: Two-factor sign-in
+    evidence: [handlers/twofactor/twofactor.go]
+not_included: [Alerts when something gets listed, Payments, OAuth sign-in to seed mailboxes, Sending the test email, DMARC report analysis]
+good_for: Email senders who self-host blocklist and inbox placement checks
+not_for: Sending bulk mail or newsletters
+data_model: [User, Team, MonitoredIP, MonitoredDomain, Blocklist, BlocklistCheck, Group, MonitorImport, SeedInbox, SeedAddress, SeedTest, SeedPlacement]
+auth: [email-password]
+external_services: ['IMAP mailboxes, for seed tests only']
+backing_services: []
+ui_languages: [en]
+size: {files: 256, loc: 28291, tokens: 394554}
+requires: [go 1.27, node 22]
+setup: [cp .env.example .env, npx --yes pnpm@12.30.1 install --frozen-lockfile, go mod download, 'go run . key:generate', go run . migrate, 'go run . dev:users']
+build: npm run build && go build -o open-deliverability .
+run: "./open-deliverability"
+test: go test ./...
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: routes/web.go, role: Page routes and access middleware}
+  - {path: routes/api.go, role: Inbound mail webhook route}
+  - {path: handlers, role: 'HTTP handlers, one folder per resource'}
+  - {path: actions, role: 'Logic for checks, seed tests, imports and teams'}
+  - {path: dnsbl, role: DNS blocklist lookups and return code rules}
+  - {path: mailboxes, role: IMAP search and placement classification}
+  - {path: jobs, role: 'Queued checks, mailbox polling and imports'}
+  - {path: models, role: Records and authorization rules}
+  - {path: database/migrations, role: Database schema}
+  - {path: resources/js/pages, role: React pages}
+customize:
+  - {what: Blocklist catalog, where: database/seeders/blocklists.go}
+  - {what: How often blocklists are checked, where: commands/schedule.go}
+  - {what: Landing page text, where: resources/js/pages/Welcome.tsx}
+  - {what: Navigation and page frame, where: resources/js/components/Layout.tsx}
+  - {what: 'Trigger domain, webhook login and mail, set in .env copy', where: ".env.example"}
+  - {what: Default folders and placement labels, where: mailboxes/mailboxes.go}
+  - {what: Seed test limits, where: actions/seeds.go}
+  - {what: Shared styling, where: resources/js/ui.ts}
+known_issues: ['Seed tests need an Inbound Parse server and domain, plus WEBHOOK_USER and WEBHOOK_PASS', The first account to register becomes operator, 'dev:users creates accounts whose password is password']
+source: https://github.com/Baker/open-deliverability
+commit: b3e94858b2a865836d3d28a925a35ab717b724ba
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "971d7c50744df579f22a46de87b826209fdbae21894d509168cacff4819fb11c"}
+copyright: Copyright (c) 2026 Baker Assets LLC (https://baker-assets.com/)
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

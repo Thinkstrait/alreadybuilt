@@ -1,0 +1,73 @@
+schema_version: 1
+id: davidpettersson--ridehub
+name: RideHub
+description: Event calendar and ride sign-up system for bicycle clubs.
+category: event-ticketing
+keywords: [cycling club, bike rides, ride signup, club calendar, event registration, rsvp]
+stack: [python, django, postgresql, celery, htmx]
+app_type: web
+features:
+  - text: Event list, month calendar and iCalendar feed
+    evidence: [web/views/events.py, web/views/events_ical.py]
+  - text: Ride sign-up by speed group; emailed login links
+    evidence: [web/views/registrations.py, web/views/login.py]
+  - text: Staff pages for events, rides and routes
+    evidence: [web/manage_urls.py]
+  - text: Rider contact lists for ride leaders
+    evidence: [web/views/events.py]
+  - text: Cancel and reschedule emails
+    evidence: [backoffice/services/event_notification_service.py]
+  - text: Weather and air quality forecasts
+    evidence: [backoffice/services/forecast_service.py]
+  - text: Read-only MCP server for AI agents
+    evidence: [agents/mcp_server.py]
+not_included: [Online payments, Waitlists, Recurring events, SMS messages, CSV export]
+good_for: Cycling clubs running group rides
+not_for: Paid ticket sales
+data_model: [Program, Event, Ride, Route, SpeedRange, Registration, Announcement]
+auth: [other]
+external_services: [SMTP email]
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 431, loc: 43685, tokens: 751949}
+requires: [python 3.13]
+setup: [pip install --user uv, python -m uv sync, python -m uv run python manage.py migrate]
+build: null
+run: ".venv/bin/python manage.py runserver 0.0.0.0:8000"
+test: ".venv/bin/python manage.py test"
+port: 8000
+open: /
+env_required: [DATABASE_URL, REDIS_URL, SECRET_KEY, DEBUG]
+config_files: []
+structure:
+  - {path: backoffice/models.py, role: 'Events, rides, routes and registrations'}
+  - {path: backoffice/services, role: Business logic}
+  - {path: web/views, role: Public and staff views}
+  - {path: web/templates, role: Pages and email templates}
+  - {path: membership, role: Member records and matching commands}
+  - {path: agents, role: 'MCP server, llms.txt and agent manifest'}
+  - {path: audit, role: Audit event log}
+  - {path: ridehub, role: 'Settings, URLs and Celery setup'}
+customize:
+  - {what: 'Page layout, navigation and branding', where: web/templates/web/_base_bootstrap.html}
+  - {what: Colors and styles, where: web/static/web/styling.css}
+  - {what: Email texts, where: web/templates/email}
+  - {what: 'Host, Ride With GPS club, staff domain, time zone', where: ridehub/settings.py}
+  - {what: Event fields and states, where: backoffice/models.py}
+  - {what: 'Rules for when sign-up, withdrawal or edits are refused', where: backoffice/services/registration_transitions.py}
+  - {what: Sign-up form fields, where: web/forms.py}
+  - {what: Club name in llms.txt and agent manifest, where: agents/views.py}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', 'Outside Heroku (no DYNO variable): DEBUG on, console email, SQLite', Ottawa Bicycle Club name and staff email domain are hard-coded, 'Loads jsDelivr, Google Fonts and Plausible analytics', Forecasts need a Celery worker]
+source: https://github.com/davidpettersson/ridehub
+commit: b2679f649e543981452ae1a3b5277ab09e96c84e
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: cd0930ca21c49206b484d504e9a4dd4a6a49a1b7786f19ec5544825e99e19aa4}
+copyright: Copyright (c) 2025 David Pettersson
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

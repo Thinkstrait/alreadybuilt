@@ -1,0 +1,168 @@
+{
+ "category": "game",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "chaosk--lots",
+  "backing_services": [
+   "postgresql",
+   "smtp"
+  ],
+  "size": {
+   "files": 313,
+   "loc": 72158,
+   "tokens": 1088552
+  },
+  "requires": [
+   "rust 1.101.0",
+   "node 24"
+  ],
+  "setup": [
+   "rustup toolchain install --no-self-update",
+   "cargo install cargo-leptos --locked --version 0.3.14 --debug",
+   "npm ci --prefix voice",
+   "npm run build --prefix voice",
+   "cargo fetch --locked"
+  ],
+  "build": "cargo leptos build",
+  "run": "target/debug/lots",
+  "test": "cargo test --locked -p lots-core",
+  "port": 4000,
+  "open": "/",
+  "env_required": [
+   "RUSTUP_HOME",
+   "CARGO_HOME",
+   "DATABASE_URL",
+   "LOTS_PUBLIC_URL",
+   "LOTS_LISTEN",
+   "LOTS_SMTP_URL",
+   "LOTS_MAIL_FROM",
+   "LOTS_GUESTS",
+   "LEPTOS_OUTPUT_NAME",
+   "LEPTOS_SITE_ROOT",
+   "LEPTOS_SITE_PKG_DIR"
+  ],
+  "config_files": [],
+  "source": "https://github.com/chaosk/lots",
+  "commit": "ecc80d1063f4432b87ed5b804afe2ec493ce61f7",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cf46d9da16e1c3b3cadeb3024314be8555f6d5198c1e0d37947a0c298d389160"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 LOTS contributors",
+  "stars": 0,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete web app for social deduction games that needs only PostgreSQL and a mail server or guest sign-in; voice and Discord are optional.",
+  "category": "game",
+  "app_type": "web",
+  "verify": "web",
+  "image": "rust:1.101.0-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "RUSTUP_HOME",
+    "value": ".rustup"
+   },
+   {
+    "name": "CARGO_HOME",
+    "value": ".cargo-home"
+   },
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "LOTS_PUBLIC_URL",
+    "value": "http://localhost:4000"
+   },
+   {
+    "name": "LOTS_LISTEN",
+    "value": "0.0.0.0:4000"
+   },
+   {
+    "name": "LOTS_SMTP_URL",
+    "value": "smtp://localhost:1025"
+   },
+   {
+    "name": "LOTS_MAIL_FROM",
+    "value": "LOTS <lots@localhost>"
+   },
+   {
+    "name": "LOTS_GUESTS",
+    "value": "true"
+   },
+   {
+    "name": "LEPTOS_OUTPUT_NAME",
+    "value": "lots"
+   },
+   {
+    "name": "LEPTOS_SITE_ROOT",
+    "value": "target/site"
+   },
+   {
+    "name": "LEPTOS_SITE_PKG_DIR",
+    "value": "pkg"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "rustup toolchain install --no-self-update",
+   "cargo install cargo-leptos --locked --version 0.3.14 --debug",
+   "npm ci --prefix voice",
+   "npm run build --prefix voice",
+   "cargo fetch --locked"
+  ],
+  "build": "cargo leptos build",
+  "run": "target/debug/lots",
+  "test": "cargo test --locked -p lots-core",
+  "example": null,
+  "port": 4000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4000/",
+  "title": "Sign in · LOTS",
+  "elements": 8
+ },
+ "page_text": "LOTS\n\nPlay social deduction games right in your browser.\n\nCompletely unrelated to a (currently) #1 Party game on BGG\nAudio/video communication built-in\nYour own rules packs and scripts\n\nLOTS is free and open source. Run it yourself, for your own group: \nget it on GitHub\n\nSign in or sign up\nEmail address\nEmail me a link\n\nor\n\nNickname\nPronouns, if you want them below your name\nPlay as a guest\n\nGuests need no account. You stay a guest in this browser until you sign out, or don't visit for a day. Then everything you made here is deleted.",
+ "attempts": 2,
+ "usage": {
+  "input": 41155,
+  "output": 5714,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13945
+ }
+}

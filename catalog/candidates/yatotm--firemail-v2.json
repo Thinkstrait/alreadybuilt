@@ -1,0 +1,115 @@
+{
+ "category": "email-client",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "yatotm--firemail-v2",
+  "backing_services": [],
+  "size": {
+   "files": 426,
+   "loc": 58704,
+   "tokens": 780726
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "pnpm install --frozen-lockfile",
+   "pnpm --filter @firemail/shared build"
+  ],
+  "build": null,
+  "run": "pnpm dev",
+  "test": "pnpm test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "FIREMAIL_DATA_DIR",
+   "FIREMAIL_CORS_ORIGINS",
+   "NODE_USE_ENV_PROXY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/yatotm/firemail-v2",
+  "commit": "0e98815c9ff3ba933b4a61d75ee3a9a81f1da973",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "7d6bcd3fe9d478eb316889137cdc22b415f4c1b078b5eb6bfe330c4f940518c4"
+   }
+  ],
+  "copyright": "Copyright 2025 yatotm",
+  "stars": 7,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted mail aggregator with a web UI that starts with SQLite, and mail accounts are only needed to sync mail.",
+  "category": "email-client",
+  "app_type": "web",
+  "verify": "web",
+  "image": "buildpack-deps:bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "FIREMAIL_DATA_DIR",
+    "value": "data"
+   },
+   {
+    "name": "FIREMAIL_CORS_ORIGINS",
+    "value": "http://localhost:5173"
+   },
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pnpm install --frozen-lockfile",
+   "pnpm --filter @firemail/shared build"
+  ],
+  "build": null,
+  "run": "pnpm dev",
+  "test": "pnpm test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/login",
+  "title": "FireMail",
+  "elements": 6
+ },
+ "page_text": "FireMail\n\n多账号邮件聚合\n\n用户名\n密码\n登录\n\nFireMail v2.0.0 · 自托管",
+ "attempts": 2,
+ "usage": {
+  "input": 54694,
+  "output": 4039,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14977
+ }
+}

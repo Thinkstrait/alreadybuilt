@@ -1,0 +1,237 @@
+{
+ "category": "crm",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "divyanshu9822--care-management",
+  "backing_services": [
+   "postgresql",
+   "smtp"
+  ],
+  "size": {
+   "files": 409,
+   "loc": 40181,
+   "tokens": 691930
+  },
+  "requires": [
+   "python 3.15",
+   "node 26"
+  ],
+  "setup": [
+   "pip install uv",
+   "cd server && python -m uv sync --frozen --no-dev",
+   "cd medicare-stand-in && python -m uv sync --frozen --no-dev",
+   "cd ui && npm ci",
+   "server/.venv/bin/python make_keys.py",
+   "server/.venv/bin/python make_database.py",
+   "server/.venv/bin/care-management migrate",
+   "server/.venv/bin/care-management load-demo"
+  ],
+  "build": "cd ui && npm run build",
+  "run": "sh start.sh",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "CARE_MODE",
+   "CARE_SITE_URL",
+   "CARE_DATABASE_HOST",
+   "CARE_OWNER_KEYS",
+   "CARE_APP_KEYS",
+   "CARE_API_KEYS",
+   "CARE_WORKER_KEYS",
+   "CARE_DOWNLOADER_KEYS",
+   "CARE_MAIL_KEYS",
+   "CARE_INBOX_KEYS",
+   "CARE_INBOX_DIR",
+   "CARE_MAIL_HOST",
+   "CARE_DEMO_PATIENTS",
+   "STAND_IN_PATIENTS",
+   "CARE_STAND_IN_URL",
+   "CARE_NPI_REGISTRY_URL",
+   "CARE_MEDICINE_LIST_URL"
+  ],
+  "config_files": [
+   {
+    "path": "make_keys.py",
+    "purpose": "Creates the app's keys as a normal user, without changing file ownership."
+   },
+   {
+    "path": "make_database.py",
+    "purpose": "Creates the database and the owner account that the PostgreSQL container would otherwise provide."
+   },
+   {
+    "path": "start.sh",
+    "purpose": "Starts the Medicare stand-in, API, background workers and web interface."
+   }
+  ],
+  "source": "https://github.com/Divyanshu9822/care-management",
+  "commit": "33aaf7f20dbd6de844b0088020354c8a07bfc096",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": null,
+  "stars": 0,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /api/session 502"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete care management web app with a self-contained demo that needs only PostgreSQL, local mail and a stand-in for Medicare included in the repository.",
+  "category": "crm",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.15-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "26",
+  "services": [
+   "postgresql",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "CARE_MODE",
+    "value": "demo"
+   },
+   {
+    "name": "CARE_SITE_URL",
+    "value": "http://localhost:8080"
+   },
+   {
+    "name": "CARE_DATABASE_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "CARE_OWNER_KEYS",
+    "value": "keys/owner"
+   },
+   {
+    "name": "CARE_APP_KEYS",
+    "value": "keys/app"
+   },
+   {
+    "name": "CARE_API_KEYS",
+    "value": "keys/api"
+   },
+   {
+    "name": "CARE_WORKER_KEYS",
+    "value": "keys/jobs"
+   },
+   {
+    "name": "CARE_DOWNLOADER_KEYS",
+    "value": "keys/downloader"
+   },
+   {
+    "name": "CARE_MAIL_KEYS",
+    "value": "keys/mail"
+   },
+   {
+    "name": "CARE_INBOX_KEYS",
+    "value": "keys/inbox"
+   },
+   {
+    "name": "CARE_INBOX_DIR",
+    "value": "inbox"
+   },
+   {
+    "name": "CARE_MAIL_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "CARE_DEMO_PATIENTS",
+    "value": "200"
+   },
+   {
+    "name": "STAND_IN_PATIENTS",
+    "value": "200"
+   },
+   {
+    "name": "CARE_STAND_IN_URL",
+    "value": "http://localhost:8001"
+   },
+   {
+    "name": "CARE_NPI_REGISTRY_URL",
+    "value": ""
+   },
+   {
+    "name": "CARE_MEDICINE_LIST_URL",
+    "value": ""
+   }
+  ],
+  "config_files": [
+   {
+    "path": "make_keys.py",
+    "content": "import os\nimport sys\n\n# Docker Compose makes the keys as root and gives them to other users. Here one user runs everything.\nos.chown = os.fchown = os.lchown = lambda *args, **kwargs: None\n\nfrom care_management.cli import main\n\nsys.argv = [\"care-management\", \"keys\"]\nsys.exit(main())\n",
+    "purpose": "Creates the app's keys as a normal user, without changing file ownership."
+   },
+   {
+    "path": "make_database.py",
+    "content": "from pathlib import Path\n\nimport psycopg\nfrom psycopg import sql\n\npassword = sql.Literal(Path(\"keys/owner/password\").read_text().strip())\nwith psycopg.connect(\"postgresql://app:app@localhost:5432/app\", autocommit=True) as db:\n    exists = db.execute(\"SELECT 1 FROM pg_roles WHERE rolname = 'postgres'\").fetchone()\n    verb = sql.SQL(\"ALTER\" if exists else \"CREATE\")\n    db.execute(sql.SQL(\"{} ROLE postgres SUPERUSER LOGIN PASSWORD {}\").format(verb, password))\n    if not db.execute(\"SELECT 1 FROM pg_database WHERE datname = 'care_management'\").fetchone():\n        db.execute(\"CREATE DATABASE care_management OWNER postgres\")\n",
+    "purpose": "Creates the database and the owner account that the PostgreSQL container would otherwise provide."
+   },
+   {
+    "path": "start.sh",
+    "content": "#!/bin/sh\nmkdir -p inbox\nmedicare-stand-in/.venv/bin/uvicorn medicare_stand_in.app:create_app --factory --host 127.0.0.1 --port 8001 &\nserver/.venv/bin/uvicorn care_management.api.app:create_app --factory --host 127.0.0.1 --port 8000 &\nserver/.venv/bin/care-management work worker &\nserver/.venv/bin/care-management work downloader &\ncd ui && API_URL=http://127.0.0.1:8000 exec npx vite preview --host 0.0.0.0 --port 8080 --strictPort\n",
+    "purpose": "Starts the Medicare stand-in, API, background workers and web interface."
+   }
+  ],
+  "setup": [
+   "pip install uv",
+   "cd server && python -m uv sync --frozen --no-dev",
+   "cd medicare-stand-in && python -m uv sync --frozen --no-dev",
+   "cd ui && npm ci",
+   "server/.venv/bin/python make_keys.py",
+   "server/.venv/bin/python make_database.py",
+   "server/.venv/bin/care-management migrate",
+   "server/.venv/bin/care-management load-demo"
+  ],
+  "build": "cd ui && npm run build",
+  "run": "sh start.sh",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/session 502"
+  ],
+  "url": "http://localhost:8080/",
+  "title": "Care Management",
+  "elements": 1
+ },
+ "page_text": "Care Management cannot be reached\n\nCheck your connection, then try again. Your saved work is safe.\n\nTry again",
+ "attempts": 3,
+ "usage": {
+  "input": 108189,
+  "output": 16296,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.37934
+ }
+}

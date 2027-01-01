@@ -1,0 +1,111 @@
+{
+ "category": "security-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "baker--open-deliverability",
+  "backing_services": [],
+  "size": {
+   "files": 256,
+   "loc": 28291,
+   "tokens": 394554
+  },
+  "requires": [
+   "go 1.27",
+   "node 22"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "npx --yes pnpm@12.30.1 install --frozen-lockfile",
+   "go mod download",
+   "go run . key:generate",
+   "go run . migrate",
+   "go run . dev:users"
+  ],
+  "build": "npm run build && go build -o open-deliverability .",
+  "run": "./open-deliverability",
+  "test": "go test ./...",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Baker/open-deliverability",
+  "commit": "b3e94858b2a865836d3d28a925a35ab717b724ba",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "971d7c50744df579f22a46de87b826209fdbae21894d509168cacff4819fb11c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Baker Assets LLC (https://baker-assets.com/)",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.bunny.net"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete web app for seed tests and blocklist checks that runs on SQLite, and only mail testing and DNS lookups need outside services.",
+  "category": "security-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "npx --yes pnpm@12.30.1 install --frozen-lockfile",
+   "go mod download",
+   "go run . key:generate",
+   "go run . migrate",
+   "go run . dev:users"
+  ],
+  "build": "npm run build && go build -o open-deliverability .",
+  "run": "./open-deliverability",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.bunny.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Open Deliverability",
+  "elements": 8
+ },
+ "page_text": "Open Deliverability\nLog in\nCreate account\nDark mode\n\nDeliverability\n\nSee where mail lands, and what is blocking it.\n\nWatch sending IPs and domains against public blocklists, and run seed tests that record inbox, promotions, and spam placement along with the headers each mailbox received.\n\nCreate account\nLog in\n\nBuilt with Laravel Go 0.7.0.\n\n© 2026 Baker Assets LLC",
+ "attempts": 2,
+ "usage": {
+  "input": 48093,
+  "output": 3564,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13182
+ }
+}

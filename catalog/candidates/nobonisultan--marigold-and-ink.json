@@ -1,0 +1,143 @@
+{
+ "category": "ecommerce",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "nobonisultan--marigold-and-ink",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 441,
+   "loc": 56033,
+   "tokens": 824655
+  },
+  "requires": [
+   "node 26"
+  ],
+  "setup": [
+   "cd server && npm ci",
+   "cd client && npm ci",
+   "cd server && npm run migrate:up",
+   "cd server && npm run seed"
+  ],
+  "build": null,
+  "run": "(cd server && npm start) & cd client && npm run dev",
+  "test": "cd client && npm test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "AUTH_SECRET",
+   "CORS_ORIGINS",
+   "ADMIN_EMAIL",
+   "ADMIN_PASSWORD",
+   "DEPOSIT_PERCENT",
+   "COMMISSION_REVISION_LIMIT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/NoboniSultan/marigold-and-ink",
+  "commit": "4bbdecb724df0843e10ecc7032c117513b3e3377",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c487fc6bb9ad33a48c341645d635aad246b12d7e742cf0aac10add8b58e40e8e"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 NoboniSultan",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-02",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete art commission and shop site; Stripe, R2, Shippo, Google and email services are optional, and it starts with only PostgreSQL.",
+  "category": "ecommerce",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "AUTH_SECRET",
+    "value": "test-only-secret-not-for-real-use-0000000000"
+   },
+   {
+    "name": "CORS_ORIGINS",
+    "value": "http://localhost:5173"
+   },
+   {
+    "name": "ADMIN_EMAIL",
+    "value": "admin@example.com"
+   },
+   {
+    "name": "ADMIN_PASSWORD",
+    "value": "test-password-123"
+   },
+   {
+    "name": "DEPOSIT_PERCENT",
+    "value": "40"
+   },
+   {
+    "name": "COMMISSION_REVISION_LIMIT",
+    "value": "2"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd server && npm ci",
+   "cd client && npm ci",
+   "cd server && npm run migrate:up",
+   "cd server && npm run seed"
+  ],
+  "build": null,
+  "run": "(cd server && npm start) & cd client && npm run dev",
+  "test": "cd client && npm test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/",
+  "title": "Marigold & Ink",
+  "elements": 34
+ },
+ "page_text": "Skip to content\nMarigold & Ink\nGallery\nAbout\nLog in\nCommission a piece\nMarigold & Ink\n\nArt you can hold onto. Charcoal, ink, acrylic, and clay. Every commission and shop order plants trees. You need artists to make art. Because machines don't suffer.\n\nArt yo\n\nCommission a piece\n\nDrag, swipe, or use the arrows to turn the page · click a piece to open it\n\n←\n\nEmbrace\n1 of 15\n\n→\nOpen Embrace\nOpen Mrinalini\nOpen Stargazer\nOpen Frida Kahlo\nOpen Bonolota\nOpen Audrey Hepburn\nOpen Anabrita\nOpen Acrylic and Henna Mixed Media\nOpen Nandini\nOpen Benito\nOpen Once Upon a Time\nOpen Betrayal\nOpen Guayasamín Replica (Colored Version)\nOpen Rimjhim\nOpen Hemikrania\n\nWith every commission and shop order, 25% goes toward planting trees.\n\nGallery\nAbout\nCommission\nGiving\nTerms\nPrivacy\n\n© 2027 Marigold & Ink. All artwork © the artist.",
+ "attempts": 1,
+ "usage": {
+  "input": 24473,
+  "output": 1683,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06578
+ }
+}

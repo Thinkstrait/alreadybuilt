@@ -1,0 +1,138 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "yshmarov--moneygun",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 843,
+   "loc": 33508,
+   "tokens": 692833
+  },
+  "requires": [
+   "ruby 4.1",
+   "apt libimage-exiftool-perl libpq-dev",
+   "apt libvips libyaml-dev qpdf"
+  ],
+  "setup": [
+   "bundle install",
+   "bin/rails db:prepare"
+  ],
+  "build": "bin/rails tailwindcss:build",
+  "run": "bin/rails server -p 3000",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "BUNDLE_PATH",
+   "PGHOST",
+   "PGUSER",
+   "PGPASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/yshmarov/moneygun",
+  "commit": "403b361ebd7694d74cfbdb23f8c7eb8e15ce2cba",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENCE.md",
+    "sha256": "f9c851ad6c3669c857e8b7e1c59a8bd22ebfb2b3f9a71946fe90b2baf1a87c2a"
+   }
+  ],
+  "copyright": "Copyright 2024 Yaroslav Shmarov",
+  "stars": 254,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from ga.jspm.io, esm.sh",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete multi-tenant SaaS web app with sign-in, organizations and admin features, and Stripe and other external accounts are only needed for some features.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:4.1-bookworm",
+  "packages": [
+   "libvips",
+   "libimage-exiftool-perl",
+   "qpdf",
+   "libpq-dev",
+   "libyaml-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "BUNDLE_PATH",
+    "value": "vendor/bundle"
+   },
+   {
+    "name": "PGHOST",
+    "value": "localhost"
+   },
+   {
+    "name": "PGUSER",
+    "value": "app"
+   },
+   {
+    "name": "PGPASSWORD",
+    "value": "app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle install",
+   "bin/rails db:prepare"
+  ],
+  "build": "bin/rails tailwindcss:build",
+  "run": "bin/rails server -p 3000",
+  "test": "bin/rails test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "ga.jspm.io",
+   "esm.sh"
+  ],
+  "blocked_scripts": 6,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/session/new",
+  "title": "Sign in to Moneygun - Moneygun",
+  "elements": 8
+ },
+ "page_text": "Skip to main content\nMoneygun\nSign in to Moneygun\n\nEnter your email to continue. No password required.\n\nIf you are a human, ignore this field\nEmail\nContinue\n\nEnterprise single sign-on",
+ "attempts": 2,
+ "usage": {
+  "input": 94131,
+  "output": 3593,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.22419
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "category": "flashcards",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "bmmoskow--learn-ivrit",
+  "backing_services": [],
+  "size": {
+   "files": 415,
+   "loc": 53586,
+   "tokens": 805702
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev -- --config vite.local.config.mjs --port 5173",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "VITE_SUPABASE_URL",
+   "VITE_SUPABASE_ANON_KEY",
+   "VITE_SUPABASE_PUBLISHABLE_KEY"
+  ],
+  "config_files": [
+   {
+    "path": "vite.local.config.mjs",
+    "purpose": "Vite config without the SWC plugin, whose native addon fails to load here."
+   }
+  ],
+  "source": "https://github.com/bmmoskow/Learn-Ivrit",
+  "commit": "12c1a1881c507d1ad91c8e950b4e65436130d014",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "23bfc431adff496d85dc70fbed25575511e892b1cca3ea115bb566e794c1ed3c"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Benjamin Moskowitz",
+  "stars": 3,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Hebrew learning web app that starts with placeholder Supabase settings; only backend features need a real project.",
+  "category": "flashcards",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "VITE_SUPABASE_URL",
+    "value": "http://localhost:54321"
+   },
+   {
+    "name": "VITE_SUPABASE_ANON_KEY",
+    "value": "test"
+   },
+   {
+    "name": "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "vite.local.config.mjs",
+    "content": "import { defineConfig } from 'vite';\nimport { fileURLToPath } from 'node:url';\n\n// Uses Vite's built-in JSX transform, so the SWC native addon is not loaded.\nexport default defineConfig({\n  oxc: { jsx: { runtime: 'automatic' } },\n  resolve: {\n    alias: {\n      '@': fileURLToPath(new URL('./src', import.meta.url)),\n    },\n  },\n  optimizeDeps: {\n    exclude: ['lucide-react'],\n  },\n});\n",
+    "purpose": "Vite config without the SWC plugin, whose native addon fails to load here."
+   }
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev -- --config vite.local.config.mjs --port 5173",
+  "test": null,
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/",
+  "title": "Learn Ivrit",
+  "elements": 16
+ },
+ "page_text": "Welcome Back\n\nSign in to continue learning\n\nEmail\nPassword\nSign In\nor\nContinue as GuestDon't have an account? Sign upForgot password?\nTranslations powered by\nGoogle Gemini\n•\nBiblical texts from\nContact Us\n•\nTerms of Service\n•\nPrivacy Policy",
+ "attempts": 2,
+ "usage": {
+  "input": 95181,
+  "output": 5999,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.25035
+ }
+}

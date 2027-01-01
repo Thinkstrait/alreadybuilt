@@ -1,0 +1,71 @@
+schema_version: 1
+id: dhananjaylab--patientvectorhub
+name: PatientVectorHub
+description: Cited question answering over patient documents for healthcare teams.
+category: chatbot-rag
+keywords: [medical records, ai search, chatbot, clinical notes, healthcare]
+stack: [python, fastapi, react, postgresql, kafka, weaviate]
+app_type: web
+features:
+  - text: Queues document ingestion jobs and tracks progress
+    evidence: [api-gateway/src/routers/ingest.py]
+  - text: Workers parse, chunk and embed documents
+    evidence: [ingestion/src/workers/batch_worker.py]
+  - text: Answers questions with cited sources
+    evidence: [rag-engine/src/synthesizer.py]
+  - text: Tenant isolation with row-level security
+    evidence: [api-gateway/migrations/versions/003_enable_rls.py]
+  - text: Audit log with CSV or JSON export
+    evidence: [api-gateway/src/routers/audit.py]
+  - text: API key creation and revocation
+    evidence: [api-gateway/src/routers/admin.py]
+not_included: [File upload, Chat history, Streaming answers, OCR, FHIR import, Creating users or patients, API route or dashboard action to delete documents]
+good_for: Teams building document Q&A for several organizations, with roles and audits
+not_for: A quick single-server demo without cloud API keys
+data_model: [Tenant, User, Patient, Document, IngestionJob, ApiKey, AuditLog, QueryLog]
+auth: [sso, api-key]
+external_services: [OpenAI API, Anthropic API, Cloudflare R2]
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 224, loc: 22843, tokens: 383215}
+requires: [python 3.11, node 22]
+setup: [pip install -r api-gateway/requirements.txt, pip install -r rag-engine/requirements.txt, pip install -r vector-store/requirements.txt, cd api-gateway && python -m alembic upgrade head, python infra/scripts/seed_data.py, npm ci --prefix dashboard]
+build: null
+run: (cd api-gateway && python -m uvicorn src.main:app --port 8000) & npm --prefix dashboard run dev
+test: npm --prefix dashboard test
+port: 5173
+open: /
+env_required: [DATABASE_URL, DATABASE_URL_SYNC, REDIS_URL, AUTH_ENABLED, VITE_AUTH_ENABLED, VITE_API_BASE_URL, OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY, PYTHONPATH]
+config_files: []
+structure:
+  - {path: api-gateway/src, role: 'API routes, sign-in, database models'}
+  - {path: api-gateway/migrations, role: Database schema and row-level security}
+  - {path: ingestion/src, role: 'Parsers, chunker, embeddings, workers'}
+  - {path: rag-engine/src, role: Retrieval and answer generation}
+  - {path: vector-store/src, role: Weaviate and Qdrant backends}
+  - {path: dashboard/src, role: React dashboard}
+  - {path: infra, role: 'Keycloak, Helm, Terraform, monitoring'}
+  - {path: docker-compose.yml, role: Local services}
+customize:
+  - {what: Answer prompt and excerpt length, where: rag-engine/src/synthesizer.py}
+  - {what: LLM provider routing, where: rag-engine/src/llm_router.py}
+  - {what: 'Keys and service URLs, set in a copy named .env', where: ".env.example"}
+  - {what: Login realm and roles, where: infra/keycloak/realm.json}
+  - {what: Document parsers, where: ingestion/src/parsers}
+  - {what: Text chunking, where: ingestion/src/chunkers/splitter.py}
+  - {what: Dashboard styling, where: dashboard/src/index.css}
+  - {what: Navigation and layout, where: dashboard/src/components/layout/AppLayout.tsx}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', API startup fails without a reachable Kafka broker; the test had none and API calls returned 500, API keys need a manual BYPASSRLS database grant, Needs Keycloak and a vector database]
+source: https://github.com/dhananjaylab/PatientVectorHub
+commit: b659f6b365f81ab0819efbef665d59e5eb7a52ad
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "63a451741bdb0a97d2969351cf72edaf56030251910244d6142b738de14dffae"}
+copyright: Copyright (c) 2026 Dhananjay Lokhande
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

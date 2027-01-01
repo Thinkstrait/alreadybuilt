@@ -1,0 +1,118 @@
+{
+ "category": "home-automation",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mastr--batcontrol",
+  "backing_services": [],
+  "size": {
+   "files": 299,
+   "loc": 67135,
+   "tokens": 1178420
+  },
+  "requires": [
+   "python 3.12",
+   "node 24"
+  ],
+  "setup": [
+   "pip install -e '.[test]'",
+   "npm --prefix frontend ci"
+  ],
+  "build": "npm --prefix frontend run build",
+  "run": "python -m batcontrol",
+  "test": "python -m pytest tests",
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "config/batcontrol_config.yaml",
+    "purpose": "Configuration with a dummy inverter, a static zone tariff and the dashboard enabled on port 8080."
+   }
+  ],
+  "source": "https://github.com/MaStr/batcontrol",
+  "commit": "09c4eae09db414357ef52330a358a6316f445568",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ca42dd60c530f131dbee63be1c7f4ab6408f45aea4cb86c2bc838e0bc9211fb2"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Stephan Mükusch",
+  "stars": 51,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "frontend/public/licenses/LICENSE-OFL-IBMPlexMono.txt is under OFL-1.1",
+  "Some requests of the first page fail without internet: /api/v1/current 503, /api/v1/forecast/price 503, /api/v1/price/status 503"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Batcontrol is a complete PV battery controller with a dummy inverter and a built-in web dashboard that needs no account or hardware to start.",
+  "category": "home-automation",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "config/batcontrol_config.yaml",
+    "purpose": "Configuration with a dummy inverter, a static zone tariff and the dashboard enabled on port 8080.",
+    "content": "timezone: Europe/Berlin\ntime_resolution_minutes: 60\nloglevel: info\nlogfile_enabled: true\nlogfile_path: logs/batcontrol.log\n\nbattery_control:\n  min_price_difference: 0.05\n  min_price_difference_rel: 0.10\n  always_allow_discharge_limit: 0.90\n  max_charging_from_grid_limit: 0.89\n\nbattery_control_expert:\n  charge_rate_multiplier: 1.1\n\ninverter:\n  type: dummy\n  max_grid_charge_rate: 5000\n\nutility:\n  type: tariff_zones\n  vat: 0.19\n  fees: 0.015\n  markup: 0.03\n  tariff_zone_1: 0.27\n  zone_1_hours: 7-22\n  tariff_zone_2: 0.17\n  zone_2_hours: 0-6,23\n\npvinstallations:\n  - name: Test roof\n    lat: 48.4334\n    lon: 8.7654\n    declination: 30\n    azimuth: 0\n    kWp: 10.0\n\nconsumption_forecast:\n  type: csv\n  csv:\n    annual_consumption: 4500\n\napi:\n  enabled: true\n  host: 0.0.0.0\n  port: 8080\n\nmqtt:\n  enabled: false\n\nevcc:\n  enabled: false\n"
+   }
+  ],
+  "setup": [
+   "pip install -e '.[test]'",
+   "npm --prefix frontend ci"
+  ],
+  "build": "npm --prefix frontend run build",
+  "run": "python -m batcontrol",
+  "test": "python -m pytest tests",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/v1/current 503",
+   "/api/v1/forecast/price 503",
+   "/api/v1/price/status 503",
+   "/api/v1/schedule 503"
+  ],
+  "url": "http://localhost:8080/",
+  "title": "batcontrol",
+  "elements": 2
+ },
+ "page_text": "BATCONTROLv1.0.1dev\n● ONLINE\neval 13:32 · · 0 W\n↻ 177s\nDECISION\n\n> waiting for the first decision█\n\nMODE\nUNKNOWN\nSOC\n65.0 %\nSOC\n90\n80\n70\n60\n50\n40\n30\n20\n10\n00\ncharged\nfree\nlocked (≤ MIN / > MAX)\nreserved\nalways_discharge\ncurrent\nRESERVED\n0.00 kWh\nUSABLE\n— / 8.50 kWh\nSTORED\n6.50 kWh / 10.00 kWh\nLIMITS\nMIN 10 % · MAX 95 %\nALWAYS ALLOW DISCHARGE\nabove 90 %\nPRICE\nCURRENT\n—/kWh\n\nno price forecast yet\n\nSupport batcontrol",
+ "attempts": 2,
+ "usage": {
+  "input": 59728,
+  "output": 3407,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15353
+ }
+}

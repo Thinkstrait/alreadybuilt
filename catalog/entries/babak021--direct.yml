@@ -1,0 +1,78 @@
+schema_version: 1
+id: babak021--direct
+name: Direct Panel
+description: Persian panel for Instagram, WhatsApp and Telegram auto-replies, inbox, scheduling and CRM.
+category: crm
+keywords: [auto reply, dm bot, instagram, whatsapp, telegram]
+stack: [python, django, postgresql, javascript, nodejs]
+app_type: web
+features:
+  - text: Keyword, comment and story campaigns with buttons and follow gate
+    evidence: [automation/engine.py]
+  - text: 'Instagram reply pacing: delays, working hours and daily cap'
+    evidence: [automation/handlers.py]
+  - text: Inbox for Instagram, WhatsApp and Telegram chats
+    evidence: [inbox/views.py]
+  - text: WhatsApp QR linking and one-to-one chat mirror
+    evidence: [wa/index.js]
+  - text: Scheduled Instagram posts, reels and stories
+    evidence: [publishing/service.py]
+  - text: Browser image maker with templates, text, stickers and photos
+    evidence: [frontend/images.js]
+  - text: Customer stages, tags, notes and follow-up dates
+    evidence: [crm/views.py]
+  - text: Instagram analytics with optional AI report
+    evidence: [insights/views.py]
+not_included: [Online payments or invoices, Two-factor login, English interface, WhatsApp group chats]
+good_for: Persian-speaking shops and creators who answer customers from their own server.
+not_for: 'Non-Persian teams or agencies: limited to 2 Instagram, 1 WhatsApp and 1 Telegram account.'
+data_model: [Account, Contact, Rule, Outbound, WaMsg, ScheduledPost]
+auth: [email-password]
+external_services: [Zernio, Telegram, WhatsApp]
+backing_services: [postgresql]
+ui_languages: [fa]
+size: {files: 189, loc: 19161, tokens: 486320}
+requires: [python 3.12, apt ffmpeg rsync]
+setup: [pip install -r requirements.txt, python manage.py migrate --noinput, python manage.py createcachetable]
+build: null
+run: python manage.py runserver 0.0.0.0:8000
+test: null
+port: 8000
+open: /setup/?t=test
+env_required: [DJANGO_SETTINGS_MODULE, SECRET_KEY, FERNET_KEY, DB_HOST, DB_PASSWORD, DEBUG, PUBLIC_URL, SETUP_TOKEN, TIME_ZONE]
+config_files:
+  - {path: local_settings.py, purpose: 'Local development settings: use the local PostgreSQL account, writable media folders and plain HTTP.'}
+structure:
+  - {path: direct/settings.py, role: Django settings and database}
+  - {path: direct/urls.py, role: Routes for pages and webhooks}
+  - {path: core/views.py, role: 'Campaign, post, studio and settings pages'}
+  - {path: automation, role: Campaign models and reply logic}
+  - {path: channels_, role: 'Instagram, Telegram, WhatsApp adapters and webhooks'}
+  - {path: inbox, role: 'Inbox, WhatsApp mirror and ready files'}
+  - {path: jobs, role: Database job queue and worker}
+  - {path: wa/index.js, role: WhatsApp sidecar service}
+  - {path: frontend, role: Video editor and image maker sources}
+  - {path: templates, role: Persian HTML pages}
+  - {path: docker-compose.yml, role: 'Database, web, worker, WhatsApp and HTTPS services'}
+customize:
+  - {what: 'Domain, keys and secrets, set in a .env copy of this', where: ".env.example"}
+  - {what: Page layout and header, where: templates/base.html}
+  - {what: Colours and styles, where: static/css/app.css}
+  - {what: Number of accounts allowed per channel, where: channels_/models.py}
+  - {what: 'Default reply delays, work hours and daily caps', where: core/models.py}
+  - {what: Default follow gate texts, where: automation/gate.py}
+  - {what: Instagram provider, where: channels_/zernio.py}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'First admin: /setup/?t=SETUP_TOKEN.', 'WhatsApp uses unofficial Baileys, with a risk of a ban.', A built studio script is under MPL-2.0.]
+source: https://github.com/babak021/direct
+commit: "3e2a333254c44f18b2fe757f1ba4db39ebab599c"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "767e0c53b748ece8f950904389127933e5b878dc266d32e480dc14df2b1de1ad"}
+copyright: Copyright (c) 2026 Direct Panel contributors
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

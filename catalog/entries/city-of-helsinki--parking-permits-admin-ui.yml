@@ -1,0 +1,76 @@
+schema_version: 1
+id: city-of-helsinki--parking-permits-admin-ui
+name: Parking Permits Admin UI
+description: Staff web interface for managing city resident parking permits and refunds.
+category: admin-panel
+keywords: [parking, permits, municipality, resident parking, back office]
+stack: [typescript, react, graphql, vite]
+app_type: web
+features:
+  - text: Search, sort and export parking permits
+    evidence: [src/pages/Permits.tsx]
+  - text: Create resident permits with vehicle lookup and price
+    evidence: [src/pages/CreateResidentPermit.tsx]
+  - text: Edit, extend or end permits
+    evidence: [src/pages/EditResidentPermit.tsx, src/pages/ExtendResidentPermit.tsx, src/pages/EndPermit.tsx]
+  - text: Add or remove a temporary vehicle
+    evidence: [src/pages/PermitDetail.tsx]
+  - text: List and filter orders and refunds
+    evidence: [src/pages/Orders.tsx, src/pages/Refunds.tsx]
+  - text: Manage zone products and prices
+    evidence: [src/pages/superAdmin/products/Products.tsx]
+  - text: Manage addresses; create and view zone announcements
+    evidence: [src/pages/superAdmin/addresses/Addresses.tsx, src/pages/superAdmin/announcements/Announcements.tsx]
+  - text: Role-based access from backend user groups
+    evidence: [src/api/useUserRole.tsx]
+not_included: [Backend server and database, Company permit creation, Card payment processing, Statistics dashboard, User and role management screens]
+good_for: City parking staff, run with the parking-permits backend
+not_for: Use without a backend
+data_model: []
+auth: [sso]
+external_services: []
+backing_services: []
+ui_languages: [fi, sv, en]
+size: {files: 283, loc: 25377, tokens: 296156}
+requires: [node 24]
+setup: [cp .env.local.example .env.local, npx --yes pnpm@11.28.5 install --frozen-lockfile]
+build: null
+run: npx --yes --offline pnpm@11.28.5 start
+test: npx --yes --offline pnpm@11.28.5 test
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/routes.tsx, role: Page routes}
+  - {path: src/pages, role: 'Permit, order and refund screens'}
+  - {path: src/pages/superAdmin, role: 'Products, addresses, customers, announcements'}
+  - {path: src/components, role: 'Forms, tables and layout'}
+  - {path: src/auth, role: OIDC sign-in setup}
+  - {path: src/api, role: API client and user roles}
+  - {path: src/types.ts, role: Frontend types for backend data and UI}
+  - {path: src/utils.ts, role: Formatting and input conversion helpers}
+  - {path: src/export, role: Data export downloads}
+customize:
+  - {what: 'Backend, login and map URLs (copy to .env.local)', where: ".env.local.example"}
+  - {what: Interface texts and translations, where: src/i18n}
+  - {what: 'Header, logo and navigation links', where: src/components/Header.tsx}
+  - {what: Footer links, where: src/components/footer/Footer.tsx}
+  - {what: User groups and role ranking, where: src/api/useUserRole.tsx}
+  - {what: Secondary permit date rules, where: src/permitRules.ts}
+  - {what: Style variables, where: src/styles/variables.scss}
+  - {what: Cookie consent settings, where: src/hooks/data/siteSettings.json}
+known_issues: ['Needs the parking-permits backend and a Keycloak-style OIDC login server, set by URL', Helsinki Grotesk font is proprietary; favicon logo and map icon are not MIT-licensed, Loads fonts and a login renewal script from other sites]
+source: https://github.com/City-of-Helsinki/parking-permits-admin-ui
+commit: dbaed9083e325061dabaf550ae7bf08981728ab2
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4d70bd8eff88a191f68f1eb9ce470cf63a6e8b0d7b5fc2d94a19172bdf55729f"}
+copyright: Copyright (c) 2021 City of Helsinki
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

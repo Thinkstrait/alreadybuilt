@@ -1,0 +1,96 @@
+{
+ "category": "health-tracking",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "joshua0209--intelligent-ongoing-telehealth-release",
+  "backing_services": [],
+  "size": {
+   "files": 264,
+   "loc": 37687,
+   "tokens": 791618
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv track-a/edge/.venv",
+   "track-a/edge/.venv/bin/pip install -e 'track-a/edge[dev]'"
+  ],
+  "build": null,
+  "run": "cd track-a/edge && .venv/bin/telehealth-edge --help",
+  "test": "cd track-a/edge && .venv/bin/python -m pytest",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Joshua0209/Intelligent-ongoing-Telehealth-release",
+  "commit": "07b14ed22d3f18575f234f1542be9caccea6c6a7",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "84d070ad9d7b9519d1696613983c7c597284c9bfd92a03ff117f09e2e33508c2"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 劉仲楷 (Joshua0209), 傅學惟 (WeiFu3024)",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete telehealth system; the cloud side needs TimescaleDB, which is not available here, but the Raspberry Pi command line program runs without hardware using its built-in UNO replay.",
+  "category": "health-tracking",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv track-a/edge/.venv",
+   "track-a/edge/.venv/bin/pip install -e 'track-a/edge[dev]'"
+  ],
+  "build": null,
+  "run": "cd track-a/edge && .venv/bin/telehealth-edge --help",
+  "test": "cd track-a/edge && .venv/bin/python -m pytest",
+  "example": "cd track-a/edge && .venv/bin/telehealth-edge replay scenarios/walk.scenario --link /tmp/telehealth-uno-sim",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: telehealth-edge [-h] {collect,uplink,heartbeat,enroll,replay} ...\n\n`telehealth-edge collect | uplink | heartbeat | enroll | replay`.\n\npositional arguments:\n  {collect,uplink,heartbeat,enroll,replay}\n    collect             read the UNO serial stream into SQLite\n    uplink              freeze queued records into batches and send them to\n                        the cloud\n    heartbeat           report this Pi's state to the cloud and apply the\n                        configuration it answers with\n    enroll              pair this Pi with the cloud: claim token in, client\n                        certificate out\n    replay              play a scenario file through a virtual serial port\n\noptions:\n  -h, --help            show this help message and exit\n",
+  "example_output": "virtual UNO port: /tmp/telehealth-uno-sim\n  collect with:   telehealth-edge collect --port /tmp/telehealth-uno-sim\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 58777,
+  "output": 4197,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15952
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "category": "asset-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "lhzn-io--biologger-portal",
+  "backing_services": [],
+  "size": {
+   "files": 200,
+   "loc": 27667,
+   "tokens": 491394
+  },
+  "requires": [
+   "python 3.12",
+   "node 24"
+  ],
+  "setup": [
+   "mkdir -p datasets",
+   "pip install --user uv",
+   "cd server && python -m uv sync --frozen",
+   "cd web && npm ci"
+  ],
+  "build": "cd web && npm run build",
+  "run": "cd server && .venv/bin/biologger-portal serve --host 0.0.0.0 --port 8797",
+  "test": "cd server && .venv/bin/pytest",
+  "port": 8797,
+  "open": "/",
+  "env_required": [
+   "PORTAL_DATASETS_ROOT",
+   "PORTAL_WEB_DIST",
+   "PORTAL_SIM_PROFILES_DIR"
+  ],
+  "config_files": [],
+  "source": "https://github.com/lhzn-io/biologger-portal",
+  "commit": "d4f471e8aae8e246687afd24d706af902e9aedc5",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6edb371218da87c7c1a4a10483c2bb80b40a984aca32e813be2d9b5a11b1eb21"
+   }
+  ],
+  "copyright": null,
+  "stars": 0,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "web/src/viewer/Legend.tsx is under CC-BY-4.0"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete FastAPI and React dataset hub that starts with an empty datasets folder; Cloudflare, simulation runners and licensed models are only needed for some features.",
+  "category": "asset-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "PORTAL_DATASETS_ROOT",
+    "value": "../datasets"
+   },
+   {
+    "name": "PORTAL_WEB_DIST",
+    "value": "../web/dist"
+   },
+   {
+    "name": "PORTAL_SIM_PROFILES_DIR",
+    "value": "../configs/sim-profiles"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "mkdir -p datasets",
+   "pip install --user uv",
+   "cd server && python -m uv sync --frozen",
+   "cd web && npm ci"
+  ],
+  "build": "cd web && npm run build",
+  "run": "cd server && .venv/bin/biologger-portal serve --host 0.0.0.0 --port 8797",
+  "test": "cd server && .venv/bin/pytest",
+  "example": null,
+  "port": 8797,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8797",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8797/",
+  "title": "WHOI-MPG Biologger Portal",
+  "elements": 12
+ },
+ "page_text": "WHOI-MPG Biologger Portal\nOverview\nDeployments\nFiles\nSim docs\nGuide\nm/s\nkts\nmph\n°C\n°F\nCOLLECT\nanonymous (read only)\nserver 0.5.6\n\nNo track bundles yet.\n\nDeployments\n0\nSpecies\n0\nTracks\n0\nFiles cataloged\n0\nData cataloged\n0 B\n\tDeployment\tSpecies\tRelease (UTC)\tDuration\tMoon\tTrack\tValidation",
+ "attempts": 1,
+ "usage": {
+  "input": 33845,
+  "output": 2543,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09312
+ }
+}

@@ -1,0 +1,71 @@
+schema_version: 1
+id: hmcts--finrem-citizen-ui
+name: Finrem Citizen UI
+description: Lets parties in UK divorce money cases link to their case and upload documents to the court.
+category: document-management
+keywords: [court, divorce, evidence, family law, documents]
+stack: [typescript, nodejs, express, nunjucks, redis]
+app_type: web
+features:
+  - text: IDAM sign-in, with legal professionals redirected elsewhere
+    evidence: [src/main/modules/oidc/index.ts]
+  - text: Link to a case using its case number and an access code
+    evidence: [src/main/routes/generalUpload/enter-access-code.ts]
+  - text: Case dashboard that varies by case state and legal representation
+    evidence: [src/main/routes/generalUpload/dashboard.ts]
+  - text: Step-by-step document upload, check and submission to the case
+    evidence: [src/main/routes/generalUpload/index.ts]
+  - text: File validation and renaming by document type
+    evidence: [src/main/routes/generalUpload/home.ts]
+  - text: List and download previously uploaded documents
+    evidence: [src/main/app/document/DocumentManagerController.ts]
+not_included: [Creating a new case, Online payments, Email notifications, Full Welsh translation, Caseworker or admin screens]
+good_for: Government-style portals where citizens upload evidence to a court case
+not_for: Standalone use without HMCTS back-end services
+data_model: [FinremCaseData, CitizenUploadDocument, AccessCodeCollection]
+auth: [oauth]
+external_services: [HMCTS IDAM, HMCTS service auth, CCD case data store, HMCTS document management]
+backing_services: []
+ui_languages: [en]
+size: {files: 310, loc: 33149, tokens: 498076}
+requires: [node 24]
+setup: [node .yarn/releases/yarn-4.17.1.cjs install]
+build: node .yarn/releases/yarn-4.17.1.cjs build
+run: node local-s2s-stub.cjs & node .yarn/releases/yarn-4.17.1.cjs start:dev
+test: null
+port: 3100
+open: /accessibility-statement
+env_required: [YARN_NPM_REGISTRY_SERVER, SERVICE_AUTH_PROVIDER_URL]
+config_files:
+  - {path: local-s2s-stub.cjs, purpose: 'Local stand-in for the HMCTS service token endpoint, needed at startup.'}
+structure:
+  - {path: src/main/app.ts, role: Express setup and middleware order}
+  - {path: src/main/routes, role: Page and upload route handlers}
+  - {path: src/main/steps, role: Upload journey step definitions}
+  - {path: src/main/app, role: 'Clients for sign-in, case and document services'}
+  - {path: src/main/views, role: Nunjucks templates and page text}
+  - {path: src/main/modules, role: 'Sign-in, sessions, security and rendering'}
+  - {path: src/main/middleware, role: 'Route access, case context and error handling'}
+  - {path: src/main/mock-case-api, role: Mock case API for local testing}
+customize:
+  - {what: Page layout and branding, where: src/main/views/template.njk}
+  - {what: 'Upload steps, order and step error messages', where: src/main/steps/general-upload-sequence.ts}
+  - {what: File size limit and upload constants, where: src/main/constants/file-upload.ts}
+  - {what: File validation rules, where: src/main/functions/util/uploadValidation.ts}
+  - {what: Service URLs and upload settings, where: config/default.json}
+  - {what: Case data backend calls, where: src/main/app/case/case-api-client.ts}
+  - {what: Sign-in provider handling, where: src/main/modules/oidc/index.ts}
+known_issues: [Sign-in and uploads need HMCTS services; only a public page was tested, SERVICE_AUTH_PROVIDER_URL must answer at startup, The task list dashboard page shows fixed data]
+source: https://github.com/hmcts/finrem-citizen-ui
+commit: fa1d524f92f7b77adb6a625bcca9a27273272371
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8012ab31e484457f507b0b48b88b4d6878c63ea9bb3ccd988a600adfb3f076b9"}
+copyright: Copyright (c) 2017 HMCTS (HM Courts & Tribunals Service)
+stars: 1
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

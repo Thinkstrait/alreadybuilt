@@ -1,0 +1,121 @@
+{
+ "category": "personal-finance",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "maximunited--yomu",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 313,
+   "loc": 42615,
+   "tokens": 570561
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npm run db:migrate",
+   "npm run db:seed"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": null,
+  "port": 3000,
+  "open": "/api/brands",
+  "env_required": [
+   "DATABASE_URL",
+   "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY",
+   "CLERK_SECRET_KEY",
+   "NEXT_TELEMETRY_DISABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/maximunited/yomu",
+  "commit": "411145bd079af7f701a93cb3e65ad9dfaa1bb902",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "094a1816ffb0a872c185f9177a7ee709a1a62930678351cf3de1f703bb9c54dd"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Maxim United",
+  "stars": 1,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Next.js birthday-benefits web app with PostgreSQL that starts with placeholder Clerk keys; only sign-in features need a real Clerk account.",
+  "category": "personal-finance",
+  "app_type": "web",
+  "verify": "api",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY",
+    "value": "pk_test_ZXhhbXBsZS5jbGVyay5hY2NvdW50cy5kZXYk"
+   },
+   {
+    "name": "CLERK_SECRET_KEY",
+    "value": "sk_test_test"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npm run db:migrate",
+   "npm run db:seed"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/api/brands",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "[{\"actionLabel\":null,\"actionType\":null,\"actionUrl\":null,\"category\":\"home\",\"createdAt\":\"2027-01-01T13:10:13.615Z\",\"description\":\"₪50 discount on a purchase of ₪299+\",\"id\":\"bgkmzhj0uavlqaj2sjpvzph9\",\"isActive\":true,\"logoUrl\":\"/images/brands/ace.png\",\"name\":\"ACE Hardware\",\"updatedAt\":\"2027-01-01T13:10:13.615Z\",\"website\":\"https://www.ace.co.il\",\"partnershipsFrom\":[],\"partnershipsTo\":[],\"partnerBrands\":[],\"childBrands\":[],\"parentBrand\":null},{\"actionLabel\":\"הצטרפות ל-Dream Card\",\"actionType\":\"website\",\"actionUrl\":\"https://www.dreamcard.co.il/about\",\"category\":\"fashion\",\"createdAt\":\"2027-01-01T13:10:13.597Z\",\"description\":\"מועדון Dream Card — 30% הנחה בחודש יום ההולדת ב-Aerie\",\"id\":\"ye4875es6ij317l3l9d1q9kv\",\"isActive\":true,\"logoUrl\":\"/images/brands/aerie.png\",\"name\":\"Aerie\",\"updatedAt\":\"2027-01-01T13:10:13.598Z\",\"website\":\"https://www.dreamcard.co.il\",\"partnershipsFrom\":[],\"partnershipsTo\":[],\"partnerBrands\":[],\"childBrands\":[],\"parentBrand\":null},{\"actionLabel\":\"הצטרפות ל-Dream Card\",\"acti",
+ "attempts": 1,
+ "usage": {
+  "input": 61217,
+  "output": 2670,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14913
+ }
+}

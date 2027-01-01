@@ -1,0 +1,69 @@
+schema_version: 1
+id: achraf99sik--stockflow
+name: StockFlow
+description: Inventory manager for businesses that track stock and counts across warehouses.
+category: inventory
+keywords: [inventory, stock, warehouse, stocktake, barcode, sku, wholesale, retail]
+stack: [typescript, nestjs, react, postgresql, prisma, redis]
+app_type: web
+features:
+  - text: Products, barcodes, warehouses, CSV import
+    evidence: [apps/api/src/modules/catalog/presentation/catalog.controller.ts]
+  - text: Receipts, issues, transfers, adjustments, reversals, low stock
+    evidence: [apps/api/src/modules/inventory/presentation/inventory.controller.ts]
+  - text: Stock counts with review and approval
+    evidence: [apps/api/src/modules/counting/presentation/counting.controller.ts]
+  - text: Offline queue for stock movements
+    evidence: [apps/web/src/features/sync/db/offline.db.ts]
+  - text: Reports, CSV export, audit history
+    evidence: [apps/api/src/modules/reporting-audit/presentation/reporting-audit.controller.ts]
+  - text: Roles, permissions, member suspension
+    evidence: [apps/api/src/modules/auth-rbac/presentation/auth-rbac.controller.ts]
+not_included: [Purchase orders or suppliers, Sales orders or invoicing, Camera barcode scanning, 'Lot, serial or expiry tracking']
+good_for: Businesses tracking stock in several warehouses
+not_for: Shops needing sales or purchasing
+data_model: [Organization, Product, Warehouse, StockBalance, StockMovement, InventorySession]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 437, loc: 44218, tokens: 537513}
+requires: [node 22]
+setup: [pnpm install --frozen-lockfile, pnpm --filter @stockflow/contracts build, pnpm --filter api exec prisma generate, pnpm --filter api exec prisma migrate deploy, 'pnpm --filter api db:seed']
+build: null
+run: pnpm dev
+test: pnpm test
+port: 5173
+open: /
+env_required: [NODE_USE_ENV_PROXY, CHECKPOINT_DISABLE, TURBO_TELEMETRY_DISABLED]
+config_files:
+  - {path: ".env", purpose: 'API configuration for the local PostgreSQL and Redis servers, with test secrets.'}
+  - {path: apps/web/.env, purpose: Tells the web app where the API is.}
+structure:
+  - {path: apps/api/src/modules, role: Backend modules by domain}
+  - {path: apps/api/src/main.ts, role: API startup; also serves the built web app}
+  - {path: apps/api/prisma, role: 'Database schema, migrations and permission seed'}
+  - {path: apps/web/src/features, role: Frontend code by feature}
+  - {path: apps/web/src/routes, role: Pages}
+  - {path: packages/contracts/src, role: Shared API contracts and validation schemas}
+customize:
+  - {what: Landing page texts, where: apps/web/src/routes/index.tsx}
+  - {what: Colors and styling, where: apps/web/src/styles.css}
+  - {what: Workspace menu entries, where: apps/web/src/app/navigation.ts}
+  - {what: Role and permission setup, where: apps/api/src/modules/auth-rbac/infrastructure/persistence/rbac-catalog.ts}
+  - {what: 'Email sending, now a placeholder that does nothing', where: apps/api/src/modules/auth-rbac/infrastructure/notifications/noop-verification-dispatch.adapter.ts}
+  - {what: Build cache id tied to one Railway service, where: Dockerfile}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', 'No route creates invitations, so others cannot join', Password reset emails are never sent, 'No service worker, so the app cannot load offline', No rate limit on login]
+source: https://github.com/achraf99sik/StockFlow
+commit: "58d9488c03b096023f4e8ba16c1c7186379a6f97"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d6752a098dd878d3d52ba98b462784cd7aa77f45021fbe06c06526d3d1ab90c3}
+copyright: Copyright (c) 2026 Achraf Sikal
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

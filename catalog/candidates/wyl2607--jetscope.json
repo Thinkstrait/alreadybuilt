@@ -1,0 +1,112 @@
+{
+ "category": "analytics-dashboard",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "wyl2607--jetscope",
+  "backing_services": [],
+  "size": {
+   "files": 519,
+   "loc": 67327,
+   "tokens": 1044999
+  },
+  "requires": [
+   "python 3.13",
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "python -m venv apps/api/.venv",
+   "apps/api/.venv/bin/pip install -r apps/api/requirements.txt",
+   "mkdir -p apps/api/data"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/wyl2607/jetscope",
+  "commit": "3b3c56a39902ca0d1c0082d74f77cda3b9391379",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "46b748beea7298b72ad9eee7eb88b3f3b9667f2800ea62dc006373443d88c233"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 JetScope Contributors",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-28",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Next.js and FastAPI market dashboard that runs locally on SQLite, with external API keys only needed for optional live data.",
+  "category": "analytics-dashboard",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.13-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "python -m venv apps/api/.venv",
+   "apps/api/.venv/bin/pip install -r apps/api/requirements.txt",
+   "mkdir -p apps/api/data"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "JetScope 航油转型决策入口",
+  "elements": 22
+ },
+ "page_text": "JS\nJetScope\nJetScope\n语言\n中文\nDeutsch\nEnglish\n首页\n驾驶舱\nSAF 临界点\n危机概览\n德国航油价格\n数据来源\n案例分析\n\nPHASE C 作品集入口\n\nJetScope\n\n这个产品能不能回答我关心的问题，我该从哪一页开始？\n\n数据时间 2027年1月1日 UTC 13:41\n\n推荐起点\n\n决策驾驶舱\n先看全局结论，再按问题进入详情页。\n\n库存覆盖\n\n2.86 周\n压力等级：elevated · /v1/reserves/eu\n\n最近转折事件\n\n暂无事件\n事件流为空，不等于没有风险。\n\n研究信号\n\n0 条\n/v1/research/signals · 状态口径与研究页一致。\n产品论点\n\n先判断 JetScope 的问题空间是否与你的工作相关，再决定进入驾驶舱、情景或来源复核。\n\n当碳价与航油价格变化时，SAF 什么时候从合规成本变成经营上理性的选择？\n\nJetScope 用实时市场数据与策略模型回答何时 SAF 不再只是合规成本，而是经营理性选择。\n\n打开决策驾驶舱\n测试情景\n查看来源质量\n双域叙事\n\n同一碳价如何连接航空与电力，决定读者应进入哪一个问题域继续分析。\n\n同一 EU ETS 碳价正在同时推动天上的 SAF 转折点与地上的电网平价：它把化石燃料的排放成本显性化，也让低碳替代方案更快跨过经营理性线。\n\n查看电网平价\n查看 SAF 转折点\n脱碳碳价阶梯\n\n把不同技术放在同一碳价轴上，帮助读者选择值得继续查看的转型路径。\n\nEU ETS €65\nEU ETS2 €45\n电网新能源· Solar PV (utility)\n0 EUR/t\n推导\n居民供暖· 地源热泵\n0 EUR/t\n推导\n电网新能源· Onshore Wind\n4 EUR/t\n推导\n电网新能源· Offshore Wind\n61 EUR/t\n推导\n居民供暖· 空气源热泵\n85 EUR/t\n推导\n€0\n€25\n€50\n€75\n€100\n当前碳价下已具竞争力\n仍需更高碳价\n\nPersonal portfolio project. Breakeven carbon prices reuse the grid and heat cost models on illustrative public ranges; not investment-grade assessm",
+ "attempts": 2,
+ "usage": {
+  "input": 61894,
+  "output": 2421,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.148
+ }
+}
