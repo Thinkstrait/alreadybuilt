@@ -1,0 +1,77 @@
+schema_version: 1
+id: dexraflow--dexraflow
+name: Dexraflow
+description: Command-line tool for sales ops that finds stuck HubSpot demo requests and acts on them by rules.
+category: crm
+keywords: [lead follow-up, speed to lead, missed leads, sales ops, revops]
+stack: [python, sqlite]
+app_type: cli
+features:
+  - text: Finds form requests with no contact, no owner or no logged reply
+    evidence: [dexraflow/engine.py]
+  - text: Creates contacts, assigns owners, reminds or escalates; rules are off, suggest or auto
+    evidence: [dexraflow/engine.py]
+  - text: Undo for owner changes and reminder tasks
+    evidence: [dexraflow/engine.py]
+  - text: Sends messages to Slack, email or the terminal
+    evidence: [dexraflow/notify/slack.py]
+  - text: Repeated monitoring with stored findings and status
+    evidence: [dexraflow/monitoring.py]
+  - text: Read-only audit of past requests and a scorecard
+    evidence: [dexraflow/audit.py, dexraflow/scorecard.py]
+  - text: Repairs HubSpot records after half-finished n8n runs, once approved
+    evidence: [dexraflow/recovery/engine.py]
+  - text: Suggests rule changes and takes plain-language edits via AI
+    evidence: [dexraflow/suggest.py, dexraflow/ask.py]
+not_included: [Web dashboard or graphical interface, Microsoft Teams notifications, Undo of a created contact]
+good_for: Teams on HubSpot that want unanswered demo requests caught and followed up from their own machine.
+not_for: Anyone wanting a CRM or a point-and-click app.
+data_model: [actions, leads, outbox, recovery_plans, recovery_operations]
+auth: [api-key, oauth]
+external_services: [HubSpot]
+backing_services: []
+ui_languages: [en]
+size: {files: 222, loc: 42822, tokens: 1019383}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[ai,dev]\""]
+build: null
+run: ".venv/bin/dexraflow --help"
+test: null
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: dexraflow/cli.py, role: Command-line entry point}
+  - {path: dexraflow/engine.py, role: 'Follows requests, runs checks, applies and undoes actions'}
+  - {path: dexraflow/checks, role: One file per stuck-request check}
+  - {path: dexraflow/crm, role: 'HubSpot, Salesforce, Pipedrive and in-memory connectors'}
+  - {path: dexraflow/sources, role: 'Lead sources such as forms, webhooks and Calendly'}
+  - {path: dexraflow/notify, role: 'Slack, email and terminal notifiers'}
+  - {path: dexraflow/storage, role: Storage interface and SQLite backend}
+  - {path: dexraflow/recovery, role: Repair of half-finished n8n workflows}
+  - {path: dexraflow/server, role: 'API, worker and PostgreSQL parts of the server'}
+  - {path: tests, role: Test suite with fake services}
+customize:
+  - {what: 'Waiting times, action modes, owners and form ids', where: rules.yaml}
+  - {what: Default rules shipped with the package, where: dexraflow/default_rules.yaml}
+  - {what: 'Tokens and write allow-lists, set in a .env copy', where: ".env.example"}
+  - {what: Add or change checks and their message wording, where: dexraflow/checks}
+  - {what: Add a CRM connector, where: dexraflow/crm}
+  - {what: Add a lead source, where: dexraflow/sources}
+  - {what: Slack message layout, where: dexraflow/notify/slack.py}
+  - {what: Add another database backend, where: dexraflow/storage}
+known_issues: [Recovery is experimental; the server is in development, CRM writes need the account id in ALLOWED_WRITE_PORTALS]
+source: https://github.com/dexraflow/dexraflow
+commit: "9d36a5a1263da1b7c4b5b49ce8ba97864bb5f6d3"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d19be598ce93f5cd249f506de77d0dde0190ae7683b5255768a871936ab0aea4}
+copyright: Copyright (c) 2026 Dexraflow
+stars: 3
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

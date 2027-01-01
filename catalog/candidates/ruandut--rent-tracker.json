@@ -1,0 +1,118 @@
+{
+ "category": "personal-finance",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ruandut--rent-tracker",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 440,
+   "loc": 30413,
+   "tokens": 475952
+  },
+  "requires": [
+   "python 3.14",
+   "node 26"
+  ],
+  "setup": [
+   "cp backend/.env.example backend/.env",
+   "pip install --user uv",
+   "cd backend && python -m uv sync --frozen",
+   "npx -y pnpm@12.15.0 --dir frontend install --frozen-lockfile",
+   "cd backend && .venv/bin/python manage.py migrate",
+   "cd backend && .venv/bin/python manage.py seed"
+  ],
+  "build": "cd frontend && node_modules/.bin/vp build && cp -r dist ../backend/spa",
+  "run": "cd backend && .venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": "cd backend && .venv/bin/python -m pytest -q --ignore=apps/core/test_backups.py",
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ruandut/rent-tracker",
+  "commit": "01fdfd9cddc1f870705840df8e9282a7511e3838",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "31c023c6abf1d0ac4db3b4d3c4ad11ffd60191a3eabe9590150ebd137f361ebe"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Ruan",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete rental bookkeeping web app (Django API and React frontend) that runs with PostgreSQL, and Hatchet is only needed for background tasks.",
+  "category": "personal-finance",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.14-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "26",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp backend/.env.example backend/.env",
+   "pip install --user uv",
+   "cd backend && python -m uv sync --frozen",
+   "npx -y pnpm@12.15.0 --dir frontend install --frozen-lockfile",
+   "cd backend && .venv/bin/python manage.py migrate",
+   "cd backend && .venv/bin/python manage.py seed"
+  ],
+  "build": "cd frontend && node_modules/.bin/vp build && cp -r dist ../backend/spa",
+  "run": "cd backend && .venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": "cd backend && .venv/bin/python -m pytest -q --ignore=apps/core/test_backups.py",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login",
+  "title": "Rent Tracker",
+  "elements": 26
+ },
+ "page_text": "A LOOK INSIDE\n\nRental money, bills and utilities in one place\n\nAn app for running rental properties. Sign-in is private, so here's what's behind it.\n\nRent Tracker · Dashboard\nWhere the money is\n\nBalances across every account, money in against money out each month, and spending by tag, for any date range or unit.\n\nDemo data, made up for these screens.\nSource code\n\nRent Tracker\nSign in to see what's moving through the rental account.\nUsername\nPassword\nVerified\nSign in",
+ "attempts": 2,
+ "usage": {
+  "input": 53869,
+  "output": 4424,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15198
+ }
+}

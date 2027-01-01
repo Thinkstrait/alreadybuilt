@@ -1,0 +1,114 @@
+{
+ "category": "personal-finance",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "sebastienbarbier--seven23_server",
+  "backing_services": [],
+  "size": {
+   "files": 188,
+   "loc": 9265,
+   "tokens": 147299
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "python -m pip install uv",
+   "python -m uv sync --frozen",
+   "npm install -g --prefix .venv sass@1.109.0",
+   "python -m uv run --no-sync python manage.py migrate",
+   "python -m uv run --no-sync python manage.py loaddata seven23/models/currency/fixtures/initial_data.json"
+  ],
+  "build": null,
+  "run": "python -m uv run --no-sync python manage.py runserver 127.0.0.1:8000",
+  "test": "python -m uv run --no-sync python manage.py test seven23 --settings seven23.settings_tests --parallel auto",
+  "port": 8000,
+  "open": "/api/health",
+  "env_required": [
+   "DEBUG",
+   "ALLOWED_HOSTS",
+   "SECRET_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/sebastienbarbier/seven23_server",
+  "commit": "39a8c2bb51e000176b0a4920749dae56afd63bb0",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "97f5d1bda4e90ecbf42b0fccb2dc0cf7a2f4ed47d873c92aa92a7e3ae8f941f8"
+   }
+  ],
+  "copyright": "Copyright (c) 2019 Sébastien BARBIER",
+  "stars": 60,
+  "last_upstream_commit": "2026-12-27",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Django budget-tracking API server that starts with SQLite; only sign-in needs an external Shellui Identity service.",
+  "category": "personal-finance",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "DEBUG",
+    "value": "true"
+   },
+   {
+    "name": "ALLOWED_HOSTS",
+    "value": "localhost,127.0.0.1"
+   },
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-for-local-use-only-not-production"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m pip install uv",
+   "python -m uv sync --frozen",
+   "npm install -g --prefix .venv sass@1.109.0",
+   "python -m uv run --no-sync python manage.py migrate",
+   "python -m uv run --no-sync python manage.py loaddata seven23/models/currency/fixtures/initial_data.json"
+  ],
+  "build": null,
+  "run": "python -m uv run --no-sync python manage.py runserver 127.0.0.1:8000",
+  "test": "python -m uv run --no-sync python manage.py test seven23 --settings seven23.settings_tests --parallel auto",
+  "example": null,
+  "port": 8000,
+  "open": "/api/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"status\": \"ok\"}",
+ "attempts": 1,
+ "usage": {
+  "input": 20637,
+  "output": 1783,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0591
+ }
+}

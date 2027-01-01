@@ -1,0 +1,76 @@
+schema_version: 1
+id: jairo0811--rentadrive
+name: RentaDrive
+description: Car rental management for several rental companies, with a public booking page for each.
+category: hotel-rental
+keywords: [car rental, rent a car, vehicle hire, fleet, reservations, booking]
+stack: [php, laravel, sqlserver, tailwindcss, alpinejs]
+app_type: web
+features:
+  - text: 'Public booking per company: quote, reserve, cancel'
+    evidence: [app/Http/Controllers/PublicBookingController.php]
+  - text: Reservations with availability checks
+    evidence: [app/Domain/Operations/Services/ReservationAvailabilityService.php]
+  - text: Opens and closes rentals and creates invoices
+    evidence: [app/Domain/Operations/Services/RentalWorkflowService.php]
+  - text: Vehicle records and photos
+    evidence: [app/Http/Controllers/VehicleController.php]
+  - text: Delivery and return inspections with photos
+    evidence: [app/Http/Controllers/InspectionController.php]
+  - text: Manual payments against invoices
+    evidence: [app/Http/Controllers/PaymentController.php]
+  - text: PDF and CSV reports
+    evidence: [app/Http/Controllers/ReportController.php]
+  - text: Platform admin for companies, branches and plans
+    evidence: [app/Http/Controllers/Platform/PlatformCompanyController.php]
+not_included: [Live card payments, Certified e-CF/NCF issuing, Customer accounts, Customer e-signature]
+good_for: Car rental agencies, especially Dominican ones
+not_for: Charging cards online today
+data_model: [Company, Branch, Customer, Vehicle, Reservation, Rental, Invoice, Payment, Inspection]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [es]
+size: {files: 345, loc: 22538, tokens: 408135}
+requires: [php 8.4, composer, php extensions in composer.json, node 24]
+setup: [composer install --no-interaction, cp .env.example .env, 'php artisan key:generate', touch database/database.sqlite, php artisan migrate --seed --force, npm ci]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /login
+env_required: [DB_CONNECTION, DB_DATABASE]
+config_files: []
+structure:
+  - {path: routes/web.php, role: Web routes and permissions}
+  - {path: app/Domain, role: 'Booking, rental, payment and fiscal services'}
+  - {path: app/Http/Controllers, role: Request handlers}
+  - {path: app/Models, role: Stored entities}
+  - {path: app/Support/Tenancy, role: Per-company data isolation}
+  - {path: resources/views, role: Blade screens}
+  - {path: database/migrations, role: Database schema}
+  - {path: database/seeders, role: 'Roles, admin users and demo data'}
+  - {path: config/rentadrive.php, role: Application settings}
+customize:
+  - {what: 'Plans, limits and trial days', where: config/rentadrive.php}
+  - {what: Company settings such as tax rate and currency, where: app/Http/Controllers/SettingController.php}
+  - {what: Public booking pages, where: resources/views/public-booking}
+  - {what: 'Contract, invoice and report layouts', where: resources/views/documents}
+  - {what: Staff menu, where: resources/views/layouts/partials/sidebar.blade.php}
+  - {what: Colors and styles, where: resources/css/app.css}
+  - {what: Roles and permissions, where: database/seeders/RolePermissionSeeder.php}
+  - {what: 'Database and mail, set in .env copied from this', where: ".env.example"}
+known_issues: [Pages load files from cdnjs.cloudflare.com, Made for SQL Server; the test run used SQLite, Deposit gateway is a local/testing sandbox only]
+source: https://github.com/Jairo0811/RentaDrive
+commit: d2062568ce7f8bb579dba1a3803919f7f1ab7e95
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8324fc6154dd99be974c482c54038ffd2024dfe1ba965e5137d4d9fdbc1391c0"}
+copyright: Copyright (c) 2026 Jairo Matías
+stars: 0
+last_upstream_commit: "2026-12-27"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

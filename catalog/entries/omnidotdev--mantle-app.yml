@@ -1,0 +1,71 @@
+schema_version: 1
+id: omnidotdev--mantle-app
+name: Mantle
+description: Small business app for contacts, invoices, quotes and stock.
+category: crm
+keywords: [crm, contacts, invoicing, billing, quotes, inventory]
+stack: [typescript, react, tanstack-start, graphql]
+app_type: web
+features:
+  - text: Contacts and companies with CSV import and export
+    evidence: [src/features/people/components/ImportExportDialog.tsx]
+  - text: Invoices with partial payments
+    evidence: [src/features/invoices/lib/recordPayment.ts]
+  - text: Quotes with fixed, hourly or royalty pricing
+    evidence: [src/features/quotes/types/quote.ts]
+  - text: Turns a quote into an invoice
+    evidence: [src/features/quotes/lib/convertToInvoice.ts]
+  - text: Product stock with an adjustment history
+    evidence: [src/features/inventory/components/AdjustmentLog.tsx]
+  - text: Connects to Herald to show campaigns and email activity; email is written and sent in Herald
+    evidence: [src/features/campaigns/components/EmailSendingCard.tsx, src/lib/graphql/queries/emailCampaigns.graphql]
+  - text: Partner program with payouts
+    evidence: [src/features/partners/payouts.ts]
+not_included: [Backend API and database, Online payment processing, Recurring invoices, Expense tracking, Sales pipeline or deals]
+good_for: Small businesses that will also run the separate Mantle API
+not_for: Anyone wanting a single self-contained app with its own database
+data_model: [Person, Company, Invoice, Quote, Product, Partner, EmailCampaign]
+auth: [oauth]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 406, loc: 70656, tokens: 958949}
+requires: [bun 1.5.0, node 22]
+setup: [bun install --frozen-lockfile]
+build: bun run build
+run: bun run start
+test: null
+port: 3000
+open: /
+env_required: [VITE_BASE_URL, VITE_API_URL, AUTH_BASE_URL, AUTH_CLIENT_ID, AUTH_CLIENT_SECRET, AUTH_SECRET, BETTER_AUTH_SECRET]
+config_files: []
+structure:
+  - {path: 'src/routes/_app/@{$workspaceSlug}', role: Signed-in pages for each module}
+  - {path: src/features, role: Components and logic grouped by module}
+  - {path: src/lib/graphql/queries, role: GraphQL operations sent to the API}
+  - {path: src/lib/auth, role: OpenID Connect sign-in and sessions}
+  - {path: src/features/demo, role: Sample data and resolver for the demo mode}
+  - {path: src/routes/_public, role: Landing and pricing pages}
+  - {path: src/components, role: Shared layout and interface parts}
+customize:
+  - {what: 'App name, description, links and module switches', where: src/lib/config/app.config.ts}
+  - {what: Landing page texts, where: src/routes/_public/index.tsx}
+  - {what: Plans and prices shown on the pricing page, where: src/features/pricing/plans.ts}
+  - {what: Default quote terms and scope of work, where: src/features/quotes/types/quote.ts}
+  - {what: Colors and styles, where: src/styles.css}
+  - {what: 'API and sign-in settings, set in a copy (.env.local)', where: ".env.local.template"}
+  - {what: Sign-in provider and session settings, where: src/lib/auth/auth.ts}
+known_issues: [Needs the separate mantle-api server; only the demo runs without it, AUTH_SECRET is not in .env.local.template; .env.development has a dev value, Needs an OpenID Connect sign-in server, "2 packages have critical vulnerabilities"]
+source: https://github.com/omnidotdev/mantle-app
+commit: fa3c71cd351fd8ed34e4f1c80e42b99f66aeb967
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE.md, sha256: "64d90764a9baac9d5f0797d6d9a7dfb26823396df09c872557e971cf76cc0a92"}
+copyright: null
+stars: 1
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

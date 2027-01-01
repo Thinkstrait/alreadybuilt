@@ -1,0 +1,98 @@
+{
+ "category": "cli-utility",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "dexraflow--dexraflow",
+  "backing_services": [],
+  "size": {
+   "files": 222,
+   "loc": 42822,
+   "tokens": 1019383
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[ai,dev]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/dexraflow --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/dexraflow/dexraflow",
+  "commit": "9d36a5a1263da1b7c4b5b49ce8ba97864bb5f6d3",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d19be598ce93f5cd249f506de77d0dde0190ae7683b5255768a871936ab0aea4"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Dexraflow",
+  "stars": 3,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete command-line tool, and its built-in demo runs on made-up data without any account, key or network.",
+  "category": "cli-utility",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[ai,dev]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/dexraflow --help",
+  "test": ".venv/bin/python -m pytest -q",
+  "example": ".venv/bin/dexraflow demo --short --no-delay",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "des: 0 done; 1 an error, or a failed setup check; 2 `ask` has no AI key;\n3 a run finished but skipped items because something outside failed.\n`dexraflow check`: 0 no reliability failures detected; 5 failures detected; 4 not enough data\nto verify anything; 3 partly failed; 1 the check failed. `dexraflow recovery` uses 5 and 4 the same way. `dexraflow status`: 0 only when\nmonitoring is working.\n\npositional arguments:\n  {demo,login,logout,doctor,run,apply,undo,scorecard,audit,suggest,ask,connector,owners,init,connect,check,report,status,monitor,recovery,report-bug,rules}\n    demo                run the whole flow on built-in made-up data\n    login               log in to a Dexraflow server, to approve plans there\n                        (in development)\n    logout              forget that login on this computer\n    doctor              check the setup; read-only\n    run                 follow demo requests and act on the stuck ones\n    apply               do a suggested, blocked or failed action\n    undo                put back the previous owner\n    scorecard           what happened over the last days\n    audit               look back: what was lost before Dexraflow was\n                        installed (read-only)\n    suggest             rule changes proposed from your history\n    ask                 change the rules in plain words\n    connector           list connectors, scaffold a new one, or check one\n                        against its contract\n    owners              list the CRM's owners (name, ID, active) or pick who\n                        gets new demo requests\n    init                set up this folder: the rules file, then the HubSpot\n                        connection\n    connect             connect a CRM, with the permissions explained (read-\n                        only detection)\n    check               find stuck demo requests now; read-only, the result is\n                        stored for report and status\n    report              the problems found by the last checks (no network)\n    status              is monitoring working: last check, last success, stale\n                        or failing (no network)\n    monitor             check every few minutes until stopped (as `run`,\n                        following rules.yaml)\n    recovery            repair the HubSpot side of an n8n workflow that\n                        stopped half-way, after your approval\n    report-bug          print a summary that is safe to paste into an issue\n    rules               create the rules file\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n  --debug               show the technical details of an error (secrets stay\n                        masked)\n  --plain               plain text: no colour and no symbols\n  --mask                hide the middle of email addresses, for screenshots\n                        and recordings\n  --no-banner           leave out the welcome banner\n",
+  "example_output": "emo requests. Nothing was changed.\n   would create contact for alex.example@example.com: form fill had no contact after 15 minutes\n   would assign owner for blake.sample@example.com: no owner after 30 minutes\n   would remind owner for casey.placeholder@example.com: no logged reply after 60 minutes\n   would remind owner for devon.demo@example.com: no logged reply after 60 minutes\n   would escalate for devon.demo@example.com: no logged reply after 2 hours\n\n========================================================================\n 2. Turn the rules on, then run again\n========================================================================\n   rules.yaml: create_contact, assign_owner and remind_owner are 'auto'; escalate is 'suggest'.\n   [slack] Missing contact created. A Demo request form fill from alex.example@example.com never reached the CRM (form fill had no contact after 15 minutes). The contact was created from the form fields.\n   [slack] Owner assigned. blake.sample@example.com had no owner after 30 minutes. It now belongs to Riley Example. To undo: `dexraflow undo 2`\n   [slack] Reminder sent. casey.placeholder@example.com has no logged reply after 60 minutes. Riley Example was reminded and has a new task in the CRM. To undo: `dexraflow undo 3`\n   [slack] Reminder sent. devon.demo@example.com has no logged reply after 60 minutes. Sam Sample was reminded and has a new task in the CRM. To undo: `dexraflow undo 4`\n   [slack] Manager told; reassignment waits for your approval. devon.demo@example.com has no logged reply after 2 hours. Current owner: Sam Sample. Suggested: reassign to Jo Placeholder. Nothing changes in the CRM until you approve it. To approve: `dexraflow apply 5`\n   action 1 [applied] alex.example@example.com: Missing contact created: form fill had no contact after 15 minutes\n   action 2 [applied] blake.sample@example.com: Owner assigned: no owner after 30 minutes\n   action 3 [applied] casey.placeholder@example.com: Reminder sent: no logged reply after 60 minutes\n   action 4 [applied] devon.demo@example.com: Reminder sent: no logged reply after 60 minutes\n   action 5 [suggested] devon.demo@example.com: Manager told; reassignment waits for your approval: no logged reply after 2 hours\n\n========================================================================\n 3. Approve the suggestion, and undo one change\n========================================================================\n   $ dexraflow apply 5\n   [slack] Escalated and reassigned. devon.demo@example.com has no logged reply after 2 hours. Current owner: Sam Sample. Reassigned to Jo Placeholder. To undo: `dexraflow undo 5`\n   action 5 is now 'applied'\n   $ dexraflow undo 2\n   [slack] Undone. blake.sample@example.com is back with nobody.\n   action 2 is now 'undone'\n   Run again: 0 new actions. Nothing is ever done twice.\n\nThat is the short version. `dexraflow demo` goes on to the scorecard, the suggestions, `ask` and the look-back audit.\nNext: dexraflow demo  (the whole walk-through)\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 46784,
+  "output": 1975,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11332
+ }
+}

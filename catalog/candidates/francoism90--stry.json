@@ -1,0 +1,207 @@
+{
+ "category": "video-streaming",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "francoism90--stry",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 765,
+   "loc": 43163,
+   "tokens": 571466
+  },
+  "requires": [
+   "php 8.5",
+   "composer",
+   "php extensions in composer.json",
+   "node 24",
+   "apt ffmpeg git unzip"
+  ],
+  "setup": [
+   "composer install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "npx --yes pnpm@12 install"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "port": 8000,
+  "open": "/login",
+  "env_required": [
+   "APP_ENV",
+   "APP_URL",
+   "DB_HOST",
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "REDIS_HOST",
+   "SESSION_DOMAIN",
+   "BROADCAST_CONNECTION",
+   "SCOUT_DRIVER",
+   "MAIL_HOST",
+   "VITE_REVERB_HOST",
+   "VITE_REVERB_PORT",
+   "VITE_REVERB_SCHEME",
+   "NODE_USE_ENV_PROXY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/francoism90/stry",
+  "commit": "181eacc1f7e49fd2b63dcb27c05305e02e5da4b9",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4cd6aa5f7a387a9b727675d712f425f687ca9e82e806a38fb7de15afc23709af"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 stry",
+  "stars": 7,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/pnpm GHSA-jg5c-8mvg-5wph"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete video-on-demand web application that can start with PostgreSQL and Redis, with only search and live updates needing extra servers.",
+  "category": "video-streaming",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.5-cli-bookworm",
+  "packages": [
+   "ffmpeg",
+   "git",
+   "unzip"
+  ],
+  "php_extensions": [
+   "pdo_pgsql",
+   "redis",
+   "pcntl",
+   "exif",
+   "intl",
+   "bcmath",
+   "gd",
+   "zip",
+   "sockets"
+  ],
+  "node": "24",
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "APP_ENV",
+    "value": "local"
+   },
+   {
+    "name": "APP_URL",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "REDIS_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "SESSION_DOMAIN",
+    "value": "null"
+   },
+   {
+    "name": "BROADCAST_CONNECTION",
+    "value": "log"
+   },
+   {
+    "name": "SCOUT_DRIVER",
+    "value": "collection"
+   },
+   {
+    "name": "MAIL_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "VITE_REVERB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "VITE_REVERB_PORT",
+    "value": "6001"
+   },
+   {
+    "name": "VITE_REVERB_SCHEME",
+    "value": "http"
+   },
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "composer install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "npx --yes pnpm@12 install"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login",
+  "title": "Log in - Stry",
+  "elements": 10
+ },
+ "page_text": "Stry\nLogin\nEnter your credentials to access your account.\nYour Email\nYour Password\nRemember me\nForgot password?\nContinue\nor\nSign in with a passkey\n\nPasskeys are not supported in this browser.",
+ "attempts": 3,
+ "usage": {
+  "input": 82616,
+  "output": 8048,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.24571
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "category": "developer-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "simulancer--simulancer",
+  "backing_services": [],
+  "size": {
+   "files": 179,
+   "loc": 73002,
+   "tokens": 1158549
+  },
+  "requires": [
+   "rust 1"
+  ],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked -p simulancer",
+  "run": "./target/release/simulancer serve --data ./data --port 8080",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/SimuLancer/simulancer",
+  "commit": "d8295fb52a2366ffcd505f35d07f483938041d2c",
+  "main_language": "rust",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE-MIT",
+    "sha256": "750f9d05ceadb5f0f2541797c5324623f51cca0974edc407b8e58593f1036730"
+   },
+   {
+    "path": "LICENSE-APACHE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 The SimuLancer contributors",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "SimuLancer is a complete simulation program with a CLI and a web server that needs only Rust and git, with no external services or accounts.",
+  "category": "developer-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cargo fetch --locked"
+  ],
+  "build": "cargo build --release --locked -p simulancer",
+  "run": "./target/release/simulancer serve --data ./data --port 8080",
+  "test": "cargo test --workspace",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "SimuLancer",
+  "elements": 41
+ },
+ "page_text": "Start your first project\nName\nStart from\nmanufacturing\nfailures\ndata files\nqueues\nresources\npart types\nrouting by condition\nshifts\nbuffers\ngiving up\n98 more tags\nBlank\nOne source, one machine and an exit, to build on.\nLearn a concept\nThe smallest model that explains one idea, with pages on how it works.\nArrivals and connections\nFour ways parts arrive (a steady rate, a rate by the hour, groups, times from a file) and the connections that carry them, from a queue with no travel time to accumulating and non-accumulating conveyors.\ngeneral\narrivals\nPoisson\narrivals by time of day\ngroups\ndata files\nconveyors\naccumulating\nqueues\nLittle's law\nBike assembly\nFrames and wheels joined into kits and assembled into bikes, then cured in an oven that takes them in batches.\nmanufacturing\nassembly\nkits\nbatches\nbuffers\nsignals\nBuffers and blocking\nTwo machines that fail at random, with a buffer between them that absorbs their stops.\nmanufacturing\nbuffers\nblocking\nstarving\nbottleneck\nV-graph\nfailures\ncon",
+ "attempts": 1,
+ "usage": {
+  "input": 21173,
+  "output": 912,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05147
+ }
+}

@@ -1,0 +1,77 @@
+schema_version: 1
+id: apescic--exotic.animal.shelter.manager.easm
+name: Exotic Animal Shelter Manager
+description: 'Records for one exotic animal shelter: care, adoptions, licences and finance.'
+category: asset-management
+keywords: [animal shelter, rescue, adoption, reptiles, vet records, cites]
+stack: [php, laravel, mysql]
+app_type: web
+features:
+  - text: Animal records and movements
+    evidence: [app/Models/Animal.php]
+  - text: Medical, diet and diary records
+    evidence: [routes/web.php]
+  - text: CITES register and dangerous animal licences
+    evidence: [routes/web.php]
+  - text: Public adoption pages, applications and partner feed
+    evidence: [routes/web.php]
+  - text: Signed PDF documents from templates
+    evidence: [app/Services/DocumentPdf.php]
+  - text: Payment and sponsorship ledger
+    evidence: [routes/web.php]
+  - text: Personal data erasure and access export
+    evidence: [routes/web.php]
+  - text: CSV import of animals and people
+    evidence: [app/Import/AnimalCsvImporter.php]
+  - text: Lost and found, waiting list, animal control
+    evidence: [routes/web.php]
+not_included: [Online payments, Email or SMS alerts, Two-factor sign-in, Multiple shelters per install]
+good_for: One exotic animal rescue working under UK rules, on PHP and MySQL hosting
+not_for: Multi-site charities or online fundraising
+data_model: [Animal, Person, Movement, Application, Payment, DwaLicence]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: [mariadb]
+ui_languages: [en]
+size: {files: 702, loc: 53055, tokens: 791900}
+requires: [php 8.4, composer, php extensions in composer.json]
+setup: [composer install --no-interaction, 'php artisan key:generate', php artisan migrate --force, 'php artisan demo:seed']
+build: null
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: php artisan test
+port: 8000
+open: /login
+env_required: []
+config_files:
+  - {path: ".env", purpose: 'Local settings: easm_local database (required for demo data) and developer QA login.'}
+structure:
+  - {path: routes/web.php, role: Web pages and actions}
+  - {path: app/Http/Controllers, role: Request handling}
+  - {path: app/Models, role: Stored records and their rules}
+  - {path: app/Services, role: 'Feeds, documents, reminders and search'}
+  - {path: resources/views, role: Page templates}
+  - {path: database/migrations, role: Database schema}
+  - {path: config/easm.php, role: Application settings}
+  - {path: app/Update, role: In-browser updater}
+  - {path: install, role: 'Installer packaging, requirement checks and recovery'}
+customize:
+  - {what: Colours and visual style, where: public/css/easm.css}
+  - {what: Top menu entries, where: app/Support/MainMenu.php}
+  - {what: What each role may do, where: app/Enums/UserRole.php}
+  - {what: 'Species, breed and colour seed lists', where: database/data/lookups}
+  - {what: Fields published in adoption feeds, where: app/Services/AdoptableFeed.php}
+  - {what: 'Database, mail and update source, set in a .env copy', where: ".env.example"}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.']
+source: https://github.com/APESCIC/Exotic.Animal.Shelter.Manager.EASM
+commit: "434f2b4a9dbef388abb16f9bbba911797170c94d"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2182b5944edca6eaa3508b4d635bcf12e6f28aced8db5295572affab9927925e"}
+copyright: Copyright (c) 2024–2026 Animal Protection and Education Society CIC (APES)
+stars: 1
+last_upstream_commit: "2026-12-03"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

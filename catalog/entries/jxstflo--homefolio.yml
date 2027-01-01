@@ -1,0 +1,78 @@
+schema_version: 1
+id: jxstflo--homefolio
+name: Homefolio
+description: Self-hosted household budget and investment portfolio tracker for one person.
+category: personal-finance
+keywords: [budget, expenses, household book, net worth, investments, savings, stocks, taxes]
+stack: [typescript, sveltekit, sqlite, drizzle]
+app_type: web
+features:
+  - text: Accounts, loans and assets with net worth
+    evidence: [src/lib/domain/accounts.ts]
+  - text: Transactions with split categories and tags
+    evidence: [src/lib/server/transaction-form.ts]
+  - text: Standing orders and savings plans
+    evidence: [src/jobs/recurring-run.ts]
+  - text: Monthly category budgets
+    evidence: [src/lib/domain/budgets.ts]
+  - text: Investment portfolio with returns
+    evidence: [src/lib/domain/performance.ts]
+  - text: ETF look-through and rebalancing
+    evidence: [src/lib/domain/look-through.ts]
+  - text: German investment tax estimate
+    evidence: [src/lib/domain/tax.ts]
+  - text: Offline transaction entry, sent later
+    evidence: [src/lib/offline/outbox.ts]
+  - text: Passkey sign-in and app lock
+    evidence: [src/lib/server/auth/passkeys.ts]
+  - text: Nightly backups and CSV/JSON export
+    evidence: [src/jobs/backup-daily.ts, src/lib/server/services/data-export.ts]
+not_included: [Bank sync or statement import, Multiple users, Non-euro accounts]
+good_for: One person in Germany tracking budget and investments on an own server
+not_for: Families, teams or users who need bank sync
+data_model: [accounts, transactions, categories, budgets, recurring, securities, trades, goals]
+auth: [other, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, de]
+size: {files: 635, loc: 68592, tokens: 966272}
+requires: [node 22]
+setup: [npm ci --ignore-scripts]
+build: npm run build
+run: npm start
+test: npm run test
+port: 3000
+open: /
+env_required: [ORIGIN, PORT, DATA_DIR, BACKUP_DIR, MIGRATIONS_DIR]
+config_files: []
+structure:
+  - {path: src/routes, role: Pages and API endpoints}
+  - {path: src/lib/domain, role: 'Calculation rules for budgets, portfolio and tax'}
+  - {path: src/lib/server, role: 'Services, sign-in, settings and push'}
+  - {path: src/lib/db, role: 'Database schema, migrations and backups'}
+  - {path: src/lib/components, role: Svelte interface components}
+  - {path: src/lib/money, role: 'Money, price and quantity arithmetic'}
+  - {path: src/jobs, role: Scheduled tasks}
+  - {path: src/hooks.server.ts, role: 'Session check, app lock and first-run redirect'}
+  - {path: scripts, role: 'Demo data, password reset and backup restore'}
+customize:
+  - {what: Interface texts in English and German, where: src/lib/i18n}
+  - {what: Styles and colours, where: src/app.css}
+  - {what: Navigation areas, where: src/lib/navigation.ts}
+  - {what: German tax rules, where: src/lib/domain/tax-rules.ts}
+  - {what: Database tables, where: src/lib/db/schema.ts}
+  - {what: 'Address and port, set in a copy named .env', where: ".env.example"}
+known_issues: ['Passkeys, offline use and notifications need HTTPS.', Shortcut API paths and fields and the CSV export are in German.]
+source: https://github.com/jxstFlo/homefolio
+commit: "8248416cbc0477eb1844f12367d5b3f0548c0a9c"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ab4a16f4c897bcb1e73618db88fd424f179deadce390e92c41e06b98e8004c17}
+copyright: Copyright (c) 2026 jxstFlo
+stars: 1
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

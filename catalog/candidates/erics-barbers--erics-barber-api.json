@@ -1,0 +1,131 @@
+{
+ "category": "appointment-queue",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "erics-barbers--erics-barber-api",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 175,
+   "loc": 10241,
+   "tokens": 130078
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npx prisma generate",
+   "npx prisma migrate deploy"
+  ],
+  "build": "npm run build",
+  "run": "npm run start:prod",
+  "test": "npm test",
+  "port": 4000,
+  "open": "/health/live",
+  "env_required": [
+   "DATABASE_URL",
+   "RESEND_API_KEY",
+   "HEALTH_CHECK_EMAIL_TO",
+   "EMAIL_OUTBOX_PROCESSOR_ENABLED",
+   "GOOGLE_CLIENT_ID",
+   "GOOGLE_CLIENT_SECRET"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Erics-Barbers/erics-barber-api",
+  "commit": "87d9cf94095429cb09d727ec39a5bdf33d61cb12",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "bc118576b8ba8db57f80e52fa6071486d26bad15cba0e11d145cab70205e7d6b"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Erics-Barbers",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-27",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 4,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/basic-ftp GHSA-5rq4-664w-9x2c, npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/proxy-addr GHSA-jqcg-44mw-7w3h, npm/shell-quote GHSA-w7jw-789q-3m8p",
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete NestJS booking and auth API that runs with PostgreSQL, and only email features need a Resend account.",
+  "category": "appointment-queue",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "RESEND_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "HEALTH_CHECK_EMAIL_TO",
+    "value": "ops@example.com"
+   },
+   {
+    "name": "EMAIL_OUTBOX_PROCESSOR_ENABLED",
+    "value": "false"
+   },
+   {
+    "name": "GOOGLE_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "GOOGLE_CLIENT_SECRET",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npx prisma generate",
+   "npx prisma migrate deploy"
+  ],
+  "build": "npm run build",
+  "run": "npm run start:prod",
+  "test": "npm test",
+  "example": null,
+  "port": 4000,
+  "open": "/health/live",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4000",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\"status\":\"ok\"}",
+ "attempts": 2,
+ "usage": {
+  "input": 29436,
+  "output": 1706,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07593
+ }
+}

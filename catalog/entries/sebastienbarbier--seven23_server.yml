@@ -1,0 +1,71 @@
+schema_version: 1
+id: sebastienbarbier--seven23_server
+name: Seven23 server
+description: API backend for a manual budget app, storing records that clients encrypt.
+category: personal-finance
+keywords: [budget, expense tracker, spending, money, multi-currency, privacy]
+stack: [python, django, django-rest-framework, postgresql]
+app_type: api
+features:
+  - text: API for accounts, categories, transactions and exchanges
+    evidence: [seven23/api/urls.py]
+  - text: Sync by fetching rows edited after a given time
+    evidence: [seven23/api/debitscredits/views.py]
+  - text: 'Stores wrapped vault keys: passkey, passphrase, recovery'
+    evidence: [seven23/api/vault/views.py]
+  - text: All-or-nothing move of v1 data to a vault key
+    evidence: [seven23/api/vault/migration.py]
+  - text: Shellui token sign-in, linking users by verified email
+    evidence: [seven23/auth/authentication.py]
+  - text: Read or write guest permissions on account records
+    evidence: [seven23/api/permissions.py]
+  - text: User deletion that requires a recent sign-in
+    evidence: [seven23/api/users/views.py]
+not_included: [User interface for entering expenses, Bank sync or statement import, Budget limits, Server-side reports, Recurring transactions, Exchange rate fetching, API to invite guests]
+good_for: Backing a privacy-minded expense tracker whose client app is built separately
+not_for: People wanting ready budgeting screens or server-side totals
+data_model: [Account, AccountGuests, Category, DebitsCredits, Change, Currency, Profile, VaultKeySlot]
+auth: [sso]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 188, loc: 9265, tokens: 147299}
+requires: [python 3.12, node 22]
+setup: [python -m pip install uv, python -m uv sync --frozen, npm install -g --prefix .venv sass@1.109.0, python -m uv run --no-sync python manage.py migrate, python -m uv run --no-sync python manage.py loaddata seven23/models/currency/fixtures/initial_data.json]
+build: null
+run: python -m uv run --no-sync python manage.py runserver 127.0.0.1:8000
+test: python -m uv run --no-sync python manage.py test seven23 --settings seven23.settings_tests --parallel auto
+port: 8000
+open: /api/health
+env_required: [DEBUG, ALLOWED_HOSTS, SECRET_KEY]
+config_files: []
+structure:
+  - {path: seven23/api, role: 'REST routes, views and permissions'}
+  - {path: seven23/models, role: Django apps with models and migrations}
+  - {path: seven23/auth, role: Token verification and recent sign-in check}
+  - {path: seven23/bulk, role: 'Bulk create, update and delete support'}
+  - {path: seven23/settings.py, role: Configuration read from environment variables}
+  - {path: seven23/tests, role: 'Contract, sign-in and security tests'}
+  - {path: docker-compose.yml, role: 'Production stack with Postgres, Redis and Identity'}
+customize:
+  - {what: 'Domains, secrets and issuer, set in a copy named .env', where: ".env.example"}
+  - {what: 'Rate limits, database, email and API docs title', where: seven23/settings.py}
+  - {what: Preloaded currencies, where: seven23/models/currency/fixtures/initial_data.json}
+  - {what: Sign-in provider and token rules, where: seven23/auth/authentication.py}
+  - {what: Transaction and exchange fields, where: seven23/models/transactions/models.py}
+  - {what: Server home page, where: seven23/templates/self-hosted.html}
+  - {what: Logo and favicon, where: seven23/static/images}
+known_issues: [Needs a Shellui Identity server; defaults to the hosted one with company 8., The server does not check that stored blobs are encrypted., An admin email SMTP error can break first sign-in.]
+source: https://github.com/sebastienbarbier/seven23_server
+commit: "39a8c2bb51e000176b0a4920749dae56afd63bb0"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "97f5d1bda4e90ecbf42b0fccb2dc0cf7a2f4ed47d873c92aa92a7e3ae8f941f8"}
+copyright: Copyright (c) 2019 Sébastien BARBIER
+stars: 60
+last_upstream_commit: "2026-12-27"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

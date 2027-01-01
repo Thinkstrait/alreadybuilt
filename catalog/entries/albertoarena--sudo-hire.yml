@@ -1,0 +1,76 @@
+schema_version: 1
+id: albertoarena--sudo-hire
+name: Sudo Hire
+description: macOS menu bar app that alerts developers to new jobs open to their country.
+category: job-board
+keywords: [job search, remote work, job alerts, job finder, vacancies, developer jobs]
+stack: [php, laravel, nativephp, vuejs, typescript, sqlite]
+app_type: desktop
+features:
+  - text: Reads Greenhouse, Lever, Ashby, Personio, Workable career pages
+    evidence: [app/Sources/Ats/AtsSource.php]
+  - text: Fetches jobs from four remote job boards
+    evidence: [app/Sources/SourceRegistry.php]
+  - text: Filters by country, work mode, keywords, seniority, timezone
+    evidence: [app/Filters/JobFilter.php]
+  - text: Minimum salary and day rate, with currency conversion
+    evidence: [app/Filters/SalaryFilter.php]
+  - text: Merges duplicate job posts
+    evidence: [app/Storage/JobStore.php]
+  - text: Menu bar list to apply, save, hide or mark applied
+    evidence: [resources/js/list/MenuBarList.vue]
+  - text: Summary notification every 1 to 24 hours
+    evidence: [app/Scan/Scan.php]
+  - text: Scan command for cron or launchd
+    evidence: [app/Console/Commands/HireScanCommand.php]
+not_included: [Applying inside the app, Employer job posting, Accounts or sync, Email or chat alerts, Windows or Linux builds]
+good_for: PHP and Laravel developers on Apple silicon Macs who want remote jobs open to their country
+not_for: Employers or hosted job sites; other developers would need to change the board searches
+data_model: [Job, AlsoOnSource, HiddenJob, AtsCompany, SourceRun, StoredSettings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 359, loc: 22829, tokens: 388256}
+requires: [php 8.4, composer, 'php extensions intl, pcntl, zip', node 24]
+setup: [composer install, cp .env.example .env, 'php artisan key:generate', php artisan migrate --force, npm ci --ignore-scripts]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: app/Sources, role: Job board sources and career page readers}
+  - {path: app/Parsers, role: 'Rules that parse location, salary and title'}
+  - {path: app/Filters, role: Job filter rules}
+  - {path: app/Scan, role: Scan run and notifications}
+  - {path: app/Storage/JobStore.php, role: 'Saving, deduplication and retention'}
+  - {path: app/List, role: Data for the menu bar list}
+  - {path: routes/web.php, role: Pages and JSON API}
+  - {path: resources/js, role: 'Vue list, settings and first-run screens'}
+  - {path: database/migrations, role: SQLite schema}
+customize:
+  - {what: Which job sources run, where: app/Sources/SourceRegistry.php}
+  - {what: Remotive search word, where: app/Sources/Remotive/RemotiveSource.php}
+  - {what: Himalayas search terms, where: app/Sources/Himalayas/HimalayasSource.php}
+  - {what: Default filters and notification interval, where: app/Settings/Settings.php}
+  - {what: Job retention and duplicate window, where: app/Storage/JobStore.php}
+  - {what: Colors and styling, where: resources/css/app.css}
+  - {what: 'Menu bar icon, tooltip and window size', where: app/Providers/NativeAppServiceProvider.php}
+  - {what: Desktop app and updater settings, where: config/nativephp.php}
+known_issues: ['Name, tagline and art are not under the MIT license']
+source: https://github.com/albertoarena/sudo-hire
+commit: "13d5880c321f8313543353c88027815c46914830"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a891f86eca8a6aa4d5f65aefb9b134a7ba0f5ec7aaf5248a3ab26ac8e70a9cd9}
+copyright: Copyright (c) 2026 Alberto Arena
+stars: 3
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,77 @@
+schema_version: 1
+id: francoism90--stry
+name: stry
+description: Self-hosted video-on-demand app where signed-in users stream a video library.
+category: video-streaming
+keywords: [video, movies, tv shows, streaming, vod, media library, reels]
+stack: [php, laravel, vuejs, inertia, postgresql, redis, typesense]
+app_type: web
+features:
+  - text: Streams stored videos as HLS and DASH
+    evidence: [routes/api.php]
+  - text: Imports videos and runs bulk actions
+    evidence: [routes/actions.php]
+  - text: Tags, collections, likes and saves
+    evidence: [routes/web.php, routes/actions.php]
+  - text: Vertical highlight reels feed
+    evidence: [resources/js/composables/reels.ts]
+  - text: Viewing profiles, including kids ones
+    evidence: [resources/js/types/index.d.ts]
+  - text: AV1 transcoding of videos
+    evidence: [config/ab-av1.php]
+  - text: Manual editing of video chapters
+    evidence: [routes/web.php]
+  - text: Admin setup of local or S3 storage
+    evidence: [resources/js/components/Admin/AdminStorageForm.vue]
+  - text: Scheduled database snapshots
+    evidence: [routes/console.php]
+not_included: [Video upload in the browser, Public sign-up, Payments or subscriptions, Two-factor codes, Viewer comments]
+good_for: A private streaming site for your own video files on a Linux server.
+not_for: Paid or open-signup video platforms, or simple shared hosting.
+data_model: [User, Profile, Video, Media, Tag, Group, Chapter, Transcode]
+auth: [email-password, other]
+external_services: []
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 765, loc: 43163, tokens: 571466}
+requires: [php 8.5, composer, php extensions in composer.json, node 24, apt ffmpeg git unzip]
+setup: [composer install, cp .env.example .env, 'php artisan key:generate', php artisan migrate --force, npx --yes pnpm@12 install]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /login
+env_required: [APP_ENV, APP_URL, DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD, REDIS_HOST, SESSION_DOMAIN, BROADCAST_CONNECTION, SCOUT_DRIVER, MAIL_HOST, VITE_REVERB_HOST, VITE_REVERB_PORT, VITE_REVERB_SCHEME, NODE_USE_ENV_PROXY]
+config_files: []
+structure:
+  - {path: src/Domain, role: 'Models, actions and business rules'}
+  - {path: src/Modules, role: Web and API controllers}
+  - {path: src/Foundation, role: Service providers and settings classes}
+  - {path: resources/js, role: Vue and Inertia interface}
+  - {path: routes, role: 'Web, action, API and schedule routes'}
+  - {path: database, role: 'Migrations, settings migrations and seeders'}
+  - {path: containers, role: Podman images and Quadlet units}
+  - {path: tests, role: Feature and unit tests}
+customize:
+  - {what: 'App name and database, set in .env copied from this', where: ".env.example"}
+  - {what: Logo, where: resources/js/components/Ui/AppLogo.vue}
+  - {what: Brand colors, where: resources/css/brand/variables.css}
+  - {what: Sidebar navigation, where: resources/js/components/Ui/AppSidebar.vue}
+  - {what: Roles and permissions, where: database/seeders/PermissionSeeder.php}
+  - {what: 'Registration, two-factor and passkeys', where: config/fortify.php}
+  - {what: Installable app name and manifest, where: config/pwa.php}
+  - {what: Streaming and encoding options, where: config/media.php}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', An npm dependency has a critical vulnerability, FFmpeg path defaults to /usr/local/bin]
+source: https://github.com/francoism90/stry
+commit: "181eacc1f7e49fd2b63dcb27c05305e02e5da4b9"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4cd6aa5f7a387a9b727675d712f425f687ca9e82e806a38fb7de15afc23709af"}
+copyright: Copyright (c) 2025 stry
+stars: 7
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

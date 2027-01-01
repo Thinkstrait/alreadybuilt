@@ -1,0 +1,145 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "juanmavelezpa--branch-hub",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 311,
+   "loc": 13442,
+   "tokens": 222196
+  },
+  "requires": [
+   "gradle 9",
+   "java 25"
+  ],
+  "setup": [
+   "cd backend && gradle dependencies --no-daemon"
+  ],
+  "build": "cd backend && gradle bootJar --no-daemon",
+  "run": "java -jar backend/build/libs/branch-hub-0.0.1-SNAPSHOT.jar",
+  "test": null,
+  "port": 8080,
+  "open": "/actuator/health",
+  "env_required": [
+   "SPRING_PROFILES_ACTIVE",
+   "DB_URL",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "KAFKA_BOOTSTRAP_SERVERS",
+   "JWT_SECRET",
+   "APP_SUPER_ADMIN_EMAIL",
+   "APP_SUPER_ADMIN_PASSWORD",
+   "APP_SECURITY_ACTUATOR_PUBLIC",
+   "SERVER_PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/JuanMaVelezPa/branch-hub",
+  "commit": "7cd5d0acd930d064757edfe2fdc1f54398a4baaa",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8f97475a5abcf4d8f976b1319a4b13d418bbaba712b7a95881517acbe0ae5ed9"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Juan Manuel Vélez Parra",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete branch management app (Spring Boot API and Angular SPA) that needs PostgreSQL; Kafka is only used for background notification events, so the API should start without it.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "api",
+  "image": "gradle:9-jdk25",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "SPRING_PROFILES_ACTIVE",
+    "value": "docker"
+   },
+   {
+    "name": "DB_URL",
+    "value": "jdbc:postgresql://localhost:5432/app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "KAFKA_BOOTSTRAP_SERVERS",
+    "value": "localhost:9092"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test_only_jwt_secret_at_least_32_characters_long"
+   },
+   {
+    "name": "APP_SUPER_ADMIN_EMAIL",
+    "value": "admin@example.com"
+   },
+   {
+    "name": "APP_SUPER_ADMIN_PASSWORD",
+    "value": "Admin_ChangeMe_2026!"
+   },
+   {
+    "name": "APP_SECURITY_ACTUATOR_PUBLIC",
+    "value": "true"
+   },
+   {
+    "name": "SERVER_PORT",
+    "value": "8080"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd backend && gradle dependencies --no-daemon"
+  ],
+  "build": "cd backend && gradle bootJar --no-daemon",
+  "run": "java -jar backend/build/libs/branch-hub-0.0.1-SNAPSHOT.jar",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/actuator/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "application/vnd.spring-boot.actuator.v3+json"
+ },
+ "page_text": "{\"components\":{\"db\":{\"details\":{\"database\":\"PostgreSQL\",\"validationQuery\":\"isValid()\"},\"status\":\"UP\"},\"diskSpace\":{\"details\":{\"total\":14687412224,\"free\":14333599744,\"threshold\":10485760,\"path\":\"/work/app/.\",\"exists\":true},\"status\":\"UP\"},\"livenessState\":{\"status\":\"UP\"},\"ping\":{\"status\":\"UP\"},\"readinessState\":{\"status\":\"UP\"},\"ssl\":{\"details\":{\"expiringChains\":[],\"invalidChains\":[],\"validChains\":[]},\"status\":\"UP\"}},\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+ "attempts": 1,
+ "usage": {
+  "input": 29508,
+  "output": 2348,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0825
+ }
+}

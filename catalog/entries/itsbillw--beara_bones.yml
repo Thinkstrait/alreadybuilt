@@ -1,0 +1,71 @@
+schema_version: 1
+id: itsbillw--beara_bones
+name: beara_bones
+description: Personal website with football league statistics, refreshed nightly by a data pipeline.
+category: analytics-dashboard
+keywords: [football, soccer, standings, league table, results, fixtures]
+stack: [python, django, postgresql, duckdb, dbt]
+app_type: web
+features:
+  - text: Season race chart by points or position
+    evidence: [beara_bones/data/static/data/js/season/race.js]
+  - text: League table at any matchweek
+    evidence: [beara_bones/data/static/data/js/season/table.js]
+  - text: Team view with form, fixtures and head-to-head
+    evidence: [beara_bones/data/static/data/js/season/team.js]
+  - text: Elo club ratings
+    evidence: [data_modelling/models/intermediate/int_elo_ratings.py]
+  - text: Public page showing pipeline runs
+    evidence: [beara_bones/data/how_it_works.py]
+  - text: Service status and server vitals
+    evidence: [beara_bones/home/views.py]
+not_included: [Live in-match score updates, Player statistics, Visitor sign-up and accounts, Password reset by email]
+good_for: A self-hosted football statistics site, or an example of a checked data pipeline.
+not_for: Live scores, other sports, or fans who need accounts and alerts.
+data_model: [League, Season, Fixture, PipelineRun]
+auth: [email-password]
+external_services: [API-Football]
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 285, loc: 45553, tokens: 747599}
+requires: [python 3.14]
+setup: [cp .env.example .env, pip install uv, python -m uv sync --locked, python -m uv run python beara_bones/manage.py migrate, python -m uv run python beara_bones/manage.py seed_demo_football]
+build: null
+run: ".venv/bin/python beara_bones/manage.py runserver 0.0.0.0:8000"
+test: null
+port: 8000
+open: /data
+env_required: [DJANGO_SETTINGS_MODULE, DJANGO_SECRET_KEY, ALLOWED_HOSTS, DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT]
+config_files: []
+structure:
+  - {path: football, role: 'Pipeline: fetch, store, check and publish'}
+  - {path: data_modelling, role: dbt models and seed files with the football logic}
+  - {path: beara_bones/data, role: 'Football pages, JSON endpoints, models and admin'}
+  - {path: beara_bones/data/static/data/js/season, role: Plain JavaScript for the charts and tables}
+  - {path: beara_bones/home, role: 'Home and About pages, status, sign-in, backups'}
+  - {path: beara_bones/orchestration, role: Dagster job and nightly schedule}
+  - {path: beara_bones/beara_bones/settings, role: Django settings}
+  - {path: scripts/self_deploy.py, role: Pulls and releases new versions on the server}
+customize:
+  - {what: 'Site layout, name and navigation', where: beara_bones/home/templates/home/base.html}
+  - {what: Landing page text, where: beara_bones/home/templates/home/index.html}
+  - {what: About page text, where: beara_bones/home/templates/home/about.html}
+  - {what: List of self-hosted services, where: beara_bones/home/services.py}
+  - {what: Site-wide styles, where: beara_bones/home/static/home/css/site.css}
+  - {what: Points deductions, where: data_modelling/seeds/points_deductions.csv}
+  - {what: 'Database, API key, contact links (copy to .env)', where: ".env.example"}
+  - {what: Fetching from the football data supplier, where: football/extract.py}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Real data needs an API-Football key and an S3-compatible store., Spanish and Italian tables ignore head-to-head tie-breaks., Points deductions are a hand-kept list., "1 package has a critical vulnerability."]
+source: https://github.com/itsbillw/beara_bones
+commit: cbd070b23ec6d7ed852c195c5cd69a9ac6349a9a
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "409bcf0c1120bb54c73648d066d541a37d1a9f39fbce6c72d0ec4e648f2510bb"}
+copyright: Copyright (c) 2024-2026 itsbillw
+stars: 1
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

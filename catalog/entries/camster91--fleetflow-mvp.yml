@@ -1,0 +1,78 @@
+schema_version: 1
+id: camster91--fleetflow-mvp
+name: Stopline
+description: Delivery dispatch and fleet records for small businesses with their own drivers.
+category: maps-delivery
+keywords: [delivery, dispatch, fleet, drivers, courier, route planner, vehicles, logistics]
+stack: [typescript, nextjs, cloudflare-workers]
+app_type: web
+features:
+  - text: Delivery stops with driver and status history
+    evidence: [pages/deliveries/index.tsx]
+  - text: Driver phone page to update a stop's status
+    evidence: ['pages/driver/delivery/[id].tsx']
+  - text: Best order for a driver's stops today
+    evidence: [lib/googleRoutes.ts]
+  - text: Vehicle and maintenance records
+    evidence: [pages/api/vehicles/index.ts, pages/api/maintenance/index.ts]
+  - text: Client records
+    evidence: [pages/api/clients/index.ts]
+  - text: Invite links and admin, dispatcher, driver roles
+    evidence: [pages/api/team/invite.ts, lib/permissions.ts]
+  - text: Sign-up and optional two-factor login
+    evidence: [pages/api/auth/signup.ts, pages/api/auth/2fa/setup.ts]
+  - text: Stripe billing with trial, priced by driver
+    evidence: [lib/billing.ts]
+  - text: MCP endpoint for AI apps
+    evidence: [mcp/tools.ts]
+not_included: [Live GPS tracking of drivers, Map display of stops, Proof of delivery photos or signatures, 'Email, SMS or push messages']
+good_for: Small businesses dispatching their own drivers, hosted on Cloudflare
+not_for: Large fleets needing live tracking, or hosting outside Cloudflare
+data_model: [User, Team, TeamMember, Vehicle, Delivery, MaintenanceTask, Client]
+auth: [email-password, oauth]
+external_services: [Cloudflare, Stripe (optional), Google Routes (optional)]
+backing_services: []
+ui_languages: [en]
+size: {files: 281, loc: 33853, tokens: 519032}
+requires: [node 22]
+setup: [npm ci, 'npm run db:migrate:local']
+build: npm run build:cf
+run: npx wrangler dev
+test: npm test
+port: 8787
+open: /
+env_required: [WRANGLER_SEND_METRICS, NEXT_TELEMETRY_DISABLED]
+config_files:
+  - {path: ".dev.vars", purpose: 'Local Worker secrets and app address, used by wrangler dev.'}
+structure:
+  - {path: pages, role: 'Screens, including the driver view'}
+  - {path: pages/api, role: API routes}
+  - {path: components, role: 'Forms, layouts and dashboards'}
+  - {path: lib, role: 'Auth, permissions, billing and validation'}
+  - {path: prisma/schema.prisma, role: Data model}
+  - {path: d1/migrations, role: SQL migrations for D1}
+  - {path: mcp, role: MCP server and tools for AI apps}
+  - {path: worker.ts, role: Worker entry with OAuth provider for /mcp}
+customize:
+  - {what: Home page text, where: pages/index.tsx}
+  - {what: Logo files, where: public/brand/logo}
+  - {what: Sidebar menu and header logo reference, where: components/layouts/DashboardLayout.tsx}
+  - {what: Roles and what each may do, where: lib/permissions.ts}
+  - {what: Trial length and billing rules, where: lib/billing.ts}
+  - {what: 'Cloudflare account, database and KV IDs', where: wrangler.jsonc}
+  - {what: 'Secrets and app address, set in a copy named .dev.vars', where: ".env.example"}
+  - {what: Terms of service text, where: pages/terms.tsx}
+known_issues: ['A Permissions-Policy header disables geolocation, so driver updates save no location']
+source: https://github.com/camster91/fleetflow-mvp
+commit: "8c5c510978f0e9dabec9ebdb8e3e50a1accf54f3"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5cb325392402db23be94211a37a8b4df263e8f40f53940a531c90e41a73733fc"}
+copyright: Copyright (c) 2026 Joseph's Food Truck Delivery Service
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

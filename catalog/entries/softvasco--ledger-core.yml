@@ -1,0 +1,71 @@
+schema_version: 1
+id: softvasco--ledger-core
+name: LedgerCore
+description: Banking ledger API for accounts and transfers, with a read-only back office.
+category: accounting
+keywords: [ledger, banking, money transfers, balances, audit trail, fintech, wallet]
+stack: [c#, aspnet-core, blazor, postgresql, sql-server]
+app_type: api
+features:
+  - text: Open IBAN accounts, deposit and withdraw without overdraft
+    evidence: [src/LedgerCore.Api/Accounts/AccountEndpoints.cs]
+  - text: Transfers that refund the source if crediting is refused
+    evidence: [src/LedgerCore.Application/Transfers/TransferProcessManager.cs]
+  - text: Account balance, statement and event history
+    evidence: [src/LedgerCore.Api/Accounts/AccountEndpoints.cs]
+  - text: Read-only web back office for accounts and history
+    evidence: [src/LedgerCore.Admin/Components/Pages/Accounts.razor]
+  - text: Signed webhooks for finished transfers
+    evidence: [src/LedgerCore.Functions/Webhooks/TransferWebhooks.cs]
+  - text: Operators can erase an account's IBAN
+    evidence: [src/LedgerCore.Application/PersonalData/ForgetPersonalData.cs]
+not_included: [Endpoints to freeze or close accounts, Interest or fees, Currency conversion, Customer records, Forms to move money in the web UI]
+good_for: A backend start for wallet or ledger services needing an audit trail
+not_for: Business bookkeeping with invoices or account charts
+data_model: [Account, Transfer]
+auth: [oauth, sso]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 303, loc: 16364, tokens: 287502}
+requires: [dotnet sdk 10.0]
+setup: [dotnet restore src/LedgerCore.Api, dotnet restore tests/LedgerCore.Domain.Tests]
+build: dotnet build src/LedgerCore.Api --no-restore
+run: dotnet run --project src/LedgerCore.Api --no-build --no-launch-profile
+test: dotnet test --project tests/LedgerCore.Domain.Tests --no-restore
+port: 5080
+open: /openapi/v1.json
+env_required: [Auth__Authority, Auth__Audience, ASPNETCORE_URLS]
+config_files: []
+structure:
+  - {path: src/LedgerCore.Domain, role: 'Account, transfer and money rules'}
+  - {path: src/LedgerCore.Application, role: 'Commands, queries, transfer steps, projections'}
+  - {path: src/LedgerCore.Infrastructure, role: 'Event stores, read models, snapshots, encryption'}
+  - {path: src/LedgerCore.Api, role: 'HTTP endpoints, security, messaging, startup'}
+  - {path: src/LedgerCore.Admin, role: Blazor back office}
+  - {path: src/LedgerCore.Functions, role: Azure Function that sends webhooks}
+  - {path: src/LedgerCore.AppHost, role: Local setup with Keycloak and emulators}
+  - {path: deploy/azure, role: Bicep for Azure Container Apps}
+customize:
+  - {what: Supported currencies, where: src/LedgerCore.Domain/Monetary/Currency.cs}
+  - {what: 'Deposit, withdrawal and freeze rules', where: src/LedgerCore.Domain/Accounts/Account.cs}
+  - {what: Account endpoints, where: src/LedgerCore.Api/Accounts/AccountEndpoints.cs}
+  - {what: Roles and scopes of the API, where: src/LedgerCore.Api/Security/ApiAuthorization.cs}
+  - {what: Database choice and wiring, where: src/LedgerCore.Api/Storage/StorageSetup.cs}
+  - {what: Back office pages, where: src/LedgerCore.Admin/Components/Pages}
+  - {what: Back office styling, where: src/LedgerCore.Admin/wwwroot/app.css}
+  - {what: Events published to other services, where: src/LedgerCore.Application/Messaging/IntegrationEvents.cs}
+known_issues: [Double-entry JournalEntry code is unused; deposits and withdrawals are one-sided, Needs an OpenID Connect server issuing ledger roles or scopes, 'Data stays in memory unless ConnectionStrings:Ledger is set', Nothing resumes an interrupted transfer, Events and webhooks need Azure Service Bus]
+source: https://github.com/softvasco/ledger-core
+commit: bc92d87bed6b051f38918d9557cc8d4d855d2fb3
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e61f99dbf617fe6aed782613bb8c001b4f5b79fd7503fe3131e78d34501ebc5b}
+copyright: Copyright (c) 2026 Vasco Silva
+stars: 1
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,138 @@
+{
+ "category": "crm",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "omnidotdev--mantle-app",
+  "backing_services": [],
+  "size": {
+   "files": 406,
+   "loc": 70656,
+   "tokens": 958949
+  },
+  "requires": [
+   "bun 1.5.0",
+   "node 22"
+  ],
+  "setup": [
+   "bun install --frozen-lockfile"
+  ],
+  "build": "bun run build",
+  "run": "bun run start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "VITE_BASE_URL",
+   "VITE_API_URL",
+   "AUTH_BASE_URL",
+   "AUTH_CLIENT_ID",
+   "AUTH_CLIENT_SECRET",
+   "AUTH_SECRET",
+   "BETTER_AUTH_SECRET"
+  ],
+  "config_files": [],
+  "source": "https://github.com/omnidotdev/mantle-app",
+  "commit": "fa3c71cd351fd8ed34e4f1c80e42b99f66aeb967",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "64d90764a9baac9d5f0797d6d9a7dfb26823396df09c872557e971cf76cc0a92"
+   }
+  ],
+  "copyright": null,
+  "stars": 1,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m, npm/tar GHSA-23hp-3jrh-7fpw",
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete business operations web app whose server and public pages start without the external Mantle API and sign-in provider, which only signed-in features need.",
+  "category": "crm",
+  "app_type": "web",
+  "verify": "web",
+  "image": "oven/bun:1.5.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "VITE_BASE_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "VITE_API_URL",
+    "value": "http://localhost:4000"
+   },
+   {
+    "name": "AUTH_BASE_URL",
+    "value": "http://localhost:3100"
+   },
+   {
+    "name": "AUTH_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "AUTH_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "AUTH_SECRET",
+    "value": "test-secret-test-secret-test-secret-1234"
+   },
+   {
+    "name": "BETTER_AUTH_SECRET",
+    "value": "test-secret-test-secret-test-secret-1234"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bun install --frozen-lockfile"
+  ],
+  "build": "bun run build",
+  "run": "bun run start",
+  "test": "bun test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Mantle",
+  "elements": 40
+ },
+ "page_text": "Mantle is in early access. Help shape it on \nDiscord.\nMantle\nEarly access\nDemo\nPricing\nDocs\nSign in\nBusiness operations, forged under pressure\n\nPeople, invoices, quotes, and inventory in one bedrock platform. Free and open source, with your records in one place instead of four tools.\n\nGet started free\nTry the demo\n\nEarly access. Join the Discord to help shape it.\n\nOutstanding\n\n$18,420\n\nOverdue\n\n$4,950\n\nPaid this month\n\n$32,180\n\nNorthwind Traders\n\nINV-0048\n\n$4,200.00\nSent\n\nHalcyon Labs\n\nINV-0047\n\n$12,750.00\nDraft\n\nBrightline Studio\n\nINV-0046\n\n$2,450.00\nOverdue\n\nCobalt & Pine\n\nINV-0045\n\n$8,900.00\nPaid\nFour modules, one ledger\n\nQuotes and invoices pick their client from your contacts, and an accepted quote becomes an invoice without retyping a line.\n\nPeople\n\nContacts, companies, and how they connect, with CSV import and export\n\nInvoices\n\nLive previews, partial payments, workspace credit, and numbering per client\n\nQuotes & Contracts\n\nFixed, hourly, and royalty pricing, a printable contract",
+ "attempts": 1,
+ "usage": {
+  "input": 17967,
+  "output": 1596,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05189
+ }
+}

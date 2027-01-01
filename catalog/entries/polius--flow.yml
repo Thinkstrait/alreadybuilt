@@ -1,0 +1,77 @@
+schema_version: 1
+id: polius--flow
+name: Flow
+description: Self-hosted player that streams your own music folder to web browsers.
+category: music-player
+keywords: [music server, jukebox, songs, playlists, streaming]
+stack: [typescript, python, react, fastapi, sqlite]
+app_type: web
+features:
+  - text: Scans and watches a music folder
+    evidence: [backend/app/scanner.py, backend/app/watcher.py]
+  - text: Web playback with volume leveling
+    evidence: [frontend/src/stores/player.ts]
+  - text: Albums, artists and songs browsing
+    evidence: [backend/app/routers/library.py]
+  - text: Playlists with custom covers
+    evidence: [backend/app/routers/playlists.py]
+  - text: Server-saved play queue
+    evidence: [backend/app/routers/queue.py]
+  - text: Bulk tag edits with undo
+    evidence: [backend/app/routers/editing.py]
+  - text: Lyrics from local files or tags
+    evidence: [backend/app/lyrics.py]
+  - text: Repairs unplayable audio into copies
+    evidence: [backend/app/repair.py]
+  - text: Favorites and most played on Home
+    evidence: [frontend/src/views/HomeView.tsx]
+  - text: Optional password login
+    evidence: [backend/app/auth.py]
+not_included: [Multiple user accounts, Uploading songs in the browser, Last.fm scrobbling, Subsonic API, Podcasts, Chromecast casting, Offline song playback]
+good_for: One person or home playing their own music files
+not_for: Multi-user or commercial streaming services
+data_model: [tracks, artists, albums, genres, playlists, plays, queue_items, artwork]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 233, loc: 48544, tokens: 734107}
+requires: [python 3.15, node 26, apt ffmpeg]
+setup: [python -m venv .venv, mkdir -p music data, ".venv/bin/pip install --require-hashes -r backend/requirements.txt", ".venv/bin/pip install -r backend/requirements-dev.txt", cd frontend && npm ci]
+build: cd frontend && npm run build
+run: DEMO=true .venv/bin/python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8000
+test: cd backend && ../.venv/bin/python -m pytest tests -q
+port: 8000
+open: /
+env_required: [PIP_USER, FLOW_MUSIC_DIR, FLOW_DATA_DIR, FLOW_DIST_DIR]
+config_files: []
+structure:
+  - {path: backend/app/main.py, role: 'FastAPI app, login gate and router setup'}
+  - {path: backend/app/routers, role: HTTP API endpoints}
+  - {path: backend/app/scanner.py, role: Music folder indexing}
+  - {path: backend/app/migrations, role: SQLite schema}
+  - {path: frontend/src/views, role: Pages}
+  - {path: frontend/src/components, role: Shared interface parts}
+  - {path: frontend/src/stores/player.ts, role: Playback engine and queue state}
+  - {path: nginx/default.conf, role: Web server in the container}
+customize:
+  - {what: Colors and design tokens, where: frontend/src/styles/tokens.css}
+  - {what: 'Installed app name and colors, dark variant', where: frontend/public/manifest.webmanifest}
+  - {what: Indexed file types and environment settings, where: backend/app/config.py}
+  - {what: Pages and routes, where: frontend/src/router.tsx}
+  - {what: Demo library content, where: backend/app/demo.py}
+  - {what: 'Port, music volume and password', where: docker-compose.yml}
+known_issues: ['No password by default: anyone who can reach the port has access', 'No volume leveling on iPhone and iPad, and songs change with a gap']
+source: https://github.com/polius/Flow
+commit: "3760d5657a967724895da06e357f0a646baddb6a"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "853cf7074c49b028065ecc02b3e9afe891f6942d1138baea9af1eb12cce0381a"}
+copyright: Copyright (c) 2026 Pol Alzina
+stars: 1
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

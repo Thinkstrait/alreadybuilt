@@ -1,0 +1,75 @@
+schema_version: 1
+id: simulancer--simulancer
+name: SimuLancer
+description: Web and command-line tool for engineers to simulate factory and service processes.
+category: developer-tool
+keywords: [simulation, factory, production line, queues, bottleneck, capacity planning, logistics, what-if]
+stack: [rust, javascript, axum]
+app_type: web
+features:
+  - text: Drag-and-drop editor for process diagrams
+    evidence: [crates/cli/src/web/modeling/drag.js]
+  - text: Simulates queues, servers, conveyors, shifts and vehicles
+    evidence: [crates/engine/src/sim.rs]
+  - text: Compares scenarios and states differences in plain words
+    evidence: [crates/cli/src/plain.rs]
+  - text: Searches decision values for the best result
+    evidence: [crates/cli/src/kn.rs]
+  - text: Saves and publishes project versions with git
+    evidence: [crates/cli/src/projects.rs]
+  - text: Password accounts with per-project access
+    evidence: [crates/cli/src/accounts.rs]
+  - text: Writes run results and comparisons as Excel workbooks
+    evidence: [crates/cli/src/excel.rs]
+  - text: Fits distributions to observed data
+    evidence: [crates/cli/src/fit.rs]
+  - text: HTTP API for projects and runs
+    evidence: [crates/cli/src/server.rs]
+not_included: ["3D animation", Agent-based or continuous simulation, Database storage; data is kept in files, Built-in OAuth login, Real-time co-editing]
+good_for: Self-hosted what-if studies of bottlenecks in plants, warehouses or service queues
+not_for: Agent-based or continuous simulation studies
+data_model: [Project, Scenario, Run, Comparison, Account]
+auth: [email-password, sso]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 179, loc: 73002, tokens: 1158549}
+requires: [rust 1]
+setup: [cargo fetch --locked]
+build: cargo build --release --locked -p simulancer
+run: "./target/release/simulancer serve --data ./data --port 8080"
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: crates/engine/src, role: 'Simulation core: events, object rules, statistics'}
+  - {path: crates/model/src, role: 'YAML model loading, checks and unit conversion'}
+  - {path: crates/cli/src/main.rs, role: Command-line entry point}
+  - {path: crates/cli/src/server.rs, role: 'HTTP API, page routes and run queue'}
+  - {path: crates/cli/src/web, role: 'Plain HTML, CSS and JavaScript pages, compiled into the binary'}
+  - {path: crates/cli/src/web/modeling, role: 'Modeling page scripts, one file per subject'}
+  - {path: crates/cli/src/projects.rs, role: Projects stored as git repositories}
+  - {path: tests/ui, role: Browser tests}
+customize:
+  - {what: Colors and styling, where: crates/cli/src/web/common.css}
+  - {what: Home page wordmark graphic and intro sentence, where: crates/cli/src/web/index.html}
+  - {what: Templates for new projects, where: examples/templates}
+  - {what: Simulation rules and object behavior, where: crates/engine/src/sim.rs}
+  - {what: Access needed for each request, where: crates/cli/src/access.rs}
+known_issues: [Needs git installed, No sign-in by default on localhost; behind a proxy use --login always]
+source: https://github.com/SimuLancer/simulancer
+commit: d8295fb52a2366ffcd505f35d07f483938041d2c
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE-MIT, sha256: "750f9d05ceadb5f0f2541797c5324623f51cca0974edc407b8e58593f1036730"}
+  - {path: LICENSE-APACHE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: Copyright (c) 2026 The SimuLancer contributors
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}
