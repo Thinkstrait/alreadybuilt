@@ -1,0 +1,76 @@
+schema_version: 1
+id: helgesverre--ollama-gui
+name: Ollama GUI
+description: Browser chat interface for people who run local AI models with Ollama.
+category: chatbot-rag
+keywords: [ai chat, chatbot, local llm, assistant, private ai, self-hosted]
+stack: [typescript, vuejs, vite, tailwindcss, dexie]
+app_type: web
+features:
+  - text: Streamed replies with stop, regenerate and edit
+    evidence: [src/composables/useGeneration.ts]
+  - text: Reply versions and branching into new chats
+    evidence: [src/composables/useChats.ts]
+  - text: Image and text file attachments
+    evidence: [src/components/composer/attachments.ts]
+  - text: Pull, delete and unload Ollama models
+    evidence: [src/composables/useModels.ts]
+  - text: System prompt and model parameters, also per chat
+    evidence: [src/components/chat/ChatSettingsPanel.vue]
+  - text: Thinking toggle for reasoning models
+    evidence: [src/components/composer/Composer.vue]
+  - text: Search across chats and messages
+    evidence: [src/components/CommandPalette.vue]
+  - text: Markdown with code highlighting and math
+    evidence: [src/markdown/index.ts]
+  - text: JSON export and import; chat to Markdown
+    evidence: [src/composables/useTransfer.ts]
+not_included: [User accounts, Sync between devices, Non-Ollama model providers, Document search (RAG), Running tools for the model, Voice input, PDF attachments]
+good_for: Private chat with models on your own Ollama server
+not_for: Teams needing accounts or shared history
+data_model: [Chat, MessageNode, Preset]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 83, loc: 8386, tokens: 108847}
+requires: [node 26]
+setup: [npx -y bun install --frozen-lockfile]
+build: null
+run: npm run dev -- --host
+test: npm run test
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/App.vue, role: 'Main layout, startup and keyboard shortcuts'}
+  - {path: src/components, role: 'Chat, composer, sidebar, model and settings screens'}
+  - {path: src/composables, role: 'State for chats, generation, models and settings'}
+  - {path: src/ollama, role: Ollama API client and streaming}
+  - {path: src/domain, role: 'Types, message tree and settings logic'}
+  - {path: src/db/schema.ts, role: IndexedDB tables and migration}
+  - {path: e2e, role: 'Playwright tests, mostly with a mocked Ollama API'}
+  - {path: nginx/default.conf.template, role: Static serving and /api proxy for Docker}
+customize:
+  - {what: Colors and theme styling, where: src/style.css}
+  - {what: Browser page title and meta tags, where: index.html}
+  - {what: Favicon and app icon files, where: public/favicon}
+  - {what: Default Ollama address logic, where: src/ollama/client.ts}
+  - {what: Chat request and stream handling, where: src/ollama/transport.ts}
+  - {what: Chat title prompt and reply flow, where: src/composables/useGeneration.ts}
+  - {what: Attachment types and size limits, where: src/components/composer/attachments.ts}
+known_issues: ['Needs an Ollama server; none ran in the test, so chat was untested', Docker and dev --host proxies expose the Ollama API without sign-in, 'Chats are kept only in the browser, per origin']
+source: https://github.com/HelgeSverre/ollama-gui
+commit: "4031b818609f60fe9b93030f4c44d0aedf2206b0"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: bc33d4d0460eddda063d69161faa8817c5c2d9929c8e3c3d11432bd22e696336}
+copyright: null
+stars: 1285
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

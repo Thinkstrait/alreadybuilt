@@ -1,0 +1,77 @@
+schema_version: 1
+id: fhavrlent--warranteed
+name: Warranteed
+description: Self-hosted warranty tracker for households, with receipts and expiry reminders.
+category: asset-management
+keywords: [warranty, guarantee, receipts, reminders, appliances, purchases, manuals, home]
+stack: [go, typescript, react, sqlite]
+app_type: web
+features:
+  - text: Warranties with serial numbers, tags, archiving and voiding
+    evidence: [internal/store/warranties.go]
+  - text: Receipts and manuals stored locally or in Paperless-ngx
+    evidence: [internal/api/attachments.go]
+  - text: Expiry reminders by ntfy, email, Telegram and others
+    evidence: [internal/notify/notify.go]
+  - text: Repair claims with status and cost
+    evidence: [internal/api/claims.go]
+  - text: Household sharing or private warranties
+    evidence: [internal/store/spaces.go]
+  - text: CSV export and import
+    evidence: [internal/api/csv.go]
+  - text: Calendar feed of warranty end dates
+    evidence: [internal/api/calendar.go]
+  - text: Drafts from new Paperless documents, optionally read by Claude
+    evidence: [internal/api/drafts.go, internal/receipts/receipts.go]
+  - text: Add or link items in HomeBox or Wherehouse inventory
+    evidence: [internal/api/homebox.go, internal/api/wherehouse.go]
+not_included: [Local password accounts, Barcode scanning, Offline mode, API keys for scripts, User management screen]
+good_for: Households that self-host and have an OpenID Connect provider
+not_for: People wanting local passwords or several separate organisations
+data_model: [User, Session, Settings, Space, Warranty, Attachment, Claim, Tag]
+auth: [sso]
+external_services: []
+backing_services: []
+ui_languages: [en, cs]
+size: {files: 151, loc: 29076, tokens: 387122}
+requires: [go 1.27, node 24]
+setup: [go mod download, npm --prefix web ci]
+build: npm --prefix web run build && go build -o warranteed ./cmd/warranteed
+run: "./warranteed"
+test: go test ./...
+port: 8080
+open: /
+env_required: [WARRANTEED_DEV_LOGIN, WARRANTEED_DATA_DIR, WARRANTEED_APP_URL]
+config_files: []
+structure:
+  - {path: cmd/warranteed/main.go, role: Entry point and background jobs}
+  - {path: internal/api, role: 'HTTP routes, handlers and integrations'}
+  - {path: internal/store, role: Database access}
+  - {path: internal/db/migrations, role: SQLite schema}
+  - {path: internal/auth, role: OIDC sign-in and sessions}
+  - {path: internal/notify, role: Reminder sending and host policy}
+  - {path: internal/config/config.go, role: Environment variables}
+  - {path: web/src/pages, role: 'Screens: list, detail, settings, login'}
+  - {path: web/src/components, role: 'Forms, dialogs and shared UI'}
+customize:
+  - {what: Logo, where: web/src/components/Logo.tsx}
+  - {what: Colors and theme styles, where: web/src/index.css}
+  - {what: English interface texts, where: web/src/locales/en.json}
+  - {what: Warranty entry form, where: web/src/components/WarrantyFormDialog.tsx}
+  - {what: 'App URL and sign-in values, set in .env copied from this', where: ".env.example"}
+  - {what: How Claude reads receipts, where: internal/receipts/receipts.go}
+  - {what: 'Database changes, as new migrations', where: internal/db/migrations}
+known_issues: [Real sign-in needs an OpenID Connect provider, WARRANTEED_DEV_LOGIN lets anyone sign in; use only for development]
+source: https://github.com/fhavrlent/warranteed
+commit: "01125ad72373aa186e74dfdacefe35cd695cc254"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2f9e35079947f369081cfe637b4ae60c0d976328c222b24837271bda39f606c5"}
+copyright: Copyright (c) 2026 Filip Havrlent
+stars: 2
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

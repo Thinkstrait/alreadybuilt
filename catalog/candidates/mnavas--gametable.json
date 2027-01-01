@@ -1,0 +1,147 @@
+{
+ "category": "game",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mnavas--gametable",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 101,
+   "loc": 17347,
+   "tokens": 339129
+  },
+  "requires": [
+   "python 3.12",
+   "node 24"
+  ],
+  "setup": [
+   "pip install -r backend/requirements.txt pytest httpx",
+   "cd backend && python -m alembic upgrade head",
+   "cd web && npm ci"
+  ],
+  "build": "cd web && npm run build",
+  "run": "(cd backend && python -m uvicorn app.main:app --port 8001) & cd web && npm start -- -p 3000",
+  "test": "cd backend && python -m pytest -q",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "JWT_SECRET",
+   "MEDIA_DIR",
+   "LIBRARY_DIR",
+   "API_INTERNAL_URL",
+   "GAMETABLE_TEST_DB",
+   "NEXT_TELEMETRY_DISABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/mnavas/gametable",
+  "commit": "4530c9acbdeb99ba3942da875369d7d0f8abe0e9",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "66d633219d8b965cc9089411d96dbff1d82c80447d462e1ac45cb65ad69c00c1"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 GameTable",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "README.md is under CC-BY-4.0",
+  "Some requests of the first page fail without internet: /api/house 500"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete virtual tabletop (Next.js web app with a FastAPI server) that only needs PostgreSQL and no external accounts.",
+  "category": "game",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql+psycopg://app:app@localhost:5432/app"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-secret-test-secret-test-secret-0123456789"
+   },
+   {
+    "name": "MEDIA_DIR",
+    "value": "../media"
+   },
+   {
+    "name": "LIBRARY_DIR",
+    "value": "../content/adventures"
+   },
+   {
+    "name": "API_INTERNAL_URL",
+    "value": "http://localhost:8001"
+   },
+   {
+    "name": "GAMETABLE_TEST_DB",
+    "value": "1"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -r backend/requirements.txt pytest httpx",
+   "cd backend && python -m alembic upgrade head",
+   "cd web && npm ci"
+  ],
+  "build": "cd web && npm run build",
+  "run": "(cd backend && python -m uvicorn app.main:app --port 8001) & cd web && npm start -- -p 3000",
+  "test": "cd backend && python -m pytest -q",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/house 500"
+  ],
+  "url": "http://localhost:3000/login",
+  "title": "GameTable",
+  "elements": 8
+ },
+ "page_text": "GameTable\nWelcome back\n\nSign in to run your table.\n\nEmail\nPassword\nSign in\n\nNew here? Create a DM account\n\nPlayers don't need an account — they join with the link the DM shares.\n\nTables tonight\nEspañol\nEnglish",
+ "attempts": 2,
+ "usage": {
+  "input": 30901,
+  "output": 2966,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09146
+ }
+}

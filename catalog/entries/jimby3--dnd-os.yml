@@ -1,0 +1,72 @@
+schema_version: 1
+id: jimby3--dnd-os
+name: dnd-os
+description: Self-hosted virtual tabletop for running D&D games with players in a browser.
+category: game
+keywords: [virtual tabletop, dnd, rpg, battle map, fog of war, dice]
+stack: [go, sveltekit, typescript, postgresql, pixijs]
+app_type: web
+features:
+  - text: Live shared map and tokens
+    evidence: [backend/room/room.go]
+  - text: Server-filtered fog, walls and token vision
+    evidence: [backend/room/state.go]
+  - text: Map upload, incl. Universal VTT walls
+    evidence: [backend/uvtt.go]
+  - text: Initiative and conditions
+    evidence: [backend/room/combat.go]
+  - text: Quests with objectives
+    evidence: [backend/quests.go]
+  - text: Session schedule with RSVPs
+    evidence: [backend/game_sessions.go]
+  - text: Group and private chat
+    evidence: [backend/room/chat.go]
+  - text: Invite links and player permissions
+    evidence: [backend/auth.go]
+not_included: [Voice or video chat, Monster stat compendium, Password reset by email, Public sign-up]
+good_for: A private D&D group that can self-host with Docker
+not_for: Public hosting with untrusted players
+data_model: [accounts, campaigns, character_sheets, quests, scenes, assets, game_sessions]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 280, loc: 43980, tokens: 568208}
+requires: [go 1.27, node 24, apt postgresql-client]
+setup: [mkdir -p asset-data, for f in db/changelog/*.sql; do psql -v ON_ERROR_STOP=1 -f "$f" || exit 1; done, cd backend && go mod download, cd frontend && npm ci]
+build: cd backend && go build -o ../dndos-backend . && cd ../frontend && npm run build
+run: "./dndos-backend & node frontend/build"
+test: cd frontend && npm test
+port: 3000
+open: /login
+env_required: [PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE, ASSET_DIR, ASSETS_DIR, WS_ORIGINS, BACKEND_URL, PUBLIC_WS_PORT, PORT, ORIGIN, BODY_SIZE_LIMIT]
+config_files: []
+structure:
+  - {path: backend/main.go, role: HTTP routes and account commands}
+  - {path: backend/room, role: 'Live table state, permissions, dice, combat, chat'}
+  - {path: db/changelog, role: Liquibase database migrations}
+  - {path: frontend/src/routes, role: Pages and server actions}
+  - {path: frontend/src/lib/table, role: Map canvas and table panels}
+  - {path: frontend/src/lib/dice, role: "3D dice shapes and simulation"}
+  - {path: compose.yaml, role: 'Database, migrations, backend and frontend services'}
+customize:
+  - {what: Colors and global styles, where: frontend/src/app.css}
+  - {what: Feedback target repository, where: frontend/src/routes/api/feedback/+server.ts}
+  - {what: 'Database password and origins, in a .env copy', where: ".env.example"}
+  - {what: Character sheet fields, where: backend/sheet.go}
+  - {what: Table tools and shortcut keys, where: frontend/src/lib/table/tools.ts}
+  - {what: Campaign limit per owner, where: backend/auth.go}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Dice faces come from the roller's browser and are not verified, Feedback form files issues in the author's GitHub repo, First account needs the create-owner command, Some bundled art is CC BY or CC BY-SA]
+source: https://github.com/Jimby3/dnd-os
+commit: "7184bbcf60e9b09b57c81d2ebb43ee45a503d868"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1baa5127131a4c9994370917b4fe928cc2c676de0ab0c54ac4d588d9d8355ea9"}
+copyright: Copyright (c) 2026 Jimmy O'Hara
+stars: 0
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

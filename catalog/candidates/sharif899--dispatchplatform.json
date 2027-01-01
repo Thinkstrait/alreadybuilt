@@ -1,0 +1,92 @@
+{
+ "category": "maps-delivery",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "sharif899--dispatchplatform",
+  "backing_services": [],
+  "size": {
+   "files": 60,
+   "loc": 11637,
+   "tokens": 172400
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install -e '.[dev]'",
+   "python -m alembic upgrade head",
+   "python -m dispatchplatform.auth.seed --username admin --email admin@example.com --role admin --password test-admin-password"
+  ],
+  "build": null,
+  "run": "python -m uvicorn dispatchplatform.app:app --host 0.0.0.0 --port 8000",
+  "test": "python -m pytest",
+  "port": 8000,
+  "open": "/health",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Sharif899/dispatchplatform",
+  "commit": "efff1157808d9e1e5088813c23708f07b22a28d0",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0cfc8e5ae70e0c7dd30c25986e57aad958581e5babe092b89f0ed4d8241d419b"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Sherif Olabode",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-02",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete FastAPI dispatch and fleet tracking service that runs locally on SQLite with no external accounts.",
+  "category": "maps-delivery",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -e '.[dev]'",
+   "python -m alembic upgrade head",
+   "python -m dispatchplatform.auth.seed --username admin --email admin@example.com --role admin --password test-admin-password"
+  ],
+  "build": null,
+  "run": "python -m uvicorn dispatchplatform.app:app --host 0.0.0.0 --port 8000",
+  "test": "python -m pytest",
+  "example": null,
+  "port": 8000,
+  "open": "/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"status\":\"ok\",\"service\":\"dispatchplatform\",\"version\":\"0.1.0\"}",
+ "attempts": 2,
+ "usage": {
+  "input": 22558,
+  "output": 2209,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0672
+ }
+}

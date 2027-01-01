@@ -1,0 +1,116 @@
+{
+ "category": "asset-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "fhavrlent--warranteed",
+  "backing_services": [],
+  "size": {
+   "files": 151,
+   "loc": 29076,
+   "tokens": 387122
+  },
+  "requires": [
+   "go 1.27",
+   "node 24"
+  ],
+  "setup": [
+   "go mod download",
+   "npm --prefix web ci"
+  ],
+  "build": "npm --prefix web run build && go build -o warranteed ./cmd/warranteed",
+  "run": "./warranteed",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "WARRANTEED_DEV_LOGIN",
+   "WARRANTEED_DATA_DIR",
+   "WARRANTEED_APP_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/fhavrlent/warranteed",
+  "commit": "01125ad72373aa186e74dfdacefe35cd695cc254",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "2f9e35079947f369081cfe637b4ae60c0d976328c222b24837271bda39f606c5"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Filip Havrlent",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A self-hosted warranty tracker with a Go server and web UI that runs on embedded SQLite, and its documented development login avoids needing an OIDC provider.",
+  "category": "asset-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "WARRANTEED_DEV_LOGIN",
+    "value": "true"
+   },
+   {
+    "name": "WARRANTEED_DATA_DIR",
+    "value": "./data"
+   },
+   {
+    "name": "WARRANTEED_APP_URL",
+    "value": "http://localhost:8080"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "npm --prefix web ci"
+  ],
+  "build": "npm --prefix web run build && go build -o warranteed ./cmd/warranteed",
+  "run": "./warranteed",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login?return=%2F",
+  "title": "Warranteed",
+  "elements": 2
+ },
+ "page_text": "Warranteed\n\nEvery receipt, warranty and expiry date in one place.\n\nDevelopment login\n\nPassword-less sign-in via your identity provider.",
+ "attempts": 1,
+ "usage": {
+  "input": 18553,
+  "output": 1051,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04762
+ }
+}

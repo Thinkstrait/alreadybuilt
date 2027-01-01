@@ -1,0 +1,181 @@
+{
+ "category": "game",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "jimby3--dnd-os",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 280,
+   "loc": 43980,
+   "tokens": 568208
+  },
+  "requires": [
+   "go 1.27",
+   "node 24",
+   "apt postgresql-client"
+  ],
+  "setup": [
+   "mkdir -p asset-data",
+   "for f in db/changelog/*.sql; do psql -v ON_ERROR_STOP=1 -f \"$f\" || exit 1; done",
+   "cd backend && go mod download",
+   "cd frontend && npm ci"
+  ],
+  "build": "cd backend && go build -o ../dndos-backend . && cd ../frontend && npm run build",
+  "run": "./dndos-backend & node frontend/build",
+  "test": "cd frontend && npm test",
+  "port": 3000,
+  "open": "/login",
+  "env_required": [
+   "PGHOST",
+   "PGPORT",
+   "PGUSER",
+   "PGPASSWORD",
+   "PGDATABASE",
+   "ASSET_DIR",
+   "ASSETS_DIR",
+   "WS_ORIGINS",
+   "BACKEND_URL",
+   "PUBLIC_WS_PORT",
+   "PORT",
+   "ORIGIN",
+   "BODY_SIZE_LIMIT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Jimby3/dnd-os",
+  "commit": "7184bbcf60e9b09b57c81d2ebb43ee45a503d868",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1baa5127131a4c9994370917b4fe928cc2c676de0ab0c54ac4d588d9d8355ea9"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Jimmy O'Hara",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "frontend/src/routes/credits/+page.svelte is under CC-BY-3.0",
+  "frontend/src/routes/credits/+page.svelte is under CC-BY-SA-4.0",
+  "Runs scripts during installation: frontend/package.json: prepare: svelte-kit sync || echo ''"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted virtual tabletop (Go backend and SvelteKit frontend) that only needs PostgreSQL.",
+  "category": "game",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "PGHOST",
+    "value": "localhost"
+   },
+   {
+    "name": "PGPORT",
+    "value": "5432"
+   },
+   {
+    "name": "PGUSER",
+    "value": "app"
+   },
+   {
+    "name": "PGPASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "PGDATABASE",
+    "value": "app"
+   },
+   {
+    "name": "ASSET_DIR",
+    "value": "asset-data"
+   },
+   {
+    "name": "ASSETS_DIR",
+    "value": "asset-data"
+   },
+   {
+    "name": "WS_ORIGINS",
+    "value": "http://localhost:3000,http://127.0.0.1:3000"
+   },
+   {
+    "name": "BACKEND_URL",
+    "value": "http://localhost:8080"
+   },
+   {
+    "name": "PUBLIC_WS_PORT",
+    "value": "8080"
+   },
+   {
+    "name": "PORT",
+    "value": "3000"
+   },
+   {
+    "name": "ORIGIN",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "BODY_SIZE_LIMIT",
+    "value": "27M"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "mkdir -p asset-data",
+   "for f in db/changelog/*.sql; do psql -v ON_ERROR_STOP=1 -f \"$f\" || exit 1; done",
+   "cd backend && go mod download",
+   "cd frontend && npm ci"
+  ],
+  "build": "cd backend && go build -o ../dndos-backend . && cd ../frontend && npm run build",
+  "run": "./dndos-backend & node frontend/build",
+  "test": "cd frontend && npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/login",
+  "title": "Log in · dnd-os",
+  "elements": 5
+ },
+ "page_text": "dnd-os\nLog in\nEmail\nPassword\nShow\nLog in",
+ "attempts": 1,
+ "usage": {
+  "input": 15329,
+  "output": 1929,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04995
+ }
+}

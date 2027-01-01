@@ -1,0 +1,77 @@
+schema_version: 1
+id: ffind-dev--pve-ups
+name: PVE-UPS
+description: Shuts down Proxmox and SSH servers in order when a UPS battery runs low, for server admins.
+category: cli-utility
+keywords: [ups, power outage, battery backup, server shutdown, blackout, homelab, data center]
+stack: [python, fastapi, javascript, sqlite]
+app_type: web
+features:
+  - text: Reads UPS devices via SNMP, a NUT server or apcupsd
+    evidence: [app/ups.py, app/nut.py]
+  - text: Shuts down Proxmox VE, Backup Server and SSH hosts in stages
+    evidence: [app/targets.py, app/decide.py]
+  - text: Triggers on time on battery, runtime, charge or low battery
+    evidence: [app/engine.py]
+  - text: 'Prepares clusters: HA disarm, guest stop, Ceph flags'
+    evidence: [app/cluster.py]
+  - text: Webhook and e-mail notifications
+    evidence: [app/notify.py]
+  - text: Outage simulation and a dry-run mode
+    evidence: [app/simulate.py]
+  - text: History of UPS readings with CSV export
+    evidence: [app/history.py, app/web/history.js]
+  - text: Replay of recorded outages
+    evidence: [app/trace.py]
+not_included: [Multiple user accounts or roles, Single sign-on or two-factor login, Built-in HTTPS, Direct USB connection to a UPS, Wake-on-LAN]
+good_for: Proxmox homelabs and server rooms with a network UPS or a NUT/apcupsd server
+not_for: Internet-facing hosting or teams needing separate user accounts
+data_model: [AppConfig, HostConfig, UpsBase, events, samples, outages, records]
+auth: [other, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, de, it]
+size: {files: 75, loc: 52021, tokens: 1068785}
+requires: [python 3.11]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[dev]\"", mkdir -p data]
+build: null
+run: ".venv/bin/pve-usv"
+test: ".venv/bin/python -m pytest -q"
+port: 8080
+open: /
+env_required: [PIP_USER, PVE_USV_CONFIG, PVE_USV_DB, PVE_USV_DEPLOYMENT]
+config_files: []
+structure:
+  - {path: app/main.py, role: 'REST API, login and config endpoints'}
+  - {path: app/engine.py, role: Polling and shutdown state machine}
+  - {path: app/decide.py, role: Shutdown decision rules}
+  - {path: app/config.py, role: 'Configuration models, loading and saving'}
+  - {path: app/targets.py, role: 'Dispatch to Proxmox VE, Backup Server and SSH clients'}
+  - {path: app/cluster.py, role: Proxmox cluster inspection and preparation}
+  - {path: app/notify.py, role: Webhook and e-mail sending}
+  - {path: app/web, role: 'Browser interface, translations and manual'}
+  - {path: deploy, role: systemd units and privileged update agent for LXC}
+  - {path: install.sh, role: LXC installer for a Proxmox VE host}
+  - {path: tests, role: 'Tests, UPS and SSH simulators, browser tests'}
+customize:
+  - {what: Page layout and header, where: app/web/index.html}
+  - {what: Colors and styles, where: app/web/style.css}
+  - {what: English interface texts, where: app/web/i18n/en.js}
+  - {what: Default settings and trigger thresholds, where: app/config.py}
+  - {what: Shutdown and site failover rules, where: app/decide.py}
+  - {what: Webhook formats and e-mail content, where: app/notify.py}
+  - {what: 'Docker port and time zone, set in a copy of the example', where: docker-compose.example.yml}
+known_issues: ['/api/status, with the event log, and /api/health need no login', Login has no rate limit, Secrets are plain text in config.yaml and exports, "2 packages have critical vulnerabilities"]
+source: https://github.com/ffind-dev/pve-ups
+commit: c4bab3cfa13fe4a390bddc2352f98f2dca47cc31
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "038f39d65615f7955671dd9827f6276bcecc922f8b3c8bc523b8ca17fe4a1d10"}
+copyright: Copyright (c) 2026 Florian Finder
+stars: 444
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,72 @@
+schema_version: 1
+id: zicojiao--trick-or-take
+name: Trick or Take
+description: Browser game where one player or 2–6 friends take candy and hide before Lily looks.
+category: game
+keywords: [halloween, candy, party game, multiplayer, reflex game, friends, voice chat]
+stack: [javascript, cloudflare-workers, cloudflare-d1]
+app_type: game
+features:
+  - text: "60-second solo round: hold to take candy, release before Lily looks"
+    evidence: [public/party/engine.mjs]
+  - text: Rooms for 2–6 players with six-digit codes, ready checks and rematches
+    evidence: [server/party-service.mjs]
+  - text: Optional microphone voice chat in rooms, with mute
+    evidence: [public/party/voice.mjs]
+  - text: Top-20 leaderboard with opt-in score submission
+    evidence: [server/leaderboard.mjs]
+  - text: Solo scores verified by replaying inputs on the server
+    evidence: [server/leaderboard.mjs]
+  - text: Challenge links and score card images to share
+    evidence: [server/sharing.mjs, server/og-image.mjs]
+  - text: Solo music and sound effects with a mute button
+    evidence: [public/party/audio.mjs, public/party/music.mjs]
+not_included: [User accounts, Offline play, Public matchmaking, Text chat, Leaderboard moderation or admin panel]
+good_for: A Halloween party game for small groups, or a base for a hold-and-release web game
+not_for: 'Prize contests: scripted play is not fully blocked'
+data_model: [party_rooms, leaderboard_runs, leaderboard_entries, shared_results]
+auth: [none]
+external_services: [Cloudflare (deploy), Agora (optional voice)]
+backing_services: []
+ui_languages: [en, zh-CN, zh-TW, es, ja, ko, fr, de, pt-BR, ru, it, id]
+size: {files: 83, loc: 11491, tokens: 275154}
+requires: [node 22]
+setup: [npm ci, 'npm run db:migrate']
+build: null
+run: npm run dev -- --ip 0.0.0.0 --port 5173
+test: npm test
+port: 5173
+open: /
+env_required: [WRANGLER_SEND_METRICS, CI]
+config_files: []
+structure:
+  - {path: public/party, role: 'Game page, canvas scene, input, audio, voice and artwork'}
+  - {path: public/party/app.mjs, role: Main browser logic}
+  - {path: public/party/engine.mjs, role: Game rules shared by solo play and server rooms}
+  - {path: public/party/scene.mjs, role: Canvas drawing of the kitchen and characters}
+  - {path: worker/index.mjs, role: Request routing and localized HTML}
+  - {path: server/party-service.mjs, role: Room and score API}
+  - {path: server/leaderboard.mjs, role: 'Score tickets, replay checks and leaderboard'}
+  - {path: server/agora-token.mjs, role: Voice and room notification tokens}
+  - {path: drizzle, role: D1 database migrations}
+  - {path: tests, role: 'Node tests for rules, API and UI flows'}
+customize:
+  - {what: 'Game rules, timing and difficulty profiles', where: public/party/engine.mjs}
+  - {what: Interface texts and translations, where: public/party/messages.mjs}
+  - {what: 'Page layout, header logo and Agora credit', where: public/party/index.html}
+  - {what: 'Character, room and wordmark artwork', where: public/party/assets}
+  - {what: 'Agora keys, set in a .dev.vars copy of this file', where: ".dev.vars.example"}
+known_issues: [No rate limiting in the server code for room creation or score tickets, trickortake.com is hardcoded in several files, Agora voice SDK is proprietary, Leaderboard names have no profanity filter]
+source: https://github.com/zicojiao/trick-or-take
+commit: "2308f2312ae267d057eb993ec93f8e9d938d1e0e"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0f1d01f29b2daf94afa0202b92a00627afee064fff1c064fc0a9300e09b4ed99"}
+copyright: Copyright (c) 2026 Hex & Echo contributors
+stars: 0
+last_upstream_commit: "2026-10-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

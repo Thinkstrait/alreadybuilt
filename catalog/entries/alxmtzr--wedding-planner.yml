@@ -1,0 +1,81 @@
+schema_version: 1
+id: alxmtzr--wedding-planner
+name: Wedding Planner
+description: Self-hosted wedding planner for couples to manage budget, vendor offers, guests and tasks.
+category: expense-tracking
+keywords: [wedding, marriage, budget, guest list, rsvp, vendors, checklist]
+stack: [typescript, nextjs, react, sqlite, drizzle]
+app_type: web
+features:
+  - text: Offer calculator with per-person prices and discounts
+    evidence: [src/domain/offer.ts]
+  - text: Side-by-side offer comparison
+    evidence: [src/domain/comparison.ts]
+  - text: Budget totals for planned, booked and paid costs
+    evidence: [src/domain/budget.ts]
+  - text: Payment tracking and bride/groom settlement
+    evidence: [src/domain/settlement.ts]
+  - text: Guest list with households and RSVP status
+    evidence: [src/server/services/guests.ts]
+  - text: Guest CSV import and export
+    evidence: [src/domain/csv.ts]
+  - text: Tasks dated relative to the wedding day
+    evidence: [src/server/services/tasks.ts]
+  - text: Offer export to Excel and text
+    evidence: [src/domain/offer-export.ts]
+  - text: Multiple projects, archive and duplicate
+    evidence: [src/server/services/projects.ts]
+  - text: Daily database backups
+    evidence: [src/server/backup.ts]
+not_included: [Online RSVP page for guests, Seating plan, Email sending, Currencies other than euro, Per-user project permissions, Password change in the interface]
+good_for: Couples who want to plan a wedding on their own server
+not_for: Agencies that need separate client access
+data_model: [users, projects, categories, offers, costItems, payments, guests, households, tasks]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [de, en]
+size: {files: 117, loc: 22235, tokens: 309120}
+requires: [node 22]
+setup: [npm install --force --no-package-lock]
+build: null
+run: npm run dev
+test: npm test
+port: 3000
+open: /
+env_required: [DATABASE_PATH, NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: src/app, role: 'Pages, server actions and export endpoints'}
+  - {path: src/app/actions.ts, role: Server actions for changes made in the interface}
+  - {path: src/domain, role: 'Calculation, comparison, CSV and export logic with tests'}
+  - {path: src/server/services, role: 'Database operations for projects, offers, guests, tasks'}
+  - {path: src/server/db/schema.ts, role: Database tables}
+  - {path: src/server/auth.ts, role: 'Accounts, passwords and sessions'}
+  - {path: src/components, role: Shared interface components and navigation}
+  - {path: src/i18n, role: German and English texts}
+  - {path: drizzle, role: Database migrations}
+  - {path: e2e, role: Browser tests}
+customize:
+  - {what: 'Default categories, age groups and task checklist', where: src/server/seeds.ts}
+  - {what: Currency (fixed to EUR) and money format, where: src/domain/money.ts}
+  - {what: English interface texts, where: src/i18n/en.ts}
+  - {what: German interface texts, where: src/i18n/de.ts}
+  - {what: Colors and styling, where: src/app/globals.css}
+  - {what: Installed app name and description, where: src/app/manifest.ts}
+  - {what: Offer price calculation rules, where: src/domain/offer.ts}
+  - {what: 'Port and time zone, set in a copy named .env', where: ".env.example"}
+known_issues: [Any signed-in user can see all projects and add accounts, No sign-in attempt limit; 4-character passwords allowed]
+source: https://github.com/alxmtzr/wedding-planner
+commit: "0c25f52b04aaaf874a289cc554dc4d27c0bb5c0c"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0eca46366a7407eb6654280c73a9cc590b7244ccdd1cf1d9f4a9ba2f7fe9e914"}
+copyright: Copyright (c) 2026 alxmtzr
+stars: 0
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

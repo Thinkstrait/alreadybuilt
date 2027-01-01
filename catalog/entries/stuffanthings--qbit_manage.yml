@@ -1,0 +1,82 @@
+schema_version: 1
+id: stuffanthings--qbit_manage
+name: qBit Manage
+description: Automates tagging, seeding limits and cleanup of torrents for qBittorrent users.
+category: cli-utility
+keywords: [torrent cleanup, seedbox, share ratio, private tracker, disk space, auto tagging]
+stack: [python, fastapi, javascript]
+app_type: cli
+features:
+  - text: Tags torrents by tracker URL
+    evidence: [modules/core/tags.py]
+  - text: Sets and changes torrent categories
+    evidence: [modules/core/category.py]
+  - text: Removes unregistered torrents
+    evidence: [modules/core/remove_unregistered.py]
+  - text: Handles orphaned files
+    evidence: [modules/core/remove_orphaned.py]
+  - text: Tags torrents lacking hard links
+    evidence: [modules/core/tag_nohardlinks.py]
+  - text: Group share limits, optional cleanup
+    evidence: [modules/core/share_limits.py]
+  - text: Rechecks and resumes paused torrents
+    evidence: [modules/core/recheck.py]
+  - text: Scheduled or one-off runs, dry run
+    evidence: [qbit_manage.py]
+  - text: Web UI to edit config, run commands, view logs
+    evidence: [web-ui/js/app.js, modules/web_api.py]
+  - text: Webhook, Notifiarr and Apprise alerts
+    evidence: [modules/webhooks.py]
+not_included: ['Transmission, Deluge or rTorrent support', Torrent list in the web UI, Multiple user accounts or roles]
+good_for: Seedbox or private tracker users who want qBittorrent upkeep automated.
+not_for: Other torrent clients, or people wanting a torrent search and download app.
+data_model: [cat, cat_change, tracker, nohardlinks, share_limits, orphaned, webhooks, schedule, AuthSettings]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 152, loc: 39900, tokens: 669294}
+requires: [python 3.14]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[dev]\"", cp config/config.yml.sample config/config.yml]
+build: null
+run: ".venv/bin/python qbit_manage.py --web-server --port 8181"
+test: ".venv/bin/python -m pytest"
+port: 8181
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: qbit_manage.py, role: 'Entry point, CLI flags, run loop, web server start'}
+  - {path: modules/core, role: One file per torrent management command}
+  - {path: modules/qbittorrent.py, role: qBittorrent connection and torrent queries}
+  - {path: modules/config.py, role: YAML config loading and validation}
+  - {path: modules/web_api.py, role: FastAPI backend for the web UI}
+  - {path: modules/auth.py, role: 'Web login, sessions and API key'}
+  - {path: modules/scheduler.py, role: 'Scheduler class: cron or minute interval, saved in qbm_settings.yml'}
+  - {path: web-ui, role: Browser interface in plain JavaScript and CSS}
+  - {path: desktop/tauri, role: Tauri desktop wrapper}
+  - {path: scripts, role: Standalone maintenance scripts}
+  - {path: tests, role: Python and web UI tests}
+customize:
+  - {what: 'Connection, paths, trackers, limits (copy to config.yml)', where: config/config.yml.sample}
+  - {what: Torrent tagging and cleanup rules, where: modules/core}
+  - {what: Web UI page title and layout, where: web-ui/index.html}
+  - {what: Web UI colors, where: web-ui/css/themes.css}
+  - {what: Config form fields in the web UI, where: web-ui/js/config-schemas}
+  - {what: HTTP API endpoints, where: modules/web_api.py}
+  - {what: Login modes and access rules, where: modules/auth.py}
+  - {what: Command-line flags and environment variables, where: qbit_manage.py}
+known_issues: [Needs a qBittorrent server, First web password is in qbm_initial_password.txt in the config folder, Sample config has placeholders to edit; it reads QBIT_USER and QBIT_PASS]
+source: https://github.com/StuffAnThings/qbit_manage
+commit: c88bef59fcecbdb15b0ad07b7e4ba393d360ef51
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f049dae5955a878576e3c29de215e9e62a8136aafbc9ec1fd38ca5f31294a3ef}
+copyright: Copyright (c) 2021 StuffAnThings
+stars: 1690
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

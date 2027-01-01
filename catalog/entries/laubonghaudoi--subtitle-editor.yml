@@ -1,0 +1,78 @@
+schema_version: 1
+id: laubonghaudoi--subtitle-editor
+name: Subtitle Editor
+description: Edits SRT and VTT subtitles with video or audio in the browser, for captioners.
+category: media-library
+keywords: [subtitles, captions, srt, vtt, video, timing, sync]
+stack: [typescript, nextjs, react, wavesurfer.js]
+app_type: web
+features:
+  - text: Edit cue text and times; add, merge, split, delete
+    evidence: [hooks/use-subtitle-actions.ts]
+  - text: Waveform with draggable cue timing
+    evidence: [components/waveform-visualizer/index.tsx]
+  - text: Video/audio playback with subtitle preview
+    evidence: [components/video-player.tsx]
+  - text: Import SRT/VTT; export SRT, VTT, TXT, CSV
+    evidence: [components/app-header/load-srt.tsx, lib/save-subtitle-file.ts]
+  - text: Up to four subtitle tracks
+    evidence: [components/app-header/load-srt.tsx]
+  - text: Bulk time offset and find/replace
+    evidence: [components/bulk-offset/drawer.tsx, components/find-replace/index.tsx]
+  - text: Undo/redo and keyboard shortcuts
+    evidence: [hooks/use-undoable-state.ts, hooks/use-subtitle-shortcuts.ts]
+  - text: Browser autosave, restore and backup
+    evidence: [lib/local-session.ts]
+  - text: Installable web app
+    evidence: [components/service-worker-register.tsx]
+not_included: [Speech-to-text transcription, Machine translation, Burning subtitles into video, ASS/SSA formats, 'Accounts, cloud sync or collaboration']
+good_for: Fixing SRT/VTT subtitles locally with no backend
+not_for: Auto-captioning, teams, ASS styling or phones
+data_model: [Subtitle, SubtitleTrack, LocalSessionSnapshot]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, de, pl, yue]
+size: {files: 148, loc: 16159, tokens: 200261}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: npm run start
+test: npm test
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: 'app/[locale]/page.tsx', role: Localized editor page}
+  - {path: components/editor/editor-app.tsx, role: Main editor layout and wiring}
+  - {path: components/subtitle, role: 'Cue list, cue editing and track tabs'}
+  - {path: components/waveform-visualizer, role: Waveform and timing regions}
+  - {path: components/app-header, role: 'Load, save, settings and language controls'}
+  - {path: context/subtitle-context.tsx, role: 'Track state, undo history and autosave'}
+  - {path: lib/subtitle-operations.ts, role: SRT/VTT parsing and cue operations}
+  - {path: lib/local-session.ts, role: Browser storage of the working session}
+  - {path: messages, role: Interface translations}
+  - {path: 'app/[locale]/faq', role: FAQ page and its translated copy}
+  - {path: tests, role: Unit and public page tests}
+customize:
+  - {what: Colors and styles, where: app/globals.css}
+  - {what: Logo, where: components/logo.tsx}
+  - {what: 'Google tag ID, or removal of tracking', where: components/analytics-loader.tsx}
+  - {what: Offered interface languages, where: lib/locales.ts}
+  - {what: Export file formatting, where: lib/format.ts}
+  - {what: Cloudflare deployment settings, where: wrangler.jsonc}
+known_issues: [Loads Google tags with a hard-coded ads ID, Subtitle files are read as UTF-8 only, Some load errors are English only]
+source: https://github.com/laubonghaudoi/subtitle-editor
+commit: "65b0f194fc861f91e023c6860ba5f6288b071a66"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1485b9437e9efe5fc5ddbaeac9b0eab0b64a7c2ea3b5c42afbbc5b8f9455372e"}
+copyright: Copyright (c) 2025 laubonghaudoi
+stars: 61
+last_upstream_commit: "2026-12-02"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

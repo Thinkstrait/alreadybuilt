@@ -1,0 +1,75 @@
+schema_version: 1
+id: sharif899--dispatchplatform
+name: Dispatch Platform
+description: Freight dispatch API for loads, truck GPS, carrier matching, drivers and billing.
+category: maps-delivery
+keywords: [dispatch, trucking, freight, fleet tracking, logistics, drivers]
+stack: [python, fastapi, sqlalchemy, sqlite]
+app_type: api
+features:
+  - text: Loads with status rules and idempotent create
+    evidence: [src/dispatchplatform/loads/service.py]
+  - text: Truck GPS ingestion and simulated fleet
+    evidence: [src/dispatchplatform/gps/router.py]
+  - text: Scored load matching with manual override
+    evidence: [src/dispatchplatform/matching/engine.py, src/dispatchplatform/matching/service.py]
+  - text: Driver load acceptance and proof of delivery
+    evidence: [src/dispatchplatform/drivers/router.py]
+  - text: X12 204, 214, 210 messages via file outbox
+    evidence: [src/dispatchplatform/edi/service.py]
+  - text: Invoices and QuickBooks CSV export
+    evidence: [src/dispatchplatform/billing/invoices.py]
+  - text: Legacy CSV migration with dry run and rollback
+    evidence: [src/dispatchplatform/migration/router.py]
+not_included: ['Endpoints to edit carriers, trucks or drivers', Route planning, Email or SMS notifications, Live EDI or QuickBooks connection]
+good_for: A freight dispatch backend with hubs and carriers
+not_for: Teams needing a finished dispatcher web app or a driver mobile app
+data_model: [Load, Truck, Driver, Carrier, Hub, Invoice]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 60, loc: 11637, tokens: 172400}
+requires: [python 3.12]
+setup: ['pip install -e ''.[dev]''', python -m alembic upgrade head, python -m dispatchplatform.auth.seed --username admin --email admin@example.com --role admin --password test-admin-password]
+build: null
+run: python -m uvicorn dispatchplatform.app:app --host 0.0.0.0 --port 8000
+test: python -m pytest
+port: 8000
+open: /health
+env_required: []
+config_files: []
+structure:
+  - {path: src/dispatchplatform/app.py, role: App factory and router list}
+  - {path: src/dispatchplatform/models.py, role: Database tables}
+  - {path: src/dispatchplatform/auth, role: 'Sign-in, roles, audit log, rate limit, headers'}
+  - {path: src/dispatchplatform/loads, role: Load endpoints and status flow}
+  - {path: src/dispatchplatform/matching, role: Candidate scoring and assignment}
+  - {path: src/dispatchplatform/gps, role: Position ingestion and fleet simulator}
+  - {path: src/dispatchplatform/edi, role: 'X12 parsing, building and endpoints'}
+  - {path: src/dispatchplatform/dashboard, role: Dashboard page and data endpoints}
+  - {path: src/dispatchplatform/migration, role: Legacy CSV import}
+  - {path: alembic/versions, role: Database migrations}
+  - {path: tests, role: Pytest suite}
+customize:
+  - {what: 'Database URL, JWT secret, rate limit, folders', where: src/dispatchplatform/config.py}
+  - {what: Load statuses and allowed moves, where: src/dispatchplatform/loads/service.py}
+  - {what: Matching scores and rules, where: src/dispatchplatform/matching/engine.py}
+  - {what: Dashboard page design and texts, where: src/dispatchplatform/dashboard/page.html}
+  - {what: Security headers and content security policy, where: src/dispatchplatform/auth/headers.py}
+  - {what: EDI message layout, where: src/dispatchplatform/edi/x12.py}
+  - {what: QuickBooks export columns, where: src/dispatchplatform/billing/invoices.py}
+known_issues: ['No PostgreSQL driver is installed, so the Docker Compose setup cannot run.', Inbound 214 messages skip the load status rules., JWT secret has a public default; set DISPATCH_JWT_SECRET_KEY.]
+source: https://github.com/Sharif899/dispatchplatform
+commit: efff1157808d9e1e5088813c23708f07b22a28d0
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0cfc8e5ae70e0c7dd30c25986e57aad958581e5babe092b89f0ed4d8241d419b"}
+copyright: Copyright (c) 2026 Sherif Olabode
+stars: 0
+last_upstream_commit: "2026-12-02"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,113 @@
+{
+ "category": "asset-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "jsp-it--equipment-checkout",
+  "backing_services": [],
+  "size": {
+   "files": 133,
+   "loc": 27386,
+   "tokens": 406205
+  },
+  "requires": [
+   "go 1.27"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o equipment-checkout ./cmd/equipment-checkout",
+  "run": "./equipment-checkout",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/login",
+  "env_required": [
+   "ADMIN_EMAIL",
+   "ADMIN_PASSWORD",
+   "DEMO_DATA"
+  ],
+  "config_files": [],
+  "source": "https://github.com/JSP-IT/equipment-checkout",
+  "commit": "1195a0fb4b55f3e5e5db512aaac201f2bcf0bc79",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c7688ddbc432d4d0e5715a4c88261b26b16c5e354ab31347ced1baafc0eb0de4"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 JSP-IT",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted equipment lending web app with an embedded SQLite database that needs no external services.",
+  "category": "asset-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ADMIN_EMAIL",
+    "value": "admin@example.com"
+   },
+   {
+    "name": "ADMIN_PASSWORD",
+    "value": "local-dev-password"
+   },
+   {
+    "name": "DEMO_DATA",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o equipment-checkout ./cmd/equipment-checkout",
+  "run": "./equipment-checkout",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login",
+  "title": "Sign in · Equipment Checkout",
+  "elements": 8
+ },
+ "page_text": "Skip to content\nEquipment Checkout\nSign in\n\nLend shared equipment and see what is out, with whom and until when.\n\nEmail \nPassword \nSign in\nLanguage:\nEnglish\nSuomi\nEquipment Checkout dev · Free lending of shared equipment: no rental fees, payments or asset accounting.",
+ "attempts": 1,
+ "usage": {
+  "input": 19476,
+  "output": 983,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04878
+ }
+}

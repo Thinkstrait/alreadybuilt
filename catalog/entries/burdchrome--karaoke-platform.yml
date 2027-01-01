@@ -1,0 +1,72 @@
+schema_version: 1
+id: burdchrome--karaoke-platform
+name: Karaoke List
+description: 'Karaoke songbook server: phones search and preview songs, and a DJ page manages the song queue.'
+category: music-player
+keywords: [karaoke, songbook, song search, dj, song queue, bar, pub, lyrics]
+stack: [javascript, nodejs, express]
+app_type: web
+features:
+  - text: Indexes MP3+CDG pairs and reads artist and title from file names
+    evidence: [karaoke-app/server/library.js]
+  - text: Groups duplicate copies into one song with versions
+    evidence: [karaoke-app/server/library.js]
+  - text: Searches artist, title, file name and disc code
+    evidence: [karaoke-app/server/routes/songs.js]
+  - text: Plays songs in the browser with synced CDG lyrics
+    evidence: [karaoke-app/public/app.js]
+  - text: "30-second audience preview, then a request slip"
+    evidence: [karaoke-app/public/app.js]
+  - text: DJ queue with drag reorder, skip and singer names
+    evidence: [karaoke-app/public/app.js]
+  - text: Live queue sync between DJ devices
+    evidence: [karaoke-app/server/routes/events.js]
+  - text: Optional password for /dj, queue API and live events
+    evidence: [karaoke-app/server/index.js]
+not_included: [Song requests from phones, Saved queue after restart, Play history, Key or tempo change, MP4 video karaoke, Song upload in the browser]
+good_for: A karaoke DJ with their own MP3+CDG files, running it on a laptop at gigs
+not_for: Hosts without song files or who need requests from phones
+data_model: [song, queue entry, override]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 39, loc: 7259, tokens: 121060}
+requires: [node 24]
+setup: [cd karaoke-app && npm ci]
+build: null
+run: cd karaoke-app && npm start
+test: cd karaoke-app && npm test
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: karaoke-app/server/index.js, role: 'Server entry, DJ password check, route mounting'}
+  - {path: karaoke-app/server/library.js, role: 'Drive scan, file name parsing, grouping, cache'}
+  - {path: karaoke-app/server/queue.js, role: In-memory song queue}
+  - {path: karaoke-app/server/routes, role: 'Song search, streaming, queue and live event endpoints'}
+  - {path: karaoke-app/public, role: 'Audience and DJ pages, shared script and styles'}
+  - {path: karaoke-app/scripts, role: Zip extraction and song metadata cleanup tools}
+customize:
+  - {what: Audience page name and texts, where: karaoke-app/public/index.html}
+  - {what: DJ page name and texts, where: karaoke-app/public/dj.html}
+  - {what: 'Colors, fonts and venue background', where: karaoke-app/public/styles.css}
+  - {what: Preview length (PREVIEW_SECONDS), where: karaoke-app/public/app.js}
+  - {what: File name parsing rules, where: karaoke-app/server/library.js}
+  - {what: Artist and title corrections for your files, where: karaoke-app/overrides.json}
+  - {what: 'DJ login check (DJ_USER, DJ_PASS)', where: karaoke-app/server/index.js}
+known_issues: ['Song folder is E:\karaoke unless LIBRARY_ROOT is set; cached index is reused until rescan', DJ queue is open unless DJ_PASS is set; /dj.html needs no password, "30-second limit is browser-only; full files are open to anyone", "1 package has a critical vulnerability"]
+source: https://github.com/Burdchrome/karaoke-platform
+commit: "909b01ead98b4554fdc6a77698b35aa37c8beeac"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e81b11d6a60b8f96241b0c272277ba7163cd1402c8422dffc8eafbbeb3f84b34}
+copyright: Copyright (c) 2026 Burdchrome
+stars: 0
+last_upstream_commit: "2026-10-05"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

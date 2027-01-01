@@ -1,0 +1,81 @@
+schema_version: 1
+id: thysrael--horizon
+name: Horizon
+description: CLI that gathers news from chosen sources and uses AI to write a daily briefing.
+category: rss-reader
+keywords: [news digest, daily briefing, news aggregator, newsletter, feed reader, ai summary, tech news, finance news]
+stack: [python]
+app_type: cli
+features:
+  - text: Collects from RSS, Hacker News, Reddit, Telegram, GitHub, X, Bluesky and more
+    evidence: [src/scrapers/collector.py]
+  - text: AI scores items against editable profiles and drops low scores
+    evidence: [src/ai/analyzer.py]
+  - text: Merges duplicate stories
+    evidence: [src/processing/deduplication.py]
+  - text: Adds AI-written background to selected items
+    evidence: [src/ai/enricher.py]
+  - text: Writes Markdown briefings in chosen languages
+    evidence: [src/ai/summarizer.py]
+  - text: Emails briefings and handles subscribe mail
+    evidence: [src/services/email.py]
+  - text: Posts to webhooks such as Slack, Discord and Feishu
+    evidence: [src/services/webhook.py]
+  - text: Sends briefings to WeChat
+    evidence: [src/services/wechat.py]
+  - text: Includes an interactive setup wizard for configuration
+    evidence: [src/setup/wizard.py]
+  - text: MCP server runs pipeline stages for AI agents
+    evidence: [src/mcp/server.py]
+not_included: [Interactive web app or settings page; only static GitHub Pages posts for reading, Built-in scheduler, Database, User accounts]
+good_for: A person or team wanting a daily filtered news briefing by email or chat
+not_for: Those wanting an interactive web or mobile reader, or no AI model
+data_model: [ContentItem, subscribers, summaries]
+auth: [none]
+external_services: [LLM provider or local Ollama]
+backing_services: []
+ui_languages: [en]
+size: {files: 189, loc: 32755, tokens: 555683}
+requires: [python 3.12]
+setup: [python -m pip install uv, python -m uv sync --frozen --extra dev, cp data/config.example.json data/config.json]
+build: null
+run: ".venv/bin/horizon --help"
+test: ".venv/bin/pytest"
+port: null
+open: null
+env_required: [OPENAI_API_KEY]
+config_files: []
+structure:
+  - {path: src/main.py, role: CLI entry point}
+  - {path: src/orchestrator.py, role: 'Runs the stages: collect, analyze, select, enrich, publish'}
+  - {path: src/models.py, role: Configuration and data models}
+  - {path: src/scrapers, role: Source fetchers}
+  - {path: src/ai, role: 'Model clients, scoring, enrichment and summaries'}
+  - {path: src/processing, role: 'Deduplication, filtering, selection and profiles'}
+  - {path: src/services, role: 'Email, webhook, WeChat and Pages delivery'}
+  - {path: src/storage/manager.py, role: File storage for config and output}
+  - {path: src/setup, role: Setup wizard}
+  - {path: src/mcp, role: MCP server}
+  - {path: profiles, role: Scoring and writing prompts per content type}
+customize:
+  - {what: Example configuration (copy to config.json), where: data/config.example.json}
+  - {what: API keys and webhook URL (copy to .env), where: ".env.example"}
+  - {what: Scoring rules and briefing sections, where: profiles}
+  - {what: Briefing layout, where: src/ai/summarizer.py}
+  - {what: Briefing labels per language, where: src/ai/locales}
+  - {what: Local source presets for the setup wizard, where: data/presets.json}
+  - {what: Email delivery and subscription handling, where: src/services/email.py}
+known_issues: ["3 locked packages have critical vulnerabilities"]
+source: https://github.com/Thysrael/Horizon
+commit: "99c3b71ad8ea6963f82c87f1dde119bb2e60220d"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "65cf34e685cb1dd4e18e44502d476240a028d42e295b48ffdc601968ca3ce033"}
+copyright: Copyright (c) 2026 Thysrael
+stars: 24983
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

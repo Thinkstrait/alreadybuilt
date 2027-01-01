@@ -1,0 +1,103 @@
+{
+ "category": "habit-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "liftedkilt--openchore",
+  "backing_services": [],
+  "size": {
+   "files": 382,
+   "loc": 73791,
+   "tokens": 1109232
+  },
+  "requires": [
+   "go 1.26",
+   "node 22"
+  ],
+  "setup": [
+   "go mod download",
+   "cd web && npm ci",
+   "cp config/config.example.yaml config/config.yaml"
+  ],
+  "build": "go build -o server cmd/server/main.go",
+  "run": "make dev",
+  "test": "go test ./... && cd web && npm test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/liftedkilt/openchore",
+  "commit": "5382c8748c6915c921bf3854368b17f5ea671d49",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d5f146133c9bec25e0bae3479710b4190554e3ff948704579d7d45b88285010f"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 OpenChore Contributors",
+  "stars": 46,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "site/fonts/LICENSE-Fraunces.txt is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete family chore tracker with a Go API and React web UI, using embedded SQLite; the AI and speech services are optional.",
+  "category": "habit-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download",
+   "cd web && npm ci",
+   "cp config/config.example.yaml config/config.yaml"
+  ],
+  "build": "go build -o server cmd/server/main.go",
+  "run": "make dev",
+  "test": "go test ./... && cd web && npm test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/login",
+  "title": "OpenChore",
+  "elements": 24
+ },
+ "page_text": "openchore\nFriday, January 1 · 2:08 AM\nGood morning. Who's here?\nE\nEmma\n\n10 to go\n·\n0\n\n0 of 10\ndone today\n7 am\n9 pm\nL\nLily\n\n9 to go\n·\n0\n\n0/9\ndone today\nN\nNoah\n\n6 to go\n·\n0\n\n0 of 6\nA\nJ\nGrown-ups\n\nPIN or linked account\n\nA\nAlex\nJ\nJamie\nTHE FAMILY TODAY\nE\nEmma\n0/10\nEmma: 0 of 10 done\nL\nLily\n0/9\nLily: 0 of 9 done\nN\nNoah\n0/6\nNoah: 0 of 6 done\nWall display",
+ "attempts": 1,
+ "usage": {
+  "input": 20770,
+  "output": 1394,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05548
+ }
+}

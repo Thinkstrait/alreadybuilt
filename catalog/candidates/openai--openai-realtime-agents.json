@@ -1,0 +1,108 @@
+{
+ "category": "chatbot-rag",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "openai--openai-realtime-agents",
+  "backing_services": [],
+  "size": {
+   "files": 52,
+   "loc": 6847,
+   "tokens": 106736
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm run start",
+  "test": "npm test",
+  "port": 3000,
+  "open": "/input-gate",
+  "env_required": [
+   "OPENAI_API_KEY",
+   "NEXT_TELEMETRY_DISABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/openai/openai-realtime-agents",
+  "commit": "e7523c916ba1e239e2f878ae08d96425318ee29e",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8ba6ee6ca6e66e487573a35246ce820a6c304e6580bdec00e9cacc9d277db826"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 OpenAI",
+  "stars": 7069,
+  "last_upstream_commit": "2026-12-28",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Next.js voice agent demo whose UI and offline input-gate example start without an OpenAI key; only live voice sessions need one.",
+  "category": "chatbot-rag",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "OPENAI_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm run start",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/input-gate",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/input-gate",
+  "title": "Realtime API Agents",
+  "elements": 3
+ },
+ "page_text": "Realtime API Agents · Offline example\n\nSpeaker and wake phrase\n\nTry a simulated speaker check with typed examples. No microphone or API key needed.\n\nLocal input\nWake phrase\nEnroll Alex (simulated)\n\nThe profile and notes last only until reload or deletion.\n\nSpeaker\nAlex\nSam (bystander)\nOverlapping voices\nLocal transcript\nTest turn\nEnroll Alex to try a turn.\nNote-taking agent\n\nNo pending requests. Each note needs your approval.\n\nSaved notes · 0",
+ "attempts": 1,
+ "usage": {
+  "input": 11785,
+  "output": 648,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03005
+ }
+}

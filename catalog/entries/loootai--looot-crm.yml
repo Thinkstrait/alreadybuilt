@@ -1,0 +1,73 @@
+schema_version: 1
+id: loootai--looot-crm
+name: looot CRM
+description: 'CRM for a solo seller: companies, contacts, deals and buying signals.'
+category: crm
+keywords: [sales, leads, pipeline, prospecting, deals, b2b]
+stack: [typescript, nextjs, react, supabase, postgresql]
+app_type: web
+features:
+  - text: Company, contact and deal records
+    evidence: [src/app/actions.ts]
+  - text: Drag-and-drop deal pipeline
+    evidence: [src/components/pipeline/Board.tsx]
+  - text: Notes, calls, meetings and tasks
+    evidence: [src/components/timeline.tsx]
+  - text: Account signals scored 0-100
+    evidence: [src/lib/score.ts]
+  - text: Email, phone and people lookup
+    evidence: [src/lib/plan.ts]
+  - text: Cost quote and budget caps
+    evidence: [src/lib/runner.ts]
+  - text: CSV import and export
+    evidence: [src/app/api/import/route.ts, src/app/api/export/route.ts]
+not_included: [Email sending or sequences, Phone dialer, Shared team data, Custom fields, Sales forecasting, Scheduled signal refresh, Email or calendar sync]
+good_for: B2B sellers tracking account signals
+not_for: Teams that share one pipeline
+data_model: [companies, contacts, deals, deal_contacts, activities, signals, signal_baselines, score_history, actions, runs, settings, budget_reservations]
+auth: [other, oauth]
+external_services: [Supabase, looot]
+backing_services: []
+ui_languages: [en]
+size: {files: 113, loc: 11982, tokens: 240949}
+requires: [node 24]
+setup: [npm ci --ignore-scripts]
+build: null
+run: npm run demo
+test: npm test
+port: 3217
+open: /
+env_required: [LOOOT_OFFLINE]
+config_files: []
+structure:
+  - {path: src/app/(app), role: Signed-in pages}
+  - {path: src/app/api, role: 'Quote, paid action, balance, import and export routes'}
+  - {path: src/app/actions.ts, role: 'Server actions for records, deals and settings'}
+  - {path: src/components, role: 'Tables, pipeline board, intent tab and UI parts'}
+  - {path: src/lib, role: 'Planning, spending, scoring and queries'}
+  - {path: src/lib/store, role: Supabase and in-memory demo data layer}
+  - {path: supabase/migrations, role: 'Database schema, row security and budget functions'}
+  - {path: src/proxy.ts, role: Session check and access redirects}
+customize:
+  - {what: Allowed emails and spend limits (copy to .env.local), where: ".env.example"}
+  - {what: Logo images, where: public/brand}
+  - {what: Colors and theme, where: src/app/globals.css}
+  - {what: Pipeline stage labels, where: src/lib/types.ts}
+  - {what: 'Score weights, caps and decay', where: src/lib/score.ts}
+  - {what: Data provider client, where: src/lib/looot.ts}
+  - {what: Lookup steps and search inputs, where: src/lib/plan.ts}
+  - {what: Demo data, where: src/demo/seed.ts}
+known_issues: [No screen action links contacts to a deal; demo data has such links, Paid lookups need a funded looot balance and internet, Real use needs both SQL migrations applied in Supabase]
+source: https://github.com/loootai/looot-crm
+commit: "2c0ce856dbc4678861d83460feda00bc9ed23a24"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "637743a3de36b3866e0269291c7f929b1d8b3313aa6c6abeeeda6711ea3639d1"}
+copyright: Copyright (c) 2026 looot
+stars: 8
+last_upstream_commit: "2026-11-24"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

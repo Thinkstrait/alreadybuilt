@@ -1,0 +1,120 @@
+{
+ "category": "time-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "penguinator13--pilots-logbook",
+  "backing_services": [],
+  "size": {
+   "files": 49,
+   "loc": 10204,
+   "tokens": 182829
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "mkdir -p data"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": "npm test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "SESSION_SECRET",
+   "ADMIN_USERNAME",
+   "ADMIN_PASSWORD",
+   "DB_PATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/penguinator13/pilots-logbook",
+  "commit": "c8401f0cc0f62c7a5060bde5ace51b2a70fde116",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "12c236509e2598963207e45833acb3888c47d6cdbe0ad042864c3405f64d948c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Kyran Spence",
+  "stars": 0,
+  "last_upstream_commit": "2026-11-15",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted flight logbook web app that runs on Node.js with an embedded SQLite database.",
+  "category": "time-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SESSION_SECRET",
+    "value": "test-session-secret-0123456789abcdef"
+   },
+   {
+    "name": "ADMIN_USERNAME",
+    "value": "admin"
+   },
+   {
+    "name": "ADMIN_PASSWORD",
+    "value": "test-password-123"
+   },
+   {
+    "name": "DB_PATH",
+    "value": "data/logbook.db"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "mkdir -p data"
+  ],
+  "build": null,
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/plain; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/login.html",
+  "title": "Login - Heli Logbook",
+  "elements": 4
+ },
+ "page_text": "Heli Logbook\n\nYour helicopter flight record\n\nUsername\nPassword\nLogin\nTheme\nCockpit\nOriginal",
+ "attempts": 1,
+ "usage": {
+  "input": 28057,
+  "output": 1394,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07005
+ }
+}

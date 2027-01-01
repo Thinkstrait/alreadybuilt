@@ -1,0 +1,75 @@
+schema_version: 1
+id: goba2026--parcel-tracker
+name: Parcel Tracker
+description: Personal package tracker that keeps the list in the browser and checks delivery status.
+category: maps-delivery
+keywords: [parcel, package tracking, shipment, delivery, courier, mail, orders]
+stack: [typescript, cloudflare-workers, vite]
+app_type: web
+features:
+  - text: Detects the carrier from a tracking number, with manual override
+    evidence: [src/carriers/detect.ts]
+  - text: Pulls tracking numbers out of pasted text
+    evidence: [src/carriers/extract.ts]
+  - text: Live status from DHL or Ship24 through a passphrase-protected Worker
+    evidence: [worker/src/index.ts]
+  - text: Progress bar, estimated delivery date and event history
+    evidence: [src/ui/app.ts]
+  - text: Flags packages needing action, such as duties or pickup
+    evidence: [src/status/needsAction.ts]
+  - text: Nicknames and delete with undo, list saved in the browser
+    evidence: [src/model/store.ts, src/ui/app.ts]
+  - text: Worker caches results and caps monthly Ship24 calls
+    evidence: [worker/src/cache.ts]
+  - text: Installable web app that opens offline
+    evidence: [vite.config.ts]
+not_included: [User accounts, Automatic background refresh, Push notifications, Sync between devices, Reading shipping emails, Map view]
+good_for: One person tracking their own deliveries who can deploy a Cloudflare Worker.
+not_for: Merchants managing customer shipments or teams sharing one list.
+data_model: [Package, TrackResponse, TrackEvent, Settings]
+auth: [api-key]
+external_services: [Cloudflare, Ship24, DHL developer API]
+backing_services: []
+ui_languages: [en]
+size: {files: 47, loc: 7599, tokens: 130953}
+requires: [node 22]
+setup: [npm ci, npm --prefix worker ci, cp worker/.dev.vars.example worker/.dev.vars]
+build: npm run build
+run: npm --prefix worker run dev -- --ip 0.0.0.0 --port 8787
+test: npm test && npm --prefix worker test
+port: 8787
+open: /
+env_required: [WRANGLER_SEND_METRICS]
+config_files: []
+structure:
+  - {path: src/ui/app.ts, role: 'Main screen and settings dialog, built with plain DOM'}
+  - {path: src/carriers, role: 'Carrier detection, number extraction and tracking links'}
+  - {path: src/model, role: Package data and browser storage}
+  - {path: src/api, role: Client for the Worker and saved settings}
+  - {path: src/status, role: Status types shared with the Worker and action detection}
+  - {path: worker/src, role: 'Cloudflare Worker: /track API, DHL, Ship24, cache'}
+  - {path: src/demo, role: Demo mode with made-up tracking data}
+  - {path: tests, role: App tests; Worker tests are in worker/tests}
+customize:
+  - {what: Screen texts and header title, where: src/ui/app.ts}
+  - {what: Colors and layout, where: src/style.css}
+  - {what: Carrier list and tracking links, where: src/carriers/registry.ts}
+  - {what: Tracking number detection rules, where: src/carriers/detect.ts}
+  - {what: Rules and messages for Needs you alerts, where: src/status/needsAction.ts}
+  - {what: 'Installed app name, theme color and icons', where: vite.config.ts}
+  - {what: 'KV id, monthly Ship24 limit, allowed origin', where: worker/wrangler.toml}
+  - {what: Cache durations, where: worker/src/cache.ts}
+known_issues: [The Worker's Ship24 call counter is approximate, Wrong passphrase attempts are not rate limited]
+source: https://github.com/goba2026/parcel-tracker
+commit: d35a99b62026607ac755792b063a6825da6ee4fd
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b4fcc967108cb92f78d8b71ba2b3ce208dd251ec56aac8ee774a646027c1eb8a}
+copyright: Copyright (c) 2026 goba2026
+stars: 0
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

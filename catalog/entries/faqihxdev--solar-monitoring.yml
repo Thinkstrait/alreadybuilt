@@ -1,0 +1,67 @@
+schema_version: 1
+id: faqihxdev--solar-monitoring
+name: Solar Monitoring
+description: Dashboard for a home solar, battery and grid system with a PowMr or Growatt inverter.
+category: home-automation
+keywords: [solar, inverter, battery, energy monitor, home power]
+stack: [typescript, rust, react, sqlite, axum]
+app_type: web
+features:
+  - text: Live solar, battery, grid and home power flow, 3D or flat
+    evidence: [app/src/components/EnergyFlow.tsx]
+  - text: History charts from 6 hours to 1 week
+    evidence: [app/src/components/Charts.tsx]
+  - text: Daily energy totals by source
+    evidence: [app/src/components/DailyEnergy.tsx]
+  - text: Polls PowMr or Growatt readings into SQLite
+    evidence: [app/backend/src/inverter/dess/poller.rs, app/backend/src/inverter/growatt/poller.rs]
+  - text: PowMr setting changes with checks, read-back and audit log
+    evidence: [app/backend/src/controls.rs]
+not_included: [User accounts or login, Alerts or notifications, CSV data export, Electricity cost or savings]
+good_for: Households with a PowMr or Growatt SPF inverter wanting a private dashboard
+not_for: Other inverter brands, multi-site fleets or multi-user services
+data_model: [telemetry_snapshots, battery_voltage_readings, control_events]
+auth: [none]
+external_services: [DESSMonitor or Growatt API]
+backing_services: []
+ui_languages: [en]
+size: {files: 87, loc: 20360, tokens: 256713}
+requires: [node 22]
+setup: [cp .env.example .env, cd app && npx --yes pnpm@10 install --frozen-lockfile]
+build: null
+run: cd app && (npm run api & npm run dev:ui -- --host 127.0.0.1)
+test: cd app && npm test && npm run test:frontend
+port: 43872
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: app/src, role: React dashboard}
+  - {path: app/backend/src, role: 'Rust API, poller and backups'}
+  - {path: app/backend/src/inverter, role: 'Inverter backends, one chosen per build'}
+  - {path: app/server, role: 'Older TypeScript API and poller, PowMr only'}
+  - {path: app/shared, role: Battery curve and energy flow logic in TypeScript}
+  - {path: app/backend/tests, role: Rust tests and fixtures}
+  - {path: app/e2e, role: Playwright browser tests}
+customize:
+  - {what: 'Inverter credentials and serial, set in a copy named .env', where: ".env.example"}
+  - {what: Dashboard display time zone (backend days are separate), where: app/src/format.ts}
+  - {what: Styling, where: app/src/tailwind.css}
+  - {what: Charge automation rules in the Rust backend, where: app/backend/src/inverter/dess/automation.rs}
+  - {what: Growatt battery voltage-to-charge curve, where: app/backend/src/inverter/growatt/mod.rs}
+  - {what: 'Inverter support, including adding another brand', where: app/backend/src/inverter}
+  - {what: Database tables in the Rust backend, where: app/backend/src/schema.sql}
+known_issues: ['API has no login, even for setting writes; needs an authenticating proxy', Time zone is fixed to Asia/Jakarta; grid is labelled PLN, 'Charge estimates assume specific LiFePO4 packs: 24 V PowMr, 51.2 V Growatt']
+source: https://github.com/faqihxdev/solar-monitoring
+commit: e3666b0b16be7ccb3e4fec1029a0256e8d0eea3b
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "91450ef9117bff96167960e4b5ad164204bea38e90cb44ee728c78f44f867e09"}
+copyright: Copyright (c) 2026 fxv
+stars: 0
+last_upstream_commit: "2026-11-11"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

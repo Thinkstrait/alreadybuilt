@@ -1,0 +1,75 @@
+schema_version: 1
+id: fmaclen--hollama
+name: Hollama
+description: Chat app for people who use models on Ollama or OpenAI-compatible servers.
+category: chatbot-rag
+keywords: [ai chat, chatbot, local ai, llm, assistant, chatgpt alternative, private chat]
+stack: [typescript, svelte, sveltekit, tailwindcss, electron]
+app_type: web
+features:
+  - text: Streaming chat via Ollama or OpenAI-style APIs
+    evidence: [src/lib/chat/ollama.ts, src/lib/chat/openai.ts]
+  - text: Multiple server connections with model filter
+    evidence: [src/routes/settings/Connection.svelte]
+  - text: Saved sessions with message edit and retry
+    evidence: ['src/routes/sessions/[id]/+page.svelte']
+  - text: PNG and JPEG image attachments
+    evidence: ['src/routes/sessions/[id]/Prompt.svelte']
+  - text: Reusable knowledge texts as context or system prompt
+    evidence: [src/lib/knowledge.ts]
+  - text: Per-session Ollama parameters
+    evidence: ['src/routes/sessions/[id]/Controls.svelte']
+  - text: JSON export and import of stored data
+    evidence: [src/routes/settings/DataManagement.svelte]
+  - text: Ollama model download
+    evidence: [src/routes/settings/ollama/PullModel.svelte]
+not_included: [User accounts, Server-side storage or sync, Document upload and retrieval, Tool calling or MCP, Web search, Voice input or output]
+good_for: One person chatting with their own Ollama or OpenAI-style server
+not_for: Teams needing accounts or shared history
+data_model: [Session, Message, Knowledge, Server]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, ca, de, es, fr, it, ja, ka, pt-BR, tr, vi, zh-CN]
+size: {files: 101, loc: 10182, tokens: 144521}
+requires: [node 24]
+setup: [npm ci]
+build: NODE_OPTIONS="--import ./inlang-plugins-from-npm.mjs" npm run build
+run: node build
+test: null
+port: 4173
+open: /
+env_required: [PUBLIC_ADAPTER, PORT, ELECTRON_SKIP_BINARY_DOWNLOAD]
+config_files:
+  - {path: inlang-plugins-from-npm.mjs, purpose: Loads the inlang translation plugins from the npm registry because cdn.jsdelivr.net is not reachable during the build.}
+structure:
+  - {path: 'src/routes/sessions/[id]', role: 'Chat screen, prompt, messages and model controls'}
+  - {path: src/routes/settings, role: 'Servers, interface, data and version settings'}
+  - {path: src/routes/knowledge, role: Knowledge pages}
+  - {path: src/lib/chat, role: Ollama and OpenAI clients}
+  - {path: src/lib/localStorage.ts, role: Stores saved in the browser}
+  - {path: src/lib/components, role: Shared interface components}
+  - {path: messages, role: Interface translations}
+  - {path: electron/main.js, role: Desktop app entry point}
+  - {path: vite.config.ts, role: Choice of Node or Cloudflare adapter}
+customize:
+  - {what: English interface texts, where: messages/en.json}
+  - {what: Default server addresses and model filter, where: src/lib/connections.ts}
+  - {what: Default preferences, where: src/lib/settings.ts}
+  - {what: Model provider clients, where: src/lib/chat}
+  - {what: Session fields and title rules, where: src/lib/sessions.ts}
+  - {what: Welcome page text, where: src/routes/motd/motd.md}
+known_issues: [Build downloads translation plugins from cdn.jsdelivr.net, API keys are stored unencrypted in the browser and in the server export, Model server must allow the app's origin (OLLAMA_ORIGINS)]
+source: https://github.com/fmaclen/hollama
+commit: "4ee7f2f19a07ad54f0c616fbefce18e432ad5c18"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "03ecf7aebc7db58685a433f3a0a126e1ac5329fb8a72f3af981957363a6362e6"}
+copyright: Copyright (c) 2023 Fernando Maclen
+stars: 1219
+last_upstream_commit: "2026-12-07"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

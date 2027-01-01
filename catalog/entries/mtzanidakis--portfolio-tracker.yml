@@ -1,0 +1,76 @@
+schema_version: 1
+id: mtzanidakis--portfolio-tracker
+name: Portfolio Tracker
+description: Self-hosted tracker for stock, ETF, crypto and cash investments.
+category: personal-finance
+keywords: [investments, stocks, crypto, etf, net worth, profit and loss, wealth, holdings, trades]
+stack: [go, preact, sqlite]
+app_type: web
+features:
+  - text: Buy, sell and cash transactions per account
+    evidence: [internal/api/handlers_transactions.go]
+  - text: Value, cost, profit and loss, and history chart
+    evidence: [internal/api/handlers_portfolio.go]
+  - text: FX rate locked at each trade date
+    evidence: [internal/api/handlers_transactions.go]
+  - text: Automatic stock, ETF and crypto prices
+    evidence: [internal/prices/service.go]
+  - text: Allocation view of holdings
+    evidence: [web/src/components/AllocationsPage.jsx]
+  - text: Ghostfolio JSON import with review step
+    evidence: [internal/importers/ghostfolio.go]
+  - text: JSON snapshot and CSV export
+    evidence: [internal/api/handlers_export.go]
+  - text: API tokens and a command-line client
+    evidence: [cmd/ptagent/main.go]
+not_included: [Bank or broker sync, CSV import, Dividend tracking, Stock splits, Tax reports, Price alerts, Self-service sign-up]
+good_for: People who self-host and log their investment trades
+not_for: Budgeting, expense tracking or public multi-user services
+data_model: [User, Session, Token, Account, Asset, Transaction, PriceSnapshot, FxRate]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 159, loc: 22023, tokens: 299021}
+requires: [go 1.27, node 26]
+setup: [go mod download, npm ci --prefix web]
+build: npm run build --prefix web && cp -r web/dist/. internal/web/dist/ && go build -o bin/ ./cmd/ptd ./cmd/ptadmin
+run: "./bin/ptd"
+test: go test ./...
+port: 8082
+open: /
+env_required: [PT_SESSION_SECRET]
+config_files: []
+structure:
+  - {path: cmd/ptd/main.go, role: Server entry point and settings}
+  - {path: cmd/ptadmin, role: 'Admin CLI for users, tokens and database'}
+  - {path: cmd/ptagent, role: Command-line API client}
+  - {path: internal/api, role: HTTP routes and handlers}
+  - {path: internal/db, role: SQLite queries and migrations}
+  - {path: internal/portfolio, role: 'Holdings, profit and valuation logic'}
+  - {path: internal/prices, role: Price and FX providers and refresh}
+  - {path: internal/auth, role: 'Passwords, sessions and tokens'}
+  - {path: web/src, role: Preact frontend}
+customize:
+  - {what: Page title and HTML head, where: web/public/index.html}
+  - {what: 'Installed app name, icons and colours', where: web/public/manifest.json}
+  - {what: Colours and visual themes, where: web/src/styles.css}
+  - {what: Page headings and subtitles, where: web/src/App.jsx}
+  - {what: Price and FX data sources, where: internal/prices}
+  - {what: Import sources, where: internal/importers}
+  - {what: Database schema, where: internal/db/migrations}
+  - {what: 'Session secret and settings, set in a copy of this file', where: ".env.example"}
+known_issues: [Create the first user with ptadmin user add, Prices and FX rates need internet access, 'Assets are shared: any signed-in user can edit them', Login has no rate limiting, Changing a transaction's asset keeps the old FX rate unless one is sent]
+source: https://github.com/mtzanidakis/portfolio-tracker
+commit: "65742e1f5bb48c81f05ffed5b8c8564f5bac6e6d"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "63ed0b1f4c500a52ca6fe89eca2f1544f6d17503dbc01a1c3950918e07e1547a"}
+copyright: Copyright (c) 2026 Manolis Tzanidakis
+stars: 0
+last_upstream_commit: "2026-11-26"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

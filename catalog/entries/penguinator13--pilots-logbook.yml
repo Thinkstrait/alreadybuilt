@@ -1,0 +1,76 @@
+schema_version: 1
+id: penguinator13--pilots-logbook
+name: Heli Logbook
+description: Logbook for a helicopter pilot to record flights, total hours and export them.
+category: time-tracking
+keywords: [pilot logbook, flight log, flying hours, helicopter, aviation, aircraft]
+stack: [javascript, nodejs, express, sqlite]
+app_type: web
+features:
+  - text: Add, edit and delete flights with day/night role hours and landings
+    evidence: [src/routes/flights.js]
+  - text: Dashboard with hour totals and charts
+    evidence: [src/public/js/dashboard.js]
+  - text: Aircraft profiles that fill in flight forms
+    evidence: [src/routes/aircraft-profiles.js]
+  - text: Search a bundled ICAO aircraft list
+    evidence: [src/routes/aircraft-reference.js]
+  - text: User-defined hour fields
+    evidence: [src/routes/custom-fields.js]
+  - text: Quick-insert tags for flight details
+    evidence: [src/routes/tags.js]
+  - text: CSV and text summary export
+    evidence: [src/routes/flights.js]
+  - text: PDF export in a pilot logbook layout
+    evidence: [src/lib/pdf-generator.js]
+  - text: Database backup download
+    evidence: [src/routes/backup.js]
+not_included: [Importing flights from files, Sign-up or adding more pilots, 'Licence, medical or currency reminders', Duty time tracking, Offline use]
+good_for: A single pilot who self-hosts a personal helicopter logbook
+not_for: Flight schools or operators managing many pilots
+data_model: [users, flights, aircraft_profiles, aircraft_types, custom_fields, custom_field_values, tags, user_preferences, sessions]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 49, loc: 10204, tokens: 182829}
+requires: [node 22]
+setup: [npm ci, mkdir -p data]
+build: null
+run: npm start
+test: npm test
+port: 3000
+open: /
+env_required: [SESSION_SECRET, ADMIN_USERNAME, ADMIN_PASSWORD, DB_PATH]
+config_files: []
+structure:
+  - {path: src/server.js, role: 'Express app, security headers, sessions and route mounting'}
+  - {path: src/models/database.js, role: 'SQLite schema, column migrations and first user'}
+  - {path: src/routes/flights.js, role: 'Flight records, dashboard statistics, CSV and summary export'}
+  - {path: src/routes, role: 'Other APIs: login, aircraft, fields, tags, preferences, backup'}
+  - {path: src/lib/pdf-generator.js, role: PDF logbook layout}
+  - {path: src/public, role: HTML pages and stylesheets}
+  - {path: src/public/js, role: Browser scripts for the pages}
+  - {path: src/data/aircraft-types.json, role: Bundled FAA aircraft reference data}
+  - {path: test, role: 'API, migration and UI controller tests'}
+customize:
+  - {what: 'Hour types, validation and 24-hour limit on the server', where: src/routes/flights.js}
+  - {what: Fields on the new flight form, where: src/public/add-flight.html}
+  - {what: Database tables and columns, where: src/models/database.js}
+  - {what: PDF logbook columns and certification text, where: src/lib/pdf-generator.js}
+  - {what: Cockpit theme colours and layout, where: src/public/css/cockpit.css}
+  - {what: Default dashboard display options, where: src/routes/preferences.js}
+known_issues: ['Creating or editing a flight does not save instrument hours, so new flights add none to the PDF.', Dashboard charts load a script from jsDelivr and need internet., 'docker-compose.yml runs the author''s published image, not the local code.']
+source: https://github.com/penguinator13/pilots-logbook
+commit: c8401f0cc0f62c7a5060bde5ace51b2a70fde116
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "12c236509e2598963207e45833acb3888c47d6cdbe0ad042864c3405f64d948c"}
+copyright: Copyright (c) 2026 Kyran Spence
+stars: 0
+last_upstream_commit: "2026-11-15"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

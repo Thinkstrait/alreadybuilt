@@ -1,0 +1,81 @@
+schema_version: 1
+id: zmy15--interview-agent
+name: Interview Agent
+description: AI mock interview app for practising as candidate or interviewer with job posts and resumes.
+category: chatbot-rag
+keywords: [mock interview, interview practice, job seeker, resume, career]
+stack: [python, fastapi, react, typescript, sqlite]
+app_type: web
+features:
+  - text: AI interview chat as candidate or interviewer
+    evidence: [routers/chat.py]
+  - text: Time and question plan by level and round
+    evidence: [routers/interview.py]
+  - text: Interview evaluation report
+    evidence: [routers/interview.py]
+  - text: Positions with job descriptions
+    evidence: [routers/position.py]
+  - text: Question bank
+    evidence: [routers/question_bank.py]
+  - text: Resume and code uploads
+    evidence: [routers/upload.py]
+  - text: Optional knowledge base search
+    evidence: [services/vector_store.py]
+  - text: Optional web search in chat
+    evidence: [services/agent_tools.py]
+  - text: Screenshot question answering (Windows)
+    evidence: [routers/screenshot.py]
+  - text: Transcribes computer audio (Windows)
+    evidence: [routers/system_audio.py]
+not_included: [Password reset, Social sign-in, Analytics dashboard page, English interface]
+good_for: Chinese-speaking job seekers practising interviews with a DeepSeek key
+not_for: Employers screening applicants or users who need English screens
+data_model: [User, Position, JD, InterviewSession, ChatMessage, InterviewReport, QuestionBankItem, Upload, UserApiKey]
+auth: [email-password]
+external_services: [DeepSeek API]
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 143, loc: 30547, tokens: 419099}
+requires: [python 3.11, node 22]
+setup: [pip install -r requirements.txt -r stt_service/requirements.txt, npm --prefix frontend ci]
+build: npm --prefix frontend run build
+run: python -m uvicorn main:app --host 0.0.0.0 --port 8000
+test: python -m pytest -q
+port: 8000
+open: /
+env_required: [JWT_SECRET, RAG_ENABLED]
+config_files: []
+structure:
+  - {path: main.py, role: 'FastAPI entry point, serves the built frontend'}
+  - {path: routers, role: API endpoints}
+  - {path: services, role: 'Model calls, retrieval, parsing, screen and audio capture'}
+  - {path: models, role: Database tables and request schemas}
+  - {path: prompts, role: Prompt templates}
+  - {path: frontend/src/pages, role: React pages}
+  - {path: frontend/src/stores, role: Client state}
+  - {path: desktop.py, role: Standalone desktop window}
+  - {path: stt_service, role: Separate speech recognition service}
+  - {path: tts_service, role: Separate speech synthesis service}
+customize:
+  - {what: 'Interviewer, candidate and report prompts', where: prompts}
+  - {what: 'API key and model, set in a .env copy', where: ".env.example"}
+  - {what: Question count and time rules, where: routers/interview.py}
+  - {what: 'Menu, app name and header text', where: frontend/src/layouts/MainLayout.tsx}
+  - {what: Default colours, where: frontend/src/stores/themeStore.ts}
+  - {what: Seed questions imported on first start, where: data/question_bank.db}
+  - {what: Database tables, where: models/db_models.py}
+  - {what: Language model client, where: services/llm_client.py}
+known_issues: [JWT_SECRET has a public default, python-jose has a critical vulnerability]
+source: https://github.com/zmy15/interview-agent
+commit: a3179fb1f2c1aa6e4fc5ae4cfb202edad5001ba7
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9a4fbfde0ab39e625e2d3d79de3788028f3995a2a3f501cdbd3c2aeff3851e1e"}
+copyright: Copyright (c) 2025 zmy15
+stars: 14
+last_upstream_commit: "2026-11-21"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

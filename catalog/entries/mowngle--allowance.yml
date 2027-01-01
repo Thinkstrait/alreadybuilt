@@ -1,0 +1,75 @@
+schema_version: 1
+id: mowngle--allowance
+name: Allowance
+description: Self-hosted chore and allowance tracker for families, with parent approval of payouts.
+category: personal-finance
+keywords: [chores, pocket money, kids, family, parenting, chore chart]
+stack: [typescript, sveltekit, sqlite, drizzle]
+app_type: web
+features:
+  - text: Recurring chores that kids mark done
+    evidence: [src/lib/server/chores.ts]
+  - text: Parents confirm or dispute done chores
+    evidence: [src/lib/server/family.ts]
+  - text: Weekly payout review; missed weeks stay queued
+    evidence: [src/lib/server/payouts.ts]
+  - text: Fixed or age-based payouts, per-kid overrides
+    evidence: [src/lib/server/payout-config.ts]
+  - text: Kid balance ledger with debits and adjustments
+    evidence: [src/lib/server/ledger.ts]
+  - text: Web push alerts to parents
+    evidence: [src/lib/server/push.ts]
+  - text: Opt-in leaderboard across households
+    evidence: [worker/src/handlers.ts, src/lib/server/leaderboard.ts]
+  - text: Optional dog training session timer
+    evidence: [src/lib/server/training.ts]
+not_included: [Real money transfers, Password login, Savings goals, Interest on balances, Restore from backup, Chore photo upload]
+good_for: A family running a private home server to track kids' chores and allowance
+not_for: Public internet hosting
+data_model: [families, persons, chores, choreInstances, payoutCycles, ledgerEntries, devices, activitySessions]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 156, loc: 11416, tokens: 167470}
+requires: [node 20]
+setup: [npm ci, cp .env.example .env, 'npm run db:migrate']
+build: npm run build
+run: node -r dotenv/config build
+test: npx svelte-kit sync && npm test
+port: 3000
+open: /
+env_required: [ORIGIN]
+config_files: []
+structure:
+  - {path: src/routes, role: 'Pages, form actions and push API'}
+  - {path: src/lib/server, role: 'Business logic, auth, schedulers and tests'}
+  - {path: src/lib/server/schema.ts, role: Database tables}
+  - {path: src/hooks.server.ts, role: Session loading and startup jobs}
+  - {path: drizzle, role: SQL migrations}
+  - {path: worker, role: Cloudflare Worker for the shared scoreboard}
+  - {path: android, role: Kotlin WebView wrapper for tablets}
+  - {path: deploy, role: Compose file and one-command installer}
+customize:
+  - {what: 'Default payout, review day and dog name (add migration)', where: src/lib/server/schema.ts}
+  - {what: Payout calculation rule, where: src/lib/server/payout-config.ts}
+  - {what: PIN timeout, where: src/lib/server/pin.ts}
+  - {what: Installed web app name and colors, where: static/manifest.webmanifest}
+  - {what: Tailwind theme, where: tailwind.config.js}
+  - {what: 'Database path and port, set in a .env copy', where: ".env.example"}
+  - {what: Container image used by the installer, where: deploy/compose.yml}
+  - {what: Android app name and texts, where: android/app/src/main/res/values/strings.xml}
+known_issues: ['Any visitor can claim any member, including a parent, without a password', 'Parent PIN is optional, with no attempt limit', Push needs HTTPS; the app is served over plain HTTP, Set ORIGIN to the browsed address, Cross-home board needs the Cloudflare Worker deployed]
+source: https://github.com/mowngle/allowance
+commit: "5c0eacad11783b1ecc0632ecc467209ecb0b1411"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7ee7c267efa55b8bf51c13591c6952a0547e47fcd7ad9a3f3b8a08bfd0596e74"}
+copyright: Copyright (c) 2026 mowngle
+stars: 0
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

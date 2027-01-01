@@ -1,0 +1,113 @@
+{
+ "category": "learning-lms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "zmy15--interview-agent",
+  "backing_services": [],
+  "size": {
+   "files": 143,
+   "loc": 30547,
+   "tokens": 419099
+  },
+  "requires": [
+   "python 3.11",
+   "node 22"
+  ],
+  "setup": [
+   "pip install -r requirements.txt -r stt_service/requirements.txt",
+   "npm --prefix frontend ci"
+  ],
+  "build": "npm --prefix frontend run build",
+  "run": "python -m uvicorn main:app --host 0.0.0.0 --port 8000",
+  "test": "python -m pytest -q",
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "JWT_SECRET",
+   "RAG_ENABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/zmy15/interview-agent",
+  "commit": "a3179fb1f2c1aa6e4fc5ae4cfb202edad5001ba7",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9a4fbfde0ab39e625e2d3d79de3788028f3995a2a3f501cdbd3c2aeff3851e1e"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 zmy15",
+  "stars": 14,
+  "last_upstream_commit": "2026-11-21",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/python-jose GHSA-3qf3-8w2g-rqmx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete AI mock-interview web app that starts without a DeepSeek key, which only the AI features need.",
+  "category": "learning-lms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "JWT_SECRET",
+    "value": "test-secret-test-secret-test-secret"
+   },
+   {
+    "name": "RAG_ENABLED",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt -r stt_service/requirements.txt",
+   "npm --prefix frontend ci"
+  ],
+  "build": "npm --prefix frontend run build",
+  "run": "python -m uvicorn main:app --host 0.0.0.0 --port 8000",
+  "test": "python -m pytest -q",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login",
+  "title": "面试 Agent — AI 模拟面试助手",
+  "elements": 8
+ },
+ "page_text": "🎯 Interview Agent\nAI 模拟面试平台\n登录\n注册\n登 录",
+ "attempts": 2,
+ "usage": {
+  "input": 64624,
+  "output": 1908,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14833
+ }
+}

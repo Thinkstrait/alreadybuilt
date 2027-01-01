@@ -1,0 +1,74 @@
+schema_version: 1
+id: openai--openai-realtime-agents
+name: Realtime API Agents
+description: Web demo of AI voice agents with handoffs, for developers of support bots.
+category: chatbot-rag
+keywords: [voice assistant, voice bot, customer service, call center, chatbot]
+stack: [typescript, nextjs, react, openai-agents]
+app_type: web
+features:
+  - text: Live voice chat with an AI agent
+    evidence: [src/app/hooks/useRealtimeSession.ts]
+  - text: Voice agent asks a text supervisor that uses sample telecom lookups
+    evidence: [src/app/agentConfigs/chatSupervisor/supervisorAgent.ts]
+  - text: Handoffs between retail returns, sales and other agents
+    evidence: [src/app/agentConfigs/customerServiceRetail/index.ts]
+  - text: Push to talk, or reply only when addressed
+    evidence: [src/app/lib/addressedSpeech.ts, src/app/components/BottomToolbar.tsx]
+  - text: Moderation check on agent replies
+    evidence: [src/app/agentConfigs/guardrails.ts]
+  - text: Transcript with typed messages and call recording download
+    evidence: [src/app/components/Transcript.tsx, src/app/hooks/useAudioDownload.ts]
+  - text: Optional web search with source links
+    evidence: [src/app/api/responses/webSearch.ts]
+  - text: Offline wake phrase and note approval example
+    evidence: [src/app/input-gate/page.tsx]
+not_included: [User sign-in, Saved conversation history, Phone call integration, Document upload and search, Real account or billing systems, API rate limiting]
+good_for: Developers prototyping voice customer service agents
+not_for: Public hosting without added sign-in and rate limits
+data_model: []
+auth: [none]
+external_services: [OpenAI API]
+backing_services: []
+ui_languages: [en]
+size: {files: 52, loc: 6847, tokens: 106736}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: npm run start
+test: npm test
+port: 3000
+open: /input-gate
+env_required: [OPENAI_API_KEY, NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: src/app/App.tsx, role: Main screen and session controls}
+  - {path: src/app/agentConfigs, role: 'Agent scenarios, prompts, tools and moderation'}
+  - {path: src/app/hooks, role: 'Realtime session, history and recording logic'}
+  - {path: src/app/lib, role: 'Model defaults, turn detection and speech checks'}
+  - {path: src/app/api, role: Server routes for session secrets and model requests}
+  - {path: src/app/components, role: 'Transcript, event log and toolbar'}
+  - {path: src/app/input-gate, role: Offline speaker and wake phrase example}
+  - {path: tests, role: Automated tests}
+customize:
+  - {what: List of scenarios and the default one, where: src/app/agentConfigs/index.ts}
+  - {what: Voice chat agent prompt and voice, where: src/app/agentConfigs/chatSupervisor/index.ts}
+  - {what: Supervisor prompt and tools, where: src/app/agentConfigs/chatSupervisor/supervisorAgent.ts}
+  - {what: 'Sample account, policy and store data', where: src/app/agentConfigs/chatSupervisor/sampleData.ts}
+  - {what: Moderation prompt wording, where: src/app/agentConfigs/guardrails.ts}
+  - {what: Default models; override in .env copied from .env.sample, where: src/app/lib/models.ts}
+  - {what: Header title and logo, where: src/app/App.tsx}
+known_issues: [API routes check only the request origin; no sign-in or rate limit protects billed calls., Voice features need internet and an OpenAI key with model access., Microphone needs HTTPS or localhost.]
+source: https://github.com/openai/openai-realtime-agents
+commit: e7523c916ba1e239e2f878ae08d96425318ee29e
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8ba6ee6ca6e66e487573a35246ce820a6c304e6580bdec00e9cacc9d277db826"}
+copyright: Copyright (c) 2025 OpenAI
+stars: 7069
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

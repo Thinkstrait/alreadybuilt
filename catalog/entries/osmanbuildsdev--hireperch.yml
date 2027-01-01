@@ -1,0 +1,71 @@
+schema_version: 1
+id: osmanbuildsdev--hireperch
+name: HirePerch
+description: Tracks job seekers' applications; a Chrome extension saves postings and fills forms.
+category: hr-recruiting
+keywords: [job tracker, job search, resume, cv, autofill, follow-up]
+stack: [java, spring-boot, react, typescript, postgresql]
+app_type: web
+features:
+  - text: Kanban board of applications
+    evidence: [frontend/src/features/board/BoardPage.tsx]
+  - text: Application table with search and filters
+    evidence: [frontend/src/features/applications/ApplicationsPage.tsx]
+  - text: Optional AI résumé-to-posting match
+    evidence: [backend/src/main/java/com/hireperch/ai/MatchService.java]
+  - text: Follow-up reminders for quiet applications
+    evidence: [frontend/src/features/reminders/RemindersPage.tsx]
+  - text: Dashboard of response rates and sources
+    evidence: [frontend/src/features/dashboard/DashboardPage.tsx]
+  - text: Chrome extension saves postings and fills forms; AI answers optional
+    evidence: [extension/src/background.ts]
+  - text: Profile and answer bank for autofill
+    evidence: [frontend/src/features/profile/ProfilePage.tsx]
+not_included: [Password reset or change, CSV export, Account deletion, Interview calendar]
+good_for: Job seekers who want to self-host their tracking
+not_for: Recruiters or employers managing candidates
+data_model: [User, JobApplication, Company, ApplicationEvent, Resume, MatchResult, Reminder, Profile, BankAnswer]
+auth: [email-password, other]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en, tr]
+size: {files: 243, loc: 13458, tokens: 208412}
+requires: [java 21, node 24]
+setup: [cd frontend && npm ci]
+build: cd backend && ./gradlew --no-daemon bootJar
+run: java -jar backend/build/libs/hireperch.jar & npm --prefix frontend run dev
+test: cd frontend && npm test
+port: 5173
+open: /
+env_required: [HIREPERCH_DB_URL, HIREPERCH_DB_USER, HIREPERCH_DB_PASSWORD, HIREPERCH_JWT_SECRET, HIREPERCH_AI_PROVIDER]
+config_files: []
+structure:
+  - {path: backend/src/main/java/com/hireperch, role: 'API code, one package per feature'}
+  - {path: backend/src/main/resources/db/migration, role: Database schema migrations}
+  - {path: frontend/src/features, role: Web screens by feature}
+  - {path: frontend/src/App.tsx, role: Web routes}
+  - {path: extension/src, role: Chrome extension}
+  - {path: docker-compose.yml, role: Deployment with Docker}
+customize:
+  - {what: Web interface texts, where: frontend/src/i18n}
+  - {what: Colors and design tokens, where: frontend/src/index.css}
+  - {what: Logo mark, where: frontend/src/components/Logo.tsx}
+  - {what: AI prompts, where: backend/src/main/resources/prompts}
+  - {what: 'AI models, sign-in lifetimes, reminder schedule', where: backend/src/main/resources/application.yml}
+  - {what: 'Secrets and AI provider, set in a .env copy', where: ".env.example"}
+  - {what: Job site parsers, where: extension/src/content/parsers}
+  - {what: Form field matching rules, where: extension/src/autofill/match.ts}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', The email notifications setting is saved but no email is sent., Anyone who can reach the server can register an account.]
+source: https://github.com/osmanbuildsdev/hireperch
+commit: "0a0d447bf39a5861c859f4db2bcdd601a1d15309"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "879949222faad5c214d0db9088755f43a913ab9166e67d31d952b927de88e6a3"}
+copyright: Copyright (c) 2026 Hirelane contributors
+stars: 0
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

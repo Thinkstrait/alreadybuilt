@@ -1,0 +1,80 @@
+schema_version: 1
+id: brandon-35--trading-bot
+name: trading-bot
+description: Binance crypto futures bot with LLM trade decisions and risk limits, for a single owner.
+category: personal-finance
+keywords: [crypto, trading bot, futures, paper trading, auto trade]
+stack: [python, ccxt, sqlite, docker, react]
+app_type: bot
+features:
+  - text: Hourly LLM futures trading in paper, demo or live mode
+    evidence: [bot/trader/main.py]
+  - text: "15-minute signal scan with optional LLM committee"
+    evidence: [bot/trader/main.py, bot/trader/committee.py]
+  - text: Position sizing, daily loss stop and capital floor
+    evidence: [bot/trader/risk.py]
+  - text: Partial take-profit and trailing stop (v2)
+    evidence: [bot/trader/main.py]
+  - text: Login-protected read-only dashboard of equity and trades
+    evidence: [bot/trader/dashboard.py]
+  - text: Discord webhook alerts
+    evidence: [bot/trader/notify.py]
+  - text: Signal backtests
+    evidence: [bot/trader/backtest.py]
+  - text: Polymarket paper trading
+    evidence: [bot/trader/paperx_main.py]
+  - text: Separate multi-chart TradingView page
+    evidence: [apps/chart-sync/App.tsx]
+not_included: [Real orders outside Binance, Spot trading, Bot control from the dashboard, Discord chat commands]
+good_for: A Vietnamese-speaking owner testing automated futures strategies
+not_for: Multi-user services or anyone needing proven profit
+data_model: [events, fills, income, state, ticks, deriv]
+auth: [email-password]
+external_services: [Binance, LLM API provider]
+backing_services: []
+ui_languages: [vi]
+size: {files: 64, loc: 9243, tokens: 193069}
+requires: [python 3.12]
+setup: [pip install --user uv, python -m uv sync --directory bot --frozen]
+build: bot/.venv/bin/python -m compileall -q bot/trader
+run: null
+test: bot/.venv/bin/python -m pytest -q bot/tests
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: bot/trader/main.py, role: Main loop and both trading strategies}
+  - {path: bot/trader/risk.py, role: Risk limits and position sizing}
+  - {path: bot/trader/exchange.py, role: Binance and paper brokers}
+  - {path: bot/trader/signals.py, role: Coin selection and entry signals}
+  - {path: bot/trader/committee.py, role: LLM committee}
+  - {path: bot/trader/sync.py, role: Syncs fills and income from Binance}
+  - {path: bot/trader/dashboard.py, role: Dashboard server and login}
+  - {path: bot/trader/static, role: Dashboard interface}
+  - {path: bot/compose.yml, role: 'Bot, paper and dashboard services'}
+  - {path: bot/tests, role: Tests}
+  - {path: apps, role: Two separate React apps}
+customize:
+  - {what: Risk limits and sizing rules, where: bot/trader/risk.py}
+  - {what: Entry signals and coin selection, where: bot/trader/signals.py}
+  - {what: System prompt for hourly LLM decisions, where: bot/prompts/system.md}
+  - {what: Committee roles and prompts, where: bot/trader/committee.py}
+  - {what: LLM providers and their order, where: bot/trader/llm.py}
+  - {what: Alert texts, where: bot/trader/notify.py}
+  - {what: 'Keys, webhook and login, set in .env copied from this', where: bot/.env.example}
+  - {what: 'Modes, symbols and owner''s start date and capital', where: bot/compose.yml}
+known_issues: [Copy bot/.env.example to .env; dashboard password needs 16+ characters, The compose dashboard needs an existing Docker network named edge, Project notes report no proven edge in the entry signal, p2p-dashboard shows hard-coded trades; export button only shows an alert, "1 dependency has a critical vulnerability"]
+source: https://github.com/Brandon-35/trading-bot
+commit: c47c1019e2048d290f5d5eb2479709acd2005f52
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "816f32c2545d7191265be5dde8706bc779bb2aab667199a5fff16ac50556eefe"}
+copyright: Copyright (c) 2026 Brandon Ta
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: build
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

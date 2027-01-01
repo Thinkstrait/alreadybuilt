@@ -1,0 +1,70 @@
+schema_version: 1
+id: openai--openai-fm
+name: OpenAI.fm
+description: Demo that turns a script into AI speech in a chosen voice and style.
+category: developer-tool
+keywords: [text to speech, voiceover, read aloud, narration, ai voice, voice generator]
+stack: [typescript, nextjs, react, nodejs, postgresql]
+app_type: web
+features:
+  - text: Speaks a script of up to 1,000 characters with a written style direction
+    evidence: [src/lib/generateAudio.ts]
+  - text: Choice of 10 voices and preset speaking styles with sample scripts
+    evidence: [src/components/TTSPage.tsx]
+  - text: Play the recording or download it as WAV
+    evidence: [src/hooks/useRecording.ts]
+  - text: Share script, style and voice by link
+    evidence: [src/lib/share.ts]
+  - text: Copyable code examples in six SDK languages and cURL
+    evidence: [src/lib/codeSnippet.ts]
+  - text: Optional per-IP generation and download limits for Vercel hosting
+    evidence: [src/hosted/policy.ts]
+not_included: [User accounts and sign-in, Saved history of recordings, Voice cloning or custom voices, Speech-to-text or microphone input, MP3 export, Document or file upload]
+good_for: A text-to-speech demo or a starting point for one, using an OpenAI API key.
+not_for: Long narration, bulk audio production or exact word-for-word reading.
+data_model: [shares, tts_usage_limits]
+auth: [none]
+external_services: [OpenAI API]
+backing_services: []
+ui_languages: [en]
+size: {files: 84, loc: 6779, tokens: 116563}
+requires: [node 26]
+setup: [npm ci]
+build: null
+run: npm run dev -- --hostname 127.0.0.1
+test: npm test
+port: 3000
+open: /
+env_required: [NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: src/components/TTSPage.tsx, role: Main editor screen}
+  - {path: src/components/ui, role: 'Header, footer, buttons and code view'}
+  - {path: src/hooks/useRecording.ts, role: Play and download logic in the browser}
+  - {path: src/app/api, role: 'Generate, share, download and hosted check routes'}
+  - {path: src/lib, role: 'Speech request, voices, presets, sharing and state'}
+  - {path: src/hosted, role: 'Usage limits, audio cache and quota SQL'}
+  - {path: examples, role: Code samples read by the code view}
+  - {path: tests, role: Unit and browser tests}
+customize:
+  - {what: 'Voices, style presets, sample scripts, text length limits', where: src/lib/library.ts}
+  - {what: Model and reading prompt; examples/ must be updated to match, where: src/lib/realtime.ts}
+  - {what: 'Page title, description and social preview', where: src/app/layout.tsx}
+  - {what: 'Logo, intro text and header link', where: src/components/ui/Header.tsx}
+  - {what: Colors and global styles, where: src/app/globals.css}
+  - {what: Recording size and time limits, where: src/lib/generateAudio.ts}
+  - {what: 'API key and database URL, set in a copy named .env.local', where: ".env.example"}
+known_issues: ['Outside hosted mode, audio generation has no sign-in or rate limit and spends the server''s API key.', The model may change words or act on instructions in the script., Short links need a Neon database with a shares table created by hand (SQL in README)., JetBrains Mono font is under the SIL Open Font License.]
+source: https://github.com/openai/openai-fm
+commit: f8679a4a3c5cc605e80b72fa0970d4bfbb64d243
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fdd680f28af4ae4e155cc35b3d37da81d57ffa94359fceb53fcb4c11d5ce2c0d}
+copyright: Copyright 2025 OpenAI
+stars: 2952
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

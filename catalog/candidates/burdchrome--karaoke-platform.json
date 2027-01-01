@@ -1,0 +1,98 @@
+{
+ "category": "music-player",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "burdchrome--karaoke-platform",
+  "backing_services": [],
+  "size": {
+   "files": 39,
+   "loc": 7259,
+   "tokens": 121060
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "cd karaoke-app && npm ci"
+  ],
+  "build": null,
+  "run": "cd karaoke-app && npm start",
+  "test": "cd karaoke-app && npm test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Burdchrome/karaoke-platform",
+  "commit": "909b01ead98b4554fdc6a77698b35aa37c8beeac",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "e81b11d6a60b8f96241b0c272277ba7163cd1402c8422dffc8eafbbeb3f84b34"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Burdchrome",
+  "stars": 0,
+  "last_upstream_commit": "2026-10-05",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/proxy-addr GHSA-jqcg-44mw-7w3h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Express karaoke web server; the song drive is not included, but the app should start and serve its pages with an empty library.",
+  "category": "music-player",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cd karaoke-app && npm ci"
+  ],
+  "build": null,
+  "run": "cd karaoke-app && npm start",
+  "test": "cd karaoke-app && npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Karaoke List",
+  "elements": 1
+ },
+ "page_text": "Karaoke List\nKARAOKE • SONGBOOK\n\nSearch and preview. To request a song, find the DJ.\n\n0 MATCHES.\nNo songs match \"\".",
+ "attempts": 1,
+ "usage": {
+  "input": 8391,
+  "output": 604,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02282
+ }
+}

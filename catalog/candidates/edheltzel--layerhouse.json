@@ -1,0 +1,104 @@
+{
+ "category": "inventory",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "edheltzel--layerhouse",
+  "backing_services": [],
+  "size": {
+   "files": 111,
+   "loc": 32518,
+   "tokens": 480181
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "cp .dev.vars.example .dev.vars",
+   "npm run db:migrate:local"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/edheltzel/layerhouse",
+  "commit": "1a2b569a32c468f98fbe135a29ce2297353ced24",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c8aba142a6ff52507589346fe70cb631bce1b6cff705b4a97f00f3b7246b182a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Ed Heltzel",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-09",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete filament inventory web app that runs locally with emulated D1, R2 and KV, with no Cloudflare account or AI key needed.",
+  "category": "inventory",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "cp .dev.vars.example .dev.vars",
+   "npm run db:migrate:local"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/",
+  "title": "Layerhouse · Filament and printer inventory",
+  "elements": 33
+ },
+ "page_text": "Layerhouse\nFilament, places and printers\nFilament\nLocations\nPrinters\nD\nAdd spool\nAdd spool\nPhoto of a spool\nScan a label or barcode\nImport a spreadsheet\nFilament inventory\n\nSee what you have, how much is left, and where it’s stored.\n\nAdd your first spool\n\nGrab a spool and check its label for the brand, color and material (such as PLA). Have a spreadsheet? Use the import button in the dock.\n\nUse a photo\nEnter spool details\nLoad sample workshop data",
+ "attempts": 1,
+ "usage": {
+  "input": 21083,
+  "output": 947,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05164
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "category": "chat",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "helgesverre--ollama-gui",
+  "backing_services": [],
+  "size": {
+   "files": 83,
+   "loc": 8386,
+   "tokens": 108847
+  },
+  "requires": [
+   "node 26"
+  ],
+  "setup": [
+   "npx -y bun install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "npm run dev -- --host",
+  "test": "npm run test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/HelgeSverre/ollama-gui",
+  "commit": "4031b818609f60fe9b93030f4c44d0aedf2206b0",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "bc33d4d0460eddda063d69161faa8817c5c2d9929c8e3c3d11432bd22e696336"
+   }
+  ],
+  "copyright": null,
+  "stars": 1285,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /api/tags 502"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete chat web app whose interface starts without Ollama; only chatting and model management need an Ollama server.",
+  "category": "chat",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npx -y bun install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "npm run dev -- --host",
+  "test": "npm run test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/tags 502"
+  ],
+  "url": "http://localhost:5173/",
+  "title": "Ollama GUI",
+  "elements": 22
+ },
+ "page_text": "Ollama GUI\n\nNo chats yet.\n\nModels\n0\nSettings\nNew chat\n\n502 Bad Gateway\n\nCheck that Ollama is running:\n\nStart it with \"ollama serve\", or check the proxy in front of this page.\n\nRetry\nSettings\n\nHow can I help?\n\nPick a model below to start\n\nSelect a model",
+ "attempts": 2,
+ "usage": {
+  "input": 26165,
+  "output": 2272,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07505
+ }
+}

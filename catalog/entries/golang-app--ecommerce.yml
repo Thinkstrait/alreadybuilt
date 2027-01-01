@@ -1,0 +1,73 @@
+schema_version: 1
+id: golang-app--ecommerce
+name: GoCommerce
+description: Online shop with a storefront and admin panel for selling physical products.
+category: ecommerce
+keywords: [online shop, store, webshop, retail, shopping cart]
+stack: [go, htmx, postgresql]
+app_type: web
+features:
+  - text: Catalog with categories, filters and search
+    evidence: [backend/productcatalog/app/product.go]
+  - text: Admin edits products, variants, stock
+    evidence: [backend/layout/http_admin_products.go]
+  - text: Cart and checkout
+    evidence: [backend/layout/http_checkout.go]
+  - text: Customer accounts and orders
+    evidence: [backend/layout/http_account.go]
+  - text: Promo codes
+    evidence: [backend/promo/app/service.go]
+  - text: Reviews with moderation
+    evidence: [backend/layout/http_reviews.go]
+  - text: Shipping and refund tracking
+    evidence: [backend/fulfillment/app/service.go]
+  - text: Order emails
+    evidence: [backend/layout/emails.go]
+not_included: [PayPal API integration, Invoices, Gift cards, Social login, Interface translations]
+good_for: A single-vendor shop adapted by a Go developer
+not_for: Multi-vendor marketplaces
+data_model: [Product, Variant, Cart, Order, Customer, Review]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql, smtp]
+ui_languages: [en]
+size: {files: 386, loc: 52055, tokens: 722586}
+requires: [go 1.26]
+setup: [cd backend && go mod download, mkdir -p data/uploads && cp -r backend/seeds data/uploads/, 'cd backend && go run -tags postgres github.com/golang-migrate/migrate/v4/cmd/migrate@v4.18.3 -path ../migrations -database ''postgres://app:app@localhost:5432/app?sslmode=disable'' up', cd backend && go run ./cmd/cli seeds]
+build: cd backend && go build ./cmd/web
+run: cd backend && go run ./cmd/web
+test: cd backend && go test ./...
+port: 8080
+open: /
+env_required: [POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_HOST, POSTGRES_DB, SMTP_HOST, MAIL_FROM, BASE_URL, UPLOADS_DIR]
+config_files: []
+structure:
+  - {path: backend/cmd/web/main.go, role: 'Startup, wiring and event subscribers'}
+  - {path: backend/layout, role: 'Storefront and admin handlers, templates, CSS'}
+  - {path: backend/productcatalog, role: 'Products, variants, categories, stock'}
+  - {path: backend/checkout, role: Event-sourced orders and pricing}
+  - {path: backend/payments, role: Charges and payment providers}
+  - {path: backend/auth, role: Customer and admin sign-in}
+  - {path: backend/cmd/cli, role: Seeding and admin creation commands}
+  - {path: migrations, role: PostgreSQL schema}
+customize:
+  - {what: Page templates and shop branding, where: backend/layout/tmpl}
+  - {what: Storefront styles, where: backend/layout/static/main.css}
+  - {what: Demo catalog data, where: backend/cmd/cli/seeds.go}
+  - {what: Payment method list, where: backend/checkout/domain/payment_method.go}
+  - {what: Tax and shipping pricing rules, where: backend/checkout/domain/pricing.go}
+  - {what: 'Environment settings: currency, tax, SMTP, gateway', where: backend/cmd/web/config.go}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', 'Payments are simulated by default; Stripe publishable key is unused, no card tokenization.', Default webhook secret is public; set STRIPE_WEBHOOK_SECRET., Seeds add an admin with a published password., Pages load files from Google Fonts and unpkg.]
+source: https://github.com/golang-app/ecommerce
+commit: "9d7ea505279226ea2dd78c7bacdcebafec0af124"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0808393804fefc3c4748ad4d1033f46a42d7ae5ba791545fc37781d980c23be0"}
+copyright: Copyright (c) 2021 Bartłomiej Klimczak
+stars: 151
+last_upstream_commit: "2026-12-08"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

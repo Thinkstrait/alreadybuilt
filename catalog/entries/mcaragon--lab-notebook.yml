@@ -1,0 +1,74 @@
+schema_version: 1
+id: mcaragon--lab-notebook
+name: Lab Notebook
+description: Self-hosted lab notebook for planning, running and writing up organic synthesis experiments.
+category: notes
+keywords: [lab notebook, eln, chemistry, synthesis, reaction, experiments, reagents]
+stack: [python, fastapi, sqlite, javascript]
+app_type: web
+features:
+  - text: Stoichiometry, limiting reagent and yields
+    evidence: [labnotebook/stoich.py]
+  - text: Compound data lookup from PubChem Local
+    evidence: [labnotebook/pubchem.py]
+  - text: Draws reaction schemes
+    evidence: [labnotebook/scheme.py]
+  - text: Bench procedure, timestamped log and timers
+    evidence: [labnotebook/static/js/procedure.js]
+  - text: Projects link experiments into branching routes
+    evidence: [labnotebook/projects.py]
+  - text: Reports as PDF, Markdown or print view
+    evidence: [labnotebook/report.py]
+  - text: Chemical stock inventory with low and expiry flags
+    evidence: [labnotebook/stockroom.py]
+  - text: Input costs and product cost per gram
+    evidence: [labnotebook/costs.py]
+not_included: [Electronic signatures or witnessing, Edit history or audit trail of records, File attachments such as spectra, Shared notebooks or stockrooms, Password reset by email, Structure drawing editor]
+good_for: Chemists and research or teaching labs doing organic synthesis who can self-host
+not_for: Regulated labs needing signed records, or teams sharing one notebook
+data_model: [experiments, reagents, steps, procedure, entries, projects, stock_items, users, feedback]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 53, loc: 11200, tokens: 253497}
+requires: [python 3.12, apt fonts-dejavu-core libharfbuzz0b, apt libpango-1.0-0 libpangoft2-1.0-0]
+setup: ['pip install -e ".[test]"']
+build: null
+run: python -m labnotebook serve
+test: python -m pytest
+port: 8000
+open: /
+env_required: [NOTEBOOK_DATA_DIR, PORT]
+config_files: []
+structure:
+  - {path: labnotebook/app.py, role: FastAPI routes}
+  - {path: labnotebook/db.py, role: 'SQLite schema, migrations and storage'}
+  - {path: labnotebook/auth.py, role: 'Users, sessions, invites and sign-in throttling'}
+  - {path: labnotebook/stoich.py, role: Stoichiometry calculations}
+  - {path: labnotebook/report.py, role: Report generation}
+  - {path: labnotebook/static/js, role: Browser interface in plain JavaScript modules}
+  - {path: labnotebook/templates, role: Report and scheme HTML templates}
+  - {path: tests, role: pytest tests}
+customize:
+  - {what: 'PubChem URL, lab name, author and issue link settings', where: labnotebook/config.py}
+  - {what: 'Colors, themes and layout', where: labnotebook/static/style.css}
+  - {what: Report and PDF styling, where: labnotebook/templates/_styles.html}
+  - {what: Default procedure phases and experiment sections, where: labnotebook/db.py}
+  - {what: One-tap bench log actions, where: labnotebook/actions.py}
+  - {what: Stockroom currencies and expiry warning days, where: labnotebook/stockroom.py}
+  - {what: Chemical data source client, where: labnotebook/pubchem.py}
+known_issues: [Compound lookup needs a separate self-hosted PubChem Local server, Forwarded client address headers are trusted from any source, Set NOTEBOOK_DATA_DIR outside Docker; default is /data]
+source: https://github.com/mcaragon/lab-notebook
+commit: a46455a686453084c41bf6f70b904314300ccfc0
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7c07f9c4f2f833bef7425188bd0ec11eabd71a378c2e7e266840965e96cd4ad2"}
+copyright: Copyright (c) 2026 mcaragon
+stars: 0
+last_upstream_commit: "2026-11-24"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

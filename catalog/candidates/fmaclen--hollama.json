@@ -1,0 +1,124 @@
+{
+ "category": "chat",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "fmaclen--hollama",
+  "backing_services": [],
+  "size": {
+   "files": 101,
+   "loc": 10182,
+   "tokens": 144521
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "NODE_OPTIONS=\"--import ./inlang-plugins-from-npm.mjs\" npm run build",
+  "run": "node build",
+  "test": null,
+  "port": 4173,
+  "open": "/",
+  "env_required": [
+   "PUBLIC_ADAPTER",
+   "PORT",
+   "ELECTRON_SKIP_BINARY_DOWNLOAD"
+  ],
+  "config_files": [
+   {
+    "path": "inlang-plugins-from-npm.mjs",
+    "purpose": "Loads the inlang translation plugins from the npm registry because cdn.jsdelivr.net is not reachable during the build."
+   }
+  ],
+  "source": "https://github.com/fmaclen/hollama",
+  "commit": "4ee7f2f19a07ad54f0c616fbefce18e432ad5c18",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "03ecf7aebc7db58685a433f3a0a126e1ac5329fb8a72f3af981957363a6362e6"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Fernando Maclen",
+  "stars": 1219,
+  "last_upstream_commit": "2026-12-07",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete LLM chat web app whose interface works without a model server; only chatting needs an Ollama or OpenAI server.",
+  "category": "chat",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PUBLIC_ADAPTER",
+    "value": "docker-node"
+   },
+   {
+    "name": "PORT",
+    "value": "4173"
+   },
+   {
+    "name": "ELECTRON_SKIP_BINARY_DOWNLOAD",
+    "value": "1"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "inlang-plugins-from-npm.mjs",
+    "content": "// The translation compiler loads its plugins from cdn.jsdelivr.net.\n// Where that CDN is blocked, this serves the same files from the npm registry.\nimport { execFileSync } from 'node:child_process';\nimport { mkdirSync, mkdtempSync, readFileSync } from 'node:fs';\nimport { tmpdir } from 'node:os';\nimport { join } from 'node:path';\n\nconst originalFetch = globalThis.fetch;\nconst pattern = /^https:\\/\\/cdn\\.jsdelivr\\.net\\/npm\\/((?:@[^/]+\\/)?[^/@]+)(?:@([^/]+))?(\\/.*)?$/;\n\nglobalThis.fetch = async (input, init) => {\n\tconst url = String(input instanceof Request ? input.url : input);\n\tconst match = url.match(pattern);\n\tif (!match) return originalFetch(input, init);\n\n\tconst [, name, version = 'latest', path = '/dist/index.js'] = match;\n\tconst dir = mkdtempSync(join(tmpdir(), 'inlang-'));\n\tmkdirSync(dir, { recursive: true });\n\tconst output = execFileSync(\n\t\t'npm',\n\t\t['pack', `${name}@${version}`, '--pack-destination', dir, '--silent'],\n\t\t{ encoding: 'utf8', env: { ...process.env, NODE_OPTIONS: '' } }\n\t);\n\tconst archive = output.trim().split('\\n').pop();\n\texecFileSync('tar', ['-xzf', join(dir, archive), '-C', dir]);\n\n\treturn new Response(readFileSync(join(dir, 'package', path), 'utf8'), {\n\t\theaders: { 'content-type': 'application/javascript' }\n\t});\n};\n",
+    "purpose": "Loads the inlang translation plugins from the npm registry because cdn.jsdelivr.net is not reachable during the build."
+   }
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "NODE_OPTIONS=\"--import ./inlang-plugins-from-npm.mjs\" npm run build",
+  "run": "node build",
+  "test": null,
+  "example": null,
+  "port": 4173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4173/settings",
+  "title": "Settings • Hollama",
+  "elements": 50
+ },
+ "page_text": "Hollama\nSessions\nKnowledge\nNew session\n\nNo sessions\n\nMotd\nSettings\nGitHub\nDark\n\nCurrent version\n\n0.39.0\nAutomatically check for updates\nCheck now\n\nServers\n\nAdd connection\n\nNo server connections, add one to start\n\nInterface\n\nLanguage\n\nData management\n\nServers\n\nConnections, model filters and labels\nExport\nImport\nDelete\n\nPreferences\n\nLanguage, theme, recently used models, etc\nExport\nImport\nDelete\n\nSessions\n\nEntire session history, attachments and custom model settings\nExport\nImport\nDelete\n\nKnowledge\n\nEntire knowledge base\nExport\nImport\nDelete\nSettings • Hollama",
+ "attempts": 2,
+ "usage": {
+  "input": 27757,
+  "output": 5241,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10793
+ }
+}

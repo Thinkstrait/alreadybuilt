@@ -1,0 +1,70 @@
+schema_version: 1
+id: hydrada--openbuild
+name: OpenBuild
+description: Self-hosted construction project management with bid packages, drawing takeoff and subcontractor access.
+category: project-management
+keywords: [construction, builder, contractor, jobsite, site diary]
+stack: [typescript, react, fastify, postgresql]
+app_type: web
+features:
+  - text: Drawing revisions, markups, document approvals
+    evidence: [apps/api/src/routes/documents.ts, apps/api/src/routes/annotations.ts]
+  - text: RFIs and submittals with reviewers
+    evidence: [apps/api/src/routes/rfis.ts]
+  - text: Daily logs, inspections and punch lists
+    evidence: [apps/api/src/routes/field.ts]
+  - text: Budgets, change orders, pay applications
+    evidence: [apps/api/src/routes/financials.ts]
+  - text: Bid packages; invited bidders submit bids by private link without an account
+    evidence: [apps/api/src/routes/bidding.ts]
+  - text: Critical path scheduling
+    evidence: [apps/api/src/lib/cpm.ts]
+  - text: 'Takeoff on drawing sheets: set scale, measure lengths, areas and counts'
+    evidence: [apps/api/src/routes/takeoff.ts]
+not_included: [Online payments, Accounting software sync, Multiple currencies, DWG drawings, Native mobile app, Interface translations]
+good_for: Self-hosted building projects with limited access for subcontractors
+not_for: Non-construction or non-English teams
+data_model: [organizations, users, projects, rfis, submittals, documents, drawings, daily_logs, inspections, punch_items, schedule_items, contracts, change_orders, invoices, bid_packages]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 184, loc: 23085, tokens: 553312}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: npm test
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: apps/api/src/app.ts, role: 'Server setup, sign-in checks and route registration'}
+  - {path: apps/api/src/routes, role: 'API routes, grouped by domain area'}
+  - {path: apps/api/src/lib, role: 'Permissions, finance math, scheduling, storage, PDF'}
+  - {path: apps/api/src/db/migrations/index.ts, role: Database schema as ordered SQL migrations}
+  - {path: apps/web/src/pages, role: 'Screens, with project tools under tools/'}
+  - {path: apps/web/src/components, role: 'Shared UI, sheet viewer, 3D viewer, takeoff'}
+  - {path: apps/api/test, role: API tests}
+  - {path: e2e, role: Browser tests}
+customize:
+  - {what: Which project roles may do which actions (ALLOWED table), where: apps/api/src/lib/permissions.ts}
+  - {what: Project tools that permission templates restrict, where: apps/api/src/lib/tools.ts}
+  - {what: Budget and pay application calculations, where: apps/api/src/lib/finance.ts}
+  - {what: Database schema (add a new migration), where: apps/api/src/db/migrations/index.ts}
+  - {what: Server settings read from environment variables, where: apps/api/src/main.ts}
+known_issues: [Signup is open unless OPENBUILD_ALLOW_SIGNUP=false, Uploads are virus-scanned only if ClamAV is set up, Dependency web-ifc is MPL-2.0]
+source: https://github.com/Hydrada/OpenBuild
+commit: "2bea167ee36a52f710adf3167fe37fbb549c920b"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "04ae641b416d39457acb8b3cef991e59f9d79babf527080bdf5da654ace44396"}
+copyright: Copyright (c) 2026 Hydrada
+stars: 4
+last_upstream_commit: "2026-11-19"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

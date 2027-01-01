@@ -1,0 +1,78 @@
+schema_version: 1
+id: mnavas--gametable
+name: GameTable
+description: 'Runs in-person tabletop RPG sessions: fogged maps on a TV, players on phones.'
+category: game
+keywords: [dnd, rpg, dungeon master, virtual tabletop, battle map, dice, fog of war, game store]
+stack: [typescript, python, fastapi, nextjs, postgresql]
+app_type: web
+features:
+  - text: Fog of war on uploaded maps
+    evidence: [backend/app/fog.py]
+  - text: Players join by link, no account
+    evidence: [backend/app/routers/player.py]
+  - text: TV view paired by a code
+    evidence: [web/app/tv/page.tsx]
+  - text: Public or private dice rolls
+    evidence: [web/components/DicePanel.tsx]
+  - text: Turn order in fights
+    evidence: [backend/app/routers/combat.py]
+  - text: Item, quest and clue cards
+    evidence: [backend/app/routers/cards.py]
+  - text: Notes and image handouts
+    evidence: [backend/app/routers/notes.py, backend/app/routers/gallery.py]
+  - text: Campaign zip export and import
+    evidence: [backend/app/bundle.py]
+  - text: DM approval and table booking
+    evidence: [backend/app/routers/house.py]
+not_included: [Online payments, Chat or voice calls, Music or sound effects, Line of sight or dynamic lighting]
+good_for: Groups playing in person at home, a club or a game tavern
+not_for: Online groups needing voice chat, or players wanting automated rules
+data_model: [User, Campaign, Map, Token, Creature, Note, PlayerSeat, Card, Screen, Booking]
+auth: [email-password, other]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en, es]
+size: {files: 101, loc: 17347, tokens: 339129}
+requires: [python 3.12, node 24]
+setup: [pip install -r backend/requirements.txt pytest httpx, cd backend && python -m alembic upgrade head, cd web && npm ci]
+build: cd web && npm run build
+run: (cd backend && python -m uvicorn app.main:app --port 8001) & cd web && npm start -- -p 3000
+test: cd backend && python -m pytest -q
+port: 3000
+open: /
+env_required: [DATABASE_URL, JWT_SECRET, MEDIA_DIR, LIBRARY_DIR, API_INTERNAL_URL, GAMETABLE_TEST_DB, NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: backend/app/routers, role: REST and WebSocket endpoints}
+  - {path: backend/app/models.py, role: Database models}
+  - {path: backend/app/schemas.py, role: 'Request and response shapes, split by DM and player'}
+  - {path: backend/app/realtime.py, role: Live sync hub per campaign}
+  - {path: backend/alembic/versions, role: Database migrations}
+  - {path: web/app, role: 'Pages: DM session, player, TV, house, tonight'}
+  - {path: web/components, role: 'Map canvas, dice, cards, combat and other panels'}
+  - {path: web/lib, role: 'API client, types and translations'}
+  - {path: content/adventures, role: Ready-made adventures in English and Spanish}
+customize:
+  - {what: Colors and styling, where: web/app/globals.css}
+  - {what: Spanish texts, where: web/lib/es.ts}
+  - {what: App icon, where: web/app/icon.svg}
+  - {what: 'Ports, database login and secret, in a .env copy', where: ".env.example"}
+  - {what: Token condition list shown in the interface, where: web/lib/conditions.ts}
+  - {what: Dice formula rules and limits, where: backend/app/security.py}
+  - {what: Ready-made adventures, where: content/adventures}
+  - {what: Player phone screen, where: 'web/app/play/[token]/page.tsx'}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', The full map image reaches players; fog is only drawn over it, 'The included adventures are licensed CC BY 4.0, not MIT']
+source: https://github.com/mnavas/gametable
+commit: "4530c9acbdeb99ba3942da875369d7d0f8abe0e9"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "66d633219d8b965cc9089411d96dbff1d82c80447d462e1ac45cb65ad69c00c1"}
+copyright: Copyright (c) 2026 GameTable
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

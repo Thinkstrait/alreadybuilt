@@ -1,0 +1,79 @@
+schema_version: 1
+id: jsp-it--equipment-checkout
+name: Equipment Checkout
+description: Register for lending shared equipment free of charge in small businesses, schools and associations.
+category: asset-management
+keywords: [equipment loan, lending, borrow, school, tools, inventory, qr labels]
+stack: [go, sqlite, htmx]
+app_type: web
+features:
+  - text: Equipment register with categories, condition and status
+    evidence: [internal/web/handlers_equipment.go]
+  - text: Lend, return and extend loans; one open loan per item
+    evidence: [internal/web/handlers_loans.go, internal/store/loans.go]
+  - text: Email reminders before and after due dates
+    evidence: [internal/reminders/scheduler.go]
+  - text: Printable QR-code labels
+    evidence: [internal/web/handlers_labels.go]
+  - text: CSV export and import
+    evidence: [internal/web/handlers_import.go]
+  - text: Reports of broken or missing items
+    evidence: [internal/store/problems.go]
+  - text: Admin and user roles, audit trail
+    evidence: [internal/auth/policy.go, internal/store/audit.go]
+  - text: Versioned API with tokens, signed webhooks
+    evidence: [internal/web/api_v1.go, internal/webhooks/dispatcher.go]
+  - text: Optional OpenID Connect single sign-on
+    evidence: [internal/sso/sso.go]
+not_included: [Reservations or advance booking, Rental fees or payments, Borrower self-service sign-in, Password reset by email]
+good_for: Organizations lending laptops, tools or event gear to members, staff or students.
+not_for: Paid rentals, consumable stock by quantity or asset accounting.
+data_model: [equipment, categories, borrowers, loans, users, equipment_problems, inventory_counts, audit_events]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, fi]
+size: {files: 133, loc: 27386, tokens: 406205}
+requires: [go 1.27]
+setup: [go mod download]
+build: go build -o equipment-checkout ./cmd/equipment-checkout
+run: "./equipment-checkout"
+test: go test ./...
+port: 8080
+open: /login
+env_required: [ADMIN_EMAIL, ADMIN_PASSWORD, DEMO_DATA]
+config_files: []
+structure:
+  - {path: cmd/equipment-checkout/main.go, role: 'Entry point, environment settings, commands'}
+  - {path: internal/web/server.go, role: 'Routes, middleware, security headers'}
+  - {path: internal/web, role: 'Page, API and suite handlers'}
+  - {path: internal/web/templates, role: Server-rendered HTML pages}
+  - {path: internal/store, role: SQLite data access}
+  - {path: internal/store/migrations, role: Database schema; changes go in new numbered files}
+  - {path: internal/domain, role: 'Loan states, due dates, availability rules'}
+  - {path: internal/reminders, role: Reminder emails}
+  - {path: internal/webhooks, role: Events and webhook delivery}
+  - {path: api/openapi.json, role: API description}
+customize:
+  - {what: 'App name, interface and email texts (en, fi)', where: internal/i18n/messages.go}
+  - {what: Colors and styling, where: internal/web/static/app.css}
+  - {what: Logo icon, where: internal/web/static/icon.svg}
+  - {what: 'Header, navigation and footer', where: internal/web/templates/layout.html}
+  - {what: 'Default loan length, due-soon window, reminder limits', where: internal/domain/loans.go}
+  - {what: Role permissions, where: internal/auth/policy.go}
+  - {what: Starting categories and demo data, where: internal/demo/demo.go}
+  - {what: 'Docker admin login, time zone, language, SMTP', where: compose.yaml}
+known_issues: [Reminders need an SMTP server]
+source: https://github.com/JSP-IT/equipment-checkout
+commit: "1195a0fb4b55f3e5e5db512aaac201f2bcf0bc79"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c7688ddbc432d4d0e5715a4c88261b26b16c5e354ab31347ced1baafc0eb0de4}
+copyright: Copyright (c) 2026 JSP-IT
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

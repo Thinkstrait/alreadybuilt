@@ -1,0 +1,81 @@
+schema_version: 1
+id: moriel-malinski--parcel-hub
+name: ParcelHub
+description: Self-hosted tracker that gathers one person's online orders and parcels.
+category: maps-delivery
+keywords: [package tracking, parcel, delivery, shipment, online shopping, courier, orders]
+stack: [python, fastapi, sqlite, javascript, kotlin]
+app_type: web
+features:
+  - text: Package list with status, journey steps and arrival estimate
+    evidence: [server/tracker.py]
+  - text: Tracking through the 17TRACK and Ship24 APIs
+    evidence: [server/providers/__init__.py]
+  - text: Plug-in files for direct carrier APIs, DHL included
+    evidence: [server/carriers/dhl.py]
+  - text: Reads Gmail for tracking numbers and order emails
+    evidence: [server/gmail.py]
+  - text: Finds tracking numbers in pasted text
+    evidence: [server/detect.py]
+  - text: Receives delivery texts from an Android helper app
+    evidence: [server/inbox.py]
+  - text: Shows fees due, official payment sites and scam warnings
+    evidence: [server/payments.py, server/payees.py]
+  - text: Photos kept with a package
+    evidence: [server/photos.py]
+  - text: MCP server so AI assistants can query and add packages
+    evidence: [parcelhub_mcp.py]
+not_included: [Push or email alerts, Multiple user accounts, Map view of parcel location, Camera barcode scanning, Data export]
+good_for: A person who shops online and wants a self-hosted list of their parcels.
+not_for: Couriers or shops managing deliveries, or several users with own accounts.
+data_model: [packages, events, photos, scanned_emails, sessions, kv]
+auth: [other, api-key]
+external_services: ["17TRACK or Ship24 (optional, live data)", Gmail (optional), DHL (optional)]
+backing_services: []
+ui_languages: [en, ar, de, es, fr, he, hi, it, ja, ko, pt, ru, tr, uk, zh]
+size: {files: 68, loc: 13198, tokens: 304690}
+requires: [python 3.12]
+setup: [pip install -r requirements.txt pytest]
+build: null
+run: python run.py --host 0.0.0.0 --port 8787
+test: python -m pytest -q
+port: 8787
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server/main.py, role: 'HTTP API, login, keys and static files'}
+  - {path: server/tracker.py, role: 'Adding and refreshing packages, background schedule'}
+  - {path: server/db.py, role: SQLite schema and queries}
+  - {path: server/providers, role: "17TRACK, Ship24 and demo tracking sources"}
+  - {path: server/carriers, role: Direct carrier connectors}
+  - {path: server/gmail.py, role: Gmail IMAP scanner}
+  - {path: server/inbox.py, role: Messages sent by the phone helper}
+  - {path: server/payments.py, role: Reading requests to pay tax or fees}
+  - {path: web/app.js, role: Browser interface}
+  - {path: helper-android, role: Android app that forwards delivery messages}
+  - {path: parcelhub_mcp.py, role: MCP server for AI assistants}
+  - {path: tests, role: Pytest tests}
+customize:
+  - {what: Colors and looks, where: web/style.css}
+  - {what: Interface texts per language, where: web/locales}
+  - {what: Folder for your own carrier plug-in files, where: custom_carriers}
+  - {what: Tracking number detection rules, where: server/detect.py}
+  - {what: Official payment sites by country, where: server/payees.py}
+  - {what: 'API keys and Gmail login: copy to .env and fill in', where: ".env.example"}
+  - {what: Database tables, where: server/db.py}
+  - {what: Source of in-app updates, where: server/updater.py}
+known_issues: ['Without a 17TRACK or Ship24 key, tracking falls back to simulated demo journeys']
+source: https://github.com/Moriel-Malinski/parcel-hub
+commit: "73f2577ea4d0ebbaec1251f26d0a5fb0b09d6093"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "71939837c42a2cd9d36a69407b3741f7f9f888fdf488fb9aa24964c7b21d97f0"}
+copyright: Copyright (c) 2026 ParcelHub contributors
+stars: 0
+last_upstream_commit: "2026-12-15"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

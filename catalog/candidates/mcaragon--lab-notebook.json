@@ -1,0 +1,117 @@
+{
+ "category": "document-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mcaragon--lab-notebook",
+  "backing_services": [],
+  "size": {
+   "files": 53,
+   "loc": 11200,
+   "tokens": 253497
+  },
+  "requires": [
+   "python 3.12",
+   "apt fonts-dejavu-core libharfbuzz0b",
+   "apt libpango-1.0-0 libpangoft2-1.0-0"
+  ],
+  "setup": [
+   "pip install -e \".[test]\""
+  ],
+  "build": null,
+  "run": "python -m labnotebook serve",
+  "test": "python -m pytest",
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "NOTEBOOK_DATA_DIR",
+   "PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/mcaragon/lab-notebook",
+  "commit": "a46455a686453084c41bf6f70b904314300ccfc0",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "7c07f9c4f2f833bef7425188bd0ec11eabd71a378c2e7e266840965e96cd4ad2"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 mcaragon",
+  "stars": 0,
+  "last_upstream_commit": "2026-11-24",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "README.md is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted web notebook that uses SQLite and works without PubChem Local, since chemical data can be entered by hand.",
+  "category": "document-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "libpango-1.0-0",
+   "libpangoft2-1.0-0",
+   "libharfbuzz0b",
+   "fonts-dejavu-core"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "NOTEBOOK_DATA_DIR",
+    "value": "data"
+   },
+   {
+    "name": "PORT",
+    "value": "8000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -e \".[test]\""
+  ],
+  "build": null,
+  "run": "python -m labnotebook serve",
+  "test": "python -m pytest",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Create the admin account · Lab Notebook",
+  "elements": 7
+ },
+ "page_text": "Lab Notebook\nCreate the admin account\n\nFirst start: there are no accounts yet. The setup code is printed in the server log (on Unraid: the container's log; or docker logs lab-notebook). The admin account gets the existing notebook.\n\nSetup code\nUser name\nYour name (for reports)\nPassword (at least 10 characters)\nRepeat the password\nCreate the admin account",
+ "attempts": 2,
+ "usage": {
+  "input": 24065,
+  "output": 1914,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06727
+ }
+}
