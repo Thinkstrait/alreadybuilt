@@ -1,0 +1,98 @@
+{
+ "category": "invoicing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "jsp-it--quotation-calculator",
+  "backing_services": [],
+  "size": {
+   "files": 147,
+   "loc": 24710,
+   "tokens": 502716
+  },
+  "requires": [
+   "dotnet sdk 10.0"
+  ],
+  "setup": [
+   "dotnet restore QuotationCalculator.slnx"
+  ],
+  "build": "dotnet build QuotationCalculator.slnx --no-restore",
+  "run": "dotnet run --no-build --project src/QuotationCalculator.Web --launch-profile http",
+  "test": "dotnet test --solution QuotationCalculator.slnx --no-build",
+  "port": 5221,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/JSP-IT/quotation-calculator",
+  "commit": "14d61eb3c8835e95bbac9e1ee205f38a3fa69c5c",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c7688ddbc432d4d0e5715a4c88261b26b16c5e354ab31347ced1baafc0eb0de4"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 JSP-IT",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "README.md is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted quotation web application that uses embedded SQLite and needs no external accounts.",
+  "category": "invoicing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "dotnet restore QuotationCalculator.slnx"
+  ],
+  "build": "dotnet build QuotationCalculator.slnx --no-restore",
+  "run": "dotnet run --no-build --project src/QuotationCalculator.Web --launch-profile http",
+  "test": "dotnet test --solution QuotationCalculator.slnx --no-build",
+  "example": null,
+  "port": 5221,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5221",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5221/login?returnUrl=%2F",
+  "title": "Kirjaudu sisään · Tarjouslaskuri",
+  "elements": 6
+ },
+ "page_text": "Tarjouslaskuri\nKirjaudu sisään\nSähköposti\nSalasana\nKirjaudu\nSuomi\nEnglish",
+ "attempts": 1,
+ "usage": {
+  "input": 21588,
+  "output": 1183,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05501
+ }
+}

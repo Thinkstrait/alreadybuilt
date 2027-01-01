@@ -1,0 +1,104 @@
+{
+ "category": "developer-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "harmattan-fhir--harmattan",
+  "backing_services": [],
+  "size": {
+   "files": 195,
+   "loc": 33169,
+   "tokens": 521273
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o harmattan ./cmd/harmattan",
+  "run": "./harmattan serve",
+  "test": null,
+  "port": 4880,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/harmattan-fhir/harmattan",
+  "commit": "75d2ae81ed4cef69fb8143d4329f7068b0768002",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "67963322b1a04db89071cca9be7ba7196ede7f042e7cc3efde3452fa0bf0ece8"
+   }
+  ],
+  "copyright": "Copyright 2026 Ifeanyi Ikechukwu",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "NOTICE is under CC-BY-SA-4.0",
+  "NOTICE is under OFL-1.1",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Harmattan is a complete FHIR record checker with a CLI and a local web page, written in Go and working offline without accounts or external services.",
+  "category": "developer-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o harmattan ./cmd/harmattan",
+  "run": "./harmattan serve",
+  "test": "go test ./...",
+  "example": null,
+  "port": 4880,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4880",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4880/",
+  "title": "Check a record | Harmattan",
+  "elements": 119
+ },
+ "page_text": "Skip to the content\nv1.1\nCheck\nDemo clinic\nExchange\nDocumentation\nAPI\nAsk AI\nSearch\nCtrl K\nYour own data\nOr try an example\nFind an example\nPatients\nA baby who has no name yet\n. Answer: Accept with a flag\nAn adult who uses one name\n. Answer: Accept with a flag\nAn unknown patient\n. Answer: Accept with a flag\nOne woman registered twice, with her names swapped and spelt differently\n. Answer: Accept with a flag\nA patient with no ID at all\n. Answer: Accept with a flag\nTwins who share their mother's phone\n. Answer: Accept with a flag\nA phone number with a digit missing\n. Answer: Accept with a flag\nSomeone who knows only their birth year\n. Answer: Accept with a flag\nA birth year typed as 1888\n. Answer: Accept with a flag\nA national ID with 10 digits\n. Answer: Reject\nA national ID with a letter in it\n. Answer: Reject\nAn Enugu area placed in Kaduna\n. Answer: Reject\nA state that does not exist\n. Answer: Reject\nA local government area that does not exist\n. Answer: Reject\nA ward from Abuja placed i",
+ "attempts": 1,
+ "usage": {
+  "input": 24427,
+  "output": 967,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05852
+ }
+}

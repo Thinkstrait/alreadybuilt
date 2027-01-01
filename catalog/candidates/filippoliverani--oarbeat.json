@@ -1,0 +1,133 @@
+{
+ "category": "analytics-dashboard",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "filippoliverani--oarbeat",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 393,
+   "loc": 17980,
+   "tokens": 330488
+  },
+  "requires": [
+   "ruby 4.1",
+   "apt libpq-dev libyaml-dev"
+  ],
+  "setup": [
+   "bundle install",
+   "bin/rails db:prepare"
+  ],
+  "build": "bin/rails tailwindcss:build",
+  "run": "bin/rails server -b 0.0.0.0 -p 3000",
+  "test": "bin/rails test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "GITHUB_CLIENT_ID",
+   "GITHUB_CLIENT_SECRET",
+   "ALLOWED_GITHUB_ORG",
+   "ADMIN_GITHUB_LOGIN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/filippoliverani/oarbeat",
+  "commit": "2b1bb9ef288872303353cb2b4cad4164ec15dd4a",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c3f639397e5adf0f237fece490815859376a297e840cd2d8c67c19de50f4df7a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Filippo Liverani",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A self-hosted Rails dashboard for software delivery metrics that starts with PostgreSQL and placeholder GitHub credentials; only sign-in and data syncing need real accounts.",
+  "category": "analytics-dashboard",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:4.1-bookworm",
+  "packages": [
+   "libpq-dev",
+   "libyaml-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "GITHUB_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "GITHUB_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "ALLOWED_GITHUB_ORG",
+    "value": "test"
+   },
+   {
+    "name": "ADMIN_GITHUB_LOGIN",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle install",
+   "bin/rails db:prepare"
+  ],
+  "build": "bin/rails tailwindcss:build",
+  "run": "bin/rails server -b 0.0.0.0 -p 3000",
+  "test": "bin/rails test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Oarbeat",
+  "elements": 17
+ },
+ "page_text": "Oarbeat\nSee how your team's delivery is going\n\nOarbeat reads pull requests from GitHub and deploys from Heroku, GitHub Deployments or any CI step, and links each merged pull request to the deploy that shipped it. From there it measures how often the team deploys, how long a change takes to ship and how often a deploy fails.\n\nSign in with GitHub\n\nMembers of the test GitHub organization\n\nThe beat strip\n\nDelivery opens with the beat strip: one tick per production deploy, with failed deploys, rollbacks and incidents marked. This one is drawn from sample data.\n\n90 days ago\nToday\nDeploy\nFailed deploy\nRollback\nIncident\nWhat it shows\n\nEvery number comes with the sample it was computed from, and most of them link to the deploys, pull requests or issues behind them. The examples here are drawn from sample data.\n\nDelivery\n\nHow often the team deploys, lead time for changes, change failure rate, time to restore and rework rate.\n\nLead time\n\nFrom a PR's first commit to its production deploy\n\n31 h\n\nme",
+ "attempts": 1,
+ "usage": {
+  "input": 20829,
+  "output": 1592,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05758
+ }
+}

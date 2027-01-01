@@ -1,0 +1,81 @@
+schema_version: 1
+id: harmattan-fhir--harmattan
+name: Harmattan
+description: Checks FHIR health records against the standard and Nigerian rules, for health software teams.
+category: developer-tool
+keywords: [health records, nigeria, clinic, hospital, validator, data quality, vaccines, testing]
+stack: [go, javascript]
+app_type: web
+features:
+  - text: 'Checks FHIR R4 records: accept, flag, reject or not checked'
+    evidence: [internal/engine/engine.go]
+  - text: Reads JSON, XML, CSV and Excel files
+    evidence: [internal/intake/intake.go, internal/files/files.go]
+  - text: Web checker with example situations
+    evidence: [internal/web/web.go]
+  - text: CLI reports as text, JSON, HTML, SARIF or JUnit
+    evidence: [cmd/harmattan/main.go]
+  - text: Tests a running FHIR test server with invented patients
+    evidence: [internal/system/system.go]
+  - text: Demo clinic and practice exchange
+    evidence: [internal/clinic/clinic.go, internal/receive/receive.go]
+  - text: MCP server for AI assistants
+    evidence: [internal/agent/agent.go]
+  - text: Added programme or state rule packs
+    evidence: [internal/layer/layer.go]
+  - text: Team mode with password sign-in, checker and manager roles, history
+    evidence: [internal/shared/shared.go, internal/web/web.go]
+  - text: Live check HTTP service protected by a key
+    evidence: [internal/live/live.go]
+not_included: [Database of patient records, Automatic repair of records, FHIR versions other than R4, Drug interaction or dose amount checks, Adding users from the web page]
+good_for: Testing health software that exchanges FHIR records in Nigeria
+not_for: Keeping patient records, clinical decisions or certification
+data_model: [User, Event]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 195, loc: 33169, tokens: 521273}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o harmattan ./cmd/harmattan
+run: "./harmattan serve"
+test: null
+port: 4880
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/harmattan, role: Command line and server startup}
+  - {path: internal/engine/engine.go, role: Joins the standard check and the national rules}
+  - {path: internal/rules, role: Rule loading and built-in checks in Go}
+  - {path: packs, role: 'Rule packs, reference lists and national guides'}
+  - {path: internal/web, role: 'Web checker, team page and their API'}
+  - {path: internal/look, role: 'Shared styles, menu and footer'}
+  - {path: internal/system, role: Tests and simulation against a running server}
+  - {path: internal/receive, role: Practice exchange server}
+  - {path: internal/shared, role: 'Team users, history and backup'}
+  - {path: deploy, role: 'Install scripts, Compose and Kubernetes files'}
+customize:
+  - {what: 'Identity, date and place rule texts and answers', where: packs/ng/rules.json}
+  - {what: 'Code of the built-in checks, matched to rule codes', where: internal/rules}
+  - {what: Reference lists such as states and local areas, where: packs/ng/reference.json}
+  - {what: Colours of the web pages, where: internal/look/static/tokens.css}
+  - {what: Checker page text and layout, where: internal/web/static/index.html}
+  - {what: Example situations and invented patients, where: internal/patients/patients.go}
+  - {what: Team roles and password handling, where: internal/shared/shared.go}
+known_issues: ['Ward list is CC BY-SA 4.0 and the font OFL 1.1, not Apache 2.0.']
+source: https://github.com/harmattan-fhir/harmattan
+commit: "75d2ae81ed4cef69fb8143d4329f7068b0768002"
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+  - {path: NOTICE, sha256: "67963322b1a04db89071cca9be7ba7196ede7f042e7cc3efde3452fa0bf0ece8"}
+copyright: Copyright 2026 Ifeanyi Ikechukwu
+stars: 2
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

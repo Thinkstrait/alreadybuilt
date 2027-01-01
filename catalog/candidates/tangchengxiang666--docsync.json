@@ -1,0 +1,87 @@
+{
+ "category": "developer-tool",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "tangchengxiang666--docsync",
+  "backing_services": [],
+  "size": {
+   "files": 228,
+   "loc": 40936,
+   "tokens": 469193
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o docsync ./cmd/docsync",
+  "run": "./docsync --help",
+  "test": "go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/tangchengxiang666/DocSync",
+  "commit": "9b1b33df426ecf4122a12e3115cbf92f2c5cf3dd",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "45ca9e9d58c1544a6191c225b303d155bd2cf0e8a26056904cbb2087e1022c4f"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 tangchengxiang",
+  "stars": 5,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "DocSync is a complete Go command line tool that statically scans local source and API documents, needing no account or server for its core features.",
+  "category": "developer-tool",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o docsync ./cmd/docsync",
+  "run": "./docsync --help",
+  "test": "go test ./...",
+  "example": "./docsync export --src ./examples/spring-boot-demo/src/main/java",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "API documentation vs code consistency checker\n\nUsage:\n  docsync [command]\n\nAvailable Commands:\n  changelog   Generate frontend-facing API change notification from drift report\n  check       Compare source code against OpenAPI spec\n  completion  Generate the autocompletion script for the specified shell\n  diff        Compare API contracts between two source revisions or directories\n  export      Export OpenAPI 3.0 contract from source code (no doc source required)\n  help        Help about any command\n  init        Generate a .docsyncrc.yaml config file in the current project\n  mcp         Start MCP server (stdio)\n  patch       Generate incremental OpenAPI patch for drifted endpoints\n  ui          Launch interactive terminal UI (TUI) to browse drift & sync patches\n\nFlags:\n  -h, --help             help for docsync\n      --ui-lang string   output language: auto, zh, en (default: detect system language)\n  -v, --version          version for docsync\n\nUse \"docsync [command] --help\" for more information about a command.\n",
+  "example_output": "title\": {\n            \"type\": \"string\"\n          }\n        },\n        \"type\": \"object\"\n      }\n    }\n  },\n  \"info\": {\n    \"title\": \"DocSync Export\",\n    \"version\": \"1.0.0\"\n  },\n  \"openapi\": \"3.0.3\",\n  \"paths\": {\n    \"/social/report/export\": {\n      \"post\": {\n        \"requestBody\": {\n          \"content\": {\n            \"application/json\": {\n              \"schema\": {\n                \"$ref\": \"#/components/schemas/PageQueryDTO\"\n              }\n            }\n          },\n          \"required\": true\n        },\n        \"responses\": {\n          \"200\": {\n            \"description\": \"OK\"\n          }\n        }\n      }\n    },\n    \"/social/report/page\": {\n      \"post\": {\n        \"requestBody\": {\n          \"content\": {\n            \"application/json\": {\n              \"schema\": {\n                \"$ref\": \"#/components/schemas/PageQueryDTO\"\n              }\n            }\n          },\n          \"required\": true\n        },\n        \"responses\": {\n          \"200\": {\n            \"content\": {\n              \"application/json\": {\n                \"schema\": {\n                  \"properties\": {\n                    \"code\": {\n                      \"format\": \"int32\",\n                      \"type\": \"integer\"\n                    },\n                    \"data\": {\n                      \"properties\": {\n                        \"list\": {\n                          \"items\": {\n                            \"$ref\": \"#/components/schemas/ReportPageVO\"\n                          },\n                          \"type\": \"array\"\n                        },\n                        \"total\": {\n                          \"format\": \"int64\",\n                          \"type\": \"integer\"\n                        }\n                      },\n                      \"type\": \"object\"\n                    },\n                    \"message\": {\n                      \"type\": \"string\"\n                    }\n                  },\n                  \"type\": \"object\"\n                }\n              }\n            },\n            \"description\": \"OK\"\n          }\n        }\n      }\n    },\n    \"/social/report/{id}\": {\n      \"get\": {\n        \"parameters\": [\n          {\n            \"in\": \"path\",\n            \"name\": \"id\",\n            \"required\": true,\n            \"schema\": {\n              \"format\": \"int64\",\n              \"type\": \"integer\"\n            }\n          }\n        ],\n        \"responses\": {\n          \"200\": {\n            \"content\": {\n              \"application/json\": {\n                \"schema\": {\n                  \"properties\": {\n                    \"code\": {\n                      \"format\": \"int32\",\n                      \"type\": \"integer\"\n                    },\n                    \"data\": {\n                      \"$ref\": \"#/components/schemas/ReportVO\"\n                    },\n                    \"message\": {\n                      \"type\": \"string\"\n                    }\n                  },\n                  \"type\": \"object\"\n                }\n              }\n            },\n            \"description\": \"OK\"\n          }\n        }\n      }\n    }\n  }\n}"
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 16797,
+  "output": 1070,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04429
+ }
+}

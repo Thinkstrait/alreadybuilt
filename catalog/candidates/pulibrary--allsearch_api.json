@@ -1,0 +1,143 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "pulibrary--allsearch_api",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 222,
+   "loc": 8711,
+   "tokens": 131758
+  },
+  "requires": [
+   "ruby 4.0",
+   "apt libpq-dev postgresql-client"
+  ],
+  "setup": [
+   "bundle config set --local path vendor/bundle",
+   "bundle install",
+   "ruby tmp/prepare_db.rb"
+  ],
+  "build": null,
+  "run": "bundle exec puma -p 3000",
+  "test": null,
+  "port": 3000,
+  "open": "/search/database?query=jstor",
+  "env_required": [
+   "BUNDLE_VERSION",
+   "PGHOST",
+   "PGPORT",
+   "PGUSER",
+   "PGPASSWORD",
+   "PGDATABASE"
+  ],
+  "config_files": [
+   {
+    "path": "tmp/prepare_db.rb",
+    "purpose": "Creates the local PostgreSQL role and database that config/database.yml expects, then loads db/structure.sql."
+   }
+  ],
+  "source": "https://github.com/pulibrary/allsearch_api",
+  "commit": "94c4519ba8265a789b203a1b5b01b78c29d8650f",
+  "main_language": "ruby",
+  "license": "BSD-3-Clause",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "66a6bff03b09db6e5a5d448f21b5585530458eb7cc76b1967a886f2a25217e5e"
+   }
+  ],
+  "copyright": "Copyright (c) 2026, The Trustees of Princeton University",
+  "stars": 3,
+  "last_upstream_commit": "2026-12-16",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete search API backed by PostgreSQL that starts locally, and only some search endpoints need Solr or external services.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "ruby:4.0-bookworm",
+  "packages": [
+   "postgresql-client",
+   "libpq-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "BUNDLE_VERSION",
+    "value": "system"
+   },
+   {
+    "name": "PGHOST",
+    "value": "localhost"
+   },
+   {
+    "name": "PGPORT",
+    "value": "5432"
+   },
+   {
+    "name": "PGUSER",
+    "value": "app"
+   },
+   {
+    "name": "PGPASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "PGDATABASE",
+    "value": "app"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "tmp/prepare_db.rb",
+    "content": "# frozen_string_literal: true\n\n# Creates the database role and database named in config/database.yml and loads the schema.\nrequire 'erb'\nrequire 'yaml'\n\ntext = ERB.new(File.read('config/database.yml')).result\nconfig = YAML.safe_load(text, aliases: true, permitted_classes: [Symbol])\nsettings = config['development'] || config[:development] || {}\nsettings = settings['primary'] if settings['primary']\nsettings = settings.transform_keys(&:to_s)\n\nuser = (settings['username'] || settings['user'] || 'allsearch').to_s\npassword = settings['password'].to_s\npassword = ENV.fetch('PGPASSWORD') if password.empty?\ndatabase = (settings['database'] || 'allsearch_api_development').to_s\nputs \"Preparing database #{database} for role #{user}\"\n\nsystem('psql', '-c', %(CREATE ROLE \"#{user}\" SUPERUSER LOGIN PASSWORD '#{password}'))\nsystem('createdb', '-O', user, database)\nsystem({ 'PGUSER' => user, 'PGPASSWORD' => password }, 'psql', '-d', database, '-f', 'db/structure.sql', exception: true)\n",
+    "purpose": "Creates the local PostgreSQL role and database that config/database.yml expects, then loads db/structure.sql."
+   }
+  ],
+  "setup": [
+   "bundle config set --local path vendor/bundle",
+   "bundle install",
+   "ruby tmp/prepare_db.rb"
+  ],
+  "build": null,
+  "run": "bundle exec puma -p 3000",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/search/database?query=jstor",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\"number\":0,\"records\":[],\"more\":\"https://libguides.princeton.edu/az/databases?q=jstor\"}",
+ "attempts": 3,
+ "usage": {
+  "input": 80213,
+  "output": 12060,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.28103
+ }
+}

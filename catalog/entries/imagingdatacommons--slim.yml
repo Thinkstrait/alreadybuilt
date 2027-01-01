@@ -1,0 +1,75 @@
+schema_version: 1
+id: imagingdatacommons--slim
+name: Slim
+description: Web viewer and annotation tool for DICOM whole slide microscopy images, for pathology and research.
+category: media-library
+keywords: [pathology, slide viewer, microscope, histology, annotation]
+stack: [typescript, react, dicom-microscopy-viewer]
+app_type: web
+features:
+  - text: Study list with column search and paging
+    evidence: [src/components/Worklist.tsx]
+  - text: Zoomable whole slide image viewing
+    evidence: [src/components/SlideViewer.tsx]
+  - text: Draw regions of interest and save them as DICOM SR reports
+    evidence: [src/components/SlideViewer.tsx]
+  - text: Overlays for segmentations, parametric maps and bulk annotations
+    evidence: [src/components/SlideViewer.tsx]
+  - text: Color and opacity controls for optical channels
+    evidence: [src/components/OpticalPathItem.tsx]
+  - text: DICOM tag browser
+    evidence: [src/components/DicomTagBrowser/DicomTagBrowser.tsx]
+  - text: Optional OpenID Connect sign-in
+    evidence: [src/auth/OidcManager.tsx]
+  - text: Server selection dialog, enabled by a config option
+    evidence: [src/components/Header.tsx, src/App.tsx]
+not_included: [Uploading slide images, Opening SVS or TIFF slide files, Running AI analysis on slides, Translated interface, Built-in user accounts]
+good_for: Pathology or research teams with DICOM slides on a DICOMweb server
+not_for: Radiology viewing, or use without a DICOMweb server
+data_model: [VLWholeSlideMicroscopyImage, Comprehensive3DSR, Segmentation, ParametricMap, MicroscopyBulkSimpleAnnotations, Study, Series, Instance]
+auth: [oauth]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 154, loc: 32037, tokens: 402898}
+requires: [node 24]
+setup: [npx -y pnpm@11.9.0 install --frozen-lockfile]
+build: null
+run: npm run start
+test: CI=true npm run test
+port: 3000
+open: /
+env_required: [REACT_APP_CONFIG, SLIM_LOCAL_DICOMWEB_URL, PORT, BROWSER, NODE_USE_ENV_PROXY]
+config_files:
+  - {path: public/dicomweb/studies, purpose: Empty DICOMweb study list so the worklist loads without a server.}
+structure:
+  - {path: src/App.tsx, role: 'Routes, server clients, sign-in and token sharing rules'}
+  - {path: src/components/Worklist.tsx, role: Study list}
+  - {path: src/components/CaseViewer.tsx, role: Study page with patient details and slide list}
+  - {path: src/components/SlideViewer.tsx, role: 'Slide display, drawing tools, overlays and report saving'}
+  - {path: src/DicomWebManager.ts, role: Requests to DICOMweb servers}
+  - {path: src/auth, role: OpenID Connect sign-in}
+  - {path: public/config, role: Runtime configuration files}
+  - {path: docker-compose.yml, role: Container setup}
+customize:
+  - {what: DICOMweb server; URL comes from SLIM_LOCAL_DICOMWEB_URL, where: public/config/local.js}
+  - {what: 'Annotation finding types, shapes and colors', where: public/config/local.js}
+  - {what: Light theme styles, where: src/App.light.less}
+  - {what: 'Header, logo and toolbar buttons', where: src/components/Header.tsx}
+  - {what: Study list columns and search, where: src/components/Worklist.tsx}
+  - {what: URL routes, where: src/utils/routes.ts}
+  - {what: Page title and HTML shell, where: public/index.html}
+known_issues: [Needs a DICOMweb server holding DICOM slide images, Tested only with an empty study list; no slide was opened, 'Patient name search never adds wildcards: code checks PersonName, not PatientName']
+source: https://github.com/ImagingDataCommons/slim
+commit: "31e997a18c1e8bb0618c906c8dd1978d0b8d247c"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 176
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

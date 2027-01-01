@@ -1,0 +1,208 @@
+{
+ "category": "event-ticketing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "antonbas--cinema",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 1018,
+   "loc": 78664,
+   "tokens": 1179769
+  },
+  "requires": [
+   "maven 3",
+   "java 21",
+   "node 22"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "npm --prefix frontend ci"
+  ],
+  "build": "mvn -f backend/pom.xml -B package -DskipTests",
+  "run": "java -jar backend/target/cinema-0.0.1-SNAPSHOT.jar & until (echo > /dev/tcp/localhost/8080) 2>/dev/null; do sleep 2; done; npm --prefix frontend run dev",
+  "test": "npm --prefix frontend test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "SPRING_PROFILES_ACTIVE",
+   "DB_HOST",
+   "DB_PORT",
+   "DB_NAME",
+   "DB_USER",
+   "DB_PASSWORD",
+   "REDIS_HOST",
+   "REDIS_PORT",
+   "JWT_SECRET",
+   "BREVO_API_KEY",
+   "EMAIL_FROM",
+   "LIQPAY_PUBLIC_KEY",
+   "LIQPAY_PRIVATE_KEY",
+   "LIQPAY_SANDBOX_MODE",
+   "PAYMENT_LIQPAY_CALLBACK_URL",
+   "PAYMENT_LIQPAY_RESULT_URL",
+   "GOOGLE_CLIENT_ID",
+   "GOOGLE_CLIENT_SECRET",
+   "FRONTEND_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/AntonBas/Cinema",
+  "commit": "fdedc6b03c5caa2696a77b45909ae51ecf54f252",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "0cac8f48cbfd1c111afa7a5c7b32dce6df9f33be0e2cc9bd20c0c196209e0694"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 AntonBas",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: Maven/org.apache.tomcat.embed:tomcat-embed-core GHSA-hjgg-fgrg-v37h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete cinema booking website that runs with PostgreSQL and Redis; only payments, email, Google sign-in and image hosting need real accounts.",
+  "category": "event-ticketing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-21",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "SPRING_PROFILES_ACTIVE",
+    "value": "local"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "DB_NAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_USER",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "REDIS_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "REDIS_PORT",
+    "value": "6379"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "dGVzdC10ZXN0LXRlc3QtdGVzdC10ZXN0LXRlc3QtdGVzdC10ZXN0"
+   },
+   {
+    "name": "BREVO_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "EMAIL_FROM",
+    "value": "test@example.com"
+   },
+   {
+    "name": "LIQPAY_PUBLIC_KEY",
+    "value": "test"
+   },
+   {
+    "name": "LIQPAY_PRIVATE_KEY",
+    "value": "test"
+   },
+   {
+    "name": "LIQPAY_SANDBOX_MODE",
+    "value": "true"
+   },
+   {
+    "name": "PAYMENT_LIQPAY_CALLBACK_URL",
+    "value": "http://localhost:8080/api/liqpay/callback"
+   },
+   {
+    "name": "PAYMENT_LIQPAY_RESULT_URL",
+    "value": "http://localhost:5173/booking/success"
+   },
+   {
+    "name": "GOOGLE_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "GOOGLE_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "FRONTEND_URL",
+    "value": "http://localhost:5173"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "npm --prefix frontend ci"
+  ],
+  "build": "mvn -f backend/pom.xml -B package -DskipTests",
+  "run": "java -jar backend/target/cinema-0.0.1-SNAPSHOT.jar & until (echo > /dev/tcp/localhost/8080) 2>/dev/null; do sleep 2; done; npm --prefix frontend run dev",
+  "test": "npm --prefix frontend test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/",
+  "title": "Bas Cinema",
+  "elements": 12
+ },
+ "page_text": "Bas Cinema\nHome\nMovies\nSchedule\nLogin\nExperience Cinema\nLike Never Before\n\nImmerse yourself in the ultimate movie experience with crystal clear visuals,\npowerful sound, and the most comfortable seats in town.\n\nBook Now\n4K\nULTRA HD\nDolby\nATMOS\nComfort\nSEATS\nCinema\n\nYour ultimate movie experience\n\nQuick Links\nHome\nMovies\nSchedule\nContact\nantonbas21@gmail.com\n+380 (96) 179-41-51\nLviv, Ukraine\nInformation\nRefund Policy\nPrivacy Policy\nDeveloped by\nAnton Bas\n© 2027 Cinema. All rights reserved.",
+ "attempts": 1,
+ "usage": {
+  "input": 24122,
+  "output": 2470,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07294
+ }
+}

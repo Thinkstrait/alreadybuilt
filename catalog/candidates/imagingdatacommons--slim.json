@@ -1,0 +1,136 @@
+{
+ "category": "media-library",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "imagingdatacommons--slim",
+  "backing_services": [],
+  "size": {
+   "files": 154,
+   "loc": 32037,
+   "tokens": 402898
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npx -y pnpm@11.9.0 install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "npm run start",
+  "test": "CI=true npm run test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "REACT_APP_CONFIG",
+   "SLIM_LOCAL_DICOMWEB_URL",
+   "PORT",
+   "BROWSER",
+   "NODE_USE_ENV_PROXY"
+  ],
+  "config_files": [
+   {
+    "path": "public/dicomweb/studies",
+    "purpose": "Empty DICOMweb study list so the worklist loads without a server."
+   }
+  ],
+  "source": "https://github.com/ImagingDataCommons/slim",
+  "commit": "31e997a18c1e8bb0618c906c8dd1978d0b8d247c",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 176,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Slim is a complete slide microscopy web viewer that starts without an account; only viewing slides needs a DICOMweb server.",
+  "category": "media-library",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "REACT_APP_CONFIG",
+    "value": "local"
+   },
+   {
+    "name": "SLIM_LOCAL_DICOMWEB_URL",
+    "value": "http://localhost:3000/dicomweb"
+   },
+   {
+    "name": "PORT",
+    "value": "3000"
+   },
+   {
+    "name": "BROWSER",
+    "value": "none"
+   },
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "public/dicomweb/studies",
+    "content": "[]\n",
+    "purpose": "Empty DICOMweb study list so the worklist loads without a server."
+   }
+  ],
+  "setup": [
+   "npx -y pnpm@11.9.0 install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "npm run start",
+  "test": "CI=true npm run test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://127.0.0.1:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://127.0.0.1:3000/",
+  "title": "Slim",
+  "elements": 10
+ },
+ "page_text": "Accession Number\n\t\nStudy ID\n\tStudy Date\tStudy Time\t\nPatient ID\n\t\nPatient's Name\n\tPatient's Sex\tPatient's Birthdate\tReferring Physician's Name\tModalities in Study\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\n\nNo data\nMemory:\n|\n82.40 MB\n|\nof\n|\n3.50 GB\n|\n(2.3%)\n|\nRemaining:\n|\n3.42 GB",
+ "attempts": 2,
+ "usage": {
+  "input": 83430,
+  "output": 5631,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.22317
+ }
+}

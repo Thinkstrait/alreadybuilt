@@ -1,0 +1,168 @@
+{
+ "category": "inventory",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "preston-bernstein--resale-platform",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 449,
+   "loc": 37124,
+   "tokens": 525705
+  },
+  "requires": [
+   "node 26"
+  ],
+  "setup": [
+   "npm ci",
+   "npm --prefix apps/web ci",
+   "npx tsx --conditions=development apps/migrate/src/migrateCli.ts"
+  ],
+  "build": null,
+  "run": "npm run start:worker & npm --prefix apps/web run dev",
+  "test": "npm run test:unit",
+  "port": 8083,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "MIGRATOR_DATABASE_URL",
+   "REPO_ROOT",
+   "MASTER_KEY_FILE",
+   "OPERATOR_API_SECRET",
+   "NTFY_URL",
+   "NTFY_TOPIC",
+   "APP_PUBLIC_URL"
+  ],
+  "config_files": [
+   {
+    "path": "secrets/master_key.hex",
+    "purpose": "Test-only 32-byte master encryption key in hex; generate a random one for real use."
+   }
+  ],
+  "source": "https://github.com/preston-bernstein/resale-platform",
+  "commit": "f2d66891ebc39a9b10f80c32f11907b0ff49a3aa",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3fb23835f10d4433e894fc5361c40f9d30017215673c60ea2c780a630de6e7d4"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Preston Bernstein",
+  "stars": 0,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  ".vale/styles/NOTICE.md is under CC-BY-4.0",
+  "Some requests of the first page fail without internet: /api/dashboard 502, /api/tasks 502, /api/offers 502",
+  "Runs scripts during installation: package.json: prepare: test -d .git && command -v lefthook >/dev/null 2>&1 && lefthook install || true"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted resale inventory app (worker API and web PWA) that needs only PostgreSQL; marketplace accounts are only needed for syncing.",
+  "category": "inventory",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "MIGRATOR_DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "REPO_ROOT",
+    "value": "."
+   },
+   {
+    "name": "MASTER_KEY_FILE",
+    "value": "secrets/master_key.hex"
+   },
+   {
+    "name": "OPERATOR_API_SECRET",
+    "value": "test-proxy-secret-0000"
+   },
+   {
+    "name": "NTFY_URL",
+    "value": "http://127.0.0.1:8090"
+   },
+   {
+    "name": "NTFY_TOPIC",
+    "value": "test"
+   },
+   {
+    "name": "APP_PUBLIC_URL",
+    "value": "http://127.0.0.1:8083"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "secrets/master_key.hex",
+    "content": "0000000000000000000000000000000000000000000000000000000000000001\n",
+    "purpose": "Test-only 32-byte master encryption key in hex; generate a random one for real use."
+   }
+  ],
+  "setup": [
+   "npm ci",
+   "npm --prefix apps/web ci",
+   "npx tsx --conditions=development apps/migrate/src/migrateCli.ts"
+  ],
+  "build": null,
+  "run": "npm run start:worker & npm --prefix apps/web run dev",
+  "test": "npm run test:unit",
+  "example": null,
+  "port": 8083,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8083",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/dashboard 502",
+   "/api/tasks 502",
+   "/api/offers 502",
+   "/api/dashboard 502",
+   "/api/tasks 502",
+   "/api/offers 502"
+  ],
+  "url": "http://localhost:8083/",
+  "title": "Resale Operator",
+  "elements": 29
+ },
+ "page_text": "Resale Operator\nHomelab Companion\nQueue\nCapture\nIntake\nOffers\nTasks\nChannels\nOpen NocoDB Inventory\nAction Queue\n\nUrgent delists, buyer offers, local holds, and channel alerts in one place.\n\nQuick Intake\nTest ntfy\nHTTP 502\nUrgent Delists\n0\nOpen Offers\n0\nExpired Holds\n0\nDegraded Channels\n0\nUrgent Tier-2 Delist Tasks\nView all tasks\n\nAll clear — no urgent manual delists pending.\n\nActive Offers\nOpen inbox\n\nNo active buyer offers waiting for review.",
+ "attempts": 1,
+ "usage": {
+  "input": 32023,
+  "output": 2210,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08615
+ }
+}

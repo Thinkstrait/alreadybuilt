@@ -1,0 +1,147 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "agesci-campania--timone",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 430,
+   "loc": 42649,
+   "tokens": 775078
+  },
+  "requires": [
+   "python 3.14",
+   "apt fonts-dejavu-core fonts-liberation",
+   "apt libharfbuzz-subset0 libpango-1.0-0",
+   "apt libpangoft2-1.0-0"
+  ],
+  "setup": [
+   "cp .env.dev.example .env.dev",
+   "pip install --user uv",
+   "python -m uv sync --frozen",
+   ".venv/bin/python manage.py migrate"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/pytest",
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "DJANGO_SECRET_KEY",
+   "TIMONE_CHIAVE_CIFRATURA",
+   "DJANGO_DEBUG",
+   "BASE_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/AGESCI-Campania/timone",
+  "commit": "113258f52c211e9e0cc817ba4ca84e2b25d5dcd5",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "81525f2183e706c9efbd2e3c61527974553fc1004d06db76c3662a1d1b2baf72"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Andrea Bruno",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com, cdn.jsdelivr.net"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Django administration platform that runs with PostgreSQL, and external services such as SSO and Google are only needed for some features.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.14-bookworm",
+  "packages": [
+   "libpango-1.0-0",
+   "libpangoft2-1.0-0",
+   "libharfbuzz-subset0",
+   "fonts-liberation",
+   "fonts-dejavu-core"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "DJANGO_SECRET_KEY",
+    "value": "test-insecure-secret-key"
+   },
+   {
+    "name": "TIMONE_CHIAVE_CIFRATURA",
+    "value": "test-insecure-encryption-key"
+   },
+   {
+    "name": "DJANGO_DEBUG",
+    "value": "true"
+   },
+   {
+    "name": "BASE_URL",
+    "value": "http://localhost:8000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.dev.example .env.dev",
+   "pip install --user uv",
+   "python -m uv sync --frozen",
+   ".venv/bin/python manage.py migrate"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/pytest",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Pagina iniziale – Timone",
+  "elements": 9
+ },
+ "page_text": "Timone\nPagina iniziale\nAccedi\nTimone\n\nLa piattaforma amministrativa di AGESCI Regione Campania.\n\nEntra con il tuo account SSO AGESCI Campania.\n\nAccedi\n\n© AGESCI Regione Campania\n\nPrivacy\ncampania.agesci.it",
+ "attempts": 1,
+ "usage": {
+  "input": 18062,
+  "output": 1512,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05124
+ }
+}

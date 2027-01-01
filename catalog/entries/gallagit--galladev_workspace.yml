@@ -1,0 +1,79 @@
+schema_version: 1
+id: gallagit--galladev_workspace
+name: GallaDev Workspace
+description: CRM for small sales teams to track leads, with a kanban board, calendar and company mailbox.
+category: crm
+keywords: [crm, leads, sales pipeline, prospects, accountants]
+stack: [typescript, nextjs, react, supabase, postgresql]
+app_type: web
+features:
+  - text: Lead records with statuses, notes and archiving
+    evidence: [src/components/leads/lead-drawer.tsx]
+  - text: Kanban board of leads
+    evidence: [src/components/kanban/kanban-board.tsx]
+  - text: Duplicate lead detection
+    evidence: [src/lib/leads/detect-duplicates.ts]
+  - text: Company mailbox with compose and reply
+    evidence: [src/components/correo/correo-workspace.tsx]
+  - text: Appointment calendar linked to leads
+    evidence: [src/lib/events/event-service.ts]
+  - text: AI analysis of lead pain points
+    evidence: [src/lib/ai/analyze-lead-pains.ts]
+  - text: AI assistant that looks up lead data
+    evidence: [src/lib/assistant/orchestrator.ts]
+  - text: Website intake of leads and booking requests
+    evidence: [src/lib/ingest/validate-ingest.ts, src/app/api/ingest/booking/route.ts]
+  - text: Admin, Seller and Viewer roles; audit log
+    evidence: [src/lib/api-auth.ts, src/lib/audit/log-audit.ts]
+not_included: [Deal amounts, CSV import or export, Password reset, Google Calendar sync]
+good_for: Small teams prospecting accounting and advisory firms in Spain
+not_for: Multi-company SaaS or sales tracked by deal value
+data_model: [leads, profiles, events, audit_log, email_threads]
+auth: [email-password, api-key]
+external_services: [Supabase, Resend (for email), Groq (for AI)]
+backing_services: []
+ui_languages: [es, en]
+size: {files: 582, loc: 78556, tokens: 1187516}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build
+run: npm run start
+test: null
+port: 3000
+open: /login
+env_required: [DEMO_MODE_ENABLED, DEMO_SESSION_SECRET, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: src/app, role: Pages and API routes}
+  - {path: src/components, role: Interface components grouped by module}
+  - {path: src/lib/email, role: 'Mailbox sending, receiving, threading and filtering'}
+  - {path: src/lib/events, role: Calendar and reminder logic}
+  - {path: src/lib/assistant, role: Read-only AI assistant}
+  - {path: src/lib/demo, role: Visitor demo with fictional data}
+  - {path: src/proxy.ts, role: 'Session gate, role check and CSP header'}
+  - {path: src/store/ui-store.ts, role: Client state for leads and filters}
+  - {path: supabase/migrations, role: Database tables and row-level security}
+  - {path: messages, role: Spanish and English interface texts}
+customize:
+  - {what: Interface texts and sidebar brand name, where: messages}
+  - {what: Logo, where: src/components/brand/brand-mark.tsx}
+  - {what: Colors and styles, where: src/app/globals.css}
+  - {what: 'Lead type, province and service definitions', where: src/lib/domain/lead.ts}
+  - {what: Mailbox addresses, where: src/lib/email/mailboxes.ts}
+  - {what: Sidebar menu, where: src/components/layout/app-sidebar.tsx}
+  - {what: Assistant instructions, where: src/lib/assistant/prompt.ts}
+  - {what: 'Service keys, set in a .env.local copy', where: ".env.example"}
+known_issues: [".env.example holds the author's Supabase URL and key", Some galladev.com mail addresses are hardcoded, Reviews screen needs an external site's API]
+source: https://github.com/GallaGit/GallaDev_workspace
+commit: "49b62f9ab0bf0d1c42e6455a08f4adb1146a2f08"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ec7e12b45cbbb89dec0d92a66a15e0134100bf0d0f519500f863edd2a8d487da}
+copyright: Copyright (c) 2026 GallaDev
+stars: 1
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

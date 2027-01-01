@@ -1,0 +1,113 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "jgilar--grantradar",
+  "backing_services": [],
+  "size": {
+   "files": 187,
+   "loc": 38067,
+   "tokens": 648248
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "cp src/grant_radar/config/ong_profile.example.yaml src/grant_radar/config/ong_profile.yaml",
+   "cp src/grant_radar/config/tracker.example.yaml src/grant_radar/config/tracker.yaml",
+   "cp src/grant_radar/config/sources.example.yaml src/grant_radar/config/sources.yaml",
+   "pip install uv",
+   "python -m uv sync --extra dev",
+   ".venv/bin/grant-radar init-db"
+  ],
+  "build": null,
+  "run": ".venv/bin/grant-radar serve --port 8000",
+  "test": ".venv/bin/pytest tests/ -q",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/jgilar/GrantRadar",
+  "commit": "8d4092ca400b7a7ae436fa326f55238b9c72c9dc",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d58f6f03e4dd07f22ba06c7cb12349e4b540a3e196cda6043aa6bd4119724cf1"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Juan Gil Aragonés",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from unpkg.com",
+  "Packages with a critical vulnerability: PyPI/anyio GHSA-82r6-8w77-94w6, PyPI/certifi GHSA-6q48-6c7w-9gw2"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete grant-discovery system with a web panel that starts on SQLite; only crawling, LLM and email features need internet or API keys.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "cp src/grant_radar/config/ong_profile.example.yaml src/grant_radar/config/ong_profile.yaml",
+   "cp src/grant_radar/config/tracker.example.yaml src/grant_radar/config/tracker.yaml",
+   "cp src/grant_radar/config/sources.example.yaml src/grant_radar/config/sources.yaml",
+   "pip install uv",
+   "python -m uv sync --extra dev",
+   ".venv/bin/grant-radar init-db"
+  ],
+  "build": null,
+  "run": ".venv/bin/grant-radar serve --port 8000",
+  "test": ".venv/bin/pytest tests/ -q",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "unpkg.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Convocatorias — GrantRadar",
+  "elements": 9
+ },
+ "page_text": "GrantRadar Convocatorias · Health\nConvocatorias detectadas\n\n0 pendiente(s) de triaje · 0 en preparación · 0 presentadas · 0 descartadas · 0 vencidas\n\nPendientes\nPendientes sin filtrar\nEn preparación\nDescartadas\nVencidas\nTodas\n🔄 Buscar nuevas convocatorias\n\nSin convocatorias en este filtro. La búsqueda corre automáticamente cada noche; vuelve a comprobarlo mañana o pulsa «Buscar nuevas convocatorias».",
+ "attempts": 1,
+ "usage": {
+  "input": 18933,
+  "output": 1304,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05091
+ }
+}

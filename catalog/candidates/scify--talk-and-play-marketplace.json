@@ -1,0 +1,170 @@
+{
+ "category": "file-sharing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "scify--talk-and-play-marketplace",
+  "backing_services": [
+   "mysql",
+   "smtp"
+  ],
+  "size": {
+   "files": 280,
+   "loc": 16043,
+   "tokens": 264360
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 24"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install",
+   "php artisan key:generate",
+   "php artisan storage:link",
+   "php artisan migrate --seed --force",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "APP_URL",
+   "DB_CONNECTION",
+   "DB_HOST",
+   "DB_PORT",
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "MAIL_HOST",
+   "MAIL_PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/scify/Talk-And-Play-Marketplace",
+  "commit": "3f8e3d345d3ac0be44ad4ac1a826e1c199a3cf80",
+  "main_language": "php",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENCE.md",
+    "sha256": "475540ba1b8a865276557ee7c013fc578b65ebab8a13c4c7a26cfb454578cfbc"
+   }
+  ],
+  "copyright": null,
+  "stars": 2,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Laravel marketplace web application that runs with a local MySQL server; mail and Sentry are local or optional.",
+  "category": "file-sharing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "pdo_mysql",
+   "zip",
+   "gd",
+   "intl",
+   "bcmath"
+  ],
+  "node": "24",
+  "services": [
+   "mysql",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "APP_URL",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "DB_CONNECTION",
+    "value": "mysql"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "3306"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "MAIL_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "MAIL_PORT",
+    "value": "1025"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "composer install",
+   "php artisan key:generate",
+   "php artisan storage:link",
+   "php artisan migrate --seed --force",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "composer test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Laravel",
+  "elements": 46
+ },
+ "page_text": "Talk & Play app \nHow it works\nCommunication Cards\nGame Cards\nSign in/Register\nTalk & Play marketplace\n\nTalk & Play marketplace was created to aid specialists and family members help patients with brain paralysis. From here, you can manage Communication Cards and Game Cards that exist at the Talk & Play app.\n\nLearn more about Talk & Play app\n\nTalk & Play app\n\nTalk & Play marketplace was created to aid patients with brain paralysis who can not easily communicate, doctors and their carers, so that they can communicate their feelings and basic needs such as the desire to eat a certain food. They are also given the ability to enjoy their time with 3 game categories that are offered (Response-Time, Time Sequence, Find the similar).\n\nDownload for Windows\n\nDownload for Linux\n\n\nSee the Card categories.\n\nCommunication Cards\n\nHelp the person you are taking take of better communicate their needs!\nAdd new cards and organize them however you want in order to allow them to express themselves more acc",
+ "attempts": 1,
+ "usage": {
+  "input": 22179,
+  "output": 1770,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06206
+ }
+}

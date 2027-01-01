@@ -1,0 +1,70 @@
+schema_version: 1
+id: corpopay--corpopay-api
+name: CorpoPay API
+description: Payment API for many merchants, with payment links, subscriptions, installments and payouts.
+category: accounting
+keywords: [payments, payment gateway, checkout, billing, payouts]
+stack: [typescript, nodejs, express, postgresql, prisma]
+app_type: api
+features:
+  - text: Payment links and payment intents with capture and cancel
+    evidence: [src/routes/paymentIntents.ts]
+  - text: Refunds and signature-checked webhooks
+    evidence: [src/routes/refunds.ts, src/routes/webhooks.ts]
+  - text: Subscriptions and installment plans
+    evidence: [src/routes/subscriptions.ts, src/routes/installmentPlans.ts]
+  - text: Wallets and marketplace splits
+    evidence: [src/routes/wallets.ts, src/routes/splits.ts]
+  - text: Team roles and API keys
+    evidence: [src/routes/users.ts, src/routes/apiKeys.ts]
+not_included: [Dashboard or checkout web app, Working password reset, PayPal or Adyen payments, Email delivery service]
+good_for: A backend for a multi-merchant payment platform
+not_for: Anyone needing ready-made screens
+data_model: [Tenant, User, PaymentLink, PaymentIntent, Subscription, LedgerEntry, Payout]
+auth: [email-password, api-key]
+external_services: [Stripe or VPS/Payzone, Inngest]
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 285, loc: 38596, tokens: 532029}
+requires: [node 24]
+setup: [npm ci, npx prisma generate, npx prisma migrate deploy, 'npm run db:seed']
+build: null
+run: npm start
+test: npm test
+port: 4000
+open: /health
+env_required: [DATABASE_URL, DIRECT_URL, JWT_SECRET, JWT_EXPIRES_IN, ENCRYPTION_KEY, DEMO_MODE, INNGEST_EVENT_KEY, INNGEST_SIGNING_KEY, API_BASE_URL, WEB_BASE_URL]
+config_files: []
+structure:
+  - {path: src/app.ts, role: Express app and route mounting}
+  - {path: src/routes, role: HTTP endpoints}
+  - {path: src/adapters, role: Payment provider adapters}
+  - {path: src/lib, role: 'Money, ledger, settlement and other business logic'}
+  - {path: src/jobs, role: Inngest background jobs}
+  - {path: src/middleware/auth.ts, role: 'Token and API key checks, user roles'}
+  - {path: prisma/schema.prisma, role: Database schema}
+  - {path: src/openapi.ts, role: OpenAPI definitions}
+  - {path: contract, role: Shared API types package}
+  - {path: tests, role: 'Integration, database and end-to-end tests'}
+customize:
+  - {what: Add or change a payment provider, where: src/adapters}
+  - {what: Database models, where: prisma/schema.prisma}
+  - {what: 'Secrets and public URLs, set in a copy of this file', where: ".env.example"}
+  - {what: Settlement presets, where: src/lib/settlement-presets.ts}
+  - {what: Feature toggles and presets per merchant, where: src/lib/finance-config.ts}
+  - {what: Request rate limits, where: src/config/rate-limit.ts}
+  - {what: Allowed web origins, where: src/config/cors.ts}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Password reset endpoints report success but do nothing, 'DEMO_MODE=true, absent from .env.example, fakes payment providers', 'Login looks up email only, but emails can repeat across tenants', "2 packages have critical vulnerabilities"]
+source: https://github.com/CorpoPay/corpopay-api
+commit: cc9592cad772c7996008ffcaaff4f5cc985fba49
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5f4ff7f96ed5a4228fb2031af234c35d6567d4a188fc23f350fb9622107e5b51"}
+copyright: Copyright (c) 2026 CorpoPay
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,112 @@
+{
+ "category": "travel-planning",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "zhaozilong6666--shotplan",
+  "backing_services": [],
+  "size": {
+   "files": 314,
+   "loc": 57274,
+   "tokens": 930817
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[api,dev]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/python demo_app.py",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "PORT",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/zhaozilong6666/shotplan",
+  "commit": "c14d30961f18b9cedf3b22c532fd86c747dc0830",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "2f9790acc68b644389c4aca70b5e98eb1fbfdde7ecfbe896cbf0e5a1341af1bc"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 shotplan contributors",
+  "stars": 0,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete photoshoot planning app with a web UI and CLI, and its default mock provider needs no account or network.",
+  "category": "travel-planning",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PORT",
+    "value": "8000"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[api,dev]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/python demo_app.py",
+  "test": ".venv/bin/python -m pytest",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "shotplan · 可评测的旅拍方案 Agent",
+  "elements": 19
+ },
+ "page_text": "shotplan\n\n把模糊的拍摄需求，变成可执行、可核对的方案\n\nprovider: mock\n待运行\n需求输入\n\n先说人话，系统把推断摊开给你核对；也可以直接填下面的表单。\n\n一句话描述 \n理解这句话\n城市\n北京\n成都\n杭州\n开封\n洛阳\n南京\n苏州\n西安\n西安 · 8 个地点 · 1 个室内备选 · 资料核验至 2026-11-13\n拍摄日期\n可用时长（小时）\n预算（元）\n妆造风格\n唐制（唐）\n宋制（宋）\n明制（明）\n魏晋风（魏晋）\n民国旗装（民国）\n随行人数\n运行模式\n规则 Agent（good）\n对照基线（naive）\n使用服务端配置\n偏好（逗号分隔）\n排除地点 id（逗号分隔）\n生成方案\n\n知识库目录：8 座城市 · 67 个地点 · 5 种风格 · 版本 070123f52fd9\n\n快捷场景\n标准需求\n只有 3 小时\n预算 800 元\n排除热门景点\n\n切换「对照基线」可以直观看评测体系如何抓出不可执行的方案。\n\n方案时间轴\n方案对比\n校验报告\n运行追踪\n运行统计\n原始 JSON\n\n还没有运行记录\n\n填写左侧需求，点击「生成方案」\n核心引擎零依赖 · 硬约束校验不经过模型 · 每次运行完整留痕\n查看规则表",
+ "attempts": 2,
+ "usage": {
+  "input": 56996,
+  "output": 1936,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13336
+ }
+}

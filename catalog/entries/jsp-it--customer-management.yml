@@ -1,0 +1,78 @@
+schema_version: 1
+id: jsp-it--customer-management
+name: Customer Management
+description: Self-hosted register of customers, contacts and their history for small businesses.
+category: crm
+keywords: [crm, customers, contacts, clients, address book, client register, small business]
+stack: [php, laravel, sqlite, postgresql]
+app_type: web
+features:
+  - text: Organisations and people as customers, with categories, tags and archiving
+    evidence: [app/Http/Controllers/CustomerController.php]
+  - text: Contacts and a log of notes, calls, emails, meetings and visits
+    evidence: [routes/web.php]
+  - text: Customer search and CSV export
+    evidence: [app/Http/Controllers/CustomerController.php]
+  - text: CSV import with column mapping and preview
+    evidence: [app/Http/Controllers/ImportController.php]
+  - text: Duplicate detection and confirmed merging
+    evidence: [app/Http/Controllers/DuplicateController.php]
+  - text: Viewer, editor and administrator roles
+    evidence: [app/Enums/UserRole.php]
+  - text: Audit log and permanent deletion of customers
+    evidence: [app/Customers/Deletion.php, routes/web.php]
+  - text: Optional OpenID Connect single sign-on
+    evidence: [app/Oidc/OidcClient.php]
+  - text: Token-protected API for companion apps
+    evidence: [routes/api.php]
+not_included: [Sales pipeline or deals, Tasks or follow-up reminders, Sending email, Quotes or invoicing, Custom fields, File attachments, Password reset by email]
+good_for: Small firms keeping a customer register in Finnish or English.
+not_for: Sales lead tracking, or hiding some customers from some users.
+data_model: [Customer, Contact, Activity, Category, Tag, CustomerReference, AuditEvent, User]
+auth: [email-password, sso]
+external_services: []
+backing_services: []
+ui_languages: [en, fi]
+size: {files: 240, loc: 17075, tokens: 328098}
+requires: [php 8.4, composer, php extensions intl, node 24]
+setup: [composer install, npm ci, cp .env.example .env, 'php artisan key:generate', touch database/database.sqlite, php artisan migrate --seed --force]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: vendor/bin/phpunit
+port: 8000
+open: /login
+env_required: []
+config_files: []
+structure:
+  - {path: routes/web.php, role: Web pages and their permissions}
+  - {path: routes/api.php, role: API for companion suite apps}
+  - {path: app/Http/Controllers, role: Request handling}
+  - {path: app/Customers, role: 'Saving, duplicates, merging and deletion'}
+  - {path: app/Import, role: CSV and export file import}
+  - {path: app/Oidc, role: Single sign-on}
+  - {path: app/Models, role: Database models}
+  - {path: resources/views, role: Blade page templates}
+  - {path: database/migrations, role: Database schema}
+customize:
+  - {what: 'Interface texts and app name, per language', where: lang}
+  - {what: Logo, where: resources/views/components/logo.blade.php}
+  - {what: Colors and styles, where: resources/css/app.css}
+  - {what: Page layout and navigation, where: resources/views/components/app-layout.blade.php}
+  - {what: 'Language, time zone and database (copy to .env)', where: ".env.example"}
+  - {what: Customer field validation rules, where: app/Http/Requests/CustomerRequest.php}
+  - {what: Recognised CSV import headings, where: app/Import/CsvFile.php}
+  - {what: User roles, where: app/Enums/UserRole.php}
+known_issues: [Sample data accounts use the password demo-password]
+source: https://github.com/JSP-IT/customer-management
+commit: "213422b34aef460b86e65f6aace4866254f2f2c5"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c7688ddbc432d4d0e5715a4c88261b26b16c5e354ab31347ced1baafc0eb0de4}
+copyright: Copyright (c) 2026 JSP-IT
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

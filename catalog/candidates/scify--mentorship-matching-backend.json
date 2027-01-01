@@ -1,0 +1,131 @@
+{
+ "category": "crm",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "scify--mentorship-matching-backend",
+  "backing_services": [
+   "mariadb",
+   "smtp"
+  ],
+  "size": {
+   "files": 465,
+   "loc": 68313,
+   "tokens": 892958
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 24"
+  ],
+  "setup": [
+   "composer install",
+   "php artisan key:generate",
+   "npm ci",
+   "php artisan migrate --seed --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": null,
+  "port": 8000,
+  "open": "/login",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "purpose": "Local environment settings pointing at the MariaDB and mail services."
+   }
+  ],
+  "source": "https://github.com/scify/Mentorship-matching-backend",
+  "commit": "4beaffe73afda5186502a509d31d647ac7ec217f",
+  "main_language": "php",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENCE.md",
+    "sha256": "d6b720257109e0e846d5f673cf60e7ad0cac6c4660eb2d117c50ec079612cbfb"
+   }
+  ],
+  "copyright": null,
+  "stars": 8,
+  "last_upstream_commit": "2026-12-21",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "resources/assets/pleasure-admin-panel/ionicons/css/ionicons.css is under CC-BY-4.0",
+  "resources/assets/pleasure-admin-panel/css/admin1.css is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel backoffice for mentorship matching that needs only MariaDB and optional mail, with Sentry optional.",
+  "category": "crm",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "pdo_mysql",
+   "zip",
+   "bcmath",
+   "intl",
+   "gd"
+  ],
+  "node": "24",
+  "services": [
+   "mariadb",
+   "smtp"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "content": "APP_ENV=local\nAPP_KEY=\nAPP_DEBUG=true\nLOG_LEVEL=debug\nAPP_URL=http://localhost:8000\nSESSION_DOMAIN=\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=app\nDB_USERNAME=app\nDB_PASSWORD=app\n\nBROADCAST_DRIVER=log\nCACHE_DRIVER=file\nSESSION_DRIVER=file\nQUEUE_CONNECTION=sync\nQUEUE_SCHEDULED_WORKER=false\n\nMAIL_MAILER=smtp\nMAIL_HOST=127.0.0.1\nMAIL_PORT=1025\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=noreply@example.com\nMAIL_FROM_NAME=Jobpairs\n\nSENTRY_LARAVEL_DSN=\n",
+    "purpose": "Local environment settings pointing at the MariaDB and mail services."
+   }
+  ],
+  "setup": [
+   "composer install",
+   "php artisan key:generate",
+   "npm ci",
+   "php artisan migrate --seed --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login",
+  "title": "Job Pairs",
+  "elements": 14
+ },
+ "page_text": "Login to BackOffice\nRemember Me\nLogin\nForgot your password\nRequest\nTimeline\nViews\n4\nGET /login\n11.18ms\n1MB\n13.x",
+ "attempts": 1,
+ "usage": {
+  "input": 24365,
+  "output": 1904,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06777
+ }
+}

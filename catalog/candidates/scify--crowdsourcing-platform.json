@@ -1,0 +1,137 @@
+{
+ "category": "forms-surveys",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "scify--crowdsourcing-platform",
+  "backing_services": [
+   "mysql",
+   "redis"
+  ],
+  "size": {
+   "files": 1058,
+   "loc": 61058,
+   "tokens": 1178246
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 26",
+   "apt unzip"
+  ],
+  "setup": [
+   "composer install",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "composer test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "purpose": "Local configuration based on .env.example, pointing to the local MySQL, Redis and mail servers."
+   }
+  ],
+  "source": "https://github.com/scify/Crowdsourcing-Platform",
+  "commit": "bb0cbc0663bbc0208a164d6bed3baf211bcb54ed",
+  "main_language": "php",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENCE.md",
+    "sha256": "475540ba1b8a865276557ee7c013fc578b65ebab8a13c4c7a26cfb454578cfbc"
+   }
+  ],
+  "copyright": null,
+  "stars": 24,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Runs scripts during installation: package.json: prepare: if [ -d .git ]; then husky && chmod +x .husky/*; fi"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Laravel web platform for crowdsourcing projects that runs with MySQL and Redis; external services such as Google Translate and Mailchimp are only needed for some features.",
+  "category": "forms-surveys",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [
+   "unzip"
+  ],
+  "php_extensions": [
+   "pdo_mysql",
+   "zip",
+   "gd",
+   "intl",
+   "bcmath",
+   "exif"
+  ],
+  "node": "26",
+  "services": [
+   "mysql",
+   "redis"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "purpose": "Local configuration based on .env.example, pointing to the local MySQL, Redis and mail servers.",
+    "content": "APP_NAME=\"Crowdsourcing Platform\"\nAPP_ENV=local\nAPP_KEY=\nAPP_DEBUG=true\nDEBUGBAR_ENABLED=false\nAPP_URL=http://localhost:8000\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=app\nDB_USERNAME=app\nDB_PASSWORD=app\n\nBROADCAST_DRIVER=redis\nCACHE_DRIVER=file\nQUEUE_CONNECTION=redis\nSESSION_DRIVER=file\nSESSION_LIFETIME=120\n\nREDIS_CLIENT=predis\nREDIS_HOST=127.0.0.1\nREDIS_PASSWORD=null\nREDIS_PORT=6379\nREDIS_PREFIX=crowdsourcing_\n\nMAIL_FROM_ADDRESS=example@example.com\nMAIL_FROM_NAME=Crowdsourcing_Platform\nMAIL_MAILER=smtp\nMAIL_HOST=127.0.0.1\nMAIL_PORT=1025\nMAIL_ENCRYPTION=null\n\nDEFAULT_ADMIN_USER_PASSWORD_FOR_SEED=12345678\nGOOGLE_TAG_MANAGER_ID=\nGA_ID=\nVITE_APP_URL=\"${APP_URL}\"\n\nINSTALLATION_RESOURCES_DIR=together\nINSTALLATION_COMPANY_NAME=\"Test Company\"\nINSTALLATION_COMPANY_ADDRESS=\"Test Address\"\nINSTALLATION_COMPANY_PHONE=\"+123\"\nINSTALLATION_COMPANY_EMAIL=\"info@example.com\"\n"
+   }
+  ],
+  "setup": [
+   "composer install",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "composer test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/en",
+  "title": "Crowdsourcing Platform",
+  "elements": 39
+ },
+ "page_text": "ABOUT US\nFEATURES\nCAMPAIGNS\nLOGIN\nREGISTER\nEN \nLet's make a difference, together!\nTaking decisions with the citizens, and not for them\nShare your ideas\nWho we are\n\nSciFY is a not-for-profit organization, that develops cutting-edge information technology systems and freely offers them to all, including the design, the implementation details, and the support needed, in order to solve real-life problems.\nWe use our expertise in artificial intelligence and other technologies, and a strong network of collaborators (universities, research institutes, NGOs and companies) to collaboratively produce new solutions.\nEstablished in 2012, SciFY has now reached a personnel of 20, and many natinal and international distinctions, including two from IRCAI/UNESCO.\n\n\nCrowdsourcing\n\nCrowdsourcing is a way of solving problems and producing new ideas by connecting online with people that you otherwise wouldn’t reach — giving citizens the opportunity to learn from others, collaborate, propose solutions, vote",
+ "attempts": 1,
+ "usage": {
+  "input": 27982,
+  "output": 2473,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08069
+ }
+}

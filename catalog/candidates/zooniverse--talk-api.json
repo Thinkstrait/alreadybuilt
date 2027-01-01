@@ -1,0 +1,129 @@
+{
+ "category": "forum",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "zooniverse--talk-api",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 550,
+   "loc": 16926,
+   "tokens": 220125
+  },
+  "requires": [
+   "ruby 3.3",
+   "apt libpq-dev libyaml-dev"
+  ],
+  "setup": [
+   "bundle install",
+   "bundle exec rake db:schema:load",
+   "RAILS_ENV=test bundle exec rake panoptes:db:create_tables",
+   "RAILS_ENV=test bundle exec rake panoptes:db:setup"
+  ],
+  "build": null,
+  "run": "bundle exec rails server -b 0.0.0.0 -p 3000",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "PANOPTES_DATABASE_URL",
+   "REDIS_URL",
+   "DISABLE_SPRING"
+  ],
+  "config_files": [],
+  "source": "https://github.com/zooniverse/talk-api",
+  "commit": "8a66a64512544efe70bb2072e14637816f97f3ca",
+  "main_language": "ruby",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3a567cb9750e81c13055330918138dd0a964bdf92e2dc17ab6855934abdd158e"
+   }
+  ],
+  "copyright": null,
+  "stars": 5,
+  "last_upstream_commit": "2026-11-19",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 2,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: RubyGems/activestorage GHSA-f3w6-w445-fwh9, RubyGems/websocket-driver GHSA-pf93-24xc-xgxc"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Rails JSON API backend for Talk discussions that starts with only PostgreSQL and Redis; Panoptes and AWS are needed only for some features.",
+  "category": "forum",
+  "app_type": "api",
+  "verify": "api",
+  "image": "ruby:3.3-bookworm",
+  "packages": [
+   "libpq-dev",
+   "libyaml-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "PANOPTES_DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://localhost:6379/0"
+   },
+   {
+    "name": "DISABLE_SPRING",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle install",
+   "bundle exec rake db:schema:load",
+   "RAILS_ENV=test bundle exec rake panoptes:db:create_tables",
+   "RAILS_ENV=test bundle exec rake panoptes:db:setup"
+  ],
+  "build": null,
+  "run": "bundle exec rails server -b 0.0.0.0 -p 3000",
+  "test": "RAILS_ENV=test bundle exec rspec",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 302,
+  "type": "text/html; charset=utf-8"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 39274,
+  "output": 5282,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13137
+ }
+}

@@ -1,0 +1,74 @@
+schema_version: 1
+id: eiselxxx--orbit-ent
+name: ENTcord
+description: 'Study app for Kazakhstan''s ENT university entrance exam: notes, quizzes, tests and flashcards.'
+category: learning-lms
+keywords: [exam prep, ent, students, quiz, flashcards, kazakhstan]
+stack: [typescript, react, django, python, postgresql]
+app_type: web
+features:
+  - text: Lesson notes with students' highlights and remarks
+    evidence: [apps/web/src/StudyNotes.tsx]
+  - text: Timed quizzes with answer streaks and points
+    evidence: [apps/api/learning/arcade.py]
+  - text: Spaced-repetition flashcards and own decks
+    evidence: [apps/api/learning/views.py, apps/api/learning/own.py]
+  - text: Goal score planner split by subject
+    evidence: [apps/web/src/EntPlanner.tsx]
+  - text: Search in notes that tolerates misprints
+    evidence: [apps/api/learning/search.py]
+  - text: Chat channels and direct messages
+    evidence: [apps/api/learning/chat.py]
+  - text: Math tasks with step-by-step solutions
+    evidence: [apps/api/learning/math_tasks.py]
+  - text: Editors save, approve and publish drafts of topics, flashcards and questions
+    evidence: [apps/api/learning/publication.py]
+not_included: [Online payments, Kazakh or English interface, Email sending]
+good_for: Russian-language ENT preparation by a team that has its own course materials
+not_for: Schools that need classes, homework and gradebooks
+data_model: [Subject, Topic, Question, Flashcard, Attempt, Deck, ChatMessage]
+auth: [other, email-password]
+external_services: []
+backing_services: []
+ui_languages: [ru]
+size: {files: 297, loc: 43632, tokens: 757502}
+requires: [python 3.12, node 24, apt libleptonica-dev libtesseract-dev, apt pkg-config]
+setup: [npm ci, python -m venv apps/api/.venv, apps/api/.venv/bin/python -m pip install -r apps/api/requirements.txt]
+build: npm run build
+run: apps/api/.venv/bin/python run_demo.py
+test: npm test
+port: 8024
+open: /
+env_required: [PIP_USER]
+config_files:
+  - {path: run_demo.py, purpose: 'Runs the project''s demo on the fixed port 8024, because the demo otherwise picks a random port.'}
+structure:
+  - {path: apps/api/learning, role: 'Django app: data models, API and study logic'}
+  - {path: apps/api/learning/models.py, role: Database models}
+  - {path: apps/api/learning/urls.py, role: API routes}
+  - {path: apps/api/ent, role: 'Django settings, root URLs and public host rules'}
+  - {path: apps/web/src, role: React client}
+  - {path: apps/api/learning/management/commands, role: Course import and access commands}
+  - {path: tools, role: 'Demo, local launcher, deploy and recovery scripts'}
+customize:
+  - {what: 'PWA manifest: app name, description, colors, icon paths', where: apps/web/vite.config.ts}
+  - {what: Russian UI strings and brand value (some are elsewhere), where: apps/web/src/ru.ts}
+  - {what: Global interface styles, where: apps/web/src/style.css}
+  - {what: 'DATABASES, ALLOWED_HOSTS, LANGUAGE_CODE, TIME_ZONE', where: apps/api/ent/settings.py}
+  - {what: Timed quiz rules and scoring, where: apps/api/learning/arcade.py}
+  - {what: Rules for visitors on the public address, where: apps/api/ent/public.py}
+known_issues: ['Full course notes, question banks and textbooks are not in the repository', 'ENTcord brand, logos and artwork are not MIT-licensed', apps/api/learning/test_history_course.py is CC-BY-4.0]
+source: https://github.com/EISELXxX/orbit-ent
+commit: "24ffbc981cbd9e8bcfe4c6136e5946ee8456b84d"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f2fdd9f603c05c742fec67401fe8c549063aca8bcbad2e40f295993735a36db1}
+  - {path: NOTICE.md, sha256: ee91524788d2a285e6c0d4848b39b986aaf9a3e5ee6d8dcea57215f31ba6e9cb}
+copyright: Copyright (c) 2026 EISELXxX
+stars: 1
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

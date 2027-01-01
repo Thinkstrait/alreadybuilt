@@ -1,0 +1,78 @@
+schema_version: 1
+id: giuliopong--mednagement
+name: MedNagement
+description: Offline, encrypted patient records, documents and agenda for dental practices.
+category: document-management
+keywords: [dentist, dental, patient records, clinic, x-rays, appointments]
+stack: [rust, typescript, react, tauri]
+app_type: desktop
+features:
+  - text: Patient records with search, filters and medical history
+    evidence: [src-tauri/src/db/patients.rs]
+  - text: FDI tooth chart, including baby teeth
+    evidence: [src/components/Odontogram.tsx]
+  - text: Clinical diary of visits with recall dates
+    evidence: [src/components/ClinicalDiary.tsx]
+  - text: Day and week appointment agenda
+    evidence: [src/screens/AgendaScreen.tsx]
+  - text: Encrypted documents; viewer handles TIFF and DICOM
+    evidence: [src-tauri/src/crypto/file_enc.rs, src-tauri/src/preview.rs]
+  - text: A phone paired by QR code can send photos and notes to the computer
+    evidence: [src-tauri/src/phone/app.js, src-tauri/src/phone/mod.rs]
+  - text: Prefilled consent and privacy forms to print
+    evidence: [src/printTemplates.ts]
+  - text: Backup of the encrypted archive and restore from it
+    evidence: [src-tauri/src/backup.rs, src-tauri/src/commands/restore.rs]
+  - text: Tamper-evident access log with CSV export
+    evidence: [src-tauri/src/db/audit.rs]
+not_included: [Billing and invoicing, Cloud sync, Multiple user accounts, Messages or reminders to patients]
+good_for: A dental office keeping patient files encrypted on one computer.
+not_for: Clinics needing billing, several users or shared web access.
+data_model: [patients, documents, patient_notes, appointments]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [it]
+size: {files: 312, loc: 52256, tokens: 877814}
+requires: [rust 1.100.0, node 24, apt build-essential, apt libayatana-appindicator3-dev, apt libgtk-3-dev librsvg2-dev libssl-dev, apt libwebkit2gtk-4.1-dev libxdo-dev, apt make perl pkg-config]
+setup: [npm ci, cargo fetch --locked --manifest-path src-tauri/Cargo.toml]
+build: npm run tauri build -- --debug --no-bundle
+run: src-tauri/target/debug/mednagement
+test: npm test
+port: null
+open: null
+env_required: [CI, WEBKIT_DISABLE_DMABUF_RENDERER]
+config_files: []
+structure:
+  - {path: src/screens, role: Main React screens}
+  - {path: src/components, role: 'Dialogs, tooth chart, diary, viewer, printing'}
+  - {path: src/api/commandMap.ts, role: Contract of commands between interface and Rust}
+  - {path: src/api/mock.ts, role: Simulated backend for tests and browser demo}
+  - {path: src-tauri/src/commands, role: Tauri commands called by the interface}
+  - {path: src-tauri/src/db, role: 'SQLCipher schema, migrations and queries'}
+  - {path: src-tauri/src/crypto, role: 'Keys, password, recovery and file encryption'}
+  - {path: src-tauri/src/phone, role: Local HTTP server and page for the phone link}
+  - {path: site, role: Static presentation website}
+customize:
+  - {what: 'App name, identifier, updater address and key', where: src-tauri/tauri.conf.json}
+  - {what: Consent and privacy form texts (Italian defaults), where: src/printTemplates.ts}
+  - {what: Colors and visual style, where: src/styles.css}
+  - {what: Names of the top bar sections (SECTIONS list), where: src/App.tsx}
+  - {what: 'Database schema, by adding a new migration', where: src-tauri/src/db/schema.rs}
+  - {what: Page shown on the linked phone, where: src-tauri/src/phone/page.html}
+  - {what: Problem report email, where: src-tauri/src/commands/support.rs}
+known_issues: [Lock on Win+L and nightly backup task are Windows-only, 'Fiscal code, birthplaces and forms are specific to Italy']
+source: https://github.com/giulioPong/MedNagement
+commit: af762c677083dc508e18456b747b361b0bf9fee7
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+  - {path: NOTICE, sha256: "590cf1ef517de8c7e0617ec2bc5ea95d069144c5506dae9be915d377585ea90d"}
+copyright: Copyright 2026 giulioPongetti
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,109 @@
+{
+ "category": "social-network",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "frangkli--jesterday",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 504,
+   "loc": 49884,
+   "tokens": 744011
+  },
+  "requires": [
+   "node 26.15.1"
+  ],
+  "setup": [
+   "npx --yes pnpm@12.30.1 install --frozen-lockfile",
+   "node --env-file=.env.development scripts/seed.ts"
+  ],
+  "build": null,
+  "run": "npx vp dev --host 127.0.0.1",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/frangkli/jesterday",
+  "commit": "1aeafb8b18d2af9027a14116ac8c8b4d27855a07",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "142050d7c2a2bd63ddf08ffb4821e6e2c65e361cc5b5fd46d57ac84192ab98a2"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Frank Li",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete social site that runs locally on Postgres with sample people to sign in as, so no Clerk account or other key is needed.",
+  "category": "social-network",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:26.15.1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@12.30.1 install --frozen-lockfile",
+   "node --env-file=.env.development scripts/seed.ts"
+  ],
+  "build": null,
+  "run": "npx vp dev --host 127.0.0.1",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "jesterday",
+  "elements": 11
+ },
+ "page_text": "Join or sign in\nWrite something today. People read it in a month.\nWritten\nRead\nToday\n\nYou can pick another day, from a week to 18 months away.\n\nToday\nJan 5\nJan 8\nJan 12\nJan 16\nJan 20\nJan 24\nJan 28\nFeb 1\nWritten\nDec 1\njust found out thanksgiving is at my place this year. i own four forks \nMarta Ruiz\nRead\nDec 1\nDec 5\nDec 8\nDec 12\nDec 16\nDec 20\nDec 24\nDec 28\nToday\nWritten\nJun 30\nStarting Middlemarch today. If I haven’t finished it by the time this goes up, somebody take it off me. \nKofi Mensah\nRead\nJun 30\nJul 23\nAug 15\nSep 7\nSep 30\nOct 23\nNov 15\nDec 8\nToday\nWritten\nNov 30\npins in my sleeve, chalk on my face, and i greeted the pastor like that \nChiamaka Obi\nRead\nNov 30\nDec 4\nDec 8\nDec 12\nDec 16\nDec 20\nDec 23\nDec 27\nDec 31\n\nHow it works\nLook around\n\njesterday",
+ "attempts": 1,
+ "usage": {
+  "input": 17475,
+  "output": 1610,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05105
+ }
+}

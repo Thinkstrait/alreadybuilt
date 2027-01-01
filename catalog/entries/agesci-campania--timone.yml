@@ -1,0 +1,76 @@
+schema_version: 1
+id: agesci-campania--timone
+name: Timone
+description: 'Back office for a scout region: expense claims, event budgets, member registry, mailing lists.'
+category: expense-tracking
+keywords: [expenses, reimbursement, mileage, event budget, scouts, nonprofit, association]
+stack: [python, django, postgresql]
+app_type: web
+features:
+  - text: Expense claims with mileage and receipts
+    evidence: [timone/note_spese/compilazione.py]
+  - text: Claim checks, one or two approvals, payment
+    evidence: [timone/note_spese/transizioni.py]
+  - text: Claims without an account via emailed link
+    evidence: [timone/note_spese/link.py]
+  - text: Cash advances netted against claims
+    evidence: [timone/note_spese/anticipi.py]
+  - text: Event budgets and final accounts with PDF
+    evidence: [timone/bilanci/documenti.py]
+  - text: Cost centre tree with yearly budgets
+    evidence: [timone/centri/services.py]
+  - text: Member import from CSV with duplicate review
+    evidence: [timone/anagrafica/importazione.py]
+  - text: Google Groups lists synced from members
+    evidence: [timone/gruppi_google/aggiornamento.py]
+  - text: OneSignal subscriber sync and segments
+    evidence: [timone/newsletter/sincronizzazione.py]
+not_included: [Online payments, Public API]
+good_for: AGESCI Campania, or similar AGESCI regional offices after changes
+not_for: Non-Italian users or general bookkeeping
+data_model: [User, Capo, SocioGiovane, Pubblico, Evento, Bilancio, NotaSpese, Anticipo, CentroDiCosto, MailingList, AppOneSignal]
+auth: [sso, email-password, other]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [it]
+size: {files: 430, loc: 42649, tokens: 775078}
+requires: [python 3.14, apt fonts-dejavu-core fonts-liberation, apt libharfbuzz-subset0 libpango-1.0-0, apt libpangoft2-1.0-0]
+setup: [cp .env.dev.example .env.dev, pip install --user uv, python -m uv sync --frozen, ".venv/bin/python manage.py migrate"]
+build: null
+run: ".venv/bin/python manage.py runserver 0.0.0.0:8000"
+test: ".venv/bin/pytest"
+port: 8000
+open: /
+env_required: [DATABASE_URL, DJANGO_SECRET_KEY, TIMONE_CHIAVE_CIFRATURA, DJANGO_DEBUG, BASE_URL]
+config_files: []
+structure:
+  - {path: config/settings/base.py, role: 'Django settings, installed modules, login'}
+  - {path: timone/note_spese, role: Expense claims and cash advances}
+  - {path: timone/bilanci, role: Event budgets and their PDFs}
+  - {path: timone/anagrafica, role: 'Members, imports, regional positions'}
+  - {path: timone/accounts, role: 'Users, roles, delegations, sign-in'}
+  - {path: timone/core, role: 'Email, settings, menu, data retention, updates'}
+  - {path: templates, role: 'HTML pages, email and PDF layouts'}
+  - {path: docker-compose.yml, role: 'Production services: web, scheduler, nginx, PostgreSQL'}
+customize:
+  - {what: 'Site name, theme colour and SSO provider', where: config/settings/base.py}
+  - {what: 'Secrets and server values, set in a copy of this file', where: ".env.template"}
+  - {what: Member CSV columns and validation, where: timone/anagrafica/lettore.py}
+  - {what: Event budget line items, where: timone/bilanci/voci.py}
+  - {what: Mileage reimbursement rules, where: timone/note_spese/chilometri.py}
+  - {what: First draft of the privacy notice, where: timone/core/informativa.py}
+  - {what: Home page, where: templates/core/home.html}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Login is built for the AGESCI Campania SSO, Loads styles from other sites, 'Never change TIMONE_CHIAVE_CIFRATURA: it encrypts IBANs and keys']
+source: https://github.com/AGESCI-Campania/timone
+commit: "113258f52c211e9e0cc817ba4ca84e2b25d5dcd5"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "81525f2183e706c9efbd2e3c61527974553fc1004d06db76c3662a1d1b2baf72"}
+copyright: Copyright (c) 2026 Andrea Bruno
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

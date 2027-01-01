@@ -1,0 +1,74 @@
+schema_version: 1
+id: frangkli--jesterday
+name: jesterday
+description: Social site where posts go out a week to 18 months after writing.
+category: social-network
+keywords: [social network, microblog, time capsule, delayed posts, twitter clone, slow social]
+stack: [typescript, react, postgresql, tanstack-start]
+app_type: web
+features:
+  - text: Posts wait until a chosen day, then go out automatically
+    evidence: [src/server/posts/publisher.ts]
+  - text: Threads with photos, videos and polls; quote posts
+    evidence: [src/server/posts/write.ts]
+  - text: Replies, likes, reposts and saves
+    evidence: [src/server/api/posts.ts]
+  - text: Following and ranked For you feeds
+    evidence: [src/server/feeds/home.ts]
+  - text: Search with operators, hashtags and trends
+    evidence: [src/server/api/search.ts]
+  - text: Follow, mute and block people; mute words
+    evidence: [src/server/people/relations.ts, src/server/people/settings.ts]
+  - text: Public or private lists with their own feed
+    evidence: [src/server/people/lists.ts]
+  - text: Notifications and live page updates
+    evidence: [src/server/live.ts]
+not_included: [Direct messages, Editing posts, Email or push notifications, Web moderation panel]
+good_for: A slow or time-capsule social site to fork and adapt
+not_for: Real-time chat or news
+data_model: [users, posts, media, likes, follows, lists, notifications, reports]
+auth: [other, oauth]
+external_services: [Clerk]
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 504, loc: 49884, tokens: 744011}
+requires: [node 26.15.1]
+setup: [npx --yes pnpm@12.30.1 install --frozen-lockfile, node --env-file=.env.development scripts/seed.ts]
+build: null
+run: npx vp dev --host 127.0.0.1
+test: null
+port: 3000
+open: /
+env_required: [DATABASE_URL]
+config_files: []
+structure:
+  - {path: src/routes, role: Pages and HTTP endpoints}
+  - {path: src/features, role: Interface code grouped by feature}
+  - {path: src/server, role: 'API, feeds, publishing, sign-in and media'}
+  - {path: src/shared, role: API contract and rules used by browser and server}
+  - {path: migrations, role: PostgreSQL schema}
+  - {path: scripts, role: 'Migration, seeding and moderation scripts'}
+  - {path: deploy, role: Docker Compose setup with Caddy and backup script}
+  - {path: sample, role: 'Sample people, posts and photos'}
+customize:
+  - {what: How far ahead a post can be scheduled, where: src/shared/schedule.ts}
+  - {what: 'Post, media, profile and poll limits', where: src/shared/limits.ts}
+  - {what: 'Domain, Clerk keys, storage, GIF key; set in a copy', where: deploy/.env.example}
+  - {what: Colors and styling, where: src/styles.css}
+  - {what: Logo, where: src/ui/logo.tsx}
+  - {what: Ranking of the For you feed, where: src/server/feeds/home.ts}
+  - {what: Database schema changes, where: migrations}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Real accounts need Clerk keys and, off localhost, an HTTPS domain', 'Fonts (OFL), sample photos and twitter-text rules (Apache-2.0) are not MIT']
+source: https://github.com/frangkli/jesterday
+commit: "1aeafb8b18d2af9027a14116ac8c8b4d27855a07"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "142050d7c2a2bd63ddf08ffb4821e6e2c65e361cc5b5fd46d57ac84192ab98a2"}
+copyright: Copyright (c) 2026 Frank Li
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,75 @@
+schema_version: 1
+id: agesci-campania--prenotazionebase
+name: Tana
+description: Booking system and website for a scout campsite and lodge, where groups request stays and staff approve them.
+category: hotel-rental
+keywords: [campsite, scouts, booking, hostel, reservations]
+stack: [python, django, wagtail, postgresql]
+app_type: web
+features:
+  - text: Lodge and tent-area requests without overlapping dates
+    evidence: [tana/prenotazioni/models.py]
+  - text: Guest requests confirmed by email link
+    evidence: [tana/prenotazioni/richieste_da_confermare.py]
+  - text: Approval, deposit receipt check and expiry
+    evidence: [tana/prenotazioni/flusso.py]
+  - text: Versioned price lists, quotes, final bills
+    evidence: [tana/prenotazioni/contributo.py]
+  - text: PDF quotes and confirmations
+    evidence: [tana/prenotazioni/documenti.py]
+  - text: Excel accounting export
+    evidence: [tana/gestione/export.py]
+  - text: Staff calendar, arrivals, blocked dates
+    evidence: [tana/gestione/views.py]
+  - text: Editable public website
+    evidence: [tana/sito/models.py]
+not_included: [Online payments, Calendar sync, Public API, Multiple venues]
+good_for: Scout bases or group campsites that approve each booking
+not_for: Hotels selling rooms with instant online payment
+data_model: [Prenotazione, Occupazione, Pagamento, Messaggio, VersioneListino, BloccoTecnico]
+auth: [email-password, sso]
+external_services: [SMTP email account]
+backing_services: [postgresql]
+ui_languages: [it]
+size: {files: 231, loc: 18085, tokens: 326670}
+requires: [python 3.14, apt fonts-dejavu libharfbuzz-subset0, apt libpango-1.0-0 libpangoft2-1.0-0]
+setup: [pip install uv, python -m uv sync --frozen, cp .env.dev.example .env.dev, ".venv/bin/python manage.py migrate", ".venv/bin/python manage.py dati_iniziali"]
+build: null
+run: ".venv/bin/python manage.py runserver 0.0.0.0:8000"
+test: ".venv/bin/pytest"
+port: 8000
+open: /
+env_required: [DATABASE_URL]
+config_files: []
+structure:
+  - {path: tana/prenotazioni, role: 'Bookings, workflow, fees, messages, emails'}
+  - {path: tana/gestione, role: 'Staff area, statistics and export'}
+  - {path: tana/listini, role: Price lists and categories}
+  - {path: tana/sito, role: Wagtail website pages and initial content}
+  - {path: tana/accounts, role: 'Users, roles, SSO and invitations'}
+  - {path: tana/base, role: 'Areas, facilities and configuration'}
+  - {path: templates, role: 'HTML, PDF and email templates'}
+  - {path: docker-compose.yml, role: 'Production stack with nginx, scheduler, database'}
+customize:
+  - {what: 'Theme name, navbar logo and Wagtail site name', where: config/settings/base.py}
+  - {what: Colours and styles, where: static/tana/css/tana.css}
+  - {what: Initial data loaded at setup, where: tana/core/management/commands/dati_iniziali.py}
+  - {what: Starting website texts, where: tana/sito/contenuti}
+  - {what: Booking state transitions and rules, where: tana/prenotazioni/flusso.py}
+  - {what: Fee and deposit calculation, where: tana/prenotazioni/contributo.py}
+  - {what: Booking email texts, where: templates/prenotazioni/email}
+  - {what: 'Domain, SMTP and SSO values, set in a copy (.env)', where: ".env.template"}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Staff roles sign in only by SSO; without it only a superuser can manage, Needs files from jsDelivr and Google Fonts, Django version has a critical vulnerability, AGESCI and base logos are not MIT]
+source: https://github.com/AGESCI-Campania/prenotazionebase
+commit: ad741abafee6cad467b895e0ef3c15cae6821b2f
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "81525f2183e706c9efbd2e3c61527974553fc1004d06db76c3662a1d1b2baf72"}
+copyright: Copyright (c) 2026 Andrea Bruno
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

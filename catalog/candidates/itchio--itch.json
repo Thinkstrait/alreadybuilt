@@ -1,0 +1,117 @@
+{
+ "category": "game",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "itchio--itch",
+  "backing_services": [],
+  "size": {
+   "files": 635,
+   "loc": 58427,
+   "tokens": 671476
+  },
+  "requires": [
+   "node 24",
+   "apt libasound2 libatk-bridge2.0-0",
+   "apt libdrm2 libgbm1 libgtk-3-0",
+   "apt libnotify4 libnss3 libsecret-1-0",
+   "apt libxkbcommon0 libxss1 libxtst6",
+   "apt xdg-utils"
+  ],
+  "setup": [
+   "npm ci",
+   "npx install-electron"
+  ],
+  "build": "npm run compile",
+  "run": "npx electron . --no-sandbox",
+  "test": "npm test",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "NODE_USE_ENV_PROXY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/itchio/itch",
+  "commit": "19b3f14a377fdd3b19d90a1e7a70e34a7161071e",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f88885e425d9485661e72e06242d5a1c5c15cf7a091fb7fa8a6bd804c924d0ab"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 itch corp., https://itch.io",
+  "stars": 2962,
+  "last_upstream_commit": "2026-12-09",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Electron desktop client for itch.io that opens a window without an account, although fetching its butler helper and logging in need internet access.",
+  "category": "game",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "node:24-bookworm",
+  "packages": [
+   "libgtk-3-0",
+   "libnss3",
+   "libasound2",
+   "libgbm1",
+   "libxss1",
+   "libxtst6",
+   "libnotify4",
+   "libatk-bridge2.0-0",
+   "libdrm2",
+   "libxkbcommon0",
+   "libsecret-1-0",
+   "xdg-utils"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npx install-electron"
+  ],
+  "build": "npm run compile",
+  "run": "npx electron . --no-sandbox",
+  "test": "npm test",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"kitch\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 40538,
+  "output": 2976,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11084
+ }
+}

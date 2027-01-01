@@ -1,0 +1,73 @@
+schema_version: 1
+id: dracidoupe--graveyard
+name: Graveyard (DraciDoupe.cz)
+description: Czech community site for Dračí doupě RPG players with forums, articles, messages and ads.
+category: forum
+keywords: [forum, rpg, tabletop games, community, fantasy, classifieds]
+stack: [python, django, postgresql]
+app_type: web
+features:
+  - text: Site-wide discussion forum
+    evidence: [ddcz/views/comments.py]
+  - text: Discussion rooms with access rights, bookmarks and notice boards
+    evidence: [ddcz/views/tavern.py]
+  - text: Articles and game material by section, with comments
+    evidence: [ddcz/views/creations.py]
+  - text: Private messages
+    evidence: [ddcz/views/postal_service.py]
+  - text: Classified ads and player-seeking posts
+    evidence: [ddcz/views/misc.py]
+  - text: Sign-up approved by staff
+    evidence: [dragon/views.py]
+  - text: Staff add news and ban or unban users
+    evidence: [dragon/views.py]
+not_included: [Voting on creations, Content search, Built-in live chat]
+good_for: A Czech tabletop RPG fan community with forums and member content
+not_for: Non-Czech sites or a generic forum to install as is
+data_model: [UserProfile, TavernTable, TavernPost, Phorum, CommonArticle, Quest, DownloadItem, CreationComment, CreativePage, Letter, News, Market, Dating]
+auth: [email-password]
+external_services: [Amazon S3 (file storage), Mailgun (production email), Sentry (production error reporting)]
+backing_services: [postgresql]
+ui_languages: [cs]
+size: {files: 376, loc: 44674, tokens: 616534}
+requires: [python 3.14, apt libmemcached-dev libpq-dev, apt zlib1g-dev]
+setup: [python3 -m venv .venv, ".venv/bin/pip install -r requirements.txt", ".venv/bin/python manage.py migrate", ".venv/bin/python manage.py loaddata pages"]
+build: null
+run: ".venv/bin/python manage.py runserver 0.0.0.0:8000"
+test: null
+port: 8000
+open: /
+env_required: [DJANGO_SETTINGS_MODULE, PIP_USER]
+config_files:
+  - {path: graveyard/settings/local.py, purpose: Local development settings pointing to the PostgreSQL server.}
+structure:
+  - {path: ddcz/urls.py, role: Public routes}
+  - {path: ddcz/views, role: Page logic}
+  - {path: ddcz/models/used, role: Database models in use}
+  - {path: ddcz/templates, role: Page templates}
+  - {path: dragon, role: Staff administration app}
+  - {path: graveyard/settings, role: Django settings}
+  - {path: static/skins, role: 'Light, dark and historic skins'}
+  - {path: ddcz/fixtures, role: Seed data for pages and editorial texts}
+customize:
+  - {what: 'Media addresses, storage bucket, Discord link', where: graveyard/settings/base.py}
+  - {what: 'Database, set in a copy named local.py', where: graveyard/settings/local.example.py}
+  - {what: Menu for light and dark skins, where: ddcz/templates/base/light-dark/left_menu.html}
+  - {what: Light skin colors, where: static/skins/light/css/main.css}
+  - {what: Editorial page texts, where: ddcz/fixtures/editorarticles.yaml}
+  - {what: Registration form questions, where: ddcz/forms/signup.py}
+  - {what: Names on the authors and editors page, where: ddcz/views/misc.py}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Views for posting ads and dating entries have no login check, Editing a notice board skips the escaping used on creation, 'Login reads user.profile, so an account without a UserProfile fails there', Dračí doupě and Altar are trademarks of ALTAR]
+source: https://github.com/dracidoupe/graveyard
+commit: c599ec6a63c4575fbdc00477b7d2b02d7020c755
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "21bd450b2cc4e5cbe444f34b0a5303fbd073a01b34345f1ab5eaf89917628f78"}
+copyright: Copyright (c) 2017-2021 Lukas "Almad" Linhart and contributors
+stars: 6
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}
