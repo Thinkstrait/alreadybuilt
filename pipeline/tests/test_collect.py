@@ -154,6 +154,24 @@ class LicenseTest(unittest.TestCase):
             self.assertEqual(self.check(files, detections)[0][0], code, files)
         self.assertIsNone(self.check(one, {"LICENSE": "MIT", "src/license.py": None})[0])
 
+    def test_crown_copyright_is_a_holder_and_not_a_license(self):
+        def problem(line, second="LicenseRef-scancode-proprietary-license", length=2, at=3):
+            root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+            (root / "LICENSE").write_text(f"The MIT License (MIT)\n\n{line}\n\nPermission is hereby granted, free of charge\n")
+            matches = [{"score": 100, "license_expression_spdx": name, "matched_length": words, "start_line": row, "end_line": row}
+                       for name, words, row in (("MIT", 4, 1), (second, length, at), ("MIT", 161, 5))]
+            return license_check.check(root, {"files": [{"type": "file", "path": "repo/LICENSE", "license_detections": [{"matches": matches}],
+                                                         "detected_license_expression_spdx": f"MIT AND {second}"}]}, "MIT")[0]
+        for line in ("Copyright © 2022 Crown Copyright (Department for Education)", "Copyright (c) 2015 Crown Copyright (Government Digital Service)",
+                     "Copyright (c) 2020-2023 Crown Copyright (Ministry of Justice)", "Crown Copyright 2024", "© Crown copyright"):
+            self.assertIsNone(problem(line), line)
+        for line in ("Crown Copyright. All rights reserved.", "Crown Copyright, for internal use only", "Copyright 2022 Example, proprietary",
+                     "Crown Copyright" + " " * 200 + "All rights reserved"):
+            self.assertEqual(problem(line)[0], "license_mismatch", line)
+        good = "Copyright (c) 2022 Crown Copyright (Department for Education)"
+        for change in ({"second": "GPL-3.0-only"}, {"length": 12}, {"at": 5}):
+            self.assertEqual(problem(good, **change)[0], "license_mismatch", change)
+
     def test_expressions(self):
         accepts = {"MIT", "ISC"}.__contains__
         for text, expected in (("MIT", True), ("MIT AND GPL-2.0-only", False), ("(MIT AND ISC) OR GPL-2.0-only", True),
