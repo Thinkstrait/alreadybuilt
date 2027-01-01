@@ -594,3 +594,15 @@ The checks, the number of attempts and the audit are the same. Still only one ru
 Writing the start instructions and the cards was already done for several applications at once.
 
 Rejected: more machines (the number of jobs at the same time is limited for the whole organization, and new suggestions need machines as well), and several runs at the same time.
+
+## D39. "Crown Copyright" in a license file names the holder (2027-01-01)
+
+Software of the British government usually has a plain MIT license with a line such as `Copyright (c) 2022 Crown Copyright (Department for Education)`.
+ScanCode reads the two words "Crown Copyright" as a proprietary license, so `license_check.py` refused these applications with
+`LICENSE is MIT AND LicenseRef-scancode-proprietary-license`, although the license is MIT.
+
+The check now leaves out this one match, and only if it is at most two words long and the whole line says nothing more than the holder, a year and the department.
+Everything else in the file must still be an accepted license. A line such as "Crown Copyright. All rights reserved." is still refused, and so is any other
+license in the same file.
+
+Rejected: ignoring short matches in all license files, because "strictly confidential" in a license file does mean something.

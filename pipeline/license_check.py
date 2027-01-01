@@ -25,6 +25,8 @@ MIN_SCORE = 85
 # Two or three words such as "strictly confidential" are often ordinary text in a user interface.
 VAGUE = re.compile(r"proprietary-license|commercial-license")
 MIN_VAGUE_WORDS = 10
+# A whole line that only names the British state as the holder, such as "Copyright (c) 2022 Crown Copyright (Department for Education)".
+CROWN_LINE = re.compile(r"\W*(copyright\b)?[\s\d(c)©,–-]*crown copyright[\s\d(c)©,–-]*(\([^()]{1,100}\))?\W*", re.I)
 RESTRICTED_FOLDER = re.compile(r"(^|/)(ee|enterprise|enterprise[-_]edition|commercial|premium|pro)/", re.I)
 LEGAL_NAME = re.compile(r"(^|/)(un)?(licen[cs]es?|copying|notices?|commons[-_]clause)([._-][^/]*)?$", re.I)
 COMMERCIAL_TEXT = re.compile(
@@ -79,6 +81,24 @@ def _harmless(name):
     return name in PERMISSIVE_PARTS or bool(NOTED.search(name)) or bool(IGNORED.search(name))
 
 
+def without_crown_copyright(root, item, path):
+    """ScanCode reads the two words "Crown Copyright" as a proprietary license, also in a plain MIT license. Drop that match only."""
+    def misread(match):
+        if not VAGUE.search(match.get("license_expression_spdx") or "") or match.get("matched_length", 99) > 2 or match.get("start_line") != match.get("end_line"):
+            return False
+        lines = Path(root, path).read_text(encoding="utf-8", errors="replace").split("\n")
+        line = lines[match["start_line"] - 1]
+        return len(line) <= 200 and bool(CROWN_LINE.fullmatch(line))
+
+    detections = item.get("license_detections") or []
+    kept = [[match for match in detection["matches"] if not misread(match)] for detection in detections]
+    if sum(map(len, kept)) == sum(len(detection["matches"]) for detection in detections):
+        return item
+    names = list(dict.fromkeys(match["license_expression_spdx"] for matches in kept for match in matches if match["license_expression_spdx"]))
+    return {**item, "license_detections": [{"matches": matches} for matches in kept if matches],
+            "detected_license_expression_spdx": " AND ".join(f"({name})" if " " in name else name for name in names) or None}
+
+
 def is_legal(path):
     return bool(LEGAL_NAME.search(path)) and path.rsplit(".", 1)[-1].lower() not in CODE
 
@@ -117,6 +137,7 @@ def check(root, scan, reported):
         return ("license_missing", "no license file in the main folder"), {}
     texts = [path.read_text(encoding="utf-8", errors="replace") for path in files]
     detected = {item["path"].split("/", 1)[-1]: item for item in scan["files"] if item["type"] == "file"}
+    detected = {path: without_crown_copyright(root, item, path) if is_legal(path) else item for path, item in detected.items()}
 
     # Several license files usually mean a choice (LICENSE-MIT, LICENSE-APACHE) or an addition (NOTICE).
     chosen = []
