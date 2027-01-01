@@ -1,0 +1,97 @@
+{
+ "category": "video-conferencing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ianlyoo--quorum",
+  "backing_services": [],
+  "size": {
+   "files": 220,
+   "loc": 35278,
+   "tokens": 661529
+  },
+  "requires": [
+   "dotnet sdk 8.0",
+   "node 22"
+  ],
+  "setup": [
+   "dotnet restore ZoomCheck.sln"
+  ],
+  "build": "dotnet build ZoomCheck.sln --no-restore",
+  "run": "dotnet run --project src/ZoomCheck.Backend --no-build",
+  "test": "dotnet test ZoomCheck.sln --no-build",
+  "port": 5078,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/ianlyoo/quorum",
+  "commit": "2fc23cd35a026a53df5b4188bb8806362a828dbf",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "2024aea817e96e52c7663027701836f215b8f7119293e803e029d1f27a6d8f58"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 AhnRyu",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete local attendance dashboard (ASP.NET Core with SQLite) that starts without a Zoom account, which only live sync needs.",
+  "category": "video-conferencing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:8.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "dotnet restore ZoomCheck.sln"
+  ],
+  "build": "dotnet build ZoomCheck.sln --no-restore",
+  "run": "dotnet run --project src/ZoomCheck.Backend --no-build",
+  "test": "dotnet test ZoomCheck.sln --no-build",
+  "example": null,
+  "port": 5078,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5078",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5078/",
+  "title": "ZoomCheck 회의 출석 대시보드",
+  "elements": 39
+ },
+ "page_text": "참가자 검색으로 이동\n최근 활동으로 이동\nZoomCheck\n회의 ID\nZoom 회의 ID를 입력하세요.\nAI 카메라\n꺼짐\n백엔드\n연결됨\nZoom API\n미설정\nZoom 앱\n미연결\n자동 동기화\n직접 입력\n참가자 목록 입력\nKO\n다크 모드\n사용법\n설정\n\n이번 회의 명단 출석\n\n0명 중 0명 출석\n아직 참가자 수신 기록이 없습니다.\n참가자 수신 대기\n–\n출석률\n명단 참석\n0명\n미참석\n0명\n검토 필요\n0항목\n검토 목록 열기\n중복 연결\n0명\n참가자\n\n명단과 현재 Zoom 참가자를 함께 표시합니다.\n\n저장된 현황 다시 읽기\nCSV 내보내기\n현황 공유\n현황 복사\n1. 오늘 사용할 명단을 올려 주세요\n\nExcel 명단 → 회의 ID → 연결 방식 순서로 준비합니다.\n\n명단 올리기\n전체·참석·미참석 탭은 명단 기준입니다.\nCSV는 명단 전체 기준이며 검색·상태 필터를 적용하지 않습니다.\n전체 0\n참석 0\n미참석 0\n검토 0\n미매칭 0\n제외됨 0\n소속 그룹 필터\n전체 그룹\n참가자 검색\n명단 및 Zoom 참가자 목록. 행을 선택하면 상세 연결 정보가 표시됩니다.\n번호\n\t상태\t\n이름\n\t소속\t매칭\t입장\t최근 활동\t연결\n아직 등록된 명단이 없습니다.\n1단계에서 Excel 명단을 올리면 참가자 목록이 여기에 표시됩니다.\n0항목 표시\n행을 클릭하면 연결 기기와 입퇴장 이력을 볼 수 있습니다.\n최근 활동\n저장된 활동\n최근 0건\n아직 활동이 없습니다.\n중복 연결\n0\n같은 명단 인물의 다중 접속\n중복 연결 없음\n참가자 수신 대기\n명단 0명\n데이터는 이 PC에만 저장됩니다.\nv0.8.0\n© 2026 Youngin. All rights reserved.\nZoomCheck 시작 안내\n1 / 6\n닫기\n01\nExcel 명단\n설정 → Excel 명단\n출석 명단을 올리세요\n\n번호·성명 열이 있는 Excel 파일을 선택하고 명단 올리기를 누릅니다. 기존 입퇴장 기록은 같은 명단을 다시 올려도 유지됩니다.\n\n전화번호·이메일·소속기관 열도 참가자 상세와 검색에 사용됩니다.\n조별 실습은 조·분반·그룹·팀·반 열 ",
+ "attempts": 1,
+ "usage": {
+  "input": 21948,
+  "output": 1387,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05777
+ }
+}

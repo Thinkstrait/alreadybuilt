@@ -1,0 +1,71 @@
+schema_version: 1
+id: isadoraeler--nexamed
+name: NexaMed
+description: Medical appointment booking for patients, doctors and a clinic administrator.
+category: scheduling
+keywords: [medical appointments, clinic, doctor booking, patient portal, healthcare]
+stack: [java, spring-boot, javascript, postgresql]
+app_type: web
+features:
+  - text: Patient sign-up requiring consent to a versioned privacy term
+    evidence: [backend/src/main/java/com/nexamed/api/paciente/PacienteService.java]
+  - text: Patients book free time slots, with conflict checks
+    evidence: [backend/src/main/java/com/nexamed/api/consulta/AgendamentoService.java]
+  - text: Patients cancel 24h ahead; doctors complete visits
+    evidence: [backend/src/main/java/com/nexamed/api/consulta/ConsultaStatusService.java]
+  - text: Doctor agenda of pending, upcoming and past visits
+    evidence: [frontend/js/agenda.js]
+  - text: Admin adds specialties, doctors and weekly hours
+    evidence: [frontend/js/admin.js]
+  - text: Audit log of logins and bookings, read through the API
+    evidence: [backend/src/main/java/com/nexamed/api/auditoria/AuditoriaService.java]
+  - text: Login attempt limit by IP and email
+    evidence: [backend/src/main/java/com/nexamed/api/auth/LoginRateLimiter.java]
+not_included: [Online payments, Password reset or change, Email or SMS reminders, Rescheduling, Medical records, Deleting doctors or specialties, Audit log screen]
+good_for: A base for small clinic booking with three user roles
+not_for: Multi-clinic or billing systems
+data_model: [Usuario, Paciente, Medico, Especialidade, HorarioAtendimento, Consulta, LogAuditoria]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [pt-BR]
+size: {files: 132, loc: 11292, tokens: 190363}
+requires: [maven 3, java 21, apt python3]
+setup: [cd backend && mvn -B -ntp test -Dmaven.test.failure.ignore=true]
+build: cd backend && mvn -B -ntp package -DskipTests
+run: python3 -m http.server 5500 -d frontend & java -jar backend/target/api-0.0.1-SNAPSHOT.jar
+test: cd backend && mvn -B -ntp -o test
+port: 5500
+open: /login.html
+env_required: [JWT_SECRET, ADMIN_EMAIL, ADMIN_SENHA]
+config_files: []
+structure:
+  - {path: backend/src/main/java/com/nexamed/api, role: 'REST API, one package per domain'}
+  - {path: backend/src/main/java/com/nexamed/api/consulta, role: 'Booking, availability and status rules'}
+  - {path: backend/src/main/java/com/nexamed/api/config/SecurityConfig.java, role: Public routes and security filter}
+  - {path: backend/src/main/resources, role: Settings for default and postgres profiles}
+  - {path: backend/src/test, role: Backend tests}
+  - {path: frontend, role: Static HTML pages and CSS}
+  - {path: frontend/js, role: Page scripts and API client}
+  - {path: docker-compose.yml, role: API with PostgreSQL}
+customize:
+  - {what: API address used by the front end, where: frontend/js/config.js}
+  - {what: Colors and styling, where: frontend/css/style.css}
+  - {what: Privacy consent term text and version, where: backend/src/main/java/com/nexamed/api/lgpd/TermoLgpdService.java}
+  - {what: "24-hour cancellation rule", where: backend/src/main/java/com/nexamed/api/consulta/ConsultaStatusService.java}
+  - {what: 'Token lifetime, login limits, audit log size', where: backend/src/main/resources/application.properties}
+  - {what: 'Database and secret values, set in a copy of this file', where: ".env.example"}
+known_issues: ['Default profile keeps data in memory, lost on restart', Non-local front end calls the author's hosted API, Clinic time zone is fixed to America/Sao_Paulo]
+source: https://github.com/isadoraeler/nexamed
+commit: "3369184f9896703aa537dca774c5390c15db0015"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "462c268db4e4ead41498688663a8aa48a39cbb9e2bdbd9e171cca8946494fd28"}
+copyright: Copyright (c) 2026 Isadora Roosevelt Eler
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

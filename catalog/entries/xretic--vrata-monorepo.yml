@@ -1,0 +1,76 @@
+schema_version: 1
+id: xretic--vrata-monorepo
+name: Vrata
+description: Identity provider for app sign-in over OpenID Connect, with an admin console.
+category: security-tool
+keywords: [login, sso, single sign-on, authentication, auth server, "2fa"]
+stack: [typescript, nextjs, nestjs, postgresql, valkey]
+app_type: web
+features:
+  - text: OpenID Connect code flow with PKCE, refresh rotation, consent
+    evidence: [apps/idp/src/oidc/configuration.ts]
+  - text: Password sign-in with rate limits; TOTP required for admins
+    evidence: [apps/idp/src/interaction/interaction.controller.ts]
+  - text: Sign-up, email verification, password reset
+    evidence: [apps/idp/src/interaction/interaction.controller.ts]
+  - text: Manage OAuth clients and secrets
+    evidence: [apps/admin-api/src/manage/clients.controller.ts]
+  - text: Search and disable users, revoke sessions
+    evidence: [apps/admin-api/src/manage/users.controller.ts]
+  - text: List and create realms
+    evidence: [apps/admin-api/src/manage/realms.controller.ts]
+  - text: Hash-chained audit log
+    evidence: [apps/admin-api/src/manage/audit.controller.ts]
+not_included: [Social login, Passkeys, 'SAML, SCIM or LDAP', MFA recovery codes, Creating users as an admin, Editing realm settings, Client credentials grant]
+good_for: Base for a self-hosted single sign-on server for your own apps
+not_for: 'Production use as is: pre-alpha, no external security review'
+data_model: [realms, users, oidcClients, oidcPayloads, signingKeys, auditEvents, totpCredentials]
+auth: [email-password]
+external_services: [Resend (e-mail)]
+backing_services: []
+ui_languages: [en, cs, de, fr, uk]
+size: {files: 645, loc: 47267, tokens: 668748}
+requires: [node 26]
+setup: [npx --yes pnpm@12.26.0 install --frozen-lockfile]
+build: NEXT_FONT_GOOGLE_MOCKED_RESPONSES="$PWD/font-mocks.cjs" npx --yes pnpm@12.26.0 build --env-mode=loose
+run: npx --yes pnpm@12.26.0 demo
+test: npx --yes pnpm@12.26.0 test
+port: 3424
+open: /
+env_required: []
+config_files:
+  - {path: font-mocks.cjs, purpose: Local font stylesheets so the Next.js build does not need Google Fonts.}
+structure:
+  - {path: apps/idp, role: OpenID Connect server and sign-in API}
+  - {path: apps/admin-api, role: Management API}
+  - {path: apps/worker, role: E-mail and maintenance jobs}
+  - {path: apps/login, role: Hosted sign-in and account pages}
+  - {path: apps/console, role: Admin console}
+  - {path: apps/demo-rp, role: Example client application}
+  - {path: packages/db, role: 'Database schema, migrations, repositories'}
+  - {path: packages/contracts, role: Request and response schemas}
+  - {path: e2e/backend, role: Stand-in backend for demo and tests}
+customize:
+  - {what: Colors and theme, where: packages/ui/src/theme.css}
+  - {what: Sign-in page texts, where: apps/login/messages}
+  - {what: Admin console texts, where: apps/console/messages}
+  - {what: E-mail texts, where: apps/worker/src/email/messages.ts}
+  - {what: Token and session lifetimes, where: apps/idp/src/oidc/configuration.ts}
+  - {what: Password rules, where: packages/domain/src/password/policy.ts}
+  - {what: Admin role permissions, where: apps/admin-api/src/auth/permissions.ts}
+  - {what: 'Local settings, set in .env copied from this file', where: ".env.example"}
+known_issues: [Client headless flag has no sign-in API, First admin is made by CLI (vrata admin bootstrap), pnpm demo uses a stand-in backend and sample data, Building login and console fetches Google Fonts, ee/ has a commercial license]
+source: https://github.com/xretic/vrata-monorepo
+commit: "0c07ad893778541aada063a56226a785a87e601d"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+  - {path: NOTICE, sha256: f45f1c733e855c0727ebd67378860086c5597e6e19ed85f60dd6408311620fc7}
+copyright: Copyright 2026 The Vrata Authors
+stars: 0
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

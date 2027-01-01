@@ -1,0 +1,72 @@
+schema_version: 1
+id: imgiitroorkee--chakra-backend
+name: Chakra Backend
+description: API for a university website CMS with page publishing, editor roles and files.
+category: blog-cms
+keywords: [cms, university, college website, page editor, publishing, short links]
+stack: [python, django, postgresql, celery]
+app_type: api
+features:
+  - text: Draft, edit and duplicate XML pages
+    evidence: [generator/views/xmlpage.py]
+  - text: Preview pages; publish a page or folder
+    evidence: [generator/views/preview.py, generator/views/publish.py]
+  - text: Editor roles per folder or page
+    evidence: [chakra_auth/views/permissions.py]
+  - text: File manager with upload, zip, copy and move
+    evidence: [filemanager/views/file.py]
+  - text: Menus and footers set per folder
+    evidence: [generator/views/menu.py, generator/views/footer.py]
+  - text: Short URL and subdomain requests with approval and email
+    evidence: [confman/views/shorturl.py, confman/views/subdomain.py]
+  - text: Hindi conversion of pages
+    evidence: [generator/views/xmlpage.py]
+  - text: Image upload with WebP conversion
+    evidence: [generator/views/image.py]
+not_included: [Editor web interface, HTML renderer for pages, Password sign-in API]
+good_for: Institute websites with many department editors
+not_for: A ready CMS with a user interface
+data_model: [ChakraUser, Permission, Folder, File, XMLPage, Shorturl, Subdomain]
+auth: [oauth, api-key]
+external_services: [Channel i OAuth, SMTP email]
+backing_services: [memcached, postgresql]
+ui_languages: [en]
+size: {files: 242, loc: 15287, tokens: 271041}
+requires: [python 3.12]
+setup: [pip install -r requirements.txt, set -a && . chakra_backend/.env && python manage.py migrate --noinput]
+build: null
+run: set -a && . chakra_backend/.env && python manage.py runserver 0.0.0.0:8000
+test: set -a && . chakra_backend/.env && DEBUG=False python manage.py test
+port: 8000
+open: /health/
+env_required: []
+config_files:
+  - {path: chakra_backend/.env, purpose: 'Local settings with test values, loaded into the shell before Django commands.'}
+structure:
+  - {path: chakra_backend, role: 'Settings, URLs, Celery and health checks'}
+  - {path: chakra_auth, role: 'Users, OAuth sign-in and permissions'}
+  - {path: generator, role: 'Pages, publishing, menus, images and search'}
+  - {path: filemanager, role: Folder and file models and API}
+  - {path: confman, role: 'Short URLs, subdomains and proxy configs'}
+customize:
+  - {what: 'URLs, keys and mail, in .env copied from this file', where: chakra_backend/stencil.env}
+  - {what: Sign-in provider token and user data requests, where: chakra_auth/utils/oauth.py}
+  - {what: Mapping of provider data to users, where: chakra_auth/authentications.py}
+  - {what: Default content of new pages, where: generator/utils/write_meta.py}
+  - {what: Request and approval email texts, where: confman/templates/email}
+  - {what: Reverse proxy config templates, where: confman/config_makers}
+known_issues: ['The commands were tested with memcached and postgresql at 127.0.0.1, postgresql with user app, password app. Use your own values.', Preview and publish need the separate chakra-core service., RabbitMQ must be on localhost., Creating a page without template_id fails.]
+source: https://github.com/IMGIITRoorkee/chakra-backend
+commit: f2b162faa79fce6987790682ab93be7c927ee358
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c456de6b10378a727925c9de2fbe974888bcbdbf3247e7c77261c111c9f8cb83}
+  - {path: NOTICE, sha256: "1e4be07e5b6ec9999a96720022a89ed855997836bce247a09f09ecf8b48a3912"}
+copyright: Copyright 2021 Information Management Group, IIT Roorkee
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

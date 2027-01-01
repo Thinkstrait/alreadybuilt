@@ -1,0 +1,124 @@
+{
+ "category": "helpdesk",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "teddashh--helpdesk-system",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 157,
+   "loc": 37513,
+   "tokens": 451234
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": null,
+  "port": 3410,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "REDIS_URL",
+   "ADMIN_EMAIL",
+   "ADMIN_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/teddashh/helpdesk-system",
+  "commit": "531374366873914b55e664ad793d8e884deeff3f",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5a440588308d223e2a1d5b6fbf393f7054733808c67c764ec3d30cddf684923d"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 teddashh",
+  "stars": 7,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted helpdesk web app that needs only PostgreSQL and Redis, with AI, SMTP and Microsoft login all optional.",
+  "category": "helpdesk",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://localhost:6379"
+   },
+   {
+    "name": "ADMIN_EMAIL",
+    "value": "admin@example.org"
+   },
+   {
+    "name": "ADMIN_PASSWORD",
+    "value": "test-admin-password-123"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": null,
+  "example": null,
+  "port": 3410,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3410",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3410/",
+  "title": "Helpdesk Helper",
+  "elements": 7
+ },
+ "page_text": "Helpdesk Helper\n繁中\nSign in\nEmail\nPassword\nSign in",
+ "attempts": 1,
+ "usage": {
+  "input": 15349,
+  "output": 1058,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04128
+ }
+}

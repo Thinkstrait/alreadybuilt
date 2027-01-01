@@ -1,0 +1,144 @@
+{
+ "category": "crm",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "marciosobral--comms-crm-core",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 470,
+   "loc": 31394,
+   "tokens": 428862
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "pnpm install --frozen-lockfile",
+   "pnpm --filter @comms-crm-core/validation build",
+   "pnpm db:generate",
+   "pnpm --filter @comms-crm-core/api exec prisma migrate deploy",
+   "pnpm db:seed"
+  ],
+  "build": null,
+  "run": "pnpm dev",
+  "test": "pnpm test",
+  "port": 3000,
+  "open": "/login",
+  "env_required": [
+   "NODE_USE_ENV_PROXY",
+   "COREPACK_ENABLE_DOWNLOAD_PROMPT"
+  ],
+  "config_files": [
+   {
+    "path": "apps/api/.env",
+    "purpose": "API settings: database connection, test JWT secrets and the initial admin."
+   },
+   {
+    "path": "apps/web/.env",
+    "purpose": "Tells the web app where the API is."
+   }
+  ],
+  "source": "https://github.com/marciosobral/comms-crm-core",
+  "commit": "72fe2f1a516a341577381adac1f32e62acd668bf",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "2df107b0f808d101d882d78a4509c95c01acea23a8f73464d38caacb8b3cd369"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Márcio Sobral",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete sales CRM (NestJS API and web app) that needs only Node.js and PostgreSQL.",
+  "category": "crm",
+  "app_type": "web",
+  "verify": "web",
+  "image": "buildpack-deps:bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   },
+   {
+    "name": "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+    "value": "0"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "apps/api/.env",
+    "content": "DATABASE_URL=postgresql://app:app@localhost:5432/app\nPORT=3001\nCORS_ORIGIN=http://localhost:3000\nJWT_SECRET=test-jwt-secret-for-local-use-only-0123456789\nJWT_REFRESH_SECRET=test-refresh-secret-for-local-use-only-9876543210\nJWT_EXPIRES_IN=15m\nJWT_REFRESH_EXPIRES_IN=7d\nUPLOAD_DIR=./uploads\nTRUST_PROXY=0\nSEED_ADMIN_EMAIL=admin@example.com\nSEED_ADMIN_PASSWORD=test-admin-password\nSALE_DEFAULT_PDV=PDV PADRÃO\nSALE_DEFAULT_SYSTEM=SISTEMA PADRÃO\nDEMO_MODE=false\n",
+    "purpose": "API settings: database connection, test JWT secrets and the initial admin."
+   },
+   {
+    "path": "apps/web/.env",
+    "content": "VITE_API_URL=http://localhost:3001\nVITE_APP_NAME=CRM\n",
+    "purpose": "Tells the web app where the API is."
+   }
+  ],
+  "setup": [
+   "pnpm install --frozen-lockfile",
+   "pnpm --filter @comms-crm-core/validation build",
+   "pnpm db:generate",
+   "pnpm --filter @comms-crm-core/api exec prisma migrate deploy",
+   "pnpm db:seed"
+  ],
+  "build": null,
+  "run": "pnpm dev",
+  "test": "pnpm test",
+  "example": null,
+  "port": 3000,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:3000/login",
+  "title": "Entrar · CRM",
+  "elements": 7
+ },
+ "page_text": "Entrar\n\nUse sua referência e a senha cadastrada.\n\nReferência\nCPF\nE-mail\nReferência\nSenha\nEntrar",
+ "attempts": 2,
+ "usage": {
+  "input": 42632,
+  "output": 4223,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.12749
+ }
+}

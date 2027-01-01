@@ -1,0 +1,165 @@
+{
+ "category": "learning-lms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "allisong399--abodebase",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 280,
+   "loc": 25765,
+   "tokens": 442512
+  },
+  "requires": [
+   "maven 3",
+   "java 21",
+   "node 24"
+  ],
+  "setup": [
+   "cd web && npm ci"
+  ],
+  "build": "cd api && mvn -B -DskipTests package && cd ../web && npm run build",
+  "run": "java -jar api/target/api-0.0.1-SNAPSHOT.jar & cd web && npm run start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DB_HOST",
+   "DB_PORT",
+   "DB_NAME",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "DB_SSL_MODE",
+   "ABODEBASE_ADMIN_USERNAME",
+   "ABODEBASE_ADMIN_EMAIL",
+   "ABODEBASE_ADMIN_PASSWORD",
+   "ABODEBASE_COOKIE_SECURE"
+  ],
+  "config_files": [
+   {
+    "path": "web/public/_vercel/insights/script.js",
+    "purpose": "Empty stand-in for the Vercel Analytics script, so pages do not get a 404 outside Vercel."
+   }
+  ],
+  "source": "https://github.com/AllisonG399/AbodeBase",
+  "commit": "141a508ebaf8c8f04c12d30b74aaffe557c588aa",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "159fa912e78f15a0197e583e3448d2f45637a6a7cf896d9f8572ce8f645c2ae8"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Allison Golden",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete learning platform (Spring Boot API and Next.js website) that needs only MySQL, and Cloudinary and Sentry are optional.",
+  "category": "learning-lms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-21",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "mysql"
+  ],
+  "env": [
+   {
+    "name": "DB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "3306"
+   },
+   {
+    "name": "DB_NAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "DB_SSL_MODE",
+    "value": "PREFERRED"
+   },
+   {
+    "name": "ABODEBASE_ADMIN_USERNAME",
+    "value": "testowner"
+   },
+   {
+    "name": "ABODEBASE_ADMIN_EMAIL",
+    "value": "owner@example.com"
+   },
+   {
+    "name": "ABODEBASE_ADMIN_PASSWORD",
+    "value": "Test-password-12345"
+   },
+   {
+    "name": "ABODEBASE_COOKIE_SECURE",
+    "value": "false"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "web/public/_vercel/insights/script.js",
+    "content": "// Local placeholder: Vercel serves the real analytics script only on its own hosting.\n",
+    "purpose": "Empty stand-in for the Vercel Analytics script, so pages do not get a 404 outside Vercel."
+   }
+  ],
+  "setup": [
+   "cd web && npm ci"
+  ],
+  "build": "cd api && mvn -B -DskipTests package && cd ../web && npm run build",
+  "run": "java -jar api/target/api-0.0.1-SNAPSHOT.jar & cd web && npm run start",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "AbodeBase: your home base for tech education",
+  "elements": 6
+ },
+ "page_text": "Skip to content\nAbodeBase\nLearn\nWelcome to AbodeBase\n\nClear, step-by-step lessons on building software, from the front end to the database.\n\nStart with a lesson\n\nEach lesson explains one idea and stands on its own, so you can go straight to the one you need. You don't need an account to read them. Courses that put lessons in order are on their way.\n\nBrowse lessons\n\nAbodeBase\n\nYour home base for tech education",
+ "attempts": 2,
+ "usage": {
+  "input": 49417,
+  "output": 3913,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13796
+ }
+}

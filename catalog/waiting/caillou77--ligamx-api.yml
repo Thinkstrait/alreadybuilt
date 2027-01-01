@@ -1,0 +1,76 @@
+schema_version: 1
+id: caillou77--ligamx-api
+name: Liga MX API
+description: REST API serving Mexican football league data to developers of apps and bots.
+category: developer-tool
+keywords: [soccer, football, futbol, mexico, standings, fixtures, live scores]
+stack: [python, fastapi, sqlalchemy, sqlite, postgresql]
+app_type: api
+features:
+  - text: Team, squad and player statistics
+    evidence: [app/routers/teams.py, app/routers/players.py]
+  - text: Match calendar, results and head-to-head
+    evidence: [app/routers/matches.py]
+  - text: Standings and Liguilla playoff bracket
+    evidence: [app/routers/standings.py]
+  - text: Match predictor and team comparisons
+    evidence: [app/routers/analytics.py]
+  - text: Live scores over Server-Sent Events
+    evidence: [app/routers/live.py]
+  - text: Syncs from public sports sources
+    evidence: [app/services/sync_service.py]
+  - text: Offline mode with fictional data
+    evidence: [app/providers/synthetic.py]
+  - text: Archives betting odds snapshots
+    evidence: [app/routers/odds.py]
+not_included: [Graphical web or mobile interface, User accounts, Webhooks or push notifications, Other football leagues, Manual editing of match scores]
+good_for: Apps, bots or analyses needing Liga MX data from a self-hosted API
+not_for: Other sports or leagues, or guaranteed official live data
+data_model: [Team, Player, Stadium, Season, Match, Standing, MatchEvent, MatchLineup, MatchStat, PlayerStat, PlayerMatchStat, TopScorer, MatchOdds, News, SyncLog]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [es]
+size: {files: 120, loc: 15269, tokens: 285235}
+requires: [python 3.12, node 22]
+setup: [python -m venv .venv, ".venv/bin/python -m pip install -r requirements-dev.txt", cp .env.example .env, ".venv/bin/python scripts/migrate.py", ".venv/bin/python examples/cargar_datos.py"]
+build: null
+run: ".venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000"
+test: ".venv/bin/python -m pytest"
+port: 8000
+open: /teams
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: app/main.py, role: 'App setup, middleware, routers and optional scheduler'}
+  - {path: app/routers, role: API endpoints}
+  - {path: app/services/sync_service.py, role: Data sync and backfill}
+  - {path: app/scrapers, role: Clients for the external data sources}
+  - {path: app/providers, role: Source selection and fictional offline data}
+  - {path: app/models.py, role: Database tables}
+  - {path: app/schemas.py, role: Response shapes}
+  - {path: alembic/versions, role: Database migrations}
+  - {path: tests, role: Test suite}
+customize:
+  - {what: API title and description, where: app/main.py}
+  - {what: 'Database and sync key, set in a .env copy', where: ".env.example"}
+  - {what: Request rate limit defaults, where: app/rate_limit.py}
+  - {what: Suspension rule and API key check, where: app/dependencies.py}
+  - {what: Data source adapters, where: app/providers/__init__.py}
+  - {what: Tournament calendar rules, where: app/season.py}
+  - {what: Sample data, where: examples/cargar_datos.py}
+known_issues: [Real data needs internet and unofficial sources that can fail or block; SofaScore is often blocked, 'MIT license excludes provider data, crests and images', /metrics and /sync/status are public, 'Match week numbers are inferred, so approximate']
+source: https://github.com/CAILLOU77/ligamx-api
+commit: "346af9fdaeaf80a9cf3a9a439be8e823e3b61dd1"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "08110ee1e8aa9294563a1d9a1889df575db07bfd17c1818959e3ab2434ac0fa0"}
+  - {path: NOTICE.md, sha256: "6391072d3661e5c4c7c9c7b89ff47340550d0a69fbce01cad94c7b2a439b492d"}
+copyright: Copyright (c) 2026 Brandon Farid Leon Espinoza
+stars: 1
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,112 @@
+{
+ "category": "asset-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "jobdoesburg--landolfio",
+  "backing_services": [],
+  "size": {
+   "files": 439,
+   "loc": 37284,
+   "tokens": 611789
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync",
+   "cd landolfio && ../.venv/bin/python manage.py migrate"
+  ],
+  "build": null,
+  "run": "cd landolfio && ../.venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": "cd landolfio && ../.venv/bin/python manage.py test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "DJANGO_SETTINGS_MODULE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/JobDoesburg/landolfio",
+  "commit": "fa8ed28a32972141391d768e2118eec080790219",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cef30c454d72b4f4d21584faee3cd1f646637c7dd246b6486c3f6a3898c377e7"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Job Doesburg",
+  "stars": 8,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net, cdnjs.cloudflare.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Django asset management application that runs with SQLite in development, with Moneybird only needed for accounting sync.",
+  "category": "asset-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DJANGO_SETTINGS_MODULE",
+    "value": "website.settings.development"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync",
+   "cd landolfio && ../.venv/bin/python manage.py migrate"
+  ],
+  "build": null,
+  "run": "cd landolfio && ../.venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": "cd landolfio && ../.venv/bin/python manage.py test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net",
+   "cdnjs.cloudflare.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/new/",
+  "title": "Landolfio",
+  "elements": 3
+ },
+ "page_text": "Landolfio\n\nInventarisbeheer\n\nINLOGGEN",
+ "attempts": 1,
+ "usage": {
+  "input": 23802,
+  "output": 698,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05458
+ }
+}

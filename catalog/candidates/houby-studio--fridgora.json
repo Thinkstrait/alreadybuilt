@@ -1,0 +1,187 @@
+{
+ "category": "ecommerce",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "houby-studio--fridgora",
+  "backing_services": [
+   "postgresql",
+   "smtp"
+  ],
+  "size": {
+   "files": 447,
+   "loc": 54625,
+   "tokens": 777538
+  },
+  "requires": [
+   "node 26"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "npm ci",
+   "npm install --no-save @swc/core@1.15.18",
+   "node ace migration:run",
+   "node ace db:seed"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "node ace test unit",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "NODE_ENV",
+   "HOST",
+   "PORT",
+   "APP_KEY",
+   "APP_URL",
+   "DB_HOST",
+   "DB_PORT",
+   "DB_USER",
+   "DB_PASSWORD",
+   "DB_DATABASE",
+   "SMTP_HOST",
+   "SMTP_PORT",
+   "SMTP_IGNORE_TLS",
+   "SWC_NATIVE_BINDING_CACHE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/houby-studio/fridgora",
+  "commit": "1891523f270673f08b883013791c8ca6fdfd0835",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "da52b8ba2fd4af90878044bf04d3b6ca26ce67a2e9a9c53c47f3967a40ba77b3"
+   }
+  ],
+  "copyright": "Copyright (c) 2019 megastary",
+  "stars": 3,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.bunny.net",
+  "Runs scripts during installation: package.json: postinstall: patch-package; package.json: prepare: npm run hooks:install"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete office fridge shop web app that needs only PostgreSQL and SMTP, with Microsoft and Discord sign-in optional.",
+  "category": "ecommerce",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "NODE_ENV",
+    "value": "development"
+   },
+   {
+    "name": "HOST",
+    "value": "0.0.0.0"
+   },
+   {
+    "name": "PORT",
+    "value": "3000"
+   },
+   {
+    "name": "APP_KEY",
+    "value": "test-app-key-test-app-key-test-app-key"
+   },
+   {
+    "name": "APP_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "DB_USER",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "SMTP_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "SMTP_PORT",
+    "value": "1025"
+   },
+   {
+    "name": "SMTP_IGNORE_TLS",
+    "value": "true"
+   },
+   {
+    "name": "SWC_NATIVE_BINDING_CACHE",
+    "value": "/tmp/swc-cache"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "npm ci",
+   "npm install --no-save @swc/core@1.15.18",
+   "node ace migration:run",
+   "node ace db:seed"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "node ace test unit",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.bunny.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Vítejte | Fridgora",
+  "elements": 1
+ },
+ "page_text": "Fridgora\n\nSdílení nápojů a svačin\n\nPřihlásit se",
+ "attempts": 2,
+ "usage": {
+  "input": 62329,
+  "output": 5688,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.18154
+ }
+}

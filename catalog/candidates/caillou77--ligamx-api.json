@@ -1,0 +1,108 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "caillou77--ligamx-api",
+  "backing_services": [],
+  "size": {
+   "files": 120,
+   "loc": 15269,
+   "tokens": 285235
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/python -m pip install -r requirements-dev.txt",
+   "cp .env.example .env",
+   ".venv/bin/python scripts/migrate.py",
+   ".venv/bin/python examples/cargar_datos.py"
+  ],
+  "build": null,
+  "run": ".venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000",
+  "test": ".venv/bin/python -m pytest",
+  "port": 8000,
+  "open": "/teams",
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/CAILLOU77/ligamx-api",
+  "commit": "346af9fdaeaf80a9cf3a9a439be8e823e3b61dd1",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "08110ee1e8aa9294563a1d9a1889df575db07bfd17c1818959e3ab2434ac0fa0"
+   },
+   {
+    "path": "NOTICE.md",
+    "sha256": "6391072d3661e5c4c7c9c7b89ff47340550d0a69fbce01cad94c7b2a439b492d"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Brandon Farid Leon Espinoza",
+  "stars": 1,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete FastAPI REST API that runs on SQLite with fictional sample data, without keys or internet.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/python -m pip install -r requirements-dev.txt",
+   "cp .env.example .env",
+   ".venv/bin/python scripts/migrate.py",
+   ".venv/bin/python examples/cargar_datos.py"
+  ],
+  "build": null,
+  "run": ".venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000",
+  "test": ".venv/bin/python -m pytest",
+  "example": null,
+  "port": 8000,
+  "open": "/teams",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "[{\"name\":\"Club Ejemplo Norte\",\"short_name\":\"NOR\",\"city\":\"Ciudad Norte\",\"colors\":null,\"founded\":null,\"logo_url\":null,\"id\":101,\"stadium\":{\"name\":\"Estadio NOR\",\"city\":\"Ciudad Norte\",\"capacity\":10000,\"latitude\":null,\"longitude\":null,\"id\":101,\"maps_url\":\"https://www.google.com/maps/search/?api=1&query=Estadio+NOR+Ciudad+Norte\"}},{\"name\":\"Deportivo Ficticio Sur\",\"short_name\":\"SUR\",\"city\":\"Ciudad Sur\",\"colors\":null,\"founded\":null,\"logo_url\":null,\"id\":102,\"stadium\":{\"name\":\"Estadio SUR\",\"city\":\"Ciudad Sur\",\"capacity\":10000,\"latitude\":null,\"longitude\":null,\"id\":102,\"maps_url\":\"https://www.google.com/maps/search/?api=1&query=Estadio+SUR+Ciudad+Sur\"}},{\"name\":\"Atlético Muestra\",\"short_name\":\"MUE\",\"city\":\"Ciudad Centro\",\"colors\":null,\"founded\":null,\"logo_url\":null,\"id\":103,\"stadium\":{\"name\":\"Estadio MUE\",\"city\":\"Ciudad Centro\",\"capacity\":10000,\"latitude\":null,\"longitude\":null,\"id\":103,\"maps_url\":\"https://www.google.com/maps/search/?api=1&query=Estadio+MUE+Ciudad+Centro\"}}]",
+ "attempts": 2,
+ "usage": {
+  "input": 45132,
+  "output": 1857,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10884
+ }
+}

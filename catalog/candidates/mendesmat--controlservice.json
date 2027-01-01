@@ -1,0 +1,145 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mendesmat--controlservice",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 367,
+   "loc": 27401,
+   "tokens": 448931
+  },
+  "requires": [
+   "dotnet sdk 10.0",
+   "node 24"
+  ],
+  "setup": [
+   "npm ci --prefix frontend",
+   "dotnet restore backend/ControlService/src/ControlService.API"
+  ],
+  "build": "npm run build --prefix frontend && cp -r frontend/dist/. backend/ControlService/src/ControlService.API/wwwroot && dotnet build backend/ControlService/src/ControlService.API --no-restore",
+  "run": "dotnet run --project backend/ControlService/src/ControlService.API --no-build --no-launch-profile",
+  "test": null,
+  "port": 5000,
+  "open": "/",
+  "env_required": [
+   "ASPNETCORE_ENVIRONMENT",
+   "ASPNETCORE_URLS",
+   "ConnectionStrings__controlservice",
+   "ConnectionStrings__controlservicedb",
+   "ConnectionStrings__database",
+   "Auth__SigningKey",
+   "Admin__Email",
+   "Admin__Password"
+  ],
+  "config_files": [],
+  "source": "https://github.com/MendesMat/ControlService",
+  "commit": "5112fa33d8f48dfe09467a5e368caeedb3525171",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "79803b2c1f92e52715a372b716f0e81cd5733f80d56dab9c9a5892f17839997b"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Matheus Mendes",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is an ERP web application (ASP.NET Core API with a React front-end) that needs only PostgreSQL to start.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   },
+   {
+    "name": "ASPNETCORE_URLS",
+    "value": "http://localhost:5000"
+   },
+   {
+    "name": "ConnectionStrings__controlservice",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__controlservicedb",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__database",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "Auth__SigningKey",
+    "value": "dGVzdHRlc3R0ZXN0dGVzdHRlc3R0ZXN0dGVzdHRlc3Q="
+   },
+   {
+    "name": "Admin__Email",
+    "value": "admin@example.com"
+   },
+   {
+    "name": "Admin__Password",
+    "value": "Test-password-123"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci --prefix frontend",
+   "dotnet restore backend/ControlService/src/ControlService.API"
+  ],
+  "build": "npm run build --prefix frontend && cp -r frontend/dist/. backend/ControlService/src/ControlService.API/wwwroot && dotnet build backend/ControlService/src/ControlService.API --no-restore",
+  "run": "dotnet run --project backend/ControlService/src/ControlService.API --no-build --no-launch-profile",
+  "test": null,
+  "example": null,
+  "port": 5000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5000/",
+  "title": "Control Service",
+  "elements": 3
+ },
+ "page_text": "Entrar\n\nUse o seu login e a sua senha.\n\nLogin\nSenha\nEntrar\nAmbiente de demonstração. Entre com o login admin e a senha admin123. Qualquer visitante usa esta conta: não cadastre dados reais.",
+ "attempts": 3,
+ "usage": {
+  "input": 68151,
+  "output": 5831,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.19462
+ }
+}

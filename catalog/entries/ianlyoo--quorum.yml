@@ -1,0 +1,73 @@
+schema_version: 1
+id: ianlyoo--quorum
+name: Quorum (ZoomCheck)
+description: Matches an Excel roster to Zoom meeting participants so hosts and staff can take attendance.
+category: school-management
+keywords: [attendance, roll call, zoom, online class, training, roster]
+stack: [c#, asp.net-core, javascript, sqlite]
+app_type: web
+features:
+  - text: Upload an Excel roster with groups
+    evidence: [src/ZoomCheck.Infrastructure/Roster/ExcelRosterParser.cs]
+  - text: Match by email, name or alias; flag doubtful ones
+    evidence: [src/ZoomCheck.Core/Services/AttendanceMatcher.cs]
+  - text: Sync live participants from the Zoom Dashboard API
+    evidence: [src/ZoomCheck.Backend/Services/ZoomLiveSyncService.cs]
+  - text: Sync from a Zoom App via encrypted relay
+    evidence: [src/ZoomCheck.Backend/Services/ZoomRelayService.cs]
+  - text: Manual matching, exclusions and reviews
+    evidence: [src/ZoomCheck.Backend/Controllers/MeetingParticipantsController.cs]
+  - text: CSV export
+    evidence: [src/ZoomCheck.Backend/Controllers/MeetingsController.cs]
+  - text: Read-only sharing link through the relay
+    evidence: [src/ZoomCheck.Backend/Controllers/SharingController.cs]
+  - text: Optional AI reading of camera state from screen
+    evidence: [src/ZoomCheck.Backend/Controllers/VisionController.cs]
+not_included: [User accounts or login, Reports across several meetings]
+good_for: Hosts taking roll in Zoom classes or trainings
+not_for: Teams, Google Meet or a hosted multi-user service
+data_model: [RosterPerson, ParticipantEvent, manual_aliases, meeting_connection_observations, meeting_exclusions, meeting_reviews, vision_audit]
+auth: [none]
+external_services: [Zoom]
+backing_services: []
+ui_languages: [ko, en, es]
+size: {files: 220, loc: 35278, tokens: 661529}
+requires: [dotnet sdk 8.0, node 22]
+setup: [dotnet restore ZoomCheck.sln]
+build: dotnet build ZoomCheck.sln --no-restore
+run: dotnet run --project src/ZoomCheck.Backend --no-build
+test: dotnet test ZoomCheck.sln --no-build
+port: 5078
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/ZoomCheck.Backend/BackendApp.cs, role: Service registration and HTTP pipeline}
+  - {path: src/ZoomCheck.Backend/Controllers, role: Local HTTP API}
+  - {path: src/ZoomCheck.Backend/wwwroot, role: 'Dashboard HTML, JavaScript and CSS'}
+  - {path: src/ZoomCheck.Core, role: Models and name matching}
+  - {path: src/ZoomCheck.Infrastructure, role: 'Excel parsing, SQLite storage and attendance board'}
+  - {path: src/ZoomCheck.Relay, role: 'Self-hosted relay, Zoom App and share viewer'}
+  - {path: src/ZoomCheck.Vision, role: Optional screen-reading module}
+  - {path: tests, role: ".NET and Node tests"}
+customize:
+  - {what: Header and footer branding, where: src/ZoomCheck.Backend/wwwroot/index.html}
+  - {what: Colors and layout, where: src/ZoomCheck.Backend/wwwroot/styles.css}
+  - {what: 'Port, database path, update repository (author''s by default)', where: src/ZoomCheck.Backend/appsettings.json}
+  - {what: Name matching rules, where: src/ZoomCheck.Core/Services/AttendanceMatcher.cs}
+  - {what: Accepted roster column headers, where: src/ZoomCheck.Infrastructure/Roster/ExcelRosterParser.cs}
+  - {what: Relay deployment, where: render.yaml}
+known_issues: [Auto-install and screen capture are Windows only]
+source: https://github.com/ianlyoo/quorum
+commit: "2fc23cd35a026a53df5b4188bb8806362a828dbf"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2024aea817e96e52c7663027701836f215b8f7119293e803e029d1f27a6d8f58"}
+copyright: Copyright (c) 2026 AhnRyu
+stars: 2
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

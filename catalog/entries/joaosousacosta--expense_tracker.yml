@@ -1,0 +1,78 @@
+schema_version: 1
+id: joaosousacosta--expense_tracker
+name: Expense Tracker
+description: Tracks personal income, expenses, budgets and savings in private accounts.
+category: expense-tracking
+keywords: [budget, spending, money, bank statement, receipts, savings, personal finance]
+stack: [ruby, ruby-on-rails, sqlite, hotwire]
+app_type: web
+features:
+  - text: Income and expenses by month, CSV export
+    evidence: [app/controllers/entries_controller.rb]
+  - text: Category budgets and expense totals
+    evidence: [app/models/dashboard.rb]
+  - text: Monthly or yearly recurring entries
+    evidence: [app/models/recurring_entry.rb]
+  - text: Savings goals with projected date
+    evidence: [app/models/savings_projection.rb]
+  - text: CSV statement import, duplicate checks
+    evidence: [app/models/import/preview.rb]
+  - text: Text rules that categorize imports
+    evidence: [app/models/categorization_rule.rb]
+  - text: Photo or PDF receipt per entry
+    evidence: [app/controllers/receipts_controller.rb]
+  - text: Month compared with recent average
+    evidence: [app/models/spending_insights.rb]
+  - text: Mandatory TOTP with recovery codes
+    evidence: [app/models/user/two_factor.rb]
+not_included: [Direct bank connections, Multiple currencies, Shared household accounts, Entry text search]
+good_for: A person tracking their own money in euros, by hand or from CSV files
+not_for: Business bookkeeping or families sharing one budget
+data_model: [User, Session, RecoveryCode, Category, Entry, RecurringEntry, SavingsGoal, SavingsContribution, CategorizationRule, Import, ImportRow]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 303, loc: 14190, tokens: 256998}
+requires: [ruby 3.3.14, apt libvips42]
+setup: [bin/setup --skip-server]
+build: bin/rails tailwindcss:build
+run: bin/rails server -b 0.0.0.0 -p 3000
+test: bin/rails test
+port: 3000
+open: /
+env_required: [BUNDLE_PATH]
+config_files: []
+structure:
+  - {path: config/routes.rb, role: URL map}
+  - {path: app/controllers, role: Request handling and sign-in concerns}
+  - {path: app/models, role: 'Records, dashboard, insights and import logic'}
+  - {path: app/models/statement, role: Parses uploaded bank CSV files}
+  - {path: app/views, role: ERB pages and emails}
+  - {path: app/javascript/controllers, role: Stimulus controllers for page behavior}
+  - {path: app/jobs, role: Posts recurring entries and purges old imports}
+  - {path: db/schema.rb, role: Database schema}
+  - {path: test, role: 'Unit, controller and browser tests'}
+customize:
+  - {what: Currency symbol and number format (euro), where: app/helpers/application_helper.rb}
+  - {what: Interface colors, where: app/assets/tailwind/application.css}
+  - {what: Name and links in the navigation bar, where: app/views/shared/_navbar.html.erb}
+  - {what: Name shown in authenticator apps, where: app/models/user/two_factor.rb}
+  - {what: SMTP server and host used in email links, where: config/environments/production.rb}
+  - {what: Password rules, where: app/models/user/password_policy.rb}
+  - {what: Statement upload limits and retention, where: app/models/import.rb}
+  - {what: Database settings, where: config/database.yml}
+known_issues: ['Production has no SMTP setup, yet password resets and some sign-ins need email', The key for config/credentials.yml.enc is not included, vendor/javascript/chartkick.js has CC-BY-4.0 and OFL-1.1 parts]
+source: https://github.com/joaosousacosta/expense_tracker
+commit: "17025fa49d19a42581a0e16d7877aca4464632e8"
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "931c625c034c2440411ae849a002125f6cd6182c4d8e66b8eca65e8db063f993"}
+copyright: Copyright (c) 2026 João Costa
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,156 @@
+{
+ "category": "game",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "hilthontt--stockmarketsimulator",
+  "backing_services": [
+   "postgresql",
+   "rabbitmq",
+   "redis"
+  ],
+  "size": {
+   "files": 963,
+   "loc": 36337,
+   "tokens": 555199
+  },
+  "requires": [
+   "dotnet sdk 11.0",
+   "node 24"
+  ],
+  "setup": [
+   "dotnet restore src/Web.Api/Web.Api.csproj",
+   "dotnet restore tests/Domain.UnitTests",
+   "cd frontend && npx --yes bun install --frozen-lockfile"
+  ],
+  "build": "dotnet build src/Web.Api/Web.Api.csproj --no-restore",
+  "run": "dotnet run --project src/Web.Api --no-build --no-launch-profile & npm --prefix frontend run dev",
+  "test": "dotnet test tests/Domain.UnitTests --no-restore",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "ASPNETCORE_ENVIRONMENT",
+   "ASPNETCORE_URLS",
+   "ConnectionStrings__Database",
+   "ConnectionStrings__Cache",
+   "ConnectionStrings__Redis",
+   "ConnectionStrings__RabbitMq",
+   "ConnectionStrings__Queue",
+   "ConnectionStrings__BlobStorage",
+   "NEXT_TELEMETRY_DISABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/HilthonTT/StockMarketSimulator",
+  "commit": "61a653e7a842be96b0083ff1c6aeef301099c5b6",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "50b1612c7e88e9c3ab4cbd1a586058923e54bcb94cbf984d708b152ddc0a4c65"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Timothy",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete paper-trading web app (.NET API and Next.js client) that runs with local PostgreSQL, Redis and RabbitMQ and needs no external account.",
+  "category": "game",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:11.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql",
+   "redis",
+   "rabbitmq"
+  ],
+  "env": [
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   },
+   {
+    "name": "ASPNETCORE_URLS",
+    "value": "http://localhost:5000"
+   },
+   {
+    "name": "ConnectionStrings__Database",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ConnectionStrings__Cache",
+    "value": "localhost:6379"
+   },
+   {
+    "name": "ConnectionStrings__Redis",
+    "value": "localhost:6379"
+   },
+   {
+    "name": "ConnectionStrings__RabbitMq",
+    "value": "amqp://guest:guest@localhost:5672"
+   },
+   {
+    "name": "ConnectionStrings__Queue",
+    "value": "amqp://guest:guest@localhost:5672"
+   },
+   {
+    "name": "ConnectionStrings__BlobStorage",
+    "value": "UseDevelopmentStorage=true"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore src/Web.Api/Web.Api.csproj",
+   "dotnet restore tests/Domain.UnitTests",
+   "cd frontend && npx --yes bun install --frozen-lockfile"
+  ],
+  "build": "dotnet build src/Web.Api/Web.Api.csproj --no-restore",
+  "run": "dotnet run --project src/Web.Api --no-build --no-launch-profile & npm --prefix frontend run dev",
+  "test": "dotnet test tests/Domain.UnitTests --no-restore",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/login",
+  "title": "StockMarketSimulator · Paper trading for stocks & crypto",
+  "elements": 10
+ },
+ "page_text": "StockMarketSimulator\nToggle theme\nWelcome back\n\nLog in to check on your portfolio.\n\nEmail\nPassword\nForgot password?\nLog in\n\nNew here? Create a free account\n\nA paper-trading simulator. No real money, no real orders.\n\nPractice the market. Keep your money.\n$5,000.00\nin virtual cash to start with\nEvery second\nprices tick, and news moves them\nAround the clock\ncrypto trades when stocks are closed\nEvery day\nnew challenges and a live leaderboard",
+ "attempts": 1,
+ "usage": {
+  "input": 26906,
+  "output": 2733,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08114
+ }
+}

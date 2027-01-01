@@ -1,0 +1,73 @@
+schema_version: 1
+id: marciosobral--comms-crm-core
+name: Comms CRM
+description: Sales CRM for telecom resellers to register orders, customers and plans and track installation.
+category: crm
+keywords: [sales, telecom, internet provider, orders, installation]
+stack: [typescript, nestjs, react, postgresql, prisma]
+app_type: web
+features:
+  - text: Sales with plan price limits and installation scheduling
+    evidence: [apps/api/src/sales/sales.service.ts]
+  - text: Status changes, cancellation and change history
+    evidence: [apps/api/src/sales/sales.controller.ts]
+  - text: Customers with multiple addresses
+    evidence: [apps/api/src/customers/customers.service.ts]
+  - text: Role permissions and CPF/CNPJ masking
+    evidence: [apps/api/src/permissions/permissions.guard.ts, apps/api/src/customers/document-visibility.ts]
+  - text: Revenue reports with CSV export
+    evidence: [apps/api/src/reports/reports.service.ts]
+  - text: In-app notices for sale changes and due days
+    evidence: [apps/api/src/notifications/notifications.service.ts]
+  - text: CSV sales import API with value mapping
+    evidence: [apps/api/src/imports/imports.service.ts]
+not_included: [Leads or sales pipeline, Email or WhatsApp sending, Boleto issuing or online payments, Seller commissions]
+good_for: Telecom resellers in Brazil tracking orders from sale to installation
+not_for: Lead pipelines or non-Portuguese teams
+data_model: [User, Role, Customer, Sale, Plan]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [pt-BR]
+size: {files: 470, loc: 31394, tokens: 428862}
+requires: [node 22]
+setup: [pnpm install --frozen-lockfile, pnpm --filter @comms-crm-core/validation build, 'pnpm db:generate', pnpm --filter @comms-crm-core/api exec prisma migrate deploy, 'pnpm db:seed']
+build: null
+run: pnpm dev
+test: pnpm test
+port: 3000
+open: /login
+env_required: [NODE_USE_ENV_PROXY, COREPACK_ENABLE_DOWNLOAD_PROMPT]
+config_files:
+  - {path: apps/api/.env, purpose: 'API settings: database connection, test JWT secrets and the initial admin.'}
+  - {path: apps/web/.env, purpose: Tells the web app where the API is.}
+structure:
+  - {path: apps/api/src, role: NestJS API modules}
+  - {path: apps/api/prisma, role: 'Database schema, migrations and seed'}
+  - {path: apps/web/src/routes, role: Web screens}
+  - {path: apps/web/src/components, role: Interface components}
+  - {path: apps/web/src/hooks, role: Data loading and sale form logic}
+  - {path: packages/validation/src, role: 'CPF, CNPJ, phone, CEP and bank validators'}
+  - {path: deploy, role: 'Docker Compose, backups and server scripts'}
+customize:
+  - {what: 'Initial sale statuses, payment methods and other lists', where: clients/example/seed.json}
+  - {what: 'App name: VITE_APP_NAME in a copy of this file', where: apps/web/.env.example}
+  - {what: 'Default PDV and system, in a copy of this file', where: apps/api/.env.example}
+  - {what: Colors and theme, where: apps/web/src/styles/globals.css}
+  - {what: Menu entries, where: apps/web/src/components/shell/nav-items.ts}
+  - {what: 'Sale rules, including price range', where: apps/api/src/sales/sales.service.ts}
+  - {what: Database tables, where: apps/api/prisma/schema.prisma}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Postal code lookup needs internet, Canceling needs an active sale status named CANCELADA]
+source: https://github.com/marciosobral/comms-crm-core
+commit: "72fe2f1a516a341577381adac1f32e62acd668bf"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2df107b0f808d101d882d78a4509c95c01acea23a8f73464d38caacb8b3cd369"}
+copyright: Copyright (c) 2026 Márcio Sobral
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

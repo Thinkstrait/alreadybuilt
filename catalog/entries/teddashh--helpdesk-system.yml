@@ -1,0 +1,77 @@
+schema_version: 1
+id: teddashh--helpdesk-system
+name: Helpdesk Helper
+description: Service desk for staff and customer requests, with tickets linked to IT assets.
+category: helpdesk
+keywords: [helpdesk, ticketing, it support, service desk, asset tracking, facilities]
+stack: [typescript, react, fastify, postgresql, redis]
+app_type: web
+features:
+  - text: Tickets with replies, internal notes and file attachments
+    evidence: [server/tickets.ts]
+  - text: Service request forms and equipment requests
+    evidence: [server/catalog.ts, server/equipment.ts]
+  - text: Tracks hardware, licenses and consumables
+    evidence: [server/assets.ts]
+  - text: Knowledge answers with citations; optional AI model
+    evidence: [server/assistant.ts]
+  - text: Response targets, ticket routing and escalation
+    evidence: [server/policy.ts]
+  - text: Separate department workspaces from templates
+    evidence: [server/desks.ts]
+  - text: Customer portal with emailed sign-in links
+    evidence: [server/customers.ts]
+  - text: MCP agent access; people approve proposed changes
+    evidence: [server/mcp.ts]
+  - text: SMTP notifications for ticket activity
+    evidence: [server/mail.ts]
+  - text: Snipe-IT data import with preview
+    evidence: [server/migrate.ts]
+not_included: [Live chat, Built-in two-factor authentication, Slack integration]
+good_for: Self-hosting IT, HR or facilities teams that want tickets and asset records.
+not_for: Those wanting a hosted service or a very small ticket form.
+data_model: [users, tickets, messages, assets, articles]
+auth: [email-password, sso, api-key, other]
+external_services: []
+backing_services: [postgresql, redis]
+ui_languages: [en, zh-TW]
+size: {files: 157, loc: 37513, tokens: 451234}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: null
+port: 3410
+open: /
+env_required: [DATABASE_URL, REDIS_URL, ADMIN_EMAIL, ADMIN_PASSWORD]
+config_files: []
+structure:
+  - {path: server/app.ts, role: Builds the Fastify app and registers routes}
+  - {path: server/main.ts, role: 'Startup, environment checks and background jobs'}
+  - {path: server/schema.sql, role: 'Creates tables such as users, tickets, messages and assets'}
+  - {path: server/tickets.ts, role: 'Ticket creation, replies and updates'}
+  - {path: server/desks.ts, role: Workspaces and access scoping}
+  - {path: server/assets.ts, role: Asset and inventory routes}
+  - {path: web/customer.tsx, role: 'Customer sign-in, ticket list, new ticket and reply screens'}
+  - {path: test, role: API and browser tests}
+customize:
+  - {what: Product name, where: server/brand.ts}
+  - {what: Workspace templates and their request forms, where: server/templates.ts}
+  - {what: Seeded sla table hours for each ticket priority, where: server/schema.sql}
+  - {what: Email notification subject and text, where: server/mail.ts}
+  - {what: AI model system prompt, where: server/assistant.ts}
+  - {what: 'Deployment settings, set in a copy named .env', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.']
+source: https://github.com/teddashh/helpdesk-system
+commit: "531374366873914b55e664ad793d8e884deeff3f"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5a440588308d223e2a1d5b6fbf393f7054733808c67c764ec3d30cddf684923d"}
+copyright: Copyright (c) 2026 teddashh
+stars: 7
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

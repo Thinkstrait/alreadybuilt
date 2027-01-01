@@ -1,0 +1,70 @@
+schema_version: 1
+id: iambipinpaul--homedeskgo
+name: HomeDesk Go
+description: Web portal for controlling your own computers over Remote Desktop from a browser.
+category: home-automation
+keywords: [remote desktop, remote access, home pc, remote control, work from home]
+stack: [c#, aspnet-core, blazor, postgresql]
+app_type: web
+features:
+  - text: RDP desktop in the browser
+    evidence: [src/HomeDeskGo.Backend/Features/RemoteDesktop/RelayEndpoint.cs]
+  - text: Computer list from server settings
+    evidence: [src/HomeDeskGo.Backend/Features/RemoteDesktop/ComputerCatalog.cs]
+  - text: Remote audio, microphone, fullscreen
+    evidence: [src/UI/HomeDeskGo.UI.Web.Client/Features/RemoteDesktop/DesktopViewer.razor]
+  - text: Authenticator 2FA, recovery codes
+    evidence: [src/UI/HomeDeskGo.UI.Web.Client/Features/Auth/TwoFactorSettings.razor]
+  - text: Passkey sign-in
+    evidence: [src/HomeDeskGo.Backend/Features/Auth/PasskeyLogin.cs]
+  - text: Role permissions
+    evidence: [src/HomeDeskGo.Backend/Features/Roles/UpdateRolePermissions.cs]
+  - text: Google sign-in
+    evidence: [src/HomeDeskGo.Backend/Features/Auth/ExternalLogin.cs]
+not_included: [Clipboard sharing, File transfer, Adding PCs in the web UI, VNC or SSH connections, Per-PC access rules]
+good_for: Reaching a few home PCs that run RDP on a private network
+not_for: Remote support or large PC fleets
+data_model: [ApplicationUser, ApplicationRole, Tenant, UserRefreshToken, TwoFactorCredential]
+auth: [email-password, other, oauth]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 514, loc: 43370, tokens: 826759}
+requires: [dotnet sdk 10.0]
+setup: [pwsh --version || dotnet tool install --tool-path .tools PowerShell, if command -v pwsh; then pwsh ./scripts/setup-client.ps1; else .tools/pwsh ./scripts/setup-client.ps1; fi, dotnet restore src/UI/HomeDeskGo.UI.Web/HomeDeskGo.UI.Web.csproj, dotnet build src/UI/HomeDeskGo.UI.Web/HomeDeskGo.UI.Web.csproj --no-restore, dotnet run --project src/HomeDeskGo.Backend.Migrator --no-launch-profile]
+build: dotnet build src/UI/HomeDeskGo.UI.Web/HomeDeskGo.UI.Web.csproj
+run: dotnet run --project src/UI/HomeDeskGo.UI.Web --no-build --no-launch-profile
+test: null
+port: 8080
+open: /
+env_required: [ConnectionStrings__appDb, ASPNETCORE_ENVIRONMENT, DOTNET_ENVIRONMENT, ASPNETCORE_URLS, Urls__RootUiUrl, Urls__ServerApiBaseUrl]
+config_files: []
+structure:
+  - {path: src/UI/HomeDeskGo.UI.Web, role: Combined web host}
+  - {path: src/UI/HomeDeskGo.UI.Web.Client, role: Blazor pages and components}
+  - {path: src/HomeDeskGo.Backend/Features, role: API features}
+  - {path: src/UI/HomeDeskGo.UI.Web/wwwroot/remote-desktop, role: Browser RDP viewer}
+  - {path: src/HomeDeskGo.Backend.Migrator, role: Database migration runner}
+  - {path: tests, role: Tests}
+customize:
+  - {what: 'Computers to connect to (Rdp:Computers)', where: src/UI/HomeDeskGo.UI.Web/appsettings.json}
+  - {what: RDP options such as clipboard and sound, where: src/UI/HomeDeskGo.UI.Web/wwwroot/remote-desktop/viewer.js}
+  - {what: Connect screen, where: src/UI/HomeDeskGo.UI.Web.Client/Features/RemoteDesktop/DesktopViewer.razor}
+  - {what: Allowed computer address ranges, where: src/HomeDeskGo.Backend/Features/RemoteDesktop/RdpComputer.cs}
+  - {what: Password rules, where: src/HomeDeskGo.Backend/Web/Authentication/AuthenticationRegistration.cs}
+  - {what: Styles, where: src/UI/HomeDeskGo.UI.Web.Client/wwwroot/app.css}
+  - {what: 'Domain, PC and passwords, set in your copy', where: deploy/compose.proxy.yml}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Desktop connections need HTTPS, Run scripts/setup-client.ps1 before building, 'First account: Bootstrap__RootEmail, Bootstrap__RootPassword']
+source: https://github.com/iambipinpaul/HomeDeskGo
+commit: "41b040a3639cf6aa940314961352b7309bc06098"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "173fc3874baa748040c5614f697b7dc889832238f9b8144ded007ad7e37e1a7a"}
+copyright: Copyright (c) 2026 Bipin Paul
+stars: 1
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

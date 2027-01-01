@@ -1,0 +1,141 @@
+{
+ "category": "scheduling",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "lizhuofan-curry--lab-schedule",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 434,
+   "loc": 60653,
+   "tokens": 975549
+  },
+  "requires": [
+   "node 24",
+   "apt fonts-noto-cjk poppler-data",
+   "apt poppler-utils"
+  ],
+  "setup": [
+   "cd web && npm ci",
+   "cd web && npm run db:migrate",
+   "cd web && npm run db:seed"
+  ],
+  "build": null,
+  "run": "cd web && npm run dev",
+  "test": "cd web && npm test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "BETTER_AUTH_SECRET",
+   "BETTER_AUTH_URL",
+   "NEXT_PUBLIC_APP_URL",
+   "NEXT_TELEMETRY_DISABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/lizhuofan-curry/lab-schedule",
+  "commit": "36e7f3c8868b3c4a9a588325f57bbea3dc19ab17",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "cf65ee072ef1abeb79620996be7b275012d651600723ecfc502f14963ef7699c"
+   }
+  ],
+  "copyright": "Copyright 2026 Zhuofan Li",
+  "stars": 6,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted lab collaboration web app that needs only PostgreSQL; model, WeChat and academic-system features are optional.",
+  "category": "scheduling",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [
+   "poppler-utils",
+   "poppler-data",
+   "fonts-noto-cjk"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "BETTER_AUTH_SECRET",
+    "value": "test-secret-test-secret-test-secret-1234"
+   },
+   {
+    "name": "BETTER_AUTH_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "NEXT_PUBLIC_APP_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd web && npm ci",
+   "cd web && npm run db:migrate",
+   "cd web && npm run db:seed"
+  ],
+  "build": null,
+  "run": "cd web && npm run dev",
+  "test": "cd web && npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/login?next=%2Fdashboard",
+  "title": "HenuBCI",
+  "elements": 17
+ },
+ "page_text": "HenuBCI\n实验室协作\n今天，\n大家什么时候有空？\n\n查课表、约组会、跟进任务，或连接常用的 AI 助手。\n\n本周共同空闲\n8 个时段\n深色格子为已有安排，其余时间都可以约。\n纸面黄\n夜墨黄\n极夜蓝\n素白灰\n欢迎回来\n登录实验室课表\n\n使用你的学号和密码登录。\n\n学号\n密码\n登录\n游客只读访问\n\n第一次使用？用姓名和学号注册\n\n忘记密码时，请联系项目维护者协助重置。\n\n湘ICP备2026056974号-1",
+ "attempts": 1,
+ "usage": {
+  "input": 30371,
+  "output": 1319,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07393
+ }
+}

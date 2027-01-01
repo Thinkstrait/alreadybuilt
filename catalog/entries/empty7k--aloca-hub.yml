@@ -1,0 +1,71 @@
+schema_version: 1
+id: empty7k--aloca-hub
+name: AlocaHub
+description: Manages consultants, clients, openings and candidates for IT consultancies.
+category: hr-recruiting
+keywords: [staffing, recruitment, allocation, consultancy, bench, talent, hiring]
+stack: [java, spring-boot, react, typescript, postgresql]
+app_type: web
+features:
+  - text: Caps allocations at 100% across overlapping dates
+    evidence: [backend/src/main/java/io/github/empty7k/alocahub/service/AlocacaoService.java]
+  - text: Scores staff and candidates against openings
+    evidence: [backend/src/main/java/io/github/empty7k/alocahub/service/MatchingService.java]
+  - text: Tracks applications by hiring stage
+    evidence: [backend/src/main/java/io/github/empty7k/alocahub/service/CandidaturaService.java]
+  - text: AI chat over staff, candidates and openings
+    evidence: [backend/src/main/java/io/github/empty7k/alocahub/ai/AiRagService.java]
+  - text: Dashboard of occupancy and availability
+    evidence: [frontend/src/pages/DashboardPage.tsx]
+  - text: Four user roles
+    evidence: [backend/src/main/java/io/github/empty7k/alocahub/config/SecurityConfig.java]
+  - text: Audit log screen for admins
+    evidence: [frontend/src/pages/AuditoriaPage.tsx]
+not_included: [Billing or invoicing, Timesheets, Email notifications, Résumé uploads]
+good_for: IT consultancies placing consultants on client projects
+not_for: Teams needing billing or payroll
+data_model: [Usuario, Empresa, Colaborador, Candidato, Vaga, Candidatura, Alocacao]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [pt-BR]
+size: {files: 319, loc: 24896, tokens: 422213}
+requires: [maven 3, java 21, node 22]
+setup: [cd frontend && npm ci]
+build: cd backend && mvn -B -DskipTests package
+run: java -jar backend/target/aloca-hub-0.0.1-SNAPSHOT.jar & cd frontend && npm run dev -- --host 0.0.0.0
+test: cd frontend && npm test
+port: 5173
+open: /
+env_required: [SPRING_PROFILES_ACTIVE, DB_URL, DB_USERNAME, DB_PASSWORD, JWT_SECRET, AI_CHAT_PROVIDER, AI_EMBEDDING_PROVIDER, AI_VECTOR_DIMENSIONS, OLLAMA_PULL_STRATEGY, OPENAI_API_KEY]
+config_files: []
+structure:
+  - {path: backend/src/main/java/io/github/empty7k/alocahub/controller, role: REST endpoints}
+  - {path: backend/src/main/java/io/github/empty7k/alocahub/service, role: Business rules}
+  - {path: backend/src/main/java/io/github/empty7k/alocahub/ai, role: 'AI indexing, chat and tools'}
+  - {path: backend/src/main/java/io/github/empty7k/alocahub/entity, role: Stored entities}
+  - {path: backend/src/main/resources/db/changelog, role: Database migrations}
+  - {path: frontend/src/pages, role: Screens}
+  - {path: frontend/src/components, role: Layout and UI parts}
+customize:
+  - {what: Menu items and sidebar brand, where: frontend/src/components/layout/Sidebar.tsx}
+  - {what: Colors and theme, where: frontend/src/index.css}
+  - {what: Login page texts, where: frontend/src/pages/LoginPage.tsx}
+  - {what: Matching score weights, where: backend/src/main/java/io/github/empty7k/alocahub/service/MatchingService.java}
+  - {what: API role permissions, where: backend/src/main/java/io/github/empty7k/alocahub/config/SecurityConfig.java}
+  - {what: AI system prompt, where: backend/src/main/java/io/github/empty7k/alocahub/config/AiConfig.java}
+  - {what: 'Database, secrets and AI settings, set in a .env copy', where: backend/.env.example}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'AI assistant needs an Ollama server with models, or an OpenAI key', First admin is set with ADMIN_BOOTSTRAP_EMAIL and ADMIN_BOOTSTRAP_PASSWORD]
+source: https://github.com/Empty7k/aloca-hub
+commit: d2c8d7a3135e21a03a55a3f577e9b5a1923f875c
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f4f1406d3d3c649399cce9ca5a340a47d03005e69543ccca8a4c5cbaccde6780}
+copyright: Copyright (c) 2026 David Alex
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

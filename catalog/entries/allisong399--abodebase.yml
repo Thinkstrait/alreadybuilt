@@ -1,0 +1,71 @@
+schema_version: 1
+id: allisong399--abodebase
+name: AbodeBase
+description: A site where an admin writes tech lessons with quizzes and anyone can read them without an account.
+category: learning-lms
+keywords: [lessons, tutorials, quiz, education, coding, students]
+stack: [java, spring-boot, nextjs, mysql, typescript]
+app_type: web
+features:
+  - text: Lesson list with area and language filters and sorting
+    evidence: [web/src/app/(public)/lessons/(list)/page.tsx]
+  - text: Lesson pages with outline, code copying and vocabulary list
+    evidence: [web/src/features/lessons/reader/lesson-article.tsx]
+  - text: Quizzes that check answers and explain them
+    evidence: [web/src/features/lessons/reader/lesson-quiz.tsx]
+  - text: Admin block editor with autosave, reordering and images
+    evidence: [web/src/features/lessons/editor/content-editor.tsx]
+  - text: Draft edits stay hidden until published
+    evidence: [api/src/main/java/com/abodebase/api/content/service/PublishService.java]
+  - text: API login and sign-up with rate limits
+    evidence: [api/src/main/java/com/abodebase/api/auth/controller/AuthController.java]
+not_included: [Courses, Progress tracking, Flashcards, Learner login pages, Public search, Password reset, Deleting lessons, User management screens]
+good_for: A single author publishing coding tutorials with quizzes
+not_for: Schools needing courses, student accounts or several teachers
+data_model: [User, Role, Lesson, Topic, ContentSection, ContentBlock, Image, PublishedContent]
+auth: [email-password]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 280, loc: 25765, tokens: 442512}
+requires: [maven 3, java 21, node 24]
+setup: [cd web && npm ci]
+build: cd api && mvn -B -DskipTests package && cd ../web && npm run build
+run: java -jar api/target/api-0.0.1-SNAPSHOT.jar & cd web && npm run start
+test: null
+port: 3000
+open: /
+env_required: [DB_HOST, DB_PORT, DB_NAME, DB_USERNAME, DB_PASSWORD, DB_SSL_MODE, ABODEBASE_ADMIN_USERNAME, ABODEBASE_ADMIN_EMAIL, ABODEBASE_ADMIN_PASSWORD, ABODEBASE_COOKIE_SECURE]
+config_files:
+  - {path: web/public/_vercel/insights/script.js, purpose: 'Empty stand-in for the Vercel Analytics script, so pages do not get a 404 outside Vercel.'}
+structure:
+  - {path: api/src/main/java/com/abodebase/api/auth, role: 'Accounts, sessions and security rules'}
+  - {path: api/src/main/java/com/abodebase/api/content, role: 'Lessons, blocks, publishing and images'}
+  - {path: api/src/main/resources/db/migration, role: Flyway database schema}
+  - {path: web/src/app, role: Public and admin pages}
+  - {path: web/src/features/lessons, role: 'Lesson editor, reader and lists'}
+  - {path: web/src/components, role: Shared layout and interface parts}
+  - {path: web/src/lib/api, role: Website calls to the API}
+  - {path: compose.yaml, role: Local MySQL database}
+customize:
+  - {what: Logo, where: web/src/components/ui/logo.tsx}
+  - {what: 'Colors, fonts and other design tokens', where: web/src/app/globals.css}
+  - {what: Home page text, where: web/src/app/(public)/page.tsx}
+  - {what: Display labels for lesson choices, where: web/src/features/lessons/labels.ts}
+  - {what: API settings such as sign-up and image storage, where: api/src/main/resources/application.yaml}
+  - {what: Which API paths are public or admin only, where: api/src/main/java/com/abodebase/api/auth/config/SecurityConfig.java}
+  - {what: Database tables, where: api/src/main/resources/db/migration}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', 'Admin username: 3-30 letters or digits, not reserved like admin', Set ABODEBASE_COOKIE_SECURE=false if login fails over plain HTTP, Image uploads need CLOUDINARY_URL]
+source: https://github.com/AllisonG399/AbodeBase
+commit: "141a508ebaf8c8f04c12d30b74aaffe557c588aa"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "159fa912e78f15a0197e583e3448d2f45637a6a7cf896d9f8572ce8f645c2ae8"}
+copyright: Copyright (c) 2026 Allison Golden
+stars: 1
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

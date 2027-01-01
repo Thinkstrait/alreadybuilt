@@ -1,0 +1,101 @@
+{
+ "category": "chatbot-rag",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "thoser666--jclaw",
+  "backing_services": [],
+  "size": {
+   "files": 643,
+   "loc": 61005,
+   "tokens": 1086993
+  },
+  "requires": [
+   "maven 3",
+   "java 25"
+  ],
+  "setup": [
+   "mvn -B dependency:go-offline",
+   "mvn -B test -Dtest=AgentCommandTest"
+  ],
+  "build": "mvn -B package -DskipTests",
+  "run": "java -jar target/jclaw-0.1.0.jar",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/thoser666/JClaw",
+  "commit": "54eb323dad90efe0cda40b13def1c1db8248ae63",
+  "main_language": "java",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ac96acd5621747313e9522272eb14cb5ba4e0448cf88f54f10f3248ac300ad1a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 JClaw contributors",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Spring Boot AI agent with a web UI that starts without Ollama; only the agent tasks need a language model.",
+  "category": "chatbot-rag",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-25",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "mvn -B dependency:go-offline",
+   "mvn -B test -Dtest=AgentCommandTest"
+  ],
+  "build": "mvn -B package -DskipTests",
+  "run": "java -jar target/jclaw-0.1.0.jar",
+  "test": "mvn -B test",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "JClaw Control",
+  "elements": 10
+ },
+ "page_text": "JC\nJClaw\nControl-UI\n●\nAgent\n☰\nSessions\n★\nZiele\n☰\nKonversationen\n✓\nSkills\n■\nPlugins\n☼\nLight\nv0.1.0-rc.1\nAgent\n\nFührt eine Aufgabe über den Agent-Loop aus (inkl. Tool-Calls).\n\nAufgabe\nKontext-ID (optional)\nAusführen\nIm Hintergrund",
+ "attempts": 1,
+ "usage": {
+  "input": 30149,
+  "output": 1549,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07579
+ }
+}

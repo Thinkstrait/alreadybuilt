@@ -1,0 +1,73 @@
+schema_version: 1
+id: ssrjkk--noema
+name: Noema
+description: API server and CLI that uses an LLM to draft code and designs for developer tasks.
+category: developer-tool
+keywords: [ai coding, code generator, system design, dev assistant, bug autofix]
+stack: [python, fastapi, z3]
+app_type: api
+features:
+  - text: HTTP API drafts a solution for a described task
+    evidence: [noema/api/server.py, noema/core/engine.py]
+  - text: Streams reasoning steps and cancels tasks
+    evidence: [noema/api/server.py]
+  - text: CLI think command generates a solution for a task
+    evidence: [noema/cli/main.py]
+  - text: Parses and statically checks Python code before running it
+    evidence: [noema/sandbox/engine.py]
+  - text: Turns incidents into GitHub fix pull requests
+    evidence: [noema/autonomy/fixer.py]
+  - text: Benchmark script runs a YAML list of tasks, providers and models, saving JSON and CSV
+    evidence: [noema/experiments/runner.py]
+not_included: [Web interface for submitting tasks, User accounts and password login, Online payments]
+good_for: Developers wanting a self-hosted base for LLM code generation with checks
+not_for: People wanting a graphical app or a multi-tenant SaaS
+data_model: [EpisodicMemory, SemanticMemory, ProceduralMemory, KnowledgeEntry]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 379, loc: 73010, tokens: 1165588}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[dev,db,grpc]\""]
+build: null
+run: ".venv/bin/noema serve"
+test: null
+port: 8000
+open: /health
+env_required: [NOEMA_LLM__PROVIDER, PIP_USER]
+config_files: []
+structure:
+  - {path: noema/api, role: 'FastAPI app, routes and middleware'}
+  - {path: noema/cli, role: Command line interface}
+  - {path: noema/core, role: 'Engine, reasoning steps and data types'}
+  - {path: noema/neurosymbolic, role: Neural (LLM) and symbolic (Z3) engine code}
+  - {path: noema/sandbox, role: Static checks and code execution}
+  - {path: noema/llm, role: LLM providers and model routing}
+  - {path: noema/modules, role: Domain modules}
+  - {path: noema/autonomy, role: Incident fixing and GitHub pull requests}
+  - {path: noema/config/settings.py, role: Settings schema and defaults}
+  - {path: deploy, role: 'Helm, Terraform, monitoring and sandbox image'}
+customize:
+  - {what: 'LLM provider, model, ports and CORS', where: settings.yaml}
+  - {what: Add or change an LLM provider, where: noema/llm/providers.py}
+  - {what: Reasoning steps and prompts, where: noema/core/chain_of_thought.py}
+  - {what: Built-in domain knowledge, where: noema/knowledge/domains.py}
+  - {what: Reasoning HTTP endpoints, where: noema/api/server.py}
+  - {what: CLI commands, where: noema/cli/main.py}
+  - {what: 'Compose keys and passwords, set in a copy', where: compose.env.example}
+  - {what: 'Sandbox image (build it, then set sandbox.docker_image)', where: deploy/docker/sandbox.Dockerfile}
+known_issues: ['Fallback LLM provider returns templates, not model output', 'settings.yaml selects Ollama, which must be running', API auth is off until an API key is set, Code runs only in Docker unless trusted local execution is enabled]
+source: https://github.com/ssrjkk/noema
+commit: "1b65be02140dcf99ee4ea85932ace41d6f1b0913"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4abe7af6981b8372d3619ea5202250f8ef1a857ef1bff45cc5f6c5fb27f5da9a"}
+copyright: Copyright (c) 2026 ssrjkk
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

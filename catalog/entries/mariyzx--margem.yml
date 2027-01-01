@@ -1,0 +1,75 @@
+schema_version: 1
+id: mariyzx--margem
+name: Margem
+description: Study notebook in Portuguese with margin questions and spaced review.
+category: notes
+keywords: [study, notes, flashcards, spaced repetition, students, exam prep]
+stack: [typescript, nextjs, nestjs, postgresql, redis, prisma]
+app_type: web
+features:
+  - text: Notebooks with a block note editor
+    evidence: [apps/web/src/components/editor/note-editor.tsx]
+  - text: Marked blanks and questions in the margin
+    evidence: [apps/web/src/components/editor/note-margin.tsx]
+  - text: FSRS daily review of questions and practice
+    evidence: [apps/api/src/reviews/reviews.service.ts]
+  - text: PDF, link and pasted-text study sources
+    evidence: [apps/api/src/sources/sources.service.ts]
+  - text: Optional AI via the user's OpenRouter or Groq
+    evidence: [apps/api/src/ai/ai.service.ts]
+  - text: Study studio with practice and notebook Q&A
+    evidence: [apps/api/src/studio/studio.controller.ts]
+  - text: Data export and account deletion
+    evidence: [apps/api/src/account/account.controller.ts]
+not_included: [Email and password sign-in, Sharing or group study, Offline use, Review reminders, Anki import]
+good_for: Students who write their own notes and want to be quizzed on them later
+not_for: Classes, teams or readers who do not know Portuguese
+data_model: [Notebook, Note, Question, Cloze, Source, PracticeItem, ReviewItem]
+auth: [oauth]
+external_services: [Google OAuth]
+backing_services: [postgresql, redis]
+ui_languages: [pt-BR]
+size: {files: 420, loc: 44806, tokens: 643579}
+requires: [node 26.14.0]
+setup: [pnpm install --frozen-lockfile, pnpm --filter @margem/api exec prisma migrate deploy]
+build: pnpm exec turbo run build --filter=@margem/api
+run: pnpm dev
+test: null
+port: 3000
+open: /entrar
+env_required: [DATABASE_URL, NEXT_PUBLIC_API_URL, NODE_USE_ENV_PROXY, COREPACK_ENABLE_DOWNLOAD_PROMPT]
+config_files:
+  - {path: ".env", purpose: 'Local environment read by the API dev script, pointing at the local PostgreSQL and Redis.'}
+structure:
+  - {path: apps/web/src/app, role: Next.js screens}
+  - {path: apps/web/src/components, role: 'Editor, studio and app shell components'}
+  - {path: apps/web/src/lib/api.ts, role: Web client for the API}
+  - {path: apps/api/src, role: NestJS API modules}
+  - {path: apps/api/prisma/schema.prisma, role: Database schema}
+  - {path: packages/shared/src, role: Zod schemas shared by web and API}
+  - {path: packages/srs/src/index.ts, role: FSRS scheduling wrapper}
+  - {path: packages/ui/src, role: Base UI components}
+  - {path: infra, role: Docker Compose files and deploy scripts}
+customize:
+  - {what: 'Interface texts, in Portuguese', where: apps/web/src/messages/pt-br.ts}
+  - {what: Colors and design tokens, where: packages/config/styles/tokens.css}
+  - {what: Logo wordmark, where: apps/web/src/components/wordmark.tsx}
+  - {what: Installed app name and colors, where: apps/web/src/app/manifest.ts}
+  - {what: Review ratings and scheduling, where: packages/srs/src/index.ts}
+  - {what: AI prompts, where: apps/api/src/ai/prompts}
+  - {what: Per-user limits and AI models (copy to .env), where: ".env.example"}
+  - {what: Google sign-in logic, where: apps/api/src/auth/auth.service.ts}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', Daily review skips marked blanks; only questions and practice show, Sign-in needs Google OAuth credentials (GOOGLE_* variables), 'PDF upload needs S3-compatible storage (S3_BUCKET, AWS keys)']
+source: https://github.com/mariyzx/margem
+commit: a134939dbf63184f492e3be47591d52e613077a2
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "570f45b49adc3bb4d2f0255830b3cf5758a67f234a62b8c2ec9feabaf58bcfb9"}
+copyright: Copyright (c) 2026 Mariana Werneck
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

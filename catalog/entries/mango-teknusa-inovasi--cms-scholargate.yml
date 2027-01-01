@@ -1,0 +1,77 @@
+schema_version: 1
+id: mango-teknusa-inovasi--cms-scholargate
+name: CMS ScholarGate
+description: Indonesian school website with a news CMS and public information requests
+category: blog-cms
+keywords: [school website, sekolah, news, portal, education, cms, ppid]
+stack: [typescript, laravel, php, react]
+app_type: web
+features:
+  - text: School site with news, achievements, clubs, downloads
+    evidence: [routes/web.php]
+  - text: Articles with tags, trash and draft preview links
+    evidence: [app/Http/Controllers/Api/Admin/ArticleAdminController.php]
+  - text: PPID public information requests and tracking
+    evidence: [routes/ppid.php]
+  - text: AI article writing and public site chatbot
+    evidence: [app/Services/Ai/ArticleGenerator.php, app/Services/Ai/RagChatbot.php]
+  - text: Import Instagram posts as articles
+    evidence: [app/Services/InstagramArticleImportService.php]
+  - text: Member sign-up; admin and editor roles
+    evidence: [routes/api.php]
+  - text: Content backup and restore
+    evidence: [app/Services/BackupService.php]
+  - text: Switchable public themes
+    evidence: [app/Services/Theme/ThemeManager.php]
+  - text: Media storage on local disk, R2 or S3
+    evidence: [app/Support/MediaStorage.php]
+not_included: [Student grades or attendance, Online admissions (PPDB), Online payments, Article comments, Account password reset]
+good_for: Indonesian schools needing a website and PPID service
+not_for: Academic records systems or non-Indonesian sites
+data_model: [Article, Category, Tag, Media, User, Achievement, Document, Submission]
+auth: [email-password, oauth, sso]
+external_services: [AI API key (AI features)]
+backing_services: []
+ui_languages: [id]
+size: {files: 347, loc: 42718, tokens: 689089}
+requires: [php 8.4, composer, php extensions in composer.json, node 22]
+setup: [composer install, 'php artisan key:generate', touch database/database.sqlite, php artisan migrate --seed --force, 'php artisan storage:link', npm install --legacy-peer-deps]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: php artisan test
+port: 8000
+open: /
+env_required: []
+config_files:
+  - {path: ".env", purpose: 'Local settings: SQLite database, local file storage and test accounts for the seeder.'}
+structure:
+  - {path: routes, role: 'Web, API, PPID and scheduled command routes'}
+  - {path: app/Http/Controllers, role: 'Page, public API, admin and PPID controllers'}
+  - {path: app/Services, role: 'AI, Instagram, backup, PPID, theme and plugin logic'}
+  - {path: app/Models, role: Database models}
+  - {path: resources/js/themes, role: Default and classic public themes}
+  - {path: resources/js/pages, role: 'Admin pages, PPID pages and fallback public pages'}
+  - {path: resources/js/components, role: Shared interface components}
+  - {path: database/migrations, role: Database schema}
+  - {path: docs/PPID.md, role: 'PPID setup, roles and backup notes'}
+customize:
+  - {what: 'Initial accounts, site texts and sample content', where: database/seeders/DatabaseSeeder.php}
+  - {what: Public page design (overrides resources/js/pages), where: resources/js/themes/default/pages}
+  - {what: Header and navigation layout, where: resources/js/components/layout/Header.tsx}
+  - {what: Colors and global styles, where: resources/js/index.css}
+  - {what: 'Fields of banners, menus, downloads and similar', where: resources/js/admin/resourceConfigs.ts}
+  - {what: 'Database, mail and storage, set in a .env copy', where: ".env.example"}
+known_issues: ['PPDB plugin is only a manifest, no code', PPID emails need a mail server and cron]
+source: https://github.com/Mango-Teknusa-Inovasi/CMS-ScholarGate
+commit: "1cc1fb1ce80d4bac4ea16b2cfe1c7ab8d554fd8c"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "04a779b25ad4c77bd4fe67d7b256d47a23950a1b6ae670142de20802eb3d353f"}
+copyright: Copyright (c) 2026 Mango Teknusa Inovasi
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

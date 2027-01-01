@@ -1,0 +1,73 @@
+schema_version: 1
+id: akcayomerfaruk--vocafolio
+name: Vocafolio
+description: Vocabulary notebooks for language learners, with spaced repetition and AI practice.
+category: flashcards
+keywords: [vocabulary, language learning, flashcards, spaced repetition, speaking]
+stack: [typescript, react, java, spring-boot, postgresql]
+app_type: web
+features:
+  - text: Notebooks for a target and native language
+    evidence: [frontend/src/components/CreateNotebookDialog.tsx]
+  - text: Word lists with labels, search and filters
+    evidence: [frontend/src/pages/WordsPage.tsx]
+  - text: CSV import and export of words and topics
+    evidence: [frontend/src/lib/csv.ts]
+  - text: AI lessons and scheduled reviews
+    evidence: [frontend/src/components/NotebookLesson.tsx, backend/src/main/java/com/vocafolio/entry/ReviewSchedule.java]
+  - text: AI reading, listening, writing and chat
+    evidence: [frontend/src/pages/PracticePage.tsx]
+  - text: Live speaking, shadowing, pronunciation
+    evidence: [frontend/src/components/LivePractice.tsx, frontend/src/pages/SoundPracticePage.tsx]
+  - text: Study statistics and calendar
+    evidence: [frontend/src/pages/StatsPage.tsx]
+not_included: [Password reset, Account deletion, Social or SSO login, Shared notebooks, Anki deck import]
+good_for: Self-hosted study of Turkish, English, Italian, Spanish, German or French
+not_for: Public hosting as is, or classes run by teachers
+data_model: [users, notebooks, words, topics, labels, lessons, readings, listenings, practice_sessions]
+auth: [email-password]
+external_services: [Google Gemini API (AI features only)]
+backing_services: [postgresql]
+ui_languages: [en, de, es, fr, it, tr]
+size: {files: 617, loc: 68062, tokens: 960441}
+requires: [maven 3, java 21, node 22]
+setup: [npm --prefix frontend ci]
+build: mvn -B -f backend/pom.xml -DskipTests package && npm --prefix frontend run build
+run: 'java -jar backend/target/vocafolio-server-0.0.1-SNAPSHOT.jar & until (: </dev/tcp/127.0.0.1/8020) 2>/dev/null; do sleep 1; done; npm --prefix frontend run preview'
+test: null
+port: 5173
+open: /
+env_required: [SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME, SPRING_DATASOURCE_PASSWORD]
+config_files: []
+structure:
+  - {path: frontend/src/App.tsx, role: Routes and page layout}
+  - {path: frontend/src/pages, role: Screens}
+  - {path: frontend/src/components, role: 'Dialogs, lesson and practice UI'}
+  - {path: frontend/src/api, role: Browser calls to the backend}
+  - {path: backend/src/main/java/com/vocafolio, role: 'Spring Boot API, grouped by feature'}
+  - {path: backend/src/main/resources/db/migration, role: Flyway database schema}
+  - {path: backend/compose.yaml, role: Local PostgreSQL container}
+  - {path: scripts, role: 'Windows start, backup and restore'}
+customize:
+  - {what: Interface texts, where: frontend/src/i18n}
+  - {what: Brand name and logo, where: frontend/src/components/Brand.tsx}
+  - {what: Colors and design tokens, where: frontend/src/styles/tokens.css}
+  - {what: Gemini key and daily AI limit (copy to .env), where: ".env.example"}
+  - {what: AI model lists and server settings, where: backend/src/main/resources/application.yaml}
+  - {what: AI provider calls, where: backend/src/main/java/com/vocafolio/ai/GeminiClient.java}
+  - {what: Review intervals, where: backend/src/main/java/com/vocafolio/entry/ReviewSchedule.java}
+  - {what: Login and access rules, where: backend/src/main/java/com/vocafolio/account/SecurityConfiguration.java}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Start and backup scripts are Windows only, No limit on login or registration attempts]
+source: https://github.com/akcayomerfaruk/vocafolio
+commit: "9345f53cf6d0e5056746df3417b2376ceb89af12"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1a65ec6566a77659d602a10209d3442ef7331835d7b6ec75eb20a41b6c0ab009"}
+copyright: Copyright (c) 2026 Ömer Faruk Akçay
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

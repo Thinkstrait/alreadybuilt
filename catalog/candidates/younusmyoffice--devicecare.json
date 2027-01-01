@@ -1,0 +1,173 @@
+{
+ "category": "appointment-queue",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "younusmyoffice--devicecare",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 1085,
+   "loc": 57992,
+   "tokens": 1034309
+  },
+  "requires": [
+   "php 8.3",
+   "composer",
+   "php extensions in composer.json",
+   "node 22",
+   "apt git libfreetype6-dev libicu-dev",
+   "apt libjpeg62-turbo-dev libpng-dev",
+   "apt libzip-dev unzip"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install --no-interaction --prefer-dist",
+   "php artisan key:generate",
+   "npm ci",
+   "php artisan migrate --force",
+   "php artisan db:seed --force",
+   "php artisan storage:link"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "DB_CONNECTION",
+   "DB_HOST",
+   "DB_PORT",
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "APP_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/younusmyoffice/devicecare",
+  "commit": "0331cc6b42949298b1e1eaafeea2f17d42e88f19",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "42d9d1e6f7f5163296deff0c0a0ffc065a2b0a6013a34e2fa8be781e9f59d7c8"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 mydeviceservice",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel repair shop application that runs with MariaDB and simulated payment, SMS and shipping drivers, so no external accounts are needed.",
+  "category": "appointment-queue",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.3-cli-bookworm",
+  "packages": [
+   "libicu-dev",
+   "libzip-dev",
+   "libpng-dev",
+   "libjpeg62-turbo-dev",
+   "libfreetype6-dev",
+   "unzip",
+   "git"
+  ],
+  "php_extensions": [
+   "gd",
+   "intl",
+   "zip",
+   "pdo_mysql",
+   "bcmath",
+   "exif",
+   "pcntl"
+  ],
+  "node": "22",
+  "services": [
+   "mariadb"
+  ],
+  "env": [
+   {
+    "name": "DB_CONNECTION",
+    "value": "mysql"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "3306"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "APP_URL",
+    "value": "http://localhost:8000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "composer install --no-interaction --prefer-dist",
+   "php artisan key:generate",
+   "npm ci",
+   "php artisan migrate --force",
+   "php artisan db:seed --force",
+   "php artisan storage:link"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "php vendor/bin/pest",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Laptop, MacBook and Mobile Repair in Bengaluru | Mydeviceservice.com",
+  "elements": 122
+ },
+ "page_text": "Skip to content\nCookies and local storage\n\nWe use essential cookies and local storage for login sessions, security tokens and preferences. Essential cookies are needed for login and security, so they cannot be turned off on our site. You can accept all cookies or choose essential cookies only. Privacy policy\n\nYou can change your choice at any time from the Cookie settings link at the bottom of every page.\n\nAccept all\nEssential only\nYour city\nBengaluru\nHyderabad\nChennai\nPune\nMumbai\nDelhi\nEN\n·\nहिं\n0000000000\nWhatsApp\nRepair\nBusiness & AMC\nBlog\nTrack\nLogin\n\nLAPTOP, MACBOOK AND DESKTOP REPAIR IN BENGALURU\n\nLaptop repair you can trust, at your doorstep.\n\nFree diagnosis, a written quote before any work begins and a 30-day warranty on repairs. Visit our shop or book a pickup and drop.\n\nBook a repair\nSee repair prices\nBusiness & AMC\n✓\nFree diagnosis\n✓\nWritten quote first\n✓\n30-day warranty\n✓\nPickup and drop\nWhat needs repair?\nLaptop\nMacBook\nMobile\nTablet\nAMC for business\n\nPreventive maintenance",
+ "attempts": 1,
+ "usage": {
+  "input": 22806,
+  "output": 1714,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06275
+ }
+}

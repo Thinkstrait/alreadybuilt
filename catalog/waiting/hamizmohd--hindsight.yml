@@ -1,0 +1,74 @@
+schema_version: 1
+id: hamizmohd--hindsight
+name: Hindsight
+description: Tells teams from logged decisions whether a new decision model is safe to release.
+category: developer-tool
+keywords: [model release, a/b testing, offline testing, rollout, recommender]
+stack: [python, javascript, sqlite, postgresql]
+app_type: web
+features:
+  - text: Approve or block verdicts on a new model from logs
+    evidence: [src/hindsight/gate.py]
+  - text: Checks if a log can support a verdict
+    evidence: [src/hindsight/preflight.py]
+  - text: Checks for harm to named groups
+    evidence: [src/hindsight/segments.py]
+  - text: Converts logs to clean CSV
+    evidence: [src/hindsight/prepare/convert.py]
+  - text: Gradual rollout of an approved model, with rollback
+    evidence: [src/hindsight/rollout.py]
+  - text: Router splits users between models
+    evidence: [src/hindsight/router.py]
+  - text: Optional approval by other people before rollout
+    evidence: [src/hindsight/approvals.py]
+  - text: Audit trail of changes
+    evidence: [src/hindsight/audit.py]
+  - text: Checks a model again on a newer log
+    evidence: [src/hindsight/rechecks.py]
+not_included: [Email or SMS notifications, Password sign-in, Loading logs from data warehouses, Prometheus metrics]
+good_for: Teams testing new offer, ranking or model-routing policies on logged decisions
+not_for: Logs without action probabilities; general web or sales analytics
+data_model: [evaluations, projects, keys, events, people, sessions, rollouts, policies, rechecks]
+auth: [api-key, sso]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 254, loc: 46809, tokens: 852869}
+requires: [python 3.12, apt openssh-client]
+setup: ['python -m pip install -e ".[dev]"']
+build: null
+run: python -m hindsight serve
+test: null
+port: 8321
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/hindsight/api.py, role: HTTP API and serving of the dashboard}
+  - {path: src/hindsight/cli.py, role: Command-line commands}
+  - {path: src/hindsight/engine.py, role: Off-policy estimation from logs}
+  - {path: src/hindsight/database.py, role: Database tables and connections}
+  - {path: src/hindsight/static, role: Dashboard in plain JavaScript}
+  - {path: kits, role: 'JavaScript, Java and Go kits, and nginx settings'}
+  - {path: tests, role: Test suite}
+customize:
+  - {what: Page shell and first title; app.js also sets the title, where: src/hindsight/static/index.html}
+  - {what: Colours and styles, where: src/hindsight/static/app.css}
+  - {what: Release policy fields and validation, where: src/hindsight/config.py}
+  - {what: Verdict rules, where: src/hindsight/gate.py}
+  - {what: Demo scenarios and their texts, where: src/hindsight/demo.py}
+  - {what: Roles and key checks, where: src/hindsight/auth.py}
+known_issues: ['Without HINDSIGHT_TOKEN or company sign-in, local users are admins', Each server runs one evaluation at a time]
+source: https://github.com/hamizmohd/Hindsight
+commit: "29eb22cdc3ee19a87c8f27565b6ead5c30d868f6"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "751b8b304067f3b86437edba5c981cb9d08bdc2b40cc8d111e2716b329dffac7"}
+copyright: Copyright (c) 2026 hamizmohd
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

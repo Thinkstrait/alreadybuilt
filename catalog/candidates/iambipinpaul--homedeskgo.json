@@ -1,0 +1,140 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "iambipinpaul--homedeskgo",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 514,
+   "loc": 43370,
+   "tokens": 826759
+  },
+  "requires": [
+   "dotnet sdk 10.0"
+  ],
+  "setup": [
+   "pwsh --version || dotnet tool install --tool-path .tools PowerShell",
+   "if command -v pwsh; then pwsh ./scripts/setup-client.ps1; else .tools/pwsh ./scripts/setup-client.ps1; fi",
+   "dotnet restore src/UI/HomeDeskGo.UI.Web/HomeDeskGo.UI.Web.csproj",
+   "dotnet build src/UI/HomeDeskGo.UI.Web/HomeDeskGo.UI.Web.csproj --no-restore",
+   "dotnet run --project src/HomeDeskGo.Backend.Migrator --no-launch-profile"
+  ],
+  "build": "dotnet build src/UI/HomeDeskGo.UI.Web/HomeDeskGo.UI.Web.csproj",
+  "run": "dotnet run --project src/UI/HomeDeskGo.UI.Web --no-build --no-launch-profile",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "ConnectionStrings__appDb",
+   "ASPNETCORE_ENVIRONMENT",
+   "DOTNET_ENVIRONMENT",
+   "ASPNETCORE_URLS",
+   "Urls__RootUiUrl",
+   "Urls__ServerApiBaseUrl"
+  ],
+  "config_files": [],
+  "source": "https://github.com/iambipinpaul/HomeDeskGo",
+  "commit": "41b040a3639cf6aa940314961352b7309bc06098",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "173fc3874baa748040c5614f697b7dc889832238f9b8144ded007ad7e37e1a7a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Bipin Paul",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-28",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a self-hosted web portal for remote desktop that starts with PostgreSQL; only connecting to a PC needs an RDP host.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "ConnectionStrings__appDb",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   },
+   {
+    "name": "DOTNET_ENVIRONMENT",
+    "value": "Development"
+   },
+   {
+    "name": "ASPNETCORE_URLS",
+    "value": "http://localhost:8080"
+   },
+   {
+    "name": "Urls__RootUiUrl",
+    "value": "http://localhost:8080"
+   },
+   {
+    "name": "Urls__ServerApiBaseUrl",
+    "value": "http://localhost:8080"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pwsh --version || dotnet tool install --tool-path .tools PowerShell",
+   "if command -v pwsh; then pwsh ./scripts/setup-client.ps1; else .tools/pwsh ./scripts/setup-client.ps1; fi",
+   "dotnet restore src/UI/HomeDeskGo.UI.Web/HomeDeskGo.UI.Web.csproj",
+   "dotnet build src/UI/HomeDeskGo.UI.Web/HomeDeskGo.UI.Web.csproj --no-restore",
+   "dotnet run --project src/HomeDeskGo.Backend.Migrator --no-launch-profile"
+  ],
+  "build": "dotnet build src/UI/HomeDeskGo.UI.Web/HomeDeskGo.UI.Web.csproj",
+  "run": "dotnet run --project src/UI/HomeDeskGo.UI.Web --no-build --no-launch-profile",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login?ReturnUrl=%2F",
+  "title": "Sign in · HomeDesk Go",
+  "elements": 10
+ },
+ "page_text": "HomeDesk Go\nsettings\n\nYour home PCs, wherever you go.\n\nSign in to choose a computer. You’ll use your Windows credentials to connect.\n\nSign in\nEmail \nPassword\nForgot password?\n \nSign in\nor\nkey\nSign in with a passkey\nSettings\nclose\nUse WCAG compliant colors\ninfo\nEnable RTL directionality\ninfo\n\nTheme\n\nAuto (System)\nLight\nDark",
+ "attempts": 1,
+ "usage": {
+  "input": 28645,
+  "output": 1092,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06821
+ }
+}

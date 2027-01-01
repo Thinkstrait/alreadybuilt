@@ -1,0 +1,75 @@
+schema_version: 1
+id: younusmyoffice--devicecare
+name: Mydeviceservice.com
+description: Bookings, quotes, job tracking and invoices for computer repair shops.
+category: scheduling
+keywords: [repair shop, laptop repair, computer service, job card, booking, warranty]
+stack: [php, laravel, filament, livewire, mariadb]
+app_type: web
+features:
+  - text: Repair booking with time slots
+    evidence: [app/Livewire/Repair/BookingWizard.php]
+  - text: Quote approval and repair status flow
+    evidence: [app/Services/RepairService.php]
+  - text: Admin, technician and agent panels
+    evidence: [app/Providers/Filament/AdminPanelProvider.php]
+  - text: Invoices with optional GST
+    evidence: [app/Services/InvoiceService.php]
+  - text: Optional refurbished laptop shop
+    evidence: [app/Services/OrderService.php]
+  - text: Optional buyback and e-waste pickup
+    evidence: [app/Services/BuybackService.php, app/Services/ScrapService.php]
+  - text: Support tickets and optional AI chat
+    evidence: [app/Services/TicketService.php, app/Livewire/Chat/Widget.php]
+  - text: Razorpay and Cashfree payments
+    evidence: [app/Services/Payments/PaymentManager.php]
+not_included: [Separate data per branch, Stripe or PayPal payments, Currencies other than INR]
+good_for: Computer repair shops in India
+not_for: Multi-branch chains
+data_model: [User, RepairJob, Invoice, Order, Product, BuybackRequest, Ticket]
+auth: [other, email-password]
+external_services: [Cashfree or Razorpay]
+backing_services: [mariadb]
+ui_languages: [en, hi]
+size: {files: 1085, loc: 57992, tokens: 1034309}
+requires: [php 8.3, composer, php extensions in composer.json, node 22, apt git libfreetype6-dev libicu-dev, apt libjpeg62-turbo-dev libpng-dev, apt libzip-dev unzip]
+setup: [cp .env.example .env, composer install --no-interaction --prefer-dist, 'php artisan key:generate', npm ci, php artisan migrate --force, 'php artisan db:seed --force', 'php artisan storage:link']
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /
+env_required: [DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD, APP_URL]
+config_files: []
+structure:
+  - {path: routes/web.php, role: Web routes}
+  - {path: routes/api.php, role: 'REST API, off by default'}
+  - {path: app/Services, role: Business rules}
+  - {path: app/Models, role: Database models}
+  - {path: app/Livewire, role: 'Booking, checkout, sell and chat forms'}
+  - {path: app/Filament, role: Staff panel screens}
+  - {path: database/migrations, role: Database schema}
+  - {path: routes/console.php, role: Scheduled tasks}
+customize:
+  - {what: Brand name and contacts (many set in .env), where: config/brand.php}
+  - {what: 'Turn on shop, buyback, e-waste, AMC (set in .env)', where: config/features.php}
+  - {what: Payment gateways and keys (set in .env), where: config/payments.php}
+  - {what: 'Demo data loaded by db:seed', where: database/seeders/DatabaseSeeder.php}
+  - {what: Production seed settings and policy page texts, where: database/seeders/ProductionSeeder.php}
+  - {what: Repair status steps, where: app/Enums/RepairStatus.php}
+  - {what: Customer email wording for repairs, where: app/Services/NotificationService.php}
+  - {what: Site styles, where: resources/css/app.css}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', Local mode accepts sign-in code 123456 unless OTP_DRIVER=email, Production fails to start without live payment keys and OTP setup, 'MIT license excludes logos, commercial photos, restricted catalogs']
+source: https://github.com/younusmyoffice/devicecare
+commit: "0331cc6b42949298b1e1eaafeea2f17d42e88f19"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "42d9d1e6f7f5163296deff0c0a0ffc065a2b0a6013a34e2fa8be781e9f59d7c8"}
+copyright: Copyright (c) 2026 mydeviceservice
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,70 @@
+schema_version: 1
+id: thoser666--jclaw
+name: JClaw
+description: Self-hosted AI agent that runs tasks with tools using a local or OpenAI-style model.
+category: chatbot-rag
+keywords: [ai assistant, ai agent, chatbot, automation, self-hosted]
+stack: [java, spring-boot, spring-ai, h2]
+app_type: web
+features:
+  - text: LLM task loop with tools and run limits
+    evidence: [src/main/java/biz/brumm/domain/service/ClawAgentService.java]
+  - text: Optional file, shell and web tools
+    evidence: [src/main/java/biz/brumm/infrastructure/adapter/out/ai/tool/ShellTool.java]
+  - text: Saved sessions with reset rules
+    evidence: [src/main/java/biz/brumm/domain/service/SessionService.java]
+  - text: Chat channels such as Slack and Discord
+    evidence: [src/main/java/biz/brumm/domain/service/ChannelService.java]
+  - text: MCP tools gated by operator approval
+    evidence: [src/main/java/biz/brumm/infrastructure/mcp/McpToolRegistry.java]
+  - text: Hash-chained audit log
+    evidence: [src/main/java/biz/brumm/domain/service/AuditService.java]
+  - text: Web page to run tasks and manage session goals
+    evidence: [src/main/resources/static/index.html]
+not_included: [Password login or user accounts, Separate data per tenant, English interface, Token-by-token reply streaming]
+good_for: A self-hosted agent on a local model, extended in Java
+not_for: Multi-user services or turnkey document Q&A
+data_model: [chat_message, Session, CronJob, Channel, SessionGoal, AuditEvent]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [de]
+size: {files: 643, loc: 61005, tokens: 1086993}
+requires: [maven 3, java 25]
+setup: ['mvn -B dependency:go-offline', mvn -B test -Dtest=AgentCommandTest]
+build: mvn -B package -DskipTests
+run: java -jar target/jclaw-0.1.0.jar
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/main/java/biz/brumm/domain, role: 'Core models, ports and services'}
+  - {path: src/main/java/biz/brumm/infrastructure, role: 'Web, model, tool, channel and storage adapters'}
+  - {path: src/main/java/biz/brumm/config, role: Settings classes and wiring}
+  - {path: src/main/resources/static, role: Web control page}
+  - {path: src/main/resources/db/migration, role: Flyway database schema}
+  - {path: src/main/resources/sidecar, role: Node.js plugin sidecar}
+customize:
+  - {what: Agent system prompt (German), where: src/main/java/biz/brumm/domain/service/ClawAgentService.java}
+  - {what: 'Model, port, database and feature settings', where: src/main/resources/application.properties}
+  - {what: Name and interface texts in the page, where: src/main/resources/static/index.html}
+  - {what: Colors and layout, where: src/main/resources/static/css/app.css}
+  - {what: Agent tools, where: src/main/java/biz/brumm/infrastructure/adapter/out/ai/tool}
+  - {what: Chat channel adapters, where: src/main/java/biz/brumm/infrastructure/adapter/out/channel}
+  - {what: Schema changes as new migrations, where: src/main/resources/db/migration}
+known_issues: [API authentication is off by default (jclaw.auth.enabled=false)., Needs a running Ollama model or an OpenAI-compatible endpoint., 'Due cron jobs never run: the app does not trigger the scheduler or pass prompts to the agent.']
+source: https://github.com/thoser666/JClaw
+commit: "54eb323dad90efe0cda40b13def1c1db8248ae63"
+main_language: java
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: ac96acd5621747313e9522272eb14cb5ba4e0448cf88f54f10f3248ac300ad1a}
+copyright: Copyright (c) 2026 JClaw contributors
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

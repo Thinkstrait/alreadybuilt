@@ -1,0 +1,72 @@
+schema_version: 1
+id: franboisefran--scorebench
+name: ScoreBench
+description: Runs technical challenges in which invited judges score and rank candidate entries.
+category: giveaway-contest
+keywords: [hackathon, contest, judging, coding test, recruitment, jury]
+stack: [php, laravel, react, inertiajs, postgresql]
+app_type: web
+features:
+  - text: Challenges with scoring criteria and status stages
+    evidence: [app/Http/Controllers/ChallengeController.php]
+  - text: Formula-based scores and ranking with tie-breaks
+    evidence: [app/Domain/Evaluation/Services/RankingCalculator.php]
+  - text: Enrolled candidates submit a repository link or zip
+    evidence: [app/Actions/Challenges/SubmitChallengeEntryAction.php]
+  - text: Entry approval, rejection and appeals
+    evidence: [app/Actions/Evaluation/HomologateSubmissionAction.php]
+  - text: Judge invitations and balanced assignment
+    evidence: [app/Actions/Invitations/InviteEvaluatorAction.php, app/Domain/Evaluation/Services/EvaluatorAllocator.php]
+  - text: Optional blind review
+    evidence: [app/Models/Challenge.php]
+  - text: PDF certificates with public code check
+    evidence: [app/Actions/Certificates/SubmissionCertificateAction.php]
+not_included: [Running or auto-grading code, Plagiarism detection, Online payments, Team entries]
+good_for: Hackathons and technical selections scored by a panel
+not_for: Courses or auto-graded coding tests
+data_model: [User, Challenge, Criterion, Submission, EvaluationAssignment]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql, smtp]
+ui_languages: [pt-BR]
+size: {files: 370, loc: 37350, tokens: 652698}
+requires: [php 8.4, composer, php extensions in composer.json, node 22, apt git libfreetype6-dev libicu-dev, apt libjpeg62-turbo-dev libpng-dev, apt libpq-dev libzip-dev unzip]
+setup: [composer install --no-interaction, npm ci, 'php artisan key:generate', php artisan migrate --seed --force]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: php artisan test
+port: 8000
+open: /
+env_required: []
+config_files:
+  - {path: ".env", purpose: 'Local settings: database, mail server and initial administrator account.'}
+structure:
+  - {path: routes/scorebench.php, role: 'Routes for challenges, entries, judging and admin'}
+  - {path: app/Actions, role: Business operations}
+  - {path: app/Domain/Evaluation, role: 'Formula, ranking and judge allocation logic'}
+  - {path: app/Http/Controllers, role: Request handling}
+  - {path: app/Models, role: Database models}
+  - {path: app/Policies, role: Access rules by role}
+  - {path: database/migrations, role: Database schema}
+  - {path: resources/js/pages, role: React screens}
+  - {path: resources/views, role: PDF and email templates}
+customize:
+  - {what: Landing page text, where: resources/js/pages/welcome.tsx}
+  - {what: Logo in the app, where: resources/js/components/app-logo.tsx}
+  - {what: Visual style, where: resources/css/neobrutalism.css}
+  - {what: 'Appeal window, reminder timing, deletion delay', where: config/scorebench.php}
+  - {what: Sidebar menu, where: resources/js/components/app-sidebar.tsx}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', Email verification is not enforced, Emails and reminders need a queue worker and scheduler]
+source: https://github.com/franboisefran/scorebench
+commit: "7274fc99269d873aa3554f2c212881b2311da748"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1701714c899b619fc97b531c3e11651b7344d28d6b569f7bc5572199c8bce2f9"}
+copyright: Copyright (c) 2026 franboisefran
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

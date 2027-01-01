@@ -1,0 +1,72 @@
+schema_version: 1
+id: houby-studio--fridgora
+name: Fridgora
+description: Office fridge shop where colleagues buy snacks at cost and pay invoices later.
+category: ecommerce
+keywords: [office fridge, snacks, drinks, kiosk, canteen]
+stack: [typescript, adonisjs, vuejs, postgresql]
+app_type: web
+features:
+  - text: Web shop with one-click buying and favourites
+    evidence: [app/services/shop_service.ts]
+  - text: Touchscreen kiosk with keypad ID and basket
+    evidence: [app/controllers/web/kiosk_controller.ts]
+  - text: Stock sold first-in, first-out by delivery
+    evidence: [app/services/order_service.ts]
+  - text: Invoices with payment approval and QR codes
+    evidence: [app/services/invoice_service.ts, app/services/qr_payment_service.ts]
+  - text: Email receipts, reports and reminders
+    evidence: [app/services/notification_service.ts]
+  - text: Audit log
+    evidence: [app/services/audit_service.ts]
+  - text: REST API and MCP server
+    evidence: [app/mcp/server.ts, app/controllers/api/products_controller.ts]
+not_included: [Online card payments, Bank statement matching, Two-factor sign-in, CSV export]
+good_for: Offices sharing snacks at cost
+not_for: Public shops taking card payments
+data_model: [User, Product, Delivery, Order, Invoice]
+auth: [email-password, sso, oauth, api-key]
+external_services: []
+backing_services: [postgresql, smtp]
+ui_languages: [en, cs]
+size: {files: 447, loc: 54625, tokens: 777538}
+requires: [node 26]
+setup: [cp .env.example .env, npm ci, npm install --no-save @swc/core@1.15.18, 'node ace migration:run', 'node ace db:seed']
+build: null
+run: npm run dev
+test: node ace test unit
+port: 3000
+open: /
+env_required: [NODE_ENV, HOST, PORT, APP_KEY, APP_URL, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_DATABASE, SMTP_HOST, SMTP_PORT, SMTP_IGNORE_TLS, SWC_NATIVE_BINDING_CACHE]
+config_files: []
+structure:
+  - {path: start/routes.ts, role: 'Web, kiosk and API routes'}
+  - {path: app/services, role: Business rules}
+  - {path: app/controllers, role: Web and API request handlers}
+  - {path: app/models, role: Database models}
+  - {path: inertia/pages, role: Vue pages}
+  - {path: app/mcp, role: MCP server and tools}
+  - {path: start/scheduler.ts, role: Scheduled jobs}
+  - {path: electron-kiosk, role: Electron kiosk client}
+customize:
+  - {what: 'App name, currency, URL (in .env copied from this)', where: ".env.example"}
+  - {what: Interface texts and translations, where: resources/lang}
+  - {what: Default language (Czech), where: config/i18n.ts}
+  - {what: QR payment format, where: app/services/qr_payment_service.ts}
+  - {what: Purchase and stock rules, where: app/services/order_service.ts}
+  - {what: 'Starting categories, products and users', where: database/seeders}
+  - {what: Database schema, where: database/migrations}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', QR codes use the Czech SPAYD format, Scheduled emails need a separate scheduler process]
+source: https://github.com/houby-studio/fridgora
+commit: "1891523f270673f08b883013791c8ca6fdfd0835"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: da52b8ba2fd4af90878044bf04d3b6ca26ce67a2e9a9c53c47f3967a40ba77b3}
+copyright: Copyright (c) 2019 megastary
+stars: 3
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

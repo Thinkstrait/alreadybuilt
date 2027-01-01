@@ -1,0 +1,126 @@
+{
+ "category": "kanban",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ryanpeacan--tarmac",
+  "backing_services": [],
+  "size": {
+   "files": 459,
+   "loc": 44502,
+   "tokens": 758041
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions intl, pcntl, zip",
+   "node 22",
+   "apt git unzip"
+  ],
+  "setup": [
+   "composer install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "php artisan db:seed --force",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "APP_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/RyanPeacan/tarmac",
+  "commit": "de2b5e19b278fa65b9eace73af74e9eba7874a6a",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "29b9c6a6ffc25898357f2300effdc3148046d80d6118b56bbfd5a5c869618641"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Ryan Peacan",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Tarmac is a complete self-hosted Laravel task board that runs with SQLite and needs no external accounts.",
+  "category": "kanban",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [
+   "git",
+   "unzip"
+  ],
+  "php_extensions": [
+   "intl",
+   "zip",
+   "pcntl"
+  ],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "APP_URL",
+    "value": "http://localhost:8000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "composer install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "php artisan db:seed --force",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "composer test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login",
+  "title": "Login - Tarmac",
+  "elements": 8
+ },
+ "page_text": "Tarmac\nSign in to Tarmac\n\nEnter your email address and password to continue.\n\nEmail address*\nPassword*\nForgot password?\nKeep me signed in on this device\nSign in",
+ "attempts": 1,
+ "usage": {
+  "input": 19457,
+  "output": 1325,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05216
+ }
+}

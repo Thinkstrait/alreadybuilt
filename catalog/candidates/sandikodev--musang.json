@@ -1,0 +1,127 @@
+{
+ "category": "analytics-dashboard",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "sandikodev--musang",
+  "backing_services": [],
+  "size": {
+   "files": 189,
+   "loc": 17943,
+   "tokens": 241165
+  },
+  "requires": [
+   "bun 1.4.4"
+  ],
+  "setup": [
+   "bun install --frozen-lockfile",
+   "bun run db:migrate"
+  ],
+  "build": "bun run --bun build",
+  "run": "bun run start",
+  "test": null,
+  "port": 3000,
+  "open": "/setup",
+  "env_required": [
+   "BETTER_AUTH_URL",
+   "BETTER_AUTH_SECRET",
+   "PAIRING_MASTER_SECRET",
+   "SETUP_TOKEN",
+   "DATABASE_PATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/sandikodev/musang",
+  "commit": "1cb324a2e2100c29814d5e5dcac057f5c28269f4",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f093f78e9f5d0e8c9a0b2f8fbf104fb63d8e1f9bc27f26c406cc82d4ae87d3c6"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 sandikodev",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted SvelteKit dashboard on Bun with embedded SQLite that needs no external account to start.",
+  "category": "analytics-dashboard",
+  "app_type": "web",
+  "verify": "web",
+  "image": "oven/bun:1.4.4",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "BETTER_AUTH_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "BETTER_AUTH_SECRET",
+    "value": "test-secret-test-secret-test-secret-test"
+   },
+   {
+    "name": "PAIRING_MASTER_SECRET",
+    "value": "test-pairing-test-pairing-test-pairing-test"
+   },
+   {
+    "name": "SETUP_TOKEN",
+    "value": "test-setup-token-1234"
+   },
+   {
+    "name": "DATABASE_PATH",
+    "value": "./data/app.db"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bun install --frozen-lockfile",
+   "bun run db:migrate"
+  ],
+  "build": "bun run --bun build",
+  "run": "bun run start",
+  "test": "bun run test",
+  "example": null,
+  "port": 3000,
+  "open": "/setup",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/setup",
+  "title": "Musang Online",
+  "elements": 8
+ },
+ "page_text": "Lewati ke konten\nMusang Online\n\nMuse you musti liat.\n\nPenjaga malam kuota banyak akun Muse: siapa paling siap, siapa menipis, dan kapan resetnya, dalam satu pandangan.\n\nBuat pemilik Musang\n\nPertama kali membuka instance ini: buat akun pemilik dengan email dan kata sandi pilihanmu. Halaman ini tertutup permanen setelah pemilik dibuat; pengguna lain hanya lewat undangan.\n\nNama\nEmail\nKata sandi\nMinimal 12 karakter.\nToken setup\nKode rahasia yang dibuat pengelola server saat instalasi.\nBuat pemilik & masuk",
+ "attempts": 1,
+ "usage": {
+  "input": 30846,
+  "output": 1202,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07371
+ }
+}

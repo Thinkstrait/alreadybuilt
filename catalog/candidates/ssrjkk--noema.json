@@ -1,0 +1,104 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "ssrjkk--noema",
+  "backing_services": [],
+  "size": {
+   "files": 379,
+   "loc": 73010,
+   "tokens": 1165588
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[dev,db,grpc]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/noema serve",
+  "test": null,
+  "port": 8000,
+  "open": "/health",
+  "env_required": [
+   "NOEMA_LLM__PROVIDER",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ssrjkk/noema",
+  "commit": "1b65be02140dcf99ee4ea85932ace41d6f1b0913",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4abe7af6981b8372d3619ea5202250f8ef1a857ef1bff45cc5f6c5fb27f5da9a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 ssrjkk",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete CLI and HTTP API for code generation, and its built-in fallback LLM provider lets it start without any API key or external service.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "NOEMA_LLM__PROVIDER",
+    "value": "fallback"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[dev,db,grpc]\""
+  ],
+  "build": null,
+  "run": ".venv/bin/noema serve",
+  "test": ".venv/bin/python -m pytest tests/ --ignore=tests/test_benchmarks.py --timeout=120",
+  "example": null,
+  "port": 8000,
+  "open": "/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"status\":\"ok\",\"version\":\"1.4.0\",\"uptime_s\":0.1,\"db\":\"not_checked\",\"llm\":\"fallback\",\"workers\":{\"total_submitted\":0,\"total_completed\":0,\"total_failed\":0,\"workers_total\":10,\"workers_busy\":0,\"workers_idle\":10,\"queue_size\":0,\"avg_task_time_ms\":0.0}}",
+ "attempts": 2,
+ "usage": {
+  "input": 50938,
+  "output": 2221,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.12408
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "category": "habit-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "rafaelmoreira18--ascend",
+  "backing_services": [
+   "postgresql",
+   "smtp"
+  ],
+  "size": {
+   "files": 596,
+   "loc": 54101,
+   "tokens": 834042
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci",
+   "npm run migrate"
+  ],
+  "build": "npm run build -w @ascend/api",
+  "run": "npm start -w @ascend/api & npm run web",
+  "test": "npm run test -w @ascend/domain -w @ascend/api -w @ascend/web",
+  "port": 4400,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "purpose": "Local settings from .env.example, pointed at the local PostgreSQL and SMTP ports."
+   }
+  ],
+  "source": "https://github.com/rafaelmoreira18/ascend",
+  "commit": "9aa203eaf86988c309f01928161e3acafac0dd1f",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ab8a76289637f61daf5ae7f1c8b0fad186adf26c5eaa0fd01f9e5e3429c1d092"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Rafael Araujo",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete goals and habits PWA with a NestJS API that runs locally with PostgreSQL, SMTP and local file storage, without any AWS account.",
+  "category": "habit-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "smtp"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "content": "NODE_ENV=development\nAPI_PORT=3200\nWEB_ORIGIN=http://localhost:4400\nDATABASE_ADMIN_URL=postgres://app:app@localhost:5432/app\nDATABASE_OWNER_URL=postgres://ascend_owner:ascend_owner_dev@localhost:5432/ascend\nDATABASE_URL=postgres://ascend_app:ascend_app_dev@localhost:5432/ascend\nTEST_DATABASE_OWNER_URL=postgres://ascend_owner:ascend_owner_dev@localhost:5432/ascend_test\nTEST_DATABASE_URL=postgres://ascend_app:ascend_app_dev@localhost:5432/ascend_test\nSESSION_TTL_DAYS=30\nGUEST_TTL_HOURS=24\nMAIL_DRIVER=smtp\nSMTP_HOST=localhost\nSMTP_PORT=1025\nMAIL_FROM=Ascend <no-reply@ascend.local>\nSTORAGE_DRIVER=local\nSTORAGE_LOCAL_DIR=.data/uploads\nSTORAGE_BUCKET=\nSTORAGE_SIGNING_SECRET=dev-only-change-me\n",
+    "purpose": "Local settings from .env.example, pointed at the local PostgreSQL and SMTP ports."
+   }
+  ],
+  "setup": [
+   "npm ci",
+   "npm run migrate"
+  ],
+  "build": "npm run build -w @ascend/api",
+  "run": "npm start -w @ascend/api & npm run web",
+  "test": "npm run test -w @ascend/domain -w @ascend/api -w @ascend/web",
+  "example": null,
+  "port": 4400,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:4400",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:4400/",
+  "title": "Ascend",
+  "elements": 11
+ },
+ "page_text": "Ascend\nPortuguês\nRun your life on purpose.\n\nHabits, goals and a morning ritual in one calm instrument. See where you stand, decide what matters, act on it every day.\n\nTry the demo\nSign in with e-mail\n\nNo sign-up. A private account with 90 days of sample data, erased after 24 hours.\n\nFive kinds of habit. Build, quit, count, time or weekly, each with the control that fits.\n\nWorks offline. Check in anywhere. It syncs when the connection is back.\n\nYours alone. Every account is isolated in the database, the demo included.",
+ "attempts": 1,
+ "usage": {
+  "input": 27677,
+  "output": 2242,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07777
+ }
+}

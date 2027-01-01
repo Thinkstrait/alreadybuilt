@@ -1,0 +1,77 @@
+schema_version: 1
+id: abdullahrather--career-craft
+name: CareerCraft
+description: 'Job search tool for applicants: CVs, cover letters, job matching and application tracking.'
+category: job-board
+keywords: [resume, cv builder, cover letter, job tracker, career coach]
+stack: [php, laravel, livewire, postgresql]
+app_type: web
+features:
+  - text: Career profile with CV and LinkedIn import
+    evidence: [app/Import/ProfileDraft.php]
+  - text: CV builder with PDF and Word export
+    evidence: [app/Resumes/ResumeDocument.php]
+  - text: AI tailoring and letters with fact check
+    evidence: [app/Ai/FactGuard.php]
+  - text: Job listings ranked by profile
+    evidence: [app/JobSearch/ListingRanker.php]
+  - text: Application tracking board
+    evidence: [app/Models/Application.php]
+  - text: Sends applications, reads replies by email
+    evidence: [app/Applications/EmailSender.php, app/Inbox/MailboxCheck.php]
+  - text: Mock interviews with feedback
+    evidence: [app/Jobs/ReviewInterview.php]
+  - text: Public portfolios and coach workspaces
+    evidence: [app/Http/Controllers/PortfolioController.php, app/Workspaces/Coaching.php]
+  - text: Form-filling browser extension
+    evidence: [extension/fill.js]
+not_included: [Automatic form submission, Employer job postings, Native mobile app]
+good_for: Self-hosting job seekers and career coaches, mainly in Germany
+not_for: Employers hiring staff
+data_model: [User, Profile, Resume, CoverLetter, JobPost, Application, Workspace]
+auth: [email-password, oauth, api-key]
+external_services: []
+backing_services: [postgresql, smtp]
+ui_languages: [en, de]
+size: {files: 655, loc: 47028, tokens: 898801}
+requires: [php 8.6, composer, php extensions in composer.json, node 24, apt git unzip]
+setup: [cp .env.example .env, composer install, 'php artisan key:generate', php artisan migrate --force, npm install]
+build: npx vite build --config vite.offline.config.js
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /
+env_required: [DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD, CACHE_STORE, QUEUE_CONNECTION, MAIL_HOST, MAIL_PORT]
+config_files:
+  - {path: vite.offline.config.js, purpose: Builds assets with the repository's own fonts instead of downloading web fonts.}
+structure:
+  - {path: routes/web.php, role: Pages and their routes}
+  - {path: app/Ai, role: 'AI agents, limits and fact check'}
+  - {path: app/Livewire, role: Interactive screens}
+  - {path: app/Resumes, role: 'CV layout, PDF and Word output'}
+  - {path: app/JobSources, role: Job listing importers}
+  - {path: app/Inbox, role: Mailbox reading and reply matching}
+  - {path: app/Filament, role: Admin panel}
+  - {path: extension, role: Browser extension}
+customize:
+  - {what: Landing page, where: resources/views/home.blade.php}
+  - {what: Colours and styles, where: resources/css/app.css}
+  - {what: Plan limits, where: config/plans.php}
+  - {what: AI instructions, where: resources/prompts}
+  - {what: German interface texts, where: lang/de.json}
+  - {what: Job sources, where: app/JobSources}
+  - {what: Database schema, where: database/migrations}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', AI features need a local Ollama model or a paid provider key, PDF export needs a Gotenberg server]
+source: https://github.com/abdullahrather/career-craft
+commit: be1550d1d63c0cd0d602a1c0992e264121d7ec8b
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "325805a1a5db0b9f0698d26c364eaf919e2b6a8ed58a4b9ae986712c57798aa1"}
+copyright: Copyright (c) 2026 Abdullah Rather
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

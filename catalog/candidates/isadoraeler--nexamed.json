@@ -1,0 +1,117 @@
+{
+ "category": "appointment-queue",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "isadoraeler--nexamed",
+  "backing_services": [],
+  "size": {
+   "files": 132,
+   "loc": 11292,
+   "tokens": 190363
+  },
+  "requires": [
+   "maven 3",
+   "java 21",
+   "apt python3"
+  ],
+  "setup": [
+   "cd backend && mvn -B -ntp test -Dmaven.test.failure.ignore=true"
+  ],
+  "build": "cd backend && mvn -B -ntp package -DskipTests",
+  "run": "python3 -m http.server 5500 -d frontend & java -jar backend/target/api-0.0.1-SNAPSHOT.jar",
+  "test": "cd backend && mvn -B -ntp -o test",
+  "port": 5500,
+  "open": "/login.html",
+  "env_required": [
+   "JWT_SECRET",
+   "ADMIN_EMAIL",
+   "ADMIN_SENHA"
+  ],
+  "config_files": [],
+  "source": "https://github.com/isadoraeler/nexamed",
+  "commit": "3369184f9896703aa537dca774c5390c15db0015",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "462c268db4e4ead41498688663a8aa48a39cbb9e2bdbd9e171cca8946494fd28"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Isadora Roosevelt Eler",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete medical appointment system (Spring Boot API plus static front end) that runs locally with an in-memory H2 database and no external accounts.",
+  "category": "appointment-queue",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-21",
+  "packages": [
+   "python3"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "JWT_SECRET",
+    "value": "test-test-test-test-test-test-test-test"
+   },
+   {
+    "name": "ADMIN_EMAIL",
+    "value": "admin@nexamed.local"
+   },
+   {
+    "name": "ADMIN_SENHA",
+    "value": "testtest1234"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd backend && mvn -B -ntp test -Dmaven.test.failure.ignore=true"
+  ],
+  "build": "cd backend && mvn -B -ntp package -DskipTests",
+  "run": "python3 -m http.server 5500 -d frontend & java -jar backend/target/api-0.0.1-SNAPSHOT.jar",
+  "test": "cd backend && mvn -B -ntp -o test",
+  "example": null,
+  "port": 5500,
+  "open": "/login.html",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5500",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5500/login.html",
+  "title": "Entrar | NexaMed",
+  "elements": 5
+ },
+ "page_text": "NexaMed 🏥\nEntrar\n\nE-mail\n\nSenha\n\nEntrar\n\nAinda não tem conta? Criar conta\n\nProjeto acadêmico e de portfólio. Todos os dados são fictícios.",
+ "attempts": 1,
+ "usage": {
+  "input": 18935,
+  "output": 1877,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05664
+ }
+}

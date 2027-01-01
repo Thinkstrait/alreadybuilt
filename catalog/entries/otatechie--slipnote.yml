@@ -1,0 +1,75 @@
+schema_version: 1
+id: otatechie--slipnote
+name: SlipNote
+description: No-account board where a class shares notes, slides and past papers by link.
+category: file-sharing
+keywords: [class notes, past papers, study materials, school, university, file sharing]
+stack: [php, laravel, vuejs, inertia, sqlite, tailwindcss]
+app_type: web
+features:
+  - text: Create separate class boards, each with a private owner link
+    evidence: [app/Http/Controllers/WorkspacesController.php]
+  - text: Upload PDF, Word, PowerPoint and image files without an account
+    evidence: [app/Http/Controllers/CourseController.php]
+  - text: Search, preview and download files, singly or as ZIPs
+    evidence: [app/Http/Controllers/CourseController.php, routes/web.php]
+  - text: Owner manages courses, pins, reorders and locks uploads
+    evidence: [app/Http/Controllers/CoursesController.php, app/Http/Controllers/CourseController.php]
+  - text: Recover a lost owner link by email
+    evidence: [app/Http/Controllers/WorkspaceRecoveryController.php]
+  - text: Report files; operator removes them and archives boards
+    evidence: [app/Http/Controllers/OperatorController.php]
+  - text: Printable QR code poster for each board
+    evidence: [resources/js/pages/BoardPoster.vue]
+  - text: Optional Telegram alerts for uploads and reports
+    evidence: [app/Services/TelegramNotifier.php]
+not_included: [User accounts, Virus scanning, Comments or chat, Spreadsheet or video uploads]
+good_for: Classes sharing course files through a group chat link
+not_for: Files that must stay private to named people
+data_model: [Workspace, Course, Material, Report, BlockedUpload, Suggestion]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 181, loc: 20968, tokens: 406964}
+requires: [php 8.4, composer, php extensions in composer.json, node 22]
+setup: [composer install, npm ci, 'php artisan key:generate', touch database/database.sqlite, php artisan migrate --force]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: php artisan test --compact
+port: 8000
+open: /
+env_required: []
+config_files:
+  - {path: ".env", purpose: 'Local settings so the app works over plain HTTP; key:generate fills in APP_KEY.'}
+structure:
+  - {path: routes/web.php, role: 'Routes, plus file download and delete handlers'}
+  - {path: app/Http/Controllers, role: 'Board, course, upload, recovery and operator logic'}
+  - {path: app/Models, role: 'Workspace, course and file models; board pruning'}
+  - {path: resources/js/pages, role: Vue pages for boards and courses}
+  - {path: resources/views, role: 'Blade public, legal, operator and email pages'}
+  - {path: database/migrations, role: Database schema}
+  - {path: config/noteshare.php, role: App settings read from the environment}
+  - {path: tests/Feature, role: Feature tests}
+customize:
+  - {what: Home page text, where: resources/views/welcome.blade.php}
+  - {what: Colors and styles, where: resources/css/app.css}
+  - {what: Section names and pin limit, where: app/Models/Material.php}
+  - {what: 'Server upload rules: file types and size', where: app/Http/Controllers/CourseController.php}
+  - {what: 'Storage cap, operator secret, contacts (set in .env copy)', where: ".env.example"}
+  - {what: Empty-board removal periods, where: app/Models/Workspace.php}
+  - {what: Terms of use text, where: resources/views/legal/terms.blade.php}
+known_issues: [Recovery email is hidden while MAIL_MAILER is log, 'Without Docker, raise PHP upload limits for 25 MB files', Inter fonts are under OFL-1.1]
+source: https://github.com/otatechie/slipnote
+commit: f5ce945f10b126aa64f277846ce8c13170412cc2
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "07a4d2fa4185a7111a83b2cda06d3a6c3f0416548a8f68a64a0f4d4ceb5d28e2"}
+copyright: Copyright (c) 2026 Ato Augustine
+stars: 3
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

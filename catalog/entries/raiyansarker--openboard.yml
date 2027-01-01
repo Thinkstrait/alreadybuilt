@@ -1,0 +1,75 @@
+schema_version: 1
+id: raiyansarker--openboard
+name: Open Board
+description: Real-time kanban board for teams, with guest sharing and AI agent access.
+category: kanban
+keywords: [task board, trello, to-do, project, teamwork, agile]
+stack: [typescript, react, tanstack-start, go, laravel-go, sqlite]
+app_type: web
+features:
+  - text: Drag-and-drop lists and cards
+    evidence: [oracle/odysseus/src/components/columns.tsx]
+  - text: Live updates and presence
+    evidence: [oracle/agamemnon/handlers/boards/live.go]
+  - text: Card labels, due dates and checklists
+    evidence: [oracle/agamemnon/handlers/boards/cards.go]
+  - text: Threaded comments
+    evidence: [oracle/agamemnon/handlers/boards/comments.go]
+  - text: Teams, roles and invitations
+    evidence: [oracle/agamemnon/handlers/organizations/invitations.go]
+  - text: Board guests and public links
+    evidence: [oracle/agamemnon/handlers/boards/guests.go, oracle/agamemnon/handlers/boards/sharing.go]
+  - text: Notification inbox
+    evidence: [oracle/agamemnon/handlers/notifications/inbox.go]
+  - text: MCP server for AI agents
+    evidence: [oracle/agamemnon/handlers/agents/mcp.go]
+not_included: [Password sign-in, Gantt or calendar views, Automation rules, Recurring cards, Board import or export]
+good_for: Self-hosted team kanban with AI agents
+not_for: Gantt-style planning
+data_model: [organizations, memberships, boards, lists, cards, comments, board_guests]
+auth: [oauth]
+external_services: [Google or GitHub OAuth app]
+backing_services: []
+ui_languages: [en]
+size: {files: 343, loc: 44884, tokens: 647923}
+requires: [go 1.27, node 24]
+setup: [cd oracle/odysseus && npx -y bun@1.5.0 install --frozen-lockfile, cd oracle/agamemnon && go mod download, 'cd oracle/agamemnon && mkdir -p storage && go run . key:generate && go run . migrate']
+build: cd oracle/odysseus && npm run build && mkdir -p ../agamemnon/public && cp -r dist/client/. ../agamemnon/public/ && cd ../agamemnon && go build -o agamemnon .
+run: cd oracle/agamemnon && ./agamemnon serve
+test: cd oracle/agamemnon && go test ./...
+port: 8000
+open: /
+env_required: [APP_ENV, APP_URL, DATABASE_URL, SESSION_DRIVER, NODE_OPTIONS]
+config_files: []
+structure:
+  - {path: oracle/agamemnon/routes, role: 'API, web and agent routes'}
+  - {path: oracle/agamemnon/handlers/boards, role: 'Board commands, live updates, sharing, photos'}
+  - {path: oracle/agamemnon/handlers/agents, role: MCP server and agent OAuth}
+  - {path: oracle/agamemnon/policies, role: Server-side permissions}
+  - {path: oracle/agamemnon/database/migrations, role: SQLite schema}
+  - {path: oracle/odysseus/src/routes, role: Pages}
+  - {path: oracle/odysseus/src/components, role: Board and card interface}
+  - {path: oracle/odysseus/src/domain, role: 'Client model, commands and ordering'}
+  - {path: Dockerfile, role: Container image}
+customize:
+  - {what: Global styles and theme, where: oracle/odysseus/src/styles.css}
+  - {what: Icon, where: oracle/odysseus/public/favicon.svg}
+  - {what: Sign-in page text, where: oracle/odysseus/src/routes/login.tsx}
+  - {what: New board templates, where: oracle/agamemnon/handlers/boards/boards.go}
+  - {what: Role permissions enforced by the server, where: oracle/agamemnon/policies/permissions.go}
+  - {what: 'OAuth, email and storage settings (copy to .env)', where: oracle/agamemnon/.env.example}
+  - {what: Email designs, where: oracle/odysseus/emails}
+known_issues: ['Unless APP_ENV=production, /api/dev/session signs in @example.com users with no password', Email needs Loops and a queue worker; digests also a scheduler, npm package tinypool has critical flaws]
+source: https://github.com/raiyansarker/openboard
+commit: "77a99cf720e7c8c5f61a8dd54711b1318017693a"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f10ffefc3e7e6ffb854daaffc7b74e97dccf53eec003e9ed5437d06579b85e30}
+copyright: Copyright (c) 2026 Raiyan Sarker
+stars: 1
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

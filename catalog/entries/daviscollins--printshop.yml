@@ -1,0 +1,75 @@
+schema_version: 1
+id: daviscollins--printshop
+name: printshop
+description: Tracks filament, prints, upkeep and model files for Bambu Lab printer owners.
+category: inventory
+keywords: ["3d printing", filament, spool tracker, bambu lab, maintenance, print history, stl files]
+stack: [python, svelte, typescript, docker]
+app_type: web
+features:
+  - text: Spool inventory with weight left
+    evidence: [app/printshop/library.py]
+  - text: Live AMS slots and print progress
+    evidence: [app/printshop/printer.py]
+  - text: Syncs spools from a Bambu account
+    evidence: [app/printshop/bambu.py]
+  - text: Imports orders from screenshots, emails or PDFs
+    evidence: [app/printshop/orders.py]
+  - text: Filament use by month and project
+    evidence: [app/printshop/usage.py]
+  - text: Upkeep tasks that come due, some by print hours
+    evidence: [app/printshop/maintenance.py]
+  - text: Project folders of 3MF/STL files with saved versions
+    evidence: [app/printshop/projects.py]
+  - text: "3D viewer for model files"
+    evidence: [web/src/viewer/Stage.svelte, web/src/viewer/view.ts]
+  - text: Owner passkey sign-in and named guest links that can be removed
+    evidence: [app/printshop/auth.py]
+  - text: Several printers, each with its own desk
+    evidence: [app/printshop/printers.py]
+not_included: [Other printer brands, Controlling or starting prints, Email or push notifications]
+good_for: Bambu Lab owners with an AMS who self-host on a computer at home
+not_for: Teams needing user accounts
+data_model: [spool, part, slot, print, project, printer, guest, passkey]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 338, loc: 56938, tokens: 819702}
+requires: [python 3.13, node 22, apt poppler-utils tesseract-ocr]
+setup: [mkdir -p data/prints, 'pip install "cryptography>=46,<60"', npm --prefix web ci]
+build: npm --prefix web run build
+run: python -B app/server.py
+test: python -m unittest discover -s tests
+port: 8080
+open: /
+env_required: [DATA_DIR, PRINTS_DIR]
+config_files: []
+structure:
+  - {path: app/server.py, role: 'Entry point: creates the app''s objects, starts threads, calls web.serve'}
+  - {path: app/printshop/web.py, role: Web server started by server.py}
+  - {path: app/printshop, role: 'Server logic: printer, library, orders, projects'}
+  - {path: web/src, role: Svelte page; types.ts describes server data}
+  - {path: app/dist, role: Built page the server serves; rebuild after edits}
+customize:
+  - {what: Wordmark shown on the desk, where: web/src/desk/Wordmark.svelte}
+  - {what: Sign-in page text and look, where: app/static/login.html}
+  - {what: Page styles, where: web/src/styles}
+  - {what: Filament color catalog, where: app/printshop/catalog.json}
+  - {what: Server-side printer models and upkeep jobs, where: app/printshop/models.py}
+  - {what: Owner settings such as price per kg, where: app/printshop/settings.py}
+  - {what: 'Default port, allowed host names and data folder', where: app/printshop/config.py}
+known_issues: [Only P2S with AMS 2 Pro tried on real hardware; others are beta, "3D view needs WebGPU and https or localhost"]
+source: https://github.com/daviscollins/printshop
+commit: f609814471cc31836457f80a4f3d3eb754d3b686
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ef53cb9a4ee841e86de85f6a674947b397f6b6eb0c6d4110ba8c691cdee7b867}
+copyright: Copyright (c) 2026 daviscollins
+stars: 1
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

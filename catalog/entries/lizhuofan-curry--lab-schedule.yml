@@ -1,0 +1,76 @@
+schema_version: 1
+id: lizhuofan-curry--lab-schedule
+name: HenuBCI
+description: Lets university lab members compare class timetables, find meeting times, and assign and review tasks.
+category: scheduling
+keywords: [timetable, meeting time, free slots, lab, study group, task review]
+stack: [typescript, nextjs, postgresql]
+app_type: web
+features:
+  - text: Student-number login and read-only guest mode
+    evidence: [web/src/lib/auth.ts, web/src/lib/server-auth.ts]
+  - text: Weekly course timetables edited by each member
+    evidence: [web/src/lib/course-service.ts]
+  - text: Import from CSV/XLSX, text, image OCR or Henan University
+    evidence: [web/src/lib/schedule-import-service.ts]
+  - text: Common free time for chosen members
+    evidence: [web/src/lib/availability-types.ts]
+  - text: Project groups with combined timetables
+    evidence: [web/src/lib/group-service.ts]
+  - text: Tasks with file submissions, approve or return, and rounds
+    evidence: [web/src/lib/task-service.ts]
+  - text: Lab data assistant; external model optional
+    evidence: [web/src/app/api/assistant/route.ts]
+  - text: WeChat mini program client
+    evidence: [miniprogram/utils/api.js]
+not_included: [Admin role, Password reset, Email notifications, Calendar export]
+good_for: A university lab or student team planning around class timetables
+not_for: Teams needing admin roles or invite-only sign-up
+data_model: [students, courses, groups, collabTasks, taskRounds, taskSubmissions]
+auth: [email-password, other]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [zh-CN]
+size: {files: 434, loc: 60653, tokens: 975549}
+requires: [node 24, apt fonts-noto-cjk poppler-data, apt poppler-utils]
+setup: [cd web && npm ci, 'cd web && npm run db:migrate', 'cd web && npm run db:seed']
+build: null
+run: cd web && npm run dev
+test: cd web && npm test
+port: 3000
+open: /
+env_required: [DATABASE_URL, BETTER_AUTH_SECRET, BETTER_AUTH_URL, NEXT_PUBLIC_APP_URL, NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: web/src/app, role: Next.js pages and API routes}
+  - {path: web/src/lib, role: 'Business rules, services and unit tests'}
+  - {path: web/src/components, role: 'App shell, timetable board and shared UI'}
+  - {path: web/src/db/schema.ts, role: Drizzle table definitions}
+  - {path: web/drizzle, role: SQL migrations}
+  - {path: web/scripts, role: 'Seeding, backup, restore and evaluation scripts'}
+  - {path: web/test, role: Integration and browser tests}
+  - {path: miniprogram, role: WeChat mini program client}
+  - {path: analytics, role: Separate usage statistics dashboard}
+  - {path: web/compose.yaml, role: Docker deployment with PostgreSQL and Caddy}
+customize:
+  - {what: Current semester dates and class periods, where: web/scripts/seed-initial-data.mjs}
+  - {what: Logo, where: web/src/components/bci-logo.tsx}
+  - {what: Color themes and styling, where: web/src/app/styles}
+  - {what: Sign-up and login rules, where: web/src/lib/auth.ts}
+  - {what: University timetable system connection, where: web/src/lib/henu-client.ts}
+  - {what: 'Database, secret and AI keys, set in a copy named .env', where: web/.env.example}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Anyone can register; guests see names and timetables, Login page shows author's ICP number]
+source: https://github.com/lizhuofan-curry/lab-schedule
+commit: "36e7f3c8868b3c4a9a588325f57bbea3dc19ab17"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+  - {path: NOTICE, sha256: cf65ee072ef1abeb79620996be7b275012d651600723ecfc502f14963ef7699c}
+copyright: Copyright 2026 Zhuofan Li
+stars: 6
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

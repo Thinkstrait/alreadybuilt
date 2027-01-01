@@ -1,0 +1,75 @@
+schema_version: 1
+id: caio2203--vgc-helper
+name: VGC Helper
+description: Private team builder for competitive Pokémon that checks legality and analyzes weaknesses.
+category: game
+keywords: [pokemon, team builder, competitive, vgc, doubles, singles, damage calculator, showdown]
+stack: [typescript, react, nestjs, sqlite]
+app_type: web
+features:
+  - text: Checks team legality against the regulation
+    evidence: [packages/engine/src/legality.ts]
+  - text: Type weaknesses, role checklist and speed tiers
+    evidence: [packages/engine/src/analysis/analyze.ts]
+  - text: Suggests Pokémon to add, based on usage data
+    evidence: [packages/engine/src/analysis/suggestions.ts]
+  - text: Showdown paste import and export
+    evidence: [packages/engine/src/paste.ts]
+  - text: Damage calculator
+    evidence: [apps/web/src/calc/CalcPage.tsx]
+  - text: Picks who to bring and lead against an opponent
+    evidence: [apps/web/src/preview/PreviewPage.tsx]
+  - text: Saved teams with versions, rechecked when game data changes
+    evidence: [apps/api/src/teams/teams.service.ts, packages/engine/src/revalidate.ts]
+  - text: Optional Gemini explanation and chat about a team
+    evidence: [apps/api/src/ai/ai.service.ts]
+not_included: [Public sign-up, Sharing teams between users, Battle simulator, Editing game data in the app]
+good_for: Competitive Pokémon players hosting their own private team builder.
+not_for: Public community sites or playing battles online.
+data_model: [users, sessions, userSettings, teams, teamVersions, suggestionFeedback, aiResponses]
+auth: [oauth, other]
+external_services: []
+backing_services: []
+ui_languages: [en, pt-BR]
+size: {files: 199, loc: 17982, tokens: 256852}
+requires: [node 24]
+setup: [npx -y pnpm@12.18.0 install --frozen-lockfile]
+build: npx -y pnpm@12.18.0 build
+run: npm --prefix apps/api start
+test: null
+port: 3000
+open: /
+env_required: [APP_ORIGIN, PORT, SERVE_WEB_DIR, SESSION_SECRET, AUTH_MODE, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, AUTH_ALLOWED_GITHUB_IDS]
+config_files: []
+structure:
+  - {path: apps/web/src, role: React web app}
+  - {path: apps/api/src, role: 'NestJS API: sign-in, teams, settings, AI'}
+  - {path: apps/api/src/db/schema.ts, role: Database tables}
+  - {path: packages/engine/src, role: 'Legality, analysis and damage logic'}
+  - {path: packages/data, role: 'Hand-written rules, data snapshots and schemas'}
+  - {path: packages/shared/src, role: Schemas shared by API and web}
+  - {path: scripts/src/snapshot, role: Builds game data snapshots from public sources}
+customize:
+  - {what: English interface texts, where: apps/web/src/i18n/locales/en.json}
+  - {what: Colors and design tokens, where: apps/web/src/styles/tokens.css}
+  - {what: Footer and creator credit, where: apps/web/src/components/Footer.tsx}
+  - {what: Analysis rules and thresholds, where: packages/data/manual/analysis.json}
+  - {what: Pokémon Champions rules, where: packages/data/manual/champions.json}
+  - {what: Scarlet/Violet rules, where: packages/data/manual/sv.json}
+  - {what: AI instructions, where: apps/api/src/ai/prompts.ts}
+  - {what: 'Login, database and AI settings, set in a .env copy', where: ".env.example"}
+known_issues: [Deploying on Vercel needs a Turso database, Automatic data updates are skipped until a GitHub App is configured, Unofficial fan tool using Pokémon names and data]
+source: https://github.com/caio2203/vgc-helper
+commit: c03368094bfe796582a4f4ef1339306fba5edcb6
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+  - {path: NOTICE, sha256: "98d6751e624b562daa144125416a2b1b87fac7e09f445925f0dbbb7aa29aec96"}
+copyright: Copyright 2026 caio2203
+stars: 1
+last_upstream_commit: "2026-12-18"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

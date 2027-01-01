@@ -1,0 +1,157 @@
+{
+ "category": "social-network",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "zwchan--lianwang",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 186,
+   "loc": 14513,
+   "tokens": 343818
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "cp .env.example .env.local",
+   "npm run db:migrate",
+   "npm run db:seed"
+  ],
+  "build": "npm run build",
+  "run": "npm run start",
+  "test": "npm run test:unit",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "DATABASE_ADMIN_URL",
+   "SESSION_SECRET",
+   "BASE_URL_SCHEME",
+   "PUBLIC_PORT",
+   "EMAIL_DRIVER",
+   "EMAIL_FROM",
+   "STORAGE_DRIVER",
+   "SEED_ADMIN_EMAIL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/zwChan/lianwang",
+  "commit": "ae66c3a4203fecd889c5c18768ff75d677ad5565",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "78ab4dacbf86e6ba09222301b2b5f6207edfd7c0750d1ed44040f054b13cce6f"
+   }
+  ],
+  "copyright": "Copyright 2026 The Lianwang contributors",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete multi-chapter community web app that needs only Postgres, with email and storage having local development drivers.",
+  "category": "social-network",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app_user:app_user@localhost:5432/app"
+   },
+   {
+    "name": "DATABASE_ADMIN_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "SESSION_SECRET",
+    "value": "test-session-secret-for-local-run"
+   },
+   {
+    "name": "BASE_URL_SCHEME",
+    "value": "http"
+   },
+   {
+    "name": "PUBLIC_PORT",
+    "value": "3000"
+   },
+   {
+    "name": "EMAIL_DRIVER",
+    "value": "dev"
+   },
+   {
+    "name": "EMAIL_FROM",
+    "value": "noreply@example.org"
+   },
+   {
+    "name": "STORAGE_DRIVER",
+    "value": "local"
+   },
+   {
+    "name": "SEED_ADMIN_EMAIL",
+    "value": "admin@example.org"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "cp .env.example .env.local",
+   "npm run db:migrate",
+   "npm run db:seed"
+  ],
+  "build": "npm run build",
+  "run": "npm run start",
+  "test": "npm run test:unit",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "示例大学湾区校友会",
+  "elements": 9
+ },
+ "page_text": "示例大学湾区校友会\n联谊互助，回馈母校\n简介\n理事会成员\n董事会成员\n捐助校友会\n校友社区\n登录\n示例大学湾区校友会理事会 · 示例大学海外校友联网发起方\n联系邮箱：bay@example.org\n各地校友会 · 全球校友社区",
+ "attempts": 1,
+ "usage": {
+  "input": 12182,
+  "output": 877,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03313
+ }
+}

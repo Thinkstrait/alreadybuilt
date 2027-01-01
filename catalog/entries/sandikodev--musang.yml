@@ -1,0 +1,76 @@
+schema_version: 1
+id: sandikodev--musang
+name: Musang Online
+description: Self-hosted dashboard that tracks usage quota across several Meta Muse accounts and raises alerts.
+category: analytics-dashboard
+keywords: [quota tracker, usage monitor, ai accounts, token limit, alerts]
+stack: [typescript, sveltekit, bun, sqlite]
+app_type: web
+features:
+  - text: Quota states, readiness sorting and reset calendar
+    evidence: [packages/core/src/quota.ts]
+  - text: HMAC-signed quota check-in API per account
+    evidence: [apps/server/src/lib/server/application/checkin.ts]
+  - text: In-app alerts; critical ones also go to push, Telegram or email webhook
+    evidence: [apps/server/src/lib/server/application/alerts.ts]
+  - text: Invite-only sign-in with passkeys and TOTP
+    evidence: [apps/server/src/lib/server/auth.ts]
+  - text: Admin page for accounts, invites, tokens and access
+    evidence: [apps/server/src/routes/admin/+page.server.ts]
+  - text: Quota history export as JSON or CSV
+    evidence: [apps/server/src/routes/api/v1/export/+server.ts]
+  - text: Agent personas and task handoff mailbox
+    evidence: [apps/server/src/lib/server/application/bridge.ts]
+  - text: CLI and MCP server to read quota status
+    evidence: [apps/cli/src/cli.ts, apps/mcp/src/server.ts]
+not_included: [Reading quota from muse.ai automatically, Typing in quota by hand in the web UI, Password reset by email]
+good_for: People or teams who self-host and use several Muse accounts
+not_for: Users who want quota synced without scripting
+data_model: [user, monitoredProfiles, checkins, quotaSnapshots, alerts, pairingTokens, invites, personas, handoffs]
+auth: [email-password, other, api-key]
+external_services: []
+backing_services: []
+ui_languages: [id]
+size: {files: 189, loc: 17943, tokens: 241165}
+requires: [bun 1.4.4]
+setup: [bun install --frozen-lockfile, 'bun run db:migrate']
+build: bun run --bun build
+run: bun run start
+test: null
+port: 3000
+open: /setup
+env_required: [BETTER_AUTH_URL, BETTER_AUTH_SECRET, PAIRING_MASTER_SECRET, SETUP_TOKEN, DATABASE_PATH]
+config_files: []
+structure:
+  - {path: apps/server/src/routes, role: Web pages and API endpoints}
+  - {path: apps/server/src/lib/server, role: 'Auth, database schema and application logic'}
+  - {path: packages/core/src, role: 'Quota, pairing and status rules'}
+  - {path: apps/server/drizzle, role: Hand-written SQL migrations}
+  - {path: apps/cli, role: Command line client}
+  - {path: apps/mcp, role: MCP server}
+  - {path: apps/gateway, role: Local LLM gateway for a Meta Model API key}
+  - {path: apps/native, role: Tauri desktop and mobile shell}
+  - {path: deploy, role: 'Docker, Caddy and backup setup'}
+customize:
+  - {what: Warning thresholds and stale time, where: packages/core/src/quota.ts}
+  - {what: Dashboard texts and layout, where: apps/server/src/routes/+page.svelte}
+  - {what: Global styles and theme, where: apps/server/src/app.css}
+  - {what: Check-in payload fields and validation, where: apps/server/src/lib/server/application/checkin.ts}
+  - {what: 'Database tables, with matching SQL migration', where: apps/server/src/lib/server/schema.ts}
+  - {what: 'Secrets, domain, alert channels (copy to .env)', where: apps/server/.env.example}
+  - {what: 'Password, session and passkey settings', where: apps/server/src/lib/server/auth.ts}
+  - {what: Installed web app name and icons, where: apps/server/static/manifest.webmanifest}
+known_issues: ['Without SETUP_TOKEN, the first visitor to /setup becomes admin', 'Outgoing alerts need server:sweep run on a schedule']
+source: https://github.com/sandikodev/musang
+commit: "1cb324a2e2100c29814d5e5dcac057f5c28269f4"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f093f78e9f5d0e8c9a0b2f8fbf104fb63d8e1f9bc27f26c406cc82d4ae87d3c6}
+copyright: Copyright (c) 2026 sandikodev
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

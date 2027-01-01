@@ -1,0 +1,77 @@
+schema_version: 1
+id: rafaelmoreira18--ascend
+name: Ascend
+description: Tracks habits, goals and life-area ratings for individuals, with a guided morning session.
+category: habit-tracking
+keywords: [habit tracker, streaks, goals, morning routine, life wheel]
+stack: [typescript, react, nestjs, postgresql]
+app_type: web
+features:
+  - text: Habits of five kinds with streaks and templates
+    evidence: [apps/api/src/modules/habits/habits.service.ts]
+  - text: Goals with result, purpose, deadline and tasks
+    evidence: [apps/api/src/modules/goals/goals.service.ts]
+  - text: Life Wheel ratings of life areas
+    evidence: [apps/api/src/modules/life/wheel.service.ts]
+  - text: Guided morning session
+    evidence: [apps/web/src/features/morning/MorningScreen.tsx]
+  - text: Image vision board
+    evidence: [apps/api/src/modules/vision/vision-items.service.ts]
+  - text: Completion trends, streaks and XP charts
+    evidence: [apps/api/src/modules/insights/insights.service.ts]
+  - text: Podcast search, follows, queue and resume
+    evidence: [apps/api/src/modules/learn/podcasts.controller.ts]
+  - text: Offline writes queued and synced later
+    evidence: [apps/web/src/offline/queue.ts]
+  - text: Guest demo accounts and e-mail link sign-in
+    evidence: [apps/api/src/modules/auth/auth.service.ts]
+not_included: [Push notifications or reminders, Password or social login, Data export, Social features]
+good_for: A personal habit and goal tracker for phones
+not_for: Teams or shared tracking
+data_model: [users, habits, habit_logs, goals, goal_tasks]
+auth: [other]
+external_services: []
+backing_services: [postgresql, smtp]
+ui_languages: [en, pt-BR]
+size: {files: 596, loc: 54101, tokens: 834042}
+requires: [node 24]
+setup: [npm ci, npm run migrate]
+build: npm run build -w @ascend/api
+run: npm start -w @ascend/api & npm run web
+test: npm run test -w @ascend/domain -w @ascend/api -w @ascend/web
+port: 4400
+open: /
+env_required: []
+config_files:
+  - {path: ".env", purpose: 'Local settings from .env.example, pointed at the local PostgreSQL and SMTP ports.'}
+structure:
+  - {path: apps/web/src/features, role: 'React screens, one folder per feature'}
+  - {path: apps/web/src/app/features.ts, role: Feature registration for router and tabs}
+  - {path: apps/web/src/api, role: HTTP client and in-memory mock API}
+  - {path: apps/web/src/offline, role: Offline write queue}
+  - {path: apps/api/src/modules, role: NestJS modules for the API}
+  - {path: apps/api/src/database/migrations, role: SQL schema with row level security}
+  - {path: packages/domain/src, role: 'Shared rules for streaks, levels and days'}
+  - {path: infra/lib, role: AWS CDK infrastructure}
+customize:
+  - {what: Colour and design tokens, where: apps/web/src/ui/tokens.css}
+  - {what: Shared English interface texts, where: apps/web/src/i18n/common.en.ts}
+  - {what: Habit templates, where: packages/domain/src/templates.ts}
+  - {what: Default life areas, where: packages/domain/src/life-areas.ts}
+  - {what: XP values, where: packages/domain/src/xp.ts}
+  - {what: Sign-in e-mail text, where: apps/api/src/modules/auth/magic-link.mail.ts}
+  - {what: 'Database, mail and origin settings, copied to .env', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', Podcast search needs internet access]
+source: https://github.com/rafaelmoreira18/ascend
+commit: "9aa203eaf86988c309f01928161e3acafac0dd1f"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ab8a76289637f61daf5ae7f1c8b0fad186adf26c5eaa0fd01f9e5e3429c1d092}
+copyright: Copyright (c) 2026 Rafael Araujo
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

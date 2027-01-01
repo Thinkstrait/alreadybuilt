@@ -1,0 +1,106 @@
+{
+ "category": "personal-finance",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "diazzzdev--bflow-financial-engine",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 726,
+   "loc": 58056,
+   "tokens": 954228
+  },
+  "requires": [
+   "maven 3",
+   "java 21"
+  ],
+  "setup": [
+   "mvn -B dependency:resolve"
+  ],
+  "build": "mvn -B -DskipTests package",
+  "run": "java -jar target/BFlow-0.0.1-SNAPSHOT.jar",
+  "test": null,
+  "port": 8080,
+  "open": "/v3/api-docs",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "config/application.properties",
+    "purpose": "Local placeholder settings; cloud and payment features need real values."
+   }
+  ],
+  "source": "https://github.com/DiazzzDev/BFlow-Financial-Engine",
+  "commit": "1a2cea5807d91276a4d9e627e8a08c838a53f7fd",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "7c3d062130b1b33e1dcfaefdc6836aaa44718cac1283f2fb6be34ed3b00ea7de"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Edwin Díaz",
+  "stars": 29,
+  "last_upstream_commit": "2026-12-13",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Maven/org.apache.tomcat.embed:tomcat-embed-core GHSA-hjgg-fgrg-v37h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Spring Boot finance backend that should start with PostgreSQL and placeholder cloud settings; only cloud features need accounts.",
+  "category": "personal-finance",
+  "app_type": "api",
+  "verify": "api",
+  "image": "maven:3-eclipse-temurin-21",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": "config/application.properties",
+    "content": "PORT=8080\nBASE_URL=http://localhost:8080\nDB_HOST=localhost\nDB_PORT=5432\nDB_NAME=app\nDB_USER=app\nDB_PASSWORD=app\nDB_DRIVER=org.postgresql.Driver\nDB_SSL_MODE=disable\nGOOGLE_CLIENT_ID=test\nGOOGLE_CLIENT_SECRET=test\nAWS_REGION=us-east-1\nAWS_ACCESS_KEY_ID=test\nAWS_SECRET_ACCESS_KEY=test\nAWS_SES_FROM_EMAIL=test@example.com\nLOGO_URL=http://localhost:8080/logo.png\nFRONTEND_URL=http://localhost:5173\nAPP_BASE_URL=http://localhost:5173\nCOGNITO_ISSUER_URI=https://cognito-idp.us-east-1.amazonaws.com/us-east-1_test\nCOGNITO_USER_POOL_ID=us-east-1_test\nWOMPI_CLIENT_ID=test\nWOMPI_CLIENT_SECRET=test\nS3_BUCKET=test-bucket\nRECEIPT_OCR_REQUESTS_QUEUE_URL=https://sqs.us-east-1.amazonaws.com/000000000000/test-requests\nRECEIPT_OCR_RESULTS_QUEUE_URL=https://sqs.us-east-1.amazonaws.com/000000000000/test-results\nRECEIPT_OCR_RESULTS_TOPIC_ARN=arn:aws:sns:us-east-1:000000000000:test\nTEXTRACT_SNS_ROLE_ARN=arn:aws:iam::000000000000:role/test\nFIREBASE_ENABLED=false\n",
+    "purpose": "Local placeholder settings; cloud and payment features need real values."
+   }
+  ],
+  "setup": [
+   "mvn -B dependency:resolve"
+  ],
+  "build": "mvn -B -DskipTests package",
+  "run": "java -jar target/BFlow-0.0.1-SNAPSHOT.jar",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/v3/api-docs",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"OpenAPI definition\",\"version\":\"v0\"},\"servers\":[{\"url\":\"http://localhost:8080\",\"description\":\"Generated server url\"}],\"tags\":[{\"name\":\"Expenses\",\"description\":\"Management of expenses recorded by the user\"},{\"name\":\"Plans\",\"description\":\"Public subscription plan catalogue\"},{\"name\":\"Subscriptions\",\"description\":\"Management of the user's plans and subscriptions\"},{\"name\":\"Budgets\",\"description\":\"Creation, retrieval, update, and deletion of budgets\"},{\"name\":\"Wallets\",\"description\":\"Management of the user's wallets\"},{\"name\":\"Recurring Movements\",\"description\":\"Management of scheduled recurring income and expenses\"},{\"name\":\"Authentication\",\"description\":\"Synchronization of authenticated users via Cognito\"},{\"name\":\"Gmail Integration\",\"description\":\"Read-only Gmail transaction import from attachments and transactional email bodies\"},{\"name\":\"Financial History\",\"description\":\"Query the combined history of financial movements\"},{\"name\":\"Transfers\",\"descrip",
+ "attempts": 2,
+ "usage": {
+  "input": 94456,
+  "output": 6077,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.24968
+ }
+}

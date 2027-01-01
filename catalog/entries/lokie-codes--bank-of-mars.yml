@@ -1,0 +1,67 @@
+schema_version: 1
+id: lokie-codes--bank-of-mars
+name: Bank of Mars
+description: Simulated Mars–Earth bank for customer accounts and transfers.
+category: accounting
+keywords: [bank, money transfer, ledger, remittance, fintech]
+stack: [java, spring-boot, react, typescript, postgresql]
+app_type: web
+features:
+  - text: Open accounts and view their ledgers
+    evidence: [frontend/src/features/accounts/AccountsPage.tsx]
+  - text: Local and FX-quoted Earth–Mars transfers
+    evidence: [frontend/src/features/transfers/TransfersPage.tsx]
+  - text: Double-entry ledger with balance checks
+    evidence: [backend/bom-mars-core/src/main/java/com/bankofmars/ledger/posting/JournalPoster.java]
+  - text: Signed settlement with a simulated Earth bank
+    evidence: [backend/bom-earth-correspondent/src/main/java/com/bankofmars/earth/wire/EarthWireController.java]
+  - text: Public transfer tracking by share link
+    evidence: [frontend/src/features/public/SharedTrackPage.tsx]
+  - text: Staff API for reconciliation
+    evidence: [backend/bom-mars-core/src/main/java/com/bankofmars/recon/ReconciliationService.java]
+not_included: [Real bank or card network links, Password reset, Two-factor login, Staff web screens]
+good_for: Banking ledger demos or prototypes
+not_for: Holding real money
+data_model: [users, accounts, ledger_entries, transfers, earth_settlements]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 255, loc: 28247, tokens: 493412}
+requires: [node 22]
+setup: [npm --prefix frontend ci]
+build: null
+run: npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173
+test: VITE_DEMO_MODE=false npm --prefix frontend run test
+port: 5173
+open: /
+env_required: [VITE_DEMO_MODE]
+config_files: []
+structure:
+  - {path: frontend/src/features, role: Web portal pages}
+  - {path: frontend/src/api, role: API client and in-browser demo API}
+  - {path: backend/bom-mars-core/src/main/java/com/bankofmars, role: Main bank backend}
+  - {path: backend/bom-mars-core/src/main/resources/db/migration, role: Database schema}
+  - {path: backend/bom-earth-correspondent, role: Simulated Earth bank}
+  - {path: backend/bom-wire-contract, role: Signed message format and keys}
+  - {path: backend/infra/docker-compose.yml, role: Local stack}
+customize:
+  - {what: Colors and theme, where: frontend/src/styles/tokens.css}
+  - {what: Logo, where: frontend/src/components/layout/MarsCrest.tsx}
+  - {what: Navigation and page frame, where: frontend/src/components/layout/AppShell.tsx}
+  - {what: Fee and limit defaults; application.yml can override, where: backend/bom-mars-core/src/main/java/com/bankofmars/config/BomProperties.java}
+  - {what: Seeded demo users and data, where: backend/bom-mars-core/src/main/java/com/bankofmars/bootstrap/DevDemoDataSeeder.java}
+known_issues: [Bonds and cards pages are browser-only mock-ups, Demo/dev profiles seed staff logins with published passwords, "1 Java package has critical vulnerabilities", VITE_DEMO_MODE=true fakes the API in the browser]
+source: https://github.com/Lokie-codes/bank-of-mars
+commit: db26556eb69fa2bcef4461eae5347dcae82c8e98
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b71b8cfc363e9751fdecd53665cabbc00da64cf458f63b519559bfac18c5df7f}
+copyright: Copyright (c) 2026 Lokesh Sinduluri
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

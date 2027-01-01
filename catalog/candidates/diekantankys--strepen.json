@@ -1,0 +1,124 @@
+{
+ "category": "pos",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "diekantankys--strepen",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 483,
+   "loc": 33517,
+   "tokens": 564504
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions gd, intl, pdo_mysql, zip"
+  ],
+  "setup": [
+   "composer install -d server",
+   "php server/artisan key:generate",
+   "php server/artisan migrate --seed --force",
+   "php server/artisan storage:link"
+  ],
+  "build": null,
+  "run": "php server/artisan serve --host=0.0.0.0 --port=8000",
+  "test": "cd server && php artisan test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "server/.env",
+    "purpose": "Laravel environment configuration with the local MySQL database"
+   }
+  ],
+  "source": "https://github.com/diekantankys/strepen",
+  "commit": "545105034f94e246aa44fa6c43813e59429f914a",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "033348682c75c8cfec18ec6549661959a9ca9e74c488cf4fcf6a930d82b568a7"
+   }
+  ],
+  "copyright": "Copyright (c) 2021-2026 Bastiaan van der Plaat",
+  "stars": 5,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel web application for tallying drinks that runs with PHP and MySQL, and Firebase push notifications are optional.",
+  "category": "pos",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "gd",
+   "intl",
+   "pdo_mysql",
+   "zip"
+  ],
+  "node": null,
+  "services": [
+   "mysql"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": "server/.env",
+    "content": "APP_NAME=Strepen\nAPP_VERSION=1.8.1\nAPP_ENV=local\nAPP_KEY=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\nAPP_TIMEZONE=Europe/Amsterdam\n\nLOG_CHANNEL=stack\nLOG_LEVEL=debug\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=app\nDB_USERNAME=app\nDB_PASSWORD=app\n\nBROADCAST_DRIVER=log\nCACHE_DRIVER=file\nFILESYSTEM_DRIVER=local\nQUEUE_CONNECTION=sync\nSESSION_DRIVER=file\nSESSION_LIFETIME=120\n\nMAIL_MAILER=log\nMAIL_FROM_ADDRESS=noreply@strepen.test\nMAIL_FROM_NAME=\"${APP_NAME}\"\n\nFIREBASE_CREDENTIALS=\n",
+    "purpose": "Laravel environment configuration with the local MySQL database"
+   }
+  ],
+  "setup": [
+   "composer install -d server",
+   "php server/artisan key:generate",
+   "php server/artisan migrate --seed --force",
+   "php server/artisan storage:link"
+  ],
+  "build": null,
+  "run": "php server/artisan serve --host=0.0.0.0 --port=8000",
+  "test": "cd server && php artisan test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/?sort_by=&query=",
+  "title": "Home - Strepen",
+  "elements": 10
+ },
+ "page_text": "Strepen\nKiosk\nInloggen\nWelkom op het Strepen Systeem!\n\nLogin met uw persoonlijke account om deze website te gebruiken\n\nOf klik op de Kiosk knop in de top rechter rand om in de Kiosk modus te gaan\n\nGemaakt door Bastiaan van der Plaat en Leonard van der Plaat\n\nv1.8.1 Ga voor de broncode naar GitHub",
+ "attempts": 1,
+ "usage": {
+  "input": 19632,
+  "output": 1862,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05788
+ }
+}

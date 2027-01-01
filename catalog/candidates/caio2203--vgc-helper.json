@@ -1,0 +1,145 @@
+{
+ "category": "game",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "caio2203--vgc-helper",
+  "backing_services": [],
+  "size": {
+   "files": 199,
+   "loc": 17982,
+   "tokens": 256852
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npx -y pnpm@12.18.0 install --frozen-lockfile"
+  ],
+  "build": "npx -y pnpm@12.18.0 build",
+  "run": "npm --prefix apps/api start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "APP_ORIGIN",
+   "PORT",
+   "SERVE_WEB_DIR",
+   "SESSION_SECRET",
+   "AUTH_MODE",
+   "GITHUB_CLIENT_ID",
+   "GITHUB_CLIENT_SECRET",
+   "AUTH_ALLOWED_GITHUB_IDS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/caio2203/vgc-helper",
+  "commit": "c03368094bfe796582a4f4ef1339306fba5edcb6",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "98d6751e624b562daa144125416a2b1b87fac7e09f445925f0dbbb7aa29aec96"
+   }
+  ],
+  "copyright": "Copyright 2026 caio2203",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-18",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet",
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete web team builder that runs locally with SQLite and bundled data; real GitHub sign-in and a Gemini key are only needed to log in or use AI features.",
+  "category": "game",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "APP_ORIGIN",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "PORT",
+    "value": "3000"
+   },
+   {
+    "name": "SERVE_WEB_DIR",
+    "value": "../web/dist"
+   },
+   {
+    "name": "SESSION_SECRET",
+    "value": "test-session-secret-not-for-production-0000"
+   },
+   {
+    "name": "AUTH_MODE",
+    "value": "github"
+   },
+   {
+    "name": "GITHUB_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "GITHUB_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "AUTH_ALLOWED_GITHUB_IDS",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx -y pnpm@12.18.0 install --frozen-lockfile"
+  ],
+  "build": "npx -y pnpm@12.18.0 build",
+  "run": "npm --prefix apps/api start",
+  "test": "npx -y pnpm@12.18.0 test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/login",
+  "title": "VGC Helper",
+  "elements": 3
+ },
+ "page_text": "VGC Helper\nSign in\n\nThis instance is private. Only its owner can sign in.\n\nSign in with GitHub\nLANGUAGE\nEnglish\nPortuguês (Brasil)\nCreated by caio2203\nNot affiliated with Nintendo, Game Freak, Creatures or The Pokémon Company.",
+ "attempts": 3,
+ "usage": {
+  "input": 88768,
+  "output": 7040,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.24794
+ }
+}

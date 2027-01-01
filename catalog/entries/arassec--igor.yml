@@ -1,0 +1,75 @@
+schema_version: 1
+id: arassec--igor
+name: igor
+description: Runs scheduled or triggered integration jobs that developers set up in a web UI.
+category: developer-tool
+keywords: [automation, workflow, scheduled jobs, file transfer, integration]
+stack: [java, spring-boot, vuejs, h2]
+app_type: web
+features:
+  - text: Web editor for jobs with chained actions
+    evidence: [frontend/src/views/job-editor.vue]
+  - text: Cron and webhook triggers; file, HTTP and command actions
+    evidence: [igor-plugin-core/src/main/java/com/arassec/igor/plugin/core/CoreType.java]
+  - text: FTP, SFTP and SCP connectors
+    evidence: [igor-plugin-file/src/main/java/com/arassec/igor/plugin/file/FileType.java]
+  - text: RabbitMQ and e-mail messaging
+    evidence: [igor-plugin-message/src/main/java/com/arassec/igor/plugin/message/MessageType.java]
+  - text: SQL database actions
+    evidence: [igor-plugin-data/src/main/java/com/arassec/igor/plugin/data/DataType.java]
+  - text: Simulates a job and shows step results
+    evidence: [frontend/src/components/jobs/simulation-result.vue]
+  - text: Job execution details and live state
+    evidence: [frontend/src/components/jobs/job-execution-details.vue]
+not_included: [User accounts and login, Automatic retry of failed jobs]
+good_for: Developers automating file transfers and small integrations
+not_for: Public or multi-user hosting without added access control
+data_model: [Job, Connector, JobExecution, PersistentValue]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 461, loc: 38193, tokens: 571085}
+requires: [maven 3, java 21, node 22]
+setup: [npm --prefix frontend ci]
+build: npm --prefix frontend run build && mvn -B package dependency:copy-dependencies -DincludeScope=runtime -pl igor-standalone -am -DskipTests -Dskip.installnodenpm -Dskip.npm
+run: java -cp "igor-standalone/target/classes:igor-standalone/target/dependency/*" com.arassec.igor.standalone.IgorStandaloneApplication
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: igor-standalone, role: Runnable Spring Boot application}
+  - {path: application, role: 'Job and connector management, job execution'}
+  - {path: core, role: Model and repository interfaces}
+  - {path: persistence, role: 'Database storage, migrations and encryption'}
+  - {path: web, role: REST API and webhooks}
+  - {path: frontend, role: Vue web interface}
+  - {path: igor-plugin-core, role: 'Core actions, triggers and connectors'}
+  - {path: igor-plugin-file, role: Remote file connectors}
+  - {path: igor-plugin-message, role: E-mail and RabbitMQ components}
+  - {path: igor-plugin-data, role: SQL database components}
+  - {path: simulation, role: Job simulation}
+customize:
+  - {what: Core actions and triggers, where: igor-plugin-core/src/main/java/com/arassec/igor/plugin/core}
+  - {what: REST API and webhook endpoints, where: web/src/main/java/com/arassec/igor/web/controller}
+  - {what: Navigation and branding, where: frontend/src/components/app-navigation.vue}
+  - {what: Colors and styles, where: frontend/src/assets/main.css}
+  - {what: Job execution rules, where: application/src/main/java/com/arassec/igor/application/execution/JobExecutor.java}
+  - {what: Encryption of secured parameters, where: persistence/src/main/java/com/arassec/igor/persistence/security}
+  - {what: PostgreSQL schema, where: persistence/src/main/resources/db/migration/postgresql}
+known_issues: ['No login: UI and API are open; jobs can run commands', Encrypting secrets requires igor.persistence.local-security-token, "2 npm packages with critical flaws"]
+source: https://github.com/arassec/igor
+commit: "660a320fd71e2af7dc37238ac56e4c5b154b69cd"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0031315ed907b27c6c51ba09c8397e3fe9180085cf95405d4894a95c48d370de"}
+copyright: Copyright (c) 2017 Andreas Sensen
+stars: 1
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

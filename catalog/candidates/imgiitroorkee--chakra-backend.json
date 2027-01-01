@@ -1,0 +1,111 @@
+{
+ "category": "blog-cms",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "imgiitroorkee--chakra-backend",
+  "backing_services": [
+   "memcached",
+   "postgresql"
+  ],
+  "size": {
+   "files": 242,
+   "loc": 15287,
+   "tokens": 271041
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install -r requirements.txt",
+   "set -a && . chakra_backend/.env && python manage.py migrate --noinput"
+  ],
+  "build": null,
+  "run": "set -a && . chakra_backend/.env && python manage.py runserver 0.0.0.0:8000",
+  "test": "set -a && . chakra_backend/.env && DEBUG=False python manage.py test",
+  "port": 8000,
+  "open": "/health/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "chakra_backend/.env",
+    "purpose": "Local settings with test values, loaded into the shell before Django commands."
+   }
+  ],
+  "source": "https://github.com/IMGIITRoorkee/chakra-backend",
+  "commit": "f2b162faa79fce6987790682ab93be7c927ee358",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c456de6b10378a727925c9de2fbe974888bcbdbf3247e7c77261c111c9f8cb83"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "1e4be07e5b6ec9999a96720022a89ed855997836bce247a09f09ecf8b48a3912"
+   }
+  ],
+  "copyright": "Copyright 2021 Information Management Group, IIT Roorkee",
+  "stars": 0,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Django CMS API that starts with PostgreSQL; OAuth login, the transpiler and search are only needed for some features.",
+  "category": "blog-cms",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "memcached"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": "chakra_backend/.env",
+    "content": "DEBUG=True\nALLOWED_HOSTS='*'\nSECRET_KEY=test-only-insecure-key-for-local-runs-xkq9z2m\nDB_NAME=app\nDB_USER=app\nDB_PASS=app\nDB_HOST=localhost\nDB_PORT=5432\nPERSONAL_ROOT=/tmp/\nBASE_PROTECTED_URL=http://localhost\nXML_ROOT_URL=http://localhost\nHTML_ROOT_URL=http://localhost\nPREVIEW_IMAGE_PATH=/tmp/\nTRANSPILER_PATH=/tmp/\nTRANSPILER_COMPONENTS_PATH=/tmp/\nSERVER_URL=http://localhost\nSECRET_FLASK=test\nCLIENT_ID=test\nSECRET_TOKEN=test\nOAUTH_REDIRECT_URI=http://localhost\nCMSREDESIGN_BASE_URL=http://localhost\nTRUSTED_ORIGIN=http://localhost\nTEMPLATES_PATH=/tmp/\nIITR_BASE_WEBSITE=http://localhost\nCONFMAN_BASE_URL=http://localhost\nAUTH_TOKEN_URL=http://localhost\nAUTH_USER_DATA_URL=http://localhost\nCACHE_LOCATION=localhost:11211\nRABBITMQ_DEFAULT_USER=guest\nRABBITMQ_DEFAULT_PASS=guest\nEMAIL_HOST=localhost\nEMAIL_PORT=1025\nEMAIL_HOST_USER=test\nEMAIL_HOST_PASSWORD=test\nELASTIC_USER=test\nELASTIC_PASS=test\nELASTIC_SEARCH_URL=http://localhost:9200\n",
+    "purpose": "Local settings with test values, loaded into the shell before Django commands."
+   }
+  ],
+  "setup": [
+   "pip install -r requirements.txt",
+   "set -a && . chakra_backend/.env && python manage.py migrate --noinput"
+  ],
+  "build": null,
+  "run": "set -a && . chakra_backend/.env && python manage.py runserver 0.0.0.0:8000",
+  "test": "set -a && . chakra_backend/.env && DEBUG=False python manage.py test",
+  "example": null,
+  "port": 8000,
+  "open": "/health/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"status\": \"ok\"}",
+ "attempts": 2,
+ "usage": {
+  "input": 99540,
+  "output": 9091,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.28999
+ }
+}

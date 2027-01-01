@@ -1,0 +1,74 @@
+schema_version: 1
+id: mokshitsharma--voicedesk
+name: VoiceDesk
+description: Voice agent that quotes a wholesale shop's prices, bargains to a floor and books orders.
+category: chatbot-rag
+keywords: [voice bot, haggle, negotiation, wholesale, shop, order taking]
+stack: [javascript, nodejs, express, mongodb, typescript]
+app_type: web
+features:
+  - text: Voice or typed calls from the browser
+    evidence: [backend/src/ws/callHandler.js]
+  - text: Rules set counter-offers, never below floor
+    evidence: [backend/src/services/negotiation/NegotiationEngine.js]
+  - text: Guard checks LLM reply prices before speech
+    evidence: [backend/src/services/negotiation/guard.js]
+  - text: Reads the order back and books it
+    evidence: [backend/src/services/dialogue/orderFlow.js]
+  - text: Recognizes returning callers
+    evidence: [backend/src/services/customers.js]
+  - text: Visitor can change demo prices mid-call
+    evidence: [backend/src/ws/call/turns.js]
+  - text: Live bill and call summary image
+    evidence: [frontend/src/bill.ts, frontend/src/summary.ts]
+  - text: API for orders, deals, customers and analytics
+    evidence: [backend/src/api/clients.js]
+not_included: [Real phone line calls, Online payments, Business self sign-up, SMS or WhatsApp]
+good_for: Voice ordering and haggling bots for shops; needs MongoDB
+not_for: Real phone lines or a ready back office
+data_model: [Client, CallSession, CallTurn, Deal, Order, Customer, Lead]
+auth: [api-key]
+external_services: [Groq API]
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 193, loc: 21867, tokens: 423818}
+requires: [node 22]
+setup: [npm --prefix backend ci, npm --prefix frontend ci, 'npm --prefix backend run seed:demo']
+build: npm --prefix frontend run build
+run: npm --prefix backend start
+test: null
+port: 3000
+open: /
+env_required: [MONGODB_URI, PORT, STT_PROVIDER, TTS_PROVIDER, DIALOGUE_PROVIDER, EDGE_TTS, MONGOMS_DISABLE_POSTINSTALL]
+config_files: []
+structure:
+  - {path: backend/src/app.js, role: 'HTTP server, demo routes and WebSocket sign-in'}
+  - {path: backend/src/ws, role: 'Live call audio, turns and call limits'}
+  - {path: backend/src/services/negotiation, role: 'Price rules, parsing and reply guard'}
+  - {path: backend/src/services/dialogue, role: Conversation and order flow}
+  - {path: backend/src/models, role: MongoDB models}
+  - {path: backend/src/api/clients.js, role: REST API for a business}
+  - {path: frontend/src, role: Landing and call page scripts}
+customize:
+  - {what: 'Demo shop products, prices and English-only flag', where: backend/src/demo/shops.js}
+  - {what: Bargaining steps and actions, where: backend/src/services/negotiation/NegotiationEngine.js}
+  - {what: LLM prompt and reply wording, where: backend/src/services/negotiation/phrasing.js}
+  - {what: 'Groq key, providers and call limits, set in a .env copy', where: backend/.env.example}
+  - {what: Default greeting and settings of a new business, where: backend/src/models/Client.js}
+  - {what: Landing page text, where: frontend/index.html}
+  - {what: App page text and layout, where: frontend/app.html}
+  - {what: Color and style tokens, where: frontend/public/tokens.css}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., Phone numbers are unverified; a caller can see another's open order, Demo store is English only, /metrics is open unless METRICS_TOKEN is set, Server voice uses an unofficial Edge endpoint]
+source: https://github.com/Mokshitsharma/VoiceDesk
+commit: "96efb390dd85c57609b10ee23fbb28111b7a8813"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8650ba2426aa84774087eeffa5edcd73dcfa1a188c32d8add7cdb9cbdac92b5f"}
+copyright: Copyright (c) 2026 Mokshit Sharma
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

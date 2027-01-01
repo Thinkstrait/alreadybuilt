@@ -1,0 +1,139 @@
+{
+ "category": "notes",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mariyzx--margem",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 420,
+   "loc": 44806,
+   "tokens": 643579
+  },
+  "requires": [
+   "node 26.14.0"
+  ],
+  "setup": [
+   "pnpm install --frozen-lockfile",
+   "pnpm --filter @margem/api exec prisma migrate deploy"
+  ],
+  "build": "pnpm exec turbo run build --filter=@margem/api",
+  "run": "pnpm dev",
+  "test": null,
+  "port": 3000,
+  "open": "/entrar",
+  "env_required": [
+   "DATABASE_URL",
+   "NEXT_PUBLIC_API_URL",
+   "NODE_USE_ENV_PROXY",
+   "COREPACK_ENABLE_DOWNLOAD_PROMPT"
+  ],
+  "config_files": [
+   {
+    "path": ".env",
+    "purpose": "Local environment read by the API dev script, pointing at the local PostgreSQL and Redis."
+   }
+  ],
+  "source": "https://github.com/mariyzx/margem",
+  "commit": "a134939dbf63184f492e3be47591d52e613077a2",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "570f45b49adc3bb4d2f0255830b3cf5758a67f234a62b8c2ec9feabaf58bcfb9"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Mariana Werneck",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete study web app (Next.js and NestJS) that runs with PostgreSQL and Redis; Google login, AI, S3 and search are only needed for some features.",
+  "category": "notes",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:26.14.0-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app?schema=public"
+   },
+   {
+    "name": "NEXT_PUBLIC_API_URL",
+    "value": "http://localhost:3001"
+   },
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   },
+   {
+    "name": "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+    "value": "0"
+   }
+  ],
+  "config_files": [
+   {
+    "path": ".env",
+    "content": "NODE_ENV=development\nDATABASE_URL=postgresql://app:app@localhost:5432/app?schema=public\nREDIS_URL=redis://localhost:6379\nAPP_URL=http://localhost:3000\nNEXT_PUBLIC_API_URL=http://localhost:3001\n",
+    "purpose": "Local environment read by the API dev script, pointing at the local PostgreSQL and Redis."
+   }
+  ],
+  "setup": [
+   "pnpm install --frozen-lockfile",
+   "pnpm --filter @margem/api exec prisma migrate deploy"
+  ],
+  "build": "pnpm exec turbo run build --filter=@margem/api",
+  "run": "pnpm dev",
+  "test": "pnpm test",
+  "example": null,
+  "port": 3000,
+  "open": "/entrar",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/entrar",
+  "title": "Margem",
+  "elements": 5
+ },
+ "page_text": "M\nargem\nEntrar no Margem\n\nEntre com a sua conta Google.\n\nContinuar com Google\nComo cuidamos dos seus dados",
+ "attempts": 2,
+ "usage": {
+  "input": 62364,
+  "output": 5002,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.17475
+ }
+}

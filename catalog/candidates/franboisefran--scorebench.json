@@ -1,0 +1,141 @@
+{
+ "category": "learning-lms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "franboisefran--scorebench",
+  "backing_services": [
+   "postgresql",
+   "smtp"
+  ],
+  "size": {
+   "files": 370,
+   "loc": 37350,
+   "tokens": 652698
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 22",
+   "apt git libfreetype6-dev libicu-dev",
+   "apt libjpeg62-turbo-dev libpng-dev",
+   "apt libpq-dev libzip-dev unzip"
+  ],
+  "setup": [
+   "composer install --no-interaction",
+   "npm ci",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "php artisan test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "purpose": "Local settings: database, mail server and initial administrator account."
+   }
+  ],
+  "source": "https://github.com/franboisefran/scorebench",
+  "commit": "7274fc99269d873aa3554f2c212881b2311da748",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1701714c899b619fc97b531c3e11651b7344d28d6b569f7bc5572199c8bce2f9"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 franboisefran",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Laravel and React web platform for technical challenges that runs with local PostgreSQL and SMTP.",
+  "category": "learning-lms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [
+   "git",
+   "unzip",
+   "libpq-dev",
+   "libzip-dev",
+   "libpng-dev",
+   "libjpeg62-turbo-dev",
+   "libfreetype6-dev",
+   "libicu-dev"
+  ],
+  "php_extensions": [
+   "pdo_pgsql",
+   "pgsql",
+   "pcntl",
+   "zip",
+   "gd",
+   "intl"
+  ],
+  "node": "22",
+  "services": [
+   "postgresql",
+   "smtp"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "content": "APP_NAME=ScoreBench\nAPP_ENV=local\nAPP_KEY=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\nAPP_LOCALE=pt_BR\nAPP_FALLBACK_LOCALE=en\nAPP_FAKER_LOCALE=pt_BR\n\nDB_CONNECTION=pgsql\nDB_HOST=localhost\nDB_PORT=5432\nDB_DATABASE=app\nDB_USERNAME=app\nDB_PASSWORD=app\n\nSESSION_DRIVER=database\nQUEUE_CONNECTION=database\nCACHE_STORE=database\nFILESYSTEM_DISK=local\n\nMAIL_MAILER=smtp\nMAIL_HOST=localhost\nMAIL_PORT=1025\nMAIL_FROM_ADDRESS=hello@scorebench.test\nMAIL_FROM_NAME=ScoreBench\n\nSCOREBENCH_ADMIN_NAME=Administrador\nSCOREBENCH_ADMIN_EMAIL=admin@scorebench.test\nSCOREBENCH_ADMIN_PASSWORD=TestPassword!2026\n",
+    "purpose": "Local settings: database, mail server and initial administrator account."
+   }
+  ],
+  "setup": [
+   "composer install --no-interaction",
+   "npm ci",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "php artisan test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "ScoreBench — Avaliação Técnica Determinística - Laravel",
+  "elements": 22
+ },
+ "page_text": "ScoreBench\nVALIDAR CERTIFICADO\nEntrar\nCriar conta\nAVALIAÇÃO TÉCNICA AUDITÁVEL\nBLIND REVIEW\nAvalie desafios técnicos com regras explícitas e ranking determinístico\n\nO ScoreBench conduz todo o ciclo de um desafio técnico: formação de banca por convite, homologação de submissões, avaliação cega com alerta de divergência, classificação reproduzível e certificados com verificação pública\n\nComeçar agora\nJá tenho conta\nSCOREBENCH // MOTOR DE REGRAS\nFormulaEngine\n\nCICLO DE VIDA DO DESAFIO\n\n01\nRASCUNHO\n02\nABERTO\n03\nEM AVALIAÇÃO\n04\nENCERRADO\n\nFÓRMULA VALIDADA NO SERVIDOR\n\n(arquitetura * 0.6) + (codigo * 0.4)\n\nParser próprio sem eval(), com checagem de variáveis, faixas de pontuação e proteção contra divisão por zero\n\nDESEMPATE FIXO\n\nNota → Critérios → Envio\n\nINTEGRIDADE\n\nCorte + Δ Divergência\n\nCOMO FUNCIONA\n\nDo rascunho ao certificado verificado\nETAPA 01\nCritérios, fórmula e banca\n\nDefina critérios com ordem de desempate, fórmula validada sem eval(), nota de corte e convide avaliadores internos ",
+ "attempts": 1,
+ "usage": {
+  "input": 25733,
+  "output": 2252,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07399
+ }
+}

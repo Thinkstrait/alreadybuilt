@@ -1,0 +1,70 @@
+schema_version: 1
+id: logapriya05--orchestrix
+name: OrchestriX
+description: Runs multi-step task workflows with retries and human approval, for teams automating jobs.
+category: developer-tool
+keywords: [workflow, automation, approval, job queue, scheduler]
+stack: [java, spring-boot, postgresql, react, typescript]
+app_type: web
+features:
+  - text: Versioned workflows, validated before publishing
+    evidence: [backend/src/main/java/com/orchestrix/workflow/WorkflowService.java]
+  - text: Task graphs run with retries and lease recovery
+    evidence: [backend/src/main/java/com/orchestrix/execution/engine/ExecutionEngine.java]
+  - text: Approval steps, refused to the run's starter
+    evidence: [backend/src/main/java/com/orchestrix/execution/engine/ApprovalRule.java]
+  - text: Cron schedules with time zones
+    evidence: [backend/src/main/java/com/orchestrix/schedule/ScheduleService.java]
+  - text: AI drafts workflows for human review
+    evidence: [backend/src/main/java/com/orchestrix/ai/proposal/ProposalService.java]
+  - text: Workspaces with member, operator, admin roles
+    evidence: [backend/src/main/java/com/orchestrix/identity/MembershipService.java]
+not_included: ['Steps calling real URLs, scripts or databases', Drag-and-drop editor, Conditional branches or loops, Webhook triggers]
+good_for: Java job automation with approval steps
+not_for: No-code users needing ready integrations
+data_model: [WorkflowDefinition, WorkflowVersion, WorkflowExecution, TaskExecution, ApprovalRequest, WorkflowSchedule]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 241, loc: 20085, tokens: 398537}
+requires: [maven 3, java 21, node 22]
+setup: [npm --prefix frontend ci]
+build: npm --prefix frontend run build && mvn -B -f backend/pom.xml -DskipTests package
+run: java -jar backend/target/orchestrix-backend-0.1.0-SNAPSHOT.jar
+test: npm --prefix frontend test
+port: 8080
+open: /
+env_required: [ORCHESTRIX_DB_URL, ORCHESTRIX_DB_USER, ORCHESTRIX_DB_PASSWORD, ORCHESTRIX_JWT_SECRET, SPRING_PROFILES_ACTIVE, SPRING_WEB_RESOURCES_STATIC_LOCATIONS]
+config_files: []
+structure:
+  - {path: backend/src/main/java/com/orchestrix/execution/engine, role: 'Execution engine, task claiming, workers, recovery'}
+  - {path: backend/src/main/java/com/orchestrix/tool, role: Step types that workflows may use}
+  - {path: backend/src/main/java/com/orchestrix/workflow, role: Workflow versions and validation}
+  - {path: backend/src/main/java/com/orchestrix/identity, role: 'Sign-in, workspaces and roles'}
+  - {path: backend/src/main/java/com/orchestrix/ai, role: AI gateway and workflow proposals}
+  - {path: backend/src/main/resources/db/migration, role: Database schema}
+  - {path: frontend/src, role: React pages and API client}
+customize:
+  - {what: Add or change step types, where: backend/src/main/java/com/orchestrix/tool/handlers}
+  - {what: AI prompt for drafting workflows, where: backend/src/main/java/com/orchestrix/ai/gateway/PromptTemplates.java}
+  - {what: 'Limits, timeouts, AI model and daily budget', where: backend/src/main/resources/application.yml}
+  - {what: Who may approve a run, where: backend/src/main/java/com/orchestrix/execution/engine/ApprovalRule.java}
+  - {what: Colors and styles, where: frontend/src/index.css}
+  - {what: 'Header, logo and navigation', where: frontend/src/App.tsx}
+  - {what: Demo sample workflows, where: backend/src/main/resources/db/demo/V101__sample_workflows.sql}
+  - {what: 'Database password and secrets, set in a .env copy', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Demo profile adds public-password accounts, one an admin', /actuator/prometheus needs no sign-in, AI is a fake stand-in unless Anthropic is configured]
+source: https://github.com/Logapriya05/OrchestriX
+commit: f4f38e5071925857f07cc2a9dacbc52cd62574ec
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e694081f935c337af47bb1a337b1215bf95d58c061cc944f5f13a1c92249fc88}
+copyright: Copyright (c) 2026 Logapriya Sivakumar
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

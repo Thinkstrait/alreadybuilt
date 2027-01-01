@@ -1,0 +1,179 @@
+{
+ "category": "job-board",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "abdullahrather--career-craft",
+  "backing_services": [
+   "postgresql",
+   "smtp"
+  ],
+  "size": {
+   "files": 655,
+   "loc": 47028,
+   "tokens": 898801
+  },
+  "requires": [
+   "php 8.6",
+   "composer",
+   "php extensions in composer.json",
+   "node 24",
+   "apt git unzip"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "npm install"
+  ],
+  "build": "npx vite build --config vite.offline.config.js",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "DB_HOST",
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "CACHE_STORE",
+   "QUEUE_CONNECTION",
+   "MAIL_HOST",
+   "MAIL_PORT"
+  ],
+  "config_files": [
+   {
+    "path": "vite.offline.config.js",
+    "purpose": "Builds assets with the repository's own fonts instead of downloading web fonts."
+   }
+  ],
+  "source": "https://github.com/abdullahrather/career-craft",
+  "commit": "be1550d1d63c0cd0d602a1c0992e264121d7ec8b",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "325805a1a5db0b9f0698d26c364eaf919e2b6a8ed58a4b9ae986712c57798aa1"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Abdullah Rather",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel job search web app that starts with PostgreSQL, and only its AI, PDF and payment features need outside services.",
+  "category": "job-board",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.6-cli-bookworm",
+  "packages": [
+   "git",
+   "unzip"
+  ],
+  "php_extensions": [
+   "pdo_pgsql",
+   "intl",
+   "zip",
+   "bcmath",
+   "pcntl",
+   "gd",
+   "exif",
+   "sockets"
+  ],
+  "node": "24",
+  "services": [
+   "postgresql",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "DB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "CACHE_STORE",
+    "value": "database"
+   },
+   {
+    "name": "QUEUE_CONNECTION",
+    "value": "database"
+   },
+   {
+    "name": "MAIL_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "MAIL_PORT",
+    "value": "1025"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "vite.offline.config.js",
+    "purpose": "Builds assets with the repository's own fonts instead of downloading web fonts.",
+    "content": "import { defineConfig } from 'vite';\nimport laravel from 'laravel-vite-plugin';\nimport { local } from 'laravel-vite-plugin/fonts';\nimport tailwindcss from '@tailwindcss/vite';\n\nconst font = (name, file, preload = false) =>\n    local(name, {\n        variants: [400, 600, 700].map((weight) => ({ src: `resources/fonts/${file}-${weight}.woff2`, weight })),\n        preload,\n    });\n\nexport default defineConfig({\n    plugins: [\n        laravel({\n            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/online.js'],\n            fonts: [\n                font('Instrument Sans', 'ibm-plex-sans', true),\n                font('Fraunces', 'source-serif-4', true),\n                font('IBM Plex Sans', 'ibm-plex-sans'),\n                font('Source Serif 4', 'source-serif-4'),\n                font('Lora', 'lora'),\n            ],\n        }),\n        tailwindcss(),\n    ],\n});\n"
+   }
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "npm install"
+  ],
+  "build": "npx vite build --config vite.offline.config.js",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "CareerCraft",
+  "elements": 12
+ },
+ "page_text": "CareerCraft\nHelp center\nUpdates\nSign in\nCreate account\nENGLISH\nEN\nDEUTSCH\nDE\nOpen source\nYour whole job search, from one career profile.\n\nCareerCraft turns your profile into tailored CVs and cover letters, finds jobs that fit, tracks every application and helps you prepare for interviews.\n\nCreate a free account\nSign in\n\nLena Fischer\n\nBackend developer · Hamburg\n\n92% match\n\nEXPERIENCE\n\nSenior developer, Nordlicht Logistik\n\nCut order processing time by 40% with a new queue design\nLed the move of four services to Laravel and PostgreSQL\nPHP\nLaravel\nPostgreSQL\nRedis\nDocker\n\nTailored for: Backend developer at Hafenblick Software\n\nHow it works\n1\nBuild your profile once\n\nImport your old CV or LinkedIn data, check it, and keep one complete record of your experience.\n\n2\nTailor it to each job\n\nPaste a job post. Get a CV and cover letter that match it, in English or German.\n\n3\nApply and keep track\n\nSend applications you have approved, and see every one on a single board.\n\n4\nPrepare for the intervi",
+ "attempts": 2,
+ "usage": {
+  "input": 82155,
+  "output": 6897,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.23328
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "category": "calendar",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "natezimm--wheelhouse",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 390,
+   "loc": 58593,
+   "tokens": 1040318
+  },
+  "requires": [
+   "dotnet sdk 11.0",
+   "node 26"
+  ],
+  "setup": [
+   "dotnet restore src/Wheelhouse.Api",
+   "npm --prefix web ci"
+  ],
+  "build": "dotnet build src/Wheelhouse.Api --no-restore",
+  "run": "dotnet run --project src/Wheelhouse.Api --no-build & npm --prefix web start",
+  "test": "npm --prefix web test -- --watch=false",
+  "port": 4200,
+  "open": "/",
+  "env_required": [
+   "ConnectionStrings__Wheelhouse",
+   "Wheelhouse__Mode",
+   "NG_CLI_ANALYTICS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/natezimm/wheelhouse",
+  "commit": "414a285e344d0c0db3974f6502c551102f8371b9",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ba5a81a9bf3366b601af504eed7bafc1591016addabe1ccd31b1814404adeea0"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Nathan Zimmerman",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /api/weather 503"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete family calendar (ASP.NET Core API and Angular web app) that runs locally in demo mode with only PostgreSQL; Google, weather and AI features are optional or need internet.",
+  "category": "calendar",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:11.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": "26",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "ConnectionStrings__Wheelhouse",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app;GSS Encryption Mode=Disable"
+   },
+   {
+    "name": "Wheelhouse__Mode",
+    "value": "Demo"
+   },
+   {
+    "name": "NG_CLI_ANALYTICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore src/Wheelhouse.Api",
+   "npm --prefix web ci"
+  ],
+  "build": "dotnet build src/Wheelhouse.Api --no-restore",
+  "run": "dotnet run --project src/Wheelhouse.Api --no-build & npm --prefix web start",
+  "test": "npm --prefix web test -- --watch=false",
+  "example": null,
+  "port": 4200,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:4200",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/weather 503"
+  ],
+  "url": "http://[::1]:4200/",
+  "title": "Wheelhouse",
+  "elements": 85
+ },
+ "page_text": "W\nCalendar\nSearch\nSettings\nDemo\nToday\nDec 28, 2026 – Jan 3\n2027\nLive\nF\nDay\nWeek\nMonth\nAdd event\nMON\n28\nTUE\n29\nWED\n30\nTHU\n31\nFRI\n1\nSAT\n2\nSUN\n3\nAll day\nF\nGrandma Evelyn visiting\nF\nNew Year's Eve\nF\nNew Year's Day\n12 am\n1 am\n2 am\n4 am\n5 am\n6 am\n7 am\n8 am\n9 am\n10 am\n11 am\n12 pm\n1 pm\n2 pm\n3 pm\n4 pm\n5 pm\n6 pm\n7 pm\n8 pm\n9 pm\n10 pm\n11 pm\n12 am\n2:46\n7 am\nGym — strength session\n5:30 pm\nSwim team\n7 pm\nF\nFamily movie night\n9 am\nPermit review at Town Hall\n3:30 pm\nLibrary reading buddies\n5:15 pm\nSoccer practice\n7 pm\nGuitar lesson\n7 am\nGym — strength session\n3:30 pm\nMath circle\n7 pm\nBook club at Priya's\n7:30 pm\nRoll trash & recycling barrels to curb\n11 am\n1:1 with Priya\n4 pm\nScience fair build session\n5:15 pm\nSoccer practice\n7 am\nGym — strength session\n9:30 am\nProduct architecture sync\n12:15 pm\nCoffee & grocery pickup run\n3 pm\nSwim lessons\n4 pm\nDance class\n6:15 pm\nF\nFamily Taco Night & porch hangout\n+2\n7:15 am\nMorning run\n7:30 am\nYoga flow\n9 am\nFarmers market & bakery run\n10:30 am\nClient site walkthro",
+ "attempts": 1,
+ "usage": {
+  "input": 32349,
+  "output": 1633,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08103
+ }
+}

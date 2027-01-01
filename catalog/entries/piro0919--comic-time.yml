@@ -1,0 +1,77 @@
+schema_version: 1
+id: piro0919--comic-time
+name: ComicTime
+description: Collects updates from Japanese web manga sites so readers can follow series.
+category: rss-reader
+keywords: [manga, comics, new episodes, release schedule, update tracker, favorites]
+stack: [typescript, nextjs, react, postgresql]
+app_type: web
+features:
+  - text: Scrapes new episodes from manga sites
+    evidence: [scripts/scrape/index.ts]
+  - text: Weekday update lists with swipe navigation
+    evidence: [src/app/_components/App/index.tsx]
+  - text: Star series and see their last 7 days of updates
+    evidence: [src/app/_components/Favorites/index.tsx]
+  - text: Search by title or site name
+    evidence: [src/app/_components/Search/index.tsx]
+  - text: Per-series update rhythm and history
+    evidence: [src/app/_components/WorkDetail/index.tsx]
+  - text: Card links go to the latest free episode
+    evidence: [src/app/go/route.ts]
+  - text: Ranking of most opened titles
+    evidence: [src/lib/workRanking.ts]
+  - text: Optional Google login syncs stars and read marks
+    evidence: [src/app/_components/AccountSync/index.tsx]
+not_included: [Push or email notifications, In-app manga reader, Adding sites from the interface, Comments or ratings]
+good_for: Tracking releases across sites by weekday
+not_for: Non-Japanese readers or publishing your own comics
+data_model: [CatalogEntry, Work, user, session, follow_work, follow_site, opened_work, early_site]
+auth: [oauth]
+external_services: [Google OAuth (optional login), Neon Postgres (optional sync), Vercel Web Analytics (optional ranking)]
+backing_services: []
+ui_languages: [ja]
+size: {files: 289, loc: 19646, tokens: 259251}
+requires: [node 26]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: npm test
+port: 3000
+open: /
+env_required: [NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: src/app, role: Pages and API routes}
+  - {path: src/app/_components, role: Interface components}
+  - {path: src/lib, role: 'Data reading, follows, read marks, auth and ranking'}
+  - {path: src/lib/episodes, role: Per-site episode list readers}
+  - {path: scripts/scrape, role: Scraper for site updates}
+  - {path: scripts/catalog, role: Builds the long-term series catalog}
+  - {path: data, role: Scraped daily works and series catalog as JSON}
+  - {path: db/migrations, role: Postgres schema}
+  - {path: android, role: Android app wrapper around the live site}
+  - {path: tests, role: Unit tests with page fixtures}
+customize:
+  - {what: Tracked sites and their update days, where: src/data/sites.json}
+  - {what: How each site is scraped, where: scripts/scrape/sources}
+  - {what: Public address of the site, where: src/lib/siteOrigin.ts}
+  - {what: Operator name and contact on legal pages, where: src/lib/legal.ts}
+  - {what: Page title and description, where: src/app/layout.tsx}
+  - {what: Scrape schedule, where: ".github/workflows/scrape.yml"}
+  - {what: Vercel project and team IDs for ranking, where: src/lib/workRanking.ts}
+  - {what: 'Database and Google keys, set in a copy named .env.local', where: ".env.example"}
+known_issues: [Migrations cannot build an empty database; 0001 expects Neon Auth tables, Ranking code hardcodes the author's Vercel project and team IDs, Lists go empty after 7 days unless scraping keeps running, Covers and site icons in public/ belong to publishers]
+source: https://github.com/piro0919/comic-time
+commit: e8f1fe90015490a6dd8ceffb5778bcc59d2fe903
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4c7a4d2cc42bba894182542afa7fc2c77264187cb4494e8b06e4d4eac948db46"}
+copyright: Copyright (c) 2026 piro0919
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

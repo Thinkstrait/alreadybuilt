@@ -1,0 +1,76 @@
+schema_version: 1
+id: loki495--dibs
+name: Dibs
+description: Self-hosted task tracker used by a person in the browser and by AI coding agents over MCP.
+category: todo-list
+keywords: [todo, to-do list, task tracker, ai agents, coding assistant, issue tracker, developers]
+stack: [php, laravel, livewire, sqlite, tailwindcss]
+app_type: web
+features:
+  - text: Web task list with subtasks, labels and comments
+    evidence: [resources/views/pages/workspace.blade.php]
+  - text: Local MCP server for agents to manage tasks
+    evidence: [app/Mcp/Servers/TodoServer.php]
+  - text: Agent task claims with heartbeat and expiry
+    evidence: [app/Actions/ClaimTaskForAgent.php]
+  - text: Evidence checks when an agent completes a task
+    evidence: [app/Actions/CheckCompletionGuards.php]
+  - text: Optional GitHub Issues and Projects sync
+    evidence: [app/Actions/SyncGitHub.php]
+  - text: Remote MCP endpoint with OAuth sign-in
+    evidence: [app/Services/RemoteMcp/OAuthServer.php]
+  - text: Log of agent tool calls and data changes
+    evidence: [app/Actions/ListActivityLog.php]
+  - text: JSON export and import into an empty workspace
+    evidence: [app/Actions/ExportWorkspaceArchive.php]
+not_included: [Public sign-up, Password reset, User roles or private lists, Email or push notifications, Recurring tasks, File attachments]
+good_for: Developers who want one task list shared with their AI coding agents
+not_for: Teams that need separate accounts and permissions
+data_model: [Issue, Label, Comment, TaskClaim, AgentSession, GitHubProject, ProjectItem, User]
+auth: [email-password, oauth]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 545, loc: 38966, tokens: 831128}
+requires: [php 8.5, composer, php extensions in composer.json, node 22, apt fonts-dejavu-core git unzip]
+setup: [cp .env.example .env, composer install --no-interaction, 'php artisan key:generate', touch database/database.sqlite, php artisan migrate --force, npm ci]
+build: npx vite build --config vite.config.offline.js
+run: php artisan serve --host=0.0.0.0 --port=8095
+test: null
+port: 8095
+open: /
+env_required: []
+config_files:
+  - {path: vite.config.offline.js, purpose: 'Builds the assets without downloading fonts from fonts.bunny.net, using an installed system font instead.'}
+structure:
+  - {path: app/Actions, role: 'Business logic shared by the web UI, MCP tools and CLI'}
+  - {path: resources/views/pages, role: 'Livewire pages: workspace, activity, push queue, data transfer'}
+  - {path: app/Mcp, role: Local and remote MCP servers and their tools}
+  - {path: app/Console/Commands, role: 'Agent CLI, user creation, sync and maintenance commands'}
+  - {path: app/Services, role: 'GitHub client, OAuth server, activity log, process checks'}
+  - {path: app/Models, role: Eloquent models}
+  - {path: database/migrations, role: SQLite schema}
+  - {path: routes, role: 'Web, MCP, OAuth and scheduled task routes'}
+  - {path: docker-compose.yml, role: 'Web, scheduler and agent app containers'}
+customize:
+  - {what: 'App name, set as APP_NAME in the .env copy', where: ".env.example"}
+  - {what: 'GitHub repository and token, set in the .env copy', where: ".env.example"}
+  - {what: Styles and theme, where: resources/css/app.css}
+  - {what: Main task screen and its texts, where: resources/views/pages/workspace.blade.php}
+  - {what: Rules for completing a task, where: app/Actions/CheckCompletionGuards.php}
+  - {what: Tools offered to local agents, where: app/Mcp/Servers/TodoServer.php}
+  - {what: Installable app colors and icons, where: routes/web.php}
+known_issues: ['Create the first login with php artisan todo:user', Asset build downloads fonts from the internet, Claim process checks rely on Linux /proc]
+source: https://github.com/loki495/dibs
+commit: fbe982c5a9a03ccd6602bb87dab5bface1822d5c
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "560ed9a89c0a7d2580762cfd6f52ffa098d84d2ddc4938584676b533937bc2cf"}
+copyright: Copyright (c) 2026 Andres Crucitti
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

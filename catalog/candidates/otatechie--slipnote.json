@@ -1,0 +1,126 @@
+{
+ "category": "file-sharing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "otatechie--slipnote",
+  "backing_services": [],
+  "size": {
+   "files": 181,
+   "loc": 20968,
+   "tokens": 406964
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 22"
+  ],
+  "setup": [
+   "composer install",
+   "npm ci",
+   "php artisan key:generate",
+   "touch database/database.sqlite",
+   "php artisan migrate --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "php artisan test --compact",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "purpose": "Local settings so the app works over plain HTTP; key:generate fills in APP_KEY."
+   }
+  ],
+  "source": "https://github.com/otatechie/slipnote",
+  "commit": "f5ce945f10b126aa64f277846ce8c13170412cc2",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "07a4d2fa4185a7111a83b2cda06d3a6c3f0416548a8f68a64a0f4d4ceb5d28e2"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Ato Augustine",
+  "stars": 3,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "resources/css/app.css is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel class materials board that runs on SQLite, with mail and Telegram features optional.",
+  "category": "file-sharing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "gd",
+   "exif",
+   "intl",
+   "bcmath",
+   "zip"
+  ],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "content": "APP_NAME=SlipNote\nAPP_ENV=local\nAPP_KEY=\nAPP_DEBUG=false\nAPP_URL=http://localhost:8000\nDB_CONNECTION=sqlite\nSESSION_DRIVER=database\nSESSION_SECURE_COOKIE=false\nCACHE_STORE=database\nQUEUE_CONNECTION=database\nMAIL_MAILER=log\n",
+    "purpose": "Local settings so the app works over plain HTTP; key:generate fills in APP_KEY."
+   }
+  ],
+  "setup": [
+   "composer install",
+   "npm ci",
+   "php artisan key:generate",
+   "touch database/database.sqlite",
+   "php artisan migrate --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "php artisan test --compact",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "SlipNote: share class notes and slides with one link",
+  "elements": 56
+ },
+ "page_text": "Skip to main content\nSlipNote\nHow it works\nCompare\nQuestions\nCreate a board\nShare your class’s notes and slides with one link.\n\nA free board for your class, sorted by course. No account needed.\n\nName your class\nCreate a board\n\nSee how it works\n\nAlready have a board? Open one here.\n\nIn your class group chat\n\nECON Level 200\n\n142 members\n\nAma\n\nPlease who has the ECON 201 slides from Tuesday?9:41\n\nYaw\n\nI sent it last week, scroll up9:44\n\nECON Level 200\n\n6 courses · 48 files · localhost\n\nEverything is on the board now 9:47\n\nKofi\n\nFinally. Thank you!9:48\n\nMessage\nHow it works\n\nOne person sets the board up. Everyone else only needs the link.\n\n1\nName your class\n\nYou get two links: one to share, and a private owner link to keep safe.\n\n2\nAdd your courses\n\nLike ECON 201 or Biology, each with notes, slides and past papers.\n\n3\nShare the link\n\nPost it in your group chat, or show its QR code in class.\n\nCompare the three ways to share class files\n\nKeep the class group chat for talking. Put the board’s",
+ "attempts": 1,
+ "usage": {
+  "input": 16934,
+  "output": 1393,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0478
+ }
+}

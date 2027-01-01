@@ -1,0 +1,74 @@
+schema_version: 1
+id: jaival--payably
+name: Payably
+description: Freelancers create, send and track invoices and record payments.
+category: invoicing
+keywords: [invoice, billing, freelancer, overdue, payment reminder, receivables]
+stack: [typescript, nextjs, postgresql, drizzle]
+app_type: web
+features:
+  - text: Invoices with per-line tax and discount
+    evidence: [src/components/invoices/invoice-form.tsx]
+  - text: Emails invoices with PDF and link
+    evidence: [src/lib/invoices/email.tsx]
+  - text: Public invoice page with PDF download
+    evidence: ['src/app/i/[token]/page.tsx']
+  - text: Records full or partial payments
+    evidence: [src/lib/invoices/queries.ts]
+  - text: Scheduled payment reminder emails
+    evidence: [src/lib/invoices/reminder-job.tsx]
+  - text: Dashboard of owed and paid amounts
+    evidence: [src/app/(app)/dashboard/page.tsx]
+  - text: Client records
+    evidence: [src/lib/clients/queries.ts]
+not_included: [Online payments, Recurring invoices, Estimates or quotes, Team invites, CSV export]
+good_for: Solo freelancers billing clients and chasing late payments
+not_for: Teams, or anyone needing online card payments
+data_model: [invoice, invoiceLine, payment, client, businessProfile, invoiceReminder]
+auth: [email-password, oauth]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 263, loc: 23960, tokens: 310364}
+requires: [bun 1, node 24, apt postgresql-client]
+setup: [bun install --frozen-lockfile, psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f uuidv7.sql, 'bun run db:migrate', 'bun run db:seed']
+build: null
+run: bun run dev
+test: bun run test
+port: 3000
+open: /
+env_required: [DATABASE_URL, DATABASE_URL_UNPOOLED, BETTER_AUTH_SECRET, NEXT_PUBLIC_APP_URL, NEXT_TELEMETRY_DISABLED]
+config_files:
+  - {path: uuidv7.sql, purpose: Provides uuidv7() if the Postgres server is older than 18}
+structure:
+  - {path: src/app, role: 'Pages, server actions and route handlers'}
+  - {path: src/components, role: 'Forms, invoice views, PDF and UI parts'}
+  - {path: src/lib/invoices, role: 'Invoice queries, status, payments and reminders'}
+  - {path: src/db/schema, role: Database tables}
+  - {path: drizzle, role: SQL migrations}
+  - {path: src/lib/auth.ts, role: Sign-in setup}
+  - {path: src/emails, role: Email templates}
+  - {path: e2e, role: End-to-end tests}
+customize:
+  - {what: Logo, where: src/components/logo.tsx}
+  - {what: Colors and visual styles, where: src/app/globals.css}
+  - {what: Landing page text, where: src/app/page.tsx}
+  - {what: Operator details for legal pages, where: src/lib/legal.ts}
+  - {what: Invoice PDF layout, where: src/components/invoices/invoice-pdf.tsx}
+  - {what: 'Money, tax and discount calculations', where: src/lib/money.ts}
+  - {what: Sidebar navigation, where: src/components/app/nav.ts}
+  - {what: 'Database and email settings, set in a copy of this file', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Needs PostgreSQL 18 for uuidv7(), CRON_SECRET is missing from .env.example; reminders are scheduled only in vercel.json, Legal pages are written for the original operator]
+source: https://github.com/Jaival/payably
+commit: "4890cbb57b80f6bd6761c16333b0ca412068ef56"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "63ef8ece67c754bb430acbff49c3335d9687b11a5ee07cd9bfaa64c909193390"}
+copyright: Copyright (c) 2023 Jaival Saija
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

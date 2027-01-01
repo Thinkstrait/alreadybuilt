@@ -1,0 +1,132 @@
+{
+ "category": "fitness",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "davidsilvente--athlete-engine",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 206,
+   "loc": 19424,
+   "tokens": 308052
+  },
+  "requires": [
+   "java 25"
+  ],
+  "setup": [
+   "./gradlew :engine:test --no-daemon"
+  ],
+  "build": "./gradlew :app:bootJar --no-daemon",
+  "run": "java -jar app/build/libs/athlete-engine.jar",
+  "test": "./gradlew :engine:test --offline --rerun --no-daemon",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "SPRING_DATASOURCE_URL",
+   "SPRING_DATASOURCE_USERNAME",
+   "SPRING_DATASOURCE_PASSWORD",
+   "APP_USERNAME",
+   "APP_PASSWORD",
+   "APP_REMEMBER_ME_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/DavidSilvente/athlete-engine",
+  "commit": "9fbf05c29e96865067682cff841c6a0323805f67",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "e72c8fe93b27faacca1ad134acba050022ffb32b185fd1fd120281061cd4ae43"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 David Silvente",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Spring Boot training-planner web app that needs only PostgreSQL and a configured login.",
+  "category": "fitness",
+  "app_type": "web",
+  "verify": "web",
+  "image": "eclipse-temurin:25-jdk",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "SPRING_DATASOURCE_URL",
+    "value": "jdbc:postgresql://localhost:5432/app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "APP_USERNAME",
+    "value": "athlete"
+   },
+   {
+    "name": "APP_PASSWORD",
+    "value": "test"
+   },
+   {
+    "name": "APP_REMEMBER_ME_KEY",
+    "value": "test-remember-me-key"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "./gradlew :engine:test --no-daemon"
+  ],
+  "build": "./gradlew :app:bootJar --no-daemon",
+  "run": "java -jar app/build/libs/athlete-engine.jar",
+  "test": "./gradlew :engine:test --offline --rerun --no-daemon",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login",
+  "title": "Please sign in",
+  "elements": 4
+ },
+ "page_text": "Please sign in\n\nUsername\n\nPassword\n\n Remember me on this computer.\n\nSign in",
+ "attempts": 1,
+ "usage": {
+  "input": 19180,
+  "output": 1424,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0526
+ }
+}
