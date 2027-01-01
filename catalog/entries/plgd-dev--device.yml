@@ -1,0 +1,74 @@
+schema_version: 1
+id: plgd-dev--device
+name: plgd OCF Client
+description: Command-line client and Go library to find, claim and control OCF smart devices on a local network.
+category: home-automation
+keywords: [iot, smart home, smart devices, device control, onboarding, local network, sensors, bridge]
+stack: [go, coap]
+app_type: cli
+features:
+  - text: 'CLI: discover secured OCF devices by multicast'
+    evidence: [cmd/ocfclient/ocfclient.go, client/getDevices.go]
+  - text: 'CLI: take ownership of a device (Just Works) and reset it'
+    evidence: [cmd/ocfclient/ocfclient.go]
+  - text: 'CLI: list, read and update device resources'
+    evidence: [cmd/ocfclient/main.go]
+  - text: 'Library: ownership transfer with manufacturer certificates'
+    evidence: [client/core/otm/manufacturer/client.go]
+  - text: 'Library: observe resource changes'
+    evidence: [client/observeResource.go]
+  - text: 'Library: connect a device to a cloud server'
+    evidence: [client/onboardDevice.go]
+  - text: Bridge program serves virtual devices over CoAP
+    evidence: [cmd/bridge-device/main.go, bridge/service/service.go]
+  - text: Bridged devices can expose a Web of Things description
+    evidence: [bridge/resources/thingDescription/resource.go]
+not_included: [Graphical or web interface, Random PIN ownership transfer, MQTT or Bluetooth devices, Automation rules or schedules, CLI options for cloud setup or watching changes]
+good_for: Developers testing or managing OCF IoT devices on their own network
+not_for: Consumers wanting a smart home app, or non-OCF devices
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 247, loc: 30188, tokens: 374995}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o ocfclient ./cmd/ocfclient
+run: "./ocfclient"
+test: go test ./schema/... ./pkg/codec/...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/ocfclient, role: Interactive command-line client}
+  - {path: cmd/bridge-device, role: Example bridge device program and its config}
+  - {path: client, role: High-level client library}
+  - {path: client/core, role: 'Discovery, ownership and resource operations'}
+  - {path: client/core/otm, role: Ownership transfer methods}
+  - {path: bridge, role: 'Virtual bridged devices, CoAP server, cloud sign-in'}
+  - {path: schema, role: OCF resource types}
+  - {path: pkg, role: 'CoAP, codecs, certificates and logging'}
+  - {path: test, role: Test helpers and a test CoAP gateway}
+customize:
+  - {what: 'Menu text, command options and test certificate defaults', where: cmd/ocfclient/main.go}
+  - {what: CLI device actions and timeouts, where: cmd/ocfclient/ocfclient.go}
+  - {what: 'Bridge address, device count, cloud and description toggles', where: cmd/bridge-device/config.yaml}
+  - {what: Resources of the example bridged devices, where: cmd/bridge-device/device.go}
+  - {what: Thing description of bridged devices, where: cmd/bridge-device/bridge-device.jsonld}
+  - {what: 'Client defaults for cache, keepalive and message size', where: client/client.go}
+known_issues: [At startup ocfclient fails to create end_cert.crt and prints certificate errors, Generated test certificates last one year and are not renewed, Bridge serves unencrypted UDP without authentication]
+source: https://github.com/plgd-dev/device
+commit: "13a12c2fb92213d17d38c65f23f8972334c35561"
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "5651e15a5e0fe81d55c7d69d3736c6311fe46fdcdbb2f22c91228db6079e6268"}
+copyright: Copyright (C) 2022 plgd.dev, s.r.o.
+stars: 4
+last_upstream_commit: "2026-12-18"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,189 @@
+{
+ "category": "accounting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "sudharsan-m-16--verity",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 311,
+   "loc": 34396,
+   "tokens": 738940
+  },
+  "requires": [
+   "maven 3",
+   "java 21",
+   "apt postgresql-client"
+  ],
+  "setup": [
+   "mvn -B -DskipTests package",
+   "createdb verity",
+   "bash infra/init-db.sh",
+   "java -jar target/verity-0.1.0-SNAPSHOT.jar --spring.profiles.active=migrate"
+  ],
+  "build": null,
+  "run": "java -jar target/verity-0.1.0-SNAPSHOT.jar",
+  "test": null,
+  "port": 8080,
+  "open": "/console/index.html",
+  "env_required": [
+   "PGHOST",
+   "PGUSER",
+   "PGPASSWORD",
+   "POSTGRES_USER",
+   "POSTGRES_DB",
+   "VERITY_JDBC_URL",
+   "VERITY_MIGRATION_PASSWORD",
+   "VERITY_DB_PASSWORD",
+   "VERITY_INGEST_PASSWORD",
+   "VERITY_AUDIT_PASSWORD",
+   "VERITY_ADMIN_PASSWORD",
+   "VERITY_ANALYST_PASSWORD",
+   "VERITY_REVIEWER_PASSWORD",
+   "VERITY_CONSOLE_ENABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Sudharsan-M-16/VERITY",
+  "commit": "e3617cd80af5609bb8ae032b3f94c18a45bfd53c",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "6c90d9222e09096e7b9acdc7b5fd51251a6f0a0ddce055fdc42c8a4b3d6b8514"
+   }
+  ],
+  "copyright": "Copyright 2026 Srisudharsan Mukundan",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "verify/test_identity_review.py is under EPL-1.0",
+  "NOTICE is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Spring Boot reconciliation application with a web console that needs only Java 21 and PostgreSQL.",
+  "category": "accounting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-21",
+  "packages": [
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "PGHOST",
+    "value": "localhost"
+   },
+   {
+    "name": "PGUSER",
+    "value": "app"
+   },
+   {
+    "name": "PGPASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_DB",
+    "value": "verity"
+   },
+   {
+    "name": "VERITY_JDBC_URL",
+    "value": "jdbc:postgresql://localhost:5432/verity"
+   },
+   {
+    "name": "VERITY_MIGRATION_PASSWORD",
+    "value": "test-migration-password-0001"
+   },
+   {
+    "name": "VERITY_DB_PASSWORD",
+    "value": "test-runtime-password-0002"
+   },
+   {
+    "name": "VERITY_INGEST_PASSWORD",
+    "value": "test-ingest-password-0003"
+   },
+   {
+    "name": "VERITY_AUDIT_PASSWORD",
+    "value": "test-audit-password-0004"
+   },
+   {
+    "name": "VERITY_ADMIN_PASSWORD",
+    "value": "test-admin-password-0005"
+   },
+   {
+    "name": "VERITY_ANALYST_PASSWORD",
+    "value": "test-analyst-password-0006"
+   },
+   {
+    "name": "VERITY_REVIEWER_PASSWORD",
+    "value": "test-reviewer-password-0007"
+   },
+   {
+    "name": "VERITY_CONSOLE_ENABLED",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "mvn -B -DskipTests package",
+   "createdb verity",
+   "bash infra/init-db.sh",
+   "java -jar target/verity-0.1.0-SNAPSHOT.jar --spring.profiles.active=migrate"
+  ],
+  "build": null,
+  "run": "java -jar target/verity-0.1.0-SNAPSHOT.jar",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/console/index.html",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/console/index.html",
+  "title": "Verity · Financial operations",
+  "elements": 6
+ },
+ "page_text": "Skip to content\n\nVerity\n\nFINANCIAL OPERATIONS\n\nFrom first receipt\nto final settlement.\n\nReconcile payments, investigate differences and trace every decision to its evidence.\n\nSign in\n\nEnter your assigned credentials to access Verity.\n\nUsername\nPassword\nSign in\n\nUse your assigned training identity. Only synthetic INR records belong in this workspace.",
+ "attempts": 1,
+ "usage": {
+  "input": 47636,
+  "output": 4272,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13799
+ }
+}

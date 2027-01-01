@@ -1,0 +1,77 @@
+schema_version: 1
+id: itchio--itch
+name: itch
+description: Desktop app to install, launch and update itch.io games and upload game builds.
+category: library-catalog
+keywords: [game launcher, indie games, game library, game downloader, itch client, game updater]
+stack: [typescript, electron, react, redux]
+app_type: desktop
+features:
+  - text: Sign in through the browser or with a password and 2FA code
+    evidence: [src/main/reactors/login.ts]
+  - text: Install games through a download queue
+    evidence: [src/main/reactors/downloads/driver.ts]
+  - text: Launch installed games, including HTML games
+    evidence: [src/main/reactors/launch/perform-launch.ts]
+  - text: Check installed games for updates
+    evidence: [src/main/reactors/game-updates.ts]
+  - text: Edit game collections and reorder their games
+    evidence: [src/renderer/modal-widgets/OrderCollectionGames.tsx]
+  - text: Add Steam shortcuts for installed games
+    evidence: [src/main/steam/shortcuts.ts]
+  - text: Upload game builds to itch.io
+    evidence: [src/main/reactors/upload/index.ts]
+  - text: Browse itch.io pages inside the app
+    evidence: [src/main/reactors/web-contents.ts]
+not_included: [Cloud save sync, Achievements, Friends list, Wishlist, Source code of the butler install daemon]
+good_for: itch.io players and creators, or a fork of the itch.io desktop client
+not_for: A game store of your own, since it depends on itch.io and the butler program
+data_model: [Game, Collection, Profile, Cave, Download, InstallLocation, PreferencesState]
+auth: [oauth, email-password]
+external_services: [itch.io account]
+backing_services: []
+ui_languages: [en, ar, bg, ca, cs, da, de, el, eo, es, fi, fr, it, ja, ko, nb, nl, pl, pt-BR, pt-PT, ro, ru, sv, tr, uk, zh]
+size: {files: 635, loc: 58427, tokens: 671476}
+requires: [node 24, apt libasound2 libatk-bridge2.0-0, apt libdrm2 libgbm1 libgtk-3-0, apt libnotify4 libnss3 libsecret-1-0, apt libxkbcommon0 libxss1 libxtst6, apt xdg-utils]
+setup: [npm ci, npx install-electron]
+build: npm run compile
+run: npx electron . --no-sandbox
+test: npm test
+port: null
+open: null
+env_required: [NODE_USE_ENV_PROXY]
+config_files: []
+structure:
+  - {path: src/main, role: Electron main process}
+  - {path: src/main/reactors, role: Side effects that respond to Redux actions}
+  - {path: src/renderer, role: React user interface}
+  - {path: src/common, role: 'Shared actions, reducers and types'}
+  - {path: src/common/butlerd/messages.ts, role: Generated RPC bindings for the butler daemon}
+  - {path: src/main/broth, role: Downloads and updates butler and itch-setup}
+  - {path: src/main/steam, role: Steam shortcut and config file handling}
+  - {path: src/static/locales, role: Translation files}
+  - {path: release, role: 'Packaging, signing and deploy scripts'}
+  - {path: integration-tests, role: ChromeDriver tests written in Go}
+customize:
+  - {what: 'Release app name and version rules, read from the git tag', where: release/common.js}
+  - {what: 'Development app name and version, and app description', where: package.json}
+  - {what: itch.io and help page addresses, where: src/common/constants/urls.ts}
+  - {what: OAuth client ID and redirect address, where: src/main/reactors/login.ts}
+  - {what: English interface texts, where: src/static/locales/en.json}
+  - {what: Theme colors, where: src/renderer/global-styles/theme.css}
+  - {what: Default preferences, where: src/common/reducers/preferences.ts}
+  - {what: butler and itch-setup version rules, where: src/main/broth/formulas.ts}
+known_issues: ['Needs internet: setup downloads the butler program from broth.itch.zone']
+source: https://github.com/itchio/itch
+commit: "19b3f14a377fdd3b19d90a1e7a70e34a7161071e"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f88885e425d9485661e72e06242d5a1c5c15cf7a091fb7fa8a6bd804c924d0ab}
+copyright: Copyright (c) 2026 itch corp., https://itch.io
+stars: 2962
+last_upstream_commit: "2026-12-09"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

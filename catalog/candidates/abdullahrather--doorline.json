@@ -1,0 +1,145 @@
+{
+ "category": "event-ticketing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "abdullahrather--doorline",
+  "backing_services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "size": {
+   "files": 316,
+   "loc": 32204,
+   "tokens": 518010
+  },
+  "requires": [
+   "go 1.27",
+   "node 24",
+   "apt postgresql-client"
+  ],
+  "setup": [
+   "psql \"$DATABASE_URL\" -v ON_ERROR_STOP=1 -f uuidv7.sql",
+   "cd server && go run ./cmd/doorline demo 'doorline-demo-password'",
+   "cd web && npm ci"
+  ],
+  "build": "cd server && go build -o doorline ./cmd/doorline",
+  "run": "server/doorline & cd web && npm run dev",
+  "test": "cd web && npm test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "REDIS_URL",
+   "SMTP_ADDR",
+   "NEXT_TELEMETRY_DISABLED"
+  ],
+  "config_files": [
+   {
+    "path": "uuidv7.sql",
+    "purpose": "Provides the uuidv7() function that the migrations need on a PostgreSQL server older than 18."
+   }
+  ],
+  "source": "https://github.com/abdullahrather/doorline",
+  "commit": "9909652a627cefc04f61ca13508854800d07865e",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "325805a1a5db0b9f0698d26c364eaf919e2b6a8ed58a4b9ae986712c57798aa1"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Abdullah Rather",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete event ticketing system that runs with PostgreSQL and Redis, and only payments and AI features need outside accounts.",
+  "category": "event-ticketing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app?sslmode=disable"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://localhost:6379/0"
+   },
+   {
+    "name": "SMTP_ADDR",
+    "value": "localhost:1025"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "uuidv7.sql",
+    "content": "-- uuidv7() is built into PostgreSQL 18. This adds it to older servers.\nCREATE OR REPLACE FUNCTION public.uuidv7() RETURNS uuid\nLANGUAGE sql VOLATILE AS $$\n  SELECT encode(\n    set_bit(\n      set_bit(\n        overlay(uuid_send(gen_random_uuid())\n          PLACING substring(int8send((extract(epoch FROM clock_timestamp()) * 1000)::bigint) FROM 3)\n          FROM 1 FOR 6),\n        52, 1),\n      53, 1),\n    'hex')::uuid\n$$;\n",
+    "purpose": "Provides the uuidv7() function that the migrations need on a PostgreSQL server older than 18."
+   }
+  ],
+  "setup": [
+   "psql \"$DATABASE_URL\" -v ON_ERROR_STOP=1 -f uuidv7.sql",
+   "cd server && go run ./cmd/doorline demo 'doorline-demo-password'",
+   "cd web && npm ci"
+  ],
+  "build": "cd server && go build -o doorline ./cmd/doorline",
+  "run": "server/doorline & cd web && npm run dev",
+  "test": "cd web && npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/en",
+  "title": "Doorline – Event tickets & check-in",
+  "elements": 13
+ },
+ "page_text": "Skip to content\nDoorline\nDeutsch\nSign in\nCreate account\nEvent tickets & check-in\nSell the tickets. Open the doors.\n\nSell tickets to your events, keep them in the app, and scan them at the door, even offline.\n\nCreate account\nSee what's on\n01\n\nSell\n\nTicket types with prices, quantities and sales windows, in the venue's time zone and currency.\n\n02\n\nKeep\n\nBuyers keep their tickets in the app, ready at the door without signal.\n\n03\n\nScan\n\nDoor staff scan signed codes, even offline, and every ticket gets in once.\n\nComing up\n\nPublished events with tickets.\n\nJAN\n1\n\nMakers' Fair\n\nFri, Jan 1, 2027, 5:30 AM GMT+1\n\nKranhalle, Hamburg\n\nNorthlight Events\nFrom €9.00\nJAN\n10\n\nOpen Rehearsal\n\nSun, Jan 10, 2027, 11:00 AM GMT+1\n\nLindentheater, Hamburg\n\nNorthlight Events\nFree\nJAN\n13\n\nAn Evening of Strings\n\nWed, Jan 13, 2027, 7:00 PM GMT+1\n\nLindentheater, Hamburg\n\nNorthlight Events\nFrom €28.00\nJAN\n24\n\nHarbour Lights Festival\n\nSun, Jan 24, 2027, 4:00 PM GMT+1\n\nKranhalle, Hamburg\n\nNorthlight Events\nFrom €35.00",
+ "attempts": 2,
+ "usage": {
+  "input": 63328,
+  "output": 4419,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.17084
+ }
+}

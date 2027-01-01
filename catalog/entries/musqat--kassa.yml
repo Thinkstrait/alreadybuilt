@@ -1,0 +1,74 @@
+schema_version: 1
+id: musqat--kassa
+name: Kassa
+description: Korean-language online shop with cart, orders, card payment and admin pages for one seller.
+category: ecommerce
+keywords: [online store, shop, shopping mall, cart, checkout, payments, orders, stock]
+stack: [kotlin, spring-boot, nextjs, postgresql, typescript]
+app_type: web
+features:
+  - text: Cart with shipping fee
+    evidence: [frontend/src/app/cart/page.tsx]
+  - text: Orders reserve stock
+    evidence: [backend/src/main/kotlin/com/kassa/order/service/OrderService.kt]
+  - text: Toss card checkout or fake gateway
+    evidence: ['frontend/src/app/payments/[orderNo]/page.tsx']
+  - text: Payment saga with rollback
+    evidence: [backend/src/main/kotlin/com/kassa/saga/OrderSagaOrchestrator.kt]
+  - text: Order cancel with full refund
+    evidence: [backend/src/main/kotlin/com/kassa/payment/service/CancelOrderService.kt]
+  - text: Email-verified sign-up, password reset
+    evidence: [backend/src/main/kotlin/com/kassa/user/controller/AuthController.kt]
+  - text: Admin adds and deletes products, changes stock and status
+    evidence: [frontend/src/app/admin/page.tsx]
+  - text: Admin views and ships orders
+    evidence: [frontend/src/app/admin/orders/page.tsx]
+not_included: [Product search, Coupons, Reviews, Image upload, Partial refunds]
+good_for: Korean shops needing careful card payments
+not_for: Multi-seller or non-Korean stores
+data_model: [User, Product, Order, Payment]
+auth: [email-password]
+external_services: [Toss Payments (only if gateway=toss)]
+backing_services: [postgresql, smtp]
+ui_languages: [ko]
+size: {files: 235, loc: 15379, tokens: 223241}
+requires: [java 21, node 22]
+setup: [cd backend && ./gradlew bootJar --no-daemon -x test, cd frontend && npm ci]
+build: cd frontend && npm run build
+run: java -jar backend/build/libs/kassa-0.0.1-SNAPSHOT.jar --spring.profiles.active=local & cd frontend && npm start
+test: null
+port: 3000
+open: /
+env_required: [SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME, SPRING_DATASOURCE_PASSWORD, SPRING_MAIL_HOST, SPRING_MAIL_PORT, NEXT_PUBLIC_API_BASE_URL, NEXT_PUBLIC_FAKE_GATEWAY]
+config_files: []
+structure:
+  - {path: backend/src/main/kotlin/com/kassa, role: 'Spring Boot API, split by domain'}
+  - {path: backend/src/main/kotlin/com/kassa/payment, role: 'Gateways, webhooks, reconciliation'}
+  - {path: backend/src/main/kotlin/com/kassa/saga, role: Payment approval saga and recovery}
+  - {path: backend/src/main/resources/db/migration, role: Database schema and seed data}
+  - {path: frontend/src/app, role: Shop and admin pages}
+  - {path: frontend/src/components, role: Shared UI components}
+  - {path: frontend/src/lib/api.ts, role: API client and types}
+customize:
+  - {what: Shop name and header, where: frontend/src/app/layout.tsx}
+  - {what: Colors and global styles, where: frontend/src/app/globals.css}
+  - {what: Shipping fee rule, where: backend/src/main/kotlin/com/kassa/pricing/ShippingPolicy.kt}
+  - {what: Sample categories and products, where: backend/src/main/resources/db/migration/V2__seed_catalog.sql}
+  - {what: Payment provider, where: backend/src/main/kotlin/com/kassa/payment/gateway}
+  - {what: Toss client key (has a test default), where: frontend/src/lib/toss.ts}
+  - {what: 'Order expiry, gateway choice, admin account', where: backend/src/main/resources/application.yml}
+  - {what: Price format, where: frontend/src/lib/format.ts}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', Home page showed a load error in the test run, Default 'local' profile opens fake-gateway controls without login, 'Outside Fly.io, a header can bypass the sign-up limit']
+source: https://github.com/musqat/kassa
+commit: "1cfcb57da3f398b3a91983a47214270395f0bd3b"
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6005067b8742e5d284da05bb00f84f8e08d076dda6304f32461710ace03c644b"}
+copyright: Copyright (c) 2026 musqat
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

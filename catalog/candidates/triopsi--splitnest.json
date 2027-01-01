@@ -1,0 +1,129 @@
+{
+ "category": "expense-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "triopsi--splitnest",
+  "backing_services": [],
+  "size": {
+   "files": 268,
+   "loc": 22761,
+   "tokens": 453198
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 22",
+   "apt git unzip"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install --no-interaction --prefer-dist",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "npm ci --no-audit --no-fund"
+  ],
+  "build": "npx vite build --config vite.offline.config.js",
+  "run": "php artisan serve --host=0.0.0.0 --port=8080",
+  "test": "php -d memory_limit=512M vendor/bin/phpunit",
+  "port": 8080,
+  "open": "/admin",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "vite.offline.config.js",
+    "purpose": "Same Vite build as the project's, without downloading web fonts from fonts.bunny.net."
+   }
+  ],
+  "source": "https://github.com/triopsi/SplitNest",
+  "commit": "626cdeddc2f4a2cf4a21ae33c83c9ccdf97593f1",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENCE",
+    "sha256": "802cc41c26adb84e07c97517e4ebbf8bc60c6d2b5a7aeb2ba1778fc0d1743524"
+   }
+  ],
+  "copyright": "Copyright (c) 2024-2026 SplitNest",
+  "stars": 3,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel household budgeting web app that runs with SQLite and needs no external accounts.",
+  "category": "expense-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [
+   "git",
+   "unzip"
+  ],
+  "php_extensions": [
+   "bcmath",
+   "gd",
+   "intl",
+   "mbstring",
+   "pdo_sqlite",
+   "zip"
+  ],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "vite.offline.config.js",
+    "content": "import { defineConfig } from 'vite';\nimport laravel from 'laravel-vite-plugin';\nimport tailwindcss from '@tailwindcss/vite';\n\nexport default defineConfig({\n    plugins: [\n        laravel({\n            input: ['resources/css/app.css', 'resources/js/app.js'],\n        }),\n        tailwindcss(),\n    ],\n});\n",
+    "purpose": "Same Vite build as the project's, without downloading web fonts from fonts.bunny.net."
+   }
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install --no-interaction --prefer-dist",
+   "php artisan key:generate",
+   "php artisan migrate --force",
+   "npm ci --no-audit --no-fund"
+  ],
+  "build": "npx vite build --config vite.offline.config.js",
+  "run": "php artisan serve --host=0.0.0.0 --port=8080",
+  "test": "php -d memory_limit=512M vendor/bin/phpunit",
+  "example": null,
+  "port": 8080,
+  "open": "/admin",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/admin/register",
+  "title": "Initial setup - SplitNest",
+  "elements": 11
+ },
+ "page_text": "Create the first administrator\n\nor \nsign in to your account\n\nName*\nEmail address*\nPassword*\nAt least 12 characters.\nConfirm password*\nSign up\nSplitNest vdev",
+ "attempts": 1,
+ "usage": {
+  "input": 25887,
+  "output": 1855,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07032
+ }
+}

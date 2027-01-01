@@ -1,0 +1,111 @@
+{
+ "category": "event-ticketing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "l-howmun--ticketrs",
+  "backing_services": [],
+  "size": {
+   "files": 308,
+   "loc": 56928,
+   "tokens": 885844
+  },
+  "requires": [
+   "rust 1",
+   "node 24"
+  ],
+  "setup": [
+   "npm ci",
+   "cp .env.example .env",
+   "mkdir -p storage/app storage/logs",
+   "cargo run -- key:generate",
+   "cargo run -- migrate",
+   "cargo run -- db:seed"
+  ],
+  "build": "npm run build && cargo build",
+  "run": "cargo run",
+  "test": "cargo test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/l-howmun/ticketrs",
+  "commit": "1da286932999b2ed9035146263f58f83db6e65db",
+  "main_language": "rust",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "895f9518eb6ac8c26060bc94528e985bc22a5f3fa4b57093625b2b081aef4ac1"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 l-howmun",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.bunny.net"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted event ticketing web app that runs on SQLite, with payment gateways and email optional.",
+  "category": "event-ticketing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "rust:1-trixie",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "cp .env.example .env",
+   "mkdir -p storage/app storage/logs",
+   "cargo run -- key:generate",
+   "cargo run -- migrate",
+   "cargo run -- db:seed"
+  ],
+  "build": "npm run build && cargo build",
+  "run": "cargo run",
+  "test": "cargo test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.bunny.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "TicketRS — Event Ticketing",
+  "elements": 39
+ },
+ "page_text": "Skip to main content\nTicketRS\nEvents\nFind my ticket\nEnglish\nBahasa Melayu\nBahasa Indonesia\n中文\nไทย\nTiếng Việt\nSign In\nHost Event\nTicketRS — simple, fast event ticketing.\n\nFast, self-hosted event ticketing with zero oversells.\n\nBrowse Upcoming Events\nOrganizer Sign In\nUPCOMING EVENTS\n3\nAVAILABLE SEATS\n204\nTICKETS ISSUED\n0\nCHECKED IN\n0\nUpcoming Events\n\nReserve free RSVPs or paid tickets and receive your digital QR pass immediately.\n\n3 upcoming events\n\nSearch upcoming events\nFilter by city\nAll Cities\nGeorge Town, Penang\nKuala Lumpur\nAll\nFree RSVP\nPaid\nKL SMASH COLLECTIVE\nPickle Social Club, Mont Kiara\nKuala Lumpur\nFrom RM 35\nKL Pickleball Open Social & Mini-Tournament\n\nEvening social ladder + doubles mini-tournament under the lights in Mont Kiara. Courts, tournament balls, and isotonic drinks included — scan your signed QR pass at Court 1.\n\nMon, 11 Jan 2027, 02:21 pm – 05:21 pm\nPickle Social Club, Mont Kiara\nBy KL Smash Collective\n64 / 64 left\n0% claimed\nGet Tickets\nMY SYSTEMS & WEB DEVS\nB",
+ "attempts": 1,
+ "usage": {
+  "input": 32909,
+  "output": 1136,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07718
+ }
+}

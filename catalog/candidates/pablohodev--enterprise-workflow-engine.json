@@ -1,0 +1,134 @@
+{
+ "category": "project-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "pablohodev--enterprise-workflow-engine",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 193,
+   "loc": 12925,
+   "tokens": 216115
+  },
+  "requires": [
+   "maven 3",
+   "java 25",
+   "node 24"
+  ],
+  "setup": [
+   "cd frontend && npm ci"
+  ],
+  "build": "cd frontend && npm run build && mkdir -p ../src/main/resources/static && cp -r dist/. ../src/main/resources/static/ && cd .. && mvn -B -DskipTests package",
+  "run": "java -jar target/enterprise-workflow-engine-0.2.0-SNAPSHOT.jar",
+  "test": "cd frontend && npm test",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "SPRING_PROFILES_ACTIVE",
+   "DB_URL",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "DB_MIGRATION_USERNAME",
+   "DB_MIGRATION_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/PabloHoDev/enterprise-workflow-engine",
+  "commit": "11ad69923b26814426ec5de4d7ffd1e3a86cfcc6",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "2dc68480c88342d23cad32653668780c29dcb1d0f06f793bfe04f0a4c60de69c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Pablo Oliveira",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete workflow engine with a REST API and web console that needs only PostgreSQL, with no external accounts.",
+  "category": "project-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-25",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "SPRING_PROFILES_ACTIVE",
+    "value": "local"
+   },
+   {
+    "name": "DB_URL",
+    "value": "jdbc:postgresql://localhost:5432/app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "DB_MIGRATION_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_MIGRATION_PASSWORD",
+    "value": "app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd frontend && npm ci"
+  ],
+  "build": "cd frontend && npm run build && mkdir -p ../src/main/resources/static && cp -r dist/. ../src/main/resources/static/ && cd .. && mvn -B -DskipTests package",
+  "run": "java -jar target/enterprise-workflow-engine-0.2.0-SNAPSHOT.jar",
+  "test": "cd frontend && npm test",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login?redirect=%2F",
+  "title": "Enterprise Workflow Engine",
+  "elements": 5
+ },
+ "page_text": "Enterprise Workflow Engine\nProcessos corporativos executáveis, versionados e auditáveis.\n\nModele aprovações e solicitações, acompanhe cada execução e saiba sempre quem fez o quê.\n\nSessão protegida: cookie HttpOnly, CSRF e bloqueio por tentativas.\n\nEntrar no console\n\nUse as credenciais fornecidas pelo administrador.\n\nUsuário\nSenha\nEntrar",
+ "attempts": 1,
+ "usage": {
+  "input": 27949,
+  "output": 1861,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07451
+ }
+}

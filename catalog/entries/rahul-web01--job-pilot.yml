@@ -1,0 +1,74 @@
+schema_version: 1
+id: rahul-web01--job-pilot
+name: JobPilot
+description: Personal job search assistant that finds, scores and tracks jobs and helps apply.
+category: job-board
+keywords: [job search, job tracker, resume, cover letter, autofill]
+stack: [java, spring-boot, thymeleaf, h2, javascript]
+app_type: web
+features:
+  - text: Collects jobs from company career boards and job feeds
+    evidence: [src/main/java/com/jobpilot/search/JobSearchService.java]
+  - text: Scores jobs by target titles, skills and locations
+    evidence: [src/main/java/com/jobpilot/search/JobMatcher.java]
+  - text: Tracks jobs on a status board with filters and notes
+    evidence: [src/main/java/com/jobpilot/web/DashboardController.java]
+  - text: Tailors resume summaries and cover letters with Ollama
+    evidence: [src/main/java/com/jobpilot/tailor/TailorService.java]
+  - text: Chrome extension fills application forms and can submit them
+    evidence: [browser-extension/background.js]
+  - text: Finds hiring contact emails for a job
+    evidence: [src/main/java/com/jobpilot/outreach/EmailFinderService.java]
+  - text: Drafts HR emails and sends them through Gmail
+    evidence: [src/main/java/com/jobpilot/outreach/OutreachService.java]
+  - text: Reads email replies and classifies them
+    evidence: [src/main/java/com/jobpilot/inbox/InboxService.java]
+not_included: [User accounts and login, Job posting by employers]
+good_for: One person running their own job hunt on their computer, with Ollama for AI writing
+not_for: Recruiters or a shared hosted service
+data_model: [Job, Profile, Contact, OutreachEmail, InboxReply]
+auth: [none]
+external_services: [Gmail (optional)]
+backing_services: []
+ui_languages: [en]
+size: {files: 211, loc: 22344, tokens: 460545}
+requires: [maven 3, java 21]
+setup: []
+build: mvn -B -DskipTests package
+run: java -jar target/job-pilot-0.1.0.jar
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/main/java/com/jobpilot/web, role: Page controllers and extension API}
+  - {path: src/main/java/com/jobpilot/source, role: Job source connectors}
+  - {path: src/main/java/com/jobpilot/search, role: 'Search, matching and ranking'}
+  - {path: src/main/java/com/jobpilot/tailor, role: AI writing and PDF generation}
+  - {path: src/main/java/com/jobpilot/apply, role: Form filling and application answers}
+  - {path: src/main/java/com/jobpilot/outreach, role: 'Email finding, drafting and sending'}
+  - {path: src/main/resources/templates, role: Thymeleaf pages}
+  - {path: browser-extension, role: Chrome autofill extension}
+customize:
+  - {what: 'Default titles, skills, places and boards for new installs', where: src/main/resources/application.yml}
+  - {what: Job scoring and filtering rules, where: src/main/java/com/jobpilot/search/JobMatcher.java}
+  - {what: Colours and styling, where: src/main/resources/static/app.css}
+  - {what: Header name and navigation, where: src/main/resources/templates/fragments.html}
+  - {what: Resume PDF layout, where: src/main/resources/templates/pdf/resume.html}
+  - {what: Outreach email wording, where: src/main/java/com/jobpilot/outreach/DraftWriter.java}
+  - {what: PostgreSQL setup, where: src/main/resources/application-postgres.yml}
+known_issues: [Gmail App Password is stored unencrypted, Defaults target Java jobs in India, Embedded Tomcat has a critical vulnerability, README is CC-BY-4.0]
+source: https://github.com/Rahul-web01/job-pilot
+commit: "3a8696bd5a3328268c50e2a7f89103e62e39424f"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2871b11e37c22b6e11707721d0fb34df579c3be8fb73f440d058c3366aecb0db"}
+copyright: Copyright (c) 2026 Rahul Singh
+stars: 2
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

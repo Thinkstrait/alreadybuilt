@@ -1,0 +1,150 @@
+{
+ "category": "developer-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "getphoneflow--phoneflow",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 653,
+   "loc": 106855,
+   "tokens": 1125841
+  },
+  "requires": [
+   "node 26"
+  ],
+  "setup": [
+   "npm install -g --prefix ~/.local pnpm@12",
+   "~/.local/bin/pnpm install --frozen-lockfile",
+   "~/.local/bin/pnpm --filter @workspace/db migrate"
+  ],
+  "build": null,
+  "run": "~/.local/bin/pnpm --parallel --filter api --filter app dev",
+  "test": "~/.local/bin/pnpm test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "ONNXRUNTIME_NODE_INSTALL",
+   "ONNXRUNTIME_NODE_INSTALL_CUDA"
+  ],
+  "config_files": [
+   {
+    "path": "packages/db/.env",
+    "purpose": "Database connection for the migrations"
+   },
+   {
+    "path": "apps/api/.env",
+    "purpose": "API settings with local test values"
+   },
+   {
+    "path": "apps/app/.env",
+    "purpose": "Web app settings"
+   }
+  ],
+  "source": "https://github.com/getphoneflow/phoneflow",
+  "commit": "8a4bfaeed4f5cc128529cf3a469254d49c49395c",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1a50e2fc0367d3739b0cde422df323bced029bb454d4f7d3ea6788066f1cb84f"
+   }
+  ],
+  "copyright": "Copyright 2026 Phoneflow",
+  "stars": 101,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m",
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete voice agent platform whose web app and API start with PostgreSQL and Redis; only calls, file storage and AI features need LiveKit, S3 and provider keys.",
+  "category": "developer-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "ONNXRUNTIME_NODE_INSTALL",
+    "value": "skip"
+   },
+   {
+    "name": "ONNXRUNTIME_NODE_INSTALL_CUDA",
+    "value": "skip"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "packages/db/.env",
+    "content": "DATABASE_URL=postgresql://app:app@localhost:5432/app\n",
+    "purpose": "Database connection for the migrations"
+   },
+   {
+    "path": "apps/api/.env",
+    "content": "FRONTEND_URL=http://localhost:5173\nAPI_URL=http://localhost:3000\nDOCS_URL=http://localhost:3001\nDATABASE_URL=postgresql://app:app@localhost:5432/app\nREDIS_URL=redis://localhost:6379\nENCRYPTION_KEY=0000000000000000000000000000000000000000000000000000000000000000\nAPI_TOKEN=test-api-token-0000000000000000000000\nLIVEKIT_URL=http://localhost:7880\nLIVEKIT_API_KEY=test\nLIVEKIT_API_SECRET=test-secret-000000000000000000000000\nPRIVATE_S3_ACCESS_KEY=test\nPRIVATE_S3_SECRET_KEY=test\nPRIVATE_S3_BUCKET=phoneflow-private\nPRIVATE_S3_REGION=auto\nPRIVATE_S3_ENDPOINT=http://localhost:8333\nPUBLIC_S3_ACCESS_KEY=test\nPUBLIC_S3_SECRET_KEY=test\nPUBLIC_S3_BUCKET=phoneflow-public\nPUBLIC_S3_REGION=auto\nPUBLIC_S3_ENDPOINT=http://localhost:8333\nPUBLIC_S3_URL=http://localhost:8333/phoneflow-public\nOPENAI_API_KEY=test\n",
+    "purpose": "API settings with local test values"
+   },
+   {
+    "path": "apps/app/.env",
+    "content": "VITE_FRONTEND_URL=http://localhost:5173\nVITE_API_URL=http://localhost:3000\nVITE_PUBLIC_S3_URL=http://localhost:8333/phoneflow-public\n",
+    "purpose": "Web app settings"
+   }
+  ],
+  "setup": [
+   "npm install -g --prefix ~/.local pnpm@12",
+   "~/.local/bin/pnpm install --frozen-lockfile",
+   "~/.local/bin/pnpm --filter @workspace/db migrate"
+  ],
+  "build": null,
+  "run": "~/.local/bin/pnpm --parallel --filter api --filter app dev",
+  "test": "~/.local/bin/pnpm test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/",
+  "title": "Phoneflow",
+  "elements": 0
+ },
+ "page_text": "TypeError: Failed to fetch",
+ "attempts": 3,
+ "usage": {
+  "input": 113941,
+  "output": 10674,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.33462
+ }
+}

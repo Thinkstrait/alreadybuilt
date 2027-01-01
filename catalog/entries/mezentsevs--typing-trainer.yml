@@ -1,0 +1,71 @@
+schema_version: 1
+id: mezentsevs--typing-trainer
+name: Typing Trainer
+description: Touch-typing trainer with generated lessons and a final test in 10 typing languages.
+category: learning-lms
+keywords: [touch typing, typing tutor, typing test, typing speed, keyboard, wpm]
+stack: [php, laravel, vuejs, typescript, mysql]
+app_type: web
+features:
+  - text: Registration and login by email and password
+    evidence: [app/Services/Auth/AuthService.php]
+  - text: Generates 1-20 lessons that add characters step by step
+    evidence: [app/Services/Lesson/LessonGeneration/LessonSequenceGenerator.php]
+  - text: On-screen keyboard that highlights the next key
+    evidence: [resources/js/components/keyboards/Keyboard.vue]
+  - text: Shows speed, errors, time, progress; saves results
+    evidence: [resources/js/composables/TypingComposables.ts]
+  - text: Final test on stored texts, optionally by genre
+    evidence: [app/Services/Test/TestGeneration/Strategies/TestRetrieveDatabaseStrategy.php]
+  - text: Optional AI test text from a local or cloud model
+    evidence: [app/Services/Test/TestGeneration/Strategies/BaseTestRetrieveAiStrategy.php]
+  - text: Upload of a .txt file as test text, up to 3 KB
+    evidence: [app/Services/Test/TestService.php]
+not_included: [Result history or statistics pages, Password reset, Translated interface]
+good_for: Self-hosted touch-typing practice in several keyboard languages
+not_for: Teachers who need classes or student progress reports
+data_model: [User, Lesson, LessonResult, Test, TestResult]
+auth: [email-password]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 343, loc: 35284, tokens: 1049734}
+requires: [php 8.6, composer, 'php extensions mbstring, pdo_mysql, zip', node 24, apt git libonig-dev unzip]
+setup: [composer install, cp .env.example .env, 'php artisan key:generate', php artisan migrate --seed --force, npm ci]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /
+env_required: [DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD, MAIL_HOST, APP_URL, CYPRESS_INSTALL_BINARY]
+config_files: []
+structure:
+  - {path: routes/api.php, role: 'API routes for auth, lessons and tests'}
+  - {path: app/Services, role: 'Lesson, word and test text generation'}
+  - {path: app/Languages, role: Server-side character sets per language}
+  - {path: resources/js/pages, role: Vue screens}
+  - {path: resources/js/languages, role: Keyboard layouts per language}
+  - {path: database/seeders/Test, role: Stored final test texts}
+customize:
+  - {what: App name and slogan in the interface, where: resources/js/consts/AppConsts.ts}
+  - {what: 'AI prompt, URL, model and key (copy to .env)', where: ".env.example"}
+  - {what: Lesson length limits, where: app/Services/Lesson/LessonGeneration/LessonSequenceGenerator.php}
+  - {what: Pass or fail rule, where: resources/js/helpers/TypingHelper.ts}
+  - {what: Final test texts, where: database/seeders/Test/Languages}
+  - {what: Order of test text sources, where: app/Providers/TestServiceProvider.php}
+  - {what: Database connection (copy to .env), where: ".env.example"}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.']
+source: https://github.com/mezentsevs/typing-trainer
+commit: b0fe8223abf8fa787319d8c12a23cc551172bbad
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d4be479b3d7e2fb3b5851fb80fe2320f1b6f7dd27d4322dc6df1066ded8b40ba}
+  - {path: LICENSE-3rd-party.md, sha256: "0d6ebf3b66d0dca89bc20eb11a6489797366cb32dbcb6f245a84e19e2f542dd7"}
+copyright: Copyright (c) 2025 mezentsevs
+stars: 35
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

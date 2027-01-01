@@ -1,0 +1,77 @@
+schema_version: 1
+id: grffn9--finance-app
+name: Household Finances
+description: Self-hosted debt payoff and spending planner for households, with bank sync.
+category: personal-finance
+keywords: [debt payoff, budget, loans, bills, couples, credit cards, spending]
+stack: [typescript, react, fastify, prisma, sqlite, nodejs]
+app_type: web
+features:
+  - text: Plaid sync of balances, transactions and loan terms
+    evidence: [src/services/syncService.ts]
+  - text: Avalanche, snowball and minimums-only payoff plans
+    evidence: [src/domain/payoff.ts]
+  - text: Monte Carlo comparison of payoff strategies
+    evidence: [src/simulation/engine.ts]
+  - text: 'Shared household plan: safe to spend, payday list, funds'
+    evidence: [src/domain/householdPlan.ts]
+  - text: Spending targets by category
+    evidence: [src/services/spendingService.ts, web/src/components/SpendingPage.tsx]
+  - text: Recurring bill detection and due status
+    evidence: [src/domain/recurring.ts]
+  - text: Records private to each member until shared
+    evidence: [src/domain/ownership.ts]
+  - text: '"Can I buy this?" spending check'
+    evidence: [web/src/components/CanIBuy.tsx]
+  - text: Adding debts by hand
+    evidence: [web/src/components/AddDebtForm.tsx, src/services/debtService.ts]
+not_included: [Moving money or paying bills, Email or push notifications, Bank statement file import, Currency conversion]
+good_for: US households self-hosting to pay down debt together
+not_for: Multi-currency budgets or business bookkeeping
+data_model: [User, Connection, Account, Transaction, CategoryTarget, RecurringSeries, HouseholdPlan]
+auth: [email-password, sso, api-key]
+external_services: [Plaid (only for bank sync)]
+backing_services: []
+ui_languages: [en]
+size: {files: 269, loc: 51476, tokens: 993166}
+requires: [node 26]
+setup: [npm ci, npx prisma generate, cp .env.example .env, 'npm run demo:seed']
+build: npm run web:build
+run: npm run dev:demo
+test: npm test
+port: 3000
+open: /
+env_required: [APP_API_KEY, TOKEN_ENCRYPTION_KEY]
+config_files: []
+structure:
+  - {path: src/server.ts, role: Server entry point and sync scheduler start}
+  - {path: src/http/routes, role: 'API, sign-in and webhook routes'}
+  - {path: src/services, role: Business logic over the database}
+  - {path: src/domain, role: 'Payoff, spending, bill and ownership rules'}
+  - {path: src/simulation, role: Monte Carlo simulation engine}
+  - {path: src/providers/plaid, role: Plaid bank integration}
+  - {path: prisma/schema.prisma, role: Database schema}
+  - {path: web/src, role: React dashboard}
+  - {path: mobile, role: Capacitor shell for Android and iOS}
+customize:
+  - {what: Brand shown in the web interface, where: web/src/components/chrome.tsx}
+  - {what: Colors and styling, where: web/src/styles.css}
+  - {what: Tax tables used by the simulation, where: src/simulation/taxTables.ts}
+  - {what: How payoff plans allocate monthly payments, where: src/domain/payoff.ts}
+  - {what: Recurring bill detection rules, where: src/domain/recurring.ts}
+  - {what: Database models, where: prisma/schema.prisma}
+  - {what: 'Secrets, admin and Plaid keys, set in a copy named .env', where: ".env.example"}
+known_issues: [Bank sync needs Plaid keys and internet, Runs only as a single server process]
+source: https://github.com/grffn9/finance-app
+commit: "07fc8bf14d6b52b4d0b4c911e2d62b26d0c8e0af"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7d602504934f73958f16c9919a4865ff4e1aae72abf1c6ed55e1b757470f4d67"}
+copyright: Copyright (c) 2026 Griffin Munhall
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

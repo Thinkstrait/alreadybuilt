@@ -1,0 +1,75 @@
+schema_version: 1
+id: dealnu--stockvera
+name: Stockvera
+description: Warehouse stock and offline cashier app for retailers with several locations.
+category: inventory
+keywords: [warehouse, stock, cashier, point of sale, retail, minimarket, purchasing, barcode]
+stack: [go, typescript, nextjs, postgresql, redis]
+app_type: web
+features:
+  - text: Multi-unit products, tier prices, CSV import
+    evidence: [apps/api/internal/core/catalog/handler.go]
+  - text: Append-only stock ledger
+    evidence: [apps/api/internal/core/inventory/ledger.go]
+  - text: Purchase orders, transfers, blind stock counts
+    evidence: [apps/api/internal/wms/service.go]
+  - text: Offline order queue with later sync
+    evidence: [apps/pos/src/lib/db.ts]
+  - text: Cashier shifts and sales returns
+    evidence: [apps/api/internal/pos/handler.go, apps/api/internal/pos/service.go]
+  - text: Margin/ABC reports and VAT CSV export
+    evidence: [apps/api/internal/finance/service.go]
+  - text: Staff accounts with roles
+    evidence: [apps/api/internal/core/team/service.go]
+  - text: API keys, webhooks, read-only public API
+    evidence: [apps/api/internal/integration/handler.go]
+not_included: [Real payments (QRIS is simulated), Live marketplace connections, Email or password reset]
+good_for: Multi-store retailers, mainly in Indonesia
+not_for: Online storefronts or full bookkeeping
+data_model: [products, locations, stock_ledger, stock_balances, purchase_orders, sales_orders]
+auth: [email-password, api-key]
+external_services: []
+backing_services: [postgresql, redis]
+ui_languages: [en, id]
+size: {files: 159, loc: 37387, tokens: 569220}
+requires: [go 1.24, node 22, apt postgresql-client]
+setup: [npx --yes pnpm@10.0.0 install --frozen-lockfile, psql "$DB_ADMIN_URL" -f infra/docker/init-db.sql, go run github.com/pressly/goose/v3/cmd/goose@v3.24.2 -dir apps/api/migrations postgres "$DB_ADMIN_URL" up, cd apps/api && go mod download]
+build: (cd apps/api && go build -o server ./cmd/server) && npm run build --prefix apps/backoffice
+run: apps/api/server & npm start --prefix apps/backoffice
+test: cd apps/api && go test -p 1 ./...
+port: 3000
+open: /
+env_required: [APP_ENV, APP_PORT, DB_ADMIN_URL, DB_APP_URL, TEST_DB_ADMIN_URL, TEST_DB_APP_URL, REDIS_URL, JWT_SECRET, HMAC_PEPPER, NEXT_TELEMETRY_DISABLED]
+config_files: []
+structure:
+  - {path: apps/api/cmd/server/main.go, role: 'API entry point, routes and role checks'}
+  - {path: apps/api/internal, role: Go business logic by module}
+  - {path: apps/api/migrations, role: Database schema}
+  - {path: apps/api/cmd/worker/main.go, role: Webhook and audit archive worker}
+  - {path: apps/backoffice/src/app, role: Backoffice and warehouse pages}
+  - {path: apps/pos/src, role: Cashier web app}
+  - {path: apps/print-bridge, role: Local receipt printer relay}
+  - {path: deploy/prod, role: Docker Compose deployment}
+customize:
+  - {what: English translation texts, where: packages/i18n/locales/en/common.json}
+  - {what: Theme colors, where: packages/design-tokens/tokens.css}
+  - {what: VAT calculation, where: apps/api/internal/core/tax/calculator.go}
+  - {what: Tier price rules, where: apps/api/internal/core/catalog/pricing.go}
+  - {what: Subscription plan prices and limits (PlanCatalog), where: apps/api/internal/billing/service.go}
+  - {what: Receipt layout, where: packages/escpos/src/receipt.ts}
+  - {what: Backoffice menu, where: apps/backoffice/src/components/AppShell.tsx}
+  - {what: 'Database, Redis and JWT secret, set in a copy', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', Critical vulnerabilities in pgx and x/crypto, Plan change code records a PAID invoice with no payment step, Run infra/docker/init-db.sql before migrating]
+source: https://github.com/DeAlNu/stockvera
+commit: ae0d35ba991e09d7555c30ad4cebb913dca2f70e
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "4c957c45a0b997e0bf7b5a404b4a0c7ba3b95fcbb8559aed4cbf9a7684e0b2ed"}
+copyright: Copyright 2026 DeAlNu
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 9, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

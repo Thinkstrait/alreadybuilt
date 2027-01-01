@@ -1,0 +1,86 @@
+{
+ "category": "home-automation",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "plgd-dev--device",
+  "backing_services": [],
+  "size": {
+   "files": 247,
+   "loc": 30188,
+   "tokens": 374995
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o ocfclient ./cmd/ocfclient",
+  "run": "./ocfclient",
+  "test": "go test ./schema/... ./pkg/codec/...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/plgd-dev/device",
+  "commit": "13a12c2fb92213d17d38c65f23f8972334c35561",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5651e15a5e0fe81d55c7d69d3736c6311fe46fdcdbb2f22c91228db6079e6268"
+   }
+  ],
+  "copyright": "Copyright (C) 2022 plgd.dev, s.r.o.",
+  "stars": 4,
+  "last_upstream_commit": "2026-12-18",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Besides the Go library, it ships ocfclient, an interactive console client for OCF devices, which starts without any account or hardware, though finding devices needs some on the network.",
+  "category": "home-automation",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o ocfclient ./cmd/ocfclient",
+  "run": "./ocfclient",
+  "test": "go test ./schema/... ./pkg/codec/...",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "Usage of OCF Client Options :\n\n    --discoveryTimeout=<Duration>                              i.e. 5s\n\n    --certIdentity=<Device UUID>                               i.e. 00000000-0000-0000-0000-000000000001\n\n    --mfgCert=<Manufacturer Certificate>                       i.e. mfg_cert.crt\n\n    --mfgKey=<Manufacturer Private Key>                        i.e. mfg_cert.key\n\n    --mfgTrustCA=<Manufacturer Trusted CA Certificate>         i.e. mfg_rootca.crt\n\n    --mfgTrustCAKey=<Manufacturer Trusted CA Private Key>      i.e. mfg_rootca.key\n\n    --identityCert=<Identity Certificate>                      i.e. end_cert.crt\n\n    --identityKey=<Identity Certificate>                       i.e. end_cert.key\n\n    --identityIntermediateCA=<Identity Intermediate CA Certificate>     i.e. subca_cert.crt\n\n    --identityIntermediateCAKey=<Identity Intermediate CA Private Key>  i.e. subca_cert.key\n\n    --identityTrustCA=<Identity Trusted CA Certificate>        i.e. rootca_cert.crt\n\n    --identityTrustCA=<Identity Trusted CA Private Key>        i.e. rootca_cert.key\n\n\n\nGenerating Manufacturer Trust CA to mfg_rootca.crt, mfg_rootca.key was successful.\n\nGenerating Manufacturer Certificate to mfg_cert.crt, mfg_cert.key was successful.\n\nGenerating Identity Trust CA to rootca_cert.crt, rootca_cert.key was successful.\n\nUnable to read Identity Trust CA's Certificate: open : no such file or directory\n\nUnable to read Identity Trust CA's Private Key: open : no such file or directory\n\nGenerating Identity Intermediate CA to subca_cert.crt, subca_cert.key was successful.\n\nReading Identity Intermediate CA's Certificate from subca_cert.crt was successful.\n\nReading Identity Intermediate CA's Private Key from subca_cert.key was successful.\n\nUnable to generate Identity Certificate: expired: current time 2027-01-01 06:23:21.354476841 +0000 UTC m=+0.003335633 is out of time range: 2027-01-01T06:23:21Z <-> 2027-01-01T06:23:21Z\n\nUnable to read Identity Certificate: open end_cert.crt: no such file or directory\n\nUnable to read Identity Private Key: open end_cert.key: no such file or directory\n\n\n\n#################### OCF Client for D2D ####################\n\n[0] Display this menu\n\n--------------------------------------------------------------\n\n[1] Discover devices\n\n[2] Transfer ownership to the device (On-boarding)\n\n[3] Retrieve resources of the device\n\n[4] Retrieve a resource of the device\n\n[5] Update a resource of the device\n\n[6] Reset ownership of the device (Off-boarding)\n\n--------------------------------------------------------------\n\n[99] Exit\n\n##############################################################\n\n\n\nSelect menu : "
+ },
+ "page_text": "",
+ "attempts": 1,
+ "usage": {
+  "input": 20618,
+  "output": 1152,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05276
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "category": "document-management",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "city-of-helsinki--helerm",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 136,
+   "loc": 12705,
+   "tokens": 186097
+  },
+  "requires": [
+   "python 3.12",
+   "apt gettext libpq-dev"
+  ],
+  "setup": [
+   "python -m pip install --user uv",
+   "python -m uv sync",
+   ".venv/bin/python manage.py migrate",
+   ".venv/bin/python manage.py compilemessages -l fi"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 127.0.0.1:8080",
+  "test": null,
+  "port": 8080,
+  "open": "/v1/classification/",
+  "env_required": [
+   "DATABASE_URL",
+   "DEBUG",
+   "SECRET_KEY",
+   "ALLOWED_HOSTS",
+   "ELASTICSEARCH_ANALYZER_MODE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/City-of-Helsinki/helerm",
+  "commit": "8142ec6ebcd03398e8f3e98e5bd954d5f972f704",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9df8f777ebec3821c640e22b9df2a2dc1a990dce8552a5f8a30d92a6783839bc"
+   }
+  ],
+  "copyright": "Copyright (c) 2016 City of Helsinki",
+  "stars": 3,
+  "last_upstream_commit": "2026-12-28",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Django records classification API with an admin UI that runs on PostgreSQL; only the search features need Elasticsearch.",
+  "category": "document-management",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "libpq-dev",
+   "gettext"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "DEBUG",
+    "value": "True"
+   },
+   {
+    "name": "SECRET_KEY",
+    "value": "test"
+   },
+   {
+    "name": "ALLOWED_HOSTS",
+    "value": "*"
+   },
+   {
+    "name": "ELASTICSEARCH_ANALYZER_MODE",
+    "value": "raudikko"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m pip install --user uv",
+   "python -m uv sync",
+   ".venv/bin/python manage.py migrate",
+   ".venv/bin/python manage.py compilemessages -l fi"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 127.0.0.1:8080",
+  "test": ".venv/bin/python -m pytest metarecord users helerm",
+  "example": null,
+  "port": 8080,
+  "open": "/v1/classification/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"count\":0,\"next\":null,\"previous\":null,\"results\":[]}",
+ "attempts": 2,
+ "usage": {
+  "input": 33750,
+  "output": 3376,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10126
+ }
+}

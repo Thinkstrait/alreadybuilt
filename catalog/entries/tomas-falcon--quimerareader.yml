@@ -1,0 +1,73 @@
+schema_version: 1
+id: tomas-falcon--quimerareader
+name: QuimeraReader
+description: Self-hosted library server for reading ebooks and comics and listening to audiobooks.
+category: library-catalog
+keywords: [ebooks, audiobooks, comics, manga, library, read along]
+stack: [c#, aspnet-core, blazor, sqlite]
+app_type: web
+features:
+  - text: Imports books and audio from a folder
+    evidence: [QuimeraReader.API/BackgroundServices/LibraryScanBackgroundService.cs]
+  - text: 'Read-along: text highlighted with audio'
+    evidence: [QuimeraReader.Infrastructure/Services/AudioAlignmentService.cs]
+  - text: User accounts with admin and reader roles
+    evidence: [QuimeraReader.API/Controllers/UsersController.cs]
+  - text: Series and universe grouping
+    evidence: [QuimeraReader.API/Controllers/SeriesController.cs]
+  - text: Online metadata lookup
+    evidence: [QuimeraReader.Infrastructure/Providers/GoogleBooksMetadataProvider.cs]
+  - text: Offline reading in apps
+    evidence: [QuimeraReader.Clients/QuimeraReader.Desktop/Services/DesktopOfflineSyncWorker.cs]
+  - text: Backup and restore
+    evidence: [QuimeraReader.Infrastructure/Services/BackupService.cs]
+not_included: [PDF or MOBI ebooks, OPDS catalog feed, Single sign-on, Sending books by email]
+good_for: Households hosting their own EPUB, audiobook and comic collection
+not_for: PDF collections or selling books
+data_model: [Book, Author, Series, Universe, SyncMap, AppUser, UserBookState, BookAnnotation]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en, es]
+size: {files: 482, loc: 56242, tokens: 1055310}
+requires: [dotnet sdk 10.0, apt ffmpeg]
+setup: [mkdir -p data, dotnet restore QuimeraReader.API, dotnet restore QuimeraReader.Clients/QuimeraReader.Web, dotnet restore QuimeraReader.Tests]
+build: dotnet publish QuimeraReader.API -c Release -o publish && dotnet publish QuimeraReader.Clients/QuimeraReader.Web -c Release -p:PublishTrimmed=false -o publish
+run: cd publish && dotnet QuimeraReader.API.dll
+test: dotnet test QuimeraReader.Tests
+port: 5000
+open: /
+env_required: [ASPNETCORE_URLS, QUIMERA_DB_PATH, MinVerVersionOverride]
+config_files: []
+structure:
+  - {path: QuimeraReader.API, role: 'REST API, background jobs, security, web host'}
+  - {path: QuimeraReader.Application, role: 'Commands, queries and shared rules'}
+  - {path: QuimeraReader.Domain, role: Entities}
+  - {path: QuimeraReader.Infrastructure, role: 'Database, scanning, transcription, providers'}
+  - {path: QuimeraReader.Clients/QuimeraReader.Shared, role: 'UI shared by web, mobile and desktop'}
+  - {path: QuimeraReader.Clients/QuimeraReader.Mobile, role: MAUI app for Android and Windows}
+  - {path: QuimeraReader.Clients/QuimeraReader.Desktop, role: Linux desktop client}
+  - {path: QuimeraReader.Plugins, role: Plugin contract and comics plugin}
+  - {path: QuimeraReader.Tests, role: Automated tests}
+customize:
+  - {what: Interface texts and languages, where: QuimeraReader.Clients/QuimeraReader.Shared/wwwroot/Translations}
+  - {what: Screens and components, where: QuimeraReader.Clients/QuimeraReader.Shared/Components}
+  - {what: Database mapping, where: QuimeraReader.Infrastructure/AppDbContext.cs}
+  - {what: Metadata sources, where: QuimeraReader.Infrastructure/Providers}
+  - {what: 'Password, lockout and access rules', where: QuimeraReader.API/Security/AuthSetup.cs}
+  - {what: 'Ports, folders and image (pulls the author''s build)', where: docker-compose.yml}
+  - {what: Service registration and database path, where: QuimeraReader.API/Program.cs}
+known_issues: [Local Whisper needs a model downloaded in settings, Code comments and logs are largely in Spanish, docker-compose.yml has a default update token]
+source: https://github.com/Tomas-Falcon/QuimeraReader
+commit: "99870b99e8e13f913291bec3e31fa5b0d7d472f8"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7f27b0226da0386aa73189c08af5a7582327b2b5941f57f064700fa88197ec65"}
+copyright: Copyright (c) 2026 Tomas Falcon
+stars: 3
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

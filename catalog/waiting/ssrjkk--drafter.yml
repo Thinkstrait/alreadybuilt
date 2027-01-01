@@ -1,0 +1,79 @@
+schema_version: 1
+id: ssrjkk--drafter
+name: Drafter
+description: Drafts test plans, test cases and bug reports for QA engineers using their own AI key.
+category: developer-tool
+keywords: [qa, testing, tester, test cases, bug report, test plan, requirements, quality assurance]
+stack: [typescript, react, vite, sql.js]
+app_type: web
+features:
+  - text: Generates QA documents for 17 task types
+    evidence: [src/config/tasks.ts]
+  - text: Streams answers from 8 AI providers with model choice
+    evidence: [src/data/api/UnifiedAiService.ts]
+  - text: Agent mode reads a GitHub repo or local folder
+    evidence: [src/data/agent/QaAgent.ts]
+  - text: Analyzes an attached UI screenshot
+    evidence: [src/hooks/useExecution.ts]
+  - text: Compares two requirement versions without AI
+    evidence: [src/components/panels/RequirementsReview.tsx]
+  - text: Projects with notes, structured memory and history
+    evidence: [src/components/panels/StructuredMemory.tsx]
+  - text: Export panel for saving results as files
+    evidence: [src/components/panels/ExportPanel.tsx]
+  - text: Project backup export and import
+    evidence: [src/lib/projectBackup.ts]
+  - text: Encrypts saved API keys with a key derived from a master password
+    evidence: [src/lib/keyManagement.ts]
+not_included: [User accounts and sign-in, Shared team workspace or backend server, Cloud sync setup in the interface, Running the generated tests, Jira or test management integration]
+good_for: A solo tester drafting QA documents with their own AI key
+not_for: Teams needing shared data; it is stored in one browser
+data_model: [projects, tasks, memory_entries]
+auth: [none]
+external_services: [AI provider API key]
+backing_services: []
+ui_languages: [en, ru, uk]
+size: {files: 260, loc: 28630, tokens: 446696}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: npm test
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/App.tsx, role: 'App shell: header, theme toggle, modals, command palette'}
+  - {path: src/components/features/MainContent.tsx, role: 'Tabs: New, Compare requirements, History'}
+  - {path: src/components/panels, role: 'Review, memory, export, screenshot and codebase panels'}
+  - {path: src/hooks/useExecution.ts, role: Runs a task in prompt or agent mode}
+  - {path: src/config/prompts, role: Prompts for the task types}
+  - {path: src/data/api, role: AI provider clients}
+  - {path: src/data/agent, role: Agent loop and codebase tools}
+  - {path: src/data/codebase, role: GitHub and local folder readers}
+  - {path: src/store/useAppStore.ts, role: Application state}
+  - {path: src/lib/migrations.ts, role: SQLite schema}
+customize:
+  - {what: App name in the header (page title is separate), where: src/lib/constants.ts}
+  - {what: List of task types (prompts are separate), where: src/config/tasks.ts}
+  - {what: Task prompts, where: src/config/prompts}
+  - {what: Fallback system prompt (DEFAULT_SYSTEM), where: src/config/prompts/index.ts}
+  - {what: Providers and models, where: src/data/api/types.ts}
+  - {what: Main interface texts (review and task list are separate), where: src/lib/i18n.ts}
+  - {what: Colors and styling, where: src/index.css}
+  - {what: Database schema, where: src/lib/migrations.ts}
+known_issues: ['nginx and Caddy headers list api.together.xyz, index.html api.together.ai; Together may be blocked', PDF export font has a separate license]
+source: https://github.com/ssrjkk/drafter
+commit: "302da42146050d8b705868f120259ad49a15fbe9"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4184ef67a773369f5dfdd9cdfa838183081fd30f169504dbbb9b5b5d0218cff3"}
+copyright: Copyright (c) 2026 ssrjkk
+stars: 1
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,75 @@
+schema_version: 1
+id: scryne--wartrack
+name: Wartrack
+description: Maps Middle East conflict news from RSS feeds and rates a threat level, for one Turkish-speaking operator.
+category: analytics-dashboard
+keywords: [news map, conflict, war, osint, crisis, monitoring]
+stack: [typescript, react, nodejs, sqlite, leaflet]
+app_type: web
+features:
+  - text: Fetches a fixed list of RSS news feeds on a schedule
+    evidence: [backend/src/services/rss.service.ts]
+  - text: Places stories on a map by place names
+    evidence: [backend/src/lib/geoExtract.ts]
+  - text: Turns regional stories into severity-scored events
+    evidence: [backend/src/services/eventExtraction.service.ts]
+  - text: Rates threat level 1-5 with reasons
+    evidence: [backend/src/services/threat.service.ts]
+  - text: Turkish article summaries via Ollama or Gemini
+    evidence: [backend/src/services/summarize.service.ts]
+  - text: 'Brief: regional news summary plus top critical event and event-count trend'
+    evidence: [backend/src/routes/brief.ts]
+  - text: Manual map pins and drawing
+    evidence: [frontend/src/panels/mapPanel/DrawController.tsx]
+  - text: Bookmarks and watched keywords
+    evidence: [backend/src/routes/bookmarks.ts, frontend/src/lib/watch.ts]
+not_included: [User accounts, Email or push alerts, Other UI languages, Adding feeds in the UI]
+good_for: One analyst following Middle East news in Turkish
+not_for: Teams, or other regions without code changes
+data_model: [articles, events, pins, bookmarks, settings]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [tr]
+size: {files: 202, loc: 26391, tokens: 460687}
+requires: [node 22]
+setup: [npx --yes pnpm@10.30.3 --dir backend install --frozen-lockfile, npx --yes pnpm@10.30.3 --dir frontend install --frozen-lockfile]
+build: null
+run: npm --prefix backend run dev & npm --prefix frontend run dev
+test: npm --prefix backend run test:run && npm --prefix frontend run test:run
+port: 5173
+open: /
+env_required: [API_SHARED_SECRET]
+config_files: []
+structure:
+  - {path: backend/src/index.ts, role: 'Server, Socket.IO and startup'}
+  - {path: backend/src/routes, role: REST API endpoints}
+  - {path: backend/src/services, role: 'Feeds, events, threat, summaries, backups'}
+  - {path: backend/src/db/migrate.ts, role: SQLite schema and migrations}
+  - {path: backend/src/jobs/index.ts, role: 'Scheduled fetching, summaries and backups'}
+  - {path: frontend/src/App.tsx, role: Dashboard layout}
+  - {path: frontend/src/panels, role: 'Map, list, timeline and media panels'}
+  - {path: frontend/src/stores, role: Client state}
+customize:
+  - {what: News feed list, where: backend/src/services/rss.service.ts}
+  - {what: Place names and coordinates, where: backend/src/lib/geoExtract.ts}
+  - {what: Event severity rules, where: backend/src/lib/severity.ts}
+  - {what: Threat level thresholds, where: backend/src/services/threat.service.ts}
+  - {what: Region presets and map framing, where: frontend/src/data/workspaces.ts}
+  - {what: Color variables for the light and dark themes, where: frontend/src/styles/tokens.css}
+  - {what: Preset list of live YouTube channels, where: frontend/src/lib/streams.ts}
+  - {what: 'Shared key and AI models, set in a .env copy', where: ".env.example"}
+known_issues: [Read endpoints are open without a key, Root dev script is PowerShell only, Needs internet for feeds and live video, 'Some preset live channels use fixed YouTube video IDs, which can stop working', Summaries need a running Ollama or a Gemini key]
+source: https://github.com/Scryne/Wartrack
+commit: "9014825172de6e8b44cfadfbd5fa5d7fe93c14eb"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: adb00e360165f2dd7b52827ab102efbd2f8cad040add4ad39df24ce8755b2f15}
+copyright: Copyright (c) 2026 Scryne
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

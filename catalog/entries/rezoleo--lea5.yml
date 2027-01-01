@@ -1,0 +1,75 @@
+schema_version: 1
+id: rezoleo--lea5
+name: Lea5
+description: Manages members, devices, internet subscriptions and invoices for a student residence association.
+category: admin-panel
+keywords: [student housing, dormitory, internet access, membership, subscriptions, billing, isp]
+stack: [ruby, ruby-on-rails, postgresql]
+app_type: web
+features:
+  - text: Members, rooms and SSO import
+    evidence: [app/controllers/users_controller.rb]
+  - text: Devices by MAC with automatic IPv4
+    evidence: [app/models/machine.rb]
+  - text: Sales of subscriptions and items
+    evidence: [app/models/sale.rb]
+  - text: PDF invoices and credit notes
+    evidence: [app/services/invoice_pdf_generator.rb]
+  - text: Refunds, prorated for subscriptions
+    evidence: [app/models/refund.rb]
+  - text: Free access periods
+    evidence: [app/controllers/free_accesses_controller.rb]
+  - text: Revenue figures and CSV export
+    evidence: [app/controllers/admin/accounting_controller.rb]
+  - text: JSON API with scoped keys
+    evidence: [app/abilities/api_key_ability.rb]
+not_included: [Online payments, Email notifications, Verifying pending sales, Editing member names or emails]
+good_for: Residence associations selling internet access to members
+not_for: Public sign-up or generic admin panels
+data_model: [User, Room, Machine, Ip, Sale, Invoice, Refund, Subscription, SubscriptionOffer, Article, FreeAccess, ApiKey]
+auth: [sso, api-key]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 282, loc: 10713, tokens: 158879}
+requires: [ruby 3.4, apt libpq-dev libyaml-dev]
+setup: [bundle install, 'bin/rails db:schema:load']
+build: null
+run: bin/rails server -b 0.0.0.0 -p 3000
+test: bin/rails test
+port: 3000
+open: /
+env_required: [DATABASE_URL, BUNDLE_PATH]
+config_files: []
+structure:
+  - {path: app/models, role: Records and business rules}
+  - {path: app/controllers, role: 'Web pages, admin area and API endpoints'}
+  - {path: app/views, role: Page templates and API JSON}
+  - {path: app/services, role: 'Pricing, invoice PDF and SSO calls'}
+  - {path: app/abilities, role: Permissions for users and API keys}
+  - {path: app/queries, role: Accounting figures and CSV export query}
+  - {path: config/routes.rb, role: URL map}
+  - {path: db/schema.rb, role: Database schema}
+customize:
+  - {what: 'Invoice issuer, legal text and bank details', where: app/services/invoice_pdf_generator.rb}
+  - {what: SSO issuer and redirect URLs, where: config/initializers/omniauth.rb}
+  - {what: SSO API address (also set in the sync task), where: app/services/sso_http_client.rb}
+  - {what: Admin group name and residence address, where: app/models/user.rb}
+  - {what: Constants such as the device limit, where: config/initializers/_constants.rb}
+  - {what: Room list, where: db/seeds/rooms.rb}
+  - {what: IP address pool, where: db/seeds/ips.rb}
+  - {what: Production hostname, where: config/environments/production.rb}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Needs a Zitadel SSO; address hardcoded, Adding devices needs seeded IPs, Account sync ignores HTTP errors and may unlink users, 'Invoices: French, Rézoléo bank details', "2 critically vulnerable packages", 'DejaVu fonts: own license']
+source: https://github.com/rezoleo/lea5
+commit: "22e071bd151ef7238001c19621af3c4bf1b807cb"
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "049939da8a100dc605539d8cb78b8b5a7a3cba3840a8db852c337ea68d9ea738"}
+copyright: Copyright (c) 2022 Rézoléo
+stars: 18
+last_upstream_commit: "2026-12-14"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

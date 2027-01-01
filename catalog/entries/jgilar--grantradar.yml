@@ -1,0 +1,76 @@
+schema_version: 1
+id: jgilar--grantradar
+name: GrantRadar
+description: Finds grant calls for a Spanish nonprofit, works out deadlines and emails them.
+category: petitions-fundraising
+keywords: [grants, subsidies, funding, subvenciones, ayudas, ngo, charity, deadlines]
+stack: [python, fastapi, sqlite, htmx]
+app_type: web
+features:
+  - text: Collects calls from BDNS, BOE and DOCM
+    evidence: [src/grant_radar/crawler/bdns.py]
+  - text: Watches foundation sites and searches the web
+    evidence: [src/grant_radar/crawler/watchers.py]
+  - text: LLM judges eligibility and profile fit
+    evidence: [src/grant_radar/gate/batch.py]
+  - text: Computes deadlines using Spanish working days
+    evidence: [src/grant_radar/deadline/rules.py]
+  - text: Emails calls by urgency
+    evidence: [src/grant_radar/notifier/smtp.py]
+  - text: Web triage panel with discard reasons and deadline correction
+    evidence: [src/grant_radar/api/routes/opportunities.py]
+  - text: Nightly runs, morning retry and database backup
+    evidence: [src/grant_radar/scheduler/jobs.py]
+  - text: Optional DOCX starter documents
+    evidence: [src/grant_radar/starter/from_previous.py]
+not_included: [User accounts or multiple organisations, Profile editing in the web panel, Adding calls from the web panel]
+good_for: A Spanish nonprofit, mainly in Castilla-La Mancha, wanting daily grant alerts
+not_for: Users outside Spain or who need an English interface
+data_model: [Opportunity, GateVerdict, Notification, DeadlineFeedback, StarterDoc]
+auth: [api-key]
+external_services: [SMTP account (optional), 'Gemini, Groq or OpenRouter (optional)', Tavily (optional)]
+backing_services: []
+ui_languages: [es]
+size: {files: 187, loc: 38067, tokens: 648248}
+requires: [python 3.12]
+setup: [cp .env.example .env, cp src/grant_radar/config/ong_profile.example.yaml src/grant_radar/config/ong_profile.yaml, cp src/grant_radar/config/tracker.example.yaml src/grant_radar/config/tracker.yaml, cp src/grant_radar/config/sources.example.yaml src/grant_radar/config/sources.yaml, pip install uv, python -m uv sync --extra dev, ".venv/bin/grant-radar init-db"]
+build: null
+run: ".venv/bin/grant-radar serve --port 8000"
+test: ".venv/bin/pytest tests/ -q"
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/grant_radar/orchestrator.py, role: Discovery to email pipeline}
+  - {path: src/grant_radar/crawler, role: Source crawlers and watchers}
+  - {path: src/grant_radar/gate, role: Pre-filter and LLM verdicts}
+  - {path: src/grant_radar/deadline, role: Deadline extraction and resolution}
+  - {path: src/grant_radar/notifier, role: Email and push notices}
+  - {path: src/grant_radar/api, role: Web panel routes and templates}
+  - {path: src/grant_radar/storage, role: SQLite repositories and migrations}
+  - {path: src/grant_radar/cli.py, role: Command line interface}
+  - {path: tests, role: Unit and integration tests}
+customize:
+  - {what: Organisation profile (edit a copy named .yaml), where: src/grant_radar/config/ong_profile.example.yaml}
+  - {what: Sources and web searches (edit a copy), where: src/grant_radar/config/sources.example.yaml}
+  - {what: Yearly recurring calls (edit a copy), where: src/grant_radar/config/tracker.example.yaml}
+  - {what: Foundation sites to watch, where: src/grant_radar/config/watchers.yaml}
+  - {what: 'LLM providers, models and limits', where: src/grant_radar/config/gate.yaml}
+  - {what: 'SMTP, API keys and password (copy to .env)', where: ".env.example"}
+  - {what: LLM screening prompt, where: src/grant_radar/gate/prompt.py}
+  - {what: Email wording and layout, where: src/grant_radar/notifier/templates.py}
+known_issues: [/metrics and /health need no password, No token and no dashboard URL leaves the panel open, "2 dependencies have critical vulnerabilities", Panel loads a script from unpkg.com]
+source: https://github.com/jgilar/GrantRadar
+commit: "8d4092ca400b7a7ae436fa326f55238b9c72c9dc"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d58f6f03e4dd07f22ba06c7cb12349e4b540a3e196cda6043aa6bd4119724cf1}
+copyright: Copyright (c) 2026 Juan Gil Aragonés
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

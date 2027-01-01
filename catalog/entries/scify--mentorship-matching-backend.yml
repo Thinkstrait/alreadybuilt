@@ -1,0 +1,77 @@
+schema_version: 1
+id: scify--mentorship-matching-backend
+name: JobPairs
+description: Backoffice where staff match mentors with mentees and follow each mentorship to its evaluation.
+category: crm
+keywords: [mentoring, mentorship, matching, mentor, mentee, career coaching, pairing]
+stack: [php, laravel, mysql, jquery]
+app_type: web
+features:
+  - text: Public mentor and mentee sign-up forms, English or Greek
+    evidence: [app/Http/Controllers/MentorController.php]
+  - text: Manual matching into sessions with an account manager
+    evidence: [app/Http/Controllers/MentorshipSessionController.php]
+  - text: Email links to accept or decline session invitations
+    evidence: [routes/web.php]
+  - text: Mentor and mentee ratings via signed links
+    evidence: [app/Http/Controllers/RatingController.php]
+  - text: Daily follow-up emails and unmatched mentee handling
+    evidence: [app/Console/Kernel.php]
+  - text: Staff accounts with three roles
+    evidence: [app/Http/Controllers/UserController.php]
+  - text: Company management
+    evidence: [app/Http/Controllers/CompanyController.php]
+  - text: CSV export of mentors, mentees and sessions
+    evidence: [app/Http/Controllers/ReportController.php]
+not_included: [Automatic matching, Mentor or mentee logins, Meeting calendar]
+good_for: Staff-run mentoring programmes
+not_for: Self-service mentor discovery
+data_model: [User, Company, MentorProfile, MenteeProfile, MentorshipSession]
+auth: [email-password]
+external_services: []
+backing_services: [mariadb, smtp]
+ui_languages: [en, el]
+size: {files: 465, loc: 68313, tokens: 892958}
+requires: [php 8.4, composer, php extensions in composer.json, node 24]
+setup: [composer install, 'php artisan key:generate', npm ci, php artisan migrate --seed --force]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: null
+port: 8000
+open: /login
+env_required: []
+config_files:
+  - {path: ".env", purpose: Local environment settings pointing at the MariaDB and mail services.}
+structure:
+  - {path: routes/web.php, role: Routes and access groups}
+  - {path: app/Http/Controllers, role: Request handling and validation}
+  - {path: app/BusinessLogicLayer/managers, role: 'Matching, status and account rules'}
+  - {path: app/StorageLayer, role: Database queries}
+  - {path: app/Models/eloquent, role: Data models}
+  - {path: app/Notifications, role: Email notifications}
+  - {path: resources/views, role: Blade pages}
+  - {path: database, role: Migrations and lookup data seeders}
+  - {path: app/Console, role: Scheduled commands}
+customize:
+  - {what: English interface and message texts, where: lang/en/messages.php}
+  - {what: Greek interface and message texts, where: lang/gr/messages.php}
+  - {what: Email content, where: app/Notifications}
+  - {what: Specialty list, where: database/seeders/SpecialtyTableSeeder.php}
+  - {what: Initial staff accounts and password, where: database/seeders/UserTableSeeder.php}
+  - {what: Rule for unmatched mentees, where: app/Console/Commands/HandleUnmatchedMentees.php}
+  - {what: Style variables, where: resources/assets/sass/_variables.scss}
+  - {what: 'Database and mail settings, set in a .env copy', where: ".env.example"}
+known_issues: ['The commands were tested with mariadb and smtp at 127.0.0.1, mariadb with users app and root, password app. Use your own values.', Seeder creates staff accounts with a default password, Invitation links are unsigned, Needs SMTP and cron for daily jobs, Bundled assets include CC-BY-4.0 and OFL-1.1 files]
+source: https://github.com/scify/Mentorship-matching-backend
+commit: "4beaffe73afda5186502a509d31d647ac7ec217f"
+main_language: php
+license: Apache-2.0
+license_files:
+  - {path: LICENCE.md, sha256: d6b720257109e0e846d5f673cf60e7ad0cac6c4660eb2d117c50ec079612cbfb}
+copyright: null
+stars: 8
+last_upstream_commit: "2026-12-21"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

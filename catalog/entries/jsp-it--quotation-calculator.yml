@@ -1,0 +1,69 @@
+schema_version: 1
+id: jsp-it--quotation-calculator
+name: Quotation Calculator
+description: Makes priced quotations with margins, VAT and PDF output for small businesses.
+category: invoicing
+keywords: [quote, estimate, offer, pricing, margin, contractor]
+stack: [c#, blazor, aspnetcore, sqlite]
+app_type: web
+features:
+  - text: Quotations with statuses, search, duplication and numbering
+    evidence: [src/QuotationCalculator.Web/Services/QuoteService.cs]
+  - text: Markup, margin or fixed pricing, discounts and VAT
+    evidence: [src/QuotationCalculator.Core/Pricing/PricingEngine.cs]
+  - text: Compare pricing scenarios
+    evidence: [src/QuotationCalculator.Core/Pricing/Scenarios.cs]
+  - text: PDF quotation in Finnish or English
+    evidence: [src/QuotationCalculator.Web/Pdf/QuotePdfRenderer.cs]
+  - text: Customer records, company branding and VAT rates
+    evidence: [src/QuotationCalculator.Web/Services/CustomerService.cs, src/QuotationCalculator.Web/Services/SettingsService.cs]
+  - text: Dashboard of open value and low-margin quotes
+    evidence: [src/QuotationCalculator.Web/Components/Pages/Dashboard.razor]
+not_included: [Emailing quotations, Customer online acceptance or e-signature, Own invoices or online payments, Own product catalog]
+good_for: Small firms quoting goods and labour that want margin control, self-hosted.
+not_for: Firms needing emailed or e-signed quotes, or several companies in one install.
+data_model: [AppUser, CompanySettings, VatRate, Customer, Quotation, QuoteLine, QuoteScenario, QuoteLink]
+auth: [email-password, sso]
+external_services: []
+backing_services: []
+ui_languages: [fi, en]
+size: {files: 147, loc: 24710, tokens: 502716}
+requires: [dotnet sdk 10.0]
+setup: [dotnet restore QuotationCalculator.slnx]
+build: dotnet build QuotationCalculator.slnx --no-restore
+run: dotnet run --no-build --project src/QuotationCalculator.Web --launch-profile http
+test: dotnet test --solution QuotationCalculator.slnx --no-build
+port: 5221
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/QuotationCalculator.Core/Pricing, role: 'Pricing engine, scenarios and validation'}
+  - {path: src/QuotationCalculator.Web/Program.cs, role: 'Startup, sign-in and service registration'}
+  - {path: src/QuotationCalculator.Web/Components/Pages, role: Blazor pages}
+  - {path: src/QuotationCalculator.Web/Services, role: 'Quote, customer, settings and user logic'}
+  - {path: src/QuotationCalculator.Web/Data, role: 'Entities, migrations and demo data'}
+  - {path: src/QuotationCalculator.Web/Suite, role: Single sign-on and Business Suite integration}
+  - {path: tests, role: 'Engine, service and integration tests'}
+customize:
+  - {what: App name and interface texts, where: src/QuotationCalculator.Web/Localization/Strings.cs}
+  - {what: Styling of the interface, where: src/QuotationCalculator.Web/wwwroot/app.css}
+  - {what: PDF layout, where: src/QuotationCalculator.Web/Pdf/QuotePdfRenderer.cs}
+  - {what: Pricing and rounding rules, where: src/QuotationCalculator.Core/Pricing/PricingEngine.cs}
+  - {what: 'Default currency, margins, validity (editable in Settings)', where: src/QuotationCalculator.Web/Data/Entities.cs}
+  - {what: 'Demo data flag, secure cookies, isolated mode', where: docker-compose.yml}
+  - {what: Sample data, where: src/QuotationCalculator.Web/Data/DemoData.cs}
+known_issues: ['Price list, contract, project and invoice links need other JSP-IT suite apps.']
+source: https://github.com/JSP-IT/quotation-calculator
+commit: "14d61eb3c8835e95bbac9e1ee205f38a3fa69c5c"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c7688ddbc432d4d0e5715a4c88261b26b16c5e354ab31347ced1baafc0eb0de4}
+copyright: Copyright (c) 2026 JSP-IT
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,76 @@
+schema_version: 1
+id: zhaozilong6666--shotplan
+name: shotplan
+description: Plans timed hanfu photo shoot days in Chinese cities and checks budget, timing and venues.
+category: travel-planning
+keywords: [photo shoot, hanfu, itinerary, travel, photography, makeup, schedule]
+stack: [python, fastapi, sqlite, javascript]
+app_type: web
+features:
+  - text: Builds timed styling, travel and shoot blocks with costs, offline by default
+    evidence: [src/shotplan/pipeline.py]
+  - text: Can draft plans with an OpenAI-compatible model
+    evidence: [src/shotplan/agents/openai_compatible.py]
+  - text: Parses a Chinese sentence into a request
+    evidence: [src/shotplan/brief.py]
+  - text: Refuses impossible requests with reasons
+    evidence: [src/shotplan/domain/feasibility.py]
+  - text: Checks and scores plans against 18 rules
+    evidence: [src/shotplan/agents/validator.py]
+  - text: Interprets follow-up phrases as changes to an earlier request
+    evidence: [src/shotplan/followup.py]
+  - text: Exports saved plans to Markdown or ICS via API
+    evidence: [src/shotplan/export.py]
+  - text: Summarizes pass rate, score and latency of stored runs
+    evidence: [src/shotplan/observability.py]
+not_included: [Online booking or payment, User accounts, 'Live weather, prices or opening hours', Map view, Multi-day itineraries]
+good_for: A base for single-day shoot or outing planners that enforce time and budget rules
+not_for: Multi-day trips, live venue data or non-Chinese users
+data_model: [runs, Plan, PlanRequest, RunTrace]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [zh-CN]
+size: {files: 314, loc: 57274, tokens: 930817}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[api,dev]\""]
+build: null
+run: ".venv/bin/python demo_app.py"
+test: null
+port: 8000
+open: /
+env_required: [PORT, PIP_USER]
+config_files: []
+structure:
+  - {path: src/shotplan/pipeline.py, role: 'Plan flow: feasibility, generation, validation, repair'}
+  - {path: src/shotplan/api.py, role: HTTP API of the web app}
+  - {path: src/shotplan/web, role: 'Web interface in plain HTML, CSS and JavaScript'}
+  - {path: src/shotplan/domain, role: 'Data classes, rule book and feasibility checks'}
+  - {path: src/shotplan/agents, role: 'Offline and model planners, prompts, validator'}
+  - {path: src/shotplan/knowledge, role: 'Loading and lookup of city, venue and style data'}
+  - {path: src/shotplan/storage.py, role: SQLite run history}
+  - {path: src/shotplan/cli.py, role: Command-line interface}
+  - {path: evals, role: Evaluation and load test scripts}
+  - {path: demo_app.py, role: Entry point of the web demo}
+customize:
+  - {what: 'Page title, brand text and form labels', where: src/shotplan/web/index.html}
+  - {what: Colors and layout, where: src/shotplan/web/styles.css}
+  - {what: 'Planning rules, thresholds and score weights', where: src/shotplan/domain/constraints.py}
+  - {what: Model prompts, where: src/shotplan/agents/prompts.py}
+  - {what: 'How city, venue and style data is loaded', where: src/shotplan/knowledge/loader.py}
+  - {what: 'Model, key, database path and limits, set in a copy', where: ".env.example"}
+  - {what: Run history database schema, where: src/shotplan/storage.py}
+known_issues: [Venue data is static and covers 8 Chinese cities, 'No API key is set by default, so stored runs are readable by anyone who can reach the server', Tests did not pass in a check without internet]
+source: https://github.com/zhaozilong6666/shotplan
+commit: c14d30961f18b9cedf3b22c532fd86c747dc0830
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2f9790acc68b644389c4aca70b5e98eb1fbfdde7ecfbe896cbf0e5a1341af1bc"}
+copyright: Copyright (c) 2026 shotplan contributors
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

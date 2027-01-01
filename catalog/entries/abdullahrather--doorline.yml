@@ -1,0 +1,79 @@
+schema_version: 1
+id: abdullahrather--doorline
+name: Doorline
+description: Sells event tickets online and checks them in at the door, for event organisers.
+category: event-ticketing
+keywords: [tickets, box office, concerts, theatre, check-in, seating]
+stack: [go, typescript, nextjs, postgresql, redis, expo]
+app_type: web
+features:
+  - text: Checkout with timed ticket holds
+    evidence: [server/internal/httpapi/orders.go]
+  - text: Stripe payments and refunds
+    evidence: [server/internal/payments/stripe.go]
+  - text: Seat maps and seat choice
+    evidence: [server/internal/httpapi/seats.go]
+  - text: Waiting room for on-sales
+    evidence: [server/internal/queue/queue.go]
+  - text: Offline QR check-in app
+    evidence: [app/src/lib/door.ts]
+  - text: Organiser teams and roles
+    evidence: [server/internal/httpapi/organisations.go]
+  - text: Live sales reports
+    evidence: [server/internal/httpapi/reports.go]
+  - text: Promo codes
+    evidence: [server/internal/httpapi/promo_codes.go]
+  - text: Optional AI questions and answers
+    evidence: [server/internal/httpapi/questions.go]
+not_included: [Social or single sign-on, Wallet passes, Buying tickets in the mobile app]
+good_for: Organisers running their own ticket sales and door scanning for concerts, theatre or fairs
+not_for: Marketplaces that must split payments between independent sellers
+data_model: [User, Organisation, Venue, Event, TicketType, Order, Ticket, CheckIn, Seat]
+auth: [email-password]
+external_services: [Stripe (optional; only for paid orders)]
+backing_services: [postgresql, redis, smtp]
+ui_languages: [en, de]
+size: {files: 316, loc: 32204, tokens: 518010}
+requires: [go 1.27, node 24, apt postgresql-client]
+setup: [psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f uuidv7.sql, cd server && go run ./cmd/doorline demo 'doorline-demo-password', cd web && npm ci]
+build: cd server && go build -o doorline ./cmd/doorline
+run: server/doorline & cd web && npm run dev
+test: cd web && npm test
+port: 3000
+open: /
+env_required: [DATABASE_URL, REDIS_URL, SMTP_ADDR, NEXT_TELEMETRY_DISABLED]
+config_files:
+  - {path: uuidv7.sql, purpose: Provides the uuidv7() function that the migrations need on a PostgreSQL server older than 18.}
+structure:
+  - {path: server/cmd/doorline/main.go, role: 'Server start, wiring, rate limits, demo command'}
+  - {path: server/internal/httpapi, role: API handlers}
+  - {path: server/migrations, role: Database schema}
+  - {path: server/queries, role: SQL that generates server/internal/db}
+  - {path: api/openapi.yaml, role: API contract that generates server and client types}
+  - {path: 'web/src/app/[lang]', role: Website pages and organiser dashboard}
+  - {path: web/src/lib, role: Website logic and API calls}
+  - {path: app/src/app, role: 'Mobile screens: tickets and door scanner'}
+  - {path: compose.yaml, role: 'Local API, database, Redis and mail catcher'}
+customize:
+  - {what: Website texts in English, where: web/src/i18n/en.ts}
+  - {what: Website colours and styles, where: 'web/src/app/[lang]/globals.css'}
+  - {what: Website logo, where: 'web/src/app/[lang]/logo.tsx'}
+  - {what: 'Mobile app name, icons and identifiers', where: app/app.json}
+  - {what: Mobile app colours and fonts, where: app/src/theme.ts}
+  - {what: Email texts, where: server/internal/httpapi/emails.go}
+  - {what: PDF ticket layout, where: server/internal/ticketpdf/ticketpdf.go}
+  - {what: Tax rules, where: server/internal/httpapi/tax.go}
+known_issues: ['The commands were tested with postgresql and redis and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', Migrations need PostgreSQL 18 for uuidv7(), Ticket keys are unencrypted without TICKET_KEY_SECRET, Fonts are SIL OFL]
+source: https://github.com/abdullahrather/doorline
+commit: "9909652a627cefc04f61ca13508854800d07865e"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "325805a1a5db0b9f0698d26c364eaf919e2b6a8ed58a4b9ae986712c57798aa1"}
+copyright: Copyright (c) 2026 Abdullah Rather
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

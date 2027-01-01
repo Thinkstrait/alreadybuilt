@@ -1,0 +1,68 @@
+schema_version: 1
+id: pablohodev--enterprise-workflow-engine
+name: Enterprise Workflow Engine
+description: Runs approval processes for company teams.
+category: project-management
+keywords: [approval, workflow, requests, process, audit]
+stack: [java, spring-boot, postgresql, react]
+app_type: web
+features:
+  - text: Versioned process definitions with states and transitions
+    evidence: [frontend/src/features/definitions/DefinitionEditorPage.tsx]
+  - text: Start, decide and cancel requests, with history
+    evidence: [frontend/src/features/workflows/WorkflowDetailPage.tsx]
+  - text: Role and data rules on transitions
+    evidence: [src/main/java/com/pablohenrique/workflowengine/execution/domain/Workflow.java]
+  - text: Audit log with filters for admins
+    evidence: [frontend/src/features/audit/AuditPage.tsx]
+  - text: Admin management of users and roles
+    evidence: [frontend/src/features/users/UsersPage.tsx]
+  - text: REST API with session or HTTP Basic sign-in
+    evidence: [src/main/java/com/pablohenrique/workflowengine/infrastructure/security/SecurityConfiguration.java]
+not_included: [Email notifications, Timed or automatic transitions, File attachments, Single sign-on and MFA, Self sign-up]
+good_for: Internal approvals needing roles and an audit trail
+not_for: Users who need an English interface
+data_model: [WorkflowDefinition, DefinitionVersion, Workflow, AuditRecord, UserAccount]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [pt-BR]
+size: {files: 193, loc: 12925, tokens: 216115}
+requires: [maven 3, java 25, node 24]
+setup: [cd frontend && npm ci]
+build: cd frontend && npm run build && mkdir -p ../src/main/resources/static && cp -r dist/. ../src/main/resources/static/ && cd .. && mvn -B -DskipTests package
+run: java -jar target/enterprise-workflow-engine-0.2.0-SNAPSHOT.jar
+test: cd frontend && npm test
+port: 8080
+open: /
+env_required: [SPRING_PROFILES_ACTIVE, DB_URL, DB_USERNAME, DB_PASSWORD, DB_MIGRATION_USERNAME, DB_MIGRATION_PASSWORD]
+config_files: []
+structure:
+  - {path: src/main/java/com/pablohenrique/workflowengine/definition, role: Process definitions and versions}
+  - {path: src/main/java/com/pablohenrique/workflowengine/execution, role: Running workflows and history}
+  - {path: src/main/java/com/pablohenrique/workflowengine/identity, role: Accounts and login protection}
+  - {path: src/main/java/com/pablohenrique/workflowengine/audit, role: Audit trail}
+  - {path: src/main/resources/db/migration, role: Database schema}
+  - {path: frontend/src/features, role: Console pages}
+customize:
+  - {what: Login screen text and branding, where: frontend/src/features/auth/LoginPage.tsx}
+  - {what: Menu and header, where: frontend/src/components/layout/AppShell.tsx}
+  - {what: Password rules, where: src/main/java/com/pablohenrique/workflowengine/identity/domain/PasswordPolicy.java}
+  - {what: Creation of initial accounts, where: src/main/java/com/pablohenrique/workflowengine/identity/infrastructure/SeedUsersInitializer.java}
+  - {what: How transition rules are evaluated, where: src/main/java/com/pablohenrique/workflowengine/rules/domain/DeterministicRuleEvaluator.java}
+  - {what: Which roles can call which API paths, where: src/main/java/com/pablohenrique/workflowengine/infrastructure/security/SecurityConfiguration.java}
+  - {what: Application and database settings, where: src/main/resources/application.yml}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Console build must be copied into src/main/resources/static before packaging, Per-IP login limits are held in memory]
+source: https://github.com/PabloHoDev/enterprise-workflow-engine
+commit: "11ad69923b26814426ec5de4d7ffd1e3a86cfcc6"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2dc68480c88342d23cad32653668780c29dcb1d0f06f793bfe04f0a4c60de69c"}
+copyright: Copyright (c) 2026 Pablo Oliveira
+stars: 1
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

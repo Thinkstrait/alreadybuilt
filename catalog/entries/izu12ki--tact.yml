@@ -1,0 +1,78 @@
+schema_version: 1
+id: izu12ki--tact
+name: Tact
+description: Issue tracker for software contractors to share project tasks with client guests.
+category: project-management
+keywords: [issue tracker, tasks, kanban, gantt, client portal, agency, tickets]
+stack: [typescript, sveltekit, svelte, cloudflare-workers, sqlite, drizzle]
+app_type: web
+features:
+  - text: Issues with assignees, dates, subtasks
+    evidence: [apps/web/src/lib/server/services/issues.ts]
+  - text: Kanban board and timeline views
+    evidence: ['apps/web/src/routes/projects/[key]/board/+page.svelte']
+  - text: Custom issue fields
+    evidence: [apps/web/src/lib/server/services/custom-fields.ts]
+  - text: Backlog CSV import
+    evidence: [apps/web/src/lib/server/services/issue-import.ts]
+  - text: Bulk issue changes
+    evidence: [apps/web/src/lib/server/services/issue-bulk.ts]
+  - text: Markdown editor with @mentions and attachments
+    evidence: [apps/web/src/lib/components/MarkdownEditor.svelte]
+  - text: In-app and email notifications
+    evidence: [apps/web/src/lib/server/notifications/index.ts]
+  - text: Invitations with guest and viewer roles
+    evidence: [apps/web/src/lib/server/services/invitations.ts]
+  - text: REST API with API keys
+    evidence: [apps/web/src/lib/server/api.ts]
+  - text: Per-project webhooks
+    evidence: [apps/web/src/lib/server/db/schema.ts]
+not_included: [Single sign-on or social login, Two-factor login, Wiki pages, Git integration]
+good_for: Agencies and contractors sharing issues with clients
+not_for: Hosting without Cloudflare
+data_model: [user, project, issue, comment, milestone]
+auth: [email-password, api-key]
+external_services: [Cloudflare]
+backing_services: []
+ui_languages: [en, ja]
+size: {files: 480, loc: 68656, tokens: 916187}
+requires: [node 24]
+setup: [npx -y pnpm@11 install --frozen-lockfile, cp apps/web/.dev.vars.example apps/web/.dev.vars, 'npx -y pnpm@11 --filter web db:migrate:local']
+build: null
+run: npx --offline pnpm@11 dev
+test: npx --offline pnpm@11 test:unit
+port: 5173
+open: /
+env_required: [BETTER_AUTH_SECRET, CF_SEND_TELEMETRY, WRANGLER_SEND_METRICS]
+config_files: []
+structure:
+  - {path: apps/web/src/routes, role: Pages and request handlers}
+  - {path: apps/web/src/lib/server/services, role: Business logic and permission checks}
+  - {path: apps/web/src/lib/server/db, role: Schema and database helpers}
+  - {path: apps/web/src/lib/components, role: Shared UI components}
+  - {path: apps/web/src/hooks.server.ts, role: Session checks and request setup}
+  - {path: apps/web/drizzle, role: Database migrations}
+  - {path: apps/web/e2e, role: Browser tests}
+customize:
+  - {what: Interface texts in English and Japanese, where: apps/web/messages}
+  - {what: Colors and global styles, where: apps/web/src/routes/layout.css}
+  - {what: Logo graphic, where: apps/web/src/lib/components/TactLogo.svelte}
+  - {what: Role permissions, where: apps/web/src/lib/server/authz.ts}
+  - {what: Database tables; then generate a migration, where: apps/web/src/lib/server/db/schema.ts}
+  - {what: Password reset email text, where: apps/web/src/lib/server/mailer/templates.ts}
+  - {what: 'Worker, database and file bucket names', where: apps/web/cloudflare.config.ts}
+  - {what: 'Secret, URL and mail values, set in a copy (.dev.vars)', where: apps/web/.dev.vars.example}
+known_issues: [Some REST API errors are hard-coded in Japanese]
+source: https://github.com/izu12ki/tact
+commit: "892ea25c434217f61ea819cc98c1bf289b6ce892"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "784b98cb34653343c3e89da62610808ee6faa52a43dc6ce04126a5cb89dd900a"}
+copyright: Copyright (c) 2026 izu12ki
+stars: 1
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

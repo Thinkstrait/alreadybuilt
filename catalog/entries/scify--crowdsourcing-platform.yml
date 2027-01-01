@@ -1,0 +1,73 @@
+schema_version: 1
+id: scify--crowdsourcing-platform
+name: Crowdsourcing Platform
+description: Lets organisations consult citizens through surveys, proposed solutions and voting.
+category: forms-surveys
+keywords: [survey, questionnaire, citizens, consultation, voting, ideas]
+stack: [php, laravel, vuejs, mysql, surveyjs]
+app_type: web
+features:
+  - text: Campaign landing pages with translations
+    evidence: [app/BusinessLogicLayer/CrowdSourcingProject/CrowdSourcingProjectManager.php]
+  - text: Questionnaire builder; answers with or without login
+    evidence: [app/Http/Controllers/Questionnaire/QuestionnaireController.php]
+  - text: Answer voting and spreadsheet download
+    evidence: [app/Http/Controllers/Questionnaire/QuestionnaireResponseController.php]
+  - text: Users propose and vote on solutions
+    evidence: [app/Http/Controllers/Solution/SolutionController.php]
+  - text: Google machine translation
+    evidence: [app/Utils/Translator.php]
+  - text: Contributor badges
+    evidence: [app/BusinessLogicLayer/Gamification/ContributorBadge.php]
+not_included: [Online payments, Two-factor authentication, Email address verification]
+good_for: NGOs or public bodies running multilingual citizen consultations
+not_for: Quick one-off forms or fundraising
+data_model: [CrowdSourcingProject, Questionnaire, QuestionnaireResponse, Problem, Solution, User]
+auth: [email-password, oauth]
+external_services: [Google reCAPTCHA (public proposals), Google Translate (machine translation)]
+backing_services: [mysql, redis]
+ui_languages: [en, bg, de, el, es, et, fr, hr, hu, it, lv, nl, pt, ro, sk, sr]
+size: {files: 1058, loc: 61058, tokens: 1178246}
+requires: [php 8.4, composer, php extensions in composer.json, node 26, apt unzip]
+setup: [composer install, 'php artisan key:generate', php artisan migrate --seed --force, npm ci]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: composer test
+port: 8000
+open: /
+env_required: []
+config_files:
+  - {path: ".env", purpose: 'Local configuration based on .env.example, pointing to the local MySQL, Redis and mail servers.'}
+structure:
+  - {path: routes/web.php, role: Page routes and their permissions}
+  - {path: routes/api.php, role: JSON endpoints used by the pages}
+  - {path: app/Http/Controllers, role: Request handlers}
+  - {path: app/BusinessLogicLayer, role: Business rules}
+  - {path: app/Repository, role: Database queries}
+  - {path: app/Models, role: Data models}
+  - {path: resources/assets/js, role: Vue components and page scripts}
+  - {path: resources/views, role: Blade page templates}
+  - {path: database/migrations, role: Database schema}
+customize:
+  - {what: Interface and email texts, where: resources/lang}
+  - {what: Styles, where: resources/assets/sass}
+  - {what: 'App name, company details, keys (copy to .env)', where: ".env.example"}
+  - {what: Starting campaign content, where: database/seeders/DefaultProjectSeeder.php}
+  - {what: Language list, where: database/seeders/LanguagesLkpTableSeeder.php}
+  - {what: 'Default campaign color, images and vote limit', where: app/BusinessLogicLayer/CrowdSourcingProject/CrowdSourcingProjectManager.php}
+  - {what: Privacy policy texts, where: resources/views/privacy-policy}
+  - {what: Badge rules, where: app/BusinessLogicLayer/Gamification}
+known_issues: ['The commands were tested with mysql and redis at 127.0.0.1, mysql with users app and root, password app. Use your own values.', SurveyJS Creator and Dashboard need a commercial license, /mail-preview is open without login, Proposing solutions requires reCAPTCHA keys]
+source: https://github.com/scify/Crowdsourcing-Platform
+commit: bb0cbc0663bbc0208a164d6bed3baf211bcb54ed
+main_language: php
+license: Apache-2.0
+license_files:
+  - {path: LICENCE.md, sha256: "475540ba1b8a865276557ee7c013fc578b65ebab8a13c4c7a26cfb454578cfbc"}
+copyright: null
+stars: 24
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

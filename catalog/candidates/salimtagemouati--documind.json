@@ -1,0 +1,117 @@
+{
+ "category": "chatbot-rag",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "salimtagemouati--documind",
+  "backing_services": [],
+  "size": {
+   "files": 294,
+   "loc": 34091,
+   "tokens": 725448
+  },
+  "requires": [
+   "python 3.11",
+   "node 22"
+  ],
+  "setup": [
+   "python3 scripts/setup_local.py",
+   "python3 -m venv backend/.venv",
+   "backend/.venv/bin/pip install -r backend/requirements.txt",
+   "npm --prefix frontend ci"
+  ],
+  "build": "npm --prefix frontend run build",
+  "run": "backend/.venv/bin/python scripts/portfolio_demo.py",
+  "test": null,
+  "port": 8774,
+  "open": "/demo",
+  "env_required": [
+   "PIP_USER",
+   "VITE_API_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/salimtagemouati/documind",
+  "commit": "2af637416fd44e705b8d8d3cf7c5cd480e4d7a45",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c08a68946eee716ac008f76e3cc9f66da61d7d5dabcebbe1bb887d43eda5f23a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 DocuMind contributors",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete document question-answering web app whose local demo runs on SQLite with quoted excerpts, needing no AI model or account.",
+  "category": "chatbot-rag",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   },
+   {
+    "name": "VITE_API_URL",
+    "value": "/api/v1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python3 scripts/setup_local.py",
+   "python3 -m venv backend/.venv",
+   "backend/.venv/bin/pip install -r backend/requirements.txt",
+   "npm --prefix frontend ci"
+  ],
+  "build": "npm --prefix frontend run build",
+  "run": "backend/.venv/bin/python scripts/portfolio_demo.py",
+  "test": "cd backend && .venv/bin/python -m pytest tests/ -q",
+  "example": null,
+  "port": 8774,
+  "open": "/demo",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8774",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8774/dashboard",
+  "title": "DocuMind: answers that open to their page",
+  "elements": 20
+ },
+ "page_text": "DocuMind\nDemo\nRead-only demo\nCreate a workspace\nLeave\n4 files\nTick two or more to compare\nApexGlobal Q4 Financial Performance.txt\nTXT, 1.7 KB\nQuantumDB Distributed Architecture Spec.txt\nTXT, 2.1 KB\nSaaS Master Services Agreement 2025.txt\nTXT, 2.6 KB\nlinden-agreement.pdf\nPDF, 105.1 KB\nPick a question. Check the page.\n\nThese run live against 4 fictional files. Each answer opens beside its source, with the sentence marked. No language model runs here: the demo quotes the files, or says they don’t cover the question.\n\nCheck a page citation\nHow long does the warranty last?\nlinden-agreement.pdf\nCompare two agreements\nWhat is the setup fee and the monthly uptime percentage?\nlinden-agreement.pdf + SaaS Master Services Agreement 2025.txt\nTry a missing fact\nWhich spaceship launched?\nlinden-agreement.pdf\nRead a financial report\nHow much revenue did ApexGlobal generate in Q4?\nApexGlobal Q4 Financial Performance.txt\nSearch a technical spec\nHow long are the Raft election timeouts?\nQuantumDB Distribu",
+ "attempts": 2,
+ "usage": {
+  "input": 54831,
+  "output": 2821,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13787
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "category": "scheduling",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "watsina--find-missa",
+  "backing_services": [],
+  "size": {
+   "files": 504,
+   "loc": 28048,
+   "tokens": 416646
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions gd, intl, pcntl, zip",
+   "node 24"
+  ],
+  "setup": [
+   "composer install",
+   "npm install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "touch database/database.sqlite",
+   "php artisan migrate --seed"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/watsina/find-missa",
+  "commit": "250cc1d4657933581523c69b5beaa7c1d52d69ae",
+  "main_language": "php",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": null,
+  "stars": 1,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.bunny.net",
+  "The tests did not pass in the check without internet",
+  "Runs scripts during installation: package.json: prepare: husky install"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel and Vue web application for finding Mass times that runs locally on SQLite without any external account.",
+  "category": "scheduling",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "gd",
+   "intl",
+   "zip",
+   "pcntl"
+  ],
+  "node": "24",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "composer install",
+   "npm install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "touch database/database.sqlite",
+   "php artisan migrate --seed"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "composer run test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.bunny.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Find Catholic Mass Times in Uganda | Mass, Confession & Adoration",
+  "elements": 57
+ },
+ "page_text": "Find Missa\nREADINGS\nFAQS\nHelp Us Grow This Directory!\n\nKnow a parish schedule that's missing or outdated? Your contribution helps thousands of Catholics find Mass across Uganda.\n\nSUBMIT CHURCH SCHEDULE\nMASS\nCONFESSION\nADORATION\nDate\nFrom Time (24h)\nDistrict/Town\nParish/Church Name\nSEARCH\nSolemnity of Mary, Mother of God\nHoly Day of Obligation\nTODAY’S MASS READINGS\nSHARE\nFOLLOW US ON WHATSAPP\nToday, from 06:25\n4 Mass times at 2 churches\n07:00\nMass (English)\nSt Charles Lwanga ParishNtinda, Kampala\n07:00\nMass (Luganda)\nSt. Aderea Kaggwa CatholicKisaasi, Kampala\n13:00\nMass (English)\nSt Charles Lwanga ParishNtinda, Kampala\n18:00\nMass (Luganda)\nSt. Aderea Kaggwa CatholicKisaasi, Kampala\nBuilt with ❤️ by\nWatsina Technologies\n0\n0\n0\n29\n69\n0\n0\n0\n0\n2\nGET /api/v1/search?type=mass&date=2027-01-01&start_time=06:25&district=&church_name=&page=1\n8.4.29\n57.41ms\n3MB",
+ "attempts": 1,
+ "usage": {
+  "input": 20823,
+  "output": 1039,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05204
+ }
+}

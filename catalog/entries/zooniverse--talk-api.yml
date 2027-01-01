@@ -1,0 +1,75 @@
+schema_version: 1
+id: zooniverse--talk-api
+name: Zooniverse Talk API
+description: JSON API for forums and private messages on Zooniverse projects.
+category: forum
+keywords: [forum, discussion board, community, messaging, moderation, citizen science]
+stack: [ruby, ruby-on-rails, postgresql, redis, sidekiq]
+app_type: api
+features:
+  - text: Boards with role-based access
+    evidence: [app/policies/board_policy.rb]
+  - text: Comments with replies and upvotes
+    evidence: [app/models/comment.rb]
+  - text: Private messages and user blocking
+    evidence: [app/services/conversation_service.rb]
+  - text: Reports and moderator actions
+    evidence: [app/models/moderation.rb]
+  - text: Email notifications and digests
+    evidence: [app/mailers/notification_mailer.rb]
+  - text: Full-text search of public posts
+    evidence: [app/models/search.rb]
+  - text: Voting on tags
+    evidence: [app/controllers/tag_votes_controller.rb]
+  - text: Background export of comments and tags
+    evidence: [app/models/data_request.rb, app/workers/comment_export_worker.rb]
+not_included: [Web user interface, Sign-up and login, File attachments]
+good_for: A forum backend for Zooniverse Panoptes accounts
+not_for: A standalone forum with its own pages and sign-up
+data_model: [Board, Discussion, Comment, Conversation, Message, Moderation, Notification, Subscription, VotableTag, TagVote]
+auth: [oauth]
+external_services: [Amazon S3, Amazon Kinesis]
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 550, loc: 16926, tokens: 220125}
+requires: [ruby 3.3, apt libpq-dev libyaml-dev]
+setup: [bundle install, 'bundle exec rake db:schema:load', 'RAILS_ENV=test bundle exec rake panoptes:db:create_tables', 'RAILS_ENV=test bundle exec rake panoptes:db:setup']
+build: null
+run: bundle exec rails server -b 0.0.0.0 -p 3000
+test: null
+port: 3000
+open: /
+env_required: [DATABASE_URL, PANOPTES_DATABASE_URL, REDIS_URL, DISABLE_SPRING]
+config_files: []
+structure:
+  - {path: config/routes.rb, role: API endpoints}
+  - {path: app/controllers, role: Request handling and sign-in check}
+  - {path: app/models, role: Data records and forum logic}
+  - {path: app/policies, role: Permission rules by role}
+  - {path: app/services, role: Create and update operations}
+  - {path: app/schemas, role: Allowed request bodies}
+  - {path: app/serializers, role: JSON responses}
+  - {path: app/workers, role: Background jobs for notifications and exports}
+  - {path: db/schema.rb, role: Database schema}
+customize:
+  - {what: Front-end site addresses used in links, where: lib/front_end.rb}
+  - {what: Token lookup that identifies the user, where: app/models/user.rb}
+  - {what: Default notification frequency per category, where: app/models/subscription_preference.rb}
+  - {what: Email subject lines, where: app/mailers/notification_mailer.rb}
+  - {what: Schedule of recurring jobs, where: config/schedule.yml}
+  - {what: Rate limits on messages and user listing, where: config/initializers/rack_attack.rb}
+  - {what: SMTP settings and mail host names, where: config/environments/production.rb}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', 'Needs a Panoptes database for users, tokens and projects', "2 packages have critical vulnerabilities", /sidekiq has no password in development, Rate limits read an RSA public key in config/keys]
+source: https://github.com/zooniverse/talk-api
+commit: "8a66a64512544efe70bb2072e14637816f97f3ca"
+main_language: ruby
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "3a567cb9750e81c13055330918138dd0a964bdf92e2dc17ab6855934abdd158e"}
+copyright: null
+stars: 5
+last_upstream_commit: "2026-11-19"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,76 @@
+schema_version: 1
+id: bmoneill--overachiever
+name: Overachiever
+description: Tracks players' Xbox, Steam and PlayStation achievements, with shared guides and public profiles.
+category: library-catalog
+keywords: [achievements, trophies, gaming, xbox, steam, playstation, game guides]
+stack: [python, flask, sqlite, javascript]
+app_type: web
+features:
+  - text: Syncs games from linked Xbox, Steam and PSN accounts
+    evidence: [src/api/sync.py]
+  - text: Shows unlocked and locked achievements per game
+    evidence: [src/routes/games.py]
+  - text: Combines one game across platforms
+    evidence: [src/helpers/game_matching.py]
+  - text: User-submitted guide links for games and achievements
+    evidence: [src/routes/games.py]
+  - text: Rating of guides
+    evidence: [src/routes/guide_rating_routes.py]
+  - text: Profiles with pinned games and achievements
+    evidence: [src/routes/profile.py]
+  - text: Follow players and see a timeline of unlocks
+    evidence: [src/routes/timeline.py]
+  - text: Player statistics page
+    evidence: [src/routes/stats.py]
+  - text: Sharing progress on X and Facebook
+    evidence: [src/routes/share.py]
+not_included: [Web admin panel, Comments or private messages, Dedicated leaderboard page, 'Nintendo, GOG or Epic syncing', Social login or SSO]
+good_for: Players who want one place for achievements from Xbox, Steam and PlayStation.
+not_for: Awarding achievements inside your own game or app.
+data_model: [User, Title, UserTitle, Achievement, UserAchievement, Guide, GuideRating, UserFollow, PinnedGame]
+auth: [email-password]
+external_services: [Steam Web API, OpenXBL, PlayStation Network (optional), 'Mailtrap (optional, for registration)']
+backing_services: []
+ui_languages: [en]
+size: {files: 373, loc: 37714, tokens: 570131}
+requires: [python 3.13]
+setup: [python -m venv .venv, ".venv/bin/pip install -r requirements-dev.txt"]
+build: null
+run: ".venv/bin/flask --app src run --port 8001"
+test: ".venv/bin/python -m pytest test"
+port: 8001
+open: /
+env_required: [SECRET_KEY, SESSION_COOKIE_SECURE, TRUSTED_HOSTS, PIP_USER]
+config_files: []
+structure:
+  - {path: src/routes, role: Page and form handlers}
+  - {path: src/api, role: 'Xbox, Steam and PSN clients and syncing'}
+  - {path: src/models, role: Database models}
+  - {path: src/helpers, role: 'Matching, security, email and other logic'}
+  - {path: src/templates, role: HTML pages}
+  - {path: src/static, role: 'Styles, scripts, logo and legal texts'}
+  - {path: src/db.py, role: Database setup and column additions}
+  - {path: scripts, role: 'User management, guide moderation, image compressor'}
+customize:
+  - {what: 'API keys, hosts, registration (copy to .env)', where: ".env.example"}
+  - {what: Colours and design values, where: src/static/css/tokens.css}
+  - {what: Logo, where: src/static/logo.svg}
+  - {what: Home page text, where: src/templates/index.html}
+  - {what: Terms of service, where: src/static/tos.md}
+  - {what: Privacy policy, where: src/static/privacy.md}
+  - {what: Guide text length limits, where: src/models/guide.py}
+known_issues: [Registration is off by default; create users with scripts/manage_user.py, PlayStation sync needs the NPSSO token of a dedicated PSN account]
+source: https://github.com/bmoneill/overachiever
+commit: "6d668d724a045ea328f6dc70651b78a91c863f09"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f4b4bc093684a0315728c7abb7da7dfbd2a230455c8398a26c9a92331935338f}
+copyright: Copyright (c) 2026 Ben O'Neill
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,114 @@
+{
+ "category": "appointment-queue",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "abolfazlrwm--nobat",
+  "backing_services": [],
+  "size": {
+   "files": 551,
+   "loc": 35013,
+   "tokens": 578989
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json"
+  ],
+  "setup": [
+   "composer install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "touch database/database.sqlite",
+   "php artisan migrate --seed --force",
+   "php artisan storage:link"
+  ],
+  "build": null,
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "php artisan test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Abolfazlrwm/nobat",
+  "commit": "5797bf728bfbda0f7276b5cfb283cdcd218ff7bf",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "09fe6b5ca189436f7a47277cc11464026ed1f75bceecc2cf5b8d8bf1de42dd42"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Abolfazlrwm",
+  "stars": 6,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel booking web app that runs on SQLite, with fake log drivers for SMS and payments by default.",
+  "category": "appointment-queue",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "gd",
+   "intl",
+   "zip",
+   "bcmath",
+   "pcntl"
+  ],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "composer install",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "touch database/database.sqlite",
+   "php artisan migrate --seed --force",
+   "php artisan storage:link"
+  ],
+  "build": null,
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "php artisan test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "نوبت — سامانه نوبت‌دهی آنلاین - Laravel",
+  "elements": 66
+ },
+ "page_text": "نوبت\nفا\nورود\nثبت‌نام\nمتن‌باز تحت مجوز MIT · نسخه‌ی ۱.۴۹.۱\nتغییرات\nنوبت آنلاین، بدون تماس و بدون معطلی\n\nنوبت، نوبت‌دهی آنلاین را برای کلینیک‌ها، سالن‌ها و هر کسب‌وکار نوبت‌محور ساده می‌کند: مشتری خودش روز و ساعت را برمی‌دارد، پرسنل شیفتش را مدیریت می‌کند و یادآوری پیامکی خودکار می‌رود.\n\nرزرو نوبت\nورود به داشبورد دمو\nگیت‌هاب\nکسب‌وکار فعال\n۲\nخدمت آماده‌ی رزرو\n۷\nهمکار آنلاین\n۵\n\nرزرو نوبت جدید\n\nآذر ۱۴۰۵\n\n۱. خدمت\n\n۲. زمان\n\n۳. تأیید\n\nروز\n\nشنبه\n\n۱۲\n\nیکشنبه\n\n۱۳\n\nدوشنبه\n\n۱۴\n\nسه‌شنبه\n\n۱۵\n\nچهارشنبه\n\n۱۶\n\nساعت‌های آزاد\n\n۰۹:۰۰\n۰۹:۳۰\n۱۰:۰۰\n۱۰:۳۰\n۱۱:۰۰\n۱۱:۳۰\n۱۲:۰۰\n۱۲:۳۰\nپیش‌نمایش فرم رزرو: انتخاب خدمت، روز و ساعت آزاد، و دریافت کد پیگیری.\nتوقف پیش‌نمایش\n\nامکانات\n\nهر چیزی که یک کسب‌وکار نوبت‌محور لازم دارد\n\nاز صفحه‌ی رزرو عمومی تا داشبورد مدیریتی؛ همه چیز از همان ابتدا فارسی، راست‌به‌چپ و جلالی.\n\nچندکسب‌وکاری\nهر کسب‌وکار دنیای مستقل خودش را دارد: خدمات، پرسنل، ساعات کاری و صفحه‌ی اختصاصی رزرو با آدرس اختصاصی.\nرزرو لحظه‌ای\nاسلات‌های آزاد بر اساس شیفت واقعی پرسنل به‌صورت زنده محاسبه می‌شوند؛ دو نفر هرگز ر",
+ "attempts": 2,
+ "usage": {
+  "input": 65996,
+  "output": 2594,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15793
+ }
+}

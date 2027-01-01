@@ -1,0 +1,72 @@
+schema_version: 1
+id: samuelivx--paycore
+name: PayCore
+description: Payroll app where managers run pay and benefits, and employees log hours and view paystubs.
+category: hr-recruiting
+keywords: [payroll, salary, paycheck, payslip, timesheet, hr]
+stack: [typescript, nextjs, react, supabase, postgresql]
+app_type: web
+features:
+  - text: Runs payroll with weekly overtime, flat tax rates and benefit deductions
+    evidence: [lib/supabase/payroll-actions.ts, lib/supabase/payroll.tsx]
+  - text: Manager views an employee table and adds employees
+    evidence: [app/manager/employee-table/page.tsx]
+  - text: Manager maintains company and optional benefits
+    evidence: [components/manager/optional-benefits/OptionalBenefits.tsx]
+  - text: Employees enroll in optional benefits
+    evidence: [app/employee/benefits/page.tsx]
+  - text: Employees submit daily hours
+    evidence: [lib/supabase/time-entries.ts]
+  - text: Paystub history with PDF download
+    evidence: [app/employee/paystubs/page.tsx]
+  - text: Name search with fields limited by role
+    evidence: [app/internal-search/actions.ts]
+not_included: [Sign-up or creating employee logins, Screen to approve time entries, Bank payments or direct deposit, Tax filing or tax tables]
+good_for: A demo or starting point for small-team payroll
+not_for: Real payroll that must meet tax law
+data_model: [employees, profiles, departments, benefits, employee_benefits, time_entries, payroll_runs, payroll_records]
+auth: [email-password]
+external_services: [Supabase]
+backing_services: []
+ui_languages: [en]
+size: {files: 166, loc: 18813, tokens: 275133}
+requires: [node 26]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: npm run test:run
+port: 3000
+open: /
+env_required: [NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY]
+config_files: []
+structure:
+  - {path: app/manager, role: Manager pages}
+  - {path: app/employee, role: Employee pages}
+  - {path: app/internal-search, role: Employee name search}
+  - {path: components, role: 'Cards, dialogs, navbars and UI parts'}
+  - {path: lib/supabase, role: Database queries and payroll run logic}
+  - {path: lib/interfaces/database.types.ts, role: Types of the database tables}
+  - {path: supabase/migrations, role: Access policies and tax rate audit table}
+  - {path: utils/supabase, role: Browser and server database clients}
+customize:
+  - {what: Company details printed on paystubs, where: app/employee/paystubs/utils.ts}
+  - {what: Login page text and demo accounts, where: app/page.tsx}
+  - {what: 'Overtime, tax and net pay calculation', where: lib/supabase/payroll.tsx}
+  - {what: Pay periods per year, where: lib/payroll-constants.ts}
+  - {what: Benefit eligibility rules, where: lib/benefits/eligibility.ts}
+  - {what: Colors and theme, where: app/globals.css}
+  - {what: Logo, where: public/logo.png}
+known_issues: [The SQL in supabase/migrations does not create the employees table, Employee dashboard starts with hard-coded timesheets, Paystubs list an estimated Medicare that net pay ignores, 'Paystub year-to-date values are estimates, not sums', Login page shows demo passwords]
+source: https://github.com/SamuelIVX/paycore
+commit: aaa8185b8488f3b3d0e4d0f0b10eccf95a43813f
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5ef6bd3375fd4ed199f18b11e1d1b2216ea1888cdb2bbf52cdf8297febc58d19"}
+copyright: Copyright (c) 2026 Samuel Hernandez Balderas
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

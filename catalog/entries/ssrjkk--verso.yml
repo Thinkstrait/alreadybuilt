@@ -1,0 +1,78 @@
+schema_version: 1
+id: ssrjkk--verso
+name: Verso
+description: Headless CMS and block page builder for editorial teams.
+category: blog-cms
+keywords: [cms, blog, website, articles, page builder, magazine, editorial]
+stack: [typescript, nextjs, prisma, sqlite, trpc]
+app_type: web
+features:
+  - text: Collections with custom fields
+    evidence: [src/lib/collection-schema.ts]
+  - text: Drag-and-drop block page builder
+    evidence: [src/components/blocks/BlockEditor.tsx]
+  - text: Kanban board and revision rollback
+    evidence: [src/server/routers/entry.ts]
+  - text: Scheduled publishing
+    evidence: [src/lib/publish-due.ts]
+  - text: Public pages for entries
+    evidence: ['src/app/p/[collection]/[slug]/page.tsx']
+  - text: Media uploads
+    evidence: [src/app/api/upload/route.ts]
+  - text: SEO redirects
+    evidence: [src/proxy.ts]
+  - text: REST API with scoped API keys
+    evidence: ['src/app/api/v1/[collection]/route.ts']
+  - text: Signed webhooks with retries
+    evidence: [src/lib/webhook-outbox.ts]
+not_included: [Password reset, Social login, Interface translations, Form management screen]
+good_for: Self-hosted content site for a team with admin, manager and viewer roles
+not_for: Teams needing a non-Russian interface without translating it
+data_model: [Collection, Entry, PageBlock, Revision, MediaAsset, Redirect, ApiKey, Form, User]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [ru]
+size: {files: 267, loc: 33104, tokens: 523503}
+requires: [node 22]
+setup: [cp .env.example .env, npm ci, 'npm run db:migrate', 'npm run db:seed']
+build: null
+run: npm run dev
+test: null
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: prisma/schema.prisma, role: Database models}
+  - {path: src/server/routers, role: tRPC procedures and permission checks}
+  - {path: src/app/(dashboard), role: Admin screens}
+  - {path: src/app/api, role: 'REST API, upload, form intake and cron routes'}
+  - {path: src/app/p, role: Public entry pages}
+  - {path: src/app/c, role: Public collection pages}
+  - {path: src/components/blocks, role: Block editor and renderer}
+  - {path: src/lib, role: 'Auth, validation, publishing and webhooks'}
+  - {path: src/proxy.ts, role: Route protection and redirects}
+customize:
+  - {what: Landing page text, where: src/app/page.tsx}
+  - {what: Colors and global styles, where: src/app/globals.css}
+  - {what: Ready-made collection templates, where: src/lib/collection-templates.ts}
+  - {what: Field validation rules, where: src/lib/collection-schema.ts}
+  - {what: Default content of new blocks, where: src/components/blocks/block-defaults.ts}
+  - {what: How blocks look on pages, where: src/components/blocks/BlockRender.tsx}
+  - {what: Admin menu, where: src/app/(dashboard)/layout.tsx}
+  - {what: 'Database, auth secret and URLs (copy to .env)', where: ".env.example"}
+known_issues: [Form records must be created with Prisma or SQL, Public sign-up is off unless ALLOW_SIGNUP=true]
+source: https://github.com/ssrjkk/verso
+commit: "58cfc2be31d3e4c4592eabb892168851d8cb1cb7"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "571fee5476b1745e37506845b872d3095d7d65eaba635fe489ed74fc65321aa5"}
+copyright: Copyright (c) 2026 Verso contributors
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,79 @@
+schema_version: 1
+id: zapharaos--sapik
+name: Sapik
+description: Splits shared travel expenses among friends in several currencies and shows who pays whom back.
+category: expense-tracking
+keywords: [split bills, group expenses, travel, who owes whom, tricount, holiday]
+stack: [go, angular, typescript, sqlite]
+app_type: web
+features:
+  - text: Trips joined by a participant's secret link, without an account
+    evidence: [backend/internal/handlers/share_handler.go]
+  - text: Expenses in two currencies, converted at the rate of their date
+    evidence: [backend/internal/expense/expense.go]
+  - text: Equal, share, percent or exact splits
+    evidence: [backend/internal/expense/split.go]
+  - text: Balances with suggested reimbursements
+    evidence: [backend/internal/expense/balance.go]
+  - text: Group and personal budgets
+    evidence: [backend/internal/budget/budget.go]
+  - text: Picture and PDF attachments on expenses
+    evidence: [backend/internal/handlers/expense_handler.go]
+  - text: Excel and CSV export
+    evidence: [backend/internal/export/export.go]
+  - text: Trip import from a Tricount share link
+    evidence: [backend/internal/archive/tricount.go]
+  - text: Two-factor sign-in and OpenID Connect SSO
+    evidence: [backend/internal/auth/sso.go, backend/internal/auth/twofactor.go]
+not_included: [Online payments, Email sending, Recurring expenses, Receipt scanning (OCR)]
+good_for: Friend groups self-hosting a Tricount alternative for trips abroad
+not_for: Company expense claims and approvals
+data_model: [Trip, Participant, Expense, Category, Budget, User]
+auth: [email-password, sso, other]
+external_services: []
+backing_services: []
+ui_languages: [en, fr]
+size: {files: 212, loc: 24713, tokens: 349143}
+requires: [go 1.26, node 22]
+setup: [cd backend && go mod download, cd frontend && npm ci]
+build: cd backend && go build -o sapik-backend .
+run: (cd backend && ./sapik-backend) & cd frontend && npm start
+test: cd backend && go test ./...
+port: 4200
+open: /
+env_required: [NG_CLI_ANALYTICS]
+config_files: []
+structure:
+  - {path: backend/main.go, role: API entry point and server commands}
+  - {path: backend/internal/router/router.go, role: API routes and access rules}
+  - {path: backend/internal/handlers, role: HTTP handlers}
+  - {path: backend/internal/expense, role: 'Expense rules, splits and balances'}
+  - {path: backend/internal/trip, role: 'Trips, participants, categories and tags'}
+  - {path: backend/internal/auth, role: 'Accounts, sessions, two-factor and SSO'}
+  - {path: backend/internal/database/migrations, role: SQLite schema}
+  - {path: frontend/src/app/modules, role: 'Pages for sign-in, trips and landing'}
+  - {path: frontend/src/app/core/api, role: API client and models}
+  - {path: deploy, role: Docker Compose stack and deploy script}
+customize:
+  - {what: Interface texts in English and French, where: frontend/src/assets/i18n}
+  - {what: Default categories of a new trip, where: backend/internal/trip/trip.go}
+  - {what: Currency list, where: frontend/src/app/core/config/currencies.config.ts}
+  - {what: Theme colors, where: frontend/src/assets/presets/default.ts}
+  - {what: Landing page, where: frontend/src/app/modules/landing}
+  - {what: 'Rate providers, upload limits and backup schedule', where: backend/config/config.yaml}
+  - {what: Built-in merchant brands, where: backend/internal/brand/builtin.go}
+  - {what: 'Public URL and encryption key, set in a copy named .env', where: deploy/.env.example}
+known_issues: [Default trip categories are in French, 'Rates, brand logos and fonts need internet access', The first admin account is created from a link in the backend log]
+source: https://github.com/Zapharaos/sapik
+commit: "3776d03e7071522405cc8f012a3eeb999a8a8091"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "380fa21b9cd2f84035207178704d9f256651b86fbe91f41a6adbcb1eec2e50da"}
+copyright: Copyright (c) 2026 Matthieu FREITAG
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

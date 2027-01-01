@@ -1,0 +1,108 @@
+{
+ "category": "home-automation",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "goalfeed--goalfeed",
+  "backing_services": [],
+  "size": {
+   "files": 143,
+   "loc": 28185,
+   "tokens": 393453
+  },
+  "requires": [
+   "go 1.26",
+   "node 20"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "make build",
+  "run": "./goalfeed --web",
+  "test": "go test ./models ./targets/homeassistant ./targets/memoryStore ./services/leagues/nhl ./services/leagues/mlb ./services/leagues/iihf ./utils ./config ./clients/...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "config.yaml",
+    "purpose": "Enables the web interface and watches one example team."
+   }
+  ],
+  "source": "https://github.com/goalfeed/goalfeed",
+  "commit": "12e669014994c85b1493fa6e8d92ab4b391df732",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "438c3e01131a29bad07e7a6ee57fbf075153442214103866ccad2fadb93e2b6b"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Craig Midwinter",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-26",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a self-hosted Go service with a web scoreboard that starts without any account; Home Assistant and live league data are only needed for some features.",
+  "category": "home-automation",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "20",
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "config.yaml",
+    "content": "web: true\nwatch:\n  nhl:\n    - WPG\n",
+    "purpose": "Enables the web interface and watches one example team."
+   }
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "make build",
+  "run": "./goalfeed --web",
+  "test": "go test ./models ./targets/homeassistant ./targets/memoryStore ./services/leagues/nhl ./services/leagues/mlb ./services/leagues/iihf ./utils ./config ./clients/...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Goalfeed",
+  "elements": 5
+ },
+ "page_text": "⚽\nGoalfeed\n\nLive Sports Scoreboard\n\nConnected\n0 active games\n🏒Live Scoreboard\n⚙️Manage Teams\n📰Recent Events\n📜Logs\n🏠Home Assistant\nNo games scheduled\nGames will appear here when they start\n\nGoalfeed - Real-time sports monitoring • Built with React & Go",
+ "attempts": 1,
+ "usage": {
+  "input": 28065,
+  "output": 1227,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0684
+ }
+}

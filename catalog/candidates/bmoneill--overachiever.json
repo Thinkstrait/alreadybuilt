@@ -1,0 +1,124 @@
+{
+ "category": "game",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "bmoneill--overachiever",
+  "backing_services": [],
+  "size": {
+   "files": 373,
+   "loc": 37714,
+   "tokens": 570131
+  },
+  "requires": [
+   "python 3.13"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements-dev.txt"
+  ],
+  "build": null,
+  "run": ".venv/bin/flask --app src run --port 8001",
+  "test": ".venv/bin/python -m pytest test",
+  "port": 8001,
+  "open": "/",
+  "env_required": [
+   "SECRET_KEY",
+   "SESSION_COOKIE_SECURE",
+   "TRUSTED_HOSTS",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/bmoneill/overachiever",
+  "commit": "6d668d724a045ea328f6dc70651b78a91c863f09",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f4b4bc093684a0315728c7abb7da7dfbd2a230455c8398a26c9a92331935338f"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Ben O'Neill <ben@oneill.sh>",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Flask achievement-tracking website that starts with SQLite; Steam, Xbox, PSN and email keys are only needed for syncing and registration.",
+  "category": "game",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.13-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-for-local-checks-only-0123456789"
+   },
+   {
+    "name": "SESSION_COOKIE_SECURE",
+    "value": "false"
+   },
+   {
+    "name": "TRUSTED_HOSTS",
+    "value": "localhost,127.0.0.1"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements-dev.txt"
+  ],
+  "build": null,
+  "run": ".venv/bin/flask --app src run --port 8001",
+  "test": ".venv/bin/python -m pytest test",
+  "example": null,
+  "port": 8001,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8001",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8001/",
+  "title": "Overachiever: track achievements across platforms",
+  "elements": 16
+ },
+ "page_text": "Skip to content\nOverachiever\nGames\nLog in\nEvery achievement you've earned, in one place\n\nOverachiever brings your Xbox, Steam and PlayStation progress together, so you can see what's left, find a guide and finish the game.\n\nLog in\nBrowse games\nRecent guides\n\nNo guides have been submitted yet. Be the first!\n\nOverachiever, an open-source achievement tracker\nGames\nTerms\nPrivacy\nGitHub\n\nWe only use cookies that the site needs, or that you ask for: to keep you logged in (for 30 days if you tick “Remember me”) and to close this notice. No tracking or advertising cookies. Privacy Policy\n\nGot it",
+ "attempts": 2,
+ "usage": {
+  "input": 32844,
+  "output": 2455,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09023
+ }
+}

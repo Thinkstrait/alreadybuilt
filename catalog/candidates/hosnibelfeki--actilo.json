@@ -1,0 +1,96 @@
+{
+ "category": "developer-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "hosnibelfeki--actilo",
+  "backing_services": [],
+  "size": {
+   "files": 184,
+   "loc": 32664,
+   "tokens": 448400
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/actilo ./cmd/actilo",
+  "run": "./bin/actilo serve --driver mock --provider mock",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/HosniBelfeki/actilo",
+  "commit": "03b1c12833f6f4262c53f85208c65f1e0bb5f215",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f9663861c5829cf1439771ac16acfe7175351c13c623393f360cf0e1d40b8022"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Hosni Belfeki",
+  "stars": 19,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete desktop agent with a web dashboard that runs offline using its built-in mock driver and mock model provider.",
+  "category": "developer-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/actilo ./cmd/actilo",
+  "run": "./bin/actilo serve --driver mock --provider mock",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Actilo",
+  "elements": 21
+ },
+ "page_text": "Actilo\nIdle\nRun\nStop\nmock\nmock-sandbox\nDrive\nBackground\nGuide\nDry run\nFast\nBalanced\nDeliberate\nTry\nPoint, no click\nBar chart, legend below\nSteer: legend right\nInstant: scroll down\nSend email (asks first)\nEsc Esc\nNow\nWindow\nActilo Studio — Chart & Workspace\nScreen\n1280 × 720\nModel\ngpt-5.4\nReadiness\nUsing the offline demo model. It follows a script and does not understand your screen.\nDecision lane: offline heuristic (no network).\nDesktop driver mock-sandbox is ready.\nThe HUD listens on 127.0.0.1:8080.\nRoutines\nNo routines yet. Save one with: actilo routine save <name> <trace.jsonl>\nOn screen passwords hidden\n1\nButton\nBar Chart\nline\n2\nButton\nLegend Right\nbottom\n3\nButton\nLegend Below\nbottom\n4\nToggleButton\nDark Mode\nfalse\n5\nTextField\nMail Draft\nHi team, meeting moved to 3pm.\n6\nButton\nSend\n7\nPasswordField\nSMTP Password\n[REDACTED]\nSteps",
+ "attempts": 1,
+ "usage": {
+  "input": 25883,
+  "output": 795,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05972
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "category": "inventory",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "dealnu--stockvera",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 159,
+   "loc": 37387,
+   "tokens": 569220
+  },
+  "requires": [
+   "go 1.24",
+   "node 22",
+   "apt postgresql-client"
+  ],
+  "setup": [
+   "npx --yes pnpm@10.0.0 install --frozen-lockfile",
+   "psql \"$DB_ADMIN_URL\" -f infra/docker/init-db.sql",
+   "go run github.com/pressly/goose/v3/cmd/goose@v3.24.2 -dir apps/api/migrations postgres \"$DB_ADMIN_URL\" up",
+   "cd apps/api && go mod download"
+  ],
+  "build": "(cd apps/api && go build -o server ./cmd/server) && npm run build --prefix apps/backoffice",
+  "run": "apps/api/server & npm start --prefix apps/backoffice",
+  "test": "cd apps/api && go test -p 1 ./...",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "APP_ENV",
+   "APP_PORT",
+   "DB_ADMIN_URL",
+   "DB_APP_URL",
+   "TEST_DB_ADMIN_URL",
+   "TEST_DB_APP_URL",
+   "REDIS_URL",
+   "JWT_SECRET",
+   "HMAC_PEPPER",
+   "NEXT_TELEMETRY_DISABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/DeAlNu/stockvera",
+  "commit": "ae0d35ba991e09d7555c30ad4cebb913dca2f70e",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4c957c45a0b997e0bf7b5a404b4a0c7ba3b95fcbb8559aed4cbf9a7684e0b2ed"
+   }
+  ],
+  "copyright": "Copyright 2026 DeAlNu",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 9,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/github.com/jackc/pgx/v5 GHSA-9jj7-4m8r-rfcm, Go/github.com/jackc/pgx/v5 GHSA-xgrm-4fwx-7qm8, Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete warehouse and point-of-sale system (Go API and Next.js web apps) that needs only PostgreSQL and Redis, with payment accounts optional.",
+  "category": "inventory",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.24-bookworm",
+  "packages": [
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "APP_ENV",
+    "value": "development"
+   },
+   {
+    "name": "APP_PORT",
+    "value": "8080"
+   },
+   {
+    "name": "DB_ADMIN_URL",
+    "value": "postgres://app:app@localhost:5432/app?sslmode=disable"
+   },
+   {
+    "name": "DB_APP_URL",
+    "value": "postgres://stockvera_app:stockvera_app_dev_pw@localhost:5432/app?sslmode=disable"
+   },
+   {
+    "name": "TEST_DB_ADMIN_URL",
+    "value": "postgres://app:app@localhost:5432/app?sslmode=disable"
+   },
+   {
+    "name": "TEST_DB_APP_URL",
+    "value": "postgres://stockvera_app:stockvera_app_dev_pw@localhost:5432/app?sslmode=disable"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://localhost:6379/0"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-only-jwt-secret-test-only-jwt-secret-test-only-jwt-secret-test"
+   },
+   {
+    "name": "HMAC_PEPPER",
+    "value": "test-only-hmac-pepper"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@10.0.0 install --frozen-lockfile",
+   "psql \"$DB_ADMIN_URL\" -f infra/docker/init-db.sql",
+   "go run github.com/pressly/goose/v3/cmd/goose@v3.24.2 -dir apps/api/migrations postgres \"$DB_ADMIN_URL\" up",
+   "cd apps/api && go mod download"
+  ],
+  "build": "(cd apps/api && go build -o server ./cmd/server) && npm run build --prefix apps/backoffice",
+  "run": "apps/api/server & npm start --prefix apps/backoffice",
+  "test": "cd apps/api && go test -p 1 ./...",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Stockvera: Multi-Tenant WMS & Offline-First POS",
+  "elements": 34
+ },
+ "page_text": "Stockvera\nWMS & POS Engineering Portfolio\nArchitecture\nDual Portals\nTech Stack\nLive Demo\nEN | ID\nExplore Live Demo\nEvery unit from warehouse to checkout, accounted for on one synced ledger.\n\nStockvera is an engineering portfolio system unifying Warehouse Management (WMS), real-time operational analytics, and an Offline-First POS cashier on Go 1.24, PostgreSQL 17 Row-Level Security, and Spatial Glass UI.\n\nLaunch 3-Store Demo\nOpen POS Terminal\nSystem Docs\n7 Demo Locations\n40 Multi-UoM SKUs\nBilingual EN + ID\nPure Portfolio Build\n3-Store Flow\nLedger & WAC\nPOS Offline Sync\nDC Jabodetabek (WH-01)\nCentral hub, supplier POs, GRN landed cost, and FEFO batches.\nGerai Sudirman\nDisplay Shelf + Backroom\nGerai Kemang\nDisplay Shelf + Backroom\nGerai Bintaro\nDisplay Shelf + Backroom\nTransfer Status: IN_TRANSIT\nZero double-counting while shipments move.\nTwo role-focused portals backed by one shared core\n\nWarehouse staff, analysts, and cashiers each get a dedicated interface tuned for their workflow whil",
+ "attempts": 3,
+ "usage": {
+  "input": 68664,
+  "output": 8158,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.21891
+ }
+}

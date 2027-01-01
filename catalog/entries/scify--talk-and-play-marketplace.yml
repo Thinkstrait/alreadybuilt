@@ -1,0 +1,72 @@
+schema_version: 1
+id: scify--talk-and-play-marketplace
+name: Talk & Play Marketplace
+description: Families and specialists share communication and game cards for the Talk & Play desktop app.
+category: file-sharing
+keywords: [aac, speech therapy, picture cards, disability, caregivers]
+stack: [php, laravel, mysql, vuejs]
+app_type: web
+features:
+  - text: Communication cards with picture and MP3
+    evidence: [app/Http/Controllers/Resource/CommunicationResourceController.php]
+  - text: Packs for three card game types
+    evidence: [app/Http/Controllers/Resource/GameResourceController.php]
+  - text: Admin approval, pack cloning, user reports
+    evidence: [app/Http/Controllers/Resource/ResourceController.php]
+  - text: ZIP download and ratings of packs
+    evidence: [app/BusinessLogicLayer/Resource/ResourcesPackageManager.php, app/Http/Controllers/Resource/ResourcePackageRatingController.php]
+  - text: Pack list with name search
+    evidence: [resources/js/vue-components/resources/ResourcesPackagesWithFilters.vue]
+  - text: Announcements for the desktop app
+    evidence: [app/Http/Controllers/DesktopAppAnnouncementController.php]
+  - text: Admin user management
+    evidence: [app/Http/Controllers/UserController.php]
+not_included: [Online payments, Social or SSO login, Email verification, In-browser games]
+good_for: Moderated assistive card libraries
+not_for: Selling or general file sharing
+data_model: [Resource, ResourcesPackage, ResourcesPackageRating, Reports, User, DesktopAppAnnouncement]
+auth: [email-password]
+external_services: []
+backing_services: [mysql, smtp]
+ui_languages: [en, de, el]
+size: {files: 280, loc: 16043, tokens: 264360}
+requires: [php 8.4, composer, php extensions in composer.json, node 24]
+setup: [cp .env.example .env, composer install, 'php artisan key:generate', 'php artisan storage:link', php artisan migrate --seed --force, npm ci]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /
+env_required: [APP_URL, DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD, MAIL_HOST, MAIL_PORT]
+config_files: []
+structure:
+  - {path: routes/web.php, role: Web pages and actions}
+  - {path: routes/api.php, role: JSON endpoints for pack lists and the desktop app}
+  - {path: app/Http/Controllers, role: Request handlers}
+  - {path: app/BusinessLogicLayer, role: 'Pack, file and user logic'}
+  - {path: app/Repository, role: Database queries}
+  - {path: resources/views, role: Blade pages}
+  - {path: resources/js, role: Vue components and page scripts}
+  - {path: database, role: Migrations and seeders}
+customize:
+  - {what: English interface texts, where: lang/en/messages.php}
+  - {what: Landing page, where: resources/views/home.blade.php}
+  - {what: Colors and style variables, where: resources/sass/_variables.scss}
+  - {what: Top menu and logo, where: resources/views/common/navbar.blade.php}
+  - {what: 'Seeded admin password, set in a copy of .env.example', where: ".env.example"}
+  - {what: Seeded admin account, where: database/seeders/UsersTableSeeder.php}
+  - {what: SHAPES login URLs sent to the desktop app, where: app/Http/Controllers/DesktopAppController.php}
+known_issues: ['The commands were tested with mysql and smtp at 127.0.0.1, mysql with users app and root, password app. Use your own values.', 'Card creation catches an unimported Exception, so errors go unhandled']
+source: https://github.com/scify/Talk-And-Play-Marketplace
+commit: "3f8e3d345d3ac0be44ad4ac1a826e1c199a3cf80"
+main_language: php
+license: Apache-2.0
+license_files:
+  - {path: LICENCE.md, sha256: "475540ba1b8a865276557ee7c013fc578b65ebab8a13c4c7a26cfb454578cfbc"}
+copyright: null
+stars: 2
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

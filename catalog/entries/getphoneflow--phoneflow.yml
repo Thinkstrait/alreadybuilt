@@ -1,0 +1,73 @@
+schema_version: 1
+id: getphoneflow--phoneflow
+name: Phoneflow
+description: Platform for building AI voice agents that make and answer phone calls.
+category: chatbot-rag
+keywords: [voice agent, ai phone calls, call center, phone bot, ivr, cold calling, receptionist]
+stack: [typescript, react, hono, postgresql, livekit]
+app_type: web
+features:
+  - text: Visual node editor for call flows, with published versions
+    evidence: [apps/app/src/stores/agent.ts, apps/api/src/routes/agents.ts]
+  - text: Inbound and outbound calls on imported SIP numbers
+    evidence: [apps/voice-agent/src/main.ts]
+  - text: Scheduled batch calls
+    evidence: [apps/api/src/routes/batch-calls.ts]
+  - text: Knowledge base, webhook and transfer steps in flows
+    evidence: [apps/voice-agent/src/flow/agent.ts]
+  - text: Analytics dashboards
+    evidence: [apps/api/src/routes/analytics.ts]
+  - text: REST API and MCP server
+    evidence: [apps/api/src/routes/mcp.ts]
+not_included: [Voicemail detection, SMS or WhatsApp messaging, CRM integrations such as HubSpot or Salesforce, Buying phone numbers]
+good_for: Self-hosted AI phone agents for support or sales
+not_for: 'Simple setups: needs LiveKit, Redis and S3 storage'
+data_model: [agents, agent_versions, calls, batch_calls, phone_numbers, contacts]
+auth: [email-password, oauth, api-key, sso]
+external_services: [Speech and LLM APIs, SIP provider, SMTP email]
+backing_services: [postgresql, redis]
+ui_languages: [en, es]
+size: {files: 653, loc: 106855, tokens: 1125841}
+requires: [node 26]
+setup: [npm install -g --prefix ~/.local pnpm@12, ~/.local/bin/pnpm install --frozen-lockfile, ~/.local/bin/pnpm --filter @workspace/db migrate]
+build: null
+run: ~/.local/bin/pnpm --parallel --filter api --filter app dev
+test: ~/.local/bin/pnpm test
+port: 5173
+open: /
+env_required: [ONNXRUNTIME_NODE_INSTALL, ONNXRUNTIME_NODE_INSTALL_CUDA]
+config_files:
+  - {path: packages/db/.env, purpose: Database connection for the migrations}
+  - {path: apps/api/.env, purpose: API settings with local test values}
+  - {path: apps/app/.env, purpose: Web app settings}
+structure:
+  - {path: apps/app/src, role: React web app}
+  - {path: apps/api/src, role: 'Hono API, sign-in, public v1 API, MCP'}
+  - {path: apps/voice-agent/src, role: LiveKit agent that runs the calls}
+  - {path: apps/worker/src, role: Queue jobs such as batch calls and emails}
+  - {path: packages/db/src/schema, role: Drizzle database tables}
+  - {path: packages/shared/src, role: 'Shared schemas, model catalog and roles'}
+  - {path: packages/i18n/locales, role: English and Spanish texts}
+  - {path: docker-compose.yaml, role: Self-hosted deployment}
+customize:
+  - {what: Model catalog, where: packages/shared/src/constants/models.ts}
+  - {what: Interface texts, where: packages/i18n/locales/app}
+  - {what: Colors and theme, where: packages/ui/src/styles/globals.css}
+  - {what: Roles and permissions, where: packages/shared/src/auth/roles.ts}
+  - {what: Base instructions of voice agents, where: apps/voice-agent/src/flow/prompts.ts}
+  - {what: Email templates, where: packages/email/src/templates}
+  - {what: 'URLs and API keys, set in a .env copy', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', Sign-up needs working SMTP to send a verification code, SSO and billing are on only with IS_CLOUD=true, One package has a critical vulnerability]
+source: https://github.com/getphoneflow/phoneflow
+commit: "8a4bfaeed4f5cc128529cf3a469254d49c49395c"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "1a50e2fc0367d3739b0cde422df323bced029bb454d4f7d3ea6788066f1cb84f"}
+copyright: Copyright 2026 Phoneflow
+stars: 101
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

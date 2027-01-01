@@ -1,0 +1,76 @@
+schema_version: 1
+id: watsina--find-missa
+name: Find Missa
+description: Lets visitors find Catholic Mass, confession and adoration times, and lets editors manage church schedules.
+category: calendar
+keywords: [mass times, church, catholic, parish, confession, adoration]
+stack: [php, laravel, vuejs, vuetify, sqlite]
+app_type: web
+features:
+  - text: Visitor search of times by date, time, district and church
+    evidence: [app/Calendar/DaySchedule.php, ui/pages/app-users/Index.vue]
+  - text: Special days cancel, move or add times
+    evidence: [app/Models/SpecialDay.php]
+  - text: Church pages with timetable and upcoming changes
+    evidence: [app/Calendar/ChurchTimetable.php]
+  - text: Daily Mass readings from an online feed
+    evidence: [app/Services/DailyReadings.php]
+  - text: Back office for dioceses, parishes, churches and schedules
+    evidence: [routes/api.php]
+  - text: Country teams with roles and email invitations
+    evidence: [config/acl.php, app/Http/Controllers/TeamInvitationController.php]
+  - text: Spreadsheet import and church export
+    evidence: [app/Imports/SchedulesImport.php, app/Exports/ChurchesExport.php]
+  - text: Lists churches missing holiday Mass times
+    evidence: [app/Calendar/MissingTimes.php]
+not_included: [Self-registration, Visitor accounts or favourites, Online donations, Visitor notifications, Map or nearest-church search]
+good_for: National directories of Catholic Mass times run by editors
+not_for: Booking appointments or seats
+data_model: [Diocese, Parish, SubParish, Church, Priest, Schedule, SpecialDay, Holiday, PublicHoliday, Team, User, Role]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 504, loc: 28048, tokens: 416646}
+requires: [php 8.4, composer, 'php extensions gd, intl, pcntl, zip', node 24]
+setup: [composer install, npm install, cp .env.example .env, 'php artisan key:generate', touch database/database.sqlite, php artisan migrate --seed]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: routes/api.php, role: 'API routes, public and back office'}
+  - {path: app/Calendar, role: 'Day schedules, church timetables and holiday logic'}
+  - {path: app/Models, role: Data models}
+  - {path: app/Http/Controllers, role: API and page controllers}
+  - {path: app/Services, role: Daily readings and country data export and import}
+  - {path: ui/pages, role: Vue pages for visitors and back office}
+  - {path: ui/routes, role: Frontend routes}
+  - {path: database/migrations, role: Database schema}
+  - {path: database/seeders, role: 'Starting data: feasts, churches and times'}
+customize:
+  - {what: Logo, where: ui/components/ApplicationMark.vue}
+  - {what: Theme colours, where: ui/utils/colors.js}
+  - {what: Page titles and link previews, where: app/View/PageMeta.php}
+  - {what: FAQ texts, where: ui/pages/app-users/faqs.js}
+  - {what: Public holiday calendar for each country, where: config/services.php}
+  - {what: Permissions and their categories, where: config/acl.php}
+  - {what: Shared feasts, where: database/seeders/HolidaySeeder.php}
+  - {what: Source and language of daily readings, where: app/Services/DailyReadings.php}
+known_issues: [Local seeding adds admin@example.com with password "password", Readings and public holiday lookup need internet, Seed data and some texts are specific to Uganda]
+source: https://github.com/watsina/find-missa
+commit: "250cc1d4657933581523c69b5beaa7c1d52d69ae"
+main_language: php
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: null
+stars: 1
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

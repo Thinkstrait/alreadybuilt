@@ -1,0 +1,77 @@
+schema_version: 1
+id: goalfeed--goalfeed
+name: Goalfeed
+description: Sends Home Assistant an event when a followed sports team scores, and shows a web scoreboard.
+category: home-automation
+keywords: [goal horn, goal light, scores, hockey, baseball, smart home]
+stack: [go, gin, react, typescript]
+app_type: web
+features:
+  - text: Polls tracked games each second for score changes
+    evidence: [main.go]
+  - text: Sends goal and period-start events to Home Assistant
+    evidence: [targets/homeassistant/homeassistant.go]
+  - text: NHL goal event with scorer and assists
+    evidence: [main.go]
+  - text: Per-team Home Assistant sensors
+    evidence: [targets/homeassistant/states.go]
+  - text: Optional output delay to match TV
+    evidence: [targets/homeassistant/delay.go]
+  - text: Live web scoreboard
+    evidence: [web/frontend/src/components/Scoreboard.tsx]
+  - text: Checkboxes to select monitored teams per league, saved to the server
+    evidence: [web/frontend/src/components/TeamManager.tsx, web/frontend/src/App.tsx]
+  - text: Event and log views
+    evidence: [web/frontend/src/components/EventFeed.tsx, targets/applog/applog.go]
+  - text: REST API and WebSocket feed
+    evidence: [web/api/server.go]
+not_included: [User login, Database, Phone push or email alerts, MQTT or webhook outputs, Soccer or basketball]
+good_for: Home Assistant users who want goal lights or horns for their teams
+not_for: Public internet hosting or multi-user sites
+data_model: [Game, Event, Team, AppLogEntry]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 143, loc: 28185, tokens: 393453}
+requires: [go 1.26, node 20]
+setup: [go mod download]
+build: make build
+run: "./goalfeed --web"
+test: go test ./models ./targets/homeassistant ./targets/memoryStore ./services/leagues/nhl ./services/leagues/mlb ./services/leagues/iihf ./utils ./config ./clients/...
+port: 8080
+open: /
+env_required: []
+config_files:
+  - {path: config.yaml, purpose: Enables the web interface and watches one example team.}
+structure:
+  - {path: main.go, role: 'Startup, command flags, polling timers and event firing'}
+  - {path: services/leagues, role: Game and score logic per league}
+  - {path: clients/leagues, role: HTTP clients for the league APIs}
+  - {path: targets/homeassistant, role: Events and sensors sent to Home Assistant}
+  - {path: targets/memoryStore, role: In-memory store of games}
+  - {path: web/api/server.go, role: Web server and API}
+  - {path: web/frontend/src, role: React web interface}
+  - {path: models, role: 'Game, event and team types'}
+customize:
+  - {what: 'Teams and Home Assistant token, in a config.yaml copy', where: config.example.yaml}
+  - {what: Setting defaults and IIHF tournament ids, where: config/config.go}
+  - {what: Poll intervals and NHL goal event payload, where: main.go}
+  - {what: Sensor names and attributes, where: targets/homeassistant/states.go}
+  - {what: Team lists and logo links, where: web/api/server.go}
+  - {what: 'On-page header, tabs and footer', where: web/frontend/src/App.tsx}
+  - {what: Game card look, where: web/frontend/src/components/GameCard.tsx}
+known_issues: [The web UI has no login screen, README contradicts itself on whether CFL and NFL are supported, Dockerfile has an old Go version and no web UI, Needs internet access to league APIs]
+source: https://github.com/goalfeed/goalfeed
+commit: "12e669014994c85b1493fa6e8d92ab4b391df732"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "438c3e01131a29bad07e7a6ee57fbf075153442214103866ccad2fadb93e2b6b"}
+copyright: Copyright (c) 2026 Craig Midwinter
+stars: 2
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

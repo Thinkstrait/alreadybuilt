@@ -1,0 +1,176 @@
+{
+ "category": "appointment-queue",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "roberps--petcare-clinica-veterinaria",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 664,
+   "loc": 53529,
+   "tokens": 978379
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npm run db:migrate",
+   "npm run content:load -- --file content/petcare.yaml"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "FORM_SECRET",
+   "CONSENT_VERSION",
+   "NEWSLETTER_HASH_KEY",
+   "EMAIL_PROVIDER",
+   "EMAIL_FROM",
+   "FAKE_EMAIL_URL",
+   "PAYMENT_PROVIDER",
+   "SITE_URL",
+   "CLINIC_INBOX_EMAIL",
+   "CLINIC_PHONE_E164",
+   "CLINIC_PHONE_DISPLAY",
+   "LEGAL_OWNER_NAME",
+   "LEGAL_CONTACT_EMAIL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/RoberPs/petcare-clinica-veterinaria",
+  "commit": "1f7a378ccce15b8a1358d9c36eefe9c3e136a128",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "951c7dd0727870343a9134b64a898bf3a85bb2ffb275bf6a7248fe330daac57a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 RoberPs",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete veterinary clinic web application that runs with PostgreSQL and has fake email and payment providers, so no external accounts are needed.",
+  "category": "appointment-queue",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "FORM_SECRET",
+    "value": "test-test-test-test-test-test-test-test"
+   },
+   {
+    "name": "CONSENT_VERSION",
+    "value": "1"
+   },
+   {
+    "name": "NEWSLETTER_HASH_KEY",
+    "value": "dGVzdHRlc3R0ZXN0dGVzdHRlc3R0ZXN0dGVzdHRlc3Q="
+   },
+   {
+    "name": "EMAIL_PROVIDER",
+    "value": "fake"
+   },
+   {
+    "name": "EMAIL_FROM",
+    "value": "PetCare <no-responder@example.com>"
+   },
+   {
+    "name": "FAKE_EMAIL_URL",
+    "value": "http://localhost:8025"
+   },
+   {
+    "name": "PAYMENT_PROVIDER",
+    "value": "fake"
+   },
+   {
+    "name": "SITE_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "CLINIC_INBOX_EMAIL",
+    "value": "buzon-clinica@example.test"
+   },
+   {
+    "name": "CLINIC_PHONE_E164",
+    "value": "+34600000000"
+   },
+   {
+    "name": "CLINIC_PHONE_DISPLAY",
+    "value": "600 00 00 00"
+   },
+   {
+    "name": "LEGAL_OWNER_NAME",
+    "value": "Responsable de prueba"
+   },
+   {
+    "name": "LEGAL_CONTACT_EMAIL",
+    "value": "derechos@example.test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npm run db:migrate",
+   "npm run content:load -- --file content/petcare.yaml"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "PetCare · Clínica veterinaria",
+  "elements": 43
+ },
+ "page_text": "Saltar al contenido\n\nWeb de demostración: PetCare es una clínica ficticia\n\nMENÚ\nMI CUENTA\nPIDE CITA\nCONTACTO\n0\nVeterinaria de barrio con tiempo para escucharte\n\nConsultas sin prisas, medicina preventiva y un equipo que explica cada paso. Cuidamos de perros, gatos y pequeños mamíferos en un espacio pensado para que estén tranquilos.\n\nPide cita online\nContacto\nConoce la clínica\nAccesos rápidos\nNuestros productos\n→\nTratamientos y servicios\n→\nConsejos de salud\n→\nPetCare en cifras\n+3.200 visitas al año\n\nConsultas, revisiones y vacunas en una clínica de tamaño humano.\n\n4 personas en el equipo\n\nVeterinarios y auxiliares que conocen a cada paciente por su nombre.\n\n9 años en el barrio\n\nAcompañando a las familias desde el primer día de su mascota.\n\nRecibe nuestros consejos por correo\n\nConsejos de salud y novedades de la clínica en tu correo, como mucho una vez al mes.\n\nNo rellenes este campo\nCorreo electrónico\nSuscribirme\nHe leído y acepto la política del boletín.\nPetCare\n\n600 00 00 00\n\nCalle de",
+ "attempts": 1,
+ "usage": {
+  "input": 24058,
+  "output": 1940,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06752
+ }
+}

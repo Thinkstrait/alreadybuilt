@@ -1,0 +1,69 @@
+schema_version: 1
+id: salimtagemouati--documind
+name: DocuMind
+description: Answers questions about uploaded documents and cites the page, for teams.
+category: chatbot-rag
+keywords: [document q&a, chat with pdf, citations, contracts, manuals, knowledge base, offline ai]
+stack: [python, fastapi, react, c#, postgresql]
+app_type: web
+features:
+  - text: Upload and index PDF, DOCX, TXT and Markdown files
+    evidence: [backend/app/api/routes/documents.py]
+  - text: Question one or more documents, with cited sources
+    evidence: [backend/app/api/routes/query.py]
+  - text: Private mode answers with LM Studio or Ollama
+    evidence: [backend/app/services/providers/__init__.py]
+  - text: 'Private mode: organizations, groups, file sharing'
+    evidence: [business-api/src/DocuMind.BusinessApi/Endpoints/DocumentPermissionEndpoints.cs]
+  - text: 'Private mode: audit log with CSV export'
+    evidence: [business-api/src/DocuMind.BusinessApi/Endpoints/AuditEndpoints.cs]
+  - text: Demo mode quotes excerpts without an AI model
+    evidence: [backend/app/services/excerpt_answers.py]
+not_included: [Password reset or email verification, Single sign-on or two-factor login, OCR for scanned PDFs, Online payments, Translated interface]
+good_for: Teams asking about confidential files using a local model
+not_for: Scanned documents or hardened multi-user production
+data_model: [User, Document, DocumentChunk, QueryHistory, Organization, Group, DocumentPermission, AuditEvent]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 294, loc: 34091, tokens: 725448}
+requires: [python 3.11, node 22]
+setup: [python3 scripts/setup_local.py, python3 -m venv backend/.venv, backend/.venv/bin/pip install -r backend/requirements.txt, npm --prefix frontend ci]
+build: npm --prefix frontend run build
+run: backend/.venv/bin/python scripts/portfolio_demo.py
+test: null
+port: 8774
+open: /demo
+env_required: [PIP_USER, VITE_API_URL]
+config_files: []
+structure:
+  - {path: backend/app/main.py, role: FastAPI entry point}
+  - {path: backend/app/api/routes, role: 'Auth, document, question and analytics routes'}
+  - {path: backend/app/services, role: 'Ingestion, search and answer logic'}
+  - {path: backend/app/models/models.py, role: Database tables}
+  - {path: business-api/src/DocuMind.BusinessApi, role: ".NET gateway: organizations, permissions, audit"}
+  - {path: frontend/src/pages, role: React pages}
+  - {path: backend/migrations, role: PostgreSQL migrations}
+  - {path: deploy/compose.private.yml, role: Private mode Docker stack}
+customize:
+  - {what: Brand shown in the interface, where: frontend/src/components/Brand.tsx}
+  - {what: Landing page text, where: frontend/src/pages/LandingPage.tsx}
+  - {what: Global styles and colors, where: frontend/src/index.css}
+  - {what: 'Default limits, file types and models', where: backend/app/core/config.py}
+  - {what: Demo sample documents, where: backend/app/services/demo_service.py}
+  - {what: 'Local model settings, set in a private.env copy', where: deploy/private.env.example}
+known_issues: [Registration is open to anyone who can reach the server, Default limits are 3 documents and 20 questions a day per account, A cited quote does not prove the answer is right]
+source: https://github.com/salimtagemouati/documind
+commit: "2af637416fd44e705b8d8d3cf7c5cd480e4d7a45"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c08a68946eee716ac008f76e3cc9f66da61d7d5dabcebbe1bb887d43eda5f23a}
+copyright: Copyright (c) 2026 DocuMind contributors
+stars: 1
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

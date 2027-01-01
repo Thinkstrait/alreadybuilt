@@ -1,0 +1,110 @@
+{
+ "category": "expense-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "zapharaos--sapik",
+  "backing_services": [],
+  "size": {
+   "files": 212,
+   "loc": 24713,
+   "tokens": 349143
+  },
+  "requires": [
+   "go 1.26",
+   "node 22"
+  ],
+  "setup": [
+   "cd backend && go mod download",
+   "cd frontend && npm ci"
+  ],
+  "build": "cd backend && go build -o sapik-backend .",
+  "run": "(cd backend && ./sapik-backend) & cd frontend && npm start",
+  "test": "cd backend && go test ./...",
+  "port": 4200,
+  "open": "/",
+  "env_required": [
+   "NG_CLI_ANALYTICS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Zapharaos/sapik",
+  "commit": "3776d03e7071522405cc8f012a3eeb999a8a8091",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "380fa21b9cd2f84035207178704d9f256651b86fbe91f41a6adbcb1eec2e50da"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Matthieu FREITAG",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted travel expense web app with a Go API using SQLite and an Angular frontend, needing no external accounts.",
+  "category": "expense-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "NG_CLI_ANALYTICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd backend && go mod download",
+   "cd frontend && npm ci"
+  ],
+  "build": "cd backend && go build -o sapik-backend .",
+  "run": "(cd backend && ./sapik-backend) & cd frontend && npm start",
+  "test": "cd backend && go test ./...",
+  "example": null,
+  "port": 4200,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:4200",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:4200/",
+  "title": "Sapik - les comptes de voyage qui piquent (un peu)",
+  "elements": 19
+ },
+ "page_text": "Sapik\nGitHub\nSign in\nTravel money, minus the sting.\n\nPay in the local currency. Sapik converts it, splits it and says who pays whom back. Free, open source and hosted by you.\n\nHost Sapik\nSign in\nPaid in yen, counted in euros.\n\nType one amount and Sapik converts it at the rate of the expense's date and time. Your bank used another rate? Type both amounts and that one counts.\n\n15 expenses, 3 reimbursements.\n\nEveryone pays for whatever comes up during the trip. At the end, Sapik finds the fewest transfers that make you all even.\n\nSee the bill coming.\n\nSet a budget for the group and another just for you, in total or per category. The stats show what really cost the most, by day and by person.\n\nAlso in the backpack\nSplits your way\nEqual, by shares, by percentage or by exact amounts.\nReceipts with the expense\nPictures and PDFs, kept where they belong.\nPrivate expenses\nWith an account, what you pay only for yourself is visible only to you.\nImport from Tricount\nPaste the share link and the tri",
+ "attempts": 1,
+ "usage": {
+  "input": 18647,
+  "output": 1262,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04991
+ }
+}

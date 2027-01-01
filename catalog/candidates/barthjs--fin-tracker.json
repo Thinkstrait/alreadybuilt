@@ -1,0 +1,160 @@
+{
+ "category": "personal-finance",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "barthjs--fin-tracker",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 453,
+   "loc": 27397,
+   "tokens": 393615
+  },
+  "requires": [
+   "php 8.5",
+   "composer",
+   "php extensions intl, pdo_pgsql, zip",
+   "node 26"
+  ],
+  "setup": [
+   "composer install",
+   "cp .env.development .env",
+   "php artisan key:generate",
+   "npm ci",
+   "npm run build",
+   "composer publish:assets",
+   "php artisan migrate --seed --force",
+   "php artisan storage:link"
+  ],
+  "build": null,
+  "run": "php artisan serve --host=0.0.0.0 --port=8080 --no-reload",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "DB_CONNECTION",
+   "DB_HOST",
+   "DB_PORT",
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "APP_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/barthjs/fin-tracker",
+  "commit": "76701979976c30f54ad65f6ef610d6c24164fc0c",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "685afc252ea637298b1ee40f936a6d67d31b85459211f206ea59d0e559c24f27"
+   }
+  ],
+  "copyright": "Copyright (c) 2025-2026 Jonas Barth",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted household finance web app that needs only PostgreSQL, with SSO and mail being optional.",
+  "category": "personal-finance",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.5-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "intl",
+   "pdo_pgsql",
+   "zip"
+  ],
+  "node": "26",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DB_CONNECTION",
+    "value": "pgsql"
+   },
+   {
+    "name": "DB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "APP_URL",
+    "value": "http://localhost:8080"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "composer install",
+   "cp .env.development .env",
+   "php artisan key:generate",
+   "npm ci",
+   "npm run build",
+   "composer publish:assets",
+   "php artisan migrate --seed --force",
+   "php artisan storage:link"
+  ],
+  "build": null,
+  "run": "php artisan serve --host=0.0.0.0 --port=8080 --no-reload",
+  "test": "vendor/bin/pest",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login",
+  "title": "Login - Fin-Tracker",
+  "elements": 14
+ },
+ "page_text": "EN\nSign in\n\nor \nsign up for an account\n\nUsername or email*\nPassword*\nRemember me\nSign in",
+ "attempts": 1,
+ "usage": {
+  "input": 24661,
+  "output": 1811,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06743
+ }
+}

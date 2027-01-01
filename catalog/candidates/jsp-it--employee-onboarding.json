@@ -1,0 +1,111 @@
+{
+ "category": "hr-recruiting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "jsp-it--employee-onboarding",
+  "backing_services": [],
+  "size": {
+   "files": 248,
+   "loc": 21539,
+   "tokens": 422279
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions intl",
+   "node 24"
+  ],
+  "setup": [
+   "composer install",
+   "npm ci",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "touch database/database.sqlite",
+   "php artisan migrate --seed --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "vendor/bin/phpunit",
+  "port": 8000,
+  "open": "/login",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/JSP-IT/employee-onboarding",
+  "commit": "1521a137d12ff7d63fa500659083a2f549e6de04",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c7688ddbc432d4d0e5715a4c88261b26b16c5e354ab31347ced1baafc0eb0de4"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 JSP-IT",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted Laravel web application for employee onboarding that runs with SQLite and needs no external services.",
+  "category": "hr-recruiting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "intl"
+  ],
+  "node": "24",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "composer install",
+   "npm ci",
+   "cp .env.example .env",
+   "php artisan key:generate",
+   "touch database/database.sqlite",
+   "php artisan migrate --seed --force"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000",
+  "test": "vendor/bin/phpunit",
+  "example": null,
+  "port": 8000,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login",
+  "title": "Kirjaudu sisään · Perehdytys",
+  "elements": 6
+ },
+ "page_text": "Perehdytys\nFI\nEN\nKirjaudu sisään\n\nKirjaudu sisään nähdäksesi perehdytystehtäväsi ja -suunnitelmat.\n\nSähköposti *\nSalasana *\nKirjaudu sisään\n\nUnohtuiko salasana? Ylläpitäjä voi asettaa sinulle uuden.",
+ "attempts": 1,
+ "usage": {
+  "input": 24959,
+  "output": 1003,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05995
+ }
+}

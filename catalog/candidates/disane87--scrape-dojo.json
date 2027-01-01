@@ -1,0 +1,146 @@
+{
+ "category": "developer-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "disane87--scrape-dojo",
+  "backing_services": [],
+  "size": {
+   "files": 474,
+   "loc": 58308,
+   "tokens": 749247
+  },
+  "requires": [
+   "node 24",
+   "apt chromium"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "pnpm install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "pnpm nx run-many -t serve -p api ui",
+  "test": null,
+  "port": 4200,
+  "open": "/",
+  "env_required": [
+   "SCRAPE_DOJO_ENCRYPTION_KEY",
+   "NODE_USE_ENV_PROXY",
+   "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+   "PUPPETEER_SKIP_DOWNLOAD",
+   "PUPPETEER_EXECUTABLE_PATH",
+   "NX_DAEMON",
+   "NG_CLI_ANALYTICS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Disane87/scrape-dojo",
+  "commit": "b1b35f25b5f172ab6b94a9978feee61743ac9324",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c70a1fa8f75cee1f220b0159cedd8fb37fdeab581ef4bc037d6369e94c84d8f7"
+   }
+  ],
+  "copyright": "Copyright (c) 2024-present Marco Franke",
+  "stars": 23,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from api.iconify.design, api.simplesvg.com, api.unisvg.com",
+  "The tests did not pass in the check without internet",
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a self-hosted web scraping platform with an API and UI that runs locally with SQLite and needs no external account.",
+  "category": "developer-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [
+   "chromium"
+  ],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "SCRAPE_DOJO_ENCRYPTION_KEY",
+    "value": "0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   },
+   {
+    "name": "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+    "value": "0"
+   },
+   {
+    "name": "PUPPETEER_SKIP_DOWNLOAD",
+    "value": "true"
+   },
+   {
+    "name": "PUPPETEER_EXECUTABLE_PATH",
+    "value": "/usr/bin/chromium"
+   },
+   {
+    "name": "NX_DAEMON",
+    "value": "false"
+   },
+   {
+    "name": "NG_CLI_ANALYTICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "pnpm install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "pnpm nx run-many -t serve -p api ui",
+  "test": "pnpm test:api",
+  "example": null,
+  "port": 4200,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:4200",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "api.iconify.design",
+   "api.simplesvg.com",
+   "api.unisvg.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:4200/setup",
+  "title": "Scrape Dojo",
+  "elements": 8
+ },
+ "page_text": "Initial setup\n\nCreate the first administrator account\n\nEmail\nDisplay name\nPassword\n\nAt least 8 characters\n\nConfirm password\nCreate admin account\nThis account will have full administrator privileges.",
+ "attempts": 2,
+ "usage": {
+  "input": 67012,
+  "output": 5141,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.18543
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "category": "project-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "izu12ki--tact",
+  "backing_services": [],
+  "size": {
+   "files": 480,
+   "loc": 68656,
+   "tokens": 916187
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npx -y pnpm@11 install --frozen-lockfile",
+   "cp apps/web/.dev.vars.example apps/web/.dev.vars",
+   "npx -y pnpm@11 --filter web db:migrate:local"
+  ],
+  "build": null,
+  "run": "npx --offline pnpm@11 dev",
+  "test": "npx --offline pnpm@11 test:unit",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "BETTER_AUTH_SECRET",
+   "CF_SEND_TELEMETRY",
+   "WRANGLER_SEND_METRICS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/izu12ki/tact",
+  "commit": "892ea25c434217f61ea819cc98c1bf289b6ce892",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "784b98cb34653343c3e89da62610808ee6faa52a43dc6ce04126a5cb89dd900a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 izu12ki",
+  "stars": 1,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Runs scripts during installation: apps/web/package.json: prepare: svelte-kit sync || echo ''"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted project management web app that runs on a locally emulated Cloudflare D1 without a Cloudflare account.",
+  "category": "project-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "BETTER_AUTH_SECRET",
+    "value": "test-secret-test-secret-test-secret-1234"
+   },
+   {
+    "name": "CF_SEND_TELEMETRY",
+    "value": "false"
+   },
+   {
+    "name": "WRANGLER_SEND_METRICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx -y pnpm@11 install --frozen-lockfile",
+   "cp apps/web/.dev.vars.example apps/web/.dev.vars",
+   "npx -y pnpm@11 --filter web db:migrate:local"
+  ],
+  "build": null,
+  "run": "npx --offline pnpm@11 dev",
+  "test": "npx --offline pnpm@11 test:unit",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/setup",
+  "title": "Tact",
+  "elements": 9
+ },
+ "page_text": "Tact\nInitial setup\n\nCreate the first admin account.\n\nName\nEmail address\nPassword\n\nAt least 10 characters\n\nComplete setup",
+ "attempts": 3,
+ "usage": {
+  "input": 78806,
+  "output": 7575,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.23337
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "category": "project-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "florianmousseau--pokeragile",
+  "backing_services": [],
+  "size": {
+   "files": 306,
+   "loc": 37487,
+   "tokens": 654376
+  },
+  "requires": [
+   "go 1.27",
+   "node 22"
+  ],
+  "setup": [
+   "cd backend && go mod download && go build ./...",
+   "cd frontend && npm ci && cp .env.example .env"
+  ],
+  "build": null,
+  "run": "bash dev.sh",
+  "test": "cd backend && go test ./... && cd ../frontend && npm test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/florianmousseau/pokeragile",
+  "commit": "732106b41fc316d3bff31c2d2be64a8272a77e18",
+  "main_language": "svelte",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "e6560763fafeb6072834d7a6f7b678630b6ad776dd8906c5dcff9e4fe85d80b7"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Florian Mousseau",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete planning poker web app (Go room server and SvelteKit frontend) that runs locally with no database or account.",
+  "category": "project-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cd backend && go mod download && go build ./...",
+   "cd frontend && npm ci && cp .env.example .env"
+  ],
+  "build": null,
+  "run": "bash dev.sh",
+  "test": "cd backend && go test ./... && cd ../frontend && npm test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/",
+  "title": "Free planning poker online for scrum teams | PokerAgile",
+  "elements": 26
+ },
+ "page_text": "Skip to main content\nPokerAgile\nPlanning poker\nonline\n\nEstimate tasks as a team. Everyone picks a card in secret, then all cards are shown at once. Send the link: nobody needs an account.\n\nCards (comma-separated)\nFibonacci\nT-shirt\n2ⁿ\n\n1\n2\n3\n5\n8\n13\n21\n?\n\nDress the room in the team's colours\nCreate a session\nEN\nFR\nES\nDE\nPT\n\nCards in hand, no room | Guides | Source code | MIT License | About | Legal notice | Privacy",
+ "attempts": 1,
+ "usage": {
+  "input": 27126,
+  "output": 1279,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06704
+ }
+}

@@ -1,0 +1,73 @@
+schema_version: 1
+id: pulibrary--allsearch_api
+name: Allsearch API
+description: API that searches a university library's catalog, articles, staff and other sources and returns JSON.
+category: library-catalog
+keywords: [library search, federated search, discovery, archives, academic]
+stack: [ruby, rack, postgresql, solr]
+app_type: api
+features:
+  - text: Solr search of catalog, journals, digital items, finding aids, maps
+    evidence: [app/models/solr_client.rb]
+  - text: Article, FAQ and guide search via outside APIs
+    evidence: [app/models/article.rb, app/models/libguides.rb]
+  - text: Art museum and library website search
+    evidence: [app/models/art_museum.rb, app/models/library_website.rb]
+  - text: Curated best-bet result
+    evidence: [app/models/best_bet.rb]
+  - text: Imports staff, database and best-bet CSV files
+    evidence: [app/services/csv_loading_service.rb]
+  - text: Banner endpoint, set by command line
+    evidence: [app/controllers/banner_controller.rb, lib/tasks/banner.rake]
+not_included: [Search web interface, Admin screens, User sign-in, Result pagination]
+good_for: A library building one search box over several sources
+not_for: Sites needing a ready user interface
+data_model: [best_bet_records, library_database_records, library_staff_records, banners, oauth_tokens]
+auth: [none]
+external_services: [Summon, LibAnswers, LibGuides]
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 222, loc: 8711, tokens: 131758}
+requires: [ruby 4.0, apt libpq-dev postgresql-client]
+setup: [bundle config set --local path vendor/bundle, bundle install, ruby tmp/prepare_db.rb]
+build: null
+run: bundle exec puma -p 3000
+test: null
+port: 3000
+open: /search/database?query=jstor
+env_required: [BUNDLE_VERSION, PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE]
+config_files:
+  - {path: tmp/prepare_db.rb, purpose: 'Creates the local PostgreSQL role and database that config/database.yml expects, then loads db/structure.sql.'}
+structure:
+  - {path: app/router.rb, role: URL routes to controllers}
+  - {path: app/controllers, role: 'Search, banner, health and API docs handlers'}
+  - {path: app/models, role: One search class per source and result formatting}
+  - {path: app/services, role: CSV imports and OAuth token requests}
+  - {path: app/relations, role: PostgreSQL search queries}
+  - {path: app/repositories, role: Database reads and writes}
+  - {path: middleware, role: 'Host check, errors, logging, security headers'}
+  - {path: config/allsearch.yml, role: Upstream servers and credentials per environment}
+  - {path: db/rom_migrate, role: Database migrations}
+  - {path: lib/tasks, role: 'Rake tasks for imports, banner, Solr and servers'}
+  - {path: sample-data, role: Sample Solr documents for local development}
+customize:
+  - {what: 'Solr hosts, collections and API keys', where: config/allsearch.yml}
+  - {what: Which search sources are exposed, where: app/router.rb}
+  - {what: Allowed host names, where: middleware/host_header_middleware.rb}
+  - {what: Websites allowed to call the API (CORS), where: config.ru}
+  - {what: Best bets spreadsheet address, where: app/services/best_bet_loading_service.rb}
+  - {what: Import schedule, where: config/schedule.rb}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Princeton URLs are hard-coded, Default API credentials are placeholders, 'Database, staff and best-bet searches are empty until imported', Unlisted host names get 403]
+source: https://github.com/pulibrary/allsearch_api
+commit: "94c4519ba8265a789b203a1b5b01b78c29d8650f"
+main_language: ruby
+license: BSD-3-Clause
+license_files:
+  - {path: LICENSE, sha256: "66a6bff03b09db6e5a5d448f21b5585530458eb7cc76b1967a886f2a25217e5e"}
+copyright: Copyright (c) 2026, The Trustees of Princeton University
+stars: 3
+last_upstream_commit: "2026-12-16"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

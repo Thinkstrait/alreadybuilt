@@ -1,0 +1,128 @@
+{
+ "category": "library-catalog",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "remi-leconte--dramatoons-api",
+  "backing_services": [
+   "mariadb",
+   "redis",
+   "smtp"
+  ],
+  "size": {
+   "files": 168,
+   "loc": 15196,
+   "tokens": 303415
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json"
+  ],
+  "setup": [
+   "composer install --no-interaction",
+   "php bin/console lexik:jwt:generate-keypair --skip-if-exists",
+   "php bin/console doctrine:migrations:migrate --no-interaction",
+   "php bin/console app:test-data"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t public",
+  "test": null,
+  "port": 8000,
+  "open": "/docs",
+  "env_required": [
+   "DATABASE_URL",
+   "REDIS_URL",
+   "MAILER_DSN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/remi-leconte/dramatoons-api",
+  "commit": "5b662de192738e62233452b25a877dfa95c70ae2",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a99339cf16bc6b801980a259d77fb64140fbdf1b2fd242ed7b92456d7d6b70b9"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Dramatoons.ovh",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete REST API for tracking webtoon reading, and it needs only MariaDB, Redis and a mail server, which are available as services.",
+  "category": "library-catalog",
+  "app_type": "api",
+  "verify": "api",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "intl",
+   "pcntl",
+   "pdo_mysql",
+   "zip",
+   "apcu",
+   "redis"
+  ],
+  "node": null,
+  "services": [
+   "mariadb",
+   "redis",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "mysql://app:app@127.0.0.1:3306/app?serverVersion=11.4.0-MariaDB&charset=utf8mb4"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://127.0.0.1:6379"
+   },
+   {
+    "name": "MAILER_DSN",
+    "value": "smtp://127.0.0.1:1025"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "composer install --no-interaction",
+   "php bin/console lexik:jwt:generate-keypair --skip-if-exists",
+   "php bin/console doctrine:migrations:migrate --no-interaction",
+   "php bin/console app:test-data"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t public",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/docs",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/ld+json"
+ },
+ "page_text": "{\"@context\":[{\"@context\":{\"hydra\":\"http:\\/\\/www.w3.org\\/ns\\/hydra\\/core#\",\"rdf\":\"http:\\/\\/www.w3.org\\/1999\\/02\\/22-rdf-syntax-ns#\",\"rdfs\":\"http:\\/\\/www.w3.org\\/2000\\/01\\/rdf-schema#\",\"xsd\":\"http:\\/\\/www.w3.org\\/2001\\/XMLSchema#\",\"owl\":\"http:\\/\\/www.w3.org\\/2002\\/07\\/owl#\",\"vs\":\"http:\\/\\/www.w3.org\\/2003\\/06\\/sw-vocab-status\\/ns#\",\"dc\":\"http:\\/\\/purl.org\\/dc\\/terms\\/\",\"cc\":\"http:\\/\\/creativecommons.org\\/ns#\",\"schema\":\"http:\\/\\/schema.org\\/\",\"apiDocumentation\":\"hydra:apiDocumentation\",\"ApiDocumentation\":\"hydra:ApiDocumentation\",\"title\":\"hydra:title\",\"description\":\"hydra:description\",\"entrypoint\":{\"@id\":\"hydra:entrypoint\",\"@type\":\"@id\"},\"supportedClass\":{\"@id\":\"hydra:supportedClass\",\"@type\":\"@vocab\"},\"Class\":\"hydra:Class\",\"supportedProperty\":{\"@id\":\"hydra:supportedProperty\",\"@type\":\"@id\"},\"SupportedProperty\":\"hydra:SupportedProperty\",\"property\":{\"@id\":\"hydra:property\",\"@type\":\"@vocab\"},\"required\":\"hydra:required\",\"readable\":\"hydra:readable\",\"writable\":\"hydra:writable\",\"writeable\":\"hydra:w",
+ "attempts": 1,
+ "usage": {
+  "input": 52376,
+  "output": 1935,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1241
+ }
+}

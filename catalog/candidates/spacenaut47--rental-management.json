@@ -1,0 +1,120 @@
+{
+ "category": "real-estate",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "spacenaut47--rental-management",
+  "backing_services": [],
+  "size": {
+   "files": 562,
+   "loc": 63064,
+   "tokens": 961477
+  },
+  "requires": [
+   "dotnet sdk 11.0",
+   "node 26"
+  ],
+  "setup": [
+   "dotnet restore backend/rental-management.slnx",
+   "cd frontend && pnpm install --frozen-lockfile"
+  ],
+  "build": "dotnet build backend/rental-management.slnx",
+  "run": "cd frontend && pnpm run dev",
+  "test": "dotnet test --solution backend/rental-management.slnx",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "ASPNETCORE_ENVIRONMENT",
+   "NODE_USE_ENV_PROXY",
+   "COREPACK_ENABLE_DOWNLOAD_PROMPT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Spacenaut47/Rental-Management",
+  "commit": "d4664fd91ba59eedeff37b5d821ef7321f75ff79",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "619746e2b02be2d71c4d77f47f34d34bde0097f4b466f1a8a0e5afbb77f6ff5a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Spacenaut47",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /api/auth/refresh 502"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete rental management web app (ASP.NET Core API and React frontend) that uses embedded SQLite and needs no external accounts.",
+  "category": "real-estate",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:11.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": "26",
+  "services": [],
+  "env": [
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   },
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   },
+   {
+    "name": "COREPACK_ENABLE_DOWNLOAD_PROMPT",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore backend/rental-management.slnx",
+   "cd frontend && pnpm install --frozen-lockfile"
+  ],
+  "build": "dotnet build backend/rental-management.slnx",
+  "run": "cd frontend && pnpm run dev",
+  "test": "dotnet test --solution backend/rental-management.slnx",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/auth/refresh 502"
+  ],
+  "url": "http://localhost:5173/login",
+  "title": "Rental Management",
+  "elements": 22
+ },
+ "page_text": "RentalManager\n12:03\n:58\nPM\nFri, Jan 1\nIST\nOverview\nLogin\nAccept invitation\nPORTFOLIO OPERATIONS\n\nQuiet precision for every property.\n\nLeases, rent collection, maintenance, and tenant access unified in one disciplined workspace.\n\nRBAC ACCESS\nAUDIT TRAIL\nREAL-TIME LEDGER\nLogin\n\nSign in to manage your rental portfolio.\n\nUsername or Email\nPassword\nForgot password?\nSign In\n\nHave an invitation? Accept invitation\n\nNew to RentalManager? Explore platform overview",
+ "attempts": 2,
+ "usage": {
+  "input": 61464,
+  "output": 3782,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.16075
+ }
+}

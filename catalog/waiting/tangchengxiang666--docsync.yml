@@ -1,0 +1,78 @@
+schema_version: 1
+id: tangchengxiang666--docsync
+name: DocSync
+description: Command-line tool that shows developers where backend API code and API docs differ.
+category: developer-tool
+keywords: [api docs, swagger, documentation sync, breaking changes, api contract, code check]
+stack: [go]
+app_type: cli
+features:
+  - text: Check code against an OpenAPI file or URL; rate drift breaking, warning or zombie
+    evidence: [cmd/docsync/main.go, internal/diff/engine.go]
+  - text: Parse Spring Boot, Gin, FastAPI, Flask, Django, ASP.NET Core, NestJS, Express code
+    evidence: [internal/parser/registry.go]
+  - text: Generate a patch for drifted endpoints and merge it into a local spec
+    evidence: [internal/patch/generator.go, internal/patch/apply.go]
+  - text: Sync patches to Apifox, Postman, YApi or ApiPost
+    evidence: [cmd/docsync/sync_patch.go]
+  - text: Export OpenAPI 3.0 from source without existing docs
+    evidence: [cmd/docsync/export.go]
+  - text: Compare API contracts between two Git revisions or folders
+    evidence: [cmd/docsync/diff.go]
+  - text: API changelog with webhook posts to Feishu, DingTalk or WeCom
+    evidence: [cmd/docsync/main.go]
+  - text: Terminal UI to browse drift and sync patches
+    evidence: [internal/tui/model.go]
+  - text: MCP server for AI coding assistants
+    evidence: [internal/mcp/server.go]
+not_included: [Web interface, GraphQL or gRPC support, Testing against a running API, Laravel or Rails parsers, SARIF or JUnit reports]
+good_for: Teams that want CI to catch breaking API changes without starting the server
+not_for: Checking real responses of a running API
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, zh]
+size: {files: 228, loc: 40936, tokens: 469193}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o docsync ./cmd/docsync
+run: "./docsync --help"
+test: go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/docsync, role: CLI commands and flags}
+  - {path: internal/parser, role: Static source parsers for each framework}
+  - {path: internal/diff, role: Drift detection and filter rules}
+  - {path: internal/patch, role: OpenAPI patch generation and merge}
+  - {path: internal/adapter, role: Loaders and sync clients for documentation sources}
+  - {path: internal/runner, role: 'Connects parsing, document loading, diff and patch'}
+  - {path: internal/mcp, role: MCP server and tools}
+  - {path: internal/tui, role: Interactive terminal UI}
+  - {path: action/action.yml, role: GitHub Action that runs the check}
+  - {path: eval, role: Parser accuracy test suites}
+customize:
+  - {what: Framework auto-detection and parser selection, where: internal/parser/registry.go}
+  - {what: Drift comparison and severity rules, where: internal/diff/engine.go}
+  - {what: Translated Chinese and English messages, where: internal/i18n/i18n.go}
+  - {what: 'Root command name, check and patch flags', where: cmd/docsync/main.go}
+  - {what: Keys and validation of .docsyncrc.yaml, where: internal/config/config.go}
+  - {what: 'Text, Markdown and JSON report layout', where: internal/reporter}
+  - {what: Release download source used by the Unix installer, where: install.sh}
+known_issues: [Static scan misses runtime response wrappers and custom serializers, patch --apply refuses Swagger 2.0 files]
+source: https://github.com/tangchengxiang666/DocSync
+commit: "9b1b33df426ecf4122a12e3115cbf92f2c5cf3dd"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "45ca9e9d58c1544a6191c225b303d155bd2cf0e8a26056904cbb2087e1022c4f"}
+copyright: Copyright (c) 2026 tangchengxiang
+stars: 5
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

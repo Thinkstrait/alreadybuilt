@@ -1,0 +1,75 @@
+schema_version: 1
+id: roberps--petcare-clinica-veterinaria
+name: PetCare
+description: Vet clinic website with appointment booking, pet owner accounts, a shop and an admin panel.
+category: scheduling
+keywords: [vet, veterinary, pet clinic, appointments, pet shop]
+stack: [typescript, nextjs, react, postgresql]
+app_type: web
+features:
+  - text: Online booking by vet with free slots, no overlaps
+    evidence: [src/domain/availability.ts]
+  - text: Client accounts with pet records
+    evidence: [src/db/queries/pets.ts]
+  - text: Shop checkout, paid by test-mode or simulated card, or at the clinic
+    evidence: [src/app/finalizar-compra/actions.ts, src/lib/env.ts]
+  - text: Admin agenda with blocked times
+    evidence: [src/db/queries/admin-agenda.ts]
+  - text: Admin management of products and orders
+    evidence: [src/db/queries/admin-products.ts, src/db/queries/admin-orders.ts]
+  - text: Health articles and newsletter signup
+    evidence: [src/app/consejos/page.tsx, src/app/boletin/actions.ts]
+  - text: Account data export and deletion
+    evidence: [src/domain/account-export.ts, src/lib/account/delete-account.ts]
+not_included: [Pet medical records, SMS or WhatsApp reminders, Invoices, Multiple clinic branches]
+good_for: A Spanish-language vet clinic wanting booking and a shop
+not_for: Multi-branch chains or non-Spanish sites
+data_model: [customers, pets, appointments, bookingServices, teamMembers, products, orders]
+auth: [email-password]
+external_services: [Brevo]
+backing_services: [postgresql]
+ui_languages: [es]
+size: {files: 664, loc: 53529, tokens: 978379}
+requires: [node 22]
+setup: [npm ci, 'npm run db:migrate', 'npm run content:load -- --file content/petcare.yaml']
+build: null
+run: npm run dev
+test: npm test
+port: 3000
+open: /
+env_required: [DATABASE_URL, FORM_SECRET, CONSENT_VERSION, NEWSLETTER_HASH_KEY, EMAIL_PROVIDER, EMAIL_FROM, FAKE_EMAIL_URL, PAYMENT_PROVIDER, SITE_URL, CLINIC_INBOX_EMAIL, CLINIC_PHONE_E164, CLINIC_PHONE_DISPLAY, LEGAL_OWNER_NAME, LEGAL_CONTACT_EMAIL]
+config_files: []
+structure:
+  - {path: src/app, role: 'Pages, server actions and API routes'}
+  - {path: src/components, role: 'Interface components, including admin ones'}
+  - {path: src/domain, role: 'Booking, pricing and order rules'}
+  - {path: src/db, role: 'Schema, queries and data retention'}
+  - {path: src/lib, role: 'Booking, cart, checkout, order, newsletter, admin, account and security logic'}
+  - {path: src/email, role: 'Outbox, providers and email templates'}
+  - {path: content/petcare.yaml, role: Clinic content loaded into the database}
+  - {path: design, role: 'CSS tokens, styles and HTML mockups'}
+  - {path: drizzle, role: SQL migrations}
+  - {path: scripts, role: 'Migration, content load, admin and jobs'}
+customize:
+  - {what: 'Clinic name, texts, services and booking rules', where: content/petcare.yaml}
+  - {what: 'Phone, inbox and legal owner, set in a copy', where: ".env.example"}
+  - {what: Colors and design tokens, where: design/tokens.css}
+  - {what: Main menu items, where: src/components/nav-items.ts}
+  - {what: Home page layout and fixed texts, where: src/app/page.tsx}
+  - {what: Time zone, where: src/domain/time.ts}
+  - {what: Order statuses and transitions, where: src/domain/order-status.ts}
+  - {what: Database tables, where: src/db/schema.ts}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', UI text is Spanish in code; time zone is Europe/Madrid, 'Only Stripe test keys are accepted: no real charges', Admin role is granted by a command-line script, Reminders and order expiry need scheduled scripts]
+source: https://github.com/RoberPs/petcare-clinica-veterinaria
+commit: "1f7a378ccce15b8a1358d9c36eefe9c3e136a128"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "951c7dd0727870343a9134b64a898bf3a85bb2ffb275bf6a7248fe330daac57a"}
+copyright: Copyright (c) 2026 RoberPs
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,70 @@
+schema_version: 1
+id: zooniverse--aggregation-for-caesar
+name: Aggregation for Caesar
+description: Combines Zooniverse volunteer classifications into consensus results.
+category: developer-tool
+keywords: [citizen science, crowdsourcing, consensus, labeling, transcription, zooniverse]
+stack: [python, flask, celery, numpy]
+app_type: api
+features:
+  - text: HTTP routes that extract data from a classification
+    evidence: [panoptes_aggregation/routes.py]
+  - text: Reducers for votes, surveys, points and shapes
+    evidence: [panoptes_aggregation/reducers/__init__.py]
+  - text: Consensus of transcribed text lines
+    evidence: [panoptes_aggregation/reducers/optics_line_text_reducer.py]
+  - text: CLI to build configs, extract and reduce CSV exports
+    evidence: [panoptes_aggregation/scripts/aggregation_parser.py]
+  - text: Queued batch run for a workflow's questions and surveys, uploaded to Azure
+    evidence: [panoptes_aggregation/batch_aggregation.py]
+  - text: Adds Zooniverse user details to a payload and can forward it
+    evidence: [panoptes_aggregation/panoptes/userify.py]
+not_included: [Web user interface, Results database, API download of batch results, Sign-in on extractor and reducer routes]
+good_for: Research teams merging crowdsourced labels, offline or through Caesar
+not_for: Collecting answers from volunteers
+data_model: []
+auth: [other]
+external_services: [Zooniverse Panoptes (batch and userify), Azure Blob Storage (batch runs only)]
+backing_services: [redis]
+ui_languages: [en]
+size: {files: 208, loc: 34496, tokens: 475360}
+requires: [python 3.13, apt libgeos-dev]
+setup: ['pip install -e ".[online,test]"']
+build: null
+run: python -m flask --app "panoptes_aggregation.routes:make_application()" run --port 4000
+test: TRAVIS=true python -m pytest
+port: 4000
+open: POST /extractors/question_extractor
+env_required: [CELERY_BROKER_URL, CELERY_RESULT_BACKEND]
+config_files: []
+structure:
+  - {path: panoptes_aggregation/routes.py, role: Flask app and HTTP routes}
+  - {path: panoptes_aggregation/extractors, role: Extraction functions per task type}
+  - {path: panoptes_aggregation/reducers, role: Consensus and clustering functions}
+  - {path: panoptes_aggregation/running_reducers, role: Reducers that take a stored state with new extracts}
+  - {path: panoptes_aggregation/scripts, role: Command line tool and GUI}
+  - {path: panoptes_aggregation/batch_aggregation.py, role: Celery batch job}
+  - {path: panoptes_aggregation/tests, role: Tests}
+  - {path: kubernetes, role: Deployment templates}
+customize:
+  - {what: Task type to extractor and default reducer, where: panoptes_aggregation/workflow_config.py}
+  - {what: Register a new extractor, where: panoptes_aggregation/extractors/__init__.py}
+  - {what: Register a new reducer, where: panoptes_aggregation/reducers/__init__.py}
+  - {what: Allowed CORS origins and HTTP routes, where: panoptes_aggregation/routes.py}
+  - {what: 'Batch reducers, Panoptes calls and storage', where: panoptes_aggregation/batch_aggregation.py}
+  - {what: 'Forwarding targets, copied to endpoints.yml', where: endpoints.yml.template}
+  - {what: Public keys that verify batch request tokens, where: data}
+known_issues: [The commands were tested with redis at 127.0.0.1. Use your own values., /panoptes/userify needs no sign-in but uses the server's Zooniverse credentials and forwarding tokens, CSV unflattening runs eval on cell values containing brackets, Batch runs need AGGREGATION_APP_ENV set to production or staging to pick the token key]
+source: https://github.com/zooniverse/aggregation-for-caesar
+commit: "98fec9d1d94dd7e49a3e397580a4ad784ee6c645"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: fc85c29b067e96700adc99ba87ce934fbc28714cbb328ecba9f390e6db96ea17}
+copyright: Copyright 2017 Citizen Science Alliance
+stars: 12
+last_upstream_commit: "2026-09-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

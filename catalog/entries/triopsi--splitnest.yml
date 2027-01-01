@@ -1,0 +1,78 @@
+schema_version: 1
+id: triopsi--splitnest
+name: SplitNest
+description: Splits household costs between members and creates monthly statements for shared homes.
+category: expense-tracking
+keywords: [shared expenses, bill splitting, household, budget, flatmates, couples]
+stack: [php, laravel, filament, sqlite]
+app_type: web
+features:
+  - text: Equal, percentage, income or personal splits
+    evidence: [app/Services/SettlementCalculator.php]
+  - text: Recurring costs and price changes
+    evidence: [app/Models/Expense.php]
+  - text: Budget pools and reimbursements
+    evidence: [app/Services/BudgetFunding.php]
+  - text: Month closing and reopening
+    evidence: [app/Services/CloseMonth.php, app/Services/ReopenMonth.php]
+  - text: PDF statements sent by e-mail
+    evidence: [app/Listeners/SendClosingSummaryEmails.php]
+  - text: Reminders and automatic closing
+    evidence: [app/Services/SendClosingReminders.php, app/Services/CloseDueMonths.php]
+  - text: Year plan
+    evidence: [app/Filament/Pages/YearPlan.php]
+  - text: Cost CSV import and export
+    evidence: [app/Services/ExpenseCsvImport.php, app/Services/ExpenseCsvExport.php]
+  - text: ZIP backup and restore
+    evidence: [app/Services/HouseholdBackup.php]
+not_included: [Marking transfers as paid, Bank connection, Currencies other than EUR, Separate households per installation]
+good_for: Couples or flatmates self-hosting one household budget
+not_for: Trip groups, or members who need their own limited login
+data_model: [Participant, Income, Expense, Budget, MonthlyClosing, User]
+auth: [email-password, other]
+external_services: []
+backing_services: []
+ui_languages: [en, de]
+size: {files: 268, loc: 22761, tokens: 453198}
+requires: [php 8.4, composer, php extensions in composer.json, node 22, apt git unzip]
+setup: [cp .env.example .env, composer install --no-interaction --prefer-dist, 'php artisan key:generate', php artisan migrate --force, npm ci --no-audit --no-fund]
+build: npx vite build --config vite.offline.config.js
+run: php artisan serve --host=0.0.0.0 --port=8080
+test: php -d memory_limit=512M vendor/bin/phpunit
+port: 8080
+open: /admin
+env_required: []
+config_files:
+  - {path: vite.offline.config.js, purpose: 'Same Vite build as the project''s, without downloading web fonts from fonts.bunny.net.'}
+structure:
+  - {path: app/Services, role: 'Settlement, closing, CSV and backup logic'}
+  - {path: app/Models, role: Data models and validation}
+  - {path: app/Filament/Resources, role: Management screens for records and users}
+  - {path: app/Filament/Pages, role: 'Overview, year plan, savings, settings, backup'}
+  - {path: app/Filament/Widgets, role: Monthly dashboard widgets}
+  - {path: app/Providers/Filament/AdminPanelProvider.php, role: Panel setup and middleware}
+  - {path: database/migrations, role: Database schema}
+  - {path: routes/web.php, role: 'PDF, CSV export and language routes'}
+  - {path: tests/Feature, role: Feature tests}
+customize:
+  - {what: 'Brand color, logo paths and menu groups', where: app/Providers/Filament/AdminPanelProvider.php}
+  - {what: Logo and favicon files, where: public/brand}
+  - {what: 'Interface, e-mail and PDF texts', where: lang}
+  - {what: PDF statement layout, where: resources/views/pdf}
+  - {what: Share calculation and transfer rules, where: app/Services/SettlementCalculator.php}
+  - {what: Cost form and table, where: app/Filament/Resources/Expenses/ExpenseResource.php}
+  - {what: 'Time zone and other settings, set in .env copied from it', where: ".env.example"}
+known_issues: [Only administrator accounts can use the app, E-mail needs SMTP; the default only logs it]
+source: https://github.com/triopsi/SplitNest
+commit: "626cdeddc2f4a2cf4a21ae33c83c9ccdf97593f1"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENCE, sha256: "802cc41c26adb84e07c97517e4ebbf8bc60c6d2b5a7aeb2ba1778fc0d1743524"}
+copyright: Copyright (c) 2024-2026 SplitNest
+stars: 3
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,78 @@
+schema_version: 1
+id: abolfazlrwm--nobat
+name: Nobat
+description: Online appointment booking for clinics, salons and service businesses, with a management panel.
+category: scheduling
+keywords: [booking, appointment, reservation, clinic, salon, barber, doctor, persian]
+stack: [php, laravel, vuejs, typescript]
+app_type: web
+features:
+  - text: Guests book, cancel and reschedule
+    evidence: [routes/web.php]
+  - text: Free slots from staff working hours
+    evidence: [app/Services/Booking/SlotGenerator.php]
+  - text: Weekly repeat bookings
+    evidence: [app/Services/Booking/BookingService.php]
+  - text: ZarinPal payment with slot hold
+    evidence: [app/Services/Payment/PaymentService.php]
+  - text: SMS confirmations and reminders
+    evidence: [app/Services/Sms/SmsManager.php]
+  - text: Calendar, services and staff panel
+    evidence: [routes/web.php]
+  - text: Waitlist and discount codes
+    evidence: [routes/web.php]
+  - text: Reviews, sales reports, xlsx export
+    evidence: [routes/web.php]
+  - text: Token API and webhooks
+    evidence: [routes/api.php, app/Jobs/DeliverWebhook.php]
+not_included: [Business self-signup, Settings screen for payment or booking URL, Holidays or staff days off, Two-way calendar sync]
+good_for: Clinics and salons in Iran that want Persian online booking
+not_for: Class or event seating, or payments outside ZarinPal
+data_model: [Business, Service, Staff, WorkingHour, Appointment, Payment, Invoice, Review, DiscountCode, WaitlistEntry, User]
+auth: [email-password, other, api-key]
+external_services: []
+backing_services: []
+ui_languages: [fa, en, ar]
+size: {files: 551, loc: 35013, tokens: 578989}
+requires: [php 8.4, composer, php extensions in composer.json]
+setup: [composer install, cp .env.example .env, 'php artisan key:generate', touch database/database.sqlite, php artisan migrate --seed --force, 'php artisan storage:link']
+build: null
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: php artisan test
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: routes/web.php, role: Public booking and panel routes}
+  - {path: app/Http/Controllers, role: 'Request handlers for public, panel and API'}
+  - {path: app/Services/Booking, role: 'Slot generation, reservation and waitlist promotion'}
+  - {path: app/Services/Payment, role: Payment gateways and payment flow}
+  - {path: app/Services/Sms, role: SMS drivers}
+  - {path: app/Models, role: Data models}
+  - {path: resources/js/pages, role: Vue pages}
+  - {path: resources/js/components/booking/BookingWizard.vue, role: Booking form}
+  - {path: database/migrations, role: Database schema}
+customize:
+  - {what: 'Booking notice, days ahead and rate limits', where: config/nobat.php}
+  - {what: 'SMS, payment and database settings (copy to .env)', where: ".env.example"}
+  - {what: Interface texts in the Vue pages, where: resources/js/locales}
+  - {what: Server messages and legal page texts, where: lang}
+  - {what: Colours and styles, where: resources/css/app.css}
+  - {what: Logo, where: resources/js/components/AppLogoIcon.vue}
+  - {what: Default hours and fields of a new business, where: app/Console/Commands/CreateBusiness.php}
+  - {what: Register another payment gateway, where: app/Services/Payment/PaymentManager.php}
+known_issues: [Business phone must be an Iranian number, Default log payment driver approves payments without charging, 'Forwarded headers are trusted from any address, so IP rate limits can be bypassed', 'Seeding in local, testing or demo mode adds accounts with password ''password''']
+source: https://github.com/Abolfazlrwm/nobat
+commit: "5797bf728bfbda0f7276b5cfb283cdcd218ff7bf"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "09fe6b5ca189436f7a47277cc11464026ed1f75bceecc2cf5b8d8bf1de42dd42"}
+copyright: Copyright (c) 2026 Abolfazlrwm
+stars: 6
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}
