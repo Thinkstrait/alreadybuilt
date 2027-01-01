@@ -1,0 +1,71 @@
+schema_version: 1
+id: dfe-digital--find-a-lost-trn
+name: Find a lost TRN
+description: Helps teachers find a lost Teacher Reference Number, with helpdesk fallback.
+category: helpdesk
+keywords: [trn, teacher, lost number, record lookup, education]
+stack: [ruby, ruby-on-rails, postgresql, sidekiq]
+app_type: web
+features:
+  - text: Step-by-step identity questions
+    evidence: [app/controllers/concerns/enforce_question_order.rb]
+  - text: Looks up the TRN in an external records API
+    evidence: [app/services/dqt_api.rb]
+  - text: Emails the found TRN
+    evidence: [app/mailers/teacher_mailer.rb]
+  - text: Raises Zendesk tickets for unmatched requests
+    evidence: [app/services/zendesk_service.rb]
+  - text: Signed hand-off from an identity service
+    evidence: [app/controllers/identity_controller.rb]
+  - text: Staff manage identity users and link TRNs
+    evidence: [app/controllers/support_interface/users_controller.rb]
+not_included: [Local teacher records database, Built-in ticket inbox, Teacher accounts]
+good_for: Services that match people to records held in an existing API
+not_for: General helpdesks, or use without a records API and Zendesk
+data_model: [TrnRequest, TrnResponse, Staff, ZendeskDeleteRequest, Feature]
+auth: [email-password, oauth]
+external_services: [Teaching qualifications API, Zendesk, GOV.UK Notify]
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 386, loc: 15812, tokens: 211424}
+requires: [ruby 3.4.12, node 24, apt libpq-dev libyaml-dev]
+setup: [bundle config set --local path vendor/bundle, bundle install, npx --yes yarn@1.22.19 install --frozen-lockfile, 'bin/rails db:prepare', 'bin/rails runner ''FeatureFlag.activate(:service_open)''']
+build: npm run build && npm run build:css
+run: bin/rails server -b 0.0.0.0 -p 3000
+test: null
+port: 3000
+open: /
+env_required: [DATABASE_URL]
+config_files: []
+structure:
+  - {path: config/routes.rb, role: Public question pages and /support routes}
+  - {path: app/controllers, role: Question steps and staff support area}
+  - {path: app/forms, role: Validation for each form}
+  - {path: app/services, role: API clients and feature flags}
+  - {path: app/models, role: Stored records}
+  - {path: app/views, role: Pages and email templates}
+  - {path: app/jobs, role: 'Zendesk, export and alert jobs'}
+  - {path: db/schema.rb, role: Database schema}
+customize:
+  - {what: 'Service name, contact email and other texts', where: config/locales}
+  - {what: Start page wording, where: app/views/pages/start.html.erb}
+  - {what: 'Page layout, banners and footer links', where: app/views/layouts/base.html.erb}
+  - {what: Which questions are asked and in what order, where: app/controllers/concerns/enforce_question_order.rb}
+  - {what: Records API used for matching, where: app/services/dqt_api.rb}
+  - {what: Helpdesk ticket content, where: app/services/zendesk_service.rb}
+  - {what: Emails sent to teachers, where: app/views/teacher_mailer}
+  - {what: 'Local API addresses, keys and support login', where: ".env.development"}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', Public pages ask for a password until the service_open flag is on, 'While no staff user exists, /support accepts a shared login, default test/test', 'The debug gem (development, test) has critical vulnerabilities']
+source: https://github.com/DFE-Digital/find-a-lost-trn
+commit: fc837b15334e4264988ebcb004fd1f8de0d66b69
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENCE, sha256: "713382d515bc09f5bef2e826d48ae995b8507392a0286872b4a581cd85d54a7d"}
+copyright: Copyright © 2022 Crown Copyright (Department for Education)
+stars: 4
+last_upstream_commit: "2026-12-14"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

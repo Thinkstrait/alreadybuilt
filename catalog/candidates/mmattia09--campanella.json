@@ -1,0 +1,123 @@
+{
+ "category": "calendar",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mmattia09--campanella",
+  "backing_services": [],
+  "size": {
+   "files": 111,
+   "loc": 8535,
+   "tokens": 142381
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npx --yes pnpm@12.23.0 install --frozen-lockfile"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "port": 3000,
+  "open": "/login",
+  "env_required": [
+   "GOOGLE_CLIENT_ID",
+   "GOOGLE_CLIENT_SECRET",
+   "AUTH_SECRET",
+   "BASE_URL",
+   "DATABASE_PATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/mmattia09/campanella",
+  "commit": "2e88b28023144844b8a78e7130adea15ec9f0b60",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ad05096e8779039b13209262050568c5acd03f49c0f5968075443fd76cee5daa"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 mmattia09",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted school planner that starts and shows its login page with test credentials; only signing in and the calendar features need a Google account.",
+  "category": "calendar",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "GOOGLE_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "GOOGLE_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "AUTH_SECRET",
+    "value": "test-test-test-test-test-test-test-test"
+   },
+   {
+    "name": "BASE_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "DATABASE_PATH",
+    "value": "./data/campanella.db"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@12.23.0 install --frozen-lockfile"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/login",
+  "title": "Accedi · Campanella",
+  "elements": 2
+ },
+ "page_text": "Campanella\n\nOrario, verifiche e compiti, direttamente sul tuo Google Calendar.\n\nAccedi con Google\n\nCampanella legge l'elenco dei tuoi calendari e modifica solo gli eventi del calendario della scuola che sceglierai.",
+ "attempts": 2,
+ "usage": {
+  "input": 32386,
+  "output": 3648,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10125
+ }
+}

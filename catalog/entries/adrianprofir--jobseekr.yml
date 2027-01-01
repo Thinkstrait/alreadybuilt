@@ -1,0 +1,75 @@
+schema_version: 1
+id: adrianprofir--jobseekr
+name: jobseekr
+description: Tracks a job seeker's applications, the files sent and follow-ups.
+category: crm
+keywords: [job search, application tracker, job hunt, resume, cv, cover letter, interviews]
+stack: [python, django, postgresql]
+app_type: web
+features:
+  - text: Applications with status, contact, salary and a change history
+    evidence: [tracker/models.py]
+  - text: Fills the form from a job posting link, including contact details
+    evidence: [tracker/capture/extract.py, tracker/capture/contact.py]
+  - text: Attaches and reuses CVs, letters and other files
+    evidence: [tracker/file_views.py]
+  - text: Follow-up list with done and snooze; flags quiet applications
+    evidence: [tracker/reminders.py]
+  - text: Weekly summary page and e-mail command
+    evidence: [tracker/management/commands/send_weekly_summary.py]
+  - text: Markdown CVs and letters, tailored per job, exported to Word or PDF
+    evidence: [tracker/authored_export.py]
+  - text: Warns before saving a likely duplicate application
+    evidence: [tracker/duplicates.py]
+  - text: Demo mode with temporary sandbox accounts
+    evidence: [demo/sandboxes.py]
+not_included: [Public sign-up, Password reset page, REST API, CSV export, Kanban board, Calendar sync]
+good_for: A person or household tracking job searches on their own server.
+not_for: Employers managing candidates.
+data_model: [Company, Application, Document, ApplicationEvent, AuthoredDocument]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 153, loc: 17318, tokens: 279069}
+requires: [python 3.14, apt fonts-crosextra-caladea, apt fonts-crosextra-carlito, apt fonts-liberation libreoffice-writer, apt pandoc]
+setup: [pip install --user uv, python -m uv sync --frozen, ".venv/bin/python manage.py migrate", ".venv/bin/python manage.py createsuperuser --noinput --username admin --email admin@example.com"]
+build: null
+run: ".venv/bin/python manage.py runserver 0.0.0.0:8000"
+test: ".venv/bin/pytest"
+port: 8000
+open: /login/
+env_required: [DJANGO_SECRET_KEY, DJANGO_DEBUG, POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_HOST, POSTGRES_PORT, DJANGO_SUPERUSER_PASSWORD]
+config_files: []
+structure:
+  - {path: config/settings.py, role: Settings read from environment variables}
+  - {path: tracker/models.py, role: Data models and status rules}
+  - {path: tracker/views.py, role: 'Application, company and document pages'}
+  - {path: tracker/urls.py, role: Routes}
+  - {path: tracker/capture, role: Job posting fetch and parsing}
+  - {path: tracker/authored_views.py, role: Written documents editor and export}
+  - {path: tracker/templates/tracker, role: Page and e-mail templates}
+  - {path: demo, role: Public demo sandboxes}
+  - {path: compose.yaml, role: Web app and PostgreSQL deployment}
+customize:
+  - {what: App name and page layout, where: templates/base.html}
+  - {what: Colors and styling, where: static/css/app.css}
+  - {what: 'Statuses, file kinds and record fields', where: tracker/models.py}
+  - {what: 'Time zone, quiet days, sources, SMTP (copy to .env)', where: ".env.example"}
+  - {what: Posting capture rules per job site, where: tracker/capture/extract.py}
+  - {what: Contact detection rules, where: tracker/capture/contact.py}
+  - {what: Demo sample data, where: demo/seed.py}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Django has a critical security advisory, Word and PDF export needs pandoc and LibreOffice, Bundled DOMPurify is under MPL-2.0]
+source: https://github.com/adrianprofir/jobseekr
+commit: "5f2707cccd813a06f807bf5306b3d233f9402906"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: db47cc8809db10d80ae0293e7ebf6a8b0303150e0d2ea1ab18b1406a234ede9a}
+copyright: Copyright (c) 2026 Adrian Profir
+stars: 2
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,105 @@
+{
+ "category": "media-library",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "eboudrant--more-wax",
+  "backing_services": [],
+  "size": {
+   "files": 54,
+   "loc": 13887,
+   "tokens": 218805
+  },
+  "requires": [
+   "python 3.14",
+   "apt ffmpeg openssl"
+  ],
+  "setup": [],
+  "build": null,
+  "run": "python3 server.py",
+  "test": "python3 -m unittest discover -s tests -v",
+  "port": 8765,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/eboudrant/more-wax",
+  "commit": "1cb6f395639a34e7e9dc6024bc6634d035d31f3b",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "2b735571ca392ab41f5984be55552a3d37c6afacde13ac3b8ce7c0b8e91eb0d8"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Emmanuel Boudrant",
+  "stars": 9,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com, cdn.jsdelivr.net, cdn.tailwindcss.com, unpkg.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted vinyl collection web app that starts with only the Python standard library and shows a setup wizard without any tokens; Discogs and Claude features need accounts.",
+  "category": "media-library",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.14-bookworm",
+  "packages": [
+   "openssl",
+   "ffmpeg"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [],
+  "build": null,
+  "run": "python3 server.py",
+  "test": "python3 -m unittest discover -s tests -v",
+  "example": null,
+  "port": 8765,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8765",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [
+   "tailwind is not defined"
+  ],
+  "blocked_hosts": [
+   "fonts.googleapis.com",
+   "cdn.jsdelivr.net",
+   "cdn.tailwindcss.com",
+   "unpkg.com"
+  ],
+  "blocked_scripts": 3,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8765/#dashboard",
+  "title": "More'Wax — Vinyl Collection",
+  "elements": 17
+ },
+ "page_text": "More'Wax\nHome Collection\n0 records\nYour vault is empty\n\nScan a barcode, snap a cover photo, or search Discogs to add your first record.\n\nAdd a record Import from Discogs\n \nRandom Picks\nRecently Added\nConnections\nDiscogs vinyl only Not connected\nClaude AI Not configured\nMore'Wax dev\nCollection Stats\nEstimated value —\nAvg rating —\nPriced 0 / 0\nRecent\nArtist\nTitle\nYear\nPrice\nNo records yet\n\nTap Add to add your first vinyl\n\nHome\nCollection\nMore'Wax\nConnect to Discogs\n\nMore'Wax uses your Discogs account to search releases, fetch prices, and sync your collection.\n\nPersonal Access Token\nGet a token on Discogs\nConnect",
+ "attempts": 1,
+ "usage": {
+  "input": 18656,
+  "output": 1016,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04747
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "category": "real-estate",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "communitiesuk--epb-frontend",
+  "backing_services": [],
+  "size": {
+   "files": 355,
+   "loc": 28699,
+   "tokens": 445036
+  },
+  "requires": [
+   "ruby 4.0.10",
+   "node 24"
+  ],
+  "setup": [
+   "bundle install",
+   "npm ci"
+  ],
+  "build": "bundle exec ruby ./build/compile_assets.rb",
+  "run": "bundle exec rackup config_test.ru -p 9292 -o 0.0.0.0",
+  "test": "npm test",
+  "port": 9292,
+  "open": "/cookies",
+  "env_required": [
+   "STAGE",
+   "EPB_AUTH_CLIENT_ID",
+   "EPB_AUTH_CLIENT_SECRET",
+   "EPB_AUTH_SERVER",
+   "EPB_API_URL",
+   "EPB_DATA_WAREHOUSE_API_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/communitiesuk/epb-frontend",
+  "commit": "1c536bf377b86c71e0c1531e38293b6c9df2730e",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "41d278ffb259f820c4fb26b6ad01ca0013d1308bb6cbf601bf2c0d1bc5a27f56"
+   }
+  ],
+  "copyright": "Copyright (c) 2019 Ministry of Housing, Communities & Local Government",
+  "stars": 7,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from www.googletagmanager.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Sinatra web frontend whose documented test stubs server (config_test.ru) runs without the real register API or accounts.",
+  "category": "real-estate",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:4.0.10-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "STAGE",
+    "value": "test"
+   },
+   {
+    "name": "EPB_AUTH_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "EPB_AUTH_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "EPB_AUTH_SERVER",
+    "value": "http://localhost:9001"
+   },
+   {
+    "name": "EPB_API_URL",
+    "value": "http://localhost:9002"
+   },
+   {
+    "name": "EPB_DATA_WAREHOUSE_API_URL",
+    "value": "http://localhost:9003"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle install",
+   "npm ci"
+  ],
+  "build": "bundle exec ruby ./build/compile_assets.rb",
+  "run": "bundle exec rackup config_test.ru -p 9292 -o 0.0.0.0",
+  "test": "npm test",
+  "example": null,
+  "port": 9292,
+  "open": "/cookies",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:9292",
+  "status": 200,
+  "type": "text/html;charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "www.googletagmanager.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:9292/cookies",
+  "title": "Cookies on our service – GOV.UK",
+  "elements": 16
+ },
+ "page_text": "Skip to main content\nGet a new energy certificate\n\nTestThis is a test site. The data is not real and the certificates are not valid.\n\nCookies on our service\n\nCookies are files saved on your phone, tablet or computer when you visit a website. The ´Find an energy certificate´ and ´Get a new energy certificate´ services uses cookies in order to understand how you use the services so we can update and improve them.\n\nThe cookies we use don’t identify you personally. You can still use the ´Find an energy certificate´ or ´Get a new energy certificate´ services if you don’t accept cookies that measure website use.\n\nCookies that measure website use\n\nWe use Google Analytics to collect information about how you use this service. This helps us check it’s meeting your needs and make improvements.\n\nGoogle Analytics stores information about:\n\nhow you got to the site\npages you visit and how long you spend on them\nwhat you click on\n\nNo personal details are stored with this information, so you can’t be ",
+ "attempts": 2,
+ "usage": {
+  "input": 51945,
+  "output": 4180,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14569
+ }
+}

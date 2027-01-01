@@ -1,0 +1,96 @@
+{
+ "category": "scheduling",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "jsp-it--office-booking",
+  "backing_services": [],
+  "size": {
+   "files": 129,
+   "loc": 19345,
+   "tokens": 373630
+  },
+  "requires": [
+   "dotnet sdk 10.0.405"
+  ],
+  "setup": [
+   "dotnet restore OfficeBooking.slnx --locked-mode"
+  ],
+  "build": "dotnet build src/OfficeBooking --no-restore",
+  "run": "dotnet run --project src/OfficeBooking --no-build",
+  "test": "dotnet test --solution OfficeBooking.slnx --no-restore",
+  "port": 5280,
+  "open": "/login",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/JSP-IT/office-booking",
+  "commit": "8afd5ade7e902b79ab3ee48bcd3f01a206876aec",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c7688ddbc432d4d0e5715a4c88261b26b16c5e354ab31347ced1baafc0eb0de4"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 JSP-IT",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted room and desk booking web app that runs with embedded SQLite and needs no external accounts.",
+  "category": "scheduling",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0.405",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "dotnet restore OfficeBooking.slnx --locked-mode"
+  ],
+  "build": "dotnet build src/OfficeBooking --no-restore",
+  "run": "dotnet run --project src/OfficeBooking --no-build",
+  "test": "dotnet test --solution OfficeBooking.slnx --no-restore",
+  "example": null,
+  "port": 5280,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5280",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5280/login",
+  "title": "Kirjaudu sisään – Tilavaraus",
+  "elements": 6
+ },
+ "page_text": "Tilavaraus\n\nVaraa neuvotteluhuoneet, työpisteet ja yhteiset resurssit.\n\nFI\nEN\nSähköposti\nSalasana\nKirjaudu",
+ "attempts": 1,
+ "usage": {
+  "input": 21542,
+  "output": 1094,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05402
+ }
+}

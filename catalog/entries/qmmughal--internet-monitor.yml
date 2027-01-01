@@ -1,0 +1,74 @@
+schema_version: 1
+id: qmmughal--internet-monitor
+name: Internet Monitor
+description: Monitors internet, Wi-Fi and home network in a local dashboard and CLI.
+category: uptime-monitoring
+keywords: [wifi, internet speed, outage log, network scanner, bandwidth, router, home security]
+stack: [python, javascript, sqlite]
+app_type: web
+features:
+  - text: Traffic rates per interface and data use per app
+    evidence: [internet_monitor/traffic.py, internet_monitor/apps.py]
+  - text: Wi-Fi channel congestion advice
+    evidence: [internet_monitor/channels.py]
+  - text: Local network device discovery
+    evidence: [internet_monitor/devices.py]
+  - text: Security check with UPnP port forwards
+    evidence: [internet_monitor/audit.py]
+  - text: Checks whether services such as GitHub can be reached
+    evidence: [internet_monitor/readiness.py, internet_monitor/profiles/applications/github.json]
+  - text: Network repair actions, such as clearing the DNS cache
+    evidence: [internet_monitor/repairs.py]
+  - text: Token-protected hub for several machines
+    evidence: [internet_monitor/hub.py]
+not_included: [Dashboard user accounts or login, Email or SMS alerts, Public status page, Packet capture]
+good_for: Home users or IT support diagnosing the connection of the machine it runs on.
+not_for: Hosted multi-user website uptime monitoring.
+data_model: [samples, aggregates, events, alerts, incidents, gaps, speedtests, readiness, repairs, security_runs, device_scans]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 92, loc: 22077, tokens: 421087}
+requires: [python 3.12, apt iproute2 iputils-ping]
+setup: ['pip install -e ".[dev]"']
+build: null
+run: python -m internet_monitor serve
+test: python -m pytest -q
+port: 8765
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: internet_monitor/server.py, role: Dashboard server and JSON API}
+  - {path: internet_monitor/cli.py, role: Command-line entry point}
+  - {path: internet_monitor/providers, role: 'Wi-Fi readers for Windows, Linux, macOS and demo'}
+  - {path: internet_monitor/incidents.py, role: Incident detection engine}
+  - {path: internet_monitor/storage.py, role: SQLite history storage}
+  - {path: src/index.html, role: Dashboard page}
+  - {path: src/js, role: Dashboard logic in plain JavaScript}
+  - {path: internet_monitor/profiles/applications, role: Service profiles for readiness checks}
+  - {path: tests/python, role: Pytest tests}
+customize:
+  - {what: Logo, where: src/assets/logo.svg}
+  - {what: Dashboard page title and menu labels, where: src/index.html}
+  - {what: Themes and colors, where: src/css/style.css}
+  - {what: Default intervals and alert thresholds, where: internet_monitor/config.py}
+  - {what: Services checked for reachability, where: internet_monitor/profiles/applications}
+  - {what: Repair actions, where: internet_monitor/repairs.py}
+  - {what: Database schema, where: internet_monitor/storage.py}
+  - {what: API routes, where: internet_monitor/server.py}
+known_issues: [Linux Wi-Fi data needs nmcli; it was missing in the test, Dashboard API has no authentication if opened with --allow-remote, Speed test needs access to Cloudflare]
+source: https://github.com/qmmughal/internet-monitor
+commit: "55d9e6bc00faae41a51dd974a2051286b57b77ec"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "88e6876a45d6a7adf1e1da049ff9c0a020804960ad2ff1c65749dd3879c3c462"}
+copyright: Copyright (c) 2025 WiFi Monitor Contributors
+stars: 6
+last_upstream_commit: "2026-12-08"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

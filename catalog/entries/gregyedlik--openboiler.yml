@@ -1,0 +1,80 @@
+schema_version: 1
+id: gregyedlik--openboiler
+name: OpenBoiler
+description: Shows temperatures, fuel levels and alarms of pellet boilers to their owners.
+category: home-automation
+keywords: [boiler, pellet stove, heating, furnace, biomass, fuel level, alarms]
+stack: [javascript, nodejs, express, sqlite, mqtt, micropython, c]
+app_type: web
+features:
+  - text: Live dashboard for five fixed boiler profiles
+    evidence: [server/public/index.html]
+  - text: Built-in MQTT broker receives boiler readings
+    evidence: [server/index.js]
+  - text: Stores reading history with retention limits
+    evidence: [server/storage.js]
+  - text: Fuel level charts
+    evidence: [server/public/fuel.html]
+  - text: Decodes alarm codes and keeps alarm history
+    evidence: [server/alarms.js]
+  - text: Web push notifications for boiler alarms
+    evidence: [server/push.js]
+  - text: Demo mode replays a week of recorded data
+    evidence: [server/demo.js]
+  - text: Bridge firmware reads boiler serial data
+    evidence: [firmware/pico/main.py, firmware/esp32-c6/main/main.c]
+  - text: Pico firmware shows buffer tank probe readings on a screen and sends them over MQTT
+    evidence: [firmware/buffer/main.py, firmware/buffer/display.py]
+not_included: [Dashboard login or user accounts, Changing setpoints or switching the boiler, Email or SMS alerts, User-set temperature alert thresholds]
+good_for: Private monitoring of DEFRO K1Pv4, PelTec 24 or Mareli Onyx boilers
+not_for: Boiler control, safety duties or other boilers without new code
+data_model: [readings, fuel readings, latest readings, controller_state_reports, subscriptions, outbox, push_state, push_alert_seen]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 66, loc: 13880, tokens: 273346}
+requires: [node 24]
+setup: [cd server && npm ci --ignore-scripts]
+build: null
+run: cd server && npm run demo
+test: cd server && npm test
+port: 3000
+open: /boilers/
+env_required: []
+config_files: []
+structure:
+  - {path: server/index.js, role: 'MQTT broker, HTTP and WebSocket server, TECH value decoding'}
+  - {path: server/storage.js, role: 'SQLite history, fuel records and retention'}
+  - {path: server/alarms.js, role: Alarm code tables and state decoding}
+  - {path: server/push.js, role: 'Push subscriptions, alert rules and delivery'}
+  - {path: server/public, role: 'Dashboard pages, service worker and hardware viewer'}
+  - {path: server/landing, role: Home page files served in demo mode}
+  - {path: server/demo.js, role: Replay of recorded data in demo mode}
+  - {path: firmware/pico, role: Pico 2 W bridge for DEFRO controllers}
+  - {path: firmware/esp32-c6, role: ESP32-C6 firmware project}
+  - {path: firmware/buffer, role: Pico 2 W firmware for buffer tank probes and screen}
+  - {path: protocols/peltec, role: PelTec serial frame codec and host test}
+customize:
+  - {what: 'Shown boilers, ports, MQTT login (copy to .env)', where: server/.env.example}
+  - {what: 'Dashboard layout, boiler names and labels', where: server/public/index.html}
+  - {what: DEFRO value decoding, where: server/index.js}
+  - {what: Alarm codes and their texts, where: server/alarms.js}
+  - {what: Hopper capacity in kg per fuel percent, where: server/storage.js}
+  - {what: Notification texts and repeat quiet period, where: server/push.js}
+  - {what: 'Installed app name, colors and icons', where: server/public/manifest.json}
+  - {what: Pico Wi-Fi and MQTT settings (copy to config.py), where: firmware/pico/config.example.py}
+known_issues: [Dashboard and push sign-up have no login; only MQTT publishing needs a password, MQTT is not encrypted, "1 npm package has a critical vulnerability"]
+source: https://github.com/gregyedlik/openboiler
+commit: "36a6315da377adc7646e75af75329f41a71d28d6"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "21a13331182222f3879176653e3dbad0890ea742fe1a6292564848de83a92e1a"}
+copyright: Copyright (c) 2026 Greg Marton
+stars: 0
+last_upstream_commit: "2026-12-13"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

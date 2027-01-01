@@ -1,0 +1,201 @@
+{
+ "category": "forms-surveys",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ukhomeoffice--egar-public-site-ui",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 542,
+   "loc": 34860,
+   "tokens": 505327
+  },
+  "requires": [
+   "node 24",
+   "apt postgresql-client"
+  ],
+  "setup": [
+   "cd src && npm install --no-save xlsx@0.18.5",
+   "PGPASSWORD=app psql -h localhost -U app -d app -f src/node_modules/connect-pg-simple/table.sql"
+  ],
+  "build": null,
+  "run": "cd src && node start.js",
+  "test": "cd src && npm test",
+  "port": 3000,
+  "open": "/welcome/index",
+  "env_required": [
+   "PUBLIC_SITE_DBHOST",
+   "PUBLIC_SITE_DBPORT",
+   "PUBLIC_SITE_DBNAME",
+   "PUBLIC_SITE_DBUSER",
+   "PUBLIC_SITE_DBPASSWORD",
+   "BASE_URL",
+   "API_BASE",
+   "API_VERSION",
+   "CLAMAV_BASE",
+   "CLAMAV_PORT",
+   "ENVIRONMENT",
+   "LOG_LEVEL",
+   "NOTIFY_API_KEY",
+   "NOTIFY_TOKEN_SECRET",
+   "ONE_LOGIN_CLIENT_ID",
+   "ONE_LOGIN_INTEGRATION_URL",
+   "ONE_LOGIN_REDIRECT_URI",
+   "SESSION_TIMEOUT_WARNING_DISPLAY_TIME"
+  ],
+  "config_files": [],
+  "source": "https://github.com/UKHomeOffice/egar-public-site-ui",
+  "commit": "385d709e94829ed78e0c9a40ca04c99f3b8f1cd4",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "da3ece2d2daf5c812c8606d2922094f51818258d4ce0e041b4ee8409ba3b381f"
+   }
+  ],
+  "copyright": "Copyright (c) 2019",
+  "stars": 7,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from www.googletagmanager.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete web front end for GAR forms that should start with PostgreSQL (external API, One Login and Notify features will not work), using the npm registry's older xlsx 0.18.5 because the pinned SheetJS CDN cannot be reached.",
+  "category": "forms-surveys",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "PUBLIC_SITE_DBHOST",
+    "value": "localhost"
+   },
+   {
+    "name": "PUBLIC_SITE_DBPORT",
+    "value": "5432"
+   },
+   {
+    "name": "PUBLIC_SITE_DBNAME",
+    "value": "app"
+   },
+   {
+    "name": "PUBLIC_SITE_DBUSER",
+    "value": "app"
+   },
+   {
+    "name": "PUBLIC_SITE_DBPASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "BASE_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "API_BASE",
+    "value": "http://localhost:5000"
+   },
+   {
+    "name": "API_VERSION",
+    "value": "v0.2.0"
+   },
+   {
+    "name": "CLAMAV_BASE",
+    "value": "http://localhost"
+   },
+   {
+    "name": "CLAMAV_PORT",
+    "value": "8080"
+   },
+   {
+    "name": "ENVIRONMENT",
+    "value": "development"
+   },
+   {
+    "name": "LOG_LEVEL",
+    "value": "INFO"
+   },
+   {
+    "name": "NOTIFY_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "NOTIFY_TOKEN_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "ONE_LOGIN_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "ONE_LOGIN_INTEGRATION_URL",
+    "value": "http://localhost:9999"
+   },
+   {
+    "name": "ONE_LOGIN_REDIRECT_URI",
+    "value": "http://localhost:3000/onelogin"
+   },
+   {
+    "name": "SESSION_TIMEOUT_WARNING_DISPLAY_TIME",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd src && npm install --no-save xlsx@0.18.5",
+   "PGPASSWORD=app psql -h localhost -U app -d app -f src/node_modules/connect-pg-simple/table.sql"
+  ],
+  "build": null,
+  "run": "cd src && node start.js",
+  "test": "cd src && npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/welcome/index",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "www.googletagmanager.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/welcome/index",
+  "title": "GAR | Sign In",
+  "elements": 22
+ },
+ "page_text": "Cookies on Submit a GAR\n\nWe use some essential cookies to make this service work.\n\nWe'd also like to use analytics cookies so we can understand how you use the service and make improvements.\n\nAccept analytics cookies\nReject analytics cookies\nView cookies\nSkip to main content\nSubmit a General Aviation Report (GAR)\nHelp and guidance\n\nBetaThis is a new service. Help us improve it and give your feedback (opens in new tab).\n\nSubmit a General Aviation Report (GAR)\n\nUse this service to:\n\nsubmit a GAR for an international flight to or from the UK, including those within the Common Travel Area\nview, edit or cancel a GAR\nadd, remove or manage people on your flight\nGeneral Aviation Regulations and Civil Penalties\n\nYou must comply with the General Aviation (Persons on Board, Flight Information and Civil Penalties) Regulations 2024 (opens in new tab on GOV.UK).\n\n!\nWarning\nGeneral Aviation Reports emailed directly to Border Force will not be compliant and will not be accepted.\n\nFailing to comply wit",
+ "attempts": 2,
+ "usage": {
+  "input": 37876,
+  "output": 4628,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.12203
+ }
+}

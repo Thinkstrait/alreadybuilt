@@ -1,0 +1,139 @@
+{
+ "category": "expense-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "davidniin--autolog",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 64,
+   "loc": 6752,
+   "tokens": 149301
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "cd web && npm ci --onnxruntime-node-install=skip",
+   "cd server && npm ci"
+  ],
+  "build": "cd web && npm run build",
+  "run": "node server/src/index.js",
+  "test": "cd web && npm test && cd ../server && npm test",
+  "port": 8791,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "ALLOW_NO_AUTH",
+   "STATIC_DIR",
+   "FILES_DIR",
+   "PORT",
+   "ONNXRUNTIME_NODE_INSTALL",
+   "ONNXRUNTIME_NODE_INSTALL_CUDA"
+  ],
+  "config_files": [],
+  "source": "https://github.com/davidniin/autolog",
+  "commit": "f908b02e2a049399386204185734ffe0425661a6",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a5aff62eb6aa71dc6a63fc27fd5c3d7e0d1117f22e5e15bab727d7004c6ab514"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 The AutoLog contributors",
+  "stars": 2,
+  "last_upstream_commit": "2026-11-17",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "AutoLog is a complete vehicle logbook web app (Vue and Node server) that needs only PostgreSQL, with no external accounts.",
+  "category": "expense-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "ALLOW_NO_AUTH",
+    "value": "1"
+   },
+   {
+    "name": "STATIC_DIR",
+    "value": "web/dist"
+   },
+   {
+    "name": "FILES_DIR",
+    "value": "data/files"
+   },
+   {
+    "name": "PORT",
+    "value": "8791"
+   },
+   {
+    "name": "ONNXRUNTIME_NODE_INSTALL",
+    "value": "skip"
+   },
+   {
+    "name": "ONNXRUNTIME_NODE_INSTALL_CUDA",
+    "value": "skip"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd web && npm ci --onnxruntime-node-install=skip",
+   "cd server && npm ci"
+  ],
+  "build": "cd web && npm run build",
+  "run": "node server/src/index.js",
+  "test": "cd web && npm test && cd ../server && npm test",
+  "example": null,
+  "port": 8791,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8791",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8791/",
+  "title": "AutoLog",
+  "elements": 8
+ },
+ "page_text": "AutoLog\nUp to date\n⚙\n＋ Vehicle\n🚗\nWelcome to AutoLog\n\nLog fill-ups and expenses, see what your vehicle consumes and costs, and get reminders for inspections or oil changes.\n\nEspañol\nEnglish\nGet started\n📥 I have a backup\n🧪 See the demo",
+ "attempts": 2,
+ "usage": {
+  "input": 43048,
+  "output": 2679,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11288
+ }
+}

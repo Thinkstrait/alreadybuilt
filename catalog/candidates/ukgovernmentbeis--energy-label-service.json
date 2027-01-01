@@ -1,0 +1,103 @@
+{
+ "category": "forms-surveys",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ukgovernmentbeis--energy-label-service",
+  "backing_services": [],
+  "size": {
+   "files": 330,
+   "loc": 19428,
+   "tokens": 381082
+  },
+  "requires": [
+   "java 17",
+   "node 22"
+  ],
+  "setup": [
+   "npm install",
+   "npx gulp buildAll",
+   "chmod +x gradlew"
+  ],
+  "build": "./gradlew bootJar testClasses",
+  "run": "java -jar build/libs/energy-label-service-SNAPSHOT.jar",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/UKGovernmentBEIS/energy-label-service",
+  "commit": "2a44061c07d237c6dee2d5687084583e12adb177",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3cb96801dd98ac14ff745dd8179257a1ac451dbfff27a17223b998c9cac27aa3"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Department for Energy Security and Net Zero",
+  "stars": 6,
+  "last_upstream_commit": "2026-12-08",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Spring Boot web service for creating energy labels, and it needs no database or external account.",
+  "category": "forms-surveys",
+  "app_type": "web",
+  "verify": "web",
+  "image": "eclipse-temurin:17-jdk",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm install",
+   "npx gulp buildAll",
+   "chmod +x gradlew"
+  ],
+  "build": "./gradlew bootJar testClasses",
+  "run": "java -jar build/libs/energy-label-service-SNAPSHOT.jar",
+  "test": "./gradlew test --offline",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/categories",
+  "title": "What type of product do you need a label for? - Create an energy label - GOV.UK",
+  "elements": 35
+ },
+ "page_text": "Cookies on the 'Create an energy label' service\n\nWe use some essential cookies to make this service work.\n\nWe’d also like to use analytics cookies so we can understand how you use the service and make improvements.\n\nAccept analytics cookies\nReject analytics cookies\nView cookies\nSkip to main content\nCreate an energy label\n\nBetaThis is a new service – you can email your feedback to help us improve it.\n\nHome\nProduct category\nWhat type of product do you need a label for?\nAir conditioners\nDishwashers\nFridges and freezers\nLamps and light sources\nLocal space heaters\nOvens\nRange hoods\nRefrigerated storage cabinets for professional use\nRefrigerators with a direct sales function\nSolid fuel boilers\nSpace heaters\nTelevisions and electronic displays\nTumble dryers\nVentilation units\nWashing machines and washer-dryers\nWater heaters\nContinue\nSupport links\nEnergy label API Cookies Accessibility statement\n\nFor any help or assistance with this service, please email efficientproducts@energysecurity.gov.uk\n",
+ "attempts": 1,
+ "usage": {
+  "input": 21907,
+  "output": 1086,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05467
+ }
+}

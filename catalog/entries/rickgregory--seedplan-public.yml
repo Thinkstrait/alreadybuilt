@@ -1,0 +1,80 @@
+schema_version: 1
+id: rickgregory--seedplan-public
+name: Seedplan
+description: Garden planner that dates sowing and transplanting from a home gardener's seeds and local weather.
+category: scheduling
+keywords: [garden, planting calendar, seeds, frost dates, vegetables]
+stack: [typescript, react, fastify, nodejs, sqlite]
+app_type: web
+features:
+  - text: Sowing and transplant windows per seed
+    evidence: [packages/core/src/planner.ts]
+  - text: Seed inventory with CSV import and export
+    evidence: [apps/server/src/index.ts]
+  - text: Garden map with beds and plantings
+    evidence: [apps/web/src/components/garden/GardenPage.tsx]
+  - text: AI lookup of missing plant profiles
+    evidence: [apps/server/src/enrich.ts]
+  - text: Adds seeds from packet photos via a script
+    evidence: [scripts/ingest-packets.ts]
+  - text: Grow tent monitoring with phone alerts
+    evidence: [apps/server/src/tent.ts]
+  - text: Irrigation advice and timed valve runs
+    evidence: [apps/server/src/irrigation/service.ts]
+  - text: Ecowitt weather station readings
+    evidence: [apps/server/src/station.ts]
+  - text: Frost-tonight alerts for plants in the ground
+    evidence: [apps/server/src/frost.ts]
+  - text: Read-only Apple Home sensors
+    evidence: [apps/server/src/homekit.ts]
+not_included: [Multiple user accounts, Southern-hemisphere seasons]
+good_for: One household planning a food garden in the northern hemisphere
+not_for: Farms or teams needing separate accounts
+data_model: [seeds, crops, varieties, gardens, plantings, companions]
+auth: [other, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 174, loc: 21515, tokens: 527671}
+requires: [node 24]
+setup: [npm ci]
+build: null
+run: npm start
+test: npm test
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: apps/server/src/index.ts, role: API routes and server startup}
+  - {path: apps/server/src/db.ts, role: SQLite tables and data loading}
+  - {path: apps/server/src/auth.ts, role: 'Password, passkey and token login'}
+  - {path: apps/server/data, role: Curated plant data and sample seeds}
+  - {path: packages/core/src, role: 'Shared schemas, planner and API client'}
+  - {path: apps/web/src/App.tsx, role: Tabs and hash routing}
+  - {path: apps/web/src/components, role: Page components}
+  - {path: apps/monitor, role: View-only sensor gateway page}
+  - {path: apps/tent-mac, role: Mac menu bar app for the grow tent}
+customize:
+  - {what: Starting location, where: config.json}
+  - {what: Theme colors, where: packages/core/theme.css}
+  - {what: Crop growing data, where: apps/server/data/crops.json}
+  - {what: Sample seed inventory, where: apps/server/data/seed-inventory.csv}
+  - {what: Planting window rules, where: packages/core/src/planner.ts}
+  - {what: Tab names and header title, where: apps/web/src/App.tsx}
+  - {what: Database tables, where: apps/server/src/db.ts}
+  - {what: AI plant lookup prompts, where: apps/server/src/enrich.ts}
+known_issues: [Weather and planting plan need internet (Open-Meteo)., npm start has no login; a deployed copy needs npm run password.]
+source: https://github.com/rickgregory/seedplan-public
+commit: bd9ca2caa4102fe7bb75874c9555332459aa6b7a
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: cfda3390b0feff356f46d0856b3a0f4986617cd0d516a4604fdcb0777c8a39c2}
+copyright: Copyright (c) 2026 rickgregory
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

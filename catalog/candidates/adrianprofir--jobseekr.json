@@ -1,0 +1,161 @@
+{
+ "category": "crm",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "adrianprofir--jobseekr",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 153,
+   "loc": 17318,
+   "tokens": 279069
+  },
+  "requires": [
+   "python 3.14",
+   "apt fonts-crosextra-caladea",
+   "apt fonts-crosextra-carlito",
+   "apt fonts-liberation libreoffice-writer",
+   "apt pandoc"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --frozen",
+   ".venv/bin/python manage.py migrate",
+   ".venv/bin/python manage.py createsuperuser --noinput --username admin --email admin@example.com"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/pytest",
+  "port": 8000,
+  "open": "/login/",
+  "env_required": [
+   "DJANGO_SECRET_KEY",
+   "DJANGO_DEBUG",
+   "POSTGRES_DB",
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "POSTGRES_HOST",
+   "POSTGRES_PORT",
+   "DJANGO_SUPERUSER_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/adrianprofir/jobseekr",
+  "commit": "5f2707cccd813a06f807bf5306b3d233f9402906",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "db47cc8809db10d80ae0293e7ebf6a8b0303150e0d2ea1ab18b1406a234ede9a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Adrian Profir",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-22",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "static/vendor/dompurify/purify.min.js is under MPL-2.0",
+  "Packages with a critical vulnerability: PyPI/django GHSA-c7wh-8726-4mmj"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted Django job application tracker that needs only PostgreSQL, with analytics and email optional.",
+  "category": "crm",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.14-bookworm",
+  "packages": [
+   "pandoc",
+   "libreoffice-writer",
+   "fonts-crosextra-caladea",
+   "fonts-crosextra-carlito",
+   "fonts-liberation"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DJANGO_SECRET_KEY",
+    "value": "test-secret-key-for-local-use-only"
+   },
+   {
+    "name": "DJANGO_DEBUG",
+    "value": "true"
+   },
+   {
+    "name": "POSTGRES_DB",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "POSTGRES_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "DJANGO_SUPERUSER_PASSWORD",
+    "value": "test-password-123"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --frozen",
+   ".venv/bin/python manage.py migrate",
+   ".venv/bin/python manage.py createsuperuser --noinput --username admin --email admin@example.com"
+  ],
+  "build": null,
+  "run": ".venv/bin/python manage.py runserver 0.0.0.0:8000",
+  "test": ".venv/bin/pytest",
+  "example": null,
+  "port": 8000,
+  "open": "/login/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login/",
+  "title": "Log in · jobseekr",
+  "elements": 3
+ },
+ "page_text": "jobseekr\nUsername\nPassword\n Log in",
+ "attempts": 1,
+ "usage": {
+  "input": 24033,
+  "output": 1479,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06286
+ }
+}

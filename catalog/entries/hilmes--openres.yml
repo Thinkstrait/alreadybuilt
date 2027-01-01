@@ -1,0 +1,74 @@
+schema_version: 1
+id: hilmes--openres
+name: OpenRes
+description: Self-hosted table booking and staff floor desk for a single restaurant.
+category: restaurant
+keywords: [reservations, table booking, restaurant, waitlist, walk-ins, floor plan, sports bar]
+stack: [typescript, nextjs, react, postgresql, sqlite]
+app_type: web
+features:
+  - text: Guest booking, with editing and cancelling by private link
+    evidence: [src/components/openres/BookingWidget.tsx, src/components/openres/ManagePage.tsx]
+  - text: Staff floor plan, service list, walk-ins and table moves
+    evidence: [src/components/openres/StaffDesk.tsx]
+  - text: Waitlist with optional timed table offers by email
+    evidence: [src/lib/openres/service.ts]
+  - text: Settings screen to edit service hours, closed dates and offline tables
+    evidence: [src/components/openres/SettingsPanel.tsx]
+  - text: Guest visit history, CSV export and erasure of guest details
+    evidence: [src/lib/openres/service.ts]
+  - text: Staff and manager roles with password sign-in
+    evidence: [src/lib/openres/auth.ts]
+  - text: Optional sports match picker and supporter email lists
+    evidence: [src/components/openres/MatchPicker.tsx, src/app/api/openres/supporters/route.ts]
+  - text: Optional booking deposits; the payment provider adapter is not included
+    evidence: [src/lib/openres/payments.ts]
+not_included: [SMS messages, Reminder emails, Combined tables, Multiple venues, Parties over 8]
+good_for: An independent restaurant or sports bar hosting its own bookings
+not_for: Restaurant chains, overnight service or point-of-sale sync
+data_model: [Reservation, Settings]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 80, loc: 11284, tokens: 168884}
+requires: [node 24]
+setup: [npm ci]
+build: null
+run: npm run demo
+test: null
+port: 4020
+open: /book
+env_required: []
+config_files: []
+structure:
+  - {path: src/config, role: 'Venue, match list and payment provider settings'}
+  - {path: src/lib/openres/service.ts, role: 'Booking, waitlist, deposit and retention logic'}
+  - {path: src/lib/openres/model.ts, role: 'Validation, availability and status rules'}
+  - {path: src/lib/openres/store.ts, role: SQLite demo and PostgreSQL storage}
+  - {path: src/app/api/openres, role: Guest and staff HTTP routes}
+  - {path: src/components/openres, role: 'Booking, booking management and staff desk screens'}
+  - {path: migrations/001_initial.sql, role: SQL that creates the database tables and indexes}
+customize:
+  - {what: 'Venue name, contacts, timezone, areas and tables', where: src/config/venue.ts}
+  - {what: Theme colors and fonts, where: src/app/globals.css}
+  - {what: Booking and desk layouts, where: src/components/openres/openres.module.css}
+  - {what: Default opening hours and booking rules, where: src/lib/openres/model.ts}
+  - {what: Email wording and sender service, where: src/lib/openres/email.ts}
+  - {what: Deposit payment provider, where: src/config/payments.ts}
+  - {what: Match list (enable fixtures in venue.ts), where: src/config/fixtures.ts}
+  - {what: 'DATABASE_URL and token secret, set in a copy (.env.local)', where: ".env.example"}
+known_issues: []
+source: https://github.com/hilmes/openres
+commit: "643b52dbb6557bf8ff9cbedc33b354ca2cada0b9"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "21f9e2af4461f35398171cd180dcf970b430181e529718bac61ca96a3adbd7e2"}
+copyright: Copyright (c) 2026 OpenRes contributors
+stars: 2
+last_upstream_commit: "2026-11-14"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

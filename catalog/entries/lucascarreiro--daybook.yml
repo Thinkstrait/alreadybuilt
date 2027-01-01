@@ -1,0 +1,76 @@
+schema_version: 1
+id: lucascarreiro--daybook
+name: daybook
+description: Private self-hosted journal for writing dated entries with moods and tags and finding them later.
+category: notes
+keywords: [diary, journal, daily log, mood tracker, writing, memories]
+stack: [python, django, sqlite]
+app_type: web
+features:
+  - text: Dated entries with optional title, mood, tags and star
+    evidence: [src/daybook/journal/forms.py]
+  - text: Search by words, phrases, tags, mood, dates and star
+    evidence: [src/daybook/journal/search.py]
+  - text: Month calendar coloured by each day's average mood
+    evidence: [src/daybook/journal/views.py]
+  - text: Entries from the same date in earlier years
+    evidence: [src/daybook/journal/queries.py]
+  - text: Statistics on streaks, words, moods, weekdays and tags
+    evidence: [src/daybook/journal/stats.py]
+  - text: JSON and Markdown export; JSON import skips duplicates
+    evidence: [src/daybook/journal/exchange.py]
+  - text: Private journal per account; optional open sign-up
+    evidence: [src/daybook/journal/views.py]
+  - text: Commands to add users, export, restore, show stats and load demo data
+    evidence: [src/daybook/journal/management/commands/adduser.py, src/daybook/journal/management/commands/export.py]
+not_included: [Photo or file attachments, Encryption of stored entries, Password reset by email, Email or push reminders, REST API]
+good_for: Private mood-tracking diaries on one's own computer or server.
+not_for: Team notes, shared documents or public blogging.
+data_model: [Entry, Tag]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 64, loc: 5090, tokens: 77167}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[dev]\""]
+build: null
+run: ".venv/bin/daybook serve --port 8000"
+test: ".venv/bin/pytest"
+port: 8000
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: src/daybook/journal/models.py, role: 'Entry and Tag models, mood scale'}
+  - {path: src/daybook/journal/views.py, role: Journal page views}
+  - {path: src/daybook/journal/urls.py, role: Journal routes}
+  - {path: src/daybook/journal/search.py, role: Search query parser and filters}
+  - {path: src/daybook/journal/exchange.py, role: Backup export and import}
+  - {path: src/daybook/journal/templates, role: HTML templates}
+  - {path: src/daybook/settings.py, role: Django settings}
+  - {path: src/daybook/config.py, role: Environment variable parsing and defaults}
+  - {path: src/daybook/journal/management/commands, role: Command-line commands}
+  - {path: tests, role: pytest suite}
+customize:
+  - {what: 'Header brand, navigation and footer', where: src/daybook/journal/templates/journal/base.html}
+  - {what: 'Colours, layout, weekday and mood styles', where: src/daybook/journal/static/journal/daybook.css}
+  - {what: Mood labels and emoji, where: src/daybook/journal/models.py}
+  - {what: 'Entry form fields, labels and placeholders', where: src/daybook/journal/forms.py}
+  - {what: Tag count and length limits, where: src/daybook/journal/tagging.py}
+  - {what: 'Database, import size limit and page size', where: src/daybook/settings.py}
+  - {what: App icon, where: src/daybook/journal/static/journal/icon.svg}
+known_issues: [Sign-in uses a username; create the first one with 'daybook adduser', Admin accounts can read other users' entries in /admin/, No limit on failed sign-in attempts]
+source: https://github.com/LucasCarreiro/daybook
+commit: "915b2343cff31d71f8f3b2559d83df1d3f6338e1"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "26ff28a5834e8916735680ab0e832f5fb4785ee18e3b5b7843d8b39c8e591265"}
+copyright: Copyright (c) 2026 Lucas Carreiro
+stars: 0
+last_upstream_commit: "2026-12-08"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

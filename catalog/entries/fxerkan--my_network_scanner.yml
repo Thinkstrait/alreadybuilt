@@ -1,0 +1,75 @@
+schema_version: 1
+id: fxerkan--my_network_scanner
+name: MyNeS
+description: Scans a home or lab network, lists its devices and alerts on changes.
+category: security-tool
+keywords: [ip scanner, wifi, lan, home network, device list]
+stack: [python, flask, javascript]
+app_type: web
+features:
+  - text: Network scan for IP, MAC, vendor and open ports
+    evidence: [mynes/core/scanner.py]
+  - text: mDNS, SSDP, MQTT and Bluetooth discovery
+    evidence: [mynes/discovery/__init__.py]
+  - text: Scheduled scans with change alerts
+    evidence: [mynes/monitoring/scheduler.py]
+  - text: Risk report from open ports and CVE patterns
+    evidence: [mynes/security/cve.py]
+  - text: 'Device list views: cards, table, graph, topology and home plan'
+    evidence: [mynes/web/templates/index.html, mynes/web/static/js/views.js]
+  - text: Home Assistant import and publishing
+    evidence: [mynes/integrations/home_assistant.py]
+  - text: On-demand ping, traceroute and Wake-on-LAN for a device
+    evidence: [mynes/core/diagnostics.py, mynes/web/api.py]
+  - text: AI device identification with own API key
+    evidence: [mynes/analysis/ai_identify.py]
+not_included: [Multiple user accounts or roles, Blocking devices from the network, Per-device bandwidth monitoring, Internet speed test]
+good_for: Home or home-lab owners who want an inventory of devices on their LAN.
+not_for: Multi-user enterprise network management or penetration testing.
+data_model: [devices, alerts, credentials, subscriptions, uplinks, scan history, uptime history]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en, tr]
+size: {files: 143, loc: 49731, tokens: 984614}
+requires: [python 3.12, apt iproute2 iputils-ping net-tools nmap, apt traceroute xauth xvfb]
+setup: ['pip install -e ".[all,dev]"']
+build: null
+run: python -m mynes
+test: xvfb-run -a python -m pytest tests/ -q
+port: 5883
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: mynes/web/app.py, role: 'Flask app, pages and device routes'}
+  - {path: mynes/web/api.py, role: 'REST API for discovery, alerts, security and integrations'}
+  - {path: mynes/core/scanner.py, role: Network scanner and device records}
+  - {path: mynes/discovery, role: Protocol discovery backends}
+  - {path: mynes/monitoring, role: 'Scheduler, alert rules and notifications'}
+  - {path: mynes/security, role: CVE matching and credential storage}
+  - {path: mynes/web/templates, role: Page templates}
+  - {path: mynes/web/static, role: Stylesheets and browser scripts}
+  - {path: deploy, role: 'Dockerfile, compose and app store manifests'}
+customize:
+  - {what: 'Brand name, navigation and footer credit', where: mynes/web/templates/base.html}
+  - {what: Interface texts in English and Turkish, where: mynes/web/locales}
+  - {what: Colors and visual style, where: mynes/web/static/css/design-system.css}
+  - {what: Alert rules, where: mynes/monitoring/rules.py}
+  - {what: Built-in vulnerability patterns, where: mynes/security/cve.py}
+  - {what: 'Login and API keys, set in a .env copy of this file', where: ".env.example"}
+  - {what: Data and config folder locations, where: mynes/paths.py}
+known_issues: ['Login is off by default, leaving the API open to anyone who reaches the port.', Full ARP scan needs raw-socket rights., A test run opened in Turkish with three sample devices.]
+source: https://github.com/fxerkan/my_network_scanner
+commit: bdc01c4be88026c61207117a6f7f2a5af53127df
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: eafd99b9232d411d2c0c82def57ff08de105dac2baa5392041c2f6acde01e438}
+copyright: Copyright (c) 2025 Erkan Çiftçi
+stars: 15
+last_upstream_commit: "2026-12-15"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

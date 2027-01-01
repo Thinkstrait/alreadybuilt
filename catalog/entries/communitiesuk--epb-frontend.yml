@@ -1,0 +1,71 @@
+schema_version: 1
+id: communitiesuk--epb-frontend
+name: EPB Register Frontend
+description: Public website for finding building energy certificates and assessors, using a separate register API.
+category: real-estate
+keywords: [epc, energy rating, certificate, assessor, property, landlord]
+stack: [ruby, sinatra, sass]
+app_type: web
+features:
+  - text: Certificate search by postcode, reference number or street and town
+    evidence: [lib/controller/find_energy_certificate_controller.rb]
+  - text: Pages for domestic, non-domestic, display and air conditioning certificates and reports
+    evidence: [lib/controller/energy_certificate_controller.rb]
+  - text: Assessor search by postcode or name
+    evidence: [lib/controller/getting_new_energy_certificate_controller.rb]
+  - text: Print views of certificates
+    evidence: [lib/views/print_layout.erb]
+  - text: Certificate lodgement statistics with CSV download
+    evidence: [lib/controller/service_performance_controller.rb]
+  - text: English and Welsh interface
+    evidence: [lib/helpers.rb]
+not_included: [Register database and API, User accounts or sign-in, Creating or editing certificates, Online assessor booking, Online payments]
+good_for: A public lookup site over an existing register API, such as building energy certificates in the GOV.UK style.
+not_for: Standalone use without a backend API, or listing property for sale or rent.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, cy]
+size: {files: 355, loc: 28699, tokens: 445036}
+requires: [ruby 4.0.10, node 24]
+setup: [bundle install, npm ci]
+build: bundle exec ruby ./build/compile_assets.rb
+run: bundle exec rackup config_test.ru -p 9292 -o 0.0.0.0
+test: npm test
+port: 9292
+open: /cookies
+env_required: [STAGE, EPB_AUTH_CLIENT_ID, EPB_AUTH_CLIENT_SECRET, EPB_AUTH_SERVER, EPB_API_URL, EPB_DATA_WAREHOUSE_API_URL]
+config_files: []
+structure:
+  - {path: config.ru, role: 'Startup, error reporting and security headers'}
+  - {path: config_test.ru, role: Runs the site with stubbed API responses}
+  - {path: lib/controller, role: 'Routes for search, certificates, assessors and statistics'}
+  - {path: lib/use_case, role: 'Search, fetch and statistics logic'}
+  - {path: lib/gateway, role: Calls to the backend APIs}
+  - {path: lib/views, role: ERB page templates}
+  - {path: locales, role: English and Welsh texts}
+  - {path: assets, role: Stylesheets and browser scripts}
+  - {path: build/compile_assets.rb, role: Asset build}
+  - {path: spec, role: Tests and API test doubles}
+customize:
+  - {what: Interface texts in English and Welsh, where: locales}
+  - {what: 'Header, logo and footer of screen pages', where: lib/views/layout.erb}
+  - {what: API clients and use case wiring, where: lib/container.rb}
+  - {what: Feedback link and links between the two service domains, where: lib/helpers.rb}
+  - {what: Rules for hiding certificate sections, where: lib/helper/certificate.rb}
+  - {what: Domestic certificate page, where: lib/views/domestic_energy_performance_certificate.erb}
+known_issues: ['Needs a register API, data warehouse API and OAuth server not in the repository; config_test.ru runs on stub data.', Home and search pages answer only on host names containing find-energy-certificate or getting-new-energy-certificate.]
+source: https://github.com/communitiesuk/epb-frontend
+commit: "1c536bf377b86c71e0c1531e38293b6c9df2730e"
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "41d278ffb259f820c4fb26b6ad01ca0013d1308bb6cbf601bf2c0d1bc5a27f56"}
+copyright: Copyright (c) 2019 Ministry of Housing, Communities & Local Government
+stars: 7
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

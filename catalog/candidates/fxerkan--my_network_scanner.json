@@ -1,0 +1,106 @@
+{
+ "category": "security-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "fxerkan--my_network_scanner",
+  "backing_services": [],
+  "size": {
+   "files": 143,
+   "loc": 49731,
+   "tokens": 984614
+  },
+  "requires": [
+   "python 3.12",
+   "apt iproute2 iputils-ping net-tools nmap",
+   "apt traceroute xauth xvfb"
+  ],
+  "setup": [
+   "pip install -e \".[all,dev]\""
+  ],
+  "build": null,
+  "run": "python -m mynes",
+  "test": "xvfb-run -a python -m pytest tests/ -q",
+  "port": 5883,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/fxerkan/my_network_scanner",
+  "commit": "bdc01c4be88026c61207117a6f7f2a5af53127df",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "eafd99b9232d411d2c0c82def57ff08de105dac2baa5392041c2f6acde01e438"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Erkan Çiftçi",
+  "stars": 15,
+  "last_upstream_commit": "2026-12-15",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Flask web app for scanning and managing LAN devices that starts without any account; some discovery features simply find less in a container.",
+  "category": "security-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [
+   "nmap",
+   "iputils-ping",
+   "net-tools",
+   "iproute2",
+   "traceroute",
+   "xvfb",
+   "xauth"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -e \".[all,dev]\""
+  ],
+  "build": null,
+  "run": "python -m mynes",
+  "test": "xvfb-run -a python -m pytest tests/ -q",
+  "example": null,
+  "port": 5883,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5883",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5883/",
+  "title": "My Network Scanner (MyNeS)",
+  "elements": 95
+ },
+ "page_text": "İçeriğe geç\nMyNeS\nMy Network Scanner\nTara\nCihazlar\nKeşif\nUyarılar\nİçgörüler\nGüvenlik\nGeçmiş\nAyarlar\nDil\n🇹🇷 TR\n3\nTOPLAM CİHAZ\n3\nÇEVRİMİÇİ CİHAZ\n3\nCİHAZ TİPLERİ\n3\nÜRETİCİLER\nCihaz Ara\nCards\nTable\nGraph\nTopology\nHome plan\nFiltreler\n0\n❓\n192.168.1.1\nRouter/Modem\n🟢\n📝 Ana router - İnternet bağlantısı sağlar\nMAC:\naa:bb:cc:dd:ee:ff\nHostname:\nrouter.local\nÜretici:\nTP-Link\nSon Görülme:\n02.07.2025 10:30:00\n Açık Portlar\n80\n443\nDüzenle\nDetaylı Analiz\nDetaylar\n❓\n192.168.1.10\nMasaüstü Bilgisayar\n🟢\n📝 Ana geliştirme bilgisayarı\nMAC:\n11:22:33:44:55:66\nHostname:\ndesktop-pc\nÜretici:\nDell\nSon Görülme:\n02.07.2025 10:25:00\n Açık Portlar\n22\n3389\nDüzenle\nDetaylı Analiz\nDetaylar\n❓\n192.168.1.20\nAkıllı Telefon\n🟢\nMAC:\n77:88:99:aa:bb:cc\nHostname:\niphone-john\nÜretici:\nApple\nSon Görülme:\n02.07.2025 10:20:00\nDüzenle\nDetaylı Analiz\nDetaylar\nMyNeS v1.8.2\n·\n·\ndeveloped by FXerkan",
+ "attempts": 2,
+ "usage": {
+  "input": 58565,
+  "output": 2038,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13751
+ }
+}

@@ -1,0 +1,71 @@
+schema_version: 1
+id: sanger--traction-service
+name: Traction Service
+description: API to track samples, libraries and runs in PacBio and Nanopore DNA sequencing labs.
+category: inventory
+keywords: [lims, laboratory, genomics, sample tracking, research lab]
+stack: [ruby, ruby-on-rails, mysql, rabbitmq]
+app_type: api
+features:
+  - text: Imports samples in tubes or plates
+    evidence: [app/models/reception/resource_factory.rb]
+  - text: PacBio libraries and pools with volume checks
+    evidence: [app/models/aliquot.rb, app/models/pacbio/pool.rb]
+  - text: PacBio runs with sample sheet CSV
+    evidence: [app/models/pacbio/run.rb]
+  - text: Nanopore runs, flowcells and sample sheets
+    evidence: [app/models/ont/run.rb]
+  - text: QC results and decisions from CSV upload
+    evidence: [app/models/qc_results_upload_factory.rb]
+  - text: Groups pools by plate or tube rack
+    evidence: [app/models/multi_pool.rb]
+  - text: Publishes lab data to RabbitMQ
+    evidence: [app/messages/emq/publisher.rb]
+not_included: [Web interface for lab work, User accounts and roles, Label printing (printers are only listed), Rate limiting]
+good_for: Long-read sequencing labs needing a LIMS backend with a JSON:API
+not_for: Teams wanting a ready-made UI or general stock control
+data_model: [Sample, Request, Reception, Aliquot, 'Pacbio::Library', 'Pacbio::Pool', 'Pacbio::Run', 'Ont::Pool', 'Ont::Run', QcResult, TagSet]
+auth: [api-key, sso]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 564, loc: 31431, tokens: 486328}
+requires: [ruby 4.0.10, apt default-libmysqlclient-dev]
+setup: [bundle install, cp config/mailer.yml.example config/mailer.yml, cp config/bunny.yml.example config/bunny.yml, 'bin/rails db:setup']
+build: null
+run: bin/rails server -p 3100
+test: bundle exec rspec
+port: 3100
+open: /v1/library_types
+env_required: [TZ]
+config_files:
+  - {path: config/database.yml, purpose: Connects Rails to the local MySQL server.}
+structure:
+  - {path: config/routes.rb, role: API endpoints}
+  - {path: app/models, role: Lab entities and business rules}
+  - {path: app/resources/v1, role: 'JSON:API resource definitions'}
+  - {path: app/exchanges, role: Sample sheet and message builders}
+  - {path: app/messages, role: Message publishing}
+  - {path: app/controllers/concerns/authenticator.rb, role: API key and bearer token checks}
+  - {path: db/schema.rb, role: Database schema}
+customize:
+  - {what: Okta sign-in settings, where: config/auth.yml}
+  - {what: 'Pipeline, sample sheet and message settings', where: config/pipelines}
+  - {what: SMRT Link versions and well options, where: config/pacbio_smrt_link_versions.yml}
+  - {what: PacBio instrument types and limits, where: config/pacbio_instrument_types.yml}
+  - {what: 'Broker settings, set in the copy config/bunny.yml', where: config/bunny.yml.example}
+  - {what: Feature flags, where: config/feature_flags.yml}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', GET requests need no credentials, The /flipper feature flag UI has no login, CORS allows any origin, config/auth.yml defaults to the authors' UAT Okta settings]
+source: https://github.com/sanger/traction-service
+commit: "74dce422a5cf02253dc5b5af7c7168b0e93ea19f"
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b8c86d112f8380fd1ebef2ecf0ac4f327c4945e613d32548b56ccaa14f96310a}
+copyright: Copyright (c) 2024 Wellcome Sanger Institute - PSD
+stars: 5
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

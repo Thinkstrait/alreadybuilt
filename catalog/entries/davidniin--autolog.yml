@@ -1,0 +1,77 @@
+schema_version: 1
+id: davidniin--autolog
+name: AutoLog
+description: Logbook for car and motorbike owners to track fuel, expenses and reminders.
+category: expense-tracking
+keywords: [car, motorbike, fuel log, mileage, maintenance]
+stack: [javascript, vuejs, nodejs, hono, postgresql]
+app_type: web
+features:
+  - text: Fuel and EV charge log with full-to-full consumption
+    evidence: [web/src/calc.js]
+  - text: Expenses by category with photo or PDF attachments
+    evidence: [server/src/files.js]
+  - text: Date or mileage reminders with push alerts and calendar feed
+    evidence: [server/src/alerts.js, server/src/calendar.js]
+  - text: Fills forms from scanned invoices using on-device OCR
+    evidence: [web/src/receipt.js, web/src/ocr.js]
+  - text: Cost per month and per km, 12-month chart
+    evidence: [web/src/Costs.vue]
+  - text: Tyre and part wear tracking
+    evidence: [web/src/Parts.vue]
+  - text: Printable vehicle history report
+    evidence: [web/src/Report.vue]
+  - text: Offline edits sync later, with conflict review
+    evidence: [web/src/store.js]
+  - text: ZIP backup and restore, CSV import and export
+    evidence: [server/src/backup.js, web/src/dataio.js]
+not_included: [Email reminders, GPS trip tracking, Private data per user, OBD car readings]
+good_for: Owners or families logging a few cars or motorbikes, self-hosted
+not_for: Fleets needing roles or separate data per driver
+data_model: [vehicles, fuel, expenses, reminders, parts, files, autolog_user]
+auth: [api-key]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en, es]
+size: {files: 64, loc: 6752, tokens: 149301}
+requires: [node 24]
+setup: [cd web && npm ci --onnxruntime-node-install=skip, cd server && npm ci]
+build: cd web && npm run build
+run: node server/src/index.js
+test: cd web && npm test && cd ../server && npm test
+port: 8791
+open: /
+env_required: [DATABASE_URL, ALLOW_NO_AUTH, STATIC_DIR, FILES_DIR, PORT, ONNXRUNTIME_NODE_INSTALL, ONNXRUNTIME_NODE_INSTALL_CUDA]
+config_files: []
+structure:
+  - {path: web/src/App.vue, role: 'Main screen, tabs and edit flow'}
+  - {path: web/src/store.js, role: 'Local data, offline queue and sync'}
+  - {path: web/src/calc.js, role: Consumption and reminder calculations}
+  - {path: web/src/receipt.js, role: Extracts data from invoice and receipt text}
+  - {path: server/src/index.js, role: API routes and static web serving}
+  - {path: server/src/db.js, role: PostgreSQL schema and field validation}
+  - {path: server/src/security.js, role: 'Token check, attempt limit and CSP'}
+  - {path: site, role: Landing page}
+customize:
+  - {what: Interface texts and translations, where: web/src/i18n}
+  - {what: Colors and styles, where: web/src/style.css}
+  - {what: Installed app name and icons (server build), where: web/public/manifest.webmanifest}
+  - {what: Form fields and validation limits, where: web/src/forms.js}
+  - {what: Invoice scanner rules, where: web/src/receipt.js}
+  - {what: Push and calendar message texts, where: server/src/messages.js}
+  - {what: Database tables and fields, where: server/src/db.js}
+  - {what: 'Password and settings, set in a .env copy', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Phone-only build has no attachments, push or sync', Scanner downloads its OCR model and engine from the internet on first use, Push and phone install need HTTPS]
+source: https://github.com/davidniin/autolog
+commit: f908b02e2a049399386204185734ffe0425661a6
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a5aff62eb6aa71dc6a63fc27fd5c3d7e0d1117f22e5e15bab727d7004c6ab514}
+copyright: Copyright (c) 2026 The AutoLog contributors
+stars: 2
+last_upstream_commit: "2026-11-17"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

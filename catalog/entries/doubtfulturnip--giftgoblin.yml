@@ -1,0 +1,74 @@
+schema_version: 1
+id: doubtfulturnip--giftgoblin
+name: GiftGoblin
+description: Gift wishlists with reservations, Secret Santa and price tracking, for families and friends.
+category: social-network
+keywords: [wishlist, gift registry, secret santa, christmas, birthday]
+stack: [python, fastapi, react, typescript, postgresql]
+app_type: web
+features:
+  - text: Wishlists with priced items
+    evidence: [backend/app/api/lists.py]
+  - text: Gift reservations
+    evidence: [backend/app/api/items.py]
+  - text: Guest links to claim or pledge without an account
+    evidence: [backend/app/api/guest.py]
+  - text: Groups with invites
+    evidence: [backend/app/api/groups.py]
+  - text: Secret Santa with join links
+    evidence: [backend/app/api/santa_public.py]
+  - text: Web push to registered browsers
+    evidence: [backend/app/core/web_push.py]
+  - text: Password login with TOTP, or OIDC
+    evidence: [backend/app/api/auth.py]
+not_included: [Online payments, Interface translations, Browser extension, Passkey login]
+good_for: Self-hosted gift planning among family or friends
+not_for: Online stores or collecting money
+data_model: [User, WishList, Item, ItemReservation, Group, SecretSantaEvent]
+auth: [email-password, oauth]
+external_services: []
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 342, loc: 47115, tokens: 796345}
+requires: [python 3.12, node 22]
+setup: [python -m venv .venv, ".venv/bin/pip install -r backend/requirements-dev.txt", cd frontend && npm ci, cd backend && ../.venv/bin/alembic upgrade head]
+build: null
+run: (cd backend && ../.venv/bin/uvicorn app.main:app --port 8001) & cd frontend && npm run dev
+test: cd backend && ../.venv/bin/python -m pytest -q
+port: 3000
+open: /
+env_required: [PIP_USER, DATABASE_URL, REDIS_URL, SECRET_KEY, FRONTEND_URL, API_URL, VITE_API_URL]
+config_files: []
+structure:
+  - {path: backend/app/api, role: REST routes}
+  - {path: backend/app/models/wishlist.py, role: 'Wishlist, item and claim tables'}
+  - {path: backend/app/services, role: 'Santa, digest and achievement logic'}
+  - {path: backend/app/core, role: 'Settings, security, email'}
+  - {path: backend/alembic/versions, role: Database migrations}
+  - {path: worker/tasks.py, role: Price checks and background jobs}
+  - {path: frontend/src/pages, role: React screens}
+  - {path: frontend/src/services/api.ts, role: API client}
+  - {path: docker-compose.yml, role: 'Compose services: postgres, redis, backend, worker, beat, frontend'}
+customize:
+  - {what: Brand colour palettes, where: frontend/tailwind.config.js}
+  - {what: 'Surface, border and text colour variables', where: frontend/src/index.css}
+  - {what: Wordmark logo, where: frontend/public/wordmark.svg}
+  - {what: Navigation and page layout, where: frontend/src/components/Layout.tsx}
+  - {what: Email templates, where: backend/app/core/email_templates.py}
+  - {what: Shop page parsing for background price checks, where: worker/tasks.py}
+  - {what: Shop page parsing in the item API, where: backend/app/api/items.py}
+  - {what: 'SMTP, SSO and URLs: copy to .env and set there', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', Price checks and digests need the Celery worker and beat, Email needs an SMTP server, Price checks need internet access]
+source: https://github.com/DoubtfulTurnip/giftgoblin
+commit: bd0237c3810c7f806807f965e5b19ec0d1f98d17
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "7109351feef081f156bc876d98feb9766bcc154d0e58195fa7c568e064be2de1"}
+copyright: Copyright (c) 2025 GiftGoblin Contributors
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

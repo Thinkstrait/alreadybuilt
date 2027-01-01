@@ -1,0 +1,98 @@
+{
+ "category": "restaurant",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "hilmes--openres",
+  "backing_services": [],
+  "size": {
+   "files": 80,
+   "loc": 11284,
+   "tokens": 168884
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run demo",
+  "test": null,
+  "port": 4020,
+  "open": "/book",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/hilmes/openres",
+  "commit": "643b52dbb6557bf8ff9cbedc33b354ca2cada0b9",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "21f9e2af4461f35398171cd180dcf970b430181e529718bac61ca96a3adbd7e2"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 OpenRes contributors",
+  "stars": 2,
+  "last_upstream_commit": "2026-11-14",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete reservation and floor desk web app, and its documented demo mode runs on a local SQLite file without any external account.",
+  "category": "restaurant",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run demo",
+  "test": "npm test",
+  "example": null,
+  "port": 4020,
+  "open": "/book",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4020",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4020/book",
+  "title": "Your Restaurant · OpenRes",
+  "elements": 9
+ },
+ "page_text": "Local preview · Sample reservations · No guest emails sent Open staff desk ↗\nOPENRES\nBook Your Restaurant\n\n123 Example Street\n\nGuests\n1 guest\n2 guests\n3 guests\n4 guests\n5 guests\n6 guests\n7 guests\n8 guests\nDate\nNear\nSeating\nAnywhere\nDining room\nWindow\nBar area\nAVAILABLE TIMES\nAmerica/New_York\nNo tables available.\n\nTry another date, party size, or seating area.\n\nNeed another time?\n\nRequest a spot on the waitlist.\n\nJoin waitlist\n\nFor parties of more than 8, contact the venue. Need help?\n\nSTAFF DESK",
+ "attempts": 1,
+ "usage": {
+  "input": 12226,
+  "output": 739,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03184
+ }
+}

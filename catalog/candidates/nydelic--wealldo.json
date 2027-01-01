@@ -1,0 +1,155 @@
+{
+ "category": "todo-list",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "nydelic--wealldo",
+  "backing_services": [
+   "postgresql",
+   "smtp"
+  ],
+  "size": {
+   "files": 430,
+   "loc": 22436,
+   "tokens": 295282
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npx -y pnpm@12.14.0 install --frozen-lockfile"
+  ],
+  "build": "npx -y pnpm@12.14.0 build",
+  "run": "node docker/entrypoint.mjs",
+  "test": "npx -y pnpm@12.14.0 test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "JWT_SECRET",
+   "ORIGIN",
+   "HOST",
+   "PORT",
+   "SERVER_HOST",
+   "SERVER_PORT",
+   "PUBLIC_VAPID_KEY",
+   "npm_config_prefer_offline"
+  ],
+  "config_files": [],
+  "source": "https://github.com/nydelic/wealldo",
+  "commit": "16fc2da869c6ce228d3f8cb7dddd7a55a5d8e27a",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b7aafb4367eb842c77d12c43f59cca7db9bf060e261e9e929ff84858f0e42013"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Nydelic KlG",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-25",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "shared/src/utils/createSeedRand.ts is under CC-BY-SA-4.0",
+  "The page loads files from fonts.googleapis.com",
+  "Runs scripts during installation: app/package.json: prepare: svelte-kit sync || echo ''"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hostable household chore and expense web app that needs only PostgreSQL, with email and push notifications optional.",
+  "category": "todo-list",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-jwt-secret-for-local-checks-only-0123456789"
+   },
+   {
+    "name": "ORIGIN",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "HOST",
+    "value": "0.0.0.0"
+   },
+   {
+    "name": "PORT",
+    "value": "3000"
+   },
+   {
+    "name": "SERVER_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "SERVER_PORT",
+    "value": "3033"
+   },
+   {
+    "name": "PUBLIC_VAPID_KEY",
+    "value": "disabled"
+   },
+   {
+    "name": "npm_config_prefer_offline",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx -y pnpm@12.14.0 install --frozen-lockfile"
+  ],
+  "build": "npx -y pnpm@12.14.0 build",
+  "run": "node docker/entrypoint.mjs",
+  "test": "npx -y pnpm@12.14.0 test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Wealldo",
+  "elements": 29
+ },
+ "page_text": "Wealldo\nFeatures\nAbout\nLogin\nGet Started\nSimplify organizing your home and live together in harmony.\n\nYour ultimate chore and expense management app. Organize, track, and simplify your household tasks with ease.\n\nStart for free\nFair & Transparent\nNever argue about chores again.\n\nAssign tasks, set schedules, and keep track of who did what. Our fair scheduling algorithm ensures everyone contributes their fair share to the household.\n\nRecurring & Continuous Chores\nFair Rotation Algorithm\nPoints & Leaderboard System\nShared Finances\nKeep track of your shared expenses.\n\nLog expenses, manage a shared shopping list, and settle up easily. Wealldo calculates exactly who owes whom, so you don't have to.\n\nTrack who paid what\nCollaborative Shopping List\n1-Click Settlements\nStay Connected\nYour digital household corkboard.\n\nShare important links, pin notes, and keep all your household information in one easily accessible place for everyone.\n\nPinned Notes\nImportant Links\nHousehold Announcements\nReady ",
+ "attempts": 2,
+ "usage": {
+  "input": 57644,
+  "output": 4213,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15742
+ }
+}

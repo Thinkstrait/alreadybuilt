@@ -1,0 +1,72 @@
+schema_version: 1
+id: nydelic--wealldo
+name: Wealldo
+description: Shared chores, expenses and shopping lists for households and flatmates.
+category: todo-list
+keywords: [chores, roommates, household, family, split bills, shopping list, chore rota]
+stack: [typescript, sveltekit, nodejs, postgresql, kysely]
+app_type: web
+features:
+  - text: Households joined by invite link
+    evidence: ['app/src/routes/invite/[token]/processInvite.remote.ts']
+  - text: Chores with points; scheduled ones get a rotating or fixed assignee
+    evidence: [server/src/store/wealldo-project/handlers/createChore.ts]
+  - text: Points leaderboard
+    evidence: [app/src/lib/components/wealldo-project/Leaderboard.svelte]
+  - text: Shared expenses, settle-up and shopping list
+    evidence: [server/src/store/wealldo-project/handlers/financesHandlers.ts]
+  - text: Corkboard for notes and links
+    evidence: [server/src/store/wealldo-project/handlers/corkboardHandlers.ts]
+  - text: Live sync between devices
+    evidence: [server/src/index.ts]
+  - text: Push reminders for due chores
+    evidence: [server/src/notifications/reminderWorker.ts]
+not_included: [Choice of currency, Unequal expense splits, Online payments, Account deletion]
+good_for: Self-hosted chore and cost sharing among flatmates or families
+not_for: Business task management or accounting
+data_model: [user, wealldo-project, ChoreDefinition, Expense, ShoppingListItem]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql, smtp]
+ui_languages: [en]
+size: {files: 430, loc: 22436, tokens: 295282}
+requires: [node 24]
+setup: [npx -y pnpm@12.14.0 install --frozen-lockfile]
+build: npx -y pnpm@12.14.0 build
+run: node docker/entrypoint.mjs
+test: npx -y pnpm@12.14.0 test
+port: 3000
+open: /
+env_required: [DATABASE_URL, JWT_SECRET, ORIGIN, HOST, PORT, SERVER_HOST, SERVER_PORT, PUBLIC_VAPID_KEY, npm_config_prefer_offline]
+config_files: []
+structure:
+  - {path: app/src/routes, role: Pages and server functions}
+  - {path: app/src/lib/components/wealldo-project, role: Household screens and forms}
+  - {path: server/src/store/wealldo-project, role: 'Command handlers, mutators and validators'}
+  - {path: server/src/notifications, role: Push sending and chore reminders}
+  - {path: shared/src/store/wealldo-project, role: 'State types, scheduling and settlement logic'}
+  - {path: server/.config/migrations, role: Database schema}
+  - {path: docker/entrypoint.mjs, role: 'Production start: migrations, servers, WebSocket proxy'}
+customize:
+  - {what: Landing page texts, where: app/src/routes/+page.svelte}
+  - {what: Colours and theme, where: app/src/routes/styles.css}
+  - {what: Installed app name and icons, where: app/static/manifest.json}
+  - {what: Event notification texts, where: server/src/store/hooks.ts}
+  - {what: Reminder timing and texts, where: server/src/notifications/reminderWorker.ts}
+  - {what: Author's donation button, where: app/src/lib/components/BuyMeACoffeeButton.svelte}
+  - {what: Deployment settings; values go in .env, where: compose.prod.yaml}
+  - {what: Session lifetimes, where: app/src/lib/utils/auth.constants.ts}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', 'Finance pages show USD, but the new-expense notification shows euros', No rate limiting on logins, shared/src/utils/createSeedRand.ts is CC-BY-SA-4.0]
+source: https://github.com/nydelic/wealldo
+commit: "16fc2da869c6ce228d3f8cb7dddd7a55a5d8e27a"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b7aafb4367eb842c77d12c43f59cca7db9bf060e261e9e929ff84858f0e42013}
+copyright: Copyright (c) 2026 Nydelic KlG
+stars: 2
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

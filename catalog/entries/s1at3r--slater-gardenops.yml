@@ -1,0 +1,75 @@
+schema_version: 1
+id: s1at3r--slater-gardenops
+name: Slater GardenOps
+description: Plans crops and tracks seeds and harvests for gardens and small farms.
+category: inventory
+keywords: [garden, farm, planting, seeds, harvest, greenhouse, homestead]
+stack: [python, fastapi, react, postgresql]
+app_type: web
+features:
+  - text: Fields, blocks and beds in bed-feet
+    evidence: [backend/app/routers/fields.py]
+  - text: Frost-date planting plans
+    evidence: [backend/app/services/planner.py]
+  - text: Seed lot ledger and germination tests
+    evidence: [backend/app/routers/seeds.py]
+  - text: Printable seed lot labels
+    evidence: [frontend/src/pages/Seeds.tsx]
+  - text: Harvest log and revenue per bed-foot
+    evidence: [backend/app/routers/harvests.py]
+  - text: Care log and recurring tasks
+    evidence: [backend/app/routers/care.py]
+  - text: Forecast and frost alerts
+    evidence: [backend/app/services/weather.py]
+  - text: Degree days, disease risk, spray windows
+    evidence: [backend/app/services/agro.py]
+not_included: [User accounts or login, Email or push notifications, QR code scanning, Customer orders or CSA shares, CSV export, Irrigation control]
+good_for: Home gardens and market farms on a private network
+not_for: Public hosting without an added login
+data_model: [Field, Block, Bed, Crop, Planting, SeedLot, HarvestRecord, CareSchedule, Sensor]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 53, loc: 6426, tokens: 105505}
+requires: [python 3.12, node 22]
+setup: [python -m venv backend/.venv, 'backend/.venv/bin/pip install -e "backend[dev]"', npm --prefix frontend install]
+build: null
+run: backend/.venv/bin/uvicorn app.main:app --app-dir backend --port 8000 & npm --prefix frontend run dev
+test: cd backend && .venv/bin/pytest -q
+port: 5173
+open: /
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: backend/app/main.py, role: API startup and router registration}
+  - {path: backend/app/models.py, role: Database models}
+  - {path: backend/app/routers, role: API endpoints by area}
+  - {path: backend/app/services, role: 'Planning, agronomy, weather, inventory and MQTT logic'}
+  - {path: frontend/src/pages, role: One React page per section}
+  - {path: frontend/src/api.ts, role: Typed API client}
+  - {path: docker-compose.yml, role: 'Database, MQTT broker, API and web services'}
+  - {path: deploy/k8s, role: Kubernetes manifests}
+customize:
+  - {what: App name in sidebar and page navigation, where: frontend/src/App.tsx}
+  - {what: Colors and layout, where: frontend/src/styles.css}
+  - {what: Starter crop library, where: backend/app/seed.py}
+  - {what: 'Disease, spray and soil rules', where: backend/app/services/agro.py}
+  - {what: Seed lot states and asset tag prefix, where: backend/app/services/inventory.py}
+  - {what: Harvest destinations, where: frontend/src/pages/Harvests.tsx}
+  - {what: 'Database password, set in a .env copy', where: ".env.example"}
+  - {what: 'Backend settings: database, MQTT, weather', where: backend/app/config.py}
+known_issues: ['No login: anyone who can reach it can change or delete data', Weather features need internet access to Open-Meteo, Compose default database password is gardenops]
+source: https://github.com/s1at3r/slater-gardenops
+commit: "2d423e8239baa64bdd25cff9688056b442385687"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fef895b9f85aee2d21722f04da8f074c210ebacb1a24ef1c31e82426f5b6419f}
+copyright: Copyright (c) 2026 Jacob Slater and Slater GardenOps contributors
+stars: 0
+last_upstream_commit: "2026-12-14"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,79 @@
+schema_version: 1
+id: eboudrant--more-wax
+name: More'Wax
+description: Manages a personal vinyl record collection, using Discogs for search and prices.
+category: library-catalog
+keywords: [vinyl, records, lp, music collection, albums, record collector, barcode scanner]
+stack: [python, javascript, tailwindcss]
+app_type: web
+features:
+  - text: Adds records by barcode scan or Discogs search
+    evidence: [static/js/add-modal.js, server/discogs.py]
+  - text: Identifies cover photos with Claude
+    evidence: [server/images.py]
+  - text: Fetches Discogs marketplace prices
+    evidence: [server/discogs.py]
+  - text: Imports records from a Discogs collection
+    evidence: [server/sync.py]
+  - text: Shelf view and smart filters
+    evidence: [static/js/view-shelf.js, static/js/smart-filter.js]
+  - text: Logs listens per record
+    evidence: [server/listens.py]
+  - text: Optional Google sign-in limited to allowed emails
+    evidence: [server/auth.py]
+  - text: Exports the collection as JSON
+    evidence: [server/handler.py]
+  - text: Backs up data to Google Drive
+    evidence: [server/backup.py]
+not_included: [Separate collections per user, CSV import or export, Wantlist, Loan tracking, Price history, Offline mode]
+good_for: A vinyl collector self-hosting on a home network with a Discogs token.
+not_for: Public or multi-user sites, or cataloging without Discogs.
+data_model: [records, listens, sessions]
+auth: [oauth]
+external_services: [Discogs, Anthropic API (optional), Google OAuth (optional)]
+backing_services: []
+ui_languages: [en, de, fr, ja]
+size: {files: 54, loc: 13887, tokens: 218805}
+requires: [python 3.14, apt ffmpeg openssl]
+setup: []
+build: null
+run: python3 server.py
+test: python3 -m unittest discover -s tests -v
+port: 8765
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server.py, role: 'Entry point; starts HTTP, HTTPS and background threads'}
+  - {path: server/handler.py, role: 'HTTP routes, login gate and settings'}
+  - {path: server/database.py, role: JSON file storage for records}
+  - {path: server/discogs.py, role: Discogs API calls}
+  - {path: server/sync.py, role: Discogs collection sync and import}
+  - {path: server/images.py, role: 'Cover upload, conversion and identification'}
+  - {path: server/auth.py, role: Google sign-in and sessions}
+  - {path: server/backup.py, role: Google Drive backup}
+  - {path: static/index.html, role: Page markup and Tailwind setup}
+  - {path: static/js, role: Browser code for views and dialogs}
+  - {path: static/locales, role: Interface translations}
+  - {path: tests, role: Python unit tests and Playwright screenshot tests}
+customize:
+  - {what: 'Colors, theme and page layout', where: static/index.html}
+  - {what: Interface texts and translations, where: static/locales}
+  - {what: Record fields accepted on add and update, where: server/handler.py}
+  - {what: Record storage and schema migrations, where: server/database.py}
+  - {what: List of selectable Claude models, where: server/config.py}
+  - {what: Cover photo identification, where: server/images.py}
+known_issues: ['Path traversal: /covers/../.env serves saved tokens without login', 'No login by default; if enabled, direct LAN requests skip it', CORS allows any origin, Drive backup has no buttons in the interface, Browser loads scripts and styles from CDNs]
+source: https://github.com/eboudrant/more-wax
+commit: "1cb6f395639a34e7e9dc6024bc6634d035d31f3b"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "2b735571ca392ab41f5984be55552a3d37c6afacde13ac3b8ce7c0b8e91eb0d8"}
+copyright: Copyright (c) 2025 Emmanuel Boudrant
+stars: 9
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

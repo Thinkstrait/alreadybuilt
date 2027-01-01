@@ -1,0 +1,116 @@
+{
+ "category": "inventory",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "s1at3r--slater-gardenops",
+  "backing_services": [],
+  "size": {
+   "files": 53,
+   "loc": 6426,
+   "tokens": 105505
+  },
+  "requires": [
+   "python 3.12",
+   "node 22"
+  ],
+  "setup": [
+   "python -m venv backend/.venv",
+   "backend/.venv/bin/pip install -e \"backend[dev]\"",
+   "npm --prefix frontend install"
+  ],
+  "build": null,
+  "run": "backend/.venv/bin/uvicorn app.main:app --app-dir backend --port 8000 & npm --prefix frontend run dev",
+  "test": "cd backend && .venv/bin/pytest -q",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/s1at3r/slater-gardenops",
+  "commit": "2d423e8239baa64bdd25cff9688056b442385687",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "fef895b9f85aee2d21722f04da8f074c210ebacb1a24ef1c31e82426f5b6419f"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Jacob Slater and Slater GardenOps contributors",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-14",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "README.md is under CC-BY-4.0",
+  "Some requests of the first page fail without internet: /api/dashboard 500, /api/profile 500, /api/dashboard 500"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete garden management web app that runs locally on SQLite, with MQTT sensors and online weather data being optional.",
+  "category": "inventory",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv backend/.venv",
+   "backend/.venv/bin/pip install -e \"backend[dev]\"",
+   "npm --prefix frontend install"
+  ],
+  "build": null,
+  "run": "backend/.venv/bin/uvicorn app.main:app --app-dir backend --port 8000 & npm --prefix frontend run dev",
+  "test": "cd backend && .venv/bin/pytest -q",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/dashboard 500",
+   "/api/profile 500",
+   "/api/dashboard 500",
+   "/api/profile 500"
+  ],
+  "url": "http://[::1]:5173/",
+  "title": "Slater GardenOps",
+  "elements": 10
+ },
+ "page_text": "🌱\nGardenOps\n🏡 Dashboard\n🪴 Fields & beds\n🗓️ Crop planner\n🫘 Seed inventory\n🧺 Harvests\n💧 Water & feed\n🌦️ Weather & field\n🌡️ Greenhouse\n⚙️ Settings\nOpen source · MIT\nDashboard\n\nCan't reach the GardenOps API (Internal Server Error). Is the backend running?\n\nInternal Server Error",
+ "attempts": 2,
+ "usage": {
+  "input": 39277,
+  "output": 2977,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10832
+ }
+}

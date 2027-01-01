@@ -1,0 +1,73 @@
+schema_version: 1
+id: emfa-cz--dreal
+name: Dreal
+description: Self-hosted dream journal with statistics and opt-in sharing for one person or an invited group.
+category: notes
+keywords: [dream diary, journal, lucid dreaming, sleep log, mood tracker, nightmares]
+stack: [typescript, nodejs, fastify, react, sqlite]
+app_type: web
+features:
+  - text: Dream entries with Markdown text, types, tags, 1-5 ratings and lucid details
+    evidence: [server/services/dreams.ts, src/pages/DreamEditorPage.tsx]
+  - text: Search, filter and sort your dreams
+    evidence: [server/services/dreams.ts]
+  - text: Share dreams with members or chosen people, with comments and reactions
+    evidence: [server/services/social.ts, server/services/access.ts]
+  - text: 'Statistics: trends, heatmap, streaks, correlations, scatter plot'
+    evidence: [server/services/insights.ts, src/pages/InsightsPage.tsx]
+  - text: Expiring invite links; admins add, disable, delete and reset members
+    evidence: [server/routes/admin.ts]
+  - text: Export your journal as JSON or Markdown
+    evidence: [server/routes/dreams.ts]
+  - text: Appearance settings to choose a theme mode and an accent colour
+    evidence: [src/pages/settings/AppearanceTab.tsx, src/lib/theme.ts]
+not_included: [Image or audio attachments, Journal import, Email sending or reset by email, Reminders, Offline use, Two-factor or single sign-on]
+good_for: A person or small trusted group keeping a private dream diary on their own server
+not_for: Public communities that need open sign-up
+data_model: [users, user_preferences, sessions, invites, dreams, tags, dream_shares, comments, reactions]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 83, loc: 18860, tokens: 259769}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: npm start
+test: npm test
+port: 3000
+open: /
+env_required: [DB_PATH]
+config_files: []
+structure:
+  - {path: server/app.ts, role: 'Server setup, security headers, CSRF checks, static client'}
+  - {path: server/db.ts, role: 'SQLite wrapper, schema and migrations'}
+  - {path: server/routes, role: 'Auth, dream, sharing, export and admin endpoints'}
+  - {path: server/services, role: 'Dream, access, auth, sharing and statistics logic'}
+  - {path: server/lib, role: 'Constants, validation and security helpers'}
+  - {path: src/App.tsx, role: Client routes and sign-in guards}
+  - {path: src/pages, role: 'Screens, including sign-in and settings'}
+  - {path: src/components, role: 'React components, including charts and dialogs'}
+  - {path: tests, role: Vitest tests for the server}
+customize:
+  - {what: Logo and brand mark, where: src/components/Logo.tsx}
+  - {what: 'Colours, themes and styling', where: src/styles.css}
+  - {what: Meta tags and first-load page title, where: index.html}
+  - {what: 'Server limits, session length, login throttling', where: server/lib/constants.ts}
+  - {what: 'Database schema, by adding a migration', where: server/db.ts}
+  - {what: Server input and password rules, where: server/lib/validation.ts}
+  - {what: 'Host port and HTTPS cookie flag, set in a .env copy', where: ".env.example"}
+known_issues: ['Sign-in uses a username, not an email address']
+source: https://github.com/emfa-cz/dreal
+commit: "95b3ca247782ad4a544129bbe3594ae6a6bb968e"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "35fbd9c73a4bdb5c4c92a4cf24cde20e8709c9c16c09125e87c0d2c5667052ea"}
+copyright: Copyright (c) 2026 emfa-cz
+stars: 0
+last_upstream_commit: "2026-12-27"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

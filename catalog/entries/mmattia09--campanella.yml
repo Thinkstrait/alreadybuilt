@@ -1,0 +1,77 @@
+schema_version: 1
+id: mmattia09--campanella
+name: Campanella
+description: School planner for a student's timetable, tests and homework on Google Calendar.
+category: calendar
+keywords: [school planner, homework, student, timetable, exams, diary]
+stack: [typescript, nextjs, react, sqlite]
+app_type: web
+features:
+  - text: Google sign-in; the first account owns the instance
+    evidence: [src/app/api/auth/callback/route.ts]
+  - text: Calendar views with numbered school periods
+    evidence: [src/components/timeline.tsx]
+  - text: Weekday timetable, proposed from past lessons
+    evidence: [src/lib/schedule.ts, src/app/actions.ts]
+  - text: Add tests, oral tests, substitutions and events
+    evidence: [src/app/actions.ts]
+  - text: Asks whether a past test happened or moved
+    evidence: [src/components/outcome-prompt.tsx]
+  - text: Homework with estimated hours, split into sessions
+    evidence: [src/lib/tasks.ts]
+  - text: Inbox API to add tasks from scripts or Shortcuts
+    evidence: [src/app/api/inbox/route.ts]
+  - text: Scoped, revocable API tokens
+    evidence: [src/lib/api-tokens.ts]
+  - text: Database backup download
+    evidence: [src/app/api/backup/route.ts]
+not_included: [Grades or marks, Reminders or notifications, Multiple user accounts, Offline use, Calendars other than Google]
+good_for: One student who wants a self-hosted planner kept in Google Calendar.
+not_for: Schools, classes or teams, or people without a Google account.
+data_model: [CalEvent, Task, InboxItem, ApiToken, Schedule]
+auth: [oauth, api-key]
+external_services: [Google Cloud OAuth client, Google Calendar]
+backing_services: []
+ui_languages: [it]
+size: {files: 111, loc: 8535, tokens: 142381}
+requires: [node 24]
+setup: [npx --yes pnpm@12.23.0 install --frozen-lockfile]
+build: npm run build
+run: npm start
+test: npm test
+port: 3000
+open: /login
+env_required: [GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, AUTH_SECRET, BASE_URL, DATABASE_PATH]
+config_files: []
+structure:
+  - {path: src/app/(app), role: Signed-in pages and drawers}
+  - {path: src/app/actions.ts, role: 'Server actions for events, tasks and settings'}
+  - {path: src/app/api, role: 'Auth, inbox, sync, backup and health routes'}
+  - {path: src/components, role: Interface components}
+  - {path: src/lib/events.ts, role: 'Google Calendar reads, writes and in-memory cache'}
+  - {path: src/lib/writes.ts, role: Background queue for Google writes}
+  - {path: src/lib/db.ts, role: SQLite schema and access}
+  - {path: scripts/fake-calendar.mjs, role: Fake Calendar API for development}
+customize:
+  - {what: 'Google keys, secret and URL, set in a .env copy', where: ".env.example"}
+  - {what: App name and install settings, where: src/app/manifest.ts}
+  - {what: Theme and styles, where: src/app/globals.css}
+  - {what: Default event and subject colours, where: src/lib/colors.ts}
+  - {what: Default timetable and period rules, where: src/lib/schedule.ts}
+  - {what: Time zone and date handling, where: src/lib/time.ts}
+  - {what: Event types and lesson replacement rules, where: src/lib/event-model.ts}
+  - {what: Database tables, where: src/lib/db.ts}
+known_issues: [Needs internet access to Google, Time zone is fixed to Europe/Rome, Google tokens are stored unencrypted in SQLite, A restart can lose a save still queued for Google]
+source: https://github.com/mmattia09/campanella
+commit: "2e88b28023144844b8a78e7130adea15ec9f0b60"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ad05096e8779039b13209262050568c5acd03f49c0f5968075443fd76cee5daa}
+copyright: Copyright (c) 2026 mmattia09
+stars: 0
+last_upstream_commit: "2026-12-24"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

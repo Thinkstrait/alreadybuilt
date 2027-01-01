@@ -1,0 +1,130 @@
+{
+ "category": "forms-surveys",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "dfe-digital--refer-serious-misconduct",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 778,
+   "loc": 24889,
+   "tokens": 344716
+  },
+  "requires": [
+   "ruby 3.4.4",
+   "node 20",
+   "apt chromium libpq-dev"
+  ],
+  "setup": [
+   "bundle install",
+   "yarn install --frozen-lockfile",
+   "bin/rails db:prepare"
+  ],
+  "build": "yarn build && yarn build:css",
+  "run": "bin/rails server -p 3000",
+  "test": null,
+  "port": 3000,
+  "open": "/start",
+  "env_required": [
+   "DATABASE_URL",
+   "GOVUK_NOTIFY_API_KEY",
+   "PUPPETEER_SKIP_DOWNLOAD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/DFE-Digital/refer-serious-misconduct",
+  "commit": "2e90ee62a7f769b99e32a5ba69a5ec3bed285b2c",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENCE",
+    "sha256": "713382d515bc09f5bef2e826d48ae995b8507392a0286872b4a581cd85d54a7d"
+   }
+  ],
+  "copyright": "Copyright © 2022 Crown Copyright (Department for Education)",
+  "stars": 3,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 4,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: RubyGems/activestorage GHSA-f3w6-w445-fwh9, RubyGems/websocket-driver GHSA-pf93-24xc-xgxc, npm/basic-ftp GHSA-5rq4-664w-9x2c, npm/immutable GHSA-wf6x-7x77-mvgw"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Rails web service that runs with PostgreSQL and Redis; the Notify, Azure and BigQuery accounts are only needed for some features.",
+  "category": "forms-surveys",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:3.4.4-bookworm",
+  "packages": [
+   "libpq-dev",
+   "chromium"
+  ],
+  "php_extensions": [],
+  "node": "20",
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "GOVUK_NOTIFY_API_KEY",
+    "value": "fake-key"
+   },
+   {
+    "name": "PUPPETEER_SKIP_DOWNLOAD",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle install",
+   "yarn install --frozen-lockfile",
+   "bin/rails db:prepare"
+  ],
+  "build": "yarn build && yarn build:css",
+  "run": "bin/rails server -p 3000",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/start",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/referral-type",
+  "title": "Are you making a referral as an employer or member of the public? - Refer serious misconduct by a teacher in England - GOV.UK",
+  "elements": 16
+ },
+ "page_text": "Skip to main content\nRefer serious misconduct by a teacher in England\n\nBetaThis is a new service – your feedback will help us to improve it.\n\nBack\nAre you making a referral as an employer or member of the public?\nI’m referring as an employer\nI’m referring as a member of the public\nContinue\nGet help\n\nEmail: misconduct.teacher@education.gov.uk\nYou’ll get a response within 3 working days.\n\nFooter links\nAccessibility Cookies Privacy notice\n All content is available under the Open Government Licence v3.0, except where otherwise stated\n© Crown copyright",
+ "attempts": 1,
+ "usage": {
+  "input": 31047,
+  "output": 2021,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0823
+ }
+}
