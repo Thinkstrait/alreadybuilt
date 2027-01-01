@@ -1,0 +1,109 @@
+{
+ "category": "kanban",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "zombeatz--zomello",
+  "backing_services": [],
+  "size": {
+   "files": 266,
+   "loc": 58397,
+   "tokens": 1065769
+  },
+  "requires": [
+   "rust 1",
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run server",
+  "run": "server/target/release/zomello-server",
+  "test": "npm test",
+  "port": 7311,
+  "open": "/",
+  "env_required": [
+   "ZOMELLO_DATA",
+   "ZOMELLO_PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/ZomBeatz/Zomello",
+  "commit": "0a8f2086915c9df737b3866edf8231f36bc4723b",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "09e9126bdb5a79963e22260a59dbf4dc7f618389496878757dfc7489e2a528ae"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 ZomBeatz Media",
+  "stars": 24,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Zomello is a complete kanban planner whose self-hosted server serves the web app and stores data locally, with no external account or service.",
+  "category": "kanban",
+  "app_type": "web",
+  "verify": "web",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "ZOMELLO_DATA",
+    "value": "data"
+   },
+   {
+    "name": "ZOMELLO_PORT",
+    "value": "7311"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run server",
+  "run": "server/target/release/zomello-server",
+  "test": "npm test",
+  "example": null,
+  "port": 7311,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:7311",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:7311/",
+  "title": "Zomello",
+  "elements": 8
+ },
+ "page_text": "Set up your Zomello Server\n\nCreate the first account. It's the admin: it can add people and manage every board.\n\nSetup code\nOnly whoever runs the server can make the admin account. The code is in the server's window or log, on the line that starts “First run”.\nYour name\nUsername\nPassword\nPassword again\nCreate admin account",
+ "attempts": 1,
+ "usage": {
+  "input": 29852,
+  "output": 1149,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07119
+ }
+}

@@ -1,0 +1,75 @@
+schema_version: 1
+id: alexxit--go2rtc
+name: go2rtc
+description: Server that takes camera feeds and restreams them to browsers and smart home systems.
+category: video-streaming
+keywords: [camera, cctv, ip camera, security camera, live view, surveillance, smart home, doorbell]
+stack: [go, javascript, webrtc, ffmpeg]
+app_type: web
+features:
+  - text: Pulls camera feeds over RTSP, ONVIF and other protocols
+    evidence: [internal/rtsp/rtsp.go, internal/onvif/onvif.go]
+  - text: Serves browsers over WebRTC, HLS, MP4 or MJPEG
+    evidence: [internal/webrtc/webrtc.go, internal/hls/hls.go]
+  - text: Two-way audio with supported cameras
+    evidence: [internal/streams/add_consumer.go]
+  - text: Transcodes streams with FFmpeg
+    evidence: [internal/ffmpeg/ffmpeg.go]
+  - text: Publishes streams to RTMP services
+    evidence: [internal/streams/publish.go, internal/rtmp/rtmp.go]
+  - text: Web UI to view, add and configure streams
+    evidence: [www/index.html, www/config.html]
+  - text: HTTP API that saves stream changes to YAML
+    evidence: [internal/streams/api.go]
+  - text: Exports cameras to Apple HomeKit
+    evidence: [internal/homekit/server.go]
+not_included: [Scheduled recording and playback timeline, Motion or object detection, Pan-tilt-zoom controls, User accounts and roles]
+good_for: Home or smart home setups that need low-delay viewing of IP cameras in a browser.
+not_for: Use as a video recorder (NVR) or a hosted multi-user video platform.
+data_model: [streams, preload, publish]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 648, loc: 94360, tokens: 1076919}
+requires: [go 1.26, apt ffmpeg]
+setup: [go mod download]
+build: go build -trimpath -o go2rtc .
+run: "./go2rtc"
+test: go test ./... -timeout 15s
+port: 1984
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: Registers and starts the modules}
+  - {path: internal/streams, role: Stream registry and source-to-viewer matching}
+  - {path: internal, role: 'One module per protocol or camera brand, plus API and config'}
+  - {path: pkg, role: 'Protocol, codec and container implementations'}
+  - {path: internal/api, role: 'HTTP server, Basic auth, config and log endpoints'}
+  - {path: www, role: Static web UI pages and browser player}
+  - {path: tests, role: End-to-end scenario tests}
+  - {path: docker, role: Dockerfiles}
+customize:
+  - {what: Home page with the stream list, where: www/index.html}
+  - {what: Shared menu and page styles, where: www/main.js}
+  - {what: Browser video player behavior, where: www/video-rtc.js}
+  - {what: 'Web port, login and HTTPS defaults', where: internal/api/api.go}
+  - {what: RTSP port and default media, where: internal/rtsp/rtsp.go}
+  - {what: WebRTC port and STUN servers, where: internal/webrtc/webrtc.go}
+  - {what: FFmpeg transcoding settings, where: internal/ffmpeg/ffmpeg.go}
+  - {what: Which source modules are built in, where: main.go}
+known_issues: ['No password by default: anyone reaching port 1984 can rewrite the config, which can run commands.', The optional web login is skipped for localhost unless local_auth is set., RTSP port 8554 has no password by default.]
+source: https://github.com/AlexxIT/go2rtc
+commit: "8d505ade6bcfcea618ed058e17149c21024bb82f"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b0dcf4855af5a72b4dfbd9117c207b330f4cc35658576a0b5351d6e2becac546}
+copyright: Copyright (c) 2022 Alexey Khit
+stars: 15084
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

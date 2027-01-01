@@ -1,0 +1,130 @@
+{
+ "category": "music-player",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mopidy--mopidy",
+  "backing_services": [],
+  "size": {
+   "files": 193,
+   "loc": 24567,
+   "tokens": 370148
+  },
+  "requires": [
+   "python 3.13",
+   "apt gir1.2-gst-plugins-base-1.0",
+   "apt gir1.2-gstreamer-1.0",
+   "apt gstreamer1.0-plugins-base",
+   "apt gstreamer1.0-plugins-good",
+   "apt gstreamer1.0-plugins-ugly",
+   "apt gstreamer1.0-tools libcairo2-dev",
+   "apt libgirepository-2.0-dev"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install --upgrade pip",
+   ".venv/bin/pip install -e . --group tests"
+  ],
+  "build": null,
+  "run": ".venv/bin/mopidy",
+  "test": ".venv/bin/python -m pytest",
+  "port": 6680,
+  "open": "/mopidy/",
+  "env_required": [
+   "SETUPTOOLS_SCM_PRETEND_VERSION",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/mopidy/mopidy",
+  "commit": "57e64f04e863288c4e856931ad2b942f4b90da11",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": null,
+  "stars": 8621,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Mopidy is a complete music server with a built-in HTTP interface, and it starts without a sound device or any account.",
+  "category": "music-player",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.13-trixie",
+  "packages": [
+   "pkg-config",
+   "libcairo2-dev",
+   "libgirepository-2.0-dev",
+   "libglib2.0-dev",
+   "gir1.2-gstreamer-1.0",
+   "gir1.2-gst-plugins-base-1.0",
+   "gstreamer1.0-tools",
+   "gstreamer1.0-plugins-base",
+   "gstreamer1.0-plugins-good",
+   "gstreamer1.0-plugins-ugly"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SETUPTOOLS_SCM_PRETEND_VERSION",
+    "value": "4.0.0"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install --upgrade pip",
+   ".venv/bin/pip install -e . --group tests"
+  ],
+  "build": null,
+  "run": ".venv/bin/mopidy",
+  "test": ".venv/bin/python -m pytest",
+  "example": null,
+  "port": 6680,
+  "open": "/mopidy/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:6680",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:6680/mopidy/",
+  "title": "Mopidy",
+  "elements": 1
+ },
+ "page_text": "Mopidy\n\nThis web server is a part of the Mopidy music server. To learn more about Mopidy, please visit www.mopidy.com.\n\nWeb clients\n\nWeb clients which are installed as Mopidy extensions will automatically appear here.",
+ "attempts": 2,
+ "usage": {
+  "input": 32016,
+  "output": 3129,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09532
+ }
+}

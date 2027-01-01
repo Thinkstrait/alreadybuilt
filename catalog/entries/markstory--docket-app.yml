@@ -1,0 +1,71 @@
+schema_version: 1
+id: markstory--docket-app
+name: Docket
+description: Self-hosted personal task list with a feed reader and Google Calendar events.
+category: todo-list
+keywords: [todo, tasks, planner, projects, rss reader, news, calendar]
+stack: [php, cakephp, htmx, typescript]
+app_type: web
+features:
+  - text: Tasks with due dates, Today and Upcoming views, trash
+    evidence: [plugins/Tasks/config/routes.php]
+  - text: Projects with sections, subtasks and reordering
+    evidence: [plugins/Tasks/config/routes.php]
+  - text: Feed subscriptions in categories, mark as read
+    evidence: [plugins/Feeds/config/routes.php]
+  - text: Read-only Google Calendar sync
+    evidence: [plugins/Calendar/src/Service/CalendarService.php]
+  - text: Sign-up, profile and password reset
+    evidence: [src/Controller/UsersController.php]
+  - text: Flutter mobile client
+    evidence: [flutterapp/lib/main.dart]
+  - text: Keyboard shortcuts
+    evidence: [assets/js/extensions/hotkeys.ts]
+not_included: [Recurring tasks, Task reminders, Task priorities, Project sharing, Task search, Label management, OPML import]
+good_for: One person self-hosting tasks and feeds
+not_for: Teams that share or assign work
+data_model: [User, Project, ProjectSection, Task, Subtask, Feed, FeedItem, FeedCategory, FeedSubscription, CalendarSource, CalendarItem]
+auth: [email-password, api-key]
+external_services: [Google Calendar (optional)]
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 527, loc: 49940, tokens: 754950}
+requires: [php 8.3, composer, php extensions in composer.json, node 22, apt git unzip]
+setup: [composer install --no-interaction, cp -n config/app_local.example.php config/app_local.php || true, cp tests/Fixture/google-auth.json config/google-auth.json, npm install, bin/cake migrations migrate]
+build: npm run build
+run: bin/cake server -H 0.0.0.0 -p 8765
+test: vendor/bin/phpunit
+port: 8765
+open: /
+env_required: [DATABASE_URL, DATABASE_TEST_URL, DEBUG, APP_FULL_BASE_URL, SECURITY_SALT]
+config_files: []
+structure:
+  - {path: plugins/Tasks, role: 'Tasks, projects, sections and subtasks'}
+  - {path: plugins/Feeds, role: Feed reader}
+  - {path: plugins/Calendar, role: Google Calendar sync}
+  - {path: src, role: 'Accounts, API tokens and app setup'}
+  - {path: templates, role: 'Shared layouts, account pages and emails'}
+  - {path: assets, role: 'htmx extensions, web components and Sass'}
+  - {path: config/Migrations, role: Database schema}
+  - {path: flutterapp, role: Flutter mobile client}
+customize:
+  - {what: Colors and theme variables, where: assets/sass/_variables.scss}
+  - {what: Sidebar navigation and logo, where: templates/layout/sidebar.php}
+  - {what: Landing page text, where: templates/Pages/home.php}
+  - {what: 'Database and email, set in a copy named app_local.php', where: config/app_local.example.php}
+  - {what: Password and account rules, where: src/Model/Table/UsersTable.php}
+  - {what: Email texts, where: templates/email}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', 'Password reset token hash is never checked: a forged token can set any user''s password', Scheduled feed updates need cron to run bin/cake feed_sync]
+source: https://github.com/markstory/docket-app
+commit: "65567984c57a540eb635f6ad6d990595ea1044a4"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8e2fa0eddfcbd1770653f03d6a3038ac9f091771a0099b9910026fd69c6b5c19"}
+copyright: Copyright (c) 2020, Mark Story (http://mark-story.com)
+stars: 29
+last_upstream_commit: "2026-12-12"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

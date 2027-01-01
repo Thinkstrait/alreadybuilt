@@ -1,0 +1,148 @@
+{
+ "category": "habit-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "edrisranjbar--lifeos",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 331,
+   "loc": 40807,
+   "tokens": 917321
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions pdo_mysql",
+   "node 22",
+   "apt unzip"
+  ],
+  "setup": [
+   "cp docker/config.php config.php",
+   "mkdir -p laravel/bootstrap/cache laravel/storage/framework/{cache,sessions,views} laravel/storage/logs",
+   "composer install --working-dir=laravel",
+   "npm ci --prefix frontend"
+  ],
+  "build": "npm run build --prefix frontend",
+  "run": "php -S localhost:8000 -t laravel/public laravel/public/index.php",
+  "test": "php tests/api_test.php && php tests/obligations_test.php && php tests/credentials_test.php",
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "LIFEOS_DB_HOST",
+   "LIFEOS_DB_NAME",
+   "LIFEOS_DB_USER",
+   "LIFEOS_DB_PASSWORD",
+   "LIFEOS_USERNAME",
+   "LIFEOS_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/edrisranjbar/lifeos",
+  "commit": "144adc29c23556d998328146c2acfda8e92877b0",
+  "main_language": "vue",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "f16aca6ab139eb4a17d0f0adda95ea61290e2f113f2a560b31d324ac3aaef9bc"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Edris Ranjbar",
+  "stars": 145,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "frontend/src/views/workspace.vue is under CC-BY-3.0"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted dashboard web app that needs only PHP and MySQL, with email, AI and weather as optional extras.",
+  "category": "habit-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [
+   "unzip"
+  ],
+  "php_extensions": [
+   "pdo_mysql"
+  ],
+  "node": "22",
+  "services": [
+   "mysql"
+  ],
+  "env": [
+   {
+    "name": "LIFEOS_DB_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "LIFEOS_DB_NAME",
+    "value": "app"
+   },
+   {
+    "name": "LIFEOS_DB_USER",
+    "value": "app"
+   },
+   {
+    "name": "LIFEOS_DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "LIFEOS_USERNAME",
+    "value": "me"
+   },
+   {
+    "name": "LIFEOS_PASSWORD",
+    "value": "test-password-1234"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp docker/config.php config.php",
+   "mkdir -p laravel/bootstrap/cache laravel/storage/framework/{cache,sessions,views} laravel/storage/logs",
+   "composer install --working-dir=laravel",
+   "npm ci --prefix frontend"
+  ],
+  "build": "npm run build --prefix frontend",
+  "run": "php -S localhost:8000 -t laravel/public laravel/public/index.php",
+  "test": "php tests/api_test.php && php tests/obligations_test.php && php tests/credentials_test.php",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:8000/login.php?redirect=%2F",
+  "title": "Sign in · Edi Life OS",
+  "elements": 3
+ },
+ "page_text": "Welcome\nUsername\nPassword\nSign in",
+ "attempts": 1,
+ "usage": {
+  "input": 30897,
+  "output": 1713,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07892
+ }
+}

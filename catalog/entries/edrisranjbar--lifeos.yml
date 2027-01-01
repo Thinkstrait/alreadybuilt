@@ -1,0 +1,72 @@
+schema_version: 1
+id: edrisranjbar--lifeos
+name: Edi Life OS
+description: Self-hosted personal dashboard for habits, goals, tasks, money and notes.
+category: habit-tracking
+keywords: [habits, goals, planner, budget, pomodoro, to-do]
+stack: [vuejs, php, laravel, mysql, typescript]
+app_type: web
+features:
+  - text: SMART goals with checklists
+    evidence: [frontend/src/spa/GoalsRoute.vue]
+  - text: Expenses, income, budgets and debts
+    evidence: [frontend/src/spa/FinanceRoute.vue, frontend/src/spa/FinanceObligations.vue]
+  - text: Kanban boards and to-do lists
+    evidence: [frontend/src/spa/KanbanRoute.vue, frontend/src/spa/TodoRoute.vue]
+  - text: Pomodoro focus timer with music
+    evidence: [frontend/src/spa/FocusRoute.vue]
+  - text: Notepad documents can be shared
+    evidence: [lib/notepad_shares.php]
+  - text: Read-only IMAP inbox and AI summary
+    evidence: [lib/mail.php]
+  - text: Token API and MCP server for AI tools
+    evidence: [lib/api_router.php, mcp/src/tools.js]
+  - text: Owner-managed private accounts
+    evidence: [laravel/app/Http/Controllers/UsersController.php]
+not_included: [Public sign-up, Password reset by email, Two-factor login, Bank account sync]
+good_for: One person or a household wanting a self-hosted life planner
+not_for: Teams that need shared boards
+data_model: [app_users, app_state, habits, habit_logs, mail_accounts]
+auth: [email-password, api-key]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en, fa, fr]
+size: {files: 331, loc: 40807, tokens: 917321}
+requires: [php 8.4, composer, php extensions pdo_mysql, node 22, apt unzip]
+setup: [cp docker/config.php config.php, 'mkdir -p laravel/bootstrap/cache laravel/storage/framework/{cache,sessions,views} laravel/storage/logs', composer install --working-dir=laravel, npm ci --prefix frontend]
+build: npm run build --prefix frontend
+run: php -S localhost:8000 -t laravel/public laravel/public/index.php
+test: php tests/api_test.php && php tests/obligations_test.php && php tests/credentials_test.php
+port: 8000
+open: /
+env_required: [LIFEOS_DB_HOST, LIFEOS_DB_NAME, LIFEOS_DB_USER, LIFEOS_DB_PASSWORD, LIFEOS_USERNAME, LIFEOS_PASSWORD]
+config_files: []
+structure:
+  - {path: frontend/src/spa, role: 'Vue screens, router and client models'}
+  - {path: laravel/routes/web.php, role: Browser and API routes}
+  - {path: laravel/app/Http/Controllers, role: Request handlers}
+  - {path: lib, role: PHP domain logic and database schema}
+  - {path: public_html/assets, role: 'Styles, shared scripts, translations and music'}
+  - {path: mcp/src, role: MCP server that calls the HTTP API}
+customize:
+  - {what: 'Database, login, timezone, weather (copy to config.php)', where: config.example.php}
+  - {what: Docker settings (copy to .env), where: ".env.example"}
+  - {what: Sidebar navigation, where: frontend/src/spa/WorkspaceNav.vue}
+  - {what: Base styles, where: public_html/assets/base.css}
+  - {what: Interface translations, where: public_html/assets/i18n}
+  - {what: Starter habits and database migrations, where: lib/schema.php}
+  - {what: Focus timer music, where: public_html/assets/music}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', frontend/src/views/workspace.vue is under CC-BY-3.0., Morabba fonts are bundled without a license file., First sign-in password must be 12-72 bytes.]
+source: https://github.com/edrisranjbar/lifeos
+commit: "144adc29c23556d998328146c2acfda8e92877b0"
+main_language: vuejs
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f16aca6ab139eb4a17d0f0adda95ea61290e2f113f2a560b31d324ac3aaef9bc}
+copyright: Copyright (c) 2026 Edris Ranjbar
+stars: 145
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

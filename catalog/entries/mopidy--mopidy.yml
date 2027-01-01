@@ -1,0 +1,76 @@
+schema_version: 1
+id: mopidy--mopidy
+name: Mopidy
+description: Headless music server that plays local files and streams, controlled by client apps.
+category: music-player
+keywords: [music server, jukebox, music player, home audio, radio, playlists]
+stack: [python, gstreamer, tornado, pykka]
+app_type: api
+features:
+  - text: Plays local music files from set folders
+    evidence: [src/mopidy/_exts/file/backend.py]
+  - text: Plays internet stream addresses
+    evidence: [src/mopidy/_exts/stream/actor.py]
+  - text: Track queue with random, repeat, single and consume modes
+    evidence: [src/mopidy/core/_tracklist.py]
+  - text: Play, pause, seek and skip tracks
+    evidence: [src/mopidy/core/_playback.py]
+  - text: Create, edit and delete M3U playlists
+    evidence: [src/mopidy/_exts/m3u/playlists.py]
+  - text: Volume and mute control
+    evidence: [src/mopidy/core/_mixer.py]
+  - text: JSON-RPC control over HTTP and WebSocket
+    evidence: [src/mopidy/_exts/http/handlers.py]
+  - text: Plugins can add music sources and frontends
+    evidence: [src/mopidy/ext/_extension.py]
+  - text: Can restore queue and volume after restart
+    evidence: [src/mopidy/core/_actor.py]
+not_included: [Web player interface for controlling playback, Spotify or SoundCloud without extra plugins, MPD protocol without a separate plugin, User accounts or authentication, Search of local files, HTTPS in the built-in web server]
+good_for: A base for a home jukebox or speaker with your own client or plugin.
+not_for: Playing audio in the listener's browser, or a multi-user online service.
+data_model: [Track, Album, Artist, Playlist, TlTrack, StoredState]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 193, loc: 24567, tokens: 370148}
+requires: [python 3.13, apt gir1.2-gst-plugins-base-1.0, apt gir1.2-gstreamer-1.0, apt gstreamer1.0-plugins-base, apt gstreamer1.0-plugins-good, apt gstreamer1.0-plugins-ugly, apt gstreamer1.0-tools libcairo2-dev, apt libgirepository-2.0-dev]
+setup: [python -m venv .venv, ".venv/bin/pip install --upgrade pip", ".venv/bin/pip install -e . --group tests"]
+build: null
+run: ".venv/bin/mopidy"
+test: ".venv/bin/python -m pytest"
+port: 6680
+open: /mopidy/
+env_required: [SETUPTOOLS_SCM_PRETEND_VERSION, PIP_USER]
+config_files: []
+structure:
+  - {path: src/mopidy/core, role: 'Playback, queue, library, playlists and history logic'}
+  - {path: src/mopidy/_exts/http, role: 'Web server, JSON-RPC and WebSocket events'}
+  - {path: src/mopidy/_exts/file, role: Local file music source}
+  - {path: src/mopidy/_exts/m3u, role: Playlists stored as M3U files}
+  - {path: src/mopidy/audio, role: GStreamer audio output}
+  - {path: src/mopidy/backend, role: Interface for new music sources}
+  - {path: src/mopidy/_app, role: 'Command line, configuration and startup'}
+  - {path: src/mopidy/models, role: 'Track, album, artist and playlist models'}
+  - {path: tests, role: pytest test suite}
+customize:
+  - {what: 'Default audio output, data folders and queue limit', where: src/mopidy/_app/default.conf}
+  - {what: 'Web server address, port, origins and default client', where: src/mopidy/_exts/http/ext.conf}
+  - {what: Music folders and file source defaults, where: src/mopidy/_exts/file/ext.conf}
+  - {what: Start page of the web server, where: src/mopidy/_exts/http/data/clients.html}
+  - {what: Objects exposed over JSON-RPC, where: src/mopidy/_exts/http/handlers.py}
+  - {what: Registration of bundled extensions, where: pyproject.toml}
+known_issues: [HTTP API has no authentication; it listens on 127.0.0.1 by default, Needs Python 3.13 and system GStreamer and GObject libraries]
+source: https://github.com/mopidy/mopidy
+commit: "57e64f04e863288c4e856931ad2b942f4b90da11"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: null
+stars: 8621
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

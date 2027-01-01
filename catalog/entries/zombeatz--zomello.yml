@@ -1,0 +1,77 @@
+schema_version: 1
+id: zombeatz--zomello
+name: Zomello
+description: Kanban planner for individuals, families and teams, used on one device or a self-hosted server.
+category: kanban
+keywords: [task board, to-do, planner, project, family chores, team tasks, calendar]
+stack: [typescript, react, rust, tauri, sqlite, axum]
+app_type: web
+features:
+  - text: Kanban boards with drag-and-drop cards
+    evidence: [src/components/views/KanbanView.tsx]
+  - text: Calendar and timeline views
+    evidence: [src/components/views/CalendarView.tsx, src/components/views/TimelineView.tsx]
+  - text: Server accounts with admin controls and two-step sign-in
+    evidence: [server/src/admin.rs, server/src/totp.rs]
+  - text: Shared boards with member roles and live updates
+    evidence: [server/src/sharing.rs, server/src/sync.rs]
+  - text: Board chat on the server
+    evidence: [server/src/chat.rs]
+  - text: Request forms for boards
+    evidence: [server/src/forms.rs]
+  - text: Server API with access keys
+    evidence: [server/src/api.rs]
+  - text: Import of Trello and Microsoft Planner files
+    evidence: [src/importers.ts]
+  - text: AI prompts to copy, and import of pasted AI replies
+    evidence: [src/ai.ts]
+not_included: [Email notifications, Single sign-on or social login, Webhooks, CalDAV sync, Online payments]
+good_for: Self-hosted task boards for a family or team, or a local planner with no account.
+not_for: Organizations that need single sign-on or email alerts.
+data_model: [Board, List, Card, Sprint, CardTemplate, users, sessions]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, it]
+size: {files: 266, loc: 58397, tokens: 1065769}
+requires: [rust 1, node 22]
+setup: [npm ci]
+build: npm run server
+run: server/target/release/zomello-server
+test: npm test
+port: 7311
+open: /
+env_required: [ZOMELLO_DATA, ZOMELLO_PORT]
+config_files: []
+structure:
+  - {path: src/components, role: React screens and dialogs}
+  - {path: src/store.ts, role: Client state and board actions}
+  - {path: src/types.ts, role: Data model types}
+  - {path: server/src/main.rs, role: 'Server settings, commands and API routes'}
+  - {path: server/src/db.rs, role: SQLite database setup}
+  - {path: server/src/sync.rs, role: 'Loads user data, saves changes, streams live events'}
+  - {path: src-tauri/src, role: Rust side of the desktop and mobile apps}
+  - {path: src/locales, role: Translation files}
+customize:
+  - {what: Colors and visual styles, where: src/styles.css}
+  - {what: Logo shown in the app, where: src/components/Logo.tsx}
+  - {what: Built-in board templates, where: src/boardTemplates.ts}
+  - {what: Feature groups and presets, where: src/features.ts}
+  - {what: Installed web app name and icons, where: public/manifest.webmanifest}
+  - {what: Desktop app name and bundle settings, where: src-tauri/tauri.conf.json}
+  - {what: 'Server TLS, public URL and other Docker settings', where: docker-compose.yml}
+  - {what: Board role permission rules on the server, where: server/src/access.rs}
+known_issues: [Phone notifications while the app is closed use the author's push relay by default.]
+source: https://github.com/ZomBeatz/Zomello
+commit: "0a8f2086915c9df737b3866edf8231f36bc4723b"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "09e9126bdb5a79963e22260a59dbf4dc7f618389496878757dfc7489e2a528ae"}
+copyright: Copyright (c) 2026 ZomBeatz Media
+stars: 24
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

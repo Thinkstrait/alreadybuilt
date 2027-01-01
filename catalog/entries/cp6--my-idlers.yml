@@ -1,0 +1,75 @@
+schema_version: 1
+id: cp6--my-idlers
+name: My Idlers
+description: Self-hosted tracker for people with servers, hosting plans and domains to record costs.
+category: asset-management
+keywords: [server inventory, vps, hosting, domains, renewal dates, cost tracking, benchmarks, sysadmin]
+stack: [php, laravel, mysql, bootstrap]
+app_type: web
+features:
+  - text: Records servers with specs, IPs, price and due date
+    evidence: [app/Models/Server.php]
+  - text: Tracks shared, reseller, seedbox, domain, DNS and misc services
+    evidence: [routes/web.php]
+  - text: Dashboard of costs in a chosen currency and due dates
+    evidence: [app/Models/Home.php]
+  - text: Stores YABS server benchmarks sent to the API and compares them
+    evidence: [app/Models/Yabs.php]
+  - text: JSON and CSV export
+    evidence: [app/Services/ExportService.php]
+  - text: Token API; servers can be added, edited and deleted
+    evidence: [routes/api.php]
+  - text: Optional public server list
+    evidence: [app/Http/Controllers/ServerController.php]
+not_included: [Due date reminders by email, Scheduled uptime monitoring, Per-user data or roles]
+good_for: Self-hosters keeping track of VPS, hosting and domain costs
+not_for: Live server monitoring, or teams needing separate access per user
+data_model: [Server, Shared, Reseller, SeedBoxes, Domains, DNS, Misc, Pricing, Yabs]
+auth: [email-password, api-key]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 332, loc: 26432, tokens: 410363}
+requires: [php 8.4, composer, php extensions in composer.json]
+setup: [composer install, 'php artisan key:generate', 'php artisan migrate:fresh --seed --force']
+build: null
+run: php artisan serve --host=0.0.0.0 --port=8000
+test: null
+port: 8000
+open: /login
+env_required: []
+config_files:
+  - {path: ".env", purpose: 'Laravel environment settings: database connection and demo data seeding.'}
+structure:
+  - {path: routes/web.php, role: Web page routes}
+  - {path: routes/api.php, role: API routes}
+  - {path: app/Http/Controllers, role: Request handling and validation}
+  - {path: app/Models, role: 'Data models, cost and due date logic'}
+  - {path: app/Services/ExportService.php, role: JSON and CSV export}
+  - {path: resources/views, role: Blade pages}
+  - {path: database/migrations, role: Database schema}
+  - {path: database/seeders, role: Starting and demo data}
+  - {path: public, role: 'Built CSS, JavaScript and fonts'}
+customize:
+  - {what: Menu links and brand, where: resources/views/layouts/navigation.blade.php}
+  - {what: App name, where: config/app.php}
+  - {what: Dashboard layout, where: resources/views/home.blade.php}
+  - {what: Light theme styles (rebuild assets), where: resources/css/light.css}
+  - {what: Currency rates source and term calculations, where: app/Models/Pricing.php}
+  - {what: Starting list of providers, where: database/seeders/ProvidersSeeder.php}
+  - {what: Server type names and OS icons, where: app/Models/Server.php}
+  - {what: Signup limit and new account rules, where: app/Http/Controllers/Auth/RegisteredUserController.php}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', MAX_USERS (default 1) is not checked when the signup form is submitted, ".env.example is missing", Needs internet for exchange rates and IP lookups, "1 package with a critical vulnerability", 'Bundled icons and fonts: CC BY 4.0, OFL 1.1', Demo seed adds admin@admin.com / password]
+source: https://github.com/cp6/my-idlers
+commit: "07bc328fb4bd6004f82ad968f02ebd727c03a799"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e0f2c93c52cacc26980972aba0b808bcc6ecc62337a3b5e2fa07dbf03d846a16}
+copyright: Copyright (c) 2021 corbpie
+stars: 402
+last_upstream_commit: "2026-02-10"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}
