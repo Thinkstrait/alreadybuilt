@@ -1,0 +1,113 @@
+{
+ "category": "asset-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "fearmikey--vectura-garage-server",
+  "backing_services": [],
+  "size": {
+   "files": 162,
+   "loc": 39496,
+   "tokens": 925781
+  },
+  "requires": [
+   "java 21"
+  ],
+  "setup": [
+   "./gradlew --no-daemon test --tests '*ConfigTest'"
+  ],
+  "build": "./gradlew --no-daemon installDist",
+  "run": "build/install/garage-server/bin/garage-server",
+  "test": "./gradlew --no-daemon --offline test",
+  "port": 8080,
+  "open": "/login",
+  "env_required": [
+   "GARAGE_DATA_DIR",
+   "GARAGE_ADMIN_USER",
+   "GARAGE_ADMIN_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/fearmikey/Vectura-Garage-Server",
+  "commit": "85fdcc0649a0489a7058b1817cac46001c577aff",
+  "main_language": "kotlin",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "573b6f77a32f352d5dacdaaeb63f90f0f6146e17ea74f384053719897f5ed5ae"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 FearMikey",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted web dashboard and sync server that stores data in embedded SQLite and needs no external account.",
+  "category": "asset-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "eclipse-temurin:21-jdk",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "GARAGE_DATA_DIR",
+    "value": "data"
+   },
+   {
+    "name": "GARAGE_ADMIN_USER",
+    "value": "admin"
+   },
+   {
+    "name": "GARAGE_ADMIN_PASSWORD",
+    "value": "test-password-123"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "./gradlew --no-daemon test --tests '*ConfigTest'"
+  ],
+  "build": "./gradlew --no-daemon installDist",
+  "run": "build/install/garage-server/bin/garage-server",
+  "test": "./gradlew --no-daemon --offline test",
+  "example": null,
+  "port": 8080,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login",
+  "title": "Sign in · Vectura Garage Server",
+  "elements": 15
+ },
+ "page_text": "Skip to content\nVectura Garage Server\n\nSign in to see your vehicles.\n\nUsername\nPassword\nSign in\n\nForgot password?\n\nVectura Garage Server 1.7.0\nYour Vectura Garage data stays on this server.\nGet the Android app\nReport an issue\nBuy me a coffee",
+ "attempts": 1,
+ "usage": {
+  "input": 25235,
+  "output": 1633,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0668
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "category": "media-library",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "chevalierbenoit--cbzforge",
+  "backing_services": [],
+  "size": {
+   "files": 137,
+   "loc": 13683,
+   "tokens": 213097
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions gd, intl, zip",
+   "node 22",
+   "apt poppler-utils unzip"
+  ],
+  "setup": [
+   "composer install --no-scripts",
+   "php importmap-from-npm.php",
+   "php bin/console importmap:install",
+   "php bin/console doctrine:migrations:migrate --no-interaction"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t public",
+  "test": "php vendor/bin/phpunit",
+  "port": 8000,
+  "open": "/setup",
+  "env_required": [
+   "APP_SECRET"
+  ],
+  "config_files": [
+   {
+    "path": "importmap-from-npm.php",
+    "purpose": "Gets the importmap.php browser packages from npm, since cdn.jsdelivr.net is blocked."
+   }
+  ],
+  "source": "https://github.com/chevalierbenoit/cbzforge",
+  "commit": "678233154bf40eab50d932b8d0d57f9093aa5017",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "fafdf4deceef47499be4e81843e8300d6f03861bc445a674e4e125c68f71a195"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Benoît Chevalier",
+  "stars": 5,
+  "last_upstream_commit": "2026-11-08",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Symfony web app for managing a comic library that runs on SQLite; only metadata scraping needs internet.",
+  "category": "media-library",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [
+   "poppler-utils",
+   "unzip"
+  ],
+  "php_extensions": [
+   "zip",
+   "gd",
+   "intl"
+  ],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "APP_SECRET",
+    "value": "test-secret-for-local-run-only-0123456789"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "importmap-from-npm.php",
+    "purpose": "Gets the importmap.php browser packages from npm, since cdn.jsdelivr.net is blocked.",
+    "content": "<?php\n\n$installed = [];\nforeach (require __DIR__.'/importmap.php' as $name => $entry) {\n    if (!isset($entry['version'])) {\n        continue;\n    }\n    $parts = explode('/', $name);\n    $length = str_starts_with($name, '@') ? 2 : 1;\n    $package = implode('/', array_slice($parts, 0, $length));\n    $path = implode('/', array_slice($parts, $length));\n    $type = $entry['type'] ?? 'js';\n\n    passthru('npm install --prefix var/npm '.escapeshellarg($package.'@'.$entry['version']), $code);\n    if (0 !== $code) {\n        exit($code);\n    }\n\n    $dir = 'var/npm/node_modules/'.$package;\n    $meta = json_decode(file_get_contents($dir.'/package.json'), true);\n    if ('' === $path) {\n        $source = $dir.'/'.('css' === $type ? $meta['style'] : ($meta['module'] ?? $meta['main']));\n        $target = 'assets/vendor/'.$name.'/'.basename($package).'.index.'.$type;\n    } else {\n        $source = $dir.'/'.$path;\n        $target = 'assets/vendor/'.$name;\n        if (!str_ends_with($target, '.'.$type)) {\n            $target .= '.'.$type;\n        }\n    }\n\n    is_dir(dirname($target)) || mkdir(dirname($target), 0777, true);\n    if (!copy($source, $target)) {\n        exit(1);\n    }\n    $installed[$name] = ['version' => $entry['version'], 'dependencies' => [], 'extraFiles' => []];\n}\n\nis_dir('assets/vendor') || mkdir('assets/vendor', 0777, true);\nfile_put_contents('assets/vendor/installed.php', '<?php return '.var_export($installed, true).\";\\n\");\n"
+   }
+  ],
+  "setup": [
+   "composer install --no-scripts",
+   "php importmap-from-npm.php",
+   "php bin/console importmap:install",
+   "php bin/console doctrine:migrations:migrate --no-interaction"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t public",
+  "test": "php vendor/bin/phpunit",
+  "example": null,
+  "port": 8000,
+  "open": "/setup",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/setup",
+  "title": "Create the administrator — cbzforge",
+  "elements": 28
+ },
+ "page_text": "cbzforge\ncbzforge\nCreate the administrator\n\nThis is the only account of this installation. It opens every page, so choose a strong password.\n\nUsername\nPassword\nConfirm the password\n\nAt least 10 characters.\n\nCreate the account\nRequest\n200\n@\napp_setup\nApi Platform Request\nTime\n41\nms\nMemory\n12.0\nMiB\n1\nTranslation\n8\nn/a\n15\nms\nDb\n5\nin 0.58 ms\nConfig\nv8.1.5",
+ "attempts": 2,
+ "usage": {
+  "input": 52790,
+  "output": 8218,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.18776
+ }
+}

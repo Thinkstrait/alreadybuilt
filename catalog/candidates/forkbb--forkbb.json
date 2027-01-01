@@ -1,0 +1,117 @@
+{
+ "category": "forum",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "forkbb--forkbb",
+  "backing_services": [],
+  "size": {
+   "files": 438,
+   "loc": 90591,
+   "tokens": 1169535
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions gd, intl"
+  ],
+  "setup": [
+   "cp public/index.dist.php public/index.php"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t public router.php",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "router.php",
+    "purpose": "Serves versioned static file names with the PHP built-in server, as the Apache and NGINX rewrite rules do."
+   }
+  ],
+  "source": "https://github.com/forkbb/forkbb",
+  "commit": "24e6852fcf057ac5a87258c1aa55d47d872e78ef",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c6903c4f0bd658f182183457445bcfe63861e5d7d0d045c17d6185c240971ba1"
+   }
+  ],
+  "copyright": "Copyright (c) 2017-2026 Visman (mio.visman@yandex.ru, https://github.com/MioVisman)",
+  "stars": 38,
+  "last_upstream_commit": "2026-12-28",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "public/style/other/fa/LICENSE.txt is under CC-BY-3.0",
+  "public/style/other/fa/LICENSE.txt is under CC-BY-4.0",
+  "public/js/sc/sceditor.js is under MPL-2.0",
+  "public/style/other/fa/LICENSE.txt is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "ForkBB is a complete PHP forum application that shows its web installer on first start and can use SQLite, without any external account.",
+  "category": "forum",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "intl",
+   "gd"
+  ],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [
+   {
+    "path": "router.php",
+    "content": "<?php\n// Router for the PHP built-in server. It does what the rewrite rule in nginx.dist.conf does:\n// /style/name.v.123.css is served from public/style/name.css\n$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);\n\nif (preg_match('%^(/(?:style|js|img)/.+)\\.v\\.\\d+\\.(css|js|png|jpg|gif|svg|webp)$%', $path, $m) && !str_contains($path, '..')) {\n    $file = __DIR__ . '/public' . $m[1] . '.' . $m[2];\n\n    if (is_file($file)) {\n        $types = ['css' => 'text/css', 'js' => 'text/javascript', 'png' => 'image/png', 'jpg' => 'image/jpeg', 'gif' => 'image/gif', 'svg' => 'image/svg+xml', 'webp' => 'image/webp'];\n        header('Content-Type: ' . $types[$m[2]]);\n        readfile($file);\n\n        return true;\n    }\n}\n\nreturn false;\n",
+    "purpose": "Serves versioned static file names with the PHP built-in server, as the Apache and NGINX rewrite rules do."
+   }
+  ],
+  "setup": [
+   "cp public/index.dist.php public/index.php"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t public router.php",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/admin/install",
+  "title": "ForkBB Installation",
+  "elements": 17
+ },
+ "page_text": "ForkBB Installation\n\nYou are about to install ForkBB. In order to install ForkBB, you must complete the form set out below. If you encounter any difficulties with the installation, please refer to the documentation.\n\nChoose the install script language\nInstall language\nEnglish\nEspañol\nFrançais\nРусский\n简体中文\n\nThe language used for this install script. The default language used for the board itself can be set below.\n\nChange language\n\nInstall ForkBB rev.102\n\nDatabase setup\n\nAll information we need to create a connection with your database.\n\nDatabase type\nSQLite (PDO)\n\nSelect a database. We support SQLite, MySQL and PostgreSQL.\n\nDatabase server hostname\n\nYou should be able to get this info from your web host, if localhost does not work.\n\nDatabase name\n\nThe name of the database you want to install ForkBB on.\n\nDatabase username\nDatabase password\n\nYour database username and password (ignore of SQLite).\n\nTable prefix\n\nThe prefix may contain the letters a to z, any numbers and the underscore char",
+ "attempts": 3,
+ "usage": {
+  "input": 34907,
+  "output": 3960,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10941
+ }
+}

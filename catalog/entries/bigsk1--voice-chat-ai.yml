@@ -1,0 +1,78 @@
+schema_version: 1
+id: bigsk1--voice-chat-ai
+name: Voice Chat AI
+description: Lets one user talk aloud with AI characters using cloud or local models.
+category: chatbot-rag
+keywords: [voice assistant, talk to ai, ai companion, roleplay, characters, story games, voice chatbot]
+stack: [python, fastapi, javascript]
+app_type: web
+features:
+  - text: Spoken conversations with selectable characters
+    evidence: [app/app_logic.py, app/transcription.py]
+  - text: Chat via OpenAI, xAI, Anthropic or Ollama
+    evidence: [app/app.py]
+  - text: Speech via cloud APIs, Kokoro or Spark-TTS
+    evidence: [app/app.py]
+  - text: OpenAI or local Faster Whisper transcription
+    evidence: [app/transcription.py]
+  - text: Live WebRTC voice chat (Realtime)
+    evidence: [app/static/js/webrtc_realtime.js, app/main.py]
+  - text: Detected mood changes the reply style
+    evidence: [app/app.py, app/enhanced_logic.py]
+  - text: Story and game history saved per character
+    evidence: [app/app_logic.py]
+  - text: Describes the host screen on voice command
+    evidence: [app/app.py]
+  - text: Terminal version
+    evidence: [cli.py]
+not_included: [User accounts and login, Database storage, Typed messages on the Dashboard, Character editor in the web UI, Separate sessions per user]
+good_for: A personal voice companion or roleplay app on one computer
+not_for: Public or multi-user hosting
+data_model: [conversation_history]
+auth: [none]
+external_services: [OpenAI (default; local options exist)]
+backing_services: []
+ui_languages: [en]
+size: {files: 69, loc: 17149, tokens: 279778}
+requires: [python 3.11, apt ffmpeg libsndfile1 portaudio19-dev]
+setup: [cp .env.sample .env, cp elevenlabs_voices.json.example elevenlabs_voices.json, python -m pip install -r requirements.txt pytest]
+build: null
+run: python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+test: python -m pytest tests
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: app/main.py, role: FastAPI routes and WebSockets}
+  - {path: app/app.py, role: 'Chat and speech providers, mood, screenshots'}
+  - {path: app/app_logic.py, role: Dashboard conversation control and history}
+  - {path: app/enhanced_logic.py, role: OpenAI Enhanced mode loop}
+  - {path: app/transcription.py, role: Audio recording and transcription}
+  - {path: app/openai_realtime.py, role: Realtime session settings}
+  - {path: app/templates, role: HTML pages}
+  - {path: app/static, role: Browser scripts and styles}
+  - {path: characters, role: 'Prompts, mood prompts and voice samples per character'}
+  - {path: cli.py, role: Terminal version}
+customize:
+  - {what: Add or edit characters and their personalities, where: characters}
+  - {what: 'Default providers, models, voices (copy to .env)', where: ".env.sample"}
+  - {what: 'Page titles, branding and layout', where: app/templates}
+  - {what: Colors and styling, where: app/static/css/styles.css}
+  - {what: OpenAI chat model list and defaults, where: app/chat_models.py}
+  - {what: OpenAI Realtime session and turn detection, where: app/openai_realtime.py}
+  - {what: ElevenLabs voices (copy without .example), where: elevenlabs_voices.json.example}
+known_issues: ['No sign-in and CORS allows any origin: anyone reaching the port can start the mic and spend API credit', 'Dashboard and Enhanced record and play audio on the server machine, not in the browser', History and current character are shared by connected browsers, Needs ffmpeg and PortAudio installed]
+source: https://github.com/bigsk1/voice-chat-ai
+commit: c459911e1a5cd703a5821c469cd77ce4756d6f56
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "3afafcb79ff7b88aef74764252dcba4f615b7c2270d33c3782ea0dc91888b2cb"}
+copyright: Copyright (c) 2024 bigsk1
+stars: 479
+last_upstream_commit: "2026-12-14"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

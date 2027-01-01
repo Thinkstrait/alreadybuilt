@@ -1,0 +1,81 @@
+schema_version: 1
+id: ericleung001--nas-filehub
+name: Filehub
+description: Self-hosted web file manager with sharing for multiple users on a NAS or server.
+category: file-sharing
+keywords: [file manager, cloud drive, nas, share links, family, office, photos]
+stack: [go, sqlite, javascript]
+app_type: web
+features:
+  - text: User home folders and shared folders with permissions
+    evidence: [internal/api/server.go]
+  - text: Resumable uploads with name conflict choices
+    evidence: [internal/api/upload_sessions.go]
+  - text: Recycle bin with restore and purge
+    evidence: [internal/api/trash_api.go]
+  - text: Public links with optional expiry and password
+    evidence: [internal/api/links.go]
+  - text: Read or read/write sharing with other users
+    evidence: [internal/api/item_shares.go]
+  - text: WebDAV access at /dav/
+    evidence: [internal/api/webdav.go]
+  - text: TOTP two-factor login
+    evidence: [internal/api/totp.go]
+  - text: Optional OpenID Connect sign-in
+    evidence: [internal/api/oidc.go]
+  - text: Optional ONLYOFFICE document editing
+    evidence: [internal/api/onlyoffice.go]
+  - text: Photo albums and in-browser photo editor
+    evidence: [internal/api/albums.go, web/static/app.js]
+not_included: [Search inside file contents, Desktop or mobile sync apps, Upload-only file request links, Interface translations]
+good_for: Households or small teams hosting their own files with Docker or one binary.
+not_for: Users who need device sync clients or object storage.
+data_model: [User, Share, ShareGrant, LinkShare, item_shares, albums, audit_log]
+auth: [email-password, sso]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 106, loc: 32722, tokens: 412451}
+requires: [go 1.27, apt ffmpeg]
+setup: [go mod download]
+build: go build -o nas-filehub ./cmd/server
+run: "./nas-filehub"
+test: go test ./...
+port: 8080
+open: /
+env_required: [ADMIN_USER, ADMIN_PASSWORD, SESSION_SECRET, SECURE_COOKIES, LISTEN_ADDR, DATA_ROOT, DB_PATH, THUMB_CACHE_DIR]
+config_files: []
+structure:
+  - {path: cmd/server/main.go, role: 'Startup, admin seeding and background cleanup'}
+  - {path: internal/api, role: HTTP routes and handlers}
+  - {path: internal/db, role: SQLite schema and queries}
+  - {path: internal/files, role: 'Filesystem operations, search and zip'}
+  - {path: internal/config/config.go, role: Environment variable settings}
+  - {path: internal/thumb, role: ffmpeg thumbnail generation}
+  - {path: web/static/index.html, role: Page markup}
+  - {path: web/static/app.js, role: Front-end logic}
+  - {path: web/static/style.css, role: Styles}
+  - {path: scripts/docker-entrypoint.sh, role: Container first-boot secrets and user IDs}
+customize:
+  - {what: Page text and login screen branding, where: web/static/index.html}
+  - {what: Colors and layout, where: web/static/style.css}
+  - {what: Docker settings; a .env file sets only some of them, where: docker-compose.yml}
+  - {what: Default upload limit and login lockout, where: internal/config/config.go}
+  - {what: Password rules, where: internal/db/password_policy.go}
+  - {what: Notification emails, where: internal/api/notify.go}
+  - {what: Database tables, where: internal/db}
+  - {what: API routes, where: internal/api/server.go}
+known_issues: [Bundled HEIC converter in web/static/vendor is LGPL-3.0., 'docker-compose.yml expects an HTTPS proxy: loopback port, secure cookies.', Thumbnails need ffmpeg.]
+source: https://github.com/ericleung001/nas-filehub
+commit: "3969b9ef22871d858250aa1fac603f50bc65f8b4"
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "593f014c5a2169ce6cb90cb687271e50cec97cc56e3f210e0ea31e3b84d1a493"}
+copyright: Copyright 2026 Eric
+stars: 6
+last_upstream_commit: "2026-12-03"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

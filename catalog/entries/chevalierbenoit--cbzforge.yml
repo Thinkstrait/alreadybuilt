@@ -1,0 +1,74 @@
+schema_version: 1
+id: chevalierbenoit--cbzforge
+name: cbzforge
+description: 'Web app for tidying a comic library: adds metadata, converts files to CBZ and renames them.'
+category: library-catalog
+keywords: [comics, manga, comic books, metadata, bulk rename, organizer]
+stack: [php, symfony, sqlite, stimulus]
+app_type: web
+features:
+  - text: Browse library folders with cover thumbnails
+    evidence: [src/Controller/LibraryController.php]
+  - text: Search Bedetheque, Google Books, MangaDex and Open Library
+    evidence: [src/Scraper/ScraperInterface.php]
+  - text: Write, edit or remove ComicInfo.xml in CBZ files
+    evidence: [src/Service/MetadataService.php]
+  - text: Convert a CBR, PDF or EPUB file to CBZ and delete the original file
+    evidence: [src/Controller/ConvertController.php, src/Service/ConversionService.php]
+  - text: Preview and apply template-based renames
+    evidence: [src/Controller/RenameController.php]
+  - text: Background job history with retry and purge
+    evidence: [src/Controller/TaskController.php]
+  - text: Manage library folders and metadata sources
+    evidence: [src/Controller/AdminController.php]
+not_included: [Comic page reader, File upload or download, Multiple user accounts, API keys for the REST API]
+good_for: One owner of comic or manga files stored on their own server
+not_for: Reading comics online or sharing a library among several users
+data_model: [Library, Task, Setting, User]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en, fr]
+size: {files: 137, loc: 13683, tokens: 213097}
+requires: [php 8.4, composer, 'php extensions gd, intl, zip', node 22, apt poppler-utils unzip]
+setup: [composer install --no-scripts, php importmap-from-npm.php, 'php bin/console importmap:install', 'php bin/console doctrine:migrations:migrate --no-interaction']
+build: null
+run: php -S 0.0.0.0:8000 -t public
+test: php vendor/bin/phpunit
+port: 8000
+open: /setup
+env_required: [APP_SECRET]
+config_files:
+  - {path: importmap-from-npm.php, purpose: 'Gets the importmap.php browser packages from npm, since cdn.jsdelivr.net is blocked.'}
+structure:
+  - {path: src/Controller, role: Pages and JSON endpoints}
+  - {path: src/Service, role: 'Archive, conversion, metadata and rename logic'}
+  - {path: src/Scraper, role: One class per metadata source}
+  - {path: src/Entity, role: Doctrine entities}
+  - {path: src/MessageHandler, role: Background conversion and scraping jobs}
+  - {path: templates, role: Twig pages}
+  - {path: assets/controllers, role: 'Stimulus scripts for scraping, renaming and tasks'}
+  - {path: docker, role: 'Image, web server and process supervisor setup'}
+customize:
+  - {what: Add a metadata source, where: src/Scraper}
+  - {what: Page layout and header, where: templates/base.html.twig}
+  - {what: Colors and styling, where: assets/styles/app.css}
+  - {what: English server-rendered texts, where: translations/messages.en.yaml}
+  - {what: English texts used by scripts, where: public/translations/en.json}
+  - {what: Rename template placeholders, where: src/Service/RenameTemplate.php}
+  - {what: File types shown in libraries, where: src/Service/LibraryService.php}
+  - {what: 'Database URL, overridden in a .env.local copy', where: ".env"}
+known_issues: ['Single-file rename allows ../ in names, so files can leave the library', 'A .cbr that is really a ZIP is unpacked without path checks, allowing writes outside the target', CBR needs the unrar tool and PDF needs pdftoppm, 'Queued jobs need a running messenger:consume worker', Metadata search needs internet; Google Books also needs an API key]
+source: https://github.com/chevalierbenoit/cbzforge
+commit: "678233154bf40eab50d932b8d0d57f9093aa5017"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fafdf4deceef47499be4e81843e8300d6f03861bc445a674e4e125c68f71a195}
+copyright: Copyright (c) 2026 Benoît Chevalier
+stars: 5
+last_upstream_commit: "2026-11-08"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

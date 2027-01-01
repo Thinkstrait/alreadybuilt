@@ -1,0 +1,78 @@
+schema_version: 1
+id: sette7blo--platai
+name: Platai
+description: Self-hosted recipe, meal plan, pantry and grocery list app for one household.
+category: recipes
+keywords: [recipe book, meal planner, shopping list, pantry, cooking, kitchen]
+stack: [javascript, typescript, nodejs, sqlite, vite]
+app_type: web
+features:
+  - text: Recipe library with search, filters, images and archive
+    evidence: [src/server/recipes/service.js]
+  - text: Import recipes from URL or schema.org JSON; optional AI import from text or photo
+    evidence: [src/server/imports/service.js]
+  - text: Week meal plan, templates and non-AI suggestions
+    evidence: [src/server/meal-plan/service.js]
+  - text: Grocery list from the plan, minus pantry stock
+    evidence: [src/server/groceries/service.js]
+  - text: Pantry with amounts and staples
+    evidence: [src/server/pantry/service.js]
+  - text: Cook log and screen-awake cook mode
+    evidence: [src/server/recipes/cook-log.js, src/client/recipes/keep-awake.ts]
+  - text: Optional AI chef for recipes and meal plans
+    evidence: [src/server/chef/service.js]
+  - text: Backup and restore of data and images
+    evidence: [src/server/backup/service.js]
+not_included: [User accounts and login, Service worker for offline use, Barcode scanning, Pantry expiry dates, Nutrition beyond calories]
+good_for: A household on a home network or VPN that cooks from its own recipes.
+not_for: Public or multi-user sites needing accounts.
+data_model: [recipes, foods, pantry_items, plan_entries, plan_templates, grocery_lines, cook_log, api_keys]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 246, loc: 20905, tokens: 389251}
+requires: [node 24]
+setup: [cp .env.example .env, npm ci]
+build: npm run build
+run: npm start
+test: npm test
+port: 3192
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/server/app.js, role: 'Creates services and routes, dispatches requests'}
+  - {path: src/server, role: 'Node.js backend, one folder per feature'}
+  - {path: src/server/db/migrations.js, role: Database schema as ordered migrations}
+  - {path: src/server/db/repositories, role: SQL queries}
+  - {path: src/client, role: 'TypeScript web app, one folder per feature'}
+  - {path: src/client/app, role: 'Shell, navigation, routing and base styles'}
+  - {path: src/shared, role: Units and category lists used by server and client}
+  - {path: src/server/ai, role: AI service client and prompts}
+  - {path: tests, role: Server and client tests}
+  - {path: docs/modules.md, role: 'Map of features, files and API endpoints'}
+  - {path: scripts/check-architecture.mjs, role: Enforces module boundaries and file size limit}
+customize:
+  - {what: Colours and design tokens, where: src/client/app/styles/tokens.css}
+  - {what: Brand name and mark in the navigation, where: src/client/app/navigation.ts}
+  - {what: Installed app name and icons list, where: public/manifest.webmanifest}
+  - {what: 'Port, data folder and AI settings, set in a .env copy', where: ".env.example"}
+  - {what: Recipe categories, where: src/shared/recipe-categories.json}
+  - {what: Measurement units, where: src/shared/units.json}
+  - {what: AI chef prompts, where: src/server/ai/chef-prompts.js}
+  - {what: Meal suggestion rules, where: src/server/meal-plan/suggest.js}
+known_issues: ['No login: anyone reaching the server can change or restore data. API keys are optional.', 'AI_IMAGE_MODEL, needed for AI pictures, is not in .env.example.']
+source: https://github.com/sette7blo/platai
+commit: "2f22959a3ba42cc2d8ac1e062982daa950553897"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e8f4228ad827bf4fe3a6147f15fa9bdb0e6340d74f726a5cb3903eede06b8d4c}
+copyright: Copyright (c) 2026 Settebello
+stars: 0
+last_upstream_commit: "2026-12-15"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

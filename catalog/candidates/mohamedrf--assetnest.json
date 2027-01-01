@@ -1,0 +1,156 @@
+{
+ "category": "asset-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mohamedrf--assetnest",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 356,
+   "loc": 51077,
+   "tokens": 713888
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npx -y pnpm@10.34.9 install --frozen-lockfile",
+   "npx -y pnpm@10.34.9 --filter \"@assetnest/db...\" build",
+   "npx -y pnpm@10.34.9 db:migrate",
+   "npx -y pnpm@10.34.9 db:seed"
+  ],
+  "build": "npx -y pnpm@10.34.9 build",
+  "run": "npx -y pnpm@10.34.9 --parallel --filter @assetnest/api --filter @assetnest/web dev",
+  "test": "npx -y pnpm@10.34.9 test --concurrency=1",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "NODE_ENV",
+   "PUBLIC_APP_URL",
+   "DATABASE_URL",
+   "SESSION_SECRET",
+   "ENCRYPTION_KEY",
+   "SEED_ADMIN_EMAIL",
+   "SEED_ADMIN_PASSWORD",
+   "npm_config_prefer_offline"
+  ],
+  "config_files": [],
+  "source": "https://github.com/MohamedRF/AssetNest",
+  "commit": "1b848cb845cf2590d963b46007964148c1211f15",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9798a796c41613086fe258224744600fd5331eb6482f55d91a90dd27c5c9a53c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 AssetNest contributors",
+  "stars": 0,
+  "last_upstream_commit": "2026-11-24",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Some requests of the first page fail without internet: /api/v1/auth/me 502, /api/v1/auth/me 502, /api/v1/auth/oidc/config 502",
+  "Packages with a critical vulnerability: npm/cross-spawn GHSA-ghv9-86vm-4v8m"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted inventory web app that needs only PostgreSQL, with Redis and AI being optional.",
+  "category": "asset-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "NODE_ENV",
+    "value": "development"
+   },
+   {
+    "name": "PUBLIC_APP_URL",
+    "value": "http://localhost:5173"
+   },
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "SESSION_SECRET",
+    "value": "test-session-secret-test-session-secret-test"
+   },
+   {
+    "name": "ENCRYPTION_KEY",
+    "value": "dGVzdHRlc3R0ZXN0dGVzdHRlc3R0ZXN0dGVzdHRlc3Q="
+   },
+   {
+    "name": "SEED_ADMIN_EMAIL",
+    "value": "admin@example.com"
+   },
+   {
+    "name": "SEED_ADMIN_PASSWORD",
+    "value": "test-password-1234"
+   },
+   {
+    "name": "npm_config_prefer_offline",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx -y pnpm@10.34.9 install --frozen-lockfile",
+   "npx -y pnpm@10.34.9 --filter \"@assetnest/db...\" build",
+   "npx -y pnpm@10.34.9 db:migrate",
+   "npx -y pnpm@10.34.9 db:seed"
+  ],
+  "build": "npx -y pnpm@10.34.9 build",
+  "run": "npx -y pnpm@10.34.9 --parallel --filter @assetnest/api --filter @assetnest/web dev",
+  "test": "npx -y pnpm@10.34.9 test --concurrency=1",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [
+   "/api/v1/auth/me 502",
+   "/api/v1/auth/me 502",
+   "/api/v1/auth/oidc/config 502",
+   "/api/v1/auth/oidc/config 502"
+  ],
+  "url": "http://[::1]:5173/login",
+  "title": "AssetNest",
+  "elements": 5
+ },
+ "page_text": "AssetNest\nSign in to AssetNest\n\nUse the email and password for your workspace.\n\nEmail\nPassword\nSign in",
+ "attempts": 2,
+ "usage": {
+  "input": 59401,
+  "output": 4840,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.16721
+ }
+}

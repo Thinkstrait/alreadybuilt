@@ -1,0 +1,73 @@
+schema_version: 1
+id: digitalhobbit--assetcat
+name: AssetCat
+description: Lets game developers index, search and browse their own asset library and track licenses.
+category: media-library
+keywords: [game assets, sprites, sound effects, asset browser, licenses, gamedev]
+stack: [python, fastapi, sqlite, preact, three.js]
+app_type: web
+features:
+  - text: Indexes asset folders into packs and reads file metadata
+    evidence: [src/assetcat/indexer.py]
+  - text: Browser UI with pack and asset search and filters
+    evidence: [src/assetcat/server.py, src/assetcat/web/app.js]
+  - text: Records license and AI-made status in TOML files
+    evidence: [src/assetcat/edit.py]
+  - text: Copies assets into a project with licenses and a manifest
+    evidence: [src/assetcat/pull.py]
+  - text: Optional search by image meaning using a local model
+    evidence: [src/assetcat/embed.py]
+  - text: Optional pack tags from a vision model server
+    evidence: [src/assetcat/ai.py]
+  - text: Shortlists of packs, folders and assets
+    evidence: [src/assetcat/server.py]
+not_included: [User accounts or sign-in, File upload in the web UI, Indexing files inside zip archives, "3D preview of .blend, STL or DAE files"]
+good_for: A developer or class browsing a large local collection of game assets.
+not_for: A hosted marketplace or a multi-user team library with permissions.
+data_model: [files, groups, packs, assets, shortlists]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 48, loc: 78037, tokens: 1146619}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install --no-user -e . pytest httpx", ".venv/bin/python tests/make_library.py demo-lib", ".venv/bin/assetcat init demo-lib", ".venv/bin/assetcat index"]
+build: null
+run: ".venv/bin/assetcat serve --port 8765"
+test: ".venv/bin/python -m pytest"
+port: 8765
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/assetcat/cli.py, role: Command line entry point and commands}
+  - {path: src/assetcat/server.py, role: 'FastAPI app: JSON API, thumbnails, files'}
+  - {path: src/assetcat/web, role: Browser UI and vendored libraries}
+  - {path: src/assetcat/indexer.py, role: Builds the index from the library}
+  - {path: src/assetcat/db.py, role: SQLite schema}
+  - {path: src/assetcat/edit.py, role: Writes curation and shortlist files}
+  - {path: src/assetcat/config.py, role: 'Library, profile and cache locations'}
+  - {path: tests, role: Tests and demo library generator}
+customize:
+  - {what: Starter license table for new profiles, where: src/assetcat/starter/licenses.toml}
+  - {what: Starter tag vocabulary for new profiles, where: src/assetcat/starter/tags.toml}
+  - {what: Colors and styling, where: src/assetcat/web/style.css}
+  - {what: Pages and interface texts, where: src/assetcat/web/app.js}
+  - {what: Logo, where: src/assetcat/web/logo.svg}
+  - {what: File formats and asset type rules, where: src/assetcat/classify.py}
+  - {what: Folder layout detection and ignored files, where: src/assetcat/init.py}
+  - {what: Database tables, where: src/assetcat/db.py}
+known_issues: ['No sign-in: a server opened to a network allows edits unless run with --read-only.', Needs an asset folder set up with 'assetcat init' and 'assetcat index'.]
+source: https://github.com/digitalhobbit/assetcat
+commit: "640a15ef3fd6d29b49b82b173a93e6d4cf9aae9e"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a9cd9507b04cd569a961713746d64789d6379fac94ef6c02103a2e83e1e59cf9}
+copyright: Copyright (c) 2026 Mirko Froehlich
+stars: 79
+last_upstream_commit: "2026-12-12"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

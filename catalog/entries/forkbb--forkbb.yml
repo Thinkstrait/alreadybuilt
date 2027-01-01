@@ -1,0 +1,77 @@
+schema_version: 1
+id: forkbb--forkbb
+name: ForkBB
+description: Forum software for online communities, with topics, polls, private messages and moderation tools.
+category: forum
+keywords: [forum, message board, bulletin board, community, discussion, threads, club]
+stack: [php, mysql, postgresql, sqlite, javascript]
+app_type: web
+features:
+  - text: Forums, topics and BBCode posts
+    evidence: [app/Models/Pages/Post.php]
+  - text: Topic polls
+    evidence: [app/Models/Poll/Poll.php]
+  - text: Private messages
+    evidence: [app/Models/PM/PM.php]
+  - text: Post search
+    evidence: [app/Models/Search/Execute.php]
+  - text: Moderation, bans, premoderation
+    evidence: [app/Models/Pages/Moderate.php, app/Models/Pages/Admin/Bans.php, app/Models/Pages/Premoderation.php]
+  - text: Admin panel with group permissions
+    evidence: [app/Models/Pages/Admin/Groups.php]
+  - text: File and image uploads
+    evidence: [app/Models/Attachment/Attachments.php]
+  - text: Email subscriptions
+    evidence: [app/Models/Subscription/Send.php]
+  - text: OAuth sign-in
+    evidence: [app/Models/Pages/RegLog.php]
+not_included: [Two-factor authentication, REST API, Markdown posts, Real-time chat or live updates, Payments or paid memberships]
+good_for: Self-hosted discussion boards on PHP hosting
+not_for: Chat apps or API-only backends
+data_model: [User, Group, Forum, Topic, Post, Poll, PTopic, PPost, Draft]
+auth: [email-password, oauth]
+external_services: []
+backing_services: []
+ui_languages: [en, es, fr, ru, zh]
+size: {files: 438, loc: 90591, tokens: 1169535}
+requires: [php 8.4, composer, 'php extensions gd, intl']
+setup: [cp public/index.dist.php public/index.php]
+build: null
+run: php -S 0.0.0.0:8000 -t public router.php
+test: null
+port: 8000
+open: /
+env_required: []
+config_files:
+  - {path: router.php, purpose: 'Serves versioned static file names with the PHP built-in server, as the Apache and NGINX rewrite rules do.'}
+structure:
+  - {path: app/Controllers/Routing.php, role: 'URL routes, added according to user role and board settings'}
+  - {path: app/Core, role: 'Own framework: container, database, router, views, mail'}
+  - {path: app/Models, role: Forum logic and data models}
+  - {path: app/Models/Pages, role: 'Page handlers, including the admin panel'}
+  - {path: app/templates/_default, role: Page templates}
+  - {path: app/lang, role: Translations}
+  - {path: app/config, role: Configuration templates and defaults}
+  - {path: public, role: 'Web root with scripts, styles and uploads'}
+  - {path: app/cli.php, role: Command-line install and queue tasks}
+customize:
+  - {what: Main stylesheet of the ForkBB style, where: public/style/ForkBB/style.css}
+  - {what: HTML templates of the pages, where: app/templates/_default}
+  - {what: English interface texts, where: app/lang/en}
+  - {what: Database schema and initial data, where: app/Models/Pages/Admin/Install.php}
+  - {what: Default BBCode tags, where: app/config/defaultBBCode.php}
+  - {what: OAuth providers, where: app/Models/Provider/Driver}
+known_issues: [Copy public/index.dist.php to public/index.php before installing., 'Web server must rewrite versioned CSS/JS names, as in nginx.dist.conf.', public/js/sc/sceditor.js bundles DOMPurify (Apache-2.0/MPL-2.0); icons in public/style/other/fa are CC BY and OFL., 'Queued email and Telegram notices are sent by app/cli.php, e.g. from cron.']
+source: https://github.com/forkbb/forkbb
+commit: "24e6852fcf057ac5a87258c1aa55d47d872e78ef"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c6903c4f0bd658f182183457445bcfe63861e5d7d0d045c17d6185c240971ba1}
+copyright: Copyright (c) 2017-2026 Visman https://github.com/MioVisman)
+stars: 38
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

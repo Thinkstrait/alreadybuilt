@@ -1,0 +1,71 @@
+schema_version: 1
+id: elunez--eladmin
+name: ELADMIN
+description: Chinese admin system for managing users, permissions and operations in internal back offices.
+category: admin-panel
+keywords: [admin, back office, dashboard, permissions, staff accounts, management system]
+stack: [java, spring-boot, vuejs, mysql, redis]
+app_type: web
+features:
+  - text: Users, roles, departments, menu permissions and data scopes
+    evidence: [eladmin-web/src/views/system/role/index.vue]
+  - text: Captcha login with failure lockout
+    evidence: [eladmin/eladmin-server/src/main/java/vip/eladmin/controller/AuthController.java]
+  - text: Operation and error logs
+    evidence: [eladmin-web/src/views/monitor/log/index.vue]
+  - text: Server status monitoring
+    evidence: [eladmin-web/src/views/monitor/server/index.vue]
+  - text: CRUD code generator
+    evidence: [eladmin-web/src/views/generator/config.vue]
+  - text: Scheduled tasks with run logs
+    evidence: [eladmin-web/src/views/system/timing/index.vue]
+  - text: Notices with live message bell
+    evidence: [eladmin-web/src/components/NoticeBell/index.vue]
+  - text: S3 and local file storage
+    evidence: [eladmin-web/src/views/tools/storage/index.vue]
+not_included: [User self-registration, OAuth or LDAP sign-in, Two-factor authentication, Multi-tenancy]
+good_for: Chinese-language internal back offices needing role-based access
+not_for: Public-facing sites
+data_model: [User, Role, Dept, Job, Menu, SysNotice]
+auth: [email-password]
+external_services: []
+backing_services: [mysql, redis]
+ui_languages: [zh-CN]
+size: {files: 532, loc: 67222, tokens: 893076}
+requires: [maven 3, java 21, node 22, apt default-mysql-client]
+setup: [mysql -h 127.0.0.1 -uapp -papp --default-character-set=utf8mb4 app < sql/eladmin.sql, mysql -h 127.0.0.1 -uapp -papp --default-character-set=utf8mb4 app < sql/quartz.sql, npm --prefix eladmin-web install]
+build: mvn -B -f eladmin/pom.xml clean package -DskipTests
+run: java -jar eladmin/eladmin-server/target/eladmin-server-4.0.0.jar & sleep 45 && npm --prefix eladmin-web run dev -- --host 0.0.0.0
+test: null
+port: 8013
+open: /
+env_required: [DB_HOST, DB_NAME, DB_USER, DB_PWD, SPRING_DATASOURCE_DRUID_URL, SPRING_DATASOURCE_DRUID_USERNAME, SPRING_DATASOURCE_DRUID_PASSWORD, BROWSER]
+config_files: []
+structure:
+  - {path: eladmin/eladmin-system, role: 'Users, roles, menus, auth, logs'}
+  - {path: eladmin/eladmin-modules, role: 'Code generator, Quartz, tools'}
+  - {path: eladmin/eladmin-common, role: 'Shared config, annotations, utilities'}
+  - {path: eladmin/eladmin-server, role: 'Startup, settings, login, monitoring'}
+  - {path: eladmin-web/src/views, role: Vue pages}
+  - {path: eladmin-web/src/api, role: Backend request functions}
+  - {path: eladmin-web/src/components, role: Shared CRUD and UI components}
+  - {path: sql, role: 'Schema, seed data, upgrade scripts'}
+customize:
+  - {what: Database connection for development, where: eladmin/eladmin-server/src/main/resources/config/application-dev.yml}
+  - {what: Redis connection and app settings, where: eladmin/eladmin-server/src/main/resources/config/application.yml}
+  - {what: 'Seeded site name, footer, initial password, menus', where: sql/eladmin.sql}
+  - {what: Home page, where: eladmin-web/src/views/home.vue}
+known_issues: ['The commands were tested with mysql and redis at 127.0.0.1, mysql with users app and root, password app. Use your own values.', SQL init scripts drop and recreate tables, 'Production needs JWT_BASE64_SECRET: Base64 of 64+ bytes']
+source: https://github.com/elunez/eladmin
+commit: "61727252970ec18de32e42579abba85bc4db5eee"
+main_language: java
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "61aefef7c9578542d746a109e8ff780b352d0192589af8b3523fd32a19ccb306"}
+copyright: null
+stars: 21872
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

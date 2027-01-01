@@ -1,0 +1,114 @@
+{
+ "category": "scheduling",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "pantelx--bettershift",
+  "backing_services": [],
+  "size": {
+   "files": 420,
+   "loc": 61178,
+   "tokens": 818928
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci",
+   "cp .env.example .env",
+   "npm run db:migrate"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "BETTER_AUTH_SECRET",
+   "BETTER_AUTH_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/panteLx/BetterShift",
+  "commit": "2869f9f821db84669fe9260ce60ce07ca0ef03a4",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "25df3235d91c81796f348036a3079191bde88c59a145d57cac82896aa6c71ca4"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 panteLx",
+  "stars": 217,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted shift management web app that uses embedded SQLite, with OAuth and external sync being optional.",
+  "category": "scheduling",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "BETTER_AUTH_SECRET",
+    "value": "test-secret-test-secret-test-secret-1234"
+   },
+   {
+    "name": "BETTER_AUTH_URL",
+    "value": "http://localhost:3000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "cp .env.example .env",
+   "npm run db:migrate"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/login?returnUrl=%2F",
+  "title": "BetterShift",
+  "elements": 7
+ },
+ "page_text": "BetterShift\nJanuary 2027\nSample month\nMO\nTU\nWE\nTH\nFR\nSA\nSU\n28\n29\n30\n31\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nInstance\nlocalhost:3000\nVersion\n3.5.0\nSign In\n\nContinue to your calendars\n\nEmail\nPassword\nSign In\n\nDon't have an account yet? Sign Up",
+ "attempts": 1,
+ "usage": {
+  "input": 25518,
+  "output": 1157,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06261
+ }
+}

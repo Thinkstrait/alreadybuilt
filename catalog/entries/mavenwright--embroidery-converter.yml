@@ -1,0 +1,74 @@
+schema_version: 1
+id: mavenwright--embroidery-converter
+name: Embroidery File Converter
+description: Browser-only viewer and converter for PES, DST, JEF, EXP and VP3 embroidery files.
+category: file-converter
+keywords: [embroidery, sewing, stitch file, converter, viewer, brother machine]
+stack: [typescript, vite, nginx]
+app_type: web
+features:
+  - text: Opens PES, DST, JEF, EXP or VP3 files by file picker or drag and drop
+    evidence: [app/app.ts]
+  - text: Previews the stitches on a canvas in thread or stand-in colours
+    evidence: [src/render.ts]
+  - text: Shows design size, stitch, colour, trim and jump counts, and colour swatches
+    evidence: [src/stats.ts, app/app.ts]
+  - text: Converts a design to one of the other four formats and downloads it
+    evidence: [src/api.ts, app/app.ts]
+  - text: Warns before download about lost colours or stops, palette matching and hoop size
+    evidence: [src/warnings.ts]
+  - text: Rejects empty, unrecognised, damaged or oversized files with a message
+    evidence: [src/api.ts, src/integrity.ts]
+not_included: ['Editing, resizing or rotating designs in the interface', Batch conversion of several files, Preview zoom and pan, Other formats such as HUS or XXX, Choosing the PES version in the interface, Creating stitch designs from images]
+good_for: Embroiderers or shops wanting a private, self-hostable tool to check and convert machine stitch files.
+not_for: People who need to digitize or edit designs, or convert many files at once.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 62, loc: 11939, tokens: 202580}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev -- --host 0.0.0.0 --port 5173
+test: npm test
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: app/app.ts, role: 'Page markup and UI logic: load, preview, convert, download'}
+  - {path: app/style.css, role: 'Page styles, including a dark colour scheme'}
+  - {path: src/api.ts, role: 'Safe read, write and convert functions with limits and error messages'}
+  - {path: src/formats, role: Readers and writers for the file formats}
+  - {path: src/core, role: 'Pattern model, stitch encoder, threads and writer settings'}
+  - {path: src/detect.ts, role: File format detection}
+  - {path: src/render.ts, role: Canvas preview drawing}
+  - {path: docker, role: 'nginx config, security headers and startup script'}
+  - {path: test, role: Vitest tests}
+  - {path: corpus/synthetic, role: Reference files for parity tests with pystitch}
+  - {path: deploy, role: Templates for self-hosting platforms}
+customize:
+  - {what: 'Page heading, texts and footer credit link', where: app/app.ts}
+  - {what: Browser tab title and meta description, where: app/index.html}
+  - {what: Colours and layout, where: app/style.css}
+  - {what: Show or hide credit (Docker uses SHOW_CREDIT instead), where: public/config.json}
+  - {what: Conversion warning texts, where: src/warnings.ts}
+  - {what: 'File size and stitch limits, read and write errors', where: src/api.ts}
+  - {what: Content Security Policy and other headers, where: docker/security-headers.conf}
+known_issues: [NOTICE covers code ported from pystitch (MIT) and a CPython behaviour (PSF license), 'Conversion is tested against pystitch on synthetic files, not on embroidery machines']
+source: https://github.com/mavenwright/embroidery-converter
+commit: "09f8ab3f9a2ad82c45ad1a27a0dd8626af223b8e"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "891931fe64c63600715c61db19a6bda919b67b296a496f04ec4a96aa93273c6a"}
+  - {path: NOTICE, sha256: b57741a19904dfb765aba7cddf6b574baacbb1b9e9baa9b95bc93a6a01e809a2}
+copyright: Copyright (c) 2026 MavenWright
+stars: 0
+last_upstream_commit: "2026-11-27"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

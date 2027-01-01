@@ -1,0 +1,134 @@
+{
+ "category": "helpdesk",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ondemandworld--odw-desk",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 108,
+   "loc": 16260,
+   "tokens": 267110
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt",
+   ".venv/bin/pip install --no-deps -e .",
+   ".venv/bin/python -m spacy download en_core_web_lg",
+   ".venv/bin/alembic upgrade head"
+  ],
+  "build": null,
+  "run": ".venv/bin/uvicorn desk.main:app --host 0.0.0.0 --port 8000",
+  "test": ".venv/bin/pytest tests/unit tests/integration",
+  "port": 8000,
+  "open": "/console",
+  "env_required": [
+   "DATABASE_URL",
+   "REDIS_URL",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/OnDemandWorld/odw-desk",
+  "commit": "e5421d3cf442dd9a6324727d791ebe1fc108ed3f",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "b53ae6009448e33607d41465fff90e9030645ae5604edc26315b7b4430d49a9f"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 ODW.ai",
+  "stars": 0,
+  "last_upstream_commit": "2026-10-26",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: PyPI/certifi GHSA-6q48-6c7w-9gw2, PyPI/orjson GHSA-x24x-6cph-g679, PyPI/python-jose GHSA-3qf3-8w2g-rqmx"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete AI customer support server with a web console that runs on PostgreSQL and Redis, and its WhatsApp, LLM and knowledge base integrations are optional.",
+  "category": "helpdesk",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql+asyncpg://app:app@localhost:5432/app"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://localhost:6379/0"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "python -m venv .venv",
+   ".venv/bin/pip install -r requirements.txt",
+   ".venv/bin/pip install --no-deps -e .",
+   ".venv/bin/python -m spacy download en_core_web_lg",
+   ".venv/bin/alembic upgrade head"
+  ],
+  "build": null,
+  "run": ".venv/bin/uvicorn desk.main:app --host 0.0.0.0 --port 8000",
+  "test": ".venv/bin/pytest tests/unit tests/integration",
+  "example": null,
+  "port": 8000,
+  "open": "/console",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/console",
+  "title": "ODW Desk — Agent Inbox",
+  "elements": 2
+ },
+ "page_text": "ODW Desk.\n\nAgent Inbox — connect with your Desk API key to take over conversations.\n\nAPI KEY (DESK_API_KEY)\nROLE\nagent\nadmin\n Connect",
+ "attempts": 3,
+ "usage": {
+  "input": 74567,
+  "output": 4482,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.19396
+ }
+}

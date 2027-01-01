@@ -1,0 +1,170 @@
+{
+ "category": "file-sharing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "tobysuch--shifter",
+  "backing_services": [],
+  "size": {
+   "files": 113,
+   "loc": 10790,
+   "tokens": 173928
+  },
+  "requires": [
+   "python 3.14",
+   "node 26"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r shifter/requirements.txt",
+   "npm --prefix shifter ci",
+   "mkdir -p shifter/db shifter/media",
+   ".venv/bin/python shifter/manage.py migrate",
+   ".venv/bin/python shifter/manage.py createsettings"
+  ],
+  "build": "npm --prefix shifter run build && .venv/bin/python shifter/manage.py collectstatic --noinput",
+  "run": ".venv/bin/gunicorn --chdir shifter shifter.wsgi:application --bind 0.0.0.0:8000",
+  "test": "npm --prefix shifter test",
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "PIP_USER",
+   "DJANGO_SETTINGS_MODULE",
+   "DEBUG",
+   "SECRET_KEY",
+   "DJANGO_ALLOWED_HOSTS",
+   "DATABASE",
+   "SHIFTER_URL",
+   "CSRF_TRUSTED_ORIGINS",
+   "TIMEZONE",
+   "TZ"
+  ],
+  "config_files": [
+   {
+    "path": "shifter/shifter/local_settings.py",
+    "purpose": "Local settings that log to the console, since /var/log is not writable."
+   }
+  ],
+  "source": "https://github.com/TobySuch/Shifter",
+  "commit": "02aed68b0a2e91d22cca69f9bc6e01fa0caeeaa2",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "bf06ed09e0ab649482503b9300cf43f6e7e0ba0463b59b63c9959ecf19a33a4a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Toby Such",
+  "stars": 43,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Shifter is a complete self-hosted file-sharing web app that runs with Django and SQLite without external accounts.",
+  "category": "file-sharing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.14-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "26",
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   },
+   {
+    "name": "DJANGO_SETTINGS_MODULE",
+    "value": "shifter.local_settings"
+   },
+   {
+    "name": "DEBUG",
+    "value": "0"
+   },
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-for-local-run-only"
+   },
+   {
+    "name": "DJANGO_ALLOWED_HOSTS",
+    "value": "localhost 127.0.0.1 [::1]"
+   },
+   {
+    "name": "DATABASE",
+    "value": "sqlite"
+   },
+   {
+    "name": "SHIFTER_URL",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "CSRF_TRUSTED_ORIGINS",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "TIMEZONE",
+    "value": "UTC"
+   },
+   {
+    "name": "TZ",
+    "value": "UTC"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "shifter/shifter/local_settings.py",
+    "content": "from .settings import *  # noqa: F401,F403\n\n# Log to the console instead of a file in /var/log.\nLOGGING = {\n    \"version\": 1,\n    \"disable_existing_loggers\": False,\n    \"handlers\": {\"console\": {\"class\": \"logging.StreamHandler\"}},\n    \"root\": {\"handlers\": [\"console\"], \"level\": \"INFO\"},\n}\n",
+    "purpose": "Local settings that log to the console, since /var/log is not writable."
+   }
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -r shifter/requirements.txt",
+   "npm --prefix shifter ci",
+   "mkdir -p shifter/db shifter/media",
+   ".venv/bin/python shifter/manage.py migrate",
+   ".venv/bin/python shifter/manage.py createsettings"
+  ],
+  "build": "npm --prefix shifter run build && .venv/bin/python shifter/manage.py collectstatic --noinput",
+  "run": ".venv/bin/gunicorn --chdir shifter shifter.wsgi:application --bind 0.0.0.0:8000",
+  "test": "npm --prefix shifter test",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/auth/setup",
+  "title": "First Time Setup | Shifter",
+  "elements": 9
+ },
+ "page_text": "First Time Setup\n\nWelcome to Shifter!\n\nFirst you need to create an admin user. Admins are able to create accounts for other people, and can be used as a regular user.\n\nSetup Code:\n\nFind the code in the server logs, e.g. with docker compose logs shifter.\n\nEmail:\n\nPassword:\n\nConfirm Password:\n\nSource",
+ "attempts": 3,
+ "usage": {
+  "input": 71088,
+  "output": 9050,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.23268
+ }
+}

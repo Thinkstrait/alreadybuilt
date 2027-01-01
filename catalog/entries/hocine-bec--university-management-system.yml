@@ -1,0 +1,63 @@
+schema_version: 1
+id: hocine-bec--university-management-system
+name: University Management
+description: API to manage university students, courses and grades.
+category: school-management
+keywords: [college, students, grades, admissions, registrar]
+stack: [c#, aspnet-core, postgresql]
+app_type: api
+features:
+  - text: Student records and status changes
+    evidence: [dotnet-backend/Applications/Services/StudentService.cs]
+  - text: Courses, sections and registrations
+    evidence: [dotnet-backend/Applications/Services/SectionService.cs, dotnet-backend/Applications/Services/RegistrationService.cs]
+  - text: Grades by student or course
+    evidence: [dotnet-backend/Applications/Services/GradeService.cs]
+  - text: Financial holds that can be resolved
+    evidence: [dotnet-backend/Applications/Services/FinancialHoldService.cs]
+  - text: Service applications and interviews
+    evidence: [dotnet-backend/Applications/Services/ServiceApplicationService.cs, dotnet-backend/Applications/Services/InterviewService.cs]
+not_included: [Web interface, Online payments, GPA or transcripts, Capacity or hold checks at registration]
+good_for: Back end for university records
+not_for: Users who need screens
+data_model: [Student, Professor, Course, Section, Registration, Grade]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 347, loc: 20106, tokens: 326387}
+requires: [dotnet sdk 9.0]
+setup: [cd dotnet-backend && dotnet restore Presentation/Presentation.csproj && dotnet restore UnitTests/UnitTests.csproj, cd dotnet-backend && dotnet tool install dotnet-ef --version 9.0.7 --tool-path .tools, cd dotnet-backend && .tools/dotnet-ef database update --project Infrastructure --startup-project Presentation]
+build: cd dotnet-backend && dotnet build Presentation/Presentation.csproj
+run: cd dotnet-backend && dotnet run --project Presentation --no-build --no-launch-profile
+test: null
+port: 8080
+open: /api/countries
+env_required: [DefaultConnection, ConnectionStrings__DefaultConnection, JWT_SECRET_KEY, JWT_SECRET, JWT_ISSUER, JWT_AUDIENCE, JWT_EXPIRY_MINUTES, JWT_ACCESS_TOKEN_LIFETIME, JWT_REFRESH_TOKEN_LIFETIME_DAYS, ASPNETCORE_ENVIRONMENT, ASPNETCORE_URLS]
+config_files: []
+structure:
+  - {path: dotnet-backend/Presentation/Program.cs, role: 'Startup, CORS and API docs'}
+  - {path: dotnet-backend/Presentation/Controllers, role: HTTP endpoints and access rules}
+  - {path: dotnet-backend/Applications/Services, role: Business logic}
+  - {path: dotnet-backend/Domain/Entities, role: Data model}
+  - {path: dotnet-backend/Infrastructure/Repositories, role: Database queries}
+  - {path: dotnet-backend/Infrastructure/Migrations, role: Schema and seed data}
+customize:
+  - {what: Access token lifetime, where: dotnet-backend/Infrastructure/Authentication/JwtTokenService.cs}
+  - {what: Registration rules, where: dotnet-backend/Applications/Services/RegistrationService.cs}
+  - {what: Sample data, where: dotnet-backend/Infrastructure/Migrations/20250703134259_UpdateIndexesAndSeedData.cs}
+  - {what: Input validation rules, where: dotnet-backend/Applications/Validators}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Token refresh rejects every non-empty token, Course endpoints need no sign-in, Any signed-in user can edit grades, Access tokens always last 30 minutes, Seed data includes user accounts, Presentation/.env.example misnames JWT_SECRET_KEY]
+source: https://github.com/Hocine-Bec/university-management-system
+commit: c5c2029ce07321e048249f00b26b74bdef5a50ae
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1"}
+copyright: null
+stars: 10
+last_upstream_commit: "2025-10-16"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

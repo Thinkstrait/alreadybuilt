@@ -1,0 +1,102 @@
+{
+ "category": "security-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "moov-io--watchman",
+  "backing_services": [],
+  "size": {
+   "files": 447,
+   "loc": 60555,
+   "tokens": 739219
+  },
+  "requires": [
+   "go 1.27"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/server ./cmd/server",
+  "run": "./bin/server",
+  "test": null,
+  "port": 8084,
+  "open": "/v2/search?type=person&name=Dmitry+Khoroshev&limit=1",
+  "env_required": [
+   "INCLUDED_LISTS",
+   "INITIAL_DATA_DIRECTORY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/moov-io/watchman",
+  "commit": "43fcc32078c9e56e4cc9e47df796eeb82443570a",
+  "main_language": "go",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 541,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete sanctions screening HTTP server that can load the repository's local list files instead of downloading them.",
+  "category": "security-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "INCLUDED_LISTS",
+    "value": "us_ofac"
+   },
+   {
+    "name": "INITIAL_DATA_DIRECTORY",
+    "value": "test/testdata"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o bin/server ./cmd/server",
+  "run": "./bin/server",
+  "test": "go test -short ./pkg/search/... ./internal/stringscore/...",
+  "example": null,
+  "port": 8084,
+  "open": "/v2/search?type=person&name=Dmitry+Khoroshev&limit=1",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8084",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"query\":{\"name\":\"Dmitry Khoroshev\",\"entityType\":\"person\",\"sourceList\":\"api-request\",\"sourceID\":\"\",\"person\":{\"name\":\"Dmitry Khoroshev\",\"altNames\":null,\"gender\":\"unknown\",\"birthDate\":null,\"placeOfBirth\":\"\",\"deathDate\":null,\"titles\":null,\"governmentIDs\":null},\"business\":null,\"organization\":null,\"aircraft\":null,\"vessel\":null,\"contact\":{\"emailAddresses\":null,\"phoneNumbers\":null,\"faxNumbers\":null,\"websites\":null},\"addresses\":[],\"cryptoAddresses\":null,\"affiliations\":null,\"sanctionsInfo\":null,\"historicalInfo\":null,\"sourceData\":null},\"entities\":[{\"name\":\"Dmitry Vladislavovich KLYUEV\",\"entityType\":\"person\",\"sourceList\":\"us_ofac\",\"sourceID\":\"16399\",\"person\":{\"name\":\"Dmitry Vladislavovich KLYUEV\",\"altNames\":[\"Dmitriy KLYUYEV\"],\"gender\":\"\",\"birthDate\":\"1967-08-10T00:00:00Z\",\"placeOfBirth\":\"\",\"deathDate\":null,\"titles\":null,\"governmentIDs\":null},\"business\":null,\"organization\":null,\"aircraft\":null,\"vessel\":null,\"contact\":{\"emailAddresses\":null,\"phoneNumbers\":null,\"faxNumbers\":null,\"websites\":null},\"a",
+ "attempts": 1,
+ "usage": {
+  "input": 31033,
+  "output": 1400,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07607
+ }
+}

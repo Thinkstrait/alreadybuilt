@@ -1,0 +1,78 @@
+schema_version: 1
+id: exjtac--fieldops
+name: CAS FieldOps
+description: Tracks materials, purchase orders, crews and time for construction teams.
+category: project-management
+keywords: [construction, materials, crew planning, purchasing, contractor, timesheets]
+stack: [typescript, react, nodejs, express, sqlite, vite]
+app_type: web
+features:
+  - text: RFQs, quote approval, purchase orders, split shipments and returns
+    evidence: [server/domain.ts]
+  - text: Inventory ledger for receipts, reservations, issues and transfers
+    evidence: [server/domain.ts]
+  - text: Crew calendars, assignment conflict checks and staffing scenarios
+    evidence: [server/planning.ts, server/domain.ts]
+  - text: Start and stop work timers that create time entries for review
+    evidence: [server/advanced.ts]
+  - text: Sync of offline field drafts, rejected if the assignment or task has changed
+    evidence: [server/advanced.ts]
+  - text: Reviewed CSV, XLSX or JSON material imports
+    evidence: [server/imports.ts]
+  - text: Report exports
+    evidence: [server/reports.ts, server/advanced-routes.ts]
+  - text: Supplier portal limited to shared procurement records
+    evidence: [server/vendor.ts]
+  - text: Gantt view of project tasks
+    evidence: [src/gantt.tsx]
+not_included: [GPS location tracking, Camera barcode scanning, Emailing orders to suppliers, 'Payroll tax, deduction or payment processing']
+good_for: Small construction teams self-hosting material and labor tracking.
+not_for: Deployments needing several server replicas.
+data_model: [project, task, part, requirement, po, movement, worker, assignment, time]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 59, loc: 28407, tokens: 329265}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: npm test
+port: 4328
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server/app.ts, role: 'Express API: setup, sign-in, core routes'}
+  - {path: server/advanced-routes.ts, role: 'Routes for intake, planning, reports and exports'}
+  - {path: server/domain.ts, role: Core business rules and workflows}
+  - {path: server/advanced.ts, role: Extended workflow commands}
+  - {path: server/store.ts, role: 'SQLite schema, records, users and audit'}
+  - {path: server/schemas.ts, role: Validation of record types}
+  - {path: src/main.tsx, role: React app shell and main screens}
+  - {path: src/workflows.tsx, role: Screens for extended workflows}
+  - {path: tests, role: 'Domain, HTTP, workflow and recovery tests'}
+customize:
+  - {what: 'Colors, fonts and layout', where: src/style.css}
+  - {what: Demonstration data, where: server/seed.ts}
+  - {what: Business and approval rules, where: server/domain.ts}
+  - {what: Who can see which projects and records, where: server/access.ts}
+  - {what: Report tables and output, where: server/reports.ts}
+  - {what: Optional paid plans and prices setup, where: server/billing.ts}
+  - {what: 'Port, database path and proxy settings in Docker', where: compose.yaml}
+  - {what: Public product page and its branding, where: public/Tracking/index.html}
+known_issues: ['Until setup is done, any visitor can create the admin account.', 'Behind an HTTPS proxy, set APP_ORIGIN to the public URL and COOKIE_SECURE=true.']
+source: https://github.com/ExJtac/Fieldops
+commit: "4b013060176e1bc89224faff17e4d95c9c80a96c"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8b55ee281e6118df8c15767949d215d64b3762e60bdbda7a68d0a9b6ee90ea6f"}
+copyright: Copyright (c) 2026 CAS-TX
+stars: 0
+last_upstream_commit: "2026-11-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

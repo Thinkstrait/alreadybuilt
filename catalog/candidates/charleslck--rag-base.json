@@ -1,0 +1,100 @@
+{
+ "category": "chatbot-rag",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "charleslck--rag-base",
+  "backing_services": [],
+  "size": {
+   "files": 52,
+   "loc": 11546,
+   "tokens": 203366
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "pip install -r requirements.txt -r requirements-dev.txt",
+   "cp .env.example .env"
+  ],
+  "build": null,
+  "run": "python run.py",
+  "test": "python -m pytest",
+  "port": 7100,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/charleslck/rag-base",
+  "commit": "9d66028d0046fbccc24e9a95b8d9346f106ed7a6",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ac3c97d3dc82414a7506ac4c9b8ba93f1c6378b84be4e3438ea2d9337022329b"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Charleslck",
+  "stars": 0,
+  "last_upstream_commit": "2026-11-04",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: PyPI/pyjwt GHSA-ffc3-869f-jxw9"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted RAG chat web app that runs in demo mode with SQLite and no API key.",
+  "category": "chatbot-rag",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt -r requirements-dev.txt",
+   "cp .env.example .env"
+  ],
+  "build": null,
+  "run": "python run.py",
+  "test": "python -m pytest",
+  "example": null,
+  "port": 7100,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:7100",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:7100/",
+  "title": "RAGbase — AI Knowledge Base Chat",
+  "elements": 6
+ },
+ "page_text": "RAGbase\nWelcome back\n\nSign in to chat with your knowledge base.\n\nEmail\nPassword\nSign in\n\nNo account yet? Create one\n\n中文",
+ "attempts": 2,
+ "usage": {
+  "input": 28482,
+  "output": 1616,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07313
+ }
+}

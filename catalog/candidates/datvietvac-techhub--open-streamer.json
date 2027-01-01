@@ -1,0 +1,113 @@
+{
+ "category": "video-streaming",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "datvietvac-techhub--open-streamer",
+  "backing_services": [],
+  "size": {
+   "files": 333,
+   "loc": 76387,
+   "tokens": 1071556
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "make build",
+  "run": "./bin/open-streamer",
+  "test": "go test $(go list ./... | grep -v -e transcoder/native -e cmd/open-streamer-transcoder)",
+  "port": 8080,
+  "open": "/streams",
+  "env_required": [
+   "OPEN_STREAMER_STORAGE_DRIVER",
+   "OPEN_STREAMER_STORAGE_JSON_DIR"
+  ],
+  "config_files": [
+   {
+    "path": "data/open_streamer.json",
+    "purpose": "Stored settings that turn on the HTTP API on port 8080."
+   }
+  ],
+  "source": "https://github.com/datvietvac-techhub/open-streamer",
+  "commit": "3a09314f9fcd4e59fca5a294ed936d79c59c92ce",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ef1ac29834a8548602e889a72ec61d7e816fd9e2d9da7e78e525c2b510bb6228"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 datvietvac-techhub",
+  "stars": 46,
+  "last_upstream_commit": "2026-06-18",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 8,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/github.com/grpc-ecosystem/grpc-gateway/v2 GHSA-6gx8-r37x-4vw8, Go/golang.org/x/crypto GHSA-5cgq-3rg8-m6cv, Go/golang.org/x/crypto GHSA-89gr-r52h-f8rx, Go/golang.org/x/crypto GHSA-f5wc-c3c7-36mc"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete live media server whose pure Go binary runs on its own; only transcoding needs the separate FFmpeg 8 binary.",
+  "category": "video-streaming",
+  "app_type": "api",
+  "verify": "api",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "OPEN_STREAMER_STORAGE_DRIVER",
+    "value": "json"
+   },
+   {
+    "name": "OPEN_STREAMER_STORAGE_JSON_DIR",
+    "value": "./data"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "data/open_streamer.json",
+    "content": "{\n  \"streams\": {},\n  \"global\": {\n    \"server\": { \"http_addr\": \":8080\" }\n  },\n  \"global_config\": {\n    \"server\": { \"http_addr\": \":8080\" }\n  }\n}\n",
+    "purpose": "Stored settings that turn on the HTTP API on port 8080."
+   }
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "make build",
+  "run": "./bin/open-streamer",
+  "test": "go test $(go list ./... | grep -v -e transcoder/native -e cmd/open-streamer-transcoder)",
+  "example": null,
+  "port": 8080,
+  "open": "/streams",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"data\":[],\"total\":0}\n",
+ "attempts": 3,
+ "usage": {
+  "input": 125068,
+  "output": 7380,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.32394
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "category": "security-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "schmug--dmarc.mx",
+  "backing_services": [],
+  "size": {
+   "files": 271,
+   "loc": 61257,
+   "tokens": 875326
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npx wrangler d1 execute dmarcheck-db --local --file=src/db/schema.sql"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": null,
+  "port": 8790,
+  "open": "/",
+  "env_required": [
+   "WRANGLER_SEND_METRICS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/schmug/dmarc.mx",
+  "commit": "023b2a7d36c85d80305162902beaddb5d7faacd0",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a8e8cc3ce663e08240ba522cad3adc93cfa11d09c7779935cfa8c86dd10fa50b"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Cory",
+  "stars": 3,
+  "last_upstream_commit": "2026-12-26",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete email security scanner web app that runs locally with wrangler dev, and the Cloudflare, WorkOS and Stripe accounts are only needed for deployment or paid features.",
+  "category": "security-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "WRANGLER_SEND_METRICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npx wrangler d1 execute dmarcheck-db --local --file=src/db/schema.sql"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "example": null,
+  "port": 8790,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8790",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8790/",
+  "title": "dmarcheck — DNS Email Security Analyzer",
+  "elements": 26
+ },
+ "page_text": "@\nLog in to monitor\n↗\n@\ndmarcheck\nDNS email security analyzer — DMARC, SPF, DKIM, BIMI & more\nScan\nAdvanced options\nTry: dmarc.mx · google.com · github.com\nAnalyze message headers: Google ↗ · Microsoft ↗\ncurl https://dmarc.mx/api/check?domain=dmarc.mx\nHow is my score calculated? · What is email security? ↗\nPricing · Privacy · Terms · Changelog ↗\nFree and open source — MIT License\nGuarded by DMarcus\n@\nWhat dmarcheck checks\n\ndmarcheck is a free DMARC, SPF, DKIM, BIMI, and MTA-STS checker for any domain. Enter a hostname and it pulls the live DNS records, validates them against the specs, and grades the overall posture from F to A+. It also checks MX, security.txt, TLS-RPT, DNSSEC, and DANE/TLSA and reports them alongside your grade.\n\nDMARC, SPF, DKIM, BIMI, and MTA-STS drive your grade. The rest are checked for context and reported, but don't change the letter grade.\n\nDMARC\nThe policy record that tells receivers how to treat unauthenticated mail and where to send aggregate reports.\nSPF\nT",
+ "attempts": 1,
+ "usage": {
+  "input": 29205,
+  "output": 1103,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06944
+ }
+}

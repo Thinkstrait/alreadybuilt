@@ -1,0 +1,74 @@
+schema_version: 1
+id: mohamedrf--assetnest
+name: AssetNest
+description: Self-hosted tracker for equipment that teams own, lend and maintain.
+category: asset-management
+keywords: [inventory, equipment, it assets, lending, qr labels]
+stack: [typescript, react, nestjs, postgresql]
+app_type: web
+features:
+  - text: Asset register with tags and prices
+    evidence: [apps/api/src/assets/assets.service.ts]
+  - text: QR labels and camera scanning
+    evidence: [apps/web/src/components/AssetLabelsDialog.tsx, apps/web/src/components/AssetQrScanner.tsx]
+  - text: Assign, return and transfer
+    evidence: [apps/api/src/custody/custody.service.ts]
+  - text: Warranty and maintenance records
+    evidence: [apps/api/src/maintenance/maintenance.service.ts, apps/api/src/warranties/warranties.service.ts]
+  - text: Location audits
+    evidence: [apps/api/src/audits/audits.service.ts]
+  - text: CSV import and export
+    evidence: [apps/api/src/imports/imports.service.ts, apps/api/src/exports/exports.service.ts]
+  - text: Workspaces, invites, roles
+    evidence: [apps/api/src/workspaces/workspaces.service.ts]
+  - text: Optional AI invoice drafts
+    evidence: [apps/api/src/ai/ai-task-drafts.service.ts]
+not_included: [Depreciation, Password reset, Advance booking]
+good_for: Offices tracking shared gear
+not_for: Retail stock control
+data_model: [workspaces, users, memberships, assets, assetAssignments, locations, warranties, auditSessions]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 356, loc: 51077, tokens: 713888}
+requires: [node 24]
+setup: [npx -y pnpm@10.34.9 install --frozen-lockfile, npx -y pnpm@10.34.9 --filter "@assetnest/db..." build, 'npx -y pnpm@10.34.9 db:migrate', 'npx -y pnpm@10.34.9 db:seed']
+build: npx -y pnpm@10.34.9 build
+run: npx -y pnpm@10.34.9 --parallel --filter @assetnest/api --filter @assetnest/web dev
+test: npx -y pnpm@10.34.9 test --concurrency=1
+port: 5173
+open: /
+env_required: [NODE_ENV, PUBLIC_APP_URL, DATABASE_URL, SESSION_SECRET, ENCRYPTION_KEY, SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD, npm_config_prefer_offline]
+config_files: []
+structure:
+  - {path: apps/web/src/pages, role: Web screens}
+  - {path: apps/web/src/App.tsx, role: React Router map of URL paths to page components}
+  - {path: apps/api/src, role: 'API, one folder per feature'}
+  - {path: apps/worker/src, role: Email and webhook delivery}
+  - {path: packages/db, role: 'Schema, migrations, seed'}
+  - {path: packages/ai/src, role: AI provider adapters}
+  - {path: infrastructure/compose, role: Docker Compose deployment}
+customize:
+  - {what: Menu items and logo, where: apps/web/src/components/layout/Sidebar.tsx}
+  - {what: Colors and styling, where: apps/web/src/styles/index.css}
+  - {what: Sign-in page text, where: apps/web/src/pages/Login.tsx}
+  - {what: TRANSITIONS and ROLE_PERMISSIONS rules, where: packages/domain/src/index.ts}
+  - {what: Database tables, where: packages/db/src/schema.ts}
+  - {what: Notification email wording, where: apps/worker/src/templates.ts}
+  - {what: App URL and secrets (set in a .env copy of this file), where: ".env.example"}
+  - {what: Role descriptions and demo workspaces, where: packages/db/src/seed-lib.ts}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Email and webhooks need the worker and Redis, "1 critical package vulnerability"]
+source: https://github.com/MohamedRF/AssetNest
+commit: "1b848cb845cf2590d963b46007964148c1211f15"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9798a796c41613086fe258224744600fd5331eb6482f55d91a90dd27c5c9a53c"}
+copyright: Copyright (c) 2026 AssetNest contributors
+stars: 0
+last_upstream_commit: "2026-11-24"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

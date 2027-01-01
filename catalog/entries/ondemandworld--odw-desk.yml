@@ -1,0 +1,74 @@
+schema_version: 1
+id: ondemandworld--odw-desk
+name: ODW Desk
+description: AI customer support for WhatsApp, web chat and email, with handoff to human agents.
+category: helpdesk
+keywords: [helpdesk, customer service, chatbot, whatsapp, live chat, shared inbox, auto reply]
+stack: [python, fastapi, postgresql, redis]
+app_type: web
+features:
+  - text: WhatsApp Business webhook and replies
+    evidence: [src/desk/channels/whatsapp_business.py]
+  - text: Web chat over WebSocket with demo page
+    evidence: [src/desk/channels/webchat.py]
+  - text: Inbound email webhook and SMTP replies
+    evidence: [src/desk/channels/email.py]
+  - text: AI replies via Ollama or OpenAI; low confidence escalates
+    evidence: [src/desk/ai/engine.py]
+  - text: Agents take over, reply and resolve
+    evidence: [src/desk/agents/inbox_api.py]
+  - text: Persona and reply policy admin API
+    evidence: [src/desk/admin/persona_policy_api.py]
+  - text: SLA breach escalation
+    evidence: [src/desk/sla/service.py]
+  - text: Customer data export and erasure
+    evidence: [src/desk/compliance/service.py]
+not_included: [Settings web dashboard, Knowledge base editor, Agent password or SSO login, Telegram or Slack channels]
+good_for: Teams self-hosting AI support who will extend it in code
+not_for: Users wanting a ready hosted helpdesk
+data_model: [Conversation, Message, Customer, Agent, BrandPersona, ResponsePolicy]
+auth: [api-key]
+external_services: [WhatsApp Business API (WhatsApp only)]
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 108, loc: 16260, tokens: 267110}
+requires: [python 3.12]
+setup: [cp .env.example .env, python -m venv .venv, ".venv/bin/pip install -r requirements.txt", ".venv/bin/pip install --no-deps -e .", ".venv/bin/python -m spacy download en_core_web_lg", ".venv/bin/alembic upgrade head"]
+build: null
+run: ".venv/bin/uvicorn desk.main:app --host 0.0.0.0 --port 8000"
+test: ".venv/bin/pytest tests/unit tests/integration"
+port: 8000
+open: /console
+env_required: [DATABASE_URL, REDIS_URL, PIP_USER]
+config_files: []
+structure:
+  - {path: src/desk/main.py, role: 'App entry, routes and background workers'}
+  - {path: src/desk/ai, role: 'AI pipeline, PII shield, model providers'}
+  - {path: src/desk/channels, role: 'WhatsApp, web chat and email adapters'}
+  - {path: src/desk/agents, role: 'Inbox, reports and agent WebSocket APIs'}
+  - {path: src/desk/admin, role: 'Admin, persona and policy APIs'}
+  - {path: src/desk/models, role: Database models}
+  - {path: src/desk/static, role: Agent console and web chat pages}
+  - {path: alembic/versions, role: Database migrations}
+customize:
+  - {what: Prompt sent to the model, where: src/desk/ai/prompt_builder.py}
+  - {what: System and fallback messages, where: src/desk/i18n/messages.py}
+  - {what: Agent console look and texts, where: src/desk/static/inbox.html}
+  - {what: Web chat page branding and texts, where: src/desk/static/webchat.html}
+  - {what: 'Copy to .env to set model names, API keys and SLA times', where: ".env.example"}
+  - {what: Escalation confidence scoring, where: src/desk/ai/confidence_scorer.py}
+  - {what: Response policy rules, where: src/desk/policy/engine.py}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', Admin and agent APIs are open if DESK_API_KEY is empty, AI needs Ollama or OpenAI; knowledge needs a Vault server, spaCy en_core_web_lg is a separate download, "3 packages have critical vulnerabilities"]
+source: https://github.com/OnDemandWorld/odw-desk
+commit: e5421d3cf442dd9a6324727d791ebe1fc108ed3f
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b53ae6009448e33607d41465fff90e9030645ae5604edc26315b7b4430d49a9f}
+copyright: Copyright (c) 2026 ODW.ai
+stars: 0
+last_upstream_commit: "2026-10-26"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

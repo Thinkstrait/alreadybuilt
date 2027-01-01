@@ -1,0 +1,71 @@
+schema_version: 1
+id: tobysuch--shifter
+name: Shifter
+description: Self-hosted web app for uploading files and sharing expiring download links.
+category: file-sharing
+keywords: [file sharing, send files, upload, download link, file transfer]
+stack: [python, django, react, tailwindcss, sqlite, postgresql]
+app_type: web
+features:
+  - text: Chunked file uploads that produce a shareable download link
+    evidence: [shifter/shifter_files/api.py]
+  - text: Multiple files are zipped in the browser into one upload
+    evidence: [shifter/assets/js/upload/upload-source.js]
+  - text: Editable file expiry with automatic deletion
+    evidence: [shifter/shifter_files/tasks.py]
+  - text: List, search and delete your own files
+    evidence: [shifter/shifter_files/views.py]
+  - text: Admins create, edit and delete users and reset passwords
+    evidence: [shifter/shifter_auth/views.py]
+  - text: Settings page for size limit, expiry limits and optional no-expiry
+    evidence: [shifter/shifter/settings.py]
+  - text: Optional download hand-off to a reverse proxy
+    evidence: [shifter/shifter_files/views.py]
+not_included: [Password-protected links, Download limits or counts, Emailing links, Public sign-up, S3 or cloud storage, Per-user storage quotas]
+good_for: Teams hosting their own file transfer to send files to others.
+not_for: A cloud drive with folders and sync, or anonymous uploads.
+data_model: [User, FileUpload, ChunkedUpload, SiteSetting, SetupCode]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 113, loc: 10790, tokens: 173928}
+requires: [python 3.14, node 26]
+setup: [python -m venv .venv, ".venv/bin/pip install -r shifter/requirements.txt", npm --prefix shifter ci, mkdir -p shifter/db shifter/media, ".venv/bin/python shifter/manage.py migrate", ".venv/bin/python shifter/manage.py createsettings"]
+build: npm --prefix shifter run build && .venv/bin/python shifter/manage.py collectstatic --noinput
+run: ".venv/bin/gunicorn --chdir shifter shifter.wsgi:application --bind 0.0.0.0:8000"
+test: npm --prefix shifter test
+port: 8000
+open: /
+env_required: [PIP_USER, DJANGO_SETTINGS_MODULE, DEBUG, SECRET_KEY, DJANGO_ALLOWED_HOSTS, DATABASE, SHIFTER_URL, CSRF_TRUSTED_ORIGINS, TIMEZONE, TZ]
+config_files:
+  - {path: shifter/shifter/local_settings.py, purpose: 'Local settings that log to the console, since /var/log is not writable.'}
+structure:
+  - {path: shifter/shifter_files, role: 'Uploads, downloads and expiry tasks'}
+  - {path: shifter/shifter_auth, role: 'Users, login and first-time setup'}
+  - {path: shifter/shifter_site_settings, role: Admin settings page}
+  - {path: shifter/shifter/settings.py, role: Django configuration and setting defaults}
+  - {path: shifter/assets/js/upload, role: React upload page}
+  - {path: shifter/entrypoint.sh, role: Container startup and task worker}
+customize:
+  - {what: Default size and expiry limits for a new database, where: shifter/shifter/settings.py}
+  - {what: Logo and icons, where: shifter/static/img}
+  - {what: Page layout and navigation, where: shifter/templates/base.html}
+  - {what: Public download page, where: shifter/shifter_files/templates/shifter_files/file_download_landing.html}
+  - {what: Shared styles, where: shifter/assets/css/style.css}
+  - {what: Upload size and expiry rules, where: shifter/shifter_files/forms.py}
+  - {what: 'URL, secret and database, set in a copy of this file', where: ".env EXAMPLE"}
+known_issues: [Use DATABASE=postgres; the README's postgresql is rejected., DEBUG=1 makes entrypoint.sh wipe the database on start., 'Outside Docker, run manage.py db_worker or expired files stay.', 'docker-compose.yml runs the upstream image, not local code.']
+source: https://github.com/TobySuch/Shifter
+commit: "02aed68b0a2e91d22cca69f9bc6e01fa0caeeaa2"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: bf06ed09e0ab649482503b9300cf43f6e7e0ba0463b59b63c9959ecf19a33a4a}
+copyright: Copyright (c) 2026 Toby Such
+stars: 43
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

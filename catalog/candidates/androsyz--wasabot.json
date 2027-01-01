@@ -1,0 +1,100 @@
+{
+ "category": "chatbot-rag",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "androsyz--wasabot",
+  "backing_services": [],
+  "size": {
+   "files": 87,
+   "loc": 12116,
+   "tokens": 157904
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "go mod download"
+  ],
+  "build": "go build -o bin/wasabot ./cmd/wasabot",
+  "run": "./bin/wasabot",
+  "test": null,
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/androsyz/wasabot",
+  "commit": "d50d5a197d46a6d552c917e18ddc615a2d04985d",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "09863d30b5f7b884f492719504b87c7cc671d8208ee64a3823f9505c96024696"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 androsyz",
+  "stars": 0,
+  "last_upstream_commit": "2026-09-27",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A self-hosted WhatsApp bot with a web dashboard that starts with SQLite without any account; WhatsApp linking and the LLM are only needed for some features.",
+  "category": "chatbot-rag",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "go mod download"
+  ],
+  "build": "go build -o bin/wasabot ./cmd/wasabot",
+  "run": "./bin/wasabot",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login",
+  "title": "Log in · wasabot",
+  "elements": 12
+ },
+ "page_text": "wasabot\nLog in to wasabot\nFirst time here? Sign in with admin / admin. You will then choose your own email and password.\nEmail\nPassword\nRemember me\nForgot password?\nLog in\nor\nG\nContinue with Google\n\nNeed access? Ask your admin for an invite.\n(no public sign-up link)",
+ "attempts": 1,
+ "usage": {
+  "input": 11235,
+  "output": 636,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.02883
+ }
+}

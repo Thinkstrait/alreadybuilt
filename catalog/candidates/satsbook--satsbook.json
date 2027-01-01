@@ -1,0 +1,110 @@
+{
+ "category": "accounting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "satsbook--satsbook",
+  "backing_services": [],
+  "size": {
+   "files": 141,
+   "loc": 37786,
+   "tokens": 496402
+  },
+  "requires": [
+   "go 1.25"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o satsbook ./cmd/satsbook",
+  "run": "./satsbook",
+  "test": "go test ./...",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "SATSBOOK_APP_PORT",
+   "SATSBOOK_DATABASE_PATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/satsbook/satsbook",
+  "commit": "b83475ef349b2da6fe15a503711b0aae16a47ce6",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "02c596142212a7dedd5dfe7c00cce84f82eb7088ac4197c12e00584a892d3f50"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 BrewGator and Satsbook contributors",
+  "stars": 0,
+  "last_upstream_commit": "2026-08-25",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 11,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Go/github.com/grpc-ecosystem/grpc-gateway GHSA-6gx8-r37x-4vw8, Go/github.com/grpc-ecosystem/grpc-gateway/v2 GHSA-6gx8-r37x-4vw8, Go/github.com/jackc/pgx/v5 GHSA-9jj7-4m8r-rfcm, Go/github.com/jackc/pgx/v5 GHSA-xgrm-4fwx-7qm8"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted web ledger that, as its CI smoke test shows, serves its pages without an LND node, which is only needed for Lightning data.",
+  "category": "accounting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.25-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SATSBOOK_APP_PORT",
+    "value": "8080"
+   },
+   {
+    "name": "SATSBOOK_DATABASE_PATH",
+    "value": "./satsbook.db"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o satsbook ./cmd/satsbook",
+  "run": "./satsbook",
+  "test": "go test ./...",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Satsbook",
+  "elements": 11
+ },
+ "page_text": "Satsbook\nDashboard\nNode\n▾\nPortfolio\n▾\nActivity\n▾\nTax\n▾\nSettings\n✗\nWELCOME TO SATSBOOK\n\nTrack your full Bitcoin position — node income, exchange purchases, and net holdings — all in one place.\n\n○ LND node not connected — check your config\n○ Import your exchange history → (Strike, River, Coinbase)\nRouting fees will appear automatically as your node forwards payments.\nPortfolio Value\n30d\n90d\nAll\nNo portfolio data yet — snapshots are recorded each sync cycle\nLast synced: never\nBTC price unavailable\nFREE",
+ "attempts": 1,
+ "usage": {
+  "input": 19633,
+  "output": 988,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04915
+ }
+}

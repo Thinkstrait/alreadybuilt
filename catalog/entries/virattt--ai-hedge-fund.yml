@@ -1,0 +1,78 @@
+schema_version: 1
+id: virattt--ai-hedge-fund
+name: AI Hedge Fund
+description: Terminal app to backtest and paper trade AI-run stock funds, for learning.
+category: personal-finance
+keywords: [stocks, investing, trading, paper trading, backtest, hedge fund, portfolio]
+stack: [python, textual, pydantic]
+app_type: cli
+features:
+  - text: Build funds from strategies and analysts in a terminal UI
+    evidence: [hedge_fund/tui/builder.py]
+  - text: LLM investor personas rate stocks with reasons
+    evidence: [hedge_fund/signals/llm_agent.py]
+  - text: Post-earnings drift quant model
+    evidence: [hedge_fund/signals/pead.py]
+  - text: Backtests against a benchmark
+    evidence: [hedge_fund/backtesting/fund.py]
+  - text: Paper trading with a hash-chained ledger and halt switch
+    evidence: [hedge_fund/paper/ledger.py]
+  - text: Runner advances daily or minute funds when due
+    evidence: [hedge_fund/paper/runner.py]
+  - text: Position, exposure and drawdown limits
+    evidence: [hedge_fund/risk/limits.py]
+  - text: Scorecard grading analysts and strategies
+    evidence: [hedge_fund/scorecard/analysts.py]
+  - text: Command line with JSON output
+    evidence: [hedge_fund/run.py]
+not_included: [Live trading or real broker connection, Web or mobile interface, User accounts, Email or chat notifications]
+good_for: Studying AI stock picking through backtests and paper trading in a terminal.
+not_for: Real-money trading or investment advice.
+data_model: [FundSpec, StrategySpec, SessionRecord, DecisionRecord, Signal]
+auth: [none]
+external_services: [Financial Datasets, LLM provider API]
+backing_services: []
+ui_languages: [en]
+size: {files: 130, loc: 19062, tokens: 370299}
+requires: [python 3.12]
+setup: [python -m venv .venv, 'PIP_USER=0 .venv/bin/pip install -e . "pytest>=7.4,<8"']
+build: null
+run: ".venv/bin/aihf"
+test: ".venv/bin/pytest hedge_fund"
+port: null
+open: null
+env_required: [PIP_USER]
+config_files: []
+structure:
+  - {path: hedge_fund/run.py, role: Entry point and command line}
+  - {path: hedge_fund/tui, role: Terminal screens and styles}
+  - {path: hedge_fund/pipeline, role: One-session engine shared by backtest and paper}
+  - {path: hedge_fund/signals, role: Investor personas and quant model}
+  - {path: hedge_fund/fund, role: 'Fund definition, validation and example'}
+  - {path: hedge_fund/paper, role: 'Paper fund ledger, ticks and runner'}
+  - {path: hedge_fund/backtesting, role: Historical replay}
+  - {path: hedge_fund/data, role: Market data client and cache}
+  - {path: hedge_fund/llm, role: 'LLM clients, model list and prompt cache'}
+  - {path: hedge_fund/brokers, role: 'Simulated and paper brokers, trading costs'}
+customize:
+  - {what: Add or register analysts, where: hedge_fund/signals/__init__.py}
+  - {what: 'Buffett persona prompt, a model for new personas', where: hedge_fund/signals/buffett.py}
+  - {what: Strategy library, where: hedge_fund/strategies}
+  - {what: 'Example fund: capital, risk and cadence', where: hedge_fund/fund/example.yaml}
+  - {what: Selectable LLM models, where: hedge_fund/llm/api_models.json}
+  - {what: Market data source, where: hedge_fund/data/client.py}
+  - {what: 'API keys, set in a copy at ~/.hedge-fund/.env', where: ".env.example"}
+known_issues: [Market data needs internet and a Financial Datasets key or a funded x402 wallet., "4 installed packages have critical vulnerabilities."]
+source: https://github.com/virattt/ai-hedge-fund
+commit: "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6cb192c4a37c69c84459d2e1b3da7af51b06d91e35be521c898107bdae18e2a4"}
+copyright: Copyright (c) 2024 Virat Singh
+stars: 65361
+last_upstream_commit: "2026-12-08"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 9, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

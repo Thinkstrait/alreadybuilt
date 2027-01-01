@@ -1,0 +1,78 @@
+schema_version: 1
+id: schmug--dmarc.mx
+name: dmarcheck
+description: Grades a domain's email DNS security and monitors it for grade drops, for IT staff.
+category: security-tool
+keywords: [email security, domain checker, anti spoofing, deliverability, monitoring]
+stack: [typescript, hono, cloudflare-workers, cloudflare-d1]
+app_type: web
+features:
+  - text: Scans DMARC, SPF, DKIM, BIMI, MTA-STS and other records; grades A+ to F
+    evidence: [src/orchestrator.ts]
+  - text: Results as web report, JSON or CSV
+    evidence: [src/routes/scan.ts]
+  - text: SVG grade badge and MCP scan tool
+    evidence: [src/api/badge.ts, src/mcp/handler.ts]
+  - text: Dashboard with domain watchlist
+    evidence: [src/dashboard/routes.ts]
+  - text: Nightly rescans record grade drop alerts
+    evidence: [src/cron/rescan.ts]
+  - text: Email and webhook notifications
+    evidence: [src/alerts/dispatcher.ts, src/webhooks/dispatcher.ts]
+  - text: Stripe subscription for a Pro plan
+    evidence: [src/billing/routes.ts]
+  - text: Pro API with keys for bulk scans and scan history
+    evidence: [src/routes/scan.ts]
+  - text: Test-email address that reads SPF, DKIM and DMARC results
+    evidence: [src/inbox/store.ts]
+not_included: [DMARC aggregate report processing, Team accounts and roles]
+good_for: Self-hosting an email domain checker with monitoring on Cloudflare
+not_for: Reading DMARC report files or filtering mail
+data_model: [users, domains, scan_history, alerts, webhooks, subscriptions, api_keys]
+auth: [oauth, api-key]
+external_services: [Cloudflare, WorkOS (for sign-in), Stripe (only for paid plans)]
+backing_services: []
+ui_languages: [en]
+size: {files: 271, loc: 61257, tokens: 875326}
+requires: [node 22]
+setup: [npm ci, npx wrangler d1 execute dmarcheck-db --local --file=src/db/schema.sql]
+build: null
+run: npm run dev
+test: null
+port: 8790
+open: /
+env_required: [WRANGLER_SEND_METRICS]
+config_files: []
+structure:
+  - {path: src/index.ts, role: 'Worker entry, middleware, rate limits, cron and inbound email'}
+  - {path: src/routes, role: 'Scan, content, inbox and static routes'}
+  - {path: src/orchestrator.ts, role: Runs a domain scan}
+  - {path: src/analyzers, role: Protocol checkers}
+  - {path: src/dashboard/routes.ts, role: Signed-in dashboard}
+  - {path: src/views, role: 'HTML pages, styles and browser scripts'}
+  - {path: src/db, role: 'D1 queries, schema and migrations'}
+  - {path: src/auth, role: 'WorkOS sign-in, sessions and API keys'}
+  - {path: src/cron/rescan.ts, role: Scheduled rescans}
+customize:
+  - {what: Grading rules, where: src/shared/scoring.ts}
+  - {what: Free and Pro domain limits, where: src/shared/limits.ts}
+  - {what: Colors and styling, where: src/views/styles.ts}
+  - {what: Home and report page content, where: src/views/html.ts}
+  - {what: Pricing page text, where: src/views/pricing.ts}
+  - {what: Alert email templates, where: src/alerts/templates.ts}
+  - {what: Legal page text, where: src/views/legal.ts}
+  - {what: Custom domain and Cloudflare bindings such as the database, where: wrangler.toml}
+known_issues: [workers.dev addresses require Cloudflare Access sign-in, Sign-in needs WORKOS_* values and SESSION_SECRET, Blocklist check needs DNSBL_DQS_KEY]
+source: https://github.com/schmug/dmarc.mx
+commit: "023b2a7d36c85d80305162902beaddb5d7faacd0"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a8e8cc3ce663e08240ba522cad3adc93cfa11d09c7779935cfa8c86dd10fa50b}
+copyright: Copyright (c) 2026 Cory
+stars: 3
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

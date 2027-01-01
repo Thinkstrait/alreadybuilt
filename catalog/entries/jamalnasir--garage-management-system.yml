@@ -1,0 +1,78 @@
+schema_version: 1
+id: jamalnasir--garage-management-system
+name: Garage Management System
+description: Job cards, estimates, invoices and parts stock for one auto repair garage.
+category: admin-panel
+keywords: [garage, auto repair, mechanic, workshop, car service, job cards]
+stack: [php, laravel, mysql, tailwindcss]
+app_type: web
+features:
+  - text: Job cards on a drag-and-drop workshop board
+    evidence: [resources/js/board.js]
+  - text: Estimates customers approve line by line
+    evidence: [app/Http/Controllers/CustomerEstimateController.php]
+  - text: Invoices, payments and credit notes
+    evidence: [app/Models/Invoice.php]
+  - text: Parts stock and purchase orders
+    evidence: [app/Models/Part.php]
+  - text: Online booking and customer portal, off by default
+    evidence: [routes/web.php]
+  - text: Optional Stripe payments and Twilio texts
+    evidence: [app/Payments/StripeGateway.php, app/Messaging/TwilioMessenger.php]
+  - text: Bay planner and technician time clock
+    evidence: [app/Http/Controllers/PlannerController.php]
+  - text: Reports with CSV export
+    evidence: [app/Http/Controllers/ExportController.php]
+  - text: Staff roles and two-step sign-in
+    evidence: [app/Providers/AppServiceProvider.php]
+  - text: Optional AI drafting assistant
+    evidence: [app/Ai/Assistant.php]
+not_included: [Multiple branches, Password reset by email, Accounting software sync, Translations, Public API]
+good_for: One independent car repair shop
+not_for: Garage chains
+data_model: [Customer, Vehicle, JobCard, Invoice, Part]
+auth: [email-password, other]
+external_services: []
+backing_services: [mysql, smtp]
+ui_languages: [en]
+size: {files: 482, loc: 34665, tokens: 615880}
+requires: [php 8.4, composer, php extensions in composer.json, node 22]
+setup: [composer install --no-interaction, 'php artisan key:generate', php artisan migrate --seed --force, npm ci]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8080
+test: php artisan test
+port: 8080
+open: /
+env_required: []
+config_files:
+  - {path: ".env", purpose: Local settings pointing at the MySQL server and mail catcher.}
+structure:
+  - {path: routes/web.php, role: Routes and access groups}
+  - {path: app/Http/Controllers, role: Page and form handling}
+  - {path: app/Models, role: Records and business rules}
+  - {path: app/Support, role: 'Totals, reports, backups and settings'}
+  - {path: resources/views, role: Blade pages and mail templates}
+  - {path: database, role: Migrations and sample data seeder}
+  - {path: config/garage.php, role: Default garage settings}
+customize:
+  - {what: 'Default currency, tax, prefixes and checklists', where: config/garage.php}
+  - {what: Colours and styles, where: resources/css/app.css}
+  - {what: Brand header, where: resources/views/components/brand.blade.php}
+  - {what: Job stages, where: app/Enums/JobStatus.php}
+  - {what: Permissions per role, where: app/Providers/AppServiceProvider.php}
+  - {what: Text message wording, where: app/Messaging/CustomerUpdates.php}
+  - {what: 'Database, mail and keys, set in a .env copy', where: ".env.example"}
+known_issues: ['The commands were tested with mysql and smtp at 127.0.0.1, mysql with users app and root, password app. Use your own values.', Seeded demo accounts use the password "password"; the login page listed them in the test.]
+source: https://github.com/jamalnasir/garage-management-system
+commit: "21fc89f89c8de69103d9e5b196a3c52b8b57821e"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "1d07976d25ebe1390654fdf77601b59ad49efad8668307c9bd3128e2c6f5472d"}
+copyright: Copyright (c) 2026 The Garage contributors
+stars: 0
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

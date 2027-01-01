@@ -1,0 +1,75 @@
+schema_version: 1
+id: wondercms--wondercms
+name: WonderCMS
+description: Flat-file CMS for small websites where one admin edits pages in the browser.
+category: blog-cms
+keywords: [website builder, cms, simple website, small business site, homepage, page editor, personal site]
+stack: [php]
+app_type: web
+features:
+  - text: Admin edits page content and shared blocks in place
+    evidence: [index.php]
+  - text: Create and delete pages and subpages
+    evidence: [index.php]
+  - text: Menu with subpages, reordering and hiding
+    evidence: [index.php]
+  - text: Private pages that visitors cannot open
+    evidence: [index.php]
+  - text: Page search that returns excerpts as JSON
+    evidence: [index.php]
+  - text: File uploads limited to allowed types
+    evidence: [index.php]
+  - text: ZIP backup of the site
+    evidence: [index.php]
+  - text: Theme and plugin installer and updater
+    evidence: [index.php]
+  - text: One-click core update from GitHub
+    evidence: [index.php]
+  - text: Password login at a custom URL with attempt throttling
+    evidence: [index.php]
+not_included: [Multiple user accounts or roles, Blog posts with categories or tags, Visitor comments, Contact form or email sending, Page revision history, Two-factor login]
+good_for: A one-editor brochure, portfolio or personal site on simple PHP hosting
+not_for: Teams with several editors, large blogs or online shops
+data_model: [config, pages, blocks, menuItems]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 33, loc: 12986, tokens: 234115}
+requires: [php 8.4, composer, php extensions zip]
+setup: ['composer global require --no-interaction phpunit/phpunit:11.5.57']
+build: null
+run: php -S 0.0.0.0:8000
+test: composer global exec phpunit
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: index.php, role: 'Whole application: Wcms class, request handling, admin panel'}
+  - {path: themes/sky/theme.php, role: Default theme template and menu script}
+  - {path: themes/sky/css/style.css, role: Default theme styles}
+  - {path: themes/sky/wcms-modules.json, role: 'Default theme name, version and source'}
+  - {path: ".htaccess", role: Apache rewrite and access rules}
+  - {path: tests, role: PHPUnit tests}
+customize:
+  - {what: 'Colors, fonts and layout', where: themes/sky/css/style.css}
+  - {what: 'Page template, meta tags and footer placement', where: themes/sky/theme.php}
+  - {what: 'Starting site title, pages, blocks and login URL', where: index.php}
+  - {what: Admin settings panel and its texts, where: index.php}
+  - {what: Allowed upload file types, where: index.php}
+  - {what: URL rewriting and blocked files on Apache, where: ".htaccess"}
+known_issues: [A new install shows the admin password on the public home page., The default login URL is loginURL and should be changed., 'Outside Apache, the server must be set to block data/database.js.', Editing scripts come from a CDN; updates and installs need internet.]
+source: https://github.com/WonderCMS/wondercms
+commit: "91c2cd10cd4921f937cb5f77ebe1305d86209a2a"
+main_language: php
+license: MIT
+license_files:
+  - {path: license, sha256: f7f590ec031067abf242cecb2d2c7a93cfebf53cd04b147a46dc221914b42186}
+copyright: Copyright (c) 2026 Robert Isoski and WonderCMS contributors
+stars: 749
+last_upstream_commit: "2026-11-02"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

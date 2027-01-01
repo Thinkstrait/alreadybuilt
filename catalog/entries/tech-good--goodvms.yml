@@ -1,0 +1,81 @@
+schema_version: 1
+id: tech-good--goodvms
+name: GoodVMS
+description: Volunteer sign-up, attendance and hours tracking that charities host themselves.
+category: event-ticketing
+keywords: [volunteers, charity, nonprofit, ngo, rota, sign-up, hours]
+stack: [typescript, nextjs, postgresql, react, nodejs]
+app_type: web
+features:
+  - text: Public event and programme pages
+    evidence: [src/data/public.ts]
+  - text: Volunteer sign-in by emailed link
+    evidence: [src/actions/volunteer.ts]
+  - text: Event roles with limited places
+    evidence: [src/data/participation.ts]
+  - text: Recurring programmes
+    evidence: [src/data/programmes.ts]
+  - text: QR code check-in
+    evidence: [src/data/checkin.ts]
+  - text: Email messages and announcements
+    evidence: [src/data/messaging.ts]
+  - text: PDF certificates
+    evidence: [src/certificates/pdf.ts]
+  - text: Lapsed volunteer follow-up
+    evidence: [src/data/followup.ts]
+  - text: Team sign-in with authenticator codes
+    evidence: [src/actions/team-auth.ts]
+  - text: Encrypted personal data, export and erasure
+    evidence: [src/crypto/envelope.ts, src/data/privacy.ts]
+not_included: [Online payments or donations, SMS or push notifications, Waiting lists]
+good_for: Charities running volunteer events and regular sessions
+not_for: Paid ticketing or non-English users
+data_model: [people, events, eventRoles, eventSignups, programmes, programmeSessions, certificates, auditLog]
+auth: [other, email-password]
+external_services: []
+backing_services: [postgresql, smtp]
+ui_languages: [en]
+size: {files: 291, loc: 23839, tokens: 464577}
+requires: [node 26, apt postgresql-client]
+setup: [npm ci, cp .env.example .env, npm run cli -- keys generate --out ./keys.json, 'psql postgres://app:app@localhost:5432/app -v ON_ERROR_STOP=1 -f db-roles.sql', npm run cli -- migrate]
+build: npm run build
+run: npm start
+test: npm test
+port: 8080
+open: /
+env_required: [DATABASE_URL, MIGRATION_DATABASE_URL, SMTP_PORT, NEXT_TELEMETRY_DISABLED]
+config_files:
+  - {path: db-roles.sql, purpose: 'Creates the two database roles that the migrations and the app expect: vms_owner for migrations and vms_app for running.'}
+structure:
+  - {path: app, role: Pages and route handlers}
+  - {path: src/data, role: Database schema and permission-checked data access}
+  - {path: src/actions, role: Server actions behind forms}
+  - {path: src/access, role: 'Roles, policies and access wrappers'}
+  - {path: src/worker, role: 'Background jobs, including email sending'}
+  - {path: src/domain, role: 'Rules for event times, recurrence and check-in'}
+  - {path: drizzle, role: SQL migrations}
+  - {path: deploy, role: Docker Compose and install script}
+customize:
+  - {what: Interface texts and email wording, where: messages/en.json}
+  - {what: 'Email layout, template list and required values', where: src/email/templates.ts}
+  - {what: Organisation settings and branding screen, where: app/team/settings/page.tsx}
+  - {what: Global styles, where: app/globals.css}
+  - {what: Role permissions, where: src/access/policies.ts}
+  - {what: Database tables, where: src/data/schema.ts}
+  - {what: Certificate designs, where: src/certificates/pdf.ts}
+  - {what: 'Mail and database settings, set in a .env copy', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', Sign-in links need an SMTP server and the separate worker process., Database needs owner and app roles; see deploy/db/init.sh., 'NOTICE lists LGPL, CC-BY and OFL parts.']
+source: https://github.com/tech-good/goodvms
+commit: "33fb6732bbdcb9871216b7eea0a5b38999b3551d"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+  - {path: NOTICE, sha256: f581524e38e01820bab494faa98bb4f8f89e3c21b98b512e592d692185de3636}
+copyright: Copyright 2026 Tech for Good and the GoodVMS contributors
+stars: 0
+last_upstream_commit: "2026-12-02"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

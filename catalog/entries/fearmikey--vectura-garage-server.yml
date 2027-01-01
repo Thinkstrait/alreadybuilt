@@ -1,0 +1,69 @@
+schema_version: 1
+id: fearmikey--vectura-garage-server
+name: Vectura Garage Server
+description: Self-hosted web dashboard for vehicle service, fuel and cost records from the Vectura Garage app.
+category: asset-management
+keywords: [car, vehicle, maintenance, service log, fuel, mileage, fleet]
+stack: [kotlin, ktor, sqlite]
+app_type: web
+features:
+  - text: Imports app backups over WebDAV or by upload
+    evidence: [src/main/kotlin/com/fearmikey/garageserver/WebDav.kt]
+  - text: Edits synced vehicle records in the browser
+    evidence: [src/main/kotlin/com/fearmikey/garageserver/SyncEdit.kt]
+  - text: Tracks due maintenance on a schedule
+    evidence: [src/main/kotlin/com/fearmikey/garageserver/MaintenanceSchedule.kt]
+  - text: Fleet cost reports as page, PDF and CSV
+    evidence: [src/main/kotlin/com/fearmikey/garageserver/FleetCosts.kt]
+  - text: Reminders by push, ntfy, Gotify, webhook or email
+    evidence: [src/main/kotlin/com/fearmikey/garageserver/Channels.kt]
+  - text: Shared household garages with member roles
+    evidence: [src/main/kotlin/com/fearmikey/garageserver/Members.kt]
+  - text: Two-step sign-in and OIDC single sign-on
+    evidence: [src/main/kotlin/com/fearmikey/garageserver/AuthRoutes.kt]
+  - text: Optional recall lookup and VIN decoding
+    evidence: [src/main/kotlin/com/fearmikey/garageserver/Nhtsa.kt]
+not_included: [CSV import, Passkey sign-in, Interface translations]
+good_for: Users of the Vectura Garage Android app who self-host and want their vehicle records in a browser.
+not_for: People without the Android app, or those needing a general asset register.
+data_model: [vehicles, maintenance records, fuel records, users, garages]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 162, loc: 39496, tokens: 925781}
+requires: [java 21]
+setup: ["./gradlew --no-daemon test --tests '*ConfigTest'"]
+build: "./gradlew --no-daemon installDist"
+run: build/install/garage-server/bin/garage-server
+test: "./gradlew --no-daemon --offline test"
+port: 8080
+open: /login
+env_required: [GARAGE_DATA_DIR, GARAGE_ADMIN_USER, GARAGE_ADMIN_PASSWORD]
+config_files: []
+structure:
+  - {path: src/main/kotlin/com/fearmikey/garageserver/Main.kt, role: 'Startup, routing, uploads and CSV exports'}
+  - {path: src/main/kotlin/com/fearmikey/garageserver/InstanceStore.kt, role: 'Accounts, garages and server database'}
+  - {path: src/main/kotlin/com/fearmikey/garageserver/Store.kt, role: 'SQLite state.db: garage settings, backup index, activity list'}
+  - {path: schema, role: Database schema versions of the Android app}
+customize:
+  - {what: Layout and styles, where: src/main/resources/static/app.css}
+  - {what: Color palettes and theme, where: src/main/kotlin/com/fearmikey/garageserver/Theme.kt}
+  - {what: Logo image, where: src/main/resources/static/logo.png}
+  - {what: 'Project, app download and donation links', where: src/main/kotlin/com/fearmikey/garageserver/ProjectLinks.kt}
+  - {what: Maintenance schedule rules, where: src/main/kotlin/com/fearmikey/garageserver/MaintenanceSchedule.kt}
+  - {what: 'Published port, data volume and commented sign-on settings', where: docker-compose.yml}
+known_issues: []
+source: https://github.com/fearmikey/Vectura-Garage-Server
+commit: "85fdcc0649a0489a7058b1817cac46001c577aff"
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "573b6f77a32f352d5dacdaaeb63f90f0f6146e17ea74f384053719897f5ed5ae"}
+copyright: Copyright (c) 2026 FearMikey
+stars: 2
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

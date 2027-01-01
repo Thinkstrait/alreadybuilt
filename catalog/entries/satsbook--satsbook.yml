@@ -1,0 +1,79 @@
+schema_version: 1
+id: satsbook--satsbook
+name: Satsbook
+description: Bitcoin accounting dashboard for Lightning node operators, with exchange imports and tax export.
+category: personal-finance
+keywords: [crypto taxes, lightning node, routing fees, portfolio, cost basis, capital gains, bookkeeping]
+stack: [go, sqlite, htmx]
+app_type: web
+features:
+  - text: Syncs channels, fees and payments from an LND node
+    evidence: [internal/syncer/syncer.go]
+  - text: Imports Strike, River, Coinbase and Swan CSVs
+    evidence: [internal/exchange/swan.go]
+  - text: Tracks address and xpub balances
+    evidence: [internal/wallet/scanner.go]
+  - text: Transaction ledger with notes and transfer tags
+    evidence: [internal/web/handler_transactions.go]
+  - text: Portfolio breakdown and value history
+    evidence: [internal/web/handler_portfolio.go]
+  - text: FIFO/LIFO cost basis, Form 8949 export
+    evidence: [internal/tax/costbasis.go]
+  - text: Monarch Money sync
+    evidence: [internal/monarch/sync.go]
+  - text: Telegram node alerts
+    evidence: [internal/alerts/checker.go]
+  - text: Read API with bearer keys
+    evidence: [internal/web/handler_apiv1.go]
+not_included: [Login or user accounts, Double-entry ledger, Assets other than bitcoin, Multiple nodes, YNAB sync, Sending payments]
+good_for: LND node owners wanting fee income and bitcoin holdings in one place
+not_for: Business bookkeeping or multi-user hosting
+data_model: [forwarding_events, channels, invoices, payments, onchain_txns, exchange_imports, btc_lots, watched_wallets, portfolio_snapshots]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 141, loc: 37786, tokens: 496402}
+requires: [go 1.25]
+setup: [go mod download]
+build: go build -o satsbook ./cmd/satsbook
+run: "./satsbook"
+test: go test ./...
+port: 8080
+open: /
+env_required: [SATSBOOK_APP_PORT, SATSBOOK_DATABASE_PATH]
+config_files: []
+structure:
+  - {path: cmd/satsbook/main.go, role: Startup and service wiring}
+  - {path: internal/web/server.go, role: Routes and tier gates}
+  - {path: internal/web, role: HTTP handlers}
+  - {path: internal/web/templates, role: HTML pages}
+  - {path: internal/db, role: SQLite migrations and queries}
+  - {path: internal/exchange, role: Exchange CSV parsers and API clients}
+  - {path: internal/syncer/syncer.go, role: Background sync}
+  - {path: internal/tax, role: Cost basis and Form 8949}
+  - {path: internal/license, role: License tiers and verification}
+  - {path: cmd/licenseserver, role: Separate license key server with Stripe checkout}
+customize:
+  - {what: Colors and styling, where: internal/web/static/style.css}
+  - {what: Navigation menu, where: internal/web/templates/partials/nav.html}
+  - {what: Plan prices and text on the Plans page, where: internal/web/templates/plans_layout.html}
+  - {what: Paid tier gates on API routes, where: internal/web/server.go}
+  - {what: License signing public key, where: internal/license/pubkey.go}
+  - {what: Database schema, where: internal/db/db.go}
+  - {what: Environment settings and defaults, where: internal/config/config.go}
+  - {what: Telegram alert rules, where: internal/alerts/checker.go}
+known_issues: ['No login: anyone who reaches the port can see data and change settings', 'Paid features need a vendor license, or SATSBOOK_OVERRIDE_TIER=pro or power', "3 Go packages have critical vulnerabilities"]
+source: https://github.com/satsbook/satsbook
+commit: b83475ef349b2da6fe15a503711b0aae16a47ce6
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "02c596142212a7dedd5dfe7c00cce84f82eb7088ac4197c12e00584a892d3f50"}
+copyright: Copyright (c) 2026 BrewGator and Satsbook contributors
+stars: 0
+last_upstream_commit: "2026-08-25"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 11, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,73 @@
+schema_version: 1
+id: davidwengier--trains.net
+name: Trains.NET
+description: Sandbox game where players lay railway track on a grid map and run trains on it.
+category: game
+keywords: [train game, railway, model railroad, track builder, toy trains, sandbox]
+stack: [c#, dotnet, blazor, skiasharp]
+app_type: game
+features:
+  - text: Lay track on a grid by clicking or dragging
+    evidence: [src/Trains.NET.Rendering/Tracks/TrackTool.cs]
+  - text: Junction and signal track pieces
+    evidence: [src/Trains.NET.Engine/Tracks/TIntersection/TIntersectionFactory.cs, src/Trains.NET.Engine/Tracks/SingleTrack/SignalFactory.cs]
+  - text: Trains move on the track and pause to avoid each other
+    evidence: [src/Trains.NET.Engine/Entity/MovableLayout.cs]
+  - text: View can follow a chosen train
+    evidence: [src/Trains.NET.Engine/Trains/TrainManager.cs]
+  - text: Generated terrain and tree planting
+    evidence: [src/Trains.NET.Engine/Terrain/TerrainMap.cs, src/Trains.NET.Rendering/Nature/TreeTool.cs]
+  - text: Zoom and minimap
+    evidence: [src/Trains.NET.Rendering/UI/MiniMapScreen.cs, src/Trains.NET.Rendering/Game/ZoomHandler.cs]
+  - text: Autosaves the game, in browser storage on the web
+    evidence: [src/Trains.NET.Engine/GameState/GameStateManager.cs, src/BlazingTrains/BlazorGameStorage.cs]
+not_included: ['Scores, levels or goals', 'Passengers, cargo or money', Multiplayer, Undo, Keyboard controls, Sound in the browser version, Export or import of layouts]
+good_for: A base for a casual track-building game drawn on a canvas, in C#.
+not_for: Tycoon games with an economy, or realistic railway operations.
+data_model: [Track, Train, Tree, Depot, Terrain]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 270, loc: 13898, tokens: 207183}
+requires: [dotnet sdk 10.0, apt python3]
+setup: [cp -r /usr/share/dotnet $HOME/dotnet, $HOME/dotnet/dotnet workload install wasm-tools --skip-manifest-update, $HOME/dotnet/dotnet restore src/BlazingTrains/BlazingTrains.csproj]
+build: $HOME/dotnet/dotnet build src/BlazingTrains/BlazingTrains.csproj --no-restore
+run: $HOME/dotnet/dotnet run --project src/BlazingTrains --no-build --no-launch-profile --urls http://0.0.0.0:8080
+test: null
+port: 8080
+open: /
+env_required: [ASPNETCORE_ENVIRONMENT, DOTNET_CLI_TELEMETRY_OPTOUT]
+config_files: []
+structure:
+  - {path: src/Trains.NET.Engine, role: 'Tracks, trains, terrain, game loop and saving'}
+  - {path: src/Trains.NET.Rendering, role: 'Drawing, tools, UI panels and pointer input'}
+  - {path: src/Trains.NET.Rendering.Skia, role: SkiaSharp canvas and SVG icons}
+  - {path: src/BlazingTrains, role: Blazor WebAssembly browser version}
+  - {path: src/Trains, role: WPF desktop version}
+  - {path: src/SilkTrains, role: Silk.NET window version}
+  - {path: src/Trains.NET.SourceGenerator, role: Generates dependency injection and icon code}
+  - {path: tests/Trains.NET.Tests, role: Unit tests}
+customize:
+  - {what: Browser page title, where: src/BlazingTrains/Game.razor}
+  - {what: Loading page and its text, where: src/BlazingTrains/wwwroot/index.html}
+  - {what: Map size in the browser version, where: src/BlazingTrains/Game.razor.cs}
+  - {what: Train names, where: src/Trains.NET.Engine/Trains/TrainNames.cs}
+  - {what: Train speed and carriage limits, where: src/Trains.NET.Engine/Trains/Train.cs}
+  - {what: Drawing colours, where: src/Trains.NET.Rendering/Drawing/Colors.cs}
+  - {what: Autosave interval, where: src/Trains.NET.Engine/GameState/GameStateManager.cs}
+  - {what: Where the browser version saves, where: src/BlazingTrains/BlazorGameStorage.cs}
+known_issues: ['Browser build needs .NET 10 SDK, the wasm-tools workload and Python 3', WPF and WinForms front ends are for Windows]
+source: https://github.com/davidwengier/Trains.NET
+commit: a0468cb61348759575570e5f7c8560efc75c29d9
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: "21a32fa2766cc3a5cb45cbae62045eb48ded99c4dda4db105613336b995df47e"}
+copyright: Copyright (c) 2019 David Wengier
+stars: 257
+last_upstream_commit: "2026-09-21"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

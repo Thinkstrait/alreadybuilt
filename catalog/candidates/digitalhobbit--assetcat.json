@@ -1,0 +1,108 @@
+{
+ "category": "asset-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "digitalhobbit--assetcat",
+  "backing_services": [],
+  "size": {
+   "files": 48,
+   "loc": 78037,
+   "tokens": 1146619
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install --no-user -e . pytest httpx",
+   ".venv/bin/python tests/make_library.py demo-lib",
+   ".venv/bin/assetcat init demo-lib",
+   ".venv/bin/assetcat index"
+  ],
+  "build": null,
+  "run": ".venv/bin/assetcat serve --port 8765",
+  "test": ".venv/bin/python -m pytest",
+  "port": 8765,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/digitalhobbit/assetcat",
+  "commit": "640a15ef3fd6d29b49b82b173a93e6d4cf9aae9e",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a9cd9507b04cd569a961713746d64789d6379fac94ef6c02103a2e83e1e59cf9"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Mirko Froehlich",
+  "stars": 79,
+  "last_upstream_commit": "2026-12-12",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "tests/make_library.py is under CC-BY-3.0",
+  "src/assetcat/starter/licenses.toml is under CC-BY-4.0",
+  "src/assetcat/starter/licenses.toml is under CC-BY-SA-4.0"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "AssetCat is a complete CLI and local web UI for browsing game asset libraries that runs offline, and its AI search and tagging features are optional.",
+  "category": "asset-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install --no-user -e . pytest httpx",
+   ".venv/bin/python tests/make_library.py demo-lib",
+   ".venv/bin/assetcat init demo-lib",
+   ".venv/bin/assetcat index"
+  ],
+  "build": null,
+  "run": ".venv/bin/assetcat serve --port 8765",
+  "test": ".venv/bin/python -m pytest",
+  "example": null,
+  "port": 8765,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8765",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8765/",
+  "title": "AssetCat",
+  "elements": 47
+ },
+ "page_text": "AssetCat\nPacks\nAssets\nShortlists\nLayout\nPacks\nAssets\nSEARCH PACKS\nSORT\nName\nBundle\nNewest files\nSize\nAsset count\nShuffle\nShuffle\nLibrary\nSECTION ⓘ\nbundles\nkenney\npacks\nBUNDLE / STORE ⓘ\nAll\nMega Fantasy Bundle (4)\nSpace Bundle (2)\nKenney Game Assets All-in-1 (4)\nIcon Store (1)\nPixel Store (1)\nドット工房 (1)\nWhat's in it\nMEDIA ⓘ\ngraphics9\nsfx1\nfonts1\naudio1\n3d1\nPIXEL ART (GUESS) ⓘ\npixel\nnot-pixel\nRights\nLICENSE ⓘ\nAll\nUnknown (13)\nMADE BY ⓘ\nhuman-made\nunknown13\nAI-made\ninclude sub-packs\nhide copies\n13 packs · 52 assets · 64.1 KB\nindexed 2027-01-01 01:22:16\n13 packs\n♪\n☆\nBattle Sounds\nMega Fantasy Bundle\n2 assets · 13.9 KB\n♪ audio\nlicense ?\nAI ?\nAa\n☆\nFonts Pack\nMega Fantasy Bundle\n1 asset · 697 B\nAa fonts\nlicense ?\nAI ?\n☆\nForest Tileset\nMega Fantasy Bundle\n5 assets · 2.4 KB\n▦ graphics\npixel art\nlicense ?\nAI ?\nalso elsewhere\n☆\nForest Tileset Copy\nSpace Bundle\n5 assets · 2.4 KB\n▦ graphics\npixel art\nlicense ?\nAI ?\nalso elsewhere\n☆\nHero Sprites\nMega Fantasy Bundle\n4 assets · 2.8 KB\n▦ graphics\npixel ",
+ "attempts": 2,
+ "usage": {
+  "input": 23904,
+  "output": 2279,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0706
+ }
+}

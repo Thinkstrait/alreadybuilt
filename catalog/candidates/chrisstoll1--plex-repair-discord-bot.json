@@ -1,0 +1,107 @@
+{
+ "category": "discord-telegram-bot",
+ "app_type": "bot",
+ "fields": {
+  "schema_version": 1,
+  "id": "chrisstoll1--plex-repair-discord-bot",
+  "backing_services": [],
+  "size": {
+   "files": 109,
+   "loc": 19204,
+   "tokens": 403608
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci",
+   "npm --prefix frontend ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "CONFIG_DIR"
+  ],
+  "config_files": [],
+  "source": "https://github.com/chrisstoll1/plex-repair-discord-bot",
+  "commit": "16d51392e53d212b61631c0fa9982a0321759abd",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "72eb418de4bc38e1104925cea6ad607f7776f312a78938f819ee08e8a68dbc01"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Chris Stoll",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: postinstall: node scripts/patch-pi-streaming.mjs"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Discord bot with a web portal where Discord, Plex and AI credentials are entered after startup, so the portal should start without any accounts.",
+  "category": "discord-telegram-bot",
+  "app_type": "bot",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "CONFIG_DIR",
+    "value": "./config"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npm --prefix frontend ci"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Plex Repairman / Operations",
+  "elements": 22
+ },
+ "page_text": "Plex Repairman\n\nAdministration\n\nOverview\nRepairs\nAgent tasks\nSettings\ndev\nPlex Repairman\n\nDashboard\n\nOverview\n\nService status and recent repair tasks.\n\nRefresh\n\nServices available\n\n0/6\n\nConnected or configured\n\nActive tasks\n\n0\n\nNo active tasks\n\nUptime\n\n0h 0m\n\nApplication running\n\nServices\n\nCurrent connection status\n\nRefreshes every 15 seconds\n\nDiscord\n\nMISSING\n\nBot token is missing.\n\nChecked\njust now\n\nAI Auth\n\nMISSING\n\nConnect an AI provider in Settings → AI.\n\nChecked\njust now\n\nSonarr\n\nMISSING\n\nURL and credential are required.\n\nChecked\njust now\n\nRadarr\n\nMISSING\n\nURL and credential are required.\n\nChecked\njust now\n\nPlex\n\nMISSING\n\nURL and credential are required.\n\nChecked\njust now\n\nSeerr\n\nMISSING\n\nURL and credential are required.\n\nChecked\njust now\nRecent tasks\n\nThe five newest tasks\n\nNo tasks yet\n\nTasks created by the bot will appear here.",
+ "attempts": 1,
+ "usage": {
+  "input": 14369,
+  "output": 871,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.03745
+ }
+}

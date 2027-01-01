@@ -1,0 +1,153 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "elunez--eladmin",
+  "backing_services": [
+   "mysql",
+   "redis"
+  ],
+  "size": {
+   "files": 532,
+   "loc": 67222,
+   "tokens": 893076
+  },
+  "requires": [
+   "maven 3",
+   "java 21",
+   "node 22",
+   "apt default-mysql-client"
+  ],
+  "setup": [
+   "mysql -h 127.0.0.1 -uapp -papp --default-character-set=utf8mb4 app < sql/eladmin.sql",
+   "mysql -h 127.0.0.1 -uapp -papp --default-character-set=utf8mb4 app < sql/quartz.sql",
+   "npm --prefix eladmin-web install"
+  ],
+  "build": "mvn -B -f eladmin/pom.xml clean package -DskipTests",
+  "run": "java -jar eladmin/eladmin-server/target/eladmin-server-4.0.0.jar & sleep 45 && npm --prefix eladmin-web run dev -- --host 0.0.0.0",
+  "test": null,
+  "port": 8013,
+  "open": "/",
+  "env_required": [
+   "DB_HOST",
+   "DB_NAME",
+   "DB_USER",
+   "DB_PWD",
+   "SPRING_DATASOURCE_DRUID_URL",
+   "SPRING_DATASOURCE_DRUID_USERNAME",
+   "SPRING_DATASOURCE_DRUID_PASSWORD",
+   "BROWSER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/elunez/eladmin",
+  "commit": "61727252970ec18de32e42579abba85bc4db5eee",
+  "main_language": "java",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "61aefef7c9578542d746a109e8ff780b352d0192589af8b3523fd32a19ccb306"
+   }
+  ],
+  "copyright": null,
+  "stars": 21872,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete admin system (Spring Boot backend and Vue frontend) that needs only MySQL and Redis, both available here.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-21",
+  "packages": [
+   "default-mysql-client"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "mysql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "DB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "DB_NAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_USER",
+    "value": "app"
+   },
+   {
+    "name": "DB_PWD",
+    "value": "app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_DRUID_URL",
+    "value": "jdbc:p6spy:mysql://localhost:3306/app?serverTimezone=Asia/Shanghai&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true"
+   },
+   {
+    "name": "SPRING_DATASOURCE_DRUID_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_DRUID_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "BROWSER",
+    "value": "none"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "mysql -h 127.0.0.1 -uapp -papp --default-character-set=utf8mb4 app < sql/eladmin.sql",
+   "mysql -h 127.0.0.1 -uapp -papp --default-character-set=utf8mb4 app < sql/quartz.sql",
+   "npm --prefix eladmin-web install"
+  ],
+  "build": "mvn -B -f eladmin/pom.xml clean package -DskipTests",
+  "run": "java -jar eladmin/eladmin-server/target/eladmin-server-4.0.0.jar & sleep 45 && npm --prefix eladmin-web run dev -- --host 0.0.0.0",
+  "test": null,
+  "example": null,
+  "port": 8013,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8013",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8013/login?redirect=/dashboard",
+  "title": "登录 - ELADMIN 管理系统",
+  "elements": 16
+ },
+ "page_text": "ELADMIN 管理系统\n企业级后台管理系统\n\n开箱即用的权限治理、组织架构与研发运维平台，让团队专注核心业务交付。\n\nRBAC 权限\n代码生成\n服务监控\n欢迎登录\n\n请输入账号与验证码以进入管理控制台\n\n账号\n密码\n验证码\n换一张\n记住我\n登 录\n© 2018-2026 Zheng Jie Apache License 2.0",
+ "attempts": 1,
+ "usage": {
+  "input": 26458,
+  "output": 3065,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08357
+ }
+}

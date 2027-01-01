@@ -1,0 +1,105 @@
+{
+ "category": "chat",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "bigsk1--voice-chat-ai",
+  "backing_services": [],
+  "size": {
+   "files": 69,
+   "loc": 17149,
+   "tokens": 279778
+  },
+  "requires": [
+   "python 3.11",
+   "apt ffmpeg libsndfile1 portaudio19-dev"
+  ],
+  "setup": [
+   "cp .env.sample .env",
+   "cp elevenlabs_voices.json.example elevenlabs_voices.json",
+   "python -m pip install -r requirements.txt pytest"
+  ],
+  "build": null,
+  "run": "python -m uvicorn app.main:app --host 0.0.0.0 --port 8000",
+  "test": "python -m pytest tests",
+  "port": 8000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/bigsk1/voice-chat-ai",
+  "commit": "c459911e1a5cd703a5821c469cd77ce4756d6f56",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3afafcb79ff7b88aef74764252dcba4f615b7c2270d33c3782ea0dc91888b2cb"
+   }
+  ],
+  "copyright": "Copyright (c) 2024 bigsk1",
+  "stars": 479,
+  "last_upstream_commit": "2026-12-14",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete FastAPI voice chat web app whose UI starts without real API keys; only chat and speech features need accounts or a microphone.",
+  "category": "chat",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [
+   "portaudio19-dev",
+   "libsndfile1",
+   "ffmpeg"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cp .env.sample .env",
+   "cp elevenlabs_voices.json.example elevenlabs_voices.json",
+   "python -m pip install -r requirements.txt pytest"
+  ],
+  "build": null,
+  "run": "python -m uvicorn app.main:app --host 0.0.0.0 --port 8000",
+  "test": "python -m pytest tests",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Voice Chat AI",
+  "elements": 14
+ },
+ "page_text": "Voice Chat AI\n🎙\n \nDashboard\nEnhanced\nRealtime\nStart\nPause\nStop\nClear\nConversation\n\nChoose who you talk with and which model replies.\n\n* Character:\nalien scientist\nangry dwarf\nant anarchist\nbigfoot\nbipolar ai\nblack hole\nc3po robot\ncaffeinated psychic\ncapo mio\nchatgpt\nclumsyhero\nconandoyle\nconspiracy\ncorp cultist\ncosmic elevator\ncyberpunk\ndemon vendor\ndetective\ndog\ndramatic chef\ndream weaver\ndrill sergeant\neinstein\nelon musk\nex villain\nfemme fatale\nfight club\nfitness trainer\nfuture convict\ngame alphabet race\ngame animal facts\ngame door master\ngame escape master\ngame guess gibberish\ngame hangman\ngame history mystery\ngame jesters truth\ngame mixup market\ngame movie quotes\ngame opposite\ngame silly sentences\ngame villain confessor\ngame werewolf\ngame whats my job\ngame word weaver\ngasping fish\nghost\nglitch bot\ngranny\ngrok xai\nhacker grandma\nhal9000\nhaunted teddybear\ninner demon\ninsult\njoker\nmethod actor\nmonster therapist\nmorpheus\nmouse\nmumbler\nnebula barista\nnerd\nnervous traveler\nnewscaster1920",
+ "attempts": 2,
+ "usage": {
+  "input": 60582,
+  "output": 2608,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14724
+ }
+}

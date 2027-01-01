@@ -1,0 +1,114 @@
+{
+ "category": "file-sharing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "ulzuhan--docdrop",
+  "backing_services": [],
+  "size": {
+   "files": 187,
+   "loc": 38173,
+   "tokens": 494055
+  },
+  "requires": [
+   "go 1.27",
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "./docdrop",
+  "test": "npm test",
+  "port": 3010,
+  "open": "/",
+  "env_required": [
+   "DOCDROP_SESSION_SECRET",
+   "HOSTNAME",
+   "DOCDROP_INSECURE_COOKIES"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Ulzuhan/docdrop",
+  "commit": "af1e05b7c1a6c52fdc07cd2451c8d0a94a548e72",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "1e087243c48993ee306350003003995b070970faf9787636c8c243c815c70d2a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Ulzuhan",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete self-hosted file sharing web app that starts without an OIDC provider, although signing in and uploading need one.",
+  "category": "file-sharing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "DOCDROP_SESSION_SECRET",
+    "value": "test-only-session-secret-at-least-32-bytes"
+   },
+   {
+    "name": "HOSTNAME",
+    "value": "0.0.0.0"
+   },
+   {
+    "name": "DOCDROP_INSECURE_COOKIES",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "./docdrop",
+  "test": "npm test",
+  "example": null,
+  "port": 3010,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3010",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3010/",
+  "title": "Share files · DocDrop",
+  "elements": 23
+ },
+ "page_text": "DocDrop\nEN\nSign in\nLarge files.\nTemporary links.\n\nSend up to 10 GB per file, in its original quality. You choose when the link expires. The recipient needs no account.\n\nSign in\n\nGot a guest link? Open it directly to send files without an account.\n\nIslas.mp4\n6 GB · Expires in 24 h\nEnd-to-end encryption\n\nFiles are encrypted in your browser by default. The key travels in the link.\n\nAutomatic deletion\n\nSet a lifetime of one hour to three days and an optional download limit.\n\nResumable uploads\n\nIf you lose your connection, choose the same file again to pick up where you left off.\n\nBuilt by KaiCorp Labs",
+ "attempts": 1,
+ "usage": {
+  "input": 24897,
+  "output": 1232,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06211
+ }
+}

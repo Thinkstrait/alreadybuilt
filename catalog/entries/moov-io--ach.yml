@@ -1,0 +1,73 @@
+schema_version: 1
+id: moov-io--ach
+name: Moov ACH
+description: API and CLI to create, check and edit US ACH bank payment files
+category: developer-tool
+keywords: [ach, nacha, bank payments, payroll, direct deposit, direct debit, banking]
+stack: [go, gorilla-mux, go-kit]
+app_type: api
+features:
+  - text: Upload, list, read and delete ACH files as Nacha text or JSON
+    evidence: [server/files.go]
+  - text: Validate files, with options to relax rules
+    evidence: [server/validate.go]
+  - text: Read and write Nacha records, including IAT
+    evidence: [reader.go, writer.go]
+  - text: Merge, reverse and flatten files
+    evidence: [server/service.go, merge.go]
+  - text: Split credits from debits and add offset entries
+    evidence: [server/service.go]
+  - text: Add, read and delete batches
+    evidence: [server/batches.go]
+  - text: CLI to view with masking, diff and reformat files
+    evidence: [cmd/achcli/main.go]
+not_included: [Sending files to banks, Database storage, User login or API keys, Web pages in the server, OFAC screening]
+good_for: Backends that need to build or check ACH files
+not_for: Moving money or bookkeeping on its own
+data_model: [File, Batch, EntryDetail, IATBatch]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 423, loc: 81628, tokens: 1128234}
+requires: [go 1.27]
+setup: [go mod download]
+build: go build -o bin/server ./cmd/server
+run: "./bin/server"
+test: go test ./...
+port: 8080
+open: /files
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/server/main.go, role: HTTP server startup and environment settings}
+  - {path: server/routing.go, role: 'API routes, CORS and error status codes'}
+  - {path: server/files.go, role: File endpoints and request decoding}
+  - {path: server/service.go, role: Operations on stored files}
+  - {path: server/repository.go, role: In-memory storage}
+  - {path: cmd/achcli, role: Command line tool}
+  - {path: file.go, role: ACH file model and validation}
+  - {path: reader.go, role: Nacha text parser}
+  - {path: batch.go, role: Shared batch rules}
+customize:
+  - {what: Replace in-memory storage with a database, where: server/repository.go}
+  - {what: Add or protect API endpoints, where: server/routing.go}
+  - {what: 'Ports, TLS, timeouts and file expiry', where: cmd/server/main.go}
+  - {what: Validation options accepted by the API, where: server/validate.go}
+  - {what: File merging rules, where: merge.go}
+  - {what: Return reason codes, where: addenda99.go}
+known_issues: ['No authentication: anyone who reaches the server can read and delete files', Files are held in memory and lost on restart, Uploads that fail validation can still be stored, 'ACH_FILE_TTL goes by the file header date, not the upload time']
+source: https://github.com/moov-io/ach
+commit: ce78a7dabb479e9b5847051bd771c147ad22cfda
+main_language: go
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "3c96c0da3de9587c2062f25bc7efccba795f81dbf1b08dc71652c856e88b01a8"}
+  - {path: NOTICE, sha256: "6745af5ebbe71fcbbc4c40f5e4b6450c5bda3ab1b6c0467a9d365cd45cb721e6"}
+copyright: Copyright 2018-2020 The Moov Authors
+stars: 578
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

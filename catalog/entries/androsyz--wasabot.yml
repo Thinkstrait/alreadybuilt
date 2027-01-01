@@ -1,0 +1,77 @@
+schema_version: 1
+id: androsyz--wasabot
+name: wasabot
+description: Self-hosted AI bot that answers WhatsApp messages, with a web dashboard for managing client numbers.
+category: chatbot-rag
+keywords: [whatsapp bot, ai assistant, auto reply, customer service, chatbot, small business]
+stack: [go, sqlite, htmx, whatsmeow]
+app_type: bot
+features:
+  - text: Links WhatsApp numbers by QR code
+    evidence: [internal/manager/manager.go]
+  - text: LLM replies to direct texts using recent chat history
+    evidence: [internal/bot/responder.go]
+  - text: Agent prompt, model and tools set in a markdown file
+    evidence: [internal/agent/definition.go]
+  - text: Tool calling with a current time tool
+    evidence: [internal/tools/time.go]
+  - text: Add clients; start, stop or unlink numbers
+    evidence: [internal/web/actions.go]
+  - text: Client list with search, filter and message counts
+    evidence: [internal/web/clients.go]
+  - text: Per-chat rate limit and fallback reply
+    evidence: [internal/bot/bot.go]
+  - text: Login with forced change of default password
+    evidence: [internal/web/auth.go]
+not_included: [Knowledge base or document search, 'Group, image or voice messages', Conversation viewer or human takeover, Agent editing in the web UI, Separate agent per client, User invites and password reset, Deleting or renaming clients]
+good_for: Self-hosting a text auto-reply bot on WhatsApp for one or more businesses
+not_for: Official WhatsApp Business API, group bots or a team inbox
+data_model: [Client, User, Message, WhatsAppSession, Session]
+auth: [email-password]
+external_services: [WhatsApp account]
+backing_services: []
+ui_languages: [en]
+size: {files: 87, loc: 12116, tokens: 157904}
+requires: [go 1.26]
+setup: [cp .env.example .env, go mod download]
+build: go build -o bin/wasabot ./cmd/wasabot
+run: "./bin/wasabot"
+test: null
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/wasabot, role: 'Startup, wiring and agent selection'}
+  - {path: internal/web, role: 'Dashboard routes, login, templates and static files'}
+  - {path: internal/manager, role: WhatsApp connection lifecycle per client}
+  - {path: internal/whatsapp, role: WhatsApp client and incoming message filter}
+  - {path: internal/bot, role: 'Reply queue, rate limit and message storage'}
+  - {path: internal/agent, role: 'LLM loop, agent file parser and built-in agent'}
+  - {path: internal/tools, role: Tools the agent can call}
+  - {path: internal/auth, role: 'Passwords, sessions and admin setup'}
+  - {path: internal/store, role: Database queries}
+  - {path: internal/db/migrations, role: SQLite schema}
+  - {path: internal/config/config.go, role: Environment settings and defaults}
+customize:
+  - {what: Built-in bot name and system prompt, where: internal/agent/default_agent.md}
+  - {what: Register agent tools and set chat memory length, where: cmd/wasabot/responder.go}
+  - {what: Which incoming messages are handled, where: internal/whatsapp/message.go}
+  - {what: Page texts and branding, where: internal/web/templates}
+  - {what: Dashboard colors and styling, where: internal/web/static/css/app.css}
+  - {what: Device name shown in WhatsApp linked devices, where: cmd/wasabot/app.go}
+  - {what: Database schema, where: internal/db/migrations}
+known_issues: [Unofficial WhatsApp access; number may be restricted, Default admin/admin login works until changed, Google sign-in and several menu items are not built, README cites a missing examples/agent.md]
+source: https://github.com/androsyz/wasabot
+commit: d50d5a197d46a6d552c917e18ddc615a2d04985d
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "09863d30b5f7b884f492719504b87c7cc671d8208ee64a3823f9505c96024696"}
+copyright: Copyright (c) 2026 androsyz
+stars: 0
+last_upstream_commit: "2026-09-27"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}
