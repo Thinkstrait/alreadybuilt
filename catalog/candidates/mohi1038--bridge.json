@@ -1,0 +1,86 @@
+{
+ "category": "file-sharing",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "mohi1038--bridge",
+  "backing_services": [],
+  "size": {
+   "files": 134,
+   "loc": 38334,
+   "tokens": 569408
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "cd core && go mod download"
+  ],
+  "build": "cd core && go build -o bridge ./cmd/bridge",
+  "run": "core/bridge --data-dir=data --download-dir=downloads --listen=:53317",
+  "test": "cd core && go test ./...",
+  "port": null,
+  "open": null,
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Mohi1038/bridge",
+  "commit": "f11cb754ca2dca379ad6398e75b08a3dff73e08d",
+  "main_language": "kotlin",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a32d53ce187c75c27c7c1be8a9ee2d6c924f7d6e197618eb87ad0fbb8022ed09"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Bridge Contributors",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Bridge is a complete device-sharing app, and its documented headless node runs on Linux without an account, while the desktop build opened no window in this container.",
+  "category": "file-sharing",
+  "app_type": "cli",
+  "verify": "terminal",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cd core && go mod download"
+  ],
+  "build": "cd core && go build -o bridge ./cmd/bridge",
+  "run": "core/bridge --data-dir=data --download-dir=downloads --listen=:53317",
+  "test": "cd core && go test ./...",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "screen": "Bridge headless node running\n\n  Device      : 90e0d4d36fc5 (linux)\n\n  Listen      : [::]:53317\n\n  Fingerprint : 4BED · B200 · E588 · 7353\n\n  Cert Pin    : 5a1cc4267957c0f852aceb17d4505636af686f3ef29acb6520caf66d153de959\n\n  Pair URI    : bridge://pair?cert=5a1cc4267957c0f852aceb17d4505636af686f3ef29acb6520caf66d153de959&ep=172.18.0.2%3A53317&exp=1798800369&id=4bedb200e58873539631e653fe363bb5fab9c5f5e499a332aaebd71586032831&name=90e0d4d36fc5&nonce=b6c68b4a997e17c56544998930b79c4e&os=linux&pk=MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAENJPpLutXj5S5YsjqWDLvWnqc9T8upXHgmJ0XeTusz2bnrsuwU5P48kPWECNyHmIwoaTq7jtRz1HzDhaP%2Fcdw8Q%3D%3D&v=1\n\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 47849,
+  "output": 3454,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13024
+ }
+}

@@ -1,0 +1,78 @@
+schema_version: 1
+id: steading-ai--skift
+name: Skift
+description: Tracks software tasks as a dependency graph that coding agents and people claim and complete.
+category: project-management
+keywords: [task tracker, backlog, ai agents, dependencies, issue tracking, work queue]
+stack: [go, postgresql, connect-rpc, opa]
+app_type: cli
+features:
+  - text: Edits the task graph with atomic patches
+    evidence: [internal/domain/patch.go]
+  - text: Derives ready tasks from dependencies
+    evidence: [internal/domain/ready.go]
+  - text: Claims tasks under expiring, renewable leases
+    evidence: [internal/domain/lease.go]
+  - text: Holds that park tasks or projects
+    evidence: [internal/domain/hold.go]
+  - text: Text search across the organization
+    evidence: [internal/domain/search.go]
+  - text: Token usage and estimate rollups
+    evidence: [internal/domain/usage.go]
+  - text: Streams change events
+    evidence: [internal/domain/watch.go]
+  - text: MCP server for agent tools
+    evidence: [internal/cli/mcp.go, internal/mcptools/tools.go]
+  - text: Rego policy authorization
+    evidence: [internal/policy/policy.go, policy/skift.rego]
+not_included: [Web interface, Notifications to people, Task due dates, Password or OAuth login, Running or scheduling agents]
+good_for: Developers running coding agents that need a shared backlog on Linux or macOS.
+not_for: Teams wanting a visual board or a browser app.
+data_model: [Project, Node, Edge, Lease, Event, Comment, Usage, Principal, Artifact]
+auth: [other]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 384, loc: 66055, tokens: 1022744}
+requires: [go 1.27]
+setup: [go mod download]
+build: go build -o skift ./cmd/skift
+run: "./skift --help"
+test: go test ./internal/codec ./internal/ulid ./internal/policy
+port: null
+open: null
+env_required: [DATABASE_URL]
+config_files: []
+structure:
+  - {path: cmd/skift, role: Entry point of the single binary}
+  - {path: internal/cli, role: 'CLI commands, serve and stdio MCP server'}
+  - {path: internal/domain, role: Task graph rules and use cases}
+  - {path: internal/store, role: SQL queries and database migrations}
+  - {path: internal/server, role: 'Connect handlers, transports and caller identity'}
+  - {path: internal/mcptools, role: MCP tool definitions}
+  - {path: internal/admin, role: 'Migrations, bootstrap, snapshots and background jobs'}
+  - {path: proto/skift/v1, role: API and data model contract}
+  - {path: policy, role: Authorization rules in Rego}
+  - {path: packaging, role: Container image and Linux package files}
+customize:
+  - {what: Who may do what, where: policy/skift.rego}
+  - {what: API messages and fields, where: proto/skift/v1}
+  - {what: Database schema, where: internal/store/migrations}
+  - {what: Registered CLI commands, where: internal/cli/root.go}
+  - {what: Structural size limits, where: internal/domain/limits.go}
+  - {what: 'Database URL, set in a copy of this file', where: ".env.example"}
+  - {what: 'Client socket, address and config defaults', where: internal/client/config.go}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Unix socket callers need their uid mapped with skift admin bootstrap]
+source: https://github.com/steading-ai/skift
+commit: "853afd60e55c1cdae60cbd96f00766d1001205b2"
+main_language: go
+license: ISC
+license_files:
+  - {path: LICENSE.md, sha256: "3fc9fac06810e62f79f84499f1b23ad66400354c41190224a0d7fb268e9d0726"}
+copyright: Copyright 2026 Ivy Evans
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

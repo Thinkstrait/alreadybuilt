@@ -1,0 +1,134 @@
+{
+ "category": "fitness",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "alessiopalomba--app-ghisa",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 702,
+   "loc": 55939,
+   "tokens": 895123
+  },
+  "requires": [
+   "maven 3",
+   "java 25",
+   "node 24"
+  ],
+  "setup": [
+   "npm --prefix web ci --ignore-scripts"
+  ],
+  "build": "mvn --batch-mode --no-transfer-progress -DskipTests package",
+  "run": "java -jar target/app-ghisa-0.1.0-SNAPSHOT.jar & sleep 40; npm --prefix web run dev",
+  "test": "npm --prefix web test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "SPRING_DATASOURCE_URL",
+   "SPRING_DATASOURCE_USERNAME",
+   "SPRING_DATASOURCE_PASSWORD",
+   "GHISA_DB_PASSWORD",
+   "GHISA_LOGIN",
+   "HEVY_API_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/alessiopalomba/app-ghisa",
+  "commit": "a127bb771878056a0c06f2860294a6631eec37b9",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "758f08f8d18e5325503f88f0fad19337fa568a32af99fe85ef3aca246367037d"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Alessio Palomba",
+  "stars": 0,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete training and food diary (Spring Boot, React, PostgreSQL) that starts without Hevy, Google or Claude accounts when login is disabled.",
+  "category": "fitness",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-25",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "SPRING_DATASOURCE_URL",
+    "value": "jdbc:postgresql://localhost:5432/app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "GHISA_DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "GHISA_LOGIN",
+    "value": "false"
+   },
+   {
+    "name": "HEVY_API_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm --prefix web ci --ignore-scripts"
+  ],
+  "build": "mvn --batch-mode --no-transfer-progress -DskipTests package",
+  "run": "java -jar target/app-ghisa-0.1.0-SNAPSHOT.jar & sleep 40; npm --prefix web run dev",
+  "test": "npm --prefix web test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/guida/coach",
+  "title": "Ghisa",
+  "elements": 2
+ },
+ "page_text": "Il coach\nEsci dalla guida\nCiao, sono il tuo coach\n\nPrima di partire vorrei conoscerti.\n\nNon sono un medico né un professionista della salute.\n\nTi chiedo obiettivo, giorni e durata degli allenamenti, fastidi, allergie, cucina, spesa e gusti. Mi servono per adattare quello che ti propongo. Puoi saltare ogni domanda.\n\nNon salvo niente finché non tocchi «Conferma» alla fine: fino ad allora le risposte restano su questo telefono, a meno che tu non tocchi «Chiedi al coach»: allora quelle date fin lì vanno subito a Claude, con quello che il coach ha già di te: profilo, note, infortuni, piano, settimana e orari. Dopo «Conferma» le invio insieme alle tue domande.\n\nIniziamo",
+ "attempts": 1,
+ "usage": {
+  "input": 21617,
+  "output": 1927,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0625
+ }
+}

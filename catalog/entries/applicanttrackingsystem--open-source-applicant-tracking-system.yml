@@ -1,0 +1,77 @@
+schema_version: 1
+id: applicanttrackingsystem--open-source-applicant-tracking-system
+name: Open ATS
+description: Self-hosted applicant tracking system for agencies and employers.
+category: hr-recruiting
+keywords: [ats, hiring, recruitment, job applications, candidates]
+stack: [php, laravel, filament, mysql]
+app_type: web
+features:
+  - text: Job, candidate and client records
+    evidence: [app/Filament/Resources/Jobs/JobResource.php]
+  - text: Pipeline stages for candidates on jobs
+    evidence: [app/Services/MatchService.php]
+  - text: Public career page with job applications
+    evidence: [app/Services/CareerApplications.php]
+  - text: Resume parsing by text rules
+    evidence: [app/Services/ResumeParser.php]
+  - text: Boolean and criteria candidate search
+    evidence: [app/Services/Search/CandidateSearch.php]
+  - text: Email inbox synced over IMAP
+    evidence: [app/Services/Mailbox/MailboxSync.php]
+  - text: Interviews answered by signed link
+    evidence: [app/Filament/Interview/AnswerInterview.php]
+  - text: Recruiting reports
+    evidence: [app/Services/Reports/ReportRunner.php]
+  - text: Optional AI assistant
+    evidence: [app/Services/CopilotService.php]
+not_included: [Online payments, Single sign-on, Two-way calendar sync]
+good_for: Agencies or in-house teams that self-host
+not_for: Selling paid hosted plans
+data_model: [Candidate, Job, JobMatch, Organization, Contact, Activity]
+auth: [email-password, api-key]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 508, loc: 33998, tokens: 621078}
+requires: [php 8.4, composer, php extensions in composer.json, node 22]
+setup: [composer install, npm install --ignore-scripts, 'php artisan key:generate', 'php artisan app:install --demo']
+build: npm run build -- --config vite.offline.config.js
+run: composer start
+test: null
+port: 8000
+open: /login
+env_required: []
+config_files:
+  - {path: ".env", purpose: 'Local settings with the MySQL connection, based on .env.example.'}
+  - {path: vite.offline.config.js, purpose: 'Vite configuration without the web font download from fonts.bunny.net, which is not reachable during the build.'}
+structure:
+  - {path: app/Filament, role: 'Staff screens, career page and portals'}
+  - {path: app/Models, role: Data models}
+  - {path: app/Services, role: Business logic}
+  - {path: app/Support, role: 'Settings, feature flags and option lists'}
+  - {path: database/migrations, role: Database schema}
+  - {path: database/seeders, role: Initial and demo data}
+  - {path: routes, role: 'Public, API and scheduled routes'}
+customize:
+  - {what: 'Panel brand name, colors, font and navigation', where: app/Providers/Filament/AdminPanelProvider.php}
+  - {what: 'Currencies, sources, contract types and other lists', where: app/Support/Options.php}
+  - {what: Feature switches and their defaults, where: app/Support/FeatureFlags.php}
+  - {what: Career page default theme, where: app/Services/CareerApplications.php}
+  - {what: Starting industries and email templates, where: app/Services/WorkspaceInstaller.php}
+  - {what: 'Database and mail, set in the .env copy', where: ".env.example"}
+  - {what: Admin panel styles, where: resources/css/filament/admin/theme.css}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.']
+source: https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system
+commit: cfe0e1ac27e05274917b62f53d7d9c90e52914b5
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4d12ec3f83001612d9b1f725af2c85dffb176181f16f15a12f0bd129fda048c5"}
+copyright: Copyright (c) 2026 Open ATS contributors
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

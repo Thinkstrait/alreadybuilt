@@ -1,0 +1,80 @@
+schema_version: 1
+id: joeltelling--print-farm-manager
+name: Print Farm Manager
+description: Monitors local 3D printers and sends them queued jobs, for print farms.
+category: asset-management
+keywords: ["3d printing", print farm, print queue, printer fleet, makerspace]
+stack: [javascript, nodejs, express, react, sqlite]
+app_type: web
+features:
+  - text: Polls printers for status and progress
+    evidence: [server/poller.js]
+  - text: Drivers for Prusa, Elegoo, Bambu, Klipper, OctoPrint
+    evidence: [server/drivers/index.js]
+  - text: Sends G-code to idle printers by project priority
+    evidence: [server/scheduler.js]
+  - text: Holds finished printers until an operator confirms
+    evidence: [server/scheduler.js, server/index.js]
+  - text: Targets jobs by model, group, material and color
+    evidence: [server/candidate-query.js]
+  - text: Imports printers from CSV
+    evidence: [server/routes/printers.js]
+  - text: Farm backup and restore
+    evidence: [server/routes/backup.js]
+  - text: Audit history of part counts
+    evidence: [server/partLedger.js]
+  - text: Projected schedule of print work
+    evidence: [server/projection.js]
+  - text: Fleet dashboard with TV mode
+    evidence: [client/src/pages/Dashboard.jsx]
+not_included: [User login and roles, Camera feeds, Email or chat alerts, G-code slicing, Filament stock tracking, Customer orders and payments]
+good_for: Print farms running several 3D printers on a trusted local network
+not_for: Internet-exposed use or teams needing separate user accounts
+data_model: [printers, projects, parts, gcodes, jobs, part_qty_ledger, printer_events, printer_models, printer_groups, filament_types, filament_colors, settings]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 108, loc: 26389, tokens: 471087}
+requires: [node 22]
+setup: [npm ci, npm ci --prefix client]
+build: npm run build
+run: npm start
+test: npm test
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server/index.js, role: Express entry point and operator confirmation logic}
+  - {path: server/db.js, role: SQLite schema and column additions}
+  - {path: server/scheduler.js, role: Job dispatch engine}
+  - {path: server/poller.js, role: Printer polling loop}
+  - {path: server/drivers, role: One driver per printer protocol}
+  - {path: server/routes, role: REST API routes}
+  - {path: server/partLedger.js, role: Ledger behind completed part quantities}
+  - {path: client/src/pages, role: React pages}
+  - {path: client/src/App.jsx, role: 'Sidebar menu, top bar and page route definitions'}
+  - {path: server/tests, role: Server tests}
+customize:
+  - {what: 'Fallback farm name, sidebar subtitle and menu items', where: client/src/App.jsx}
+  - {what: Browser tab title, where: client/index.html}
+  - {what: Register a driver for another printer brand, where: server/drivers/index.js}
+  - {what: Job eligibility and priority rules, where: server/candidate-query.js}
+  - {what: 'Dispatch, upload retry and hold rules', where: server/scheduler.js}
+  - {what: Printer polling interval, where: server/poller.js}
+  - {what: Database tables and columns, where: server/db.js}
+known_issues: ['No authentication: anyone who can reach the server can use the API', Real use needs printers reachable on the local network]
+source: https://github.com/joeltelling/print-farm-manager
+commit: b61c3129aecb749fad45fdc169408917c5015acc
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9ccfbd6900d857d71c1ce5529c1f2d6eb8a90d08da5afd19e318e70f258d7bdd"}
+copyright: Copyright (c) 2026 Joel Telling
+stars: 240
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

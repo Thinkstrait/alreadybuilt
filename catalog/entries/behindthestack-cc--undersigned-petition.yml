@@ -1,0 +1,69 @@
+schema_version: 1
+id: behindthestack-cc--undersigned-petition
+name: Undersigned
+description: Self-hosted site for one public petition with email-confirmed signatures.
+category: petitions-fundraising
+keywords: [petition, signatures, campaign, advocacy, activism, signature drive, ngo]
+stack: [go, sqlite, alpinejs, tailwindcss]
+app_type: web
+features:
+  - text: Signatures confirmed by emailed link
+    evidence: [internal/service/confirmation.go]
+  - text: Sign form hides whether an email already signed
+    evidence: [internal/service/signing.go]
+  - text: Withdrawal link erases personal data
+    evidence: [internal/service/withdrawal.go]
+  - text: Admin publishes or rejects signer names
+    evidence: [internal/service/moderation.go]
+  - text: CSV export of signatures
+    evidence: [internal/web/signatures.go]
+  - text: Block editor for petition and news, with autosave
+    evidence: [internal/web/static/js/flow-editor.js, internal/web/autosave.go]
+  - text: Signature goal and open or closed state
+    evidence: [internal/web/petition_admin.go]
+not_included: [Multiple petitions, Writing content in other languages, Theme or logo settings, Donations or payments, Email updates to signers, Admin roles or password reset, Contact form]
+good_for: A group running one privacy-focused petition on its own server.
+not_for: Platforms where users start their own petitions.
+data_model: [petitions, petition_versions, signatures, articles, content_documents, admin_users, email_jobs, audit_log]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en, de, fr]
+size: {files: 200, loc: 38738, tokens: 552800}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o petition ./cmd/petition
+run: "./petition serve"
+test: go test ./...
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: cmd/petition/main.go, role: 'Startup, subcommands and wiring'}
+  - {path: internal/web/templates, role: HTML pages for visitors and admin}
+  - {path: internal/service, role: 'Signing, moderation and publishing rules'}
+  - {path: internal/store, role: SQLite schema and queries}
+  - {path: internal/blocks, role: Block document model used by the editor}
+  - {path: internal/mailer/smtp.go, role: SMTP email sending}
+  - {path: internal/web/static/js, role: Editor and page scripts}
+customize:
+  - {what: 'Interface texts in English, German and French', where: internal/web/i18n}
+  - {what: 'Header, navigation and page layout', where: internal/web/templates/base.html}
+  - {what: Petition page and sign form, where: internal/web/templates/public.html}
+  - {what: 'SMTP and site URL, set in a .env copy', where: ".env.example"}
+  - {what: SQLite tables and first-run petition text, where: internal/store/db.go}
+known_issues: ['Sending email needs an SMTP server: set the five required SMTP_ values and SITE_URL.', Session cookie lacks Secure behind a TLS proxy.]
+source: https://github.com/behindthestack-cc/undersigned-petition
+commit: "563eacd40bcc764fbc7d35c1ecacd1ad2efdadc9"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "4148a80fa3e6bf5ffc8de4dc2b572401619d7207e3ed5372cb750c1c87f640b8"}
+copyright: Copyright (c) 2026 juanitolaguna
+stars: 0
+last_upstream_commit: "2026-12-10"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

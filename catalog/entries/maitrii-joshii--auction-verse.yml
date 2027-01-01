@@ -1,0 +1,76 @@
+schema_version: 1
+id: maitrii-joshii--auction-verse
+name: AuctionVerse
+description: Live auction site where sellers list items and bidders compete in real time.
+category: auction-marketplace
+keywords: [auction, bidding, live auction, marketplace, online bids]
+stack: [typescript, nodejs, react, postgresql, redis, socket.io]
+app_type: web
+features:
+  - text: Live bidding over WebSockets
+    evidence: [backend/src/realtime/handlers.ts]
+  - text: Proxy max bids; late bids extend the end
+    evidence: [backend/src/domain/resolve.ts, backend/src/domain/antiSnipe.ts]
+  - text: Sellers create and schedule auctions
+    evidence: [backend/src/http/routes/auctions.ts]
+  - text: Auctioneer announcements, AI or template
+    evidence: [backend/src/auctioneer/service.ts]
+  - text: Fraud alerts; admin cancels bids, suspends users
+    evidence: [backend/src/admin/adminService.ts]
+  - text: Optional Stripe charge, with offers to next bidders
+    evidence: [backend/src/payments/service.ts]
+  - text: Winner, invoice and payout emails
+    evidence: [automation/src/emails.ts]
+not_included: [User sign-up, Password reset, Auction search, Buy-now price, Watchlist, Shipping]
+good_for: Timed live auctions with pre-created user accounts
+not_for: Public sign-up sites or non-USD sales
+data_model: [User, Auction, Bid, MaxBid, FraudAlert]
+auth: [email-password]
+external_services: [Stripe (optional), Groq (optional)]
+backing_services: [postgresql, redis, smtp]
+ui_languages: [en]
+size: {files: 172, loc: 16217, tokens: 225879}
+requires: [node 22]
+setup: [npm ci, 'npm run db:generate', 'npm run db:migrate', 'npm run db:seed']
+build: null
+run: npm run dev:worker -w backend & npm run dev -w backend & npm run dev -w app -- --host 0.0.0.0
+test: npm test
+port: 5173
+open: /
+env_required: [DATABASE_URL, REDIS_URL, JWT_SECRET, PORT, UPLOAD_DIR, SMTP_HOST, SMTP_PORT]
+config_files: []
+structure:
+  - {path: app/src/pages, role: 'Web screens for bidders, sellers and admin'}
+  - {path: backend/src/domain, role: Pure bidding rules}
+  - {path: backend/src/engine, role: 'Bid transactions, auction lifecycle, job queues'}
+  - {path: backend/src/http/routes, role: REST API}
+  - {path: backend/src/realtime, role: Socket.IO server and events}
+  - {path: backend/src/payments, role: Stripe charges and next-bidder offers}
+  - {path: backend/src/worker.ts, role: 'Background worker for start, close, fraud and payments'}
+  - {path: backend/prisma/schema.prisma, role: Data model}
+  - {path: automation/src, role: Email sending service}
+  - {path: backend/scripts/seed, role: 'Demo accounts, sold items and auctions'}
+  - {path: docker-compose.yml, role: Full stack with Nginx and two API instances}
+customize:
+  - {what: Bid increment steps, where: backend/src/domain/increments.ts}
+  - {what: Auction length and late-bid limits (copy to .env), where: ".env.example"}
+  - {what: Fraud scoring rules, where: backend/src/fraud/rules.ts}
+  - {what: Email texts, where: automation/src/templates.ts}
+  - {what: Template auctioneer lines, where: backend/src/auctioneer/templates.ts}
+  - {what: Look and colors, where: app/src/styles.css}
+  - {what: Seeded user accounts, where: backend/scripts/seed/users.ts}
+  - {what: Database schema, where: backend/prisma/schema.prisma}
+known_issues: ['The commands were tested with postgresql and redis and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', Login page offers seeded accounts; default password is password123, Compose enables an audit route showing sellers the bidders' max bids]
+source: https://github.com/maitrii-joshii/auction-verse
+commit: "4cfa7bc65f8a18ce87a8b0f6b2e14b9cd1b62032"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "25f547b5318743da7d2f52675ef62a8038655db7473046b077273a3b326cd0b4"}
+copyright: Copyright (c) 2026 Maitri Joshi
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

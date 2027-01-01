@@ -1,0 +1,140 @@
+{
+ "category": "hr-recruiting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "applicanttrackingsystem--open-source-applicant-tracking-system",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 508,
+   "loc": 33998,
+   "tokens": 621078
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 22"
+  ],
+  "setup": [
+   "composer install",
+   "npm install --ignore-scripts",
+   "php artisan key:generate",
+   "php artisan app:install --demo"
+  ],
+  "build": "npm run build -- --config vite.offline.config.js",
+  "run": "composer start",
+  "test": null,
+  "port": 8000,
+  "open": "/login",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "purpose": "Local settings with the MySQL connection, based on .env.example."
+   },
+   {
+    "path": "vite.offline.config.js",
+    "purpose": "Vite configuration without the web font download from fonts.bunny.net, which is not reachable during the build."
+   }
+  ],
+  "source": "https://github.com/applicanttrackingsystem/open-source-applicant-tracking-system",
+  "commit": "cfe0e1ac27e05274917b62f53d7d9c90e52914b5",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4d12ec3f83001612d9b1f725af2c85dffb176181f16f15a12f0bd129fda048c5"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Open ATS contributors",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.bunny.net",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted Laravel applicant tracking system that needs only MySQL; AI and email features are optional.",
+  "category": "hr-recruiting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "intl",
+   "pdo_mysql",
+   "zip",
+   "gd",
+   "bcmath"
+  ],
+  "node": "22",
+  "services": [
+   "mysql"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": ".env",
+    "content": "APP_NAME=\"Open ATS\"\nAPP_ENV=local\nAPP_KEY=\nAPP_DEBUG=true\nAPP_URL=http://127.0.0.1:8000\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=app\nDB_USERNAME=app\nDB_PASSWORD=app\nDB_QUEUE_TABLE=queue_jobs\n\nSESSION_DRIVER=database\nQUEUE_CONNECTION=database\nCACHE_STORE=database\nFILESYSTEM_DISK=local\nMAIL_MAILER=log\n",
+    "purpose": "Local settings with the MySQL connection, based on .env.example."
+   },
+   {
+    "path": "vite.offline.config.js",
+    "content": "import { defineConfig } from 'vite';\nimport laravel from 'laravel-vite-plugin';\nimport tailwindcss from '@tailwindcss/vite';\n\nexport default defineConfig({\n    plugins: [\n        laravel({\n            input: ['resources/css/app.css', 'resources/css/filament/admin/theme.css', 'resources/js/app.js'],\n        }),\n        tailwindcss(),\n    ],\n});\n",
+    "purpose": "Vite configuration without the web font download from fonts.bunny.net, which is not reachable during the build."
+   }
+  ],
+  "setup": [
+   "composer install",
+   "npm install --ignore-scripts",
+   "php artisan key:generate",
+   "php artisan app:install --demo"
+  ],
+  "build": "npm run build -- --config vite.offline.config.js",
+  "run": "composer start",
+  "test": "php artisan test",
+  "example": null,
+  "port": 8000,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.bunny.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/login",
+  "title": "Login - Open ATS",
+  "elements": 7
+ },
+ "page_text": "Open ATS\nSign in\nEmail address*\nPassword*\nForgot password?\nRemember me\nSign in",
+ "attempts": 2,
+ "usage": {
+  "input": 37219,
+  "output": 4212,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11655
+ }
+}

@@ -1,0 +1,79 @@
+schema_version: 1
+id: rajak73--boli
+name: Boli
+description: Live video auctions for collectible sellers and buyers in India.
+category: auction-marketplace
+keywords: [live auction, bidding, collectibles, live shopping, trading cards, diecast]
+stack: [typescript, react, nodejs, express, postgresql, socket.io]
+app_type: web
+features:
+  - text: Live timed auctions with max bids
+    evidence: [server/src/services/auction.ts]
+  - text: Live video through LiveKit
+    evidence: [server/src/services/video.ts]
+  - text: Phone OTP login
+    evidence: [server/src/routes/auth.ts]
+  - text: Wallet with Razorpay top-ups
+    evidence: [server/src/routes/wallet.ts]
+  - text: Orders with tracking and disputes
+    evidence: [server/src/services/orders.ts]
+  - text: Sellers can start lots and undo a start
+    evidence: [server/src/routes/seller.ts]
+  - text: Admin screens for sellers and disputes
+    evidence: [web/src/pages/admin/Sellers.tsx, web/src/pages/admin/Disputes.tsx]
+  - text: Text filter that hides phone numbers, UPI IDs and links
+    evidence: [server/src/lib/moderation.ts]
+  - text: Sends some in-app alerts as browser push
+    evidence: [server/src/app.ts, server/src/services/push.ts]
+not_included: [Courier booking or shipping labels, Automated seller payouts, Automated KYC checks, Email or social login, Non-English interface, GST TCS calculation]
+good_for: Live selling of collectibles in India, priced in rupees with GST and TDS.
+not_for: Other currencies or tax regimes without rework, or multi-server scaling.
+data_model: [users, sellers, shows, lots, bids, orders, topups, ledger]
+auth: [other]
+external_services: [MSG91 or 2Factor SMS, Razorpay]
+backing_services: []
+ui_languages: [en]
+size: {files: 255, loc: 55765, tokens: 1086801}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: npm test
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: server/src/app.ts, role: 'Sets up database, auction engine, HTTP API, Socket.IO and jobs'}
+  - {path: server/src/services/auction.ts, role: Auction engine with in-memory live lot state}
+  - {path: server/src/realtime/socket.ts, role: Socket.IO live channel}
+  - {path: server/src/routes, role: REST API routes}
+  - {path: server/src/services, role: 'Orders, wallet, ledger, jobs, SMS, payments'}
+  - {path: server/src/db/migrations, role: SQL files that change the database schema}
+  - {path: web/src/App.tsx, role: Client routes and access guards}
+  - {path: web/src/pages, role: 'Buyer, seller, admin and legal screens'}
+  - {path: web/src/components/live, role: Live room interface}
+  - {path: deploy, role: 'Docker Compose, Caddy, deploy and backup scripts'}
+customize:
+  - {what: 'Default commission, shipping fee and bid limits', where: server/src/config.ts}
+  - {what: Colors and global styles, where: web/src/index.css}
+  - {what: Installed app name and icons list, where: web/public/manifest.webmanifest}
+  - {what: 'Terms, privacy and other policy text', where: web/src/pages/legal}
+  - {what: Demo data loaded by seedDemo, where: server/src/db/seed.ts}
+  - {what: Auction and bidding rules, where: server/src/services/auction.ts}
+  - {what: SMS provider for login codes, where: server/src/services/sms.ts}
+  - {what: Database schema changes (add a migration), where: server/src/db/migrations}
+known_issues: ['Dev mode has a fixed OTP, a demo admin and free top-ups.', README warns the prepaid wallet may need an RBI licence., Run only one server process per database.]
+source: https://github.com/rajak73/boli
+commit: f9cf0322e91a3220358e355e315becd010be733e
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c72ce50e78f189e2dc52c859d3e8349d559c28a596a2cf8085cd4ebd906401eb}
+copyright: Copyright (c) 2026 Raja Kumar
+stars: 1
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

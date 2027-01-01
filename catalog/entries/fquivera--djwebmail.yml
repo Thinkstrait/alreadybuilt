@@ -1,0 +1,74 @@
+schema_version: 1
+id: fquivera--djwebmail
+name: DjWebmail
+description: Webmail for an existing IMAP and SMTP server, with filters, contacts and mailbox admin.
+category: email-client
+keywords: [webmail, email, inbox, mail client, self-hosted, company mail, mail admin]
+stack: [python, django, htmx, postgresql, redis]
+app_type: web
+features:
+  - text: IMAP login with encrypted credentials
+    evidence: [apps/accounts/services/session.py]
+  - text: Folders; move, archive, delete mail
+    evidence: [apps/mail/views.py]
+  - text: Sanitized message view, attachments
+    evidence: [apps/mail/services/message.py]
+  - text: Compose, reply, forward, IMAP drafts
+    evidence: [apps/compose/views.py]
+  - text: Mail search with filters
+    evidence: [apps/mail/services/search.py]
+  - text: Sieve filters and vacation reply
+    evidence: [apps/mail/services/sieve_storage.py]
+  - text: Contacts with jCard import/export
+    evidence: [apps/contacts/views.py]
+not_included: [Multiple accounts per user, OAuth2 mail sign-in, Two-factor authentication, PGP or S/MIME, Calendar, CardDAV sync, Scheduled send]
+good_for: Teams running their own mail server who want a self-hosted webmail.
+not_for: Use without an existing IMAP/SMTP server.
+data_model: [MailPreference, AccountSignature, TrustedSender, BlockedSender, Contact, UserSieveScript, CorporateIdentity, ManagedMailbox, ManagedAlias]
+auth: [email-password]
+external_services: []
+backing_services: [redis]
+ui_languages: [en, es]
+size: {files: 227, loc: 29663, tokens: 463697}
+requires: [python 3.12]
+setup: [pip install uv, python -m uv sync, cp .env.example .env, ".venv/bin/python manage.py migrate"]
+build: ".venv/bin/python manage.py tailwind build"
+run: ".venv/bin/python manage.py runserver 0.0.0.0:8000"
+test: ".venv/bin/python -m pytest -m \"not functional\""
+port: 8000
+open: /
+env_required: [DJANGO_SECRET_KEY, FERNET_KEY, REDIS_URL]
+config_files: []
+structure:
+  - {path: apps/accounts, role: 'IMAP login, sessions, SMTP, password change'}
+  - {path: apps/mail, role: 'Folders, message viewer, search, Sieve filters'}
+  - {path: apps/compose, role: 'Composing, drafts, attachments'}
+  - {path: apps/contacts, role: jCard address book}
+  - {path: apps/preferences, role: 'User settings, signatures, sender lists'}
+  - {path: apps/mailadmin, role: 'Accounts, aliases, branding, diagnostics'}
+  - {path: config/settings/base.py, role: Environment-based settings}
+  - {path: templates, role: Server-rendered pages and HTMX fragments}
+  - {path: static/js, role: Browser scripts}
+  - {path: theme/static_src/src, role: Tailwind and daisyUI style sources}
+customize:
+  - {what: 'Mail server and database, set in a .env copy', where: ".env.example"}
+  - {what: 'Size limits, page size and session defaults', where: config/settings/base.py}
+  - {what: Shared page layout and header, where: templates/base.html}
+  - {what: Landing page text, where: templates/common/home.html}
+  - {what: 'Styles, rebuilt with the Tailwind command', where: theme/static_src/src/styles.css}
+  - {what: Spanish translations, where: locale/es/LC_MESSAGES/django.po}
+  - {what: Mailbox and alias storage drivers, where: apps/mailadmin/drivers}
+known_issues: [The commands were tested with redis at 127.0.0.1. Use your own values.]
+source: https://github.com/fquivera/djwebmail
+commit: "3db9f478558f2e8957dd5802f355ff4775ccefd3"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6a2f57837f20766143fed06b4adff300bd18584c5108d3b230ee93cbab302488"}
+copyright: Copyright (c) 2026 Francisco Quivera
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

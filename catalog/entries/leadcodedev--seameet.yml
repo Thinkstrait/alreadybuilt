@@ -1,0 +1,71 @@
+schema_version: 1
+id: leadcodedev--seameet
+name: seameet
+description: Self-hosted browser video calls with encrypted media and chat, on a Rust media server.
+category: video-conferencing
+keywords: [video call, meeting, conference, video chat, screen sharing, encrypted calls]
+stack: [rust, typescript, react, str0m]
+app_type: web
+features:
+  - text: Room video and audio calls through its own SFU
+    evidence: [crates/seameet/src/sfu/mod.rs]
+  - text: Screen sharing
+    evidence: [examples/meet/frontend/src/hooks/useWebRTC.ts]
+  - text: End-to-end encrypted media and chat
+    evidence: [examples/meet/frontend/src/hooks/useE2EE.ts]
+  - text: In-call text chat
+    evidence: [examples/meet/frontend/src/components/ChatPanel.tsx]
+  - text: Shows safety numbers and lets you mark participants as verified
+    evidence: [examples/meet/frontend/src/components/SafetyNumberPanel.tsx]
+  - text: Join by shared token or OIDC JWT
+    evidence: [examples/meet/server/main.rs]
+not_included: [User accounts, Video recording, Meeting scheduling, Host mute or remove controls in the UI, Waiting room, Simulcast]
+good_for: Self-hosted encrypted calls, or embedding an SFU in a Rust server
+not_for: Scheduled meetings with accounts, or multi-server scaling
+data_model: [Manifest]
+auth: [api-key, sso]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 181, loc: 51750, tokens: 743467}
+requires: [rust 1, node 24]
+setup: [npx --yes pnpm@10 --dir examples/meet/frontend install --frozen-lockfile]
+build: cargo build --locked -p meet
+run: cargo run --locked -p meet & cd examples/meet/frontend && npm run dev -- --host 0.0.0.0 --port 5173
+test: npm --prefix examples/meet/frontend test
+port: 5173
+open: /
+env_required: [SEAMEET_AUTH_TOKEN, HOST_IP, SEAMEET_ALLOWED_ORIGINS]
+config_files: []
+structure:
+  - {path: crates/seameet/src/sfu, role: Media forwarding}
+  - {path: crates/seameet/src/signaling, role: WebSocket protocol and rooms}
+  - {path: crates/seameet/src/recording, role: Audio recording and storage}
+  - {path: examples/meet/server, role: 'Call server: auth, config, HTTP API'}
+  - {path: examples/meet/frontend/src/hooks, role: 'WebRTC, media and encryption logic'}
+  - {path: examples/meet/frontend/src/pages, role: Lobby and room screens}
+  - {path: examples/meet/frontend/src/components, role: Call interface parts}
+  - {path: deploy, role: Docker Compose with Caddy and coturn}
+customize:
+  - {what: 'Lobby heading, tagline and footer text', where: examples/meet/frontend/src/pages/LobbyPage.tsx}
+  - {what: Colors and global styles, where: examples/meet/frontend/src/styles/global.css}
+  - {what: How the page gets the access token, where: examples/meet/frontend/src/lib/auth.ts}
+  - {what: Default signaling and API addresses, where: examples/meet/frontend/src/lib/endpoints.ts}
+  - {what: Sign-in rules and message rate limit, where: examples/meet/server/main.rs}
+  - {what: Words and characters used in generated room codes, where: examples/meet/frontend/src/lib/roomCode.ts}
+  - {what: Deployed services and their settings, where: deploy/compose.yaml}
+known_issues: ['With shared-token or open sign-in, recording needs SEAMEET_HOST_TOKEN; JWT mode uses role claims.', 'SEAMEET_AUTH_TOKEN needs 32+ characters and goes in the page address as #token=.', In the deploy setup the TURN password is built into the public frontend.]
+source: https://github.com/LeadcodeDev/seameet
+commit: "721281074f4c089634fbc43d2b055b8b8e34a0bb"
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE-MIT, sha256: "14153e235e402d5f1ddc7d313dddced134238ba3cf80d712b3cf0ebd75018287"}
+  - {path: LICENSE-APACHE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: Copyright (c) 2026 The seameet contributors
+stars: 3
+last_upstream_commit: "2026-12-16"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,72 @@
+schema_version: 1
+id: quocker20--kilogram-social-app
+name: Kilogram
+description: Instagram-like photo sharing network with follows, chat and notifications.
+category: social-network
+keywords: [instagram, photo sharing, social media, followers, messaging]
+stack: [java, spring-boot, react, mysql, redis, python]
+app_type: web
+features:
+  - text: Sign-up with age check and login
+    evidence: [frontend/src/pages/Register.tsx]
+  - text: Multi-image posts with edit and delete
+    evidence: [frontend/src/components/feed/PostCard.tsx]
+  - text: Likes and comments
+    evidence: [frontend/src/components/feed/CommentSection.tsx]
+  - text: Follows, profiles and user search
+    evidence: [frontend/src/components/profile/ProfileHeader.tsx]
+  - text: Explore feed ranked by likes, comments and trends
+    evidence: [ai-service/ml_pipeline.py]
+  - text: One-to-one real-time text chat
+    evidence: [frontend/src/hooks/useChatStomp.ts]
+  - text: Live alerts for new posts, likes, comments
+    evidence: [frontend/src/hooks/useNotifications.ts]
+  - text: Profile and avatar editing
+    evidence: [frontend/src/pages/EditProfile.tsx]
+not_included: [Password reset, Video posts, Stories, Hashtags, Follow notifications, Admin moderation]
+good_for: A Vietnamese photo-sharing community
+not_for: Video or private-account networks
+data_model: [User, Post, PostImage, Comment, Like, Follow, Conversation, Message, Notification, UserInteraction]
+auth: [email-password]
+external_services: [Cloudinary]
+backing_services: [mysql, redis]
+ui_languages: [vi, en]
+size: {files: 201, loc: 12772, tokens: 231115}
+requires: [maven 3, java 21, node 24, apt default-mysql-client]
+setup: [mysql -h 127.0.0.1 -uroot -papp -e 'CREATE DATABASE IF NOT EXISTS kilogram_db', mysql -h 127.0.0.1 -uroot -papp kilogram_db < backend-core/src/main/resources/database/v4_final_database.sql, mysql -h 127.0.0.1 -uroot -papp kilogram_db < backend-core/src/main/resources/database/v5_security_hardening.sql, npm --prefix frontend ci, mvn -B -f backend-core/pom.xml test -Dtest=ApplicationYmlTest]
+build: mvn -B -f backend-core/pom.xml package -DskipTests
+run: java -jar backend-core/target/backend-core-0.0.1-SNAPSHOT.jar & npm --prefix frontend run dev -- --port 5173
+test: null
+port: 5173
+open: /
+env_required: [DB_HOST, DB_PORT, DB_USERNAME, DB_PASSWORD, JWT_SECRET, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, AI_SERVICE_TOKEN]
+config_files: []
+structure:
+  - {path: backend-core/src/main/java/com/kilogram/backendcore, role: REST and WebSocket API}
+  - {path: backend-core/src/main/resources/database, role: MySQL schema scripts}
+  - {path: frontend/src, role: React web app}
+  - {path: ai-service, role: Explore recommender}
+  - {path: docker-compose.yml, role: Full local stack}
+  - {path: docs/openapi.json, role: API description}
+customize:
+  - {what: Sample quick-login accounts, where: frontend/src/features/auth/demoAccount.ts}
+  - {what: Name in the sidebar, where: frontend/src/components/layout/Sidebar.tsx}
+  - {what: 'Sign-up validation rules, including the age check', where: backend-core/src/main/java/com/kilogram/backendcore/dto/request/UserRegistrationRequest.java}
+  - {what: Login lockout limits and upload size, where: backend-core/src/main/resources/application.yml}
+  - {what: Explore ranking rules, where: ai-service/ml_pipeline.py}
+  - {what: 'Cloudinary keys and JWT secret, set in a .env copy', where: ".env.example"}
+  - {what: Image storage provider code, where: backend-core/src/main/java/com/kilogram/backendcore/service/impl/CloudinaryImageServiceImpl.java}
+known_issues: ['The commands were tested with mysql and redis at 127.0.0.1, mysql with users app and root, password app. Use your own values.', Sample accounts on the login page are not created by the SQL scripts., Bookmark button does nothing., README says All Rights Reserved despite a LICENSE file.]
+source: https://github.com/Quocker20/kilogram-social-app
+commit: "28cfdc0f7e5c52dbcf84682f6ae896eff78e67cf"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6b54d7421ce14f4ce768341f2e614cd7349dbb8821bf1cdf4cf607a83d1065ac"}
+copyright: Copyright (c) 2026 AnhVQ
+stars: 0
+last_upstream_commit: "2026-12-27"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,124 @@
+{
+ "category": "health-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "bearyjd--vitalforge",
+  "backing_services": [],
+  "size": {
+   "files": 150,
+   "loc": 37923,
+   "tokens": 744637
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "mkdir -p data",
+   "python -m venv .venv",
+   ".venv/bin/pip install -r vitalforge_weight/requirements.txt -r vitalforge_dashboard/requirements.txt",
+   ".venv/bin/pip install -e . pytest pytest-asyncio httpx playwright pytest-playwright"
+  ],
+  "build": null,
+  "run": ".venv/bin/uvicorn vitalforge_weight.app:app --host 0.0.0.0 --port 8085 --no-proxy-headers",
+  "test": null,
+  "port": 8085,
+  "open": "/",
+  "env_required": [
+   "PIP_USER",
+   "DB_PATH",
+   "GARTH_TOKEN_DIR"
+  ],
+  "config_files": [],
+  "source": "https://github.com/bearyjd/vitalforge",
+  "commit": "85d4f61a6f618ea8a5a31df96fed86a817d71082",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a66d98f352aae5e46d93cf69acfbcf93216dea6c82e30000081712bfb4fd386b"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 bearyjd",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-26",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted health web app that starts without Garmin or Anthropic accounts, which only syncing and AI recommendations need.",
+  "category": "health-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   },
+   {
+    "name": "DB_PATH",
+    "value": "data/fitness.db"
+   },
+   {
+    "name": "GARTH_TOKEN_DIR",
+    "value": "data/.garth"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "mkdir -p data",
+   "python -m venv .venv",
+   ".venv/bin/pip install -r vitalforge_weight/requirements.txt -r vitalforge_dashboard/requirements.txt",
+   ".venv/bin/pip install -e . pytest pytest-asyncio httpx playwright pytest-playwright"
+  ],
+  "build": null,
+  "run": ".venv/bin/uvicorn vitalforge_weight.app:app --host 0.0.0.0 --port 8085 --no-proxy-headers",
+  "test": ".venv/bin/pytest -q",
+  "example": null,
+  "port": 8085,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8085",
+  "status": 200,
+  "type": null,
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8085/p/primary/",
+  "title": "VitalForge Weight",
+  "elements": 7
+ },
+ "page_text": "Weight\nDashboard\nLogout\nVitalForge Weight\nlbs\nkg\nLog Weight\nRECENT\nNo weigh-ins yet",
+ "attempts": 2,
+ "usage": {
+  "input": 39858,
+  "output": 2693,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10665
+ }
+}

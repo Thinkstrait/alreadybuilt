@@ -1,0 +1,76 @@
+schema_version: 1
+id: bearyjd--vitalforge
+name: VitalForge
+description: Self-hosted app that logs weight to Garmin Connect and charts Garmin health data.
+category: health-tracking
+keywords: [weight log, weigh-in, health, garmin, sleep]
+stack: [python, fastapi, sqlite, javascript]
+app_type: web
+features:
+  - text: Weigh-ins in lbs or kg, pushed to Garmin
+    evidence: [vitalforge_weight/weight_routes.py]
+  - text: Scheduled and manual Garmin sync
+    evidence: [vitalforge_dashboard/sync.py]
+  - text: Metric charts and readiness score
+    evidence: [vitalforge_dashboard/app.py, vitalforge_dashboard/readiness.py]
+  - text: Rule-based advice, optional Claude text
+    evidence: [vitalforge_dashboard/recommendations.py]
+  - text: CSV, JSON and AI-ready export
+    evidence: [vitalforge_dashboard/export_routes.py]
+  - text: Weekly review and printable report
+    evidence: [vitalforge_dashboard/weekly_review.py, vitalforge_dashboard/report_routes.py]
+  - text: Profiles per person with access grants
+    evidence: [shared/persons_admin.py]
+  - text: Goals and metric correlations
+    evidence: [vitalforge_dashboard/goals.py, vitalforge_dashboard/correlations.py]
+  - text: API for receiving strength sessions
+    evidence: [vitalforge_weight/activity_routes.py]
+not_included: ['Fitbit, Withings or Apple Health sync', Food intake logging, Email or push notifications]
+good_for: Self-hosting Garmin users wanting quick weigh-ins and trends
+not_for: Other wearables or medical diagnosis
+data_model: [persons, users, weight_log, weight_history, sleep, goals, garmin_links, strength_sessions]
+auth: [email-password, api-key]
+external_services: [Garmin Connect]
+backing_services: []
+ui_languages: [en]
+size: {files: 150, loc: 37923, tokens: 744637}
+requires: [python 3.12]
+setup: [mkdir -p data, python -m venv .venv, ".venv/bin/pip install -r vitalforge_weight/requirements.txt -r vitalforge_dashboard/requirements.txt", ".venv/bin/pip install -e . pytest pytest-asyncio httpx playwright pytest-playwright"]
+build: null
+run: ".venv/bin/uvicorn vitalforge_weight.app:app --host 0.0.0.0 --port 8085 --no-proxy-headers"
+test: null
+port: 8085
+open: /
+env_required: [PIP_USER, DB_PATH, GARTH_TOKEN_DIR]
+config_files: []
+structure:
+  - {path: vitalforge_weight/app.py, role: Weight logging service entry}
+  - {path: vitalforge_dashboard/app.py, role: 'Dashboard entry and API, a second service on port 8086'}
+  - {path: vitalforge_dashboard/sync.py, role: Garmin data sync and scheduler}
+  - {path: shared/auth.py, role: 'Sign-in, tokens and access checks'}
+  - {path: shared/database.py, role: SQLite table schema and database setup}
+  - {path: shared/garmin_registry.py, role: Per-person Garmin account links}
+  - {path: shared/garmin_client.py, role: Garmin Connect calls}
+  - {path: tests, role: Test suite}
+customize:
+  - {what: 'Dashboard page layout, texts and styles', where: vitalforge_dashboard/templates/index.html}
+  - {what: Weight logging page texts and styles, where: vitalforge_weight/templates/index.html}
+  - {what: Installed app name for the weight PWA, where: vitalforge_weight/static/manifest.json}
+  - {what: Recommendation rules and AI prompt, where: vitalforge_dashboard/recommendations.py}
+  - {what: Readiness score calculation, where: vitalforge_dashboard/readiness.py}
+  - {what: 'Unit, time zone and API key (set in .env copy)', where: ".env.example"}
+  - {what: Database tables, where: shared/database.py}
+known_issues: [Sign-in is off while no account exists, Garmin linking needs HTTPS or VITALFORGE_ALLOW_INSECURE_GARMIN_LINKS=1, Charts load Chart.js from a CDN]
+source: https://github.com/bearyjd/vitalforge
+commit: "85d4f61a6f618ea8a5a31df96fed86a817d71082"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a66d98f352aae5e46d93cf69acfbcf93216dea6c82e30000081712bfb4fd386b}
+copyright: Copyright (c) 2026 bearyjd
+stars: 0
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

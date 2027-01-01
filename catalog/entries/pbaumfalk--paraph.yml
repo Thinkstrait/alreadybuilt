@@ -1,0 +1,74 @@
+schema_version: 1
+id: pbaumfalk--paraph
+name: Paraph
+description: Self-hosted web app for getting documents e-signed and verifying the results.
+category: document-management
+keywords: [e-signature, sign contracts, consent forms, law firm, docusign]
+stack: [typescript, nodejs, fastify, react, sqlite]
+app_type: web
+features:
+  - text: Upload PDF or office files and place 12 field types per signer
+    evidence: [src/web/components/Studio.tsx]
+  - text: Account-free signing with drawn, typed or uploaded signature
+    evidence: [src/web/pages/sign/Sign.tsx]
+  - text: Signer check by email code, SMS code or access code
+    evidence: [src/server/domain/signing.ts]
+  - text: Sealed PDF, completion certificate and hash-chained audit trail
+    evidence: [src/server/domain/finalize.ts]
+  - text: Public page to check whether a signed file is unchanged
+    evidence: [src/web/pages/Verify.tsx]
+  - text: Versioned templates, CSV/Excel bulk send and public forms
+    evidence: [src/server/domain/templates.ts]
+  - text: Organisations, roles, TOTP two-factor and OIDC sign-in
+    evidence: [src/server/domain/users.ts]
+  - text: REST API, webhooks and optional MCP server
+    evidence: [src/server/routes/api.ts, src/server/routes/mcp.ts]
+not_included: [Qualified electronic signatures, 'SAML, LDAP or passkey sign-in', Running several instances]
+good_for: Offices and clubs hosting document signing themselves
+not_for: Cases that legally require a qualified signature
+data_model: [orgs, users, envelopes, recipients, templates, audit_events]
+auth: [email-password, sso, api-key, oauth]
+external_services: []
+backing_services: []
+ui_languages: [de, en]
+size: {files: 128, loc: 25950, tokens: 510950}
+requires: [node 24, apt poppler-utils]
+setup: [npm ci]
+build: npm run build
+run: node dist/server/main.js
+test: npm test
+port: 8080
+open: /setup
+env_required: [APP_URL, MASTER_KEY, DATA_DIR, SETUP_CODE]
+config_files: []
+structure:
+  - {path: src/server/main.ts, role: Startup and background job schedule}
+  - {path: src/server/config.ts, role: Environment variables and secret files}
+  - {path: src/server/db/migrations.ts, role: SQLite schema; changes are added as new migrations}
+  - {path: src/server/domain, role: 'Envelopes, signing, sealing, mail, users, backup'}
+  - {path: src/server/routes, role: 'API, login, signing, public, OAuth and MCP routes'}
+  - {path: src/server/pdf, role: 'PDF rendering, certificate, seal, timestamp, checks'}
+  - {path: src/web/pages, role: React screens}
+  - {path: src/shared, role: 'Data model, consent, form rules, field logic'}
+  - {path: docker-compose.yml, role: Container deployment}
+customize:
+  - {what: Consent text signers agree to, where: src/shared/consent.ts}
+  - {what: Warnings about legal form requirements (German law), where: src/shared/formrules.ts}
+  - {what: Completion certificate content and layout, where: src/server/pdf/certificate.ts}
+  - {what: English interface texts, where: src/web/lib/en.ts}
+  - {what: Global base styles, where: src/web/styles/base.css}
+  - {what: 'APP_URL, SMTP, timestamp and S3 values, set in a .env copy', where: ".env.example"}
+known_issues: [Legal notices and consent texts lack lawyer approval, 'With a generated seal certificate, PDF readers may show an unknown issuer', Office file upload needs a Gotenberg server, No email is sent until SMTP_URL is set]
+source: https://github.com/PBaumfalk/Paraph
+commit: d2ddd7b106d1d9601068968cde6565cc20cc32b4
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f1f129745332ebd1a2ff079558f45c97d5d563badc226212b21e271cbf4ac36d}
+copyright: Copyright (c) 2026 Patrick Baumfalk
+stars: 0
+last_upstream_commit: "2026-12-26"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

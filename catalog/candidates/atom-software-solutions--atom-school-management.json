@@ -1,0 +1,123 @@
+{
+ "category": "school-management",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "atom-software-solutions--atom-school-management",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 422,
+   "loc": 34060,
+   "tokens": 577228
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm install --no-save xlsx@npm:@e965/xlsx@0.20.3",
+   "npx prisma db push"
+  ],
+  "build": "npm run build",
+  "run": "npm run start:prod",
+  "test": "npm test",
+  "port": 3000,
+  "open": "/api/health",
+  "env_required": [
+   "DATABASE_URL",
+   "DATABASE_URL_TEST_DB",
+   "JWT_SECRET",
+   "JWT_REFRESH_SECRET",
+   "PUPPETEER_SKIP_DOWNLOAD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Atom-Software-Solutions/atom-school-management",
+  "commit": "ec4d99beac6fa827c2e3ce492162e6248c079177",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a7239a4bf5cb2318c8b9b05e2addea65150d843b4b87eec0fcf09f4067c2e06d"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Atom Software Solutions",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "Runs scripts during installation: package.json: postinstall: prisma generate"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete school management backend API that starts with PostgreSQL; email, SMS, Cloudinary and AI features need accounts only when used.",
+  "category": "school-management",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app?schema=user_mgt"
+   },
+   {
+    "name": "DATABASE_URL_TEST_DB",
+    "value": "postgresql://app:app@localhost:5432/app?schema=user_mgt"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-jwt-secret-for-local-run-only-0123456789"
+   },
+   {
+    "name": "JWT_REFRESH_SECRET",
+    "value": "test-refresh-secret-for-local-run-only-0123456789"
+   },
+   {
+    "name": "PUPPETEER_SKIP_DOWNLOAD",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm install --no-save xlsx@npm:@e965/xlsx@0.20.3",
+   "npx prisma db push"
+  ],
+  "build": "npm run build",
+  "run": "npm run start:prod",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/api/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\"status\":\"ok\",\"timestamp\":\"2027-01-01T10:48:49.417Z\",\"uptime\":2.308692792,\"test\":\"test\",\"days\":30}",
+ "attempts": 3,
+ "usage": {
+  "input": 65701,
+  "output": 4839,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.17979
+ }
+}

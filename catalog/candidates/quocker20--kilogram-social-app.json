@@ -1,0 +1,164 @@
+{
+ "category": "social-network",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "quocker20--kilogram-social-app",
+  "backing_services": [
+   "mysql",
+   "redis"
+  ],
+  "size": {
+   "files": 201,
+   "loc": 12772,
+   "tokens": 231115
+  },
+  "requires": [
+   "maven 3",
+   "java 21",
+   "node 24",
+   "apt default-mysql-client"
+  ],
+  "setup": [
+   "mysql -h 127.0.0.1 -uroot -papp -e 'CREATE DATABASE IF NOT EXISTS kilogram_db'",
+   "mysql -h 127.0.0.1 -uroot -papp kilogram_db < backend-core/src/main/resources/database/v4_final_database.sql",
+   "mysql -h 127.0.0.1 -uroot -papp kilogram_db < backend-core/src/main/resources/database/v5_security_hardening.sql",
+   "npm --prefix frontend ci",
+   "mvn -B -f backend-core/pom.xml test -Dtest=ApplicationYmlTest"
+  ],
+  "build": "mvn -B -f backend-core/pom.xml package -DskipTests",
+  "run": "java -jar backend-core/target/backend-core-0.0.1-SNAPSHOT.jar & npm --prefix frontend run dev -- --port 5173",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "DB_HOST",
+   "DB_PORT",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "JWT_SECRET",
+   "CLOUDINARY_CLOUD_NAME",
+   "CLOUDINARY_API_KEY",
+   "CLOUDINARY_API_SECRET",
+   "AI_SERVICE_TOKEN"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Quocker20/kilogram-social-app",
+  "commit": "28cfdc0f7e5c52dbcf84682f6ae896eff78e67cf",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6b54d7421ce14f4ce768341f2e614cd7349dbb8821bf1cdf4cf607a83d1065ac"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 AnhVQ",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-27",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete social network (Spring Boot API and React frontend) that starts with local MySQL and Redis; only image uploads need a Cloudinary account, and the AI Explore service is separate.",
+  "category": "social-network",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-21",
+  "packages": [
+   "default-mysql-client"
+  ],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "mysql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "DB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "DB_PORT",
+    "value": "3306"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "root"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "testtesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttesttest"
+   },
+   {
+    "name": "CLOUDINARY_CLOUD_NAME",
+    "value": "test"
+   },
+   {
+    "name": "CLOUDINARY_API_KEY",
+    "value": "test"
+   },
+   {
+    "name": "CLOUDINARY_API_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "AI_SERVICE_TOKEN",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "mysql -h 127.0.0.1 -uroot -papp -e 'CREATE DATABASE IF NOT EXISTS kilogram_db'",
+   "mysql -h 127.0.0.1 -uroot -papp kilogram_db < backend-core/src/main/resources/database/v4_final_database.sql",
+   "mysql -h 127.0.0.1 -uroot -papp kilogram_db < backend-core/src/main/resources/database/v5_security_hardening.sql",
+   "npm --prefix frontend ci",
+   "mvn -B -f backend-core/pom.xml test -Dtest=ApplicationYmlTest"
+  ],
+  "build": "mvn -B -f backend-core/pom.xml package -DskipTests",
+  "run": "java -jar backend-core/target/backend-core-0.0.1-SNAPSHOT.jar & npm --prefix frontend run dev -- --port 5173",
+  "test": "mvn -o -B -f backend-core/pom.xml test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/login",
+  "title": "Kilogram",
+  "elements": 7
+ },
+ "page_text": "Kilogram\nĐăng nhập\n\nĐăng nhập nhanh bằng tài khoản mẫu\n\nuser81\nuser97\n\nBạn chưa có tài khoản? Đăng ký ngay",
+ "attempts": 1,
+ "usage": {
+  "input": 18429,
+  "output": 2551,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06237
+ }
+}

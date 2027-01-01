@@ -1,0 +1,103 @@
+{
+ "category": "asset-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "joeltelling--print-farm-manager",
+  "backing_services": [],
+  "size": {
+   "files": 108,
+   "loc": 26389,
+   "tokens": 471087
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npm ci --prefix client"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/joeltelling/print-farm-manager",
+  "commit": "b61c3129aecb749fad45fdc169408917c5015acc",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9ccfbd6900d857d71c1ce5529c1f2d6eb8a90d08da5afd19e318e70f258d7bdd"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Joel Telling",
+  "stars": 240,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "Runs scripts during installation: package.json: postinstall: patch-package"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted web app with an embedded SQLite database that starts without any printers, which are only needed for monitoring and job dispatch.",
+  "category": "asset-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npm ci --prefix client"
+  ],
+  "build": "npm run build",
+  "run": "npm start",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "3DPN Print Farm Manager",
+  "elements": 11
+ },
+ "page_text": "Print Farm\nPrint Farm Manager\nDashboard\nFleet\nPrint Queue\nPrinters\nProjects\nJobs\nSchedule\nDecommissioned\nSettings\nPRINT FARM\nCOMMAND CENTER\nFLEET UTILIZATION\n0%\n(0 / 0)\n10:20:30\nFri, Jan 1, 2027\n⛶ TV Mode\n0\nPRINTING\n0\nIDLE\n0\nAWAITING SIGN-OFF\n0\nPARTS TODAY\nFLEET STATUS\nPrinting\nAwaiting Sign-off\nIdle\nStopped\nError\nOffline\nACTIVE PROJECTS\n\nNo active projects. Create one on the Projects page and set it Active to track production here.",
+ "attempts": 1,
+ "usage": {
+  "input": 16779,
+  "output": 773,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04129
+ }
+}

@@ -1,0 +1,76 @@
+schema_version: 1
+id: anotiawang--deepfolio
+name: DeepFolio
+description: AI agent that researches the web and writes cited reports you can steer and revise.
+category: chatbot-rag
+keywords: [research, deep research, report, web search, market research]
+stack: [typescript, nuxtjs, vuejs, nodejs]
+app_type: web
+features:
+  - text: Agent plans, searches the web and reads pages
+    evidence: [lib/agent/loop.ts]
+  - text: Writes reports with numbered citations
+    evidence: [lib/core/report.ts]
+  - text: Queue new instructions during a run
+    evidence: [app/components/workspace/SteeringQueueBar.vue]
+  - text: Revises report sections and marks changes
+    evidence: [shared/utils/report-revision.ts]
+  - text: Graph view of research steps
+    evidence: [app/components/workspace/GraphView.vue]
+  - text: Charts, tables and cards in answers
+    evidence: [shared/genui/catalog.ts]
+  - text: Local thread history with JSON backup
+    evidence: [app/utils/thread-storage.ts]
+  - text: Markdown download and print to PDF
+    evidence: [app/components/workspace/ReportView.vue]
+  - text: Optional server mode with password
+    evidence: [server/utils/access.ts]
+not_included: [User accounts, Document upload for Q&A, Database sync across devices]
+good_for: People or small teams wanting cited web research with their own API keys.
+not_for: Q&A over private documents, or teams needing accounts and shared history.
+data_model: [ResearchThread, ReportVersion, ResearchLearning]
+auth: [other]
+external_services: ['AI model provider, unless run locally', 'Search account, only for some providers']
+backing_services: []
+ui_languages: [en, zh, ko, nl]
+size: {files: 213, loc: 47671, tokens: 672594}
+requires: [node 22]
+setup: [npx --yes pnpm@10.34.1 install --frozen-lockfile]
+build: npm run build
+run: node .output/server/index.mjs
+test: null
+port: 3000
+open: /
+env_required: [NODE_OPTIONS]
+config_files: []
+structure:
+  - {path: app/components/workspace, role: Research workspace interface}
+  - {path: app/composables/useAgentHarness.ts, role: Browser-side coordination of research runs}
+  - {path: app/stores, role: Settings and research thread state}
+  - {path: lib/agent, role: 'Agent loop, tools, prompts and transport'}
+  - {path: lib/core, role: 'Search providers, evidence and report writing'}
+  - {path: server/api/agent, role: Server mode endpoints for model turns and tools}
+  - {path: shared/genui, role: Schema and parsing for generated charts and cards}
+  - {path: i18n, role: Interface translations}
+customize:
+  - {what: Lead agent instructions, where: lib/agent/prompts.ts}
+  - {what: Web search providers, where: lib/core/web-search.ts}
+  - {what: Search and page read budgets, where: shared/types/agent-thread.ts}
+  - {what: 'Server mode keys, model and password (copy to .env)', where: ".env.example"}
+  - {what: Colors and styling, where: app/assets/css/main.css}
+  - {what: Page title and search engine metadata, where: app/app.vue}
+  - {what: English interface texts, where: i18n/en.json}
+known_issues: ["3 dependency packages have critical vulnerabilities", Server mode without NUXT_ACCESS_PASSWORD lets visitors use the server's API keys, 'Exa, Parallel, Context.dev and WebRouter search need server mode']
+source: https://github.com/AnotiaWang/deepfolio
+commit: de76bd3cbd7fd5ffb5cf65eb7434f593c0c42893
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: adabfb4b4370084f6be0baf326625ef673ec71b933d7572783ab2b264cc8b403}
+copyright: Copyright (c) 2025-2026 AnotiaWang
+stars: 2240
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

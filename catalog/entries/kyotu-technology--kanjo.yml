@@ -1,0 +1,74 @@
+schema_version: 1
+id: kyotu-technology--kanjo
+name: Kanjo
+description: Local dashboard and CLI that shows a developer's Claude Code costs and usage limits.
+category: analytics-dashboard
+keywords: [claude code, ai costs, usage limits, token spend, budget alerts, spending tracker]
+stack: [rust, svelte, typescript, sqlite]
+app_type: web
+features:
+  - text: Shows 5-hour and weekly limit use and forecasts when it runs out
+    evidence: [crates/kanjo-core/src/limits.rs]
+  - text: Imports usage from transcripts without storing prompt text
+    evidence: [crates/kanjo-ingest/src/pipeline.rs]
+  - text: Cost reports by project, model, subagent, skill, MCP server and tool
+    evidence: [crates/kanjo-analytics/src/reports.rs]
+  - text: Budgets and limit alerts with desktop notifications
+    evidence: [crates/kanjo-alerts/src/rules.rs]
+  - text: Prompt cache report and subscription plan suggestion
+    evidence: [crates/kanjo-alerts/src/cache_report.rs, crates/kanjo-analytics/src/plan.rs]
+  - text: CLI reports and CSV or JSON export
+    evidence: [crates/kanjo-cli/src/reports.rs]
+  - text: Adds a status line and hooks to Claude Code settings
+    evidence: [crates/kanjo-setup/src/claude.rs]
+  - text: Encrypted database and hash-chained audit log
+    evidence: [crates/kanjo-ops/src/keys.rs, crates/kanjo-ops/src/audit.rs]
+not_included: [Tracking other AI coding tools, 'E-mail, chat or webhook alerts', Multi-user accounts or team-wide totals]
+good_for: One developer watching Claude Code spend and limits on their own machine
+not_for: Teams wanting one shared view across many machines
+data_model: [sessions, requests, limit_samples, budgets, alerts]
+auth: [api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, pl]
+size: {files: 453, loc: 64792, tokens: 1029637}
+requires: [rust 1, node 24]
+setup: [cd web && npm ci, cargo fetch --locked]
+build: (cd web && npm run build) && cargo build --locked -p kanjo
+run: cargo run --locked -p kanjo -- demo --port 8080
+test: cargo test --workspace --locked
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: crates/kanjo-cli/src, role: Command line entry point and commands}
+  - {path: crates/kanjo-server/src, role: Local HTTP API that embeds the web UI}
+  - {path: crates/kanjo-core/src, role: 'Types, storage, pricing, limits and settings'}
+  - {path: crates/kanjo-ingest/src, role: Transcript and hook data import}
+  - {path: crates/kanjo-analytics/src, role: Dashboard queries and export}
+  - {path: crates/kanjo-alerts/src, role: 'Alerts, budgets and insights'}
+  - {path: crates/kanjo-ops/src, role: 'Keys, backup, retention, audit and demo data'}
+  - {path: crates/kanjo-setup/src, role: 'Claude Code hooks, status line and service'}
+  - {path: web/src/pages, role: Svelte dashboard pages}
+customize:
+  - {what: Logo and brand name in the UI, where: web/src/lib/shell/Brand.svelte}
+  - {what: Colours and design tokens, where: web/src/lib/styles/tokens.css}
+  - {what: Main English UI texts, where: web/src/lib/i18n/en.ts}
+  - {what: Model prices, where: assets/pricing.json}
+  - {what: Database migrations, where: crates/kanjo-core/src/store/mod.rs}
+known_issues: [Dashboard opens only through a private sign-in link from the kanjo command, Build web/ first; needs a C compiler and Perl]
+source: https://github.com/Kyotu-Technology/kanjo
+commit: "005be5defdafb1d2bf066d0a8ce0b69cfd0b9479"
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+  - {path: NOTICE, sha256: b118e0439949051135a9006801ed31680ad700b01fa89307ec8fb3e64ae9c35f}
+copyright: Copyright 2026 Kyotu Technology
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,156 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "peretyaka--sitka",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 237,
+   "loc": 21129,
+   "tokens": 345815
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx --yes pnpm@10.32.1 install --frozen-lockfile",
+   "npx --yes pnpm@10.32.1 --filter @sitka/api build",
+   "node apps/api/dist/src/cli.js migrate"
+  ],
+  "build": "npx --yes pnpm@10.32.1 -r build",
+  "run": "node apps/api/dist/src/main-admin.js",
+  "test": "npm --prefix apps/api test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "MANAGE_DB_ROLES",
+   "PUBLIC_DB_PASSWORD",
+   "ADMIN_DB_PASSWORD",
+   "SECRETS_KEY",
+   "BASE_URL",
+   "PUBLIC_URL",
+   "WEB_ROOT",
+   "NEXT_TELEMETRY_DISABLED",
+   "TEST_DATABASE_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Peretyaka/sitka",
+  "commit": "c42c45256dc5d5afd181390f31eaec0c5df1d879",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "4e314006429acbbe9be5ac1e1e6a870f1610d0be0b50600f6043443a64a1076b"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Gregory Peretyaka",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Sitka is a complete self-hosted VPN product, and its API server with the web admin panel runs with only PostgreSQL.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "MANAGE_DB_ROLES",
+    "value": "true"
+   },
+   {
+    "name": "PUBLIC_DB_PASSWORD",
+    "value": "test"
+   },
+   {
+    "name": "ADMIN_DB_PASSWORD",
+    "value": "test"
+   },
+   {
+    "name": "SECRETS_KEY",
+    "value": "testtesttesttesttesttesttesttesttesttesttesttest"
+   },
+   {
+    "name": "BASE_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "PUBLIC_URL",
+    "value": "http://localhost:8420"
+   },
+   {
+    "name": "WEB_ROOT",
+    "value": "apps/web-admin/out"
+   },
+   {
+    "name": "NEXT_TELEMETRY_DISABLED",
+    "value": "1"
+   },
+   {
+    "name": "TEST_DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@10.32.1 install --frozen-lockfile",
+   "npx --yes pnpm@10.32.1 --filter @sitka/api build",
+   "node apps/api/dist/src/cli.js migrate"
+  ],
+  "build": "npx --yes pnpm@10.32.1 -r build",
+  "run": "node apps/api/dist/src/main-admin.js",
+  "test": "npm --prefix apps/api test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Sitka admin",
+  "elements": 4
+ },
+ "page_text": "Administration\nEmail\nPassword\nSign in",
+ "attempts": 2,
+ "usage": {
+  "input": 62031,
+  "output": 5304,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1771
+ }
+}

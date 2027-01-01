@@ -1,0 +1,73 @@
+schema_version: 1
+id: rachts--vitamend-org
+name: VitaMend
+description: Lets NGOs collect donated medicines, review them and track stock sent to dispensaries.
+category: inventory
+keywords: [medicine donation, pharmacy, ngo, charity, dispensary, clinic]
+stack: [typescript, nextjs, mongodb, react, tailwindcss]
+app_type: web
+features:
+  - text: Medicine donation with photos; 60-day shelf-life minimum
+    evidence: [app/api/donations/route.ts]
+  - text: Gemini reads label photos into fields
+    evidence: [app/api/ocr/route.ts]
+  - text: Admins correct, approve or reject donations
+    evidence: [app/api/admin/review/route.ts]
+  - text: Stock list with expiry countdown
+    evidence: [app/api/inventory/route.ts]
+  - text: API to allocate stock and track delivery
+    evidence: [app/api/distribution/route.ts]
+  - text: Public records that hide donor details
+    evidence: [lib/transparency.ts]
+  - text: Volunteer and dispensary forms
+    evidence: [app/api/volunteers/route.ts, app/api/clinics/request/route.ts]
+not_included: [Online payments, Prescription upload or checks, Approval of dispensary registrations]
+good_for: NGO pilots redistributing sealed medicine
+not_for: Selling medicines or unsupervised use
+data_model: [Medicine, User, Inventory, Distribution, VerificationLog, Volunteer, ClinicRequest]
+auth: [email-password]
+external_services: [Google Gemini, Upstash Redis]
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 204, loc: 18471, tokens: 320897}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: npm test
+port: 3000
+open: /
+env_required: [MONGODB_URI, NEXTAUTH_SECRET, NEXTAUTH_URL]
+config_files: []
+structure:
+  - {path: app/(public), role: Public pages and donation form}
+  - {path: app/(dashboard), role: 'Signed-in dashboard, inventory and settings'}
+  - {path: app/admin, role: 'Review, stock, distribution and analytics screens'}
+  - {path: app/api, role: Server routes}
+  - {path: lib, role: 'Verification pipeline, auth and business rules'}
+  - {path: models, role: Mongoose schemas}
+  - {path: components, role: Shared interface components}
+  - {path: scripts, role: User provisioning and data scripts}
+  - {path: tests, role: Automated tests}
+customize:
+  - {what: Shelf-life minimum and donation fields, where: lib/donation-contract.ts}
+  - {what: 'Database, Gemini key and secrets (set in a copy)', where: ".env.example"}
+  - {what: Site title and metadata, where: app/layout.tsx}
+  - {what: Home page text, where: app/(public)/page.tsx}
+  - {what: Navigation and logo, where: components/ui/NavBar.tsx}
+  - {what: Label scan prompt for the OCR page, where: lib/ai/gemini-ocr.ts}
+  - {what: Creating staff accounts, where: scripts/provision-user.ts}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., Approval and distribution need a MongoDB replica set, WhatsApp intake uses a made-up 180-day expiry if none is read, OCR sign-in check can be bypassed with a Referer header, Share and download buttons on /verification do nothing, The mongodb package has a critical vulnerability]
+source: https://github.com/rachts/vitamend-org
+commit: "75ffa9567b9652007e5f97a48b1b52c91281b2ff"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d278d69f5d6369a0e2f1d3bc1a61652a78f211f4764b1cdb5b7f9c1ba4602c9b}
+copyright: Copyright (c) 2026 VitaMend Contributors
+stars: 0
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

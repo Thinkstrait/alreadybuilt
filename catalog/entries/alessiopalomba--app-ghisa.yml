@@ -1,0 +1,76 @@
+schema_version: 1
+id: alessiopalomba--app-ghisa
+name: Ghisa
+description: Italian phone-first gym and food diary that one person hosts themselves.
+category: fitness
+keywords: [gym, workout log, food diary, calories, weightlifting, supplements]
+stack: [java, spring-boot, react, postgresql, typescript]
+app_type: web
+features:
+  - text: Set logging with rest timer, works offline
+    evidence: [web/src/pages/LiveWorkoutPage.tsx]
+  - text: Own routines and phased plan
+    evidence: [web/src/pages/OwnRoutinePage.tsx]
+  - text: Food diary with calorie and macro goal
+    evidence: [web/src/pages/FoodPage.tsx]
+  - text: Supplement list and catalog
+    evidence: [web/src/pages/SupplementsPage.tsx]
+  - text: Injury log
+    evidence: [web/src/pages/InjuriesPage.tsx]
+  - text: Admin-only Claude coach and draft routines
+    evidence: [web/src/pages/ChatPage.tsx]
+  - text: Admin-only import from Hevy
+    evidence: [web/src/components/HevyActions.tsx]
+  - text: Weight and sleep from iPhone shortcuts
+    evidence: [web/src/components/AppleHealth.tsx]
+  - text: Data export and reset
+    evidence: [web/src/components/ResetData.tsx]
+not_included: [Barcode scanning, External food database, Push notifications, Other UI languages, Email and password login]
+good_for: One person self-hosting a gym and food log for phone use
+not_for: Gyms managing many clients, or non-Italian speakers
+data_model: [AppUser, OwnRoutine, workout, TrainingPlan, MealEntry, Supplement, Injury]
+auth: [oauth, api-key]
+external_services: [Google OAuth]
+backing_services: [postgresql]
+ui_languages: [it]
+size: {files: 702, loc: 55939, tokens: 895123}
+requires: [maven 3, java 25, node 24]
+setup: [npm --prefix web ci --ignore-scripts]
+build: mvn --batch-mode --no-transfer-progress -DskipTests package
+run: java -jar target/app-ghisa-0.1.0-SNAPSHOT.jar & sleep 40; npm --prefix web run dev
+test: npm --prefix web test
+port: 5173
+open: /
+env_required: [SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME, SPRING_DATASOURCE_PASSWORD, GHISA_DB_PASSWORD, GHISA_LOGIN, HEVY_API_KEY]
+config_files: []
+structure:
+  - {path: src/main/java/io/github/alessiopalomba/ghisa/controller, role: 'REST API, Hevy sync, Claude runner'}
+  - {path: src/main/java/io/github/alessiopalomba/ghisa/service, role: Business logic and coach prompts}
+  - {path: src/main/java/io/github/alessiopalomba/ghisa/security, role: Google login and access rules}
+  - {path: src/main/resources/db/migration, role: Flyway database schema}
+  - {path: web/src/pages, role: Screens}
+  - {path: web/src/components, role: Shared interface parts}
+  - {path: web/src/lib, role: Client logic and offline storage}
+  - {path: web/public/sw.js, role: Service worker for offline opening}
+customize:
+  - {what: 'Google keys, admin email, signup (set in .env copy)', where: ".env.example"}
+  - {what: Brand header and logo, where: web/src/components/Brand.tsx}
+  - {what: Colours and layout, where: web/src/styles.css}
+  - {what: Menu sections and labels, where: web/src/lib/sections.ts}
+  - {what: Coach instructions and prompts, where: src/main/java/io/github/alessiopalomba/ghisa/service/CoachPromptService.java}
+  - {what: Privacy page text, where: web/src/pages/PrivacyPage.tsx}
+  - {what: Database schema changes, where: src/main/resources/db/migration}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Google signup is open to anyone by default, compose.yaml needs a Postgres network from a separate repo, 'Coach needs the Claude Code CLI, signed in']
+source: https://github.com/alessiopalomba/app-ghisa
+commit: a127bb771878056a0c06f2860294a6631eec37b9
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "758f08f8d18e5325503f88f0fad19337fa568a32af99fe85ef3aca246367037d"}
+copyright: Copyright (c) 2026 Alessio Palomba
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

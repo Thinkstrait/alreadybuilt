@@ -1,0 +1,70 @@
+schema_version: 1
+id: anil123-eng--routesphere
+name: RouteSphere
+description: Dispatch app for shipments, drivers, vehicles and parcel tracking.
+category: maps-delivery
+keywords: [delivery, courier, logistics, dispatch, fleet, parcel tracking]
+stack: [typescript, nextjs, express, postgresql, python, fastapi]
+app_type: web
+features:
+  - text: Shipment intake and dispatch
+    evidence: [apps/api/src/modules/shipments/shipment.service.ts]
+  - text: Proof of delivery and public parcel tracking
+    evidence: [apps/api/src/modules/shipments/shipment.service.ts]
+  - text: Vehicle, driver and maintenance records
+    evidence: [apps/api/src/modules/fleet/fleet.routes.ts]
+  - text: Single-shipment route planning
+    evidence: [apps/api/src/modules/routes/route.routes.ts]
+  - text: GPS intake handling late and duplicate fixes
+    evidence: [services/tracking/app/main.py]
+  - text: Notification queue with retries
+    evidence: [apps/api/src/jobs/notification.processor.ts]
+not_included: [Multi-shipment routes, Street map tiles, Password reset, Phone GPS capture, Proof photo upload, Payments]
+good_for: Local delivery dispatch with staff, driver and customer roles
+not_for: Multi-drop delivery runs or street navigation
+data_model: [users, warehouses, vehicles, drivers, shipments, route_plans, tracking_events, notifications]
+auth: [email-password, api-key]
+external_services: []
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 110, loc: 13945, tokens: 191402}
+requires: [node 22]
+setup: [npm ci, npm run migrate, npm run seed]
+build: npm run build
+run: npm run start --workspace apps/api & npm run start --workspace apps/web
+test: npm run test:web
+port: 3000
+open: /login
+env_required: [DATABASE_URL, REDIS_URL, JWT_ACCESS_SECRET, JWT_REFRESH_SECRET, CORS_ORIGINS, NEXT_PUBLIC_API_URL]
+config_files: []
+structure:
+  - {path: apps/web/src/app, role: Web pages}
+  - {path: apps/api/src/modules, role: API routes and business logic by area}
+  - {path: apps/api/db/migrations, role: Database schema}
+  - {path: apps/api/src/worker.ts, role: Queue worker and delay sweeps}
+  - {path: apps/api/src/integrations, role: 'Maps, label, notification and service clients'}
+  - {path: services/tracking, role: GPS intake and ETA service}
+  - {path: services/routing, role: Route optimization service}
+  - {path: docker-compose.yml, role: Containers for the full stack}
+customize:
+  - {what: Sidebar branding and menu per role, where: apps/web/src/components/AppShell.tsx}
+  - {what: Brand colours, where: apps/web/tailwind.config.ts}
+  - {what: Assignment and capacity rules, where: apps/api/src/modules/shipments/shipment.service.ts}
+  - {what: Route solving rules, where: services/routing/app/solver.py}
+  - {what: Demo users and sample data, where: apps/api/src/db/seed.ts}
+  - {what: 'Secrets and provider URLs, set in a copy of this file', where: ".env.example"}
+  - {what: Geocoding and distance provider, where: apps/api/src/integrations/maps.ts}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', OTP proof accepts any code; none is sent, Route planning and GPS need the Python services, Notifications are mocked by default, Public signup allows the driver role, JWT secrets have built-in fallbacks]
+source: https://github.com/Anil123-eng/RouteSphere
+commit: "6945032eb502f1744ac467b6ef6b912384e8123e"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d0c5ab6f1184a9d252586f113a13243963603aefc9977006d959910595bb2c5a}
+copyright: Copyright (c) 2026 RouteSphere contributors
+stars: 0
+last_upstream_commit: "2026-12-07"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

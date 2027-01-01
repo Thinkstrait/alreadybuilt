@@ -1,0 +1,147 @@
+{
+ "category": "auction-marketplace",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "maitrii-joshii--auction-verse",
+  "backing_services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "size": {
+   "files": 172,
+   "loc": 16217,
+   "tokens": 225879
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci",
+   "npm run db:generate",
+   "npm run db:migrate",
+   "npm run db:seed"
+  ],
+  "build": null,
+  "run": "npm run dev:worker -w backend & npm run dev -w backend & npm run dev -w app -- --host 0.0.0.0",
+  "test": "npm test",
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "REDIS_URL",
+   "JWT_SECRET",
+   "PORT",
+   "UPLOAD_DIR",
+   "SMTP_HOST",
+   "SMTP_PORT"
+  ],
+  "config_files": [],
+  "source": "https://github.com/maitrii-joshii/auction-verse",
+  "commit": "4cfa7bc65f8a18ce87a8b0f6b2e14b9cd1b62032",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "25f547b5318743da7d2f52675ef62a8038655db7473046b077273a3b326cd0b4"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Maitri Joshi",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete live auction web app that needs only PostgreSQL, Redis and SMTP; the Groq and Stripe accounts are optional.",
+  "category": "auction-marketplace",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://localhost:6379"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-secret-test-secret-test-secret"
+   },
+   {
+    "name": "PORT",
+    "value": "8080"
+   },
+   {
+    "name": "UPLOAD_DIR",
+    "value": "uploads"
+   },
+   {
+    "name": "SMTP_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "SMTP_PORT",
+    "value": "1025"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npm run db:generate",
+   "npm run db:migrate",
+   "npm run db:seed"
+  ],
+  "build": null,
+  "run": "npm run dev:worker -w backend & npm run dev -w backend & npm run dev -w app -- --host 0.0.0.0",
+  "test": "npm test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/login",
+  "title": "AuctionVerse",
+  "elements": 4
+ },
+ "page_text": "AuctionVerse\n\nSign in with a seeded account.\n\nEmail\nPassword\nSign in\nQuick pick (seeded test accounts)",
+ "attempts": 1,
+ "usage": {
+  "input": 19226,
+  "output": 1811,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05656
+ }
+}

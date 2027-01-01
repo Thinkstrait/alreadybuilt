@@ -1,0 +1,122 @@
+{
+ "category": "petitions-fundraising",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "alioun--open-letter",
+  "backing_services": [],
+  "size": {
+   "files": 310,
+   "loc": 79032,
+   "tokens": 1051932
+  },
+  "requires": [
+   "rust 1",
+   "node 22",
+   "apt build-essential git libssl-dev",
+   "apt pkg-config python3"
+  ],
+  "setup": [
+   "npm install --prefix \"$HOME/bun\" bun@1.4.4",
+   "PATH=\"$HOME/bun/node_modules/.bin:$PATH\" bun install --frozen-lockfile",
+   "cp .env.example .env",
+   "PATH=\"$HOME/bun/node_modules/.bin:$PATH\" bun run honker:build",
+   "PATH=\"$HOME/bun/node_modules/.bin:$PATH\" bun run db:setup"
+  ],
+  "build": null,
+  "run": "PATH=\"$HOME/bun/node_modules/.bin:$PATH\" bun run dev",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "HONKER_EXTENSION_PATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Alioun/open-letter",
+  "commit": "dc55b71fb245fe259982083d00e8e5cf0d6201de",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "98c69846eafb0bcad0e214b99bba24c85ef2ff3bcd815634f022d33b003ba74a"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Alioun",
+  "stars": 4,
+  "last_upstream_commit": "2026-12-17",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete self-hosted petition web app with embedded SQLCipher, and an email provider account is only needed for actual mail delivery.",
+  "category": "petitions-fundraising",
+  "app_type": "web",
+  "verify": "web",
+  "image": "rust:1-bookworm",
+  "packages": [
+   "build-essential",
+   "python3",
+   "libssl-dev",
+   "pkg-config",
+   "git"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [
+   {
+    "name": "HONKER_EXTENSION_PATH",
+    "value": "./vendor/libhonker_ext.so"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm install --prefix \"$HOME/bun\" bun@1.4.4",
+   "PATH=\"$HOME/bun/node_modules/.bin:$PATH\" bun install --frozen-lockfile",
+   "cp .env.example .env",
+   "PATH=\"$HOME/bun/node_modules/.bin:$PATH\" bun run honker:build",
+   "PATH=\"$HOME/bun/node_modules/.bin:$PATH\" bun run db:setup"
+  ],
+  "build": null,
+  "run": "PATH=\"$HOME/bun/node_modules/.bin:$PATH\" bun run dev",
+  "test": "PATH=\"$HOME/bun/node_modules/.bin:$PATH\" bun test --timeout 60000",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "Sign the letter. Now. | Open Letter",
+  "elements": 31
+ },
+ "page_text": "Skip to content\n0 Signatures\nOpen Letter.\nLetter\nSign\nSignatories\nFAQ\nSign\n→\n\nAn open letter to decision-makers\n\nSign the\nletter.\nNow.\n\nWe ask decision-makers to listen, act and report openly on their progress. Add your name to make the call louder.\n\nSIGNATURES\n0/ 100\nGoal: 100 verified signatories\n0% reached\nUpdated 10:16\nSign now\n→\nRead the letter\nAn open letter\n\nTo whom it may concern,\n\nChange begins when people come together around a clear demand. We ask decision-makers to listen, act and report openly on their progress.\n\nOur signatures show that this issue matters to people across our community. Each voice strengthens the call for a practical response.\n\n„One clear demand, stated plainly, carries further than ten.\"\n\nPlease add your name and share this letter with others who support its aim. Together, we can turn shared concern into lasting change.\n\nWith thanks\n\nand 0 signatories\n\n02 / Sign\nAdd your\nname here.\nYou support this letter.\nYou can choose whether your name is shown public",
+ "attempts": 1,
+ "usage": {
+  "input": 19584,
+  "output": 2788,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06705
+ }
+}

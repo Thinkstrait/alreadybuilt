@@ -1,0 +1,117 @@
+{
+ "category": "fitness",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "adayanecoutinho--training-tracker",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 132,
+   "loc": 26989,
+   "tokens": 526249
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[mcp,eval]\"",
+   ".venv/bin/treino init-db",
+   "mkdir -p data/raw && cp examples/hevy/* data/raw/",
+   ".venv/bin/treino import-hevy",
+   ".venv/bin/treino aliases apply",
+   ".venv/bin/treino import-obsidian"
+  ],
+  "build": null,
+  "run": ".venv/bin/treino --help",
+  "test": null,
+  "port": null,
+  "open": null,
+  "env_required": [
+   "DATABASE_URL",
+   "PIP_USER"
+  ],
+  "config_files": [],
+  "source": "https://github.com/adayanecoutinho/training-tracker",
+  "commit": "28a8f6c4435f98a9ed2450b4d8f3aa405f8b419f",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "63a04152b2688fafefc413d9cb23d09d4af8b43fb113c3b9e9086b0fbc21d2a7"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Adayane Coutinho",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete training-log CLI with an MCP server, and it runs on PostgreSQL with the bundled fictional data without any Hevy or Strava account.",
+  "category": "fitness",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e \".[mcp,eval]\"",
+   ".venv/bin/treino init-db",
+   "mkdir -p data/raw && cp examples/hevy/* data/raw/",
+   ".venv/bin/treino import-hevy",
+   ".venv/bin/treino aliases apply",
+   ".venv/bin/treino import-obsidian"
+  ],
+  "build": null,
+  "run": ".venv/bin/treino --help",
+  "test": ".venv/bin/python -m pytest tests -q",
+  "example": ".venv/bin/treino verify",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "usage: treino [-h] [--version] [--debug] <subcomando> ...\n\ntraining-tracker\n\npositional arguments:\n  <subcomando>\n    check            testa a API do Hevy sem gravar nada\n    dump             baixa todo o histórico do Hevy para data/raw/\n    import-hevy      importa o backup JSON do Hevy no banco\n    sync-hevy        sync incremental do Hevy por eventos\n    import-obsidian  importa os logs do Obsidian (somente leitura)\n    sync-strava      sync incremental do cardio do Strava\n    init-db          aplica supabase/migrations/*.sql num Postgres\n    verify           confere as visões contra uma recontagem independente\n    report           relatório semanal descritivo em reports/\n    load-steps       degraus de carga por exercício em reports/\n    painel           painel de evolução: um index.html estático em\n                     data/painel/\n    aliases          nomes canônicos de exercício (revisão humana)\n    setup            configuração única de uma fonte\n    mcp              servidor MCP: stdio só leitura (padrão) ou --http\n                     interno, com escritas autorizadas\n    job              tarefa agendada com aviso ao health check\n\noptions:\n  -h, --help         show this help message and exit\n  --version          show program's version number and exit\n  --debug            mostra o traceback em caso de erro\n",
+  "example_output": "Conferido treino 1 de 2 (demo-000): 9 séries, 2202.5 kg\nConferido treino 2 de 2 (demo-000): 6 séries, 4662.5 kg\nVolume semanal conferido: 43 séries, 26 combinações semana/músculo, iguais às da view\nSéries sem músculo principal: 2 de 43\nContagens: {'exercises': 8, 'workouts': 7, 'sets': 45, 'body_metrics': 0}\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 38758,
+  "output": 2960,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10712
+ }
+}

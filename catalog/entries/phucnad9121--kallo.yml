@@ -1,0 +1,71 @@
+schema_version: 1
+id: phucnad9121--kallo
+name: Kallo
+description: 'Self-hosted call center for businesses: browser phones, video, AI review.'
+category: video-conferencing
+keywords: [call center, pbx, hotline, softphone, telesales, video call]
+stack: [go, vuejs, asterisk, postgresql]
+app_type: web
+features:
+  - text: Browser softphone with hold and transfer
+    evidence: [packages/sdk/src/voice-sdk.ts]
+  - text: Queues and DID routing; SIP trunk settings are saved but not applied from the app
+    evidence: [backend/internal/httpapi/telecom.go, backend/internal/httpapi/queues.go]
+  - text: Outbound campaigns that ring a free agent, then dial the customer
+    evidence: [backend/internal/campaign/dialer.go]
+  - text: "1-1 video calls with guest links"
+    evidence: [backend/internal/video/service.go]
+  - text: AI transcription of call recordings and analysis against a profile
+    evidence: [backend/internal/ai/pipeline/pipeline.go]
+  - text: API keys and signed webhooks
+    evidence: [backend/internal/httpapi/integration.go]
+not_included: [Subscription billing or payments, Password reset by email, Group video meetings, Attended call transfer]
+good_for: Self-hosted Vietnamese call center
+not_for: Group meetings or other languages
+data_model: [Tenant, Extension, Queue, CallLog, Customer, Campaign]
+auth: [email-password, api-key]
+external_services: [Groq or similar (AI only), SIP trunk provider (outside calls)]
+backing_services: [postgresql, redis]
+ui_languages: [vi]
+size: {files: 374, loc: 42904, tokens: 673606}
+requires: [go 1.23, node 22]
+setup: [cd backend && go mod download, npm ci --prefix packages/sdk, npm ci --prefix packages/dashboard]
+build: cd backend && go build -o ../kallo-api ./cmd/api
+run: (cd backend && ../kallo-api) & npm run dev --prefix packages/dashboard -- --host 0.0.0.0
+test: cd backend && go test ./...
+port: 5173
+open: /
+env_required: [DATABASE_URL, POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD, REDIS_ADDR, HTTP_ADDR, JWT_SECRET, AMI_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD]
+config_files: []
+structure:
+  - {path: backend/cmd/api/main.go, role: API server startup and wiring}
+  - {path: backend/internal/httpapi, role: REST endpoints}
+  - {path: backend/internal/ami, role: Asterisk control and call events}
+  - {path: backend/internal/ai, role: Transcription and call analysis}
+  - {path: backend/migrations, role: PostgreSQL schema}
+  - {path: packages/dashboard/src, role: Vue dashboard}
+  - {path: packages/sdk/src, role: Softphone SDK and widget}
+  - {path: infra/asterisk, role: Phone server configuration}
+  - {path: docker-compose.yml, role: Service stack}
+customize:
+  - {what: Landing page text and prices, where: packages/dashboard/src/views/LandingView.vue}
+  - {what: 'Logo: replace the source PNG named here, then rerun', where: scripts/gen-brand-assets.py}
+  - {what: Call flow and IVR dialplan, where: infra/asterisk/conf/extensions.conf}
+  - {what: 'Secrets, domain and AI models (copy to .env)', where: ".env.example"}
+  - {what: Page visibility by role; API checks permissions separately, where: packages/dashboard/src/router/access.ts}
+  - {what: Default AI analysis profile, where: backend/internal/ai/profile/profile.go}
+  - {what: Database schema, where: backend/migrations}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', Asterisk and LiveKit were not run in the test, "2 Go packages have critical vulnerabilities", Pages need files from cdnjs, One sample script uses a CC-BY-4.0 dataset]
+source: https://github.com/phucnad9121/Kallo
+commit: bca3b9f35f4f867334dc23eb22f87913e7e6aa70
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6ca2d7e94ac6f176282f8aab8afdc31f73843326a5af3d16bbb445b8ded2e418"}
+copyright: Copyright (c) 2026 Kallo contributors
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 9, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

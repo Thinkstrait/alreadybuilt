@@ -1,0 +1,103 @@
+{
+ "category": "analytics-dashboard",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "kyotu-technology--kanjo",
+  "backing_services": [],
+  "size": {
+   "files": 453,
+   "loc": 64792,
+   "tokens": 1029637
+  },
+  "requires": [
+   "rust 1",
+   "node 24"
+  ],
+  "setup": [
+   "cd web && npm ci",
+   "cargo fetch --locked"
+  ],
+  "build": "(cd web && npm run build) && cargo build --locked -p kanjo",
+  "run": "cargo run --locked -p kanjo -- demo --port 8080",
+  "test": "cargo test --workspace --locked",
+  "port": 8080,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Kyotu-Technology/kanjo",
+  "commit": "005be5defdafb1d2bf066d0a8ce0b69cfd0b9479",
+  "main_language": "rust",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "path": "NOTICE",
+    "sha256": "b118e0439949051135a9006801ed31680ad700b01fa89307ec8fb3e64ae9c35f"
+   }
+  ],
+  "copyright": "Copyright 2026 Kyotu Technology",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Rust cost monitor with a built-in web dashboard, and its demo mode runs offline on synthetic data without any account.",
+  "category": "analytics-dashboard",
+  "app_type": "web",
+  "verify": "web",
+  "image": "rust:1-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "cd web && npm ci",
+   "cargo fetch --locked"
+  ],
+  "build": "(cd web && npm run build) && cargo build --locked -p kanjo",
+  "run": "cargo run --locked -p kanjo -- demo --port 8080",
+  "test": "cargo test --workspace --locked",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "Kanjo",
+  "elements": 13
+ },
+ "page_text": "Kanjo\nEN\nPL\nOpen Kanjo from your terminal\n\nFor your safety this page only opens through a private link. Run this command on the computer where Kanjo is installed and it opens the dashboard for you:\n\n$kanjo open\nCopy\n\nThe link carries your private access key, so nobody else on your network can see your figures. Keep it to yourself.\n\nI have done that, try again",
+ "attempts": 1,
+ "usage": {
+  "input": 29472,
+  "output": 1289,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07183
+ }
+}

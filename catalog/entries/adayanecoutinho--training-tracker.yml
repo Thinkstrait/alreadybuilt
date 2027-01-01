@@ -1,0 +1,72 @@
+schema_version: 1
+id: adayanecoutinho--training-tracker
+name: training-tracker
+description: Merges one person's Hevy, Strava and Obsidian training logs into Postgres.
+category: fitness
+keywords: [workout, gym, strength, cardio, training log]
+stack: [python, postgresql]
+app_type: cli
+features:
+  - text: Syncs Hevy workout updates and deletions; safe to re-run
+    evidence: [src/treino_evolucao/sync.py]
+  - text: Syncs Strava cardio, skipping strength sessions
+    evidence: [src/treino_evolucao/sync_strava.py]
+  - text: Imports Obsidian markdown workout logs
+    evidence: [src/treino_evolucao/import_obsidian.py]
+  - text: Writes a weekly training report in markdown
+    evidence: [src/treino_evolucao/report.py]
+  - text: Builds a static HTML progress dashboard
+    evidence: [src/treino_evolucao/painel.py]
+  - text: MCP server gives AI chats training figures and notes
+    evidence: [src/treino_evolucao/mcp_server.py]
+  - text: Over HTTP, an AI chat can preview and save Hevy routines
+    evidence: [src/treino_evolucao/mcp_hevy.py]
+not_included: [App screens for logging workouts, Multiple user accounts, Built-in AI chat]
+good_for: A lifter who logs in Hevy and Strava and wants the data in Postgres.
+not_for: Gyms or coaches with several athletes, or people needing a logging app.
+data_model: [workouts, sets, exercises, cardio_sessions, body_metrics, sync_state]
+auth: [none]
+external_services: [Hevy Pro API, Strava API]
+backing_services: [postgresql]
+ui_languages: [pt-BR]
+size: {files: 132, loc: 26989, tokens: 526249}
+requires: [python 3.12]
+setup: [python -m venv .venv, ".venv/bin/pip install -e \".[mcp,eval]\"", ".venv/bin/treino init-db", mkdir -p data/raw && cp examples/hevy/* data/raw/, ".venv/bin/treino import-hevy", ".venv/bin/treino aliases apply", ".venv/bin/treino import-obsidian"]
+build: null
+run: ".venv/bin/treino --help"
+test: null
+port: null
+open: null
+env_required: [DATABASE_URL, PIP_USER]
+config_files: []
+structure:
+  - {path: src/treino_evolucao, role: Application package}
+  - {path: src/treino_evolucao/cli.py, role: The treino command and its subcommands}
+  - {path: supabase/migrations, role: 'Tables, SQL views and database roles'}
+  - {path: src/treino_evolucao/mcp_server.py, role: MCP server for AI chats}
+  - {path: src/treino_evolucao/painel.py, role: Static dashboard page}
+  - {path: examples, role: 'Fictional Hevy backup, logs and notes'}
+  - {path: eval, role: Scores AI chat answers}
+  - {path: tests, role: Tests and fake Hevy and gateway}
+customize:
+  - {what: 'Database URL, API keys and note paths (copy to .env)', where: ".env.example"}
+  - {what: 'Dashboard content, texts and style', where: src/treino_evolucao/painel.py}
+  - {what: Weekly report content, where: src/treino_evolucao/report.py}
+  - {what: Obsidian log format, where: src/treino_evolucao/obsidian_parser.py}
+  - {what: Metric rules and schema (add a migration), where: supabase/migrations}
+  - {what: 'Demo exercise names; real file: EXERCISE_ALIASES_FILE', where: exercise_aliases.csv}
+  - {what: Scheduled job steps, where: src/treino_evolucao/job.py}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Time zone is fixed to America/Sao_Paulo, MCP HTTP mode needs a separate gateway that signs requests, Dashboard progression leaves out dumbbell exercises, A late Hevy workout can duplicate an imported log]
+source: https://github.com/adayanecoutinho/training-tracker
+commit: "28a8f6c4435f98a9ed2450b4d8f3aa405f8b419f"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "63a04152b2688fafefc413d9cb23d09d4af8b43fb113c3b9e9086b0fbc21d2a7"}
+copyright: Copyright (c) 2026 Adayane Coutinho
+stars: 0
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

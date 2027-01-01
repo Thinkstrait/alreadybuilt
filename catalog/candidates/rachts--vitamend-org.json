@@ -1,0 +1,122 @@
+{
+ "category": "inventory",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "rachts--vitamend-org",
+  "backing_services": [
+   "mongodb"
+  ],
+  "size": {
+   "files": 204,
+   "loc": 18471,
+   "tokens": 320897
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "MONGODB_URI",
+   "NEXTAUTH_SECRET",
+   "NEXTAUTH_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/rachts/vitamend-org",
+  "commit": "75ffa9567b9652007e5f97a48b1b52c91281b2ff",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d278d69f5d6369a0e2f1d3bc1a61652a78f211f4764b1cdb5b7f9c1ba4602c9b"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 VitaMend Contributors",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-25",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from va.vercel-scripts.com",
+  "Packages with a critical vulnerability: npm/mongodb GHSA-qmhq-mh7j-xr7c"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Next.js medicine donation platform that starts with a local MongoDB; only OCR, email and similar features need external accounts.",
+  "category": "inventory",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "MONGODB_URI",
+    "value": "mongodb://localhost:27017/vitamend"
+   },
+   {
+    "name": "NEXTAUTH_SECRET",
+    "value": "test-secret-for-local-run-only-0123456789"
+   },
+   {
+    "name": "NEXTAUTH_URL",
+    "value": "http://localhost:3000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "va.vercel-scripts.com"
+  ],
+  "blocked_scripts": 2,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "VitaMend | Donate Unused Medicines, Help Someone in Need",
+  "elements": 74
+ },
+ "page_text": "V\nVitaMend\nREDISTRIBUTING CARE\nDonate\nStore\nVolunteer\nDispensaries\nTransparency\nDonor Guide\nAbout\nContact\nSign In\nDonate Medicine\nPROTOTYPE PILOT · PHARMACIST-REVIEWED REDISTRIBUTION\nDonate Unused Medicines to Patients Who Cannot Afford Them\n\nFor families below the poverty line, ordinary retail medicine prices are too high—forcing skipped doses or partial strips while sealed surplus goes unused in cities. VitaMend pairs AI label scanning with pharmacist review to route sealed, unexpired medicines to verified charitable dispensaries and NGO partners serving poor patients free.\n\nAI-Assisted Label Intake\nPharmacist Review Workflow\nPrescription-Gated Dispatch\n90-Day Image Auto-Purge\nDonate a Medicine\nView Available Medicines\nRegister as Volunteer\nPartner Dispensaries & NGOs\n0\nMEDICINES REGISTERED\n0\nDELIVERED SHIPMENTS\n0\nACTIVE VOLUNTEERS\nMedicine Eligibility Quick Check\n✓\nUnopened, factory-sealed blister packs, foil strips, or bottles.\n✓\nMinimum 60 days remaining before manufacturer expiry",
+ "attempts": 1,
+ "usage": {
+  "input": 17473,
+  "output": 1161,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.04656
+ }
+}

@@ -1,0 +1,78 @@
+schema_version: 1
+id: krkr8--foliodraw
+name: FolioDraw
+description: Desktop app for whiteboards, notebooks and PDF markup, saved as local files.
+category: whiteboard-diagrams
+keywords: [notes, handwriting, drawing, pdf markup, notebook, stylus, study]
+stack: [typescript, electron, react, excalidraw]
+app_type: desktop
+features:
+  - text: Endless Excalidraw whiteboards
+    evidence: [src/renderer/editor/Whiteboard.tsx]
+  - text: Notebooks with paper styles and left or right margin
+    evidence: [src/renderer/notebook/Notebook.tsx]
+  - text: Write on imported PDFs and add pages between
+    evidence: [src/main/vault/vault.ts]
+  - text: Export as PDF, PNG, SVG or Excalidraw file
+    evidence: [src/renderer/editor/exporting.ts]
+  - text: Pen input with side-button and partial eraser
+    evidence: [src/renderer/pen/penInput.ts]
+  - text: Sticky notes
+    evidence: [src/renderer/editor/stickyNote.ts]
+  - text: Version history for each page
+    evidence: [src/main/vault/history.ts]
+  - text: Sync between computers via a shared folder
+    evidence: [src/main/sync/engine.ts]
+  - text: Create folders; rename, move and trash items
+    evidence: [src/main/ipc.ts, src/renderer/sidebar/Sidebar.tsx]
+not_included: [Real-time collaboration, macOS or mobile builds, Handwriting recognition, Audio recording, Translated interface]
+good_for: Pen users who take notes and mark up PDFs offline on Windows or Linux
+not_for: Teams drawing together live, or users of Macs and phones
+data_model: [DocumentFile, PageFile, Settings, Version]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 250, loc: 24827, tokens: 452723}
+requires: [node 24, apt libasound2 libatk-bridge2.0-0, apt libatk1.0-0 libcairo2 libcups2, apt libdrm2 libgbm1 libgtk-3-0 libnss3, apt libpango-1.0-0 libxcomposite1, apt libxdamage1 libxkbcommon0 libxrandr2, apt libxss1 libxtst6]
+setup: [npm ci, npx install-electron]
+build: npm run build
+run: npx electron .
+test: npm test
+port: null
+open: null
+env_required: [ELECTRON_DISABLE_SANDBOX, NODE_USE_ENV_PROXY, ELECTRON_GET_USE_PROXY]
+config_files: []
+structure:
+  - {path: src/main/index.ts, role: 'Starts the app: window, updater, sync and vault setup'}
+  - {path: src/main/ipc.ts, role: 'IPC handlers for files, export, settings, sync and updates'}
+  - {path: src/main/vault, role: Documents on disk and page history}
+  - {path: src/main/sync, role: Folder and Google Drive sync}
+  - {path: src/renderer/editor, role: 'Excalidraw board, sticky notes and export'}
+  - {path: src/renderer/notebook, role: 'Notebook pages, paper and notebook export'}
+  - {path: src/renderer/pdf, role: PDF import and page rendering}
+  - {path: src/main/assemblePdf.ts, role: Builds the exported PDF}
+  - {path: tests, role: Unit and end-to-end tests}
+customize:
+  - {what: 'App name, ID and installer settings', where: electron-builder.yml}
+  - {what: App icon for packages, where: build/icon.png}
+  - {what: 'Default pen, eraser and update settings', where: src/shared/settings.ts}
+  - {what: 'Paper style and page size choices (STYLES, SIZES lists)', where: src/renderer/notebook/NotebookDialog.tsx}
+  - {what: Lines and dots on notebook paper, where: src/shared/paperLines.ts}
+  - {what: Google client ID for Drive sync (GOOGLE constant), where: src/main/sync/google.ts}
+  - {what: Public key that verifies updates, where: src/main/update/key.ts}
+  - {what: How often the app checks for updates, where: src/main/update/updater.ts}
+known_issues: ['Google Drive sync is not offered while the Google client ID in the code is empty, as it is now.', Password-protected PDFs cannot be imported., The Arabic font is licensed under OFL-1.1.]
+source: https://github.com/Krkr8/foliodraw
+commit: "931884452f36520cf9377f8763fea2e062dd6171"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: c9cfd0d7ec37ff989775f75d4ecdbd4b5780cbcbf1f60d9008e684d4fcc946f7}
+copyright: Copyright (c) 2026 Krkr8
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

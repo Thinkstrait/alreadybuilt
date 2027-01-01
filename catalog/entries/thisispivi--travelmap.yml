@@ -1,0 +1,70 @@
+schema_version: 1
+id: thisispivi--travelmap
+name: Travel Map
+description: Travel journal with a public map site and a local editor for your own trips.
+category: travel-planning
+keywords: [travel journal, trip map, itinerary, travel blog, vacation]
+stack: [typescript, react, vite, maplibre]
+app_type: web
+features:
+  - text: Map of visited, lived-in and future cities with trip routes
+    evidence: [apps/travel-map/src/features/map/lib/mapData.ts]
+  - text: Photo galleries for trips and places with a lightbox
+    evidence: [apps/travel-map/src/app/routing/router.tsx]
+  - text: Travel statistics, timeline and passport stamp pages
+    evidence: [apps/travel-map/src/app/routing/router.tsx]
+  - text: Local editor that saves trips, cities and site settings as JSON files
+    evidence: [apps/travel-map-editor/src/data/store.ts]
+  - text: Imports GPX, KML, GeoJSON, CSV, JSON or text itineraries
+    evidence: [apps/travel-map-editor/src/features/trips/lib/parseInput.ts]
+  - text: Resizes uploaded photos into a local folder or Bunny Storage
+    evidence: [apps/travel-map-editor/vite/mediaUploader.ts]
+  - text: Local data backups with restore
+    evidence: [apps/travel-map-editor/vite/snapshots.ts]
+not_included: [User accounts or login, Flight or hotel booking, Expense or budget tracking, Editing on the published site, Visitor comments]
+good_for: A traveller publishing past trips as a self-hosted static site.
+not_for: Group trip planning, bookings or multi-user editing.
+data_model: [Trip, City, SiteConfig, Image]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, it]
+size: {files: 512, loc: 53802, tokens: 659737}
+requires: [node 26]
+setup: [cp .env.example .env, npx -y pnpm@12.30.1 install --frozen-lockfile]
+build: null
+run: npm --prefix apps/travel-map run dev -- --host 0.0.0.0
+test: npm --prefix packages/core test
+port: 5173
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: apps/travel-map/src, role: Public site}
+  - {path: apps/travel-map-editor/src, role: Local editor interface}
+  - {path: apps/travel-map-editor/vite, role: 'Editor endpoints for data, uploads and backups'}
+  - {path: packages/core/src, role: 'Domain classes, schemas, validation and countries'}
+  - {path: packages/ui/src, role: 'Shared components, styles, i18n and map helpers'}
+  - {path: apps/travel-map/vite, role: Build plugins for published data and branding}
+  - {path: docker/Dockerfile, role: Container build served by Nginx}
+customize:
+  - {what: 'Media URL and upload keys, set in a .env copy', where: ".env.example"}
+  - {what: Colors and design tokens, where: packages/ui/src/styles/_tokens.scss}
+  - {what: Fonts, where: packages/ui/src/styles/_fonts.scss}
+  - {what: Public site texts, where: apps/travel-map/public/locales}
+  - {what: Pages and routes of the public site, where: apps/travel-map/src/app/routing/router.tsx}
+  - {what: 'Trip, city and config data rules', where: packages/core/src/schema/index.ts}
+known_issues: [Starts empty; trips are added in a separate local editor on port 5174., Trips that have not ended are left out of production builds.]
+source: https://github.com/thisispivi/TravelMap
+commit: "6cbfb9d8a59b39f43a0e855ccfbf21ddeef4fdef"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "50556842bb2ae4efffe8a3f0d90d88b008c447c2264d8a9eaafc14032a71aef5"}
+copyright: Copyright (c) 2026 Andrea Piras
+stars: 9
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

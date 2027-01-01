@@ -1,0 +1,79 @@
+schema_version: 1
+id: alioun--open-letter
+name: Open letter
+description: Collects email-confirmed signatures for one open letter or petition and lets organizers email supporters.
+category: petitions-fundraising
+keywords: [petition, open letter, signatures, campaign, newsletter]
+stack: [javascript, bun, react, sqlite]
+app_type: web
+features:
+  - text: Email-confirmed signatures with signature goals
+    evidence: [server/index.js]
+  - text: Public list of signers with a search
+    evidence: [src/App.jsx, server/index.js]
+  - text: Immediate or scheduled newsletters
+    evidence: [server/campaign-delivery.js]
+  - text: Admin publishing of page content, branding and email templates
+    evidence: [server/publications.js]
+  - text: Sign-up limits and bot check
+    evidence: [server/signup-guard.js]
+  - text: Admin editing and deletion of signatures
+    evidence: [src/SignerManagement.jsx, src/SignerEditPanel.jsx]
+  - text: Encrypted database backups
+    evidence: [server/backup.js]
+  - text: Optional meeting registration with emails
+    evidence: [server/meeting-service.js]
+  - text: Optional personal invite links
+    evidence: [config/invite.js]
+  - text: Pages and emails in several languages
+    evidence: [config/i18n.js]
+not_included: [Several letters in one installation, Donations or online payments, Separate admin accounts or roles, Two-factor sign-in, Maps other than German states]
+good_for: A group self-hosting one petition or open letter and emailing supporters
+not_for: A platform where the public starts many petitions, or fundraising
+data_model: [signers, campaigns, email_templates, publications, zoom_registrations]
+auth: [other]
+external_services: ['Scaleway, Resend or SMTP email']
+backing_services: []
+ui_languages: [en, de]
+size: {files: 310, loc: 79032, tokens: 1051932}
+requires: [rust 1, node 22, apt build-essential git libssl-dev, apt pkg-config python3]
+setup: [npm install --prefix "$HOME/bun" bun@1.4.4, 'PATH="$HOME/bun/node_modules/.bin:$PATH" bun install --frozen-lockfile', cp .env.example .env, 'PATH="$HOME/bun/node_modules/.bin:$PATH" bun run honker:build', 'PATH="$HOME/bun/node_modules/.bin:$PATH" bun run db:setup']
+build: null
+run: PATH="$HOME/bun/node_modules/.bin:$PATH" bun run dev
+test: null
+port: 3000
+open: /
+env_required: [HONKER_EXTENSION_PATH]
+config_files: []
+structure:
+  - {path: server/index.js, role: HTTP routes and startup}
+  - {path: server/db.js, role: Database queries}
+  - {path: db/schema.sql, role: Database tables}
+  - {path: src/App.jsx, role: Public page}
+  - {path: src/AdminApp.jsx, role: Admin interface}
+  - {path: src/publishing, role: Content and template editors}
+  - {path: server/email-setup.js, role: Email provider setup and sending}
+  - {path: config, role: 'Letter settings, texts and rules'}
+customize:
+  - {what: 'Branding, legal details, email defaults, feature flags', where: config/letters/example/index.js}
+  - {what: Letter body and FAQ, where: config/letters/example/content.jsx}
+  - {what: Interface texts, where: config/ui.js}
+  - {what: Privacy policy text, where: config/privacy-content.jsx}
+  - {what: Retention periods and link lifetimes, where: config/privacy.js}
+  - {what: Default sign-up limits, where: config/abuse.js}
+  - {what: Base styles, where: src/index.css}
+  - {what: 'Secrets, URL and email keys, set in a .env copy', where: ".env.example"}
+known_issues: [The admin interface is in German., 'Outside Docker on Linux, set HONKER_EXTENSION_PATH=./vendor/libhonker_ext.so.']
+source: https://github.com/Alioun/open-letter
+commit: dc55b71fb245fe259982083d00e8e5cf0d6201de
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "98c69846eafb0bcad0e214b99bba24c85ef2ff3bcd815634f022d33b003ba74a"}
+copyright: Copyright (c) 2026 Alioun
+stars: 4
+last_upstream_commit: "2026-12-17"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

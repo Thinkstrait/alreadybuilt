@@ -1,0 +1,128 @@
+{
+ "category": "recipes",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "reynolds-research--recipe-rhythm",
+  "backing_services": [],
+  "size": {
+   "files": 341,
+   "loc": 40535,
+   "tokens": 737849
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [
+   "VITE_SUPABASE_URL",
+   "VITE_SUPABASE_ANON_KEY",
+   "SUPABASE_URL",
+   "SUPABASE_ANON_KEY",
+   "ANTHROPIC_API_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Reynolds-Research/recipe-rhythm",
+  "commit": "314ca8e37c8427e669e3c55c22eb4d9eff46dbbc",
+  "main_language": "javascript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d6662328135e484d3c1ab6da525dc6dfdd00c8ce86fe9e54fa2347c8edf5f847"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Matt Reynolds",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-28",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete meal-planning web app that starts and shows its sign-in page with placeholder settings, though data features need a Supabase project and AI features an Anthropic key.",
+  "category": "recipes",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "VITE_SUPABASE_URL",
+    "value": "http://localhost:54321"
+   },
+   {
+    "name": "VITE_SUPABASE_ANON_KEY",
+    "value": "test"
+   },
+   {
+    "name": "SUPABASE_URL",
+    "value": "http://localhost:54321"
+   },
+   {
+    "name": "SUPABASE_ANON_KEY",
+    "value": "test"
+   },
+   {
+    "name": "ANTHROPIC_API_KEY",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run dev",
+  "test": "npx vitest run",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:5173/",
+  "title": "Recipe Rhythm",
+  "elements": 11
+ },
+ "page_text": "RECIPE RHYTHM\n\nLogin to sync your meal plan safely\n\nSHOW\nForgot password?\nSign In\nNEED AN ACCOUNT? SIGN UP\n\nPrivacy policy",
+ "attempts": 1,
+ "usage": {
+  "input": 22080,
+  "output": 1172,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05588
+ }
+}

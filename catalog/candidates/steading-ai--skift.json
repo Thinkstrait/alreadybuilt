@@ -1,0 +1,98 @@
+{
+ "category": "project-management",
+ "app_type": "cli",
+ "fields": {
+  "schema_version": 1,
+  "id": "steading-ai--skift",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 384,
+   "loc": 66055,
+   "tokens": 1022744
+  },
+  "requires": [
+   "go 1.27"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o skift ./cmd/skift",
+  "run": "./skift --help",
+  "test": "go test ./internal/codec ./internal/ulid ./internal/policy",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "DATABASE_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/steading-ai/skift",
+  "commit": "853afd60e55c1cdae60cbd96f00766d1001205b2",
+  "main_language": "go",
+  "license": "ISC",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "3fc9fac06810e62f79f84499f1b23ad66400354c41190224a0d7fb268e9d0726"
+   }
+  ],
+  "copyright": "Copyright 2026 Ivy Evans <ivy@ivyevans.net>",
+  "stars": 0,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Skift is a complete project-management service, CLI and MCP server that needs only PostgreSQL, and the tailnet transport is optional.",
+  "category": "project-management",
+  "app_type": "cli",
+  "verify": "cli",
+  "image": "golang:1.27-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app?sslmode=disable"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o skift ./cmd/skift",
+  "run": "./skift --help",
+  "test": "go test ./internal/codec ./internal/ulid ./internal/policy",
+  "example": "./skift admin migrate && ./skift admin bootstrap $(id -u) example",
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "run_output": "JECT, or the config file.\n\nOutput is JSON whenever stdout is not a terminal, and on request with\n--output json. Errors are a JSON object on stderr: {\"code\": ..., \"message\": ...}.\n\nUsage:\n  skift [flags]\n  skift [command]\n\nAvailable Commands:\n  admin       Administer a deployment directly against its database\n  claim       Claim the next ready node of the current project under a lease\n  comment     Add a comment to a node\n  complete    Complete a node with a result, under the lease that holds it\n  create      Create a node in the current project\n  doctor      Check that skift, its service, the MCP server and the skills are set up\n  drop        Drop a node with a reason, optionally cascading within a stated bound\n  estimate    Record what a node is expected to cost, and why\n  events      Stream the change stream, one event per line, until interrupted\n  explain     Say why a node is not ready; no reasons means it is\n  focus       Park everything outside the given projects or nodes\n  heartbeat   Renew a live lease\n  help        Help about any command\n  hold        Park a node and everything under it, with a reason\n  hook        Answer an agent harness's hooks\n  inputs      Show the results of the predecessors a node depends on\n  link        Add an edge: for blocks, <from> must finish before <to> is ready\n  mcp         Serve the CLI as an MCP server over stdio\n  node        Inspect nodes\n  patch       Apply patches: the one way to mutate the graph\n  project     Create, list, show, update, archive, hold, and release projects\n  ready       List the ready set of the current project\n  release     End a lease with a reason, returning the node to the ready set\n  search      Search titles, bodies, results, and comments across the organization\n  serve       Run the skift service\n  unhold      Release a node's hold, with a reason\n  update      Change the mutable fields of a node: title, body, kind, priority, parent, labels, assignee\n  usage       Report what an attempt cost\n  version     Print the version of this build\n\nFlags:\n      --address string         URL of the service over the tailnet or HTTPS, instead of the socket (default: $SKIFT_ADDRESS)\n      --config string          config file (default: $SKIFT_CONFIG, then /work/home/.config/skift/config.json)\n  -h, --help[=true|false]      help for skift\n  -o, --output string          output format: json or text (default: json unless stdout is a terminal)\n  -p, --project stringArray    project a bare #7 reference resolves in, or a filter for ready, claim, and list; repeatable (default: $SKIFT_PROJECT, or every project the caller may read)\n      --socket string          unix socket of the service (default: $SKIFT_SOCKET, then $XDG_RUNTIME_DIR/skift/skift.sock when it exists, then /run/skift/skift.sock; on macOS without $XDG_RUNTIME_DIR, $XDG_STATE_HOME/skift/skift.sock, ~/.local/state by default)\n  -v, --version[=true|false]   version for skift\n\nUse \"skift [command] --help\" for more information about a command.\n",
+  "example_output": "T10:45:46.622Z level=INFO msg=\"migration applied\" version=1\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=2\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=3\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=4\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=5\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=6\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=7\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=8\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=9\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=10\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=11\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=12\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=13\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=14\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=15\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=16\ntime=2027-01-01T10:45:46.622Z level=INFO msg=\"migration applied\" version=17\ntime=2027-01-01T10:45:46.623Z level=INFO msg=\"migration applied\" version=18\ntime=2027-01-01T10:45:46.623Z level=INFO msg=\"migration applied\" version=19\ntime=2027-01-01T10:45:46.623Z level=INFO msg=\"migration applied\" version=20\ntime=2027-01-01T10:45:46.623Z level=INFO msg=\"migration applied\" version=21\ntime=2027-01-01T10:45:46.623Z level=INFO msg=\"migration applied\" version=22\ntime=2027-01-01T10:45:46.623Z level=INFO msg=\"migration applied\" version=23\ntime=2027-01-01T10:45:46.623Z level=INFO msg=\"migration applied\" version=24\ntime=2027-01-01T10:45:46.623Z level=INFO msg=\"migration applied\" version=25\ntime=2027-01-01T10:45:46.623Z level=INFO msg=\"migration applied\" version=26\ntime=2027-01-01T10:45:46.623Z level=INFO msg=\"migration applied\" version=27\ntime=2027-01-01T10:45:46.623Z level=INFO msg=\"migration applied\" version=28\ntime=2027-01-01T10:45:46.623Z level=INFO msg=\"migration applied\" version=29\ntime=2027-01-01T10:45:46.623Z level=INFO msg=\"skift admin migrate done\" applied=29 schema_version=29\n{\"applied\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29],\"version\":29}\ntime=2027-01-01T10:45:46.713Z level=INFO msg=\"organization created\" org_id=01MB8DP3GT1G6ERFQK1WKVSM1D name=example\ntime=2027-01-01T10:45:46.713Z level=INFO msg=\"principal created\" org_id=01MB8DP3GT1G6ERFQK1WKVSM1D principal_id=01MB8DP3GVCGYKATF0JBD5M2R5 kind=user\ntime=2027-01-01T10:45:46.713Z level=INFO msg=\"identity created\" principal_id=01MB8DP3GVCGYKATF0JBD5M2R5 identity=unix:10001\n{\"organization\":{\"id\":\"01MB8DP3GT1G6ERFQK1WKVSM1D\",\"name\":\"example\",\"created\":true},\"principal\":{\"id\":\"01MB8DP3GVCGYKATF0JBD5M2R5\",\"kind\":\"user\",\"identities\":[{\"scheme\":\"unix\",\"value\":\"10001\",\"created\":true}],\"created\":true}}\n"
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 56316,
+  "output": 3979,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15243
+ }
+}

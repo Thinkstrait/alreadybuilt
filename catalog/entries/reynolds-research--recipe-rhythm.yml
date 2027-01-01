@@ -1,0 +1,75 @@
+schema_version: 1
+id: reynolds-research--recipe-rhythm
+name: Recipe Rhythm
+description: Weekly dinner planner with a recipe cookbook and grocery lists for households.
+category: recipes
+keywords: [meal planner, recipes, cookbook, grocery list, dinner, family]
+stack: [javascript, react, supabase, vite]
+app_type: web
+features:
+  - text: AI reads a recipe from screenshots, a link or typed words
+    evidence: [api/_lib/analyzeRecipeHandler.js]
+  - text: Cookbook with search, tags, ratings and editing
+    evidence: [src/pages/Vault/index.jsx]
+  - text: Week plan with drag-and-drop and a Maybe list
+    evidence: [src/pages/PrepTable/index.jsx]
+  - text: Suggests dinners for empty days
+    evidence: [src/lib/weekSuggest.js]
+  - text: Household members can hand over a cooking night
+    evidence: [src/lib/cookNights.js]
+  - text: Calendar of planned meals
+    evidence: [src/components/CalendarView.jsx]
+  - text: Dietary and pantry staple settings
+    evidence: [src/components/Preferences/index.jsx]
+not_included: [Step-by-step cooking instructions, Nutrition tracking, In-app household invites]
+good_for: Couples or families planning dinners from their own recipes on phones.
+not_for: Public recipe sites or cooking guides.
+data_model: [vault, planned_meals, grocery_lists, grocery_list_items, households, cook_nights]
+auth: [email-password]
+external_services: [Supabase, Anthropic API]
+backing_services: []
+ui_languages: [en]
+size: {files: 341, loc: 40535, tokens: 737849}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: null
+port: 5173
+open: /
+env_required: [VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, SUPABASE_URL, SUPABASE_ANON_KEY, ANTHROPIC_API_KEY]
+config_files: []
+structure:
+  - {path: src/App.jsx, role: Sign-in gate and bottom tab navigation}
+  - {path: src/pages/PrepTable, role: Week planner and grocery sheet}
+  - {path: src/pages/Vault, role: Recipe cookbook}
+  - {path: src/pages/AddRecipe, role: Add-a-recipe steps}
+  - {path: src/components, role: 'Sign-in, calendar, settings and shared UI'}
+  - {path: src/lib, role: 'Planning, grocery and recommendation logic'}
+  - {path: api, role: 'Serverless API routes, with shared handlers in api/_lib'}
+  - {path: api-server.mjs, role: Express API server for local development}
+  - {path: supabase/migrations, role: Database schema and security rules}
+  - {path: ios/App, role: iPhone wrapper and share extension}
+customize:
+  - {what: 'Supabase and Anthropic keys, set in a copy of this file', where: ".env.example"}
+  - {what: App name and looks shown per household, where: src/lib/looks.js}
+  - {what: Brand colors, where: tailwind.config.js}
+  - {what: Installed app name and icons, where: vite.config.js}
+  - {what: Recipe tag and cuisine lists, where: src/lib/constants.js}
+  - {what: Recipe reading prompt and model, where: api/_lib/analyzeRecipeHandler.js}
+  - {what: Monthly AI spending caps, where: api/_lib/aiBudget.js}
+  - {what: Privacy policy text, where: src/components/Privacy/PolicyText.jsx}
+known_issues: [Joining two accounts into one household needs a manual database change, 'In supabase/migrations, rollback_ and verify_ files are not migrations']
+source: https://github.com/Reynolds-Research/recipe-rhythm
+commit: "314ca8e37c8427e669e3c55c22eb4d9eff46dbbc"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d6662328135e484d3c1ab6da525dc6dfdd00c8ce86fe9e54fa2347c8edf5f847}
+copyright: Copyright (c) 2026 Matt Reynolds
+stars: 1
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

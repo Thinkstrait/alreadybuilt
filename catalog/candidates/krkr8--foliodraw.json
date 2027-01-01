@@ -1,0 +1,132 @@
+{
+ "category": "whiteboard-diagrams",
+ "app_type": "desktop",
+ "fields": {
+  "schema_version": 1,
+  "id": "krkr8--foliodraw",
+  "backing_services": [],
+  "size": {
+   "files": 250,
+   "loc": 24827,
+   "tokens": 452723
+  },
+  "requires": [
+   "node 24",
+   "apt libasound2 libatk-bridge2.0-0",
+   "apt libatk1.0-0 libcairo2 libcups2",
+   "apt libdrm2 libgbm1 libgtk-3-0 libnss3",
+   "apt libpango-1.0-0 libxcomposite1",
+   "apt libxdamage1 libxkbcommon0 libxrandr2",
+   "apt libxss1 libxtst6"
+  ],
+  "setup": [
+   "npm ci",
+   "npx install-electron"
+  ],
+  "build": "npm run build",
+  "run": "npx electron .",
+  "test": "npm test",
+  "port": null,
+  "open": null,
+  "env_required": [
+   "ELECTRON_DISABLE_SANDBOX",
+   "NODE_USE_ENV_PROXY",
+   "ELECTRON_GET_USE_PROXY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Krkr8/foliodraw",
+  "commit": "931884452f36520cf9377f8763fea2e062dd6171",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c9cfd0d7ec37ff989775f75d4ecdbd4b5780cbcbf1f60d9008e684d4fcc946f7"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Krkr8",
+  "stars": 0,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "tool/notices.mjs is under OFL-1.1"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "FolioDraw is a complete Electron desktop app for whiteboards, notebooks and PDFs that works locally without any account.",
+  "category": "whiteboard-diagrams",
+  "app_type": "desktop",
+  "verify": "desktop",
+  "image": "node:24-bookworm",
+  "packages": [
+   "libgtk-3-0",
+   "libnss3",
+   "libasound2",
+   "libgbm1",
+   "libxss1",
+   "libxtst6",
+   "libatk-bridge2.0-0",
+   "libatk1.0-0",
+   "libdrm2",
+   "libxkbcommon0",
+   "libxcomposite1",
+   "libxdamage1",
+   "libxrandr2",
+   "libcups2",
+   "libpango-1.0-0",
+   "libcairo2"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "ELECTRON_DISABLE_SANDBOX",
+    "value": "1"
+   },
+   {
+    "name": "NODE_USE_ENV_PROXY",
+    "value": "1"
+   },
+   {
+    "name": "ELECTRON_GET_USE_PROXY",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci",
+   "npx install-electron"
+  ],
+  "build": "npm run build",
+  "run": "npx electron .",
+  "test": "npm test",
+  "example": null,
+  "port": null,
+  "open": null,
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "windows": [
+   "\"FolioDraw\""
+  ]
+ },
+ "page_text": "",
+ "attempts": 2,
+ "usage": {
+  "input": 22252,
+  "output": 2650,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.071
+ }
+}

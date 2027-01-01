@@ -1,0 +1,78 @@
+schema_version: 1
+id: mohi1038--bridge
+name: Bridge
+description: Sends files, text and links between your computers and Android phone without a cloud.
+category: file-sharing
+keywords: [file transfer, airdrop, phone to pc, clipboard sync, wifi share, send files, scanner]
+stack: [kotlin, go, react, wails, sqlite]
+app_type: desktop
+features:
+  - text: Resumable chunked file transfers with SHA-256 checks
+    evidence: [core/internal/server/node.go]
+  - text: Pairs devices by QR code or IP address over TLS
+    evidence: [core/internal/pairing/pairing.go]
+  - text: Searchable inbox with notes, tags, pins and trash
+    evidence: [core/internal/inbox/service.go]
+  - text: Opt-in clipboard sync between devices
+    evidence: [core/internal/clipboard/manager.go]
+  - text: Expiring guest links to download or upload in a browser
+    evidence: [core/internal/webshare/service.go]
+  - text: Read-only browsing of approved folders
+    evidence: [core/internal/browse/service.go]
+  - text: Android document scanning with text recognition
+    evidence: [android/app/src/main/java/dev/bridge/app/scan/DocumentScanProcessor.kt]
+  - text: Browser extension sends tabs and selected text
+    evidence: [browser-extension/service-worker.js]
+  - text: Terminal commands `send` and `ping` for paired devices
+    evidence: [core/cmd/bridge/main.go]
+not_included: [iOS app, Cloud storage, User accounts, Automatic folder sync]
+good_for: Private file moves between your computers and Android phone
+not_for: Teams wanting cloud storage or iPhone app users
+data_model: [TrustedDevice, TransferRecord, InboxItem, HandoffPackage, ClipboardEntry]
+auth: [other, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 134, loc: 38334, tokens: 569408}
+requires: [go 1.26]
+setup: [cd core && go mod download]
+build: cd core && go build -o bridge ./cmd/bridge
+run: core/bridge --data-dir=data --download-dir=downloads --listen=:53317
+test: cd core && go test ./...
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: core/pkg/bridge/engine.go, role: Go engine used by the command line program}
+  - {path: core/internal/server/node.go, role: TLS API between devices}
+  - {path: core/internal/storage/db.go, role: SQLite schema and queries}
+  - {path: core/cmd/bridge/main.go, role: 'Command line, headless node and relay entry point'}
+  - {path: desktop/app.go, role: Desktop methods called by the interface}
+  - {path: desktop/frontend/src, role: React desktop interface}
+  - {path: android/app/src/main/java/dev/bridge/app, role: Android app}
+  - {path: browser-extension, role: Manifest V3 browser extension}
+  - {path: deploy/relay, role: Relay deployment files}
+customize:
+  - {what: Desktop colors and styles, where: desktop/frontend/src/index.css}
+  - {what: Desktop logo, where: desktop/frontend/src/components/BridgeLogo.tsx}
+  - {what: Android theme colors, where: android/app/src/main/java/dev/bridge/app/ui/theme/Theme.kt}
+  - {what: Desktop window title and starting size, where: desktop/main.go}
+  - {what: Android app id and version, where: android/app/build.gradle.kts}
+  - {what: Guest share web pages of the Go core (not Android), where: core/internal/webshare/service.go}
+  - {what: Database tables of the Go core (not Android), where: core/internal/storage/db.go}
+  - {what: Desktop app release source for the update check, where: desktop/update_check.go}
+known_issues: [Relay server uses plain HTTP unless given a certificate and key, Android scanner needs Google Play services]
+source: https://github.com/Mohi1038/bridge
+commit: f11cb754ca2dca379ad6398e75b08a3dff73e08d
+main_language: kotlin
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a32d53ce187c75c27c7c1be8a9ee2d6c924f7d6e197618eb87ad0fbb8022ed09}
+copyright: Copyright (c) 2026 Bridge Contributors
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

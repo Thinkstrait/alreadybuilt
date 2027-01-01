@@ -1,0 +1,77 @@
+schema_version: 1
+id: yudistir4--karsa
+name: Karsa
+description: Self-hosted project management and attendance for small teams, in Indonesian.
+category: project-management
+keywords: [project, tasks, attendance, leave, timesheet, schedule, absensi, cuti]
+stack: [typescript, react, hono, postgresql, nodejs, drizzle]
+app_type: web
+features:
+  - text: Board, list, calendar and Gantt views of tasks
+    evidence: [apps/web/src/pages/project.tsx]
+  - text: Tasks with assignees, subtasks, dependencies, repeats
+    evidence: [apps/api/src/services/tasks.ts, apps/api/src/services/relations.ts]
+  - text: Hourly work planner with clash detection
+    evidence: [apps/web/src/pages/schedule.tsx, packages/shared/src/clash.ts]
+  - text: Task timers, time reports, CSV export
+    evidence: [apps/api/src/services/time.ts, apps/api/src/routes/time.ts]
+  - text: Check-in, check-out and monthly attendance recap
+    evidence: [apps/api/src/services/attendance.ts]
+  - text: Leave requests that can be approved
+    evidence: [apps/api/src/services/leaves.ts, apps/api/src/routes/leaves.ts]
+  - text: Public timeline link for clients
+    evidence: [apps/web/src/pages/public-timeline.tsx]
+  - text: Unread notifications can be forwarded by email or WhatsApp
+    evidence: [apps/api/src/services/outbox.ts, apps/api/src/lib/whatsapp.ts]
+  - text: MCP server with tools for AI assistants
+    evidence: [apps/api/src/mcp/index.ts, apps/api/src/mcp/tasks.ts]
+not_included: [Payroll, Social or SSO login, Two-factor authentication]
+good_for: Small Indonesian teams self-hosting tasks and attendance
+not_for: Teams needing another language or several workspaces
+data_model: [users, projects, tasks, workBlocks, timeEntries, attendance, leaves]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [id]
+size: {files: 239, loc: 35210, tokens: 618635}
+requires: [node 24]
+setup: [npx --yes pnpm@10.14.0 install --frozen-lockfile]
+build: npx --yes pnpm@10.14.0 build
+run: npx --offline pnpm@10.14.0 start
+test: null
+port: 4400
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: apps/api/src/services, role: Server-side business logic}
+  - {path: apps/api/src/routes, role: HTTP API routes}
+  - {path: apps/api/src/mcp, role: MCP tools}
+  - {path: apps/api/src/schema.ts, role: Database tables}
+  - {path: apps/api/src/jobs, role: Periodic jobs such as reminders and sending}
+  - {path: apps/web/src/pages, role: Screens}
+  - {path: apps/web/src/components, role: Interface components}
+  - {path: apps/web/src/router.tsx, role: Page routes}
+  - {path: packages/shared/src, role: 'Types, validation and rules shared by server and web'}
+  - {path: deploy, role: Docker deployment and backup scripts}
+customize:
+  - {what: Installed web app name and icons, where: apps/web/public/manifest.webmanifest}
+  - {what: Colors and global styles, where: apps/web/src/index.css}
+  - {what: 'Permissions, priorities and label colors', where: packages/shared/src/options.ts}
+  - {what: National holiday list, where: packages/shared/src/national-holidays.ts}
+  - {what: Date formats and fixed web time zone, where: apps/web/src/lib/format.ts}
+  - {what: Database tables, where: apps/api/src/schema.ts}
+known_issues: [Web time zone is fixed to WIB (Jakarta)]
+source: https://github.com/Yudistir4/karsa
+commit: "26a6d62c12bd0cbb17b81b9242fbe258bb94f0ef"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f8b9945bd43bd633b627b26e96bc854f80b8858cc990b7bc5b0a28b56244f4fb}
+copyright: Copyright (c) 2026 Yudistira Maulana
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

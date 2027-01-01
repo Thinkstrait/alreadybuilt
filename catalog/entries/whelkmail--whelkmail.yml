@@ -1,0 +1,80 @@
+schema_version: 1
+id: whelkmail--whelkmail
+name: WhelkMail
+description: Self-hosted webmail for one owner to use their existing IMAP/SMTP mailboxes.
+category: email-client
+keywords: [email, webmail, inbox, mail client, custom domain, multiple accounts]
+stack: [typescript, react, nodejs, cloudflare-workers, sqlite]
+app_type: web
+features:
+  - text: Reads mail from several IMAP accounts
+    evidence: [functions/_lib/mail/imap.ts]
+  - text: Rich-text compose with attachments
+    evidence: [src/components/Compose.tsx]
+  - text: Conversation threads
+    evidence: [functions/api/threads/index.ts]
+  - text: Mail search
+    evidence: [functions/api/messages/search.ts]
+  - text: Labels, and filters that label or forward mail
+    evidence: [functions/_lib/filters.ts]
+  - text: Sending through relay services such as Resend
+    evidence: [functions/_lib/relay/index.ts]
+  - text: Contacts with vCard import and export
+    evidence: [src/components/Contacts.tsx, src/lib/vcard.ts]
+  - text: Vacation auto-reply
+    evidence: [functions/_lib/auto-reply.ts]
+  - text: Web push notifications
+    evidence: [functions/_lib/push.ts]
+  - text: Optional TOTP two-factor sign-in
+    evidence: [functions/api/auth/totp.ts]
+not_included: [Separate user accounts, PGP or S/MIME, Calendar, Snooze or scheduled send, Starred messages, Its own mail server]
+good_for: One person who wants several mailboxes in one inbox on their own Cloudflare account or server.
+not_for: Teams needing separate logins, or hosting mailboxes for a domain.
+data_model: [accounts, messages, imap_messages, labels, filters, contacts, sessions, archived_messages]
+auth: [other]
+external_services: [IMAP/SMTP mailbox provider]
+backing_services: []
+ui_languages: [en, it, pt, zh-CN]
+size: {files: 365, loc: 52906, tokens: 762135}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build:all
+run: node dist-server/server.mjs
+test: npm test
+port: 8787
+open: /
+env_required: [APP_PASSWORD, TOKEN_ENC_KEY, PUBLIC_ORIGIN, HOST, PORT, DB_PATH]
+config_files: []
+structure:
+  - {path: src/App.tsx, role: Main React interface}
+  - {path: src/components, role: 'Mail list, reader, composer and settings'}
+  - {path: functions/api, role: API request handlers}
+  - {path: functions/_lib, role: 'IMAP, SMTP, sync, relay and auth logic'}
+  - {path: server/routes.ts, role: Route table for Workers and Node}
+  - {path: server/entries, role: Node and Cloudflare Workers entry points}
+  - {path: shared, role: 'Types, validation schemas and presets'}
+  - {path: db/schema.sql, role: Database schema}
+  - {path: db/migrations, role: Schema upgrades}
+  - {path: deploy/docker, role: Dockerfile and Compose setup}
+customize:
+  - {what: Interface texts and translations, where: src/i18n.tsx}
+  - {what: Logo shown in the interface, where: src/components/WhelkLogo.tsx}
+  - {what: Colors and global styles, where: src/index.css}
+  - {what: Installed app name and icons, where: public/manifest.webmanifest}
+  - {what: Mail provider presets, where: shared/presets.ts}
+  - {what: 'Docker password, key and origin (copy to .env)', where: deploy/docker/.env.example}
+  - {what: 'Cloudflare name, database and cron', where: wrangler.jsonc}
+known_issues: [The Cloudflare Email Service relay is experimental.]
+source: https://github.com/WhelkMail/WhelkMail
+commit: "07a40dad463980e18ecdab17aa094bc6fef85386"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "60b699845eae660a297c6950f0d83b53395bc02a4aee12e24b1d6266bd206a92"}
+copyright: Copyright (c) 2026 mlzog
+stars: 57
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}
