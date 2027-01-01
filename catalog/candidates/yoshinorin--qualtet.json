@@ -1,0 +1,135 @@
+{
+ "category": "blog-cms",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "yoshinorin--qualtet",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 266,
+   "loc": 15266,
+   "tokens": 236294
+  },
+  "requires": [
+   "sbt",
+   "java 25"
+  ],
+  "setup": [
+   "sbt update"
+  ],
+  "build": "sbt assembly",
+  "run": "java -Dcats.effect.trackFiberContext=true -jar target/out/jvm/scala-3.9.0/qualtet/qualtet-assembly-v3.5.0.jar",
+  "test": null,
+  "port": 9001,
+  "open": "/v1/content-types",
+  "env_required": [
+   "QUALTET_DB_DATASOURCE_URL",
+   "QUALTET_DB_USER",
+   "QUALTET_DB_PASSWORD",
+   "QUALTET_HTTP_BIND_ADDRESS",
+   "QUALTET_HTTP_PORT",
+   "QUALTET_JWT_ISS",
+   "QUALTET_JWT_AUD",
+   "QUALTET_OTEL_ENABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/yoshinorin/qualtet",
+  "commit": "61b75cb6ce484570ea421cbb9c63da5fc8887757",
+  "main_language": "scala",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "72dad4e56ab0e8f6f7e4a225ff295f38f4af990265d5cdc0856cbcb71cb22d41"
+   }
+  ],
+  "copyright": "Copyright 2024 yoshinorin",
+  "stars": 14,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete API-based blogging server that needs only a MariaDB database, which the container provides.",
+  "category": "blog-cms",
+  "app_type": "api",
+  "verify": "api",
+  "image": "sbtscala/scala-sbt:eclipse-temurin-25.0.1_8_1.12.0_3.7.4",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "mariadb"
+  ],
+  "env": [
+   {
+    "name": "QUALTET_DB_DATASOURCE_URL",
+    "value": "jdbc:mariadb://127.0.0.1/app?useUnicode=true&characterEncoding=utf8mb4"
+   },
+   {
+    "name": "QUALTET_DB_USER",
+    "value": "app"
+   },
+   {
+    "name": "QUALTET_DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "QUALTET_HTTP_BIND_ADDRESS",
+    "value": "0.0.0.0"
+   },
+   {
+    "name": "QUALTET_HTTP_PORT",
+    "value": "9001"
+   },
+   {
+    "name": "QUALTET_JWT_ISS",
+    "value": "http://localhost:9001"
+   },
+   {
+    "name": "QUALTET_JWT_AUD",
+    "value": "qualtet_dev_1111"
+   },
+   {
+    "name": "QUALTET_OTEL_ENABLED",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "sbt update"
+  ],
+  "build": "sbt assembly",
+  "run": "java -Dcats.effect.trackFiberContext=true -jar target/out/jvm/scala-3.9.0/qualtet/qualtet-assembly-v3.5.0.jar",
+  "test": null,
+  "example": null,
+  "port": 9001,
+  "open": "/v1/content-types",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:9001",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "[{\"id\":\"01mb8zagd0dgbx89320st78pn4\",\"name\":\"article\"},{\"id\":\"01mb8zagfrmqdqxb361yfwqx6q\",\"name\":\"page\"}]",
+ "attempts": 3,
+ "usage": {
+  "input": 84106,
+  "output": 6449,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.23271
+ }
+}

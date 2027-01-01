@@ -1,0 +1,72 @@
+schema_version: 1
+id: danny-w97--novabank-platform
+name: NovaBank & NovaTech Shop
+description: Demo online bank and linked web shop for learning payment integration.
+category: personal-finance
+keywords: [online banking, transfers, fintech, web store, payments]
+stack: [java, spring-boot, postgresql, redis, thymeleaf]
+app_type: web
+features:
+  - text: Sign-up with email check, password reset, TOTP 2FA
+    evidence: [src/main/java/org/demo/bankdemo/auth/AuthController.java]
+  - text: Scheduled money transfers
+    evidence: [src/main/java/org/demo/bankdemo/transfer/ScheduledTransferService.java]
+  - text: Exchange between PLN, EUR, USD, GBP, CHF
+    evidence: [src/main/java/org/demo/bankdemo/currency/ExchangeService.java]
+  - text: Demo cards with daily limits
+    evidence: [src/main/java/org/demo/bankdemo/card/CardPaymentService.java]
+  - text: Transaction history export
+    evidence: [src/main/java/org/demo/bankdemo/history/HistoryExportService.java]
+  - text: Admin panel
+    evidence: [src/main/resources/templates/admin/dashboard.html]
+  - text: Shop cart and orders paid via the bank
+    evidence: [shop-app/src/main/java/org/demo/shopapp/order/OrderController.java]
+not_included: [Links to real banks, Loans, SMS or push notifications, Social login, Shop product management screen]
+good_for: Learning bank-to-shop payment integration
+not_for: Handling real money
+data_model: [User, Account, BankTransaction, DemoCard, shop_orders]
+auth: [email-password, api-key]
+external_services: []
+backing_services: [postgresql, redis, smtp]
+ui_languages: [pl]
+size: {files: 549, loc: 51348, tokens: 1091795}
+requires: [maven 3, java 25]
+setup: ['mvn -B -ntp dependency:go-offline']
+build: mvn -B -ntp -DskipTests package
+run: java -jar target/Bank-demo-0.0.1-SNAPSHOT.jar
+test: null
+port: 8080
+open: /login
+env_required: [POSTGRES_HOST, POSTGRES_PORT, POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD, REDIS_HOST, REDIS_PORT, MAIL_HOST, MAIL_PORT, EMAIL_MODE, EMAIL_FROM, APP_PUBLIC_BASE_URL, BANK_API_URL, SHOP_PAYMENT_CALLBACK_URL, BANK_API_KEY, BANK_API_KEY_MERCHANTS, BANK_PAYMENT_MERCHANTS, TOTP_ENCRYPTION_KEY, SESSION_COOKIE_SECURE]
+config_files: []
+structure:
+  - {path: src/main/java/org/demo/bankdemo, role: Bank application code}
+  - {path: src/main/resources/templates, role: Bank pages}
+  - {path: src/main/resources/db/migration, role: Bank database schema}
+  - {path: shop-app/src/main/java/org/demo/shopapp, role: Shop application code}
+  - {path: shop-app/src/main/resources/static, role: Shop pages}
+  - {path: shop-app/src/main/resources/db/migration, role: Shop schema and product data}
+  - {path: scripts/control-center/web, role: Optional local operator console}
+  - {path: docker-compose.demo.yaml, role: Runs both apps with databases and mail inbox}
+customize:
+  - {what: Bank side menu and brand text, where: src/main/resources/templates/fragments/sidebar.html}
+  - {what: Bank colors and styles, where: src/main/resources/static/css/app.css}
+  - {what: Shop storefront texts and layout, where: shop-app/src/main/resources/static/novatech_shop.html}
+  - {what: 'Shop products, via a new migration', where: shop-app/src/main/resources/db/migration}
+  - {what: Demo starting balance and ports, where: docker-compose.demo.yaml}
+  - {what: 'Card provider, bank-demo or Stripe (set in an env copy)', where: ".env.example"}
+  - {what: Bank page access rules, where: src/main/java/org/demo/bankdemo/config/SecurityConfig.java}
+known_issues: ['The commands were tested with postgresql and redis and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', Bank pages load styles and scripts from cdn.jsdelivr.net, "3 packages have critical vulnerabilities"]
+source: https://github.com/Danny-W97/novabank-platform
+commit: ec25ec224d0d08c4496e234e3e48a15548be0858
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "632f54efb3c7c8446aff79aae4e17c5e2e5f1aba30107d42a82476a8841a3a28"}
+copyright: Copyright (c) 2026 Danny-W97
+stars: 0
+last_upstream_commit: "2026-12-21"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

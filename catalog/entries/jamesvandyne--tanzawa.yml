@@ -1,0 +1,75 @@
+schema_version: 1
+id: jamesvandyne--tanzawa
+name: Tanzawa
+description: IndieWeb blog for a personal site, with notes, articles, replies, bookmarks and trip maps.
+category: blog-cms
+keywords: [blog, journal, microblog, personal website, travel blog, indieweb]
+stack: [python, django, spatialite, htmx]
+app_type: web
+features:
+  - text: Notes, articles, replies, bookmarks and checkins
+    evidence: [apps/application/entry/_create_entry.py]
+  - text: Micropub publishing with IndieAuth tokens
+    evidence: [apps/interfaces/public/indieweb/views.py]
+  - text: Sends and receives webmentions, with moderation
+    evidence: [apps/application/indieweb/webmentions.py]
+  - text: Cross-posts to Mastodon and Bluesky via Bridgy
+    evidence: [apps/application/entry/_post_to_bridgy.py]
+  - text: Feeds for all posts and for each stream
+    evidence: [apps/interfaces/public/feeds/views.py]
+  - text: Trip pages and maps
+    evidence: [apps/interfaces/public/trips/views.py, apps/interfaces/public/maps/views.py]
+  - text: Imports WordPress export files
+    evidence: [apps/interfaces/dashboard/wordpress/importer.py]
+  - text: Year in Review page
+    evidence: [apps/interfaces/public/wrapped/views.py]
+not_included: [ActivityPub federation, Built-in comment form, Email newsletters, Translated interface]
+good_for: A self-hosted personal blog with posts tied to places and trips
+not_for: Online shops or large editorial teams
+data_model: [TPost, TEntry, MStream, TTrip, TFile, TLocation, TWebmention, TToken]
+auth: [email-password, oauth]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 501, loc: 24220, tokens: 378000}
+requires: [python 3.15, apt binutils gdal-bin libcairo2, apt libproj-dev, apt libsqlite3-mod-spatialite, apt libxml2-dev libxslt1-dev, apt spatialite-bin]
+setup: [cp .env.sample .env, pip install -r requirements_dev.txt, python apps/manage.py migrate --noinput]
+build: null
+run: python apps/manage.py runserver 0.0.0.0:8000
+test: null
+port: 8000
+open: /
+env_required: [SECRET_KEY]
+config_files: []
+structure:
+  - {path: apps/core, role: Settings and root URLs}
+  - {path: apps/data, role: Models and migrations}
+  - {path: apps/domain, role: Queries and operations}
+  - {path: apps/application, role: Use cases such as creating entries}
+  - {path: apps/interfaces, role: 'Dashboard, public views and admin'}
+  - {path: apps/templates, role: HTML templates}
+  - {path: apps/tanzawa_plugin, role: 'Bundled plugins, including exercise and health'}
+  - {path: front/src, role: JavaScript controllers and themes}
+  - {path: tests, role: Tests}
+customize:
+  - {what: Public page layout and navigation, where: apps/templates/base_public.html}
+  - {what: Home page, where: apps/templates/public/home.html}
+  - {what: 'Default site title, icon and footer (editable in admin)', where: apps/data/settings/models.py}
+  - {what: Visual themes, where: front/src/themes}
+  - {what: 'Domain, time zone and debug, in the .env copy', where: ".env.sample"}
+  - {what: Database and app settings, where: apps/core/settings.py}
+  - {what: Add or change plugins, where: apps/tanzawa_plugin}
+known_issues: [Copying .env.sample leaves debug mode on]
+source: https://github.com/jamesvandyne/tanzawa
+commit: ea718fb3ce8a89ffbf015c26352e658575f9ca8e
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE.txt, sha256: "138cc933688e921832c6698a348047141fd80ba2f59fc06de557560a9228cceb"}
+copyright: Copyright 2021 James Van Dyne
+stars: 33
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

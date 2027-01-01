@@ -1,0 +1,130 @@
+{
+ "category": "ecommerce",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "lilqd--vexora-marketplace",
+  "backing_services": [
+   "postgresql",
+   "smtp"
+  ],
+  "size": {
+   "files": 346,
+   "loc": 26008,
+   "tokens": 444370
+  },
+  "requires": [
+   "node 26"
+  ],
+  "setup": [
+   "cd backend && npx --yes pnpm@12.15.0 install --frozen-lockfile",
+   "cd backend && node_modules/.bin/nest build && node dist/migrate.js"
+  ],
+  "build": "cd backend && node_modules/.bin/nest build",
+  "run": "cd backend && node dist/main.js",
+  "test": null,
+  "port": 8080,
+  "open": "/healthz",
+  "env_required": [
+   "DATABASE_URL",
+   "PAYMENT_WEBHOOK_SECRET",
+   "HTTP_ADDR",
+   "SMTP_ADDR",
+   "SMTP_FROM",
+   "SMTP_TLS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/LiLQD/vexora-marketplace",
+  "commit": "fdd41bda85c46373eb29ce13ef0e705263eccd9d",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "292ac4fe8ee61602eab1cc5b4336eed6e4a869f482c3b91fe2fafa2a77813fce"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 LiLQD",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete marketplace backend API that needs only PostgreSQL and an SMTP server, with the payment provider simulated.",
+  "category": "ecommerce",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@127.0.0.1:5432/app?sslmode=disable"
+   },
+   {
+    "name": "PAYMENT_WEBHOOK_SECRET",
+    "value": "test_test_test_test_test_test_test_test"
+   },
+   {
+    "name": "HTTP_ADDR",
+    "value": "0.0.0.0:8080"
+   },
+   {
+    "name": "SMTP_ADDR",
+    "value": "127.0.0.1:1025"
+   },
+   {
+    "name": "SMTP_FROM",
+    "value": "no-reply@vexora.local"
+   },
+   {
+    "name": "SMTP_TLS",
+    "value": "none"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd backend && npx --yes pnpm@12.15.0 install --frozen-lockfile",
+   "cd backend && node_modules/.bin/nest build && node dist/migrate.js"
+  ],
+  "build": "cd backend && node_modules/.bin/nest build",
+  "run": "cd backend && node dist/main.js",
+  "test": "cd backend && node_modules/.bin/vitest run --exclude '**/*.integration.spec.ts'",
+  "example": null,
+  "port": 8080,
+  "open": "/healthz",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"status\":\"ok\"}\n",
+ "attempts": 2,
+ "usage": {
+  "input": 40296,
+  "output": 4181,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1224
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "category": "restaurant",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "luccagrilletti--acerto",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 278,
+   "loc": 19610,
+   "tokens": 361024
+  },
+  "requires": [
+   "maven 3",
+   "java 25"
+  ],
+  "setup": [
+   "mvn -B -ntp dependency:resolve"
+  ],
+  "build": "mvn -B -ntp package -Dmaven.test.skip=true",
+  "run": "java -jar target/acerto-0.0.1-SNAPSHOT.jar",
+  "test": null,
+  "port": 8080,
+  "open": "/login",
+  "env_required": [
+   "ACERTO_DB_URL",
+   "ACERTO_DB_USERNAME",
+   "ACERTO_DB_PASSWORD",
+   "SPRING_DATASOURCE_URL",
+   "SPRING_DATASOURCE_USERNAME",
+   "SPRING_DATASOURCE_PASSWORD",
+   "ACERTO_ADMIN_EMAIL",
+   "ACERTO_ADMIN_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/LuccaGrilletti/acerto",
+  "commit": "5fd08133e36c47fe26c15328807d91a37a64ad0e",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a264fbbbdfeeb3be591348353f0786f7f3e7f309ea58768ad05868f2b5c26c11"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Lucca Grilletti",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Spring Boot web app for meal orders and payments that needs only PostgreSQL, and online payments use a fake provider in development.",
+  "category": "restaurant",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-25",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "ACERTO_DB_URL",
+    "value": "jdbc:postgresql://localhost:5432/app"
+   },
+   {
+    "name": "ACERTO_DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "ACERTO_DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_URL",
+    "value": "jdbc:postgresql://localhost:5432/app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "ACERTO_ADMIN_EMAIL",
+    "value": "admin@example.com"
+   },
+   {
+    "name": "ACERTO_ADMIN_PASSWORD",
+    "value": "Zx7-quilombo-test-91"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "mvn -B -ntp dependency:resolve"
+  ],
+  "build": "mvn -B -ntp package -Dmaven.test.skip=true",
+  "run": "java -jar target/acerto-0.0.1-SNAPSHOT.jar",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login",
+  "title": "Entrar",
+  "elements": 5
+ },
+ "page_text": "Acerto\nEntrar\nE-mail \nSenha \nEntrar",
+ "attempts": 1,
+ "usage": {
+  "input": 24994,
+  "output": 1443,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06442
+ }
+}

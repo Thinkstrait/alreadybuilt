@@ -1,0 +1,74 @@
+schema_version: 1
+id: karthikrshet--localpay
+name: LocalPay
+description: Local emulator of the Razorpay payment API for testing integrations offline.
+category: developer-tool
+keywords: [razorpay, payment gateway, mock, sandbox, webhook testing, upi, checkout, offline]
+stack: [typescript, nodejs, fastify, react]
+app_type: api
+features:
+  - text: Razorpay-style API for orders, payments, capture, refunds and customers
+    evidence: [packages/provider-razorpay/src/provider.ts]
+  - text: Test checkout popup with outcome buttons
+    evidence: [packages/checkout/src/sheet.tsx]
+  - text: Signed webhooks with retries, replay and fault injection
+    evidence: [packages/webhooks/src/dispatcher.ts]
+  - text: Payment links with hosted test pages
+    evidence: [packages/provider-razorpay/src/payment-links/page.ts]
+  - text: Subscriptions, disputes and settlements, with time fast-forward
+    evidence: [packages/core/src/engine/index.ts]
+  - text: Dashboard for records, webhook replay, time and settings
+    evidence: [packages/dashboard/src/App.tsx]
+  - text: YAML payment scenarios with checked results
+    evidence: [packages/scenarios/src/runner.ts]
+  - text: Injected 429, 500 and delay on API calls
+    evidence: [packages/provider-razorpay/src/plugin.ts]
+not_included: [Real money movement, Card entry form in checkout, 'Invoices, QR codes or payouts APIs', 'Subscription pause, resume or add-ons']
+good_for: Testing Razorpay code locally or in CI
+not_for: Taking real payments
+data_model: [Order, Payment, Refund, Customer, PaymentLink, Plan, Subscription, Dispute, Settlement]
+auth: [api-key, other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 206, loc: 13344, tokens: 253725}
+requires: [node 22]
+setup: [npx --yes pnpm@11.10.0 install --frozen-lockfile]
+build: npx --yes pnpm@11.10.0 build
+run: node --experimental-strip-types --no-warnings packages/cli/src/bin.ts
+test: node_modules/.bin/vitest run
+port: 4010
+open: /_localpay/health
+env_required: []
+config_files: []
+structure:
+  - {path: packages/core/src, role: 'Engine, state machines, event log and clock'}
+  - {path: packages/provider-razorpay/src, role: 'Razorpay API, checkout API and webhook format'}
+  - {path: packages/server/src, role: 'Fastify app, configuration and dashboard API'}
+  - {path: packages/webhooks/src, role: 'Webhook delivery, retries and target checks'}
+  - {path: packages/checkout/src, role: The checkout.js popup}
+  - {path: packages/dashboard/src, role: React dashboard}
+  - {path: packages/cli/src, role: The localpay commands}
+  - {path: packages/scenarios, role: Scenario runner and YAML gallery}
+  - {path: examples, role: 'Sample shops in Express, Next.js, FastAPI and Django'}
+customize:
+  - {what: Checkout outcome buttons and magic test values, where: packages/provider-razorpay/src/checkout/scenarios.ts}
+  - {what: Checkout popup styling, where: packages/checkout/src/styles.ts}
+  - {what: Webhook event payloads, where: packages/provider-razorpay/src/webhook-format.ts}
+  - {what: Allowed status changes, where: packages/core/src/machines/index.ts}
+  - {what: Built-in scenarios, where: packages/scenarios/gallery}
+  - {what: Which payment gateway provider is wired in, where: packages/server/src/app.ts}
+known_issues: [Not checked against real Razorpay recordings, Django example has 1 critical vulnerability]
+source: https://github.com/karthikrshet/localpay
+commit: "33387938b2819bcfdfdd9908a25dc7f42b5fb841"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "527adf9d4c760f7367c2aeffed6a89afba8ba40ea1b0efbc8f56496ad30ea9cf"}
+copyright: null
+stars: 4
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

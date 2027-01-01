@@ -1,0 +1,121 @@
+{
+ "category": "polls-voting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "rdunlop--unicycling-rulebook",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 339,
+   "loc": 11731,
+   "tokens": 161385
+  },
+  "requires": [
+   "ruby 3.4.13",
+   "node 24"
+  ],
+  "setup": [
+   "bundle install",
+   "npm ci",
+   "mkdir -p public/tinymce && cp -r node_modules/tinymce/. public/tinymce/",
+   "bin/rails db:schema:load"
+  ],
+  "build": "npm run build && bin/rails dartsass:build",
+  "run": "bin/rails server -b 0.0.0.0 -p 3000",
+  "test": "bundle exec rspec",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "SECRET_KEY_BASE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/rdunlop/unicycling-rulebook",
+  "commit": "bb969b214096ecfd6cbc1696987559c9b43497db",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3f70a575fcc52cdd306e6d0097e556b73113c5ac7f19aa5eba959f9f2d073c2e"
+   }
+  ],
+  "copyright": "Copyright (C) 2013 Robin Dunlop",
+  "stars": 3,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Rails web app for managing rulebook proposals and voting that needs only PostgreSQL and Redis; email and other external services are optional.",
+  "category": "polls-voting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:3.4.13-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "SECRET_KEY_BASE",
+    "value": "testtesttesttesttesttesttesttesttesttesttesttesttesttesttesttest"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle install",
+   "npm ci",
+   "mkdir -p public/tinymce && cp -r node_modules/tinymce/. public/tinymce/",
+   "bin/rails db:schema:load"
+  ],
+  "build": "npm run build && bin/rails dartsass:build",
+  "run": "bin/rails server -b 0.0.0.0 -p 3000",
+  "test": "bundle exec rspec",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/welcome/index_all",
+  "title": "Rulebook",
+  "elements": 1
+ },
+ "page_text": "Choose the Rulebook Application\nCHOOSE A RULEBOOK\n\nInvalid subdomain\n\nWelcome to the Unicycling Rulebook Applications\n\nPlease choose the rulebook that you would like to participate in:\n\ncreate new rulebook application\n#<ActionController::Parameters {\"controller\" => \"welcome\", \"action\" => \"index_all\"} permitted: false>",
+ "attempts": 2,
+ "usage": {
+  "input": 39949,
+  "output": 3531,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.11521
+ }
+}

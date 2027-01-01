@@ -1,0 +1,71 @@
+schema_version: 1
+id: d313373--s-mart
+name: S-Mart
+description: Discord bot for small eBay sellers that drafts listings from photos, manages stock and tracks repairs.
+category: inventory
+keywords: [inventory, stock, reseller, ebay listings, used electronics, repair shop]
+stack: [python, typescript, php, mariadb]
+app_type: bot
+features:
+  - text: Drafts listings from item photos posted in Discord
+    evidence: [discord/gateway/intake-gateway.ts]
+  - text: Publishes to eBay after staff approval
+    evidence: [discord/gateway/listing-draft-approval.ts]
+  - text: Imports eBay orders
+    evidence: [sync/ebay/orders.py]
+  - text: Fetches eBay buyer questions
+    evidence: [sync/ebay/buyer_questions.py]
+  - text: Tracks computer repairs by service tag
+    evidence: [discord/gateway/repairs.ts]
+  - text: HTTP inventory API with photo uploads
+    evidence: [api/v1.php]
+not_included: [Web admin dashboard, Shopify or WooCommerce sync, Amazon listings, Checkout or payments]
+good_for: Small eBay resellers of electronics or parts who work in Discord
+not_for: Shops wanting a web interface or not using Discord
+data_model: [inventory_units, inventory_media, orders, repair_cases]
+auth: [other, api-key]
+external_services: [Discord, Devin AI]
+backing_services: [mariadb]
+ui_languages: [en]
+size: {files: 205, loc: 53210, tokens: 939470}
+requires: [php 8.3, composer, php extensions pdo_mysql, apt mariadb-client python3]
+setup: [mariadb -h 127.0.0.1 -u app -papp app < api/schema.sql]
+build: null
+run: php -S 0.0.0.0:8000 -t api
+test: cd sync && python3 -m unittest discover -s tests
+port: 8000
+open: /ebay/marketplace-deletion/index.php?challenge_code=test
+env_required: [DB_HOST, DB_NAME, DB_USER, DB_PASSWORD, SMART_API_TOKEN, EBAY_MARKETPLACE_DELETION_VERIFICATION_TOKEN, EBAY_MARKETPLACE_DELETION_ENDPOINT]
+config_files: []
+structure:
+  - {path: discord/gateway/discord-gateway.ts, role: 'Discord gateway: commands, buttons and messages'}
+  - {path: discord/gateway/devin-agent.ts, role: AI agent sessions and the agent tool API}
+  - {path: discord/mail-intake, role: Python photo and email intake worker}
+  - {path: sync/ebay, role: eBay and web store sync jobs}
+  - {path: api/v1.php, role: Inventory HTTP API}
+  - {path: api/schema.sql, role: MariaDB schema}
+  - {path: api/integrations/hostinger, role: Hostinger store publisher}
+  - {path: docker-compose.yml, role: Services of the stack}
+  - {path: setup.sh, role: Guided setup that writes .env}
+customize:
+  - {what: 'Business name, domain and keys, set in a .env copy', where: ".env.example"}
+  - {what: 'Privacy, terms and OAuth page text', where: scripts/gen_pages.py}
+  - {what: Discord channels created at setup, where: scripts/discord_bootstrap.py}
+  - {what: AI agent instructions and tool API, where: discord/gateway/devin-agent.ts}
+  - {what: Email intake lot discount factor and delimiter, where: discord/mail-intake/lot_rules.py}
+  - {what: Which sync steps run, where: sync/bin/inventory-sync.sh}
+  - {what: Database tables, where: api/schema.sql}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', The pillow dependency has 4 critical advisories, Needs a public HTTPS URL for Discord and eBay]
+source: https://github.com/D313373/s-mart
+commit: "263a93d88bbb30e51fe3e46c650b8f8d759c857a"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "48aea38e1f89b5b1bdbccb6d4edceff7f1852e0782d76e370b69072cc2308ed9"}
+copyright: Copyright (c) 2026 S-Mart contributors
+stars: 0
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 6, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

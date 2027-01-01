@@ -1,0 +1,91 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "karthikrshet--localpay",
+  "backing_services": [],
+  "size": {
+   "files": 206,
+   "loc": 13344,
+   "tokens": 253725
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx --yes pnpm@11.10.0 install --frozen-lockfile"
+  ],
+  "build": "npx --yes pnpm@11.10.0 build",
+  "run": "node --experimental-strip-types --no-warnings packages/cli/src/bin.ts",
+  "test": "node_modules/.bin/vitest run",
+  "port": 4010,
+  "open": "/_localpay/health",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/karthikrshet/localpay",
+  "commit": "33387938b2819bcfdfdd9908a25dc7f42b5fb841",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "527adf9d4c760f7367c2aeffed6a89afba8ba40ea1b0efbc8f56496ad30ea9cf"
+   }
+  ],
+  "copyright": null,
+  "stars": 4,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "README.md is under CC-BY-4.0",
+  "Packages with a critical vulnerability: PyPI/django GHSA-c7wh-8726-4mmj"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "LocalPay is a complete local server that emulates the Razorpay API with a dashboard, and it runs offline without an account or keys.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@11.10.0 install --frozen-lockfile"
+  ],
+  "build": "npx --yes pnpm@11.10.0 build",
+  "run": "node --experimental-strip-types --no-warnings packages/cli/src/bin.ts",
+  "test": "node_modules/.bin/vitest run",
+  "example": null,
+  "port": 4010,
+  "open": "/_localpay/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4010",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\"ok\":true,\"name\":\"LocalPay\",\"time\":1798818411}",
+ "attempts": 2,
+ "usage": {
+  "input": 59451,
+  "output": 3926,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15816
+ }
+}

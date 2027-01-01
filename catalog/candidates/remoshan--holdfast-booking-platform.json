@@ -1,0 +1,136 @@
+{
+ "category": "scheduling",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "remoshan--holdfast-booking-platform",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 201,
+   "loc": 19091,
+   "tokens": 331810
+  },
+  "requires": [
+   "python 3.14",
+   "apt postgresql-client"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --locked --all-packages",
+   "psql postgresql://app:app@localhost:5432/app -v ON_ERROR_STOP=1 -f uuidv7.sql",
+   "cd services/bookings && ../../.venv/bin/alembic upgrade head"
+  ],
+  "build": null,
+  "run": ".venv/bin/python -m holdfast.bookings.server",
+  "test": null,
+  "port": 8000,
+  "open": "/health",
+  "env_required": [
+   "DATABASE_URL",
+   "JWT_SECRET",
+   "REDIS_URL",
+   "PUBLIC_URL"
+  ],
+  "config_files": [
+   {
+    "path": "uuidv7.sql",
+    "purpose": "Defines uuidv7() for PostgreSQL servers older than version 18, which the migrations rely on."
+   }
+  ],
+  "source": "https://github.com/remoshan/holdfast-booking-platform",
+  "commit": "3584135d7927a6341717e7ab134a4fa2cef52e44",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6e3428f5b72db4ae2bdf15f6a08c528fcec48eed7efe48255b4b0ba7e595d8b0"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Francis Remoshan",
+  "stars": 0,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete booking platform API that starts with PostgreSQL and Redis, using a small SQL function to supply uuidv7() on PostgreSQL versions older than 18.",
+  "category": "scheduling",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.14-bookworm",
+  "packages": [
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql+asyncpg://app:app@localhost:5432/app"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-secret-for-local-runs-only-0123456789abcdef"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://localhost:6379/0"
+   },
+   {
+    "name": "PUBLIC_URL",
+    "value": "http://127.0.0.1:8000"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "uuidv7.sql",
+    "content": "-- PostgreSQL 18 has uuidv7() built in. This provides it on older servers.\nCREATE OR REPLACE FUNCTION public.uuidv7() RETURNS uuid\nLANGUAGE sql VOLATILE AS $$\n  SELECT encode(\n    set_bit(\n      set_bit(\n        overlay(\n          uuid_send(gen_random_uuid())\n          placing substring(int8send(floor(extract(epoch FROM clock_timestamp()) * 1000)::bigint) FROM 3)\n          FROM 1 FOR 6\n        ),\n        52, 1\n      ),\n      53, 1\n    ),\n    'hex'\n  )::uuid\n$$;\n",
+    "purpose": "Defines uuidv7() for PostgreSQL servers older than version 18, which the migrations rely on."
+   }
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --locked --all-packages",
+   "psql postgresql://app:app@localhost:5432/app -v ON_ERROR_STOP=1 -f uuidv7.sql",
+   "cd services/bookings && ../../.venv/bin/alembic upgrade head"
+  ],
+  "build": null,
+  "run": ".venv/bin/python -m holdfast.bookings.server",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"status\":\"ok\"}",
+ "attempts": 2,
+ "usage": {
+  "input": 58777,
+  "output": 3117,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14873
+ }
+}

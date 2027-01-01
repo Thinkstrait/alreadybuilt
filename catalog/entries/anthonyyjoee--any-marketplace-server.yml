@@ -1,0 +1,74 @@
+schema_version: 1
+id: anthonyyjoee--any-marketplace-server
+name: Any Marketplace
+description: Backend API for a one-seller online store in Indonesia, without a UI.
+category: ecommerce
+keywords: [online shop, toko online, checkout, indonesia, webstore]
+stack: [typescript, express, postgresql, prisma]
+app_type: api
+features:
+  - text: Products with options, variants and shared stock
+    evidence: [src/modules/products/products.routes.ts]
+  - text: Guest and account carts, checkout that reserves stock
+    evidence: [src/modules/checkout/checkout.service.ts]
+  - text: Xendit payments behind a provider interface
+    evidence: [src/providers/payment/payment.ts]
+  - text: Expiring download links and license keys
+    evidence: [src/modules/downloads/downloads.routes.ts]
+  - text: Admin order shipping, cancellation and refunds
+    evidence: [src/modules/orders/orders.admin.routes.ts]
+  - text: RajaOngkir shipping quotes
+    evidence: [src/modules/shipping/shipping.service.ts]
+  - text: PDF invoices and Indonesian/English order emails
+    evidence: [src/modules/invoices/invoices.pdf.ts, src/modules/emails/emails.orders.ts]
+  - text: Editable landing-page content
+    evidence: [src/modules/content/content.routes.ts]
+not_included: [Storefront and admin UI, Coupons, Product reviews, Wishlist, Non-IDR currencies]
+good_for: Indonesian shops with their own frontend
+not_for: Multi-seller or non-Indonesian stores
+data_model: [Profile, Product, ProductVariant, Cart, Order, Payment]
+auth: [email-password]
+external_services: [Supabase (auth), R2 (if deployed), Xendit (real payments), RajaOngkir (real rates), Resend (real emails)]
+backing_services: [postgresql]
+ui_languages: [id, en]
+size: {files: 438, loc: 31536, tokens: 473632}
+requires: [node 24]
+setup: [cp .env.example .env, npm ci, npx prisma migrate deploy]
+build: null
+run: npm run dev
+test: npm test
+port: 4000
+open: /health
+env_required: [DATABASE_URL, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, STORAGE_ACCESS_KEY_ID, STORAGE_SECRET_ACCESS_KEY, ENCRYPTION_KEY]
+config_files: []
+structure:
+  - {path: src/api-router.ts, role: Mounts the versioned endpoints}
+  - {path: src/modules, role: 'Feature modules: routes, services, repositories'}
+  - {path: src/providers, role: 'Payment, shipping and email integrations'}
+  - {path: src/jobs, role: Background jobs}
+  - {path: src/lib, role: 'Auth, errors, uploads and helpers'}
+  - {path: prisma/migrations, role: Database migrations}
+  - {path: prisma/seed, role: Demo data and accounts}
+customize:
+  - {what: Default store name and contacts, where: src/config/brand.ts}
+  - {what: 'Provider choice and keys (set in a copy, .env)', where: ".env.example"}
+  - {what: Order email wording, where: src/modules/emails/emails.orders.ts}
+  - {what: Email layout, where: src/modules/emails/emails.layout.ts}
+  - {what: Invoice contents, where: src/modules/invoices/invoices.content.ts}
+  - {what: Stock hold time and auto-completion days, where: src/modules/orders/orders.constants.ts}
+  - {what: Database models, where: prisma/schema.prisma}
+  - {what: Sign-up and password reset emails, where: supabase/templates}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Local setup docs use Supabase for sign-in and files; startup doesn't need it]
+source: https://github.com/anthonyyjoee/any-marketplace-server
+commit: "12885756e4e4ed34c4b16b05c32f68a0a36f729b"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "67f0bc15b584b05903e8c0e9afd2f051e0aef4218e213082df17dcf3b6030b73"}
+copyright: Copyright (c) 2026 anthonyyjoee
+stars: 0
+last_upstream_commit: "2026-12-18"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

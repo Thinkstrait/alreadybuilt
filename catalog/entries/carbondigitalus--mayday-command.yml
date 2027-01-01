@@ -1,0 +1,74 @@
+schema_version: 1
+id: carbondigitalus--mayday-command
+name: Mayday Command
+description: Help desk where customer organizations open tickets and support staff handle them.
+category: helpdesk
+keywords: [help desk, ticketing, customer support, service desk, support inbox]
+stack: [typescript, nestjs, nextjs, postgresql, redis]
+app_type: web
+features:
+  - text: Tickets with replies, attachments and internal notes
+    evidence: [apps/api/src/ticket/ticket.service.ts]
+  - text: Status, priority, tags and agent assignment
+    evidence: [apps/api/src/ticket/ticket-changes.ts]
+  - text: Filtered ticket list
+    evidence: [apps/portal/src/components/organisms/ticket.list.tsx]
+  - text: Timed auto-close and locking
+    evidence: [apps/api/src/utils/constants/ticket-timers.ts]
+  - text: Client organizations and invitations
+    evidence: [apps/api/src/invitation/invitation.service.ts]
+  - text: Ticket email notices
+    evidence: [apps/api/src/ticket/ticket-notification.service.ts]
+  - text: Sign-up, password reset, emailed 2FA
+    evidence: [apps/api/src/account/account.service.ts, apps/api/src/mfa/mfa.service.ts]
+not_included: [Email-to-ticket, Ticket form without account, SLA policies, Knowledge base, Live chat]
+good_for: Teams self-hosting a ticket portal for client organizations; needs Redis and S3 storage
+not_for: Teams needing email-to-ticket
+data_model: [Account, Organization, Membership, Team, Ticket, TicketMessage, TicketEvent, TicketTag, Invitation]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql, redis, smtp]
+ui_languages: [en]
+size: {files: 761, loc: 62878, tokens: 1122746}
+requires: [node 24]
+setup: [npm ci]
+build: npx turbo run build --filter="./packages/*"
+run: npm run start:dev
+test: npm run test:unit
+port: 3000
+open: /login
+env_required: []
+config_files:
+  - {path: apps/api/.env, purpose: 'API settings for the local database, Redis, mail server and test secrets'}
+  - {path: apps/portal/.env, purpose: Tells the portal where the API and storage are}
+structure:
+  - {path: apps/api/src, role: 'NestJS API: tickets, accounts, permissions'}
+  - {path: apps/api/src/database, role: Database entities}
+  - {path: apps/portal/src/pages, role: Portal pages for customers and staff}
+  - {path: apps/portal/src/components, role: Portal UI components}
+  - {path: packages/utils/src, role: 'Shared enums, DTOs and validation schemas'}
+  - {path: apps/web/src, role: Public website for the product}
+  - {path: apps/docs, role: Documentation site}
+  - {path: docker-compose.yaml, role: 'Local PostgreSQL, Redis and S3-compatible storage'}
+customize:
+  - {what: 'Name, colors, logos; new fonts also need portal _app.tsx', where: packages/branding-config}
+  - {what: Auto-close and lock delays, where: apps/api/src/utils/constants/ticket-timers.ts}
+  - {what: Email wording and layout, where: apps/api/views/emails}
+  - {what: Ticket types, where: packages/utils/src/enums/TicketType.enum.ts}
+  - {what: Attachment limits, where: packages/utils/src/constants/attachment.constants.ts}
+  - {what: 'API settings, set in a .env copy of this file', where: apps/api/.env.example}
+  - {what: Database connection and schema sync, where: apps/api/src/app.module.ts}
+known_issues: ['The commands were tested with postgresql and redis and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', 'Schema auto-sync is always on, also in production', 'Proxy trust is fixed at 2; with fewer proxies, IP rate limits can be spoofed']
+source: https://github.com/carbondigitalus/mayday-command
+commit: "9bdd2c11a8acd16362f7c2df20e4a71956542bdf"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: license.md, sha256: "5f818a30509b6bd72c55992a90945787e893c3d3810d90679e85577a6ba7ae0b"}
+copyright: Copyright (c) 2026 Carbon Digital
+stars: 1
+last_upstream_commit: "2026-12-27"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

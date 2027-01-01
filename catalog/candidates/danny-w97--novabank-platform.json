@@ -1,0 +1,208 @@
+{
+ "category": "accounting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "danny-w97--novabank-platform",
+  "backing_services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "size": {
+   "files": 549,
+   "loc": 51348,
+   "tokens": 1091795
+  },
+  "requires": [
+   "maven 3",
+   "java 25"
+  ],
+  "setup": [
+   "mvn -B -ntp dependency:go-offline"
+  ],
+  "build": "mvn -B -ntp -DskipTests package",
+  "run": "java -jar target/Bank-demo-0.0.1-SNAPSHOT.jar",
+  "test": null,
+  "port": 8080,
+  "open": "/login",
+  "env_required": [
+   "POSTGRES_HOST",
+   "POSTGRES_PORT",
+   "POSTGRES_DB",
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "REDIS_HOST",
+   "REDIS_PORT",
+   "MAIL_HOST",
+   "MAIL_PORT",
+   "EMAIL_MODE",
+   "EMAIL_FROM",
+   "APP_PUBLIC_BASE_URL",
+   "BANK_API_URL",
+   "SHOP_PAYMENT_CALLBACK_URL",
+   "BANK_API_KEY",
+   "BANK_API_KEY_MERCHANTS",
+   "BANK_PAYMENT_MERCHANTS",
+   "TOTP_ENCRYPTION_KEY",
+   "SESSION_COOKIE_SECURE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/Danny-W97/novabank-platform",
+  "commit": "ec25ec224d0d08c4496e234e3e48a15548be0858",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "632f54efb3c7c8446aff79aae4e17c5e2e5f1aba30107d42a82476a8841a3a28"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Danny-W97",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-21",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 3,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.jsdelivr.net",
+  "The tests did not pass in the check without internet",
+  "Packages with a critical vulnerability: Maven/org.apache.httpcomponents.client5:httpclient5 GHSA-72q8-9rgw-5g6j, Maven/org.apache.tomcat.embed:tomcat-embed-core GHSA-hjgg-fgrg-v37h, Maven/org.springframework.boot:spring-boot-security GHSA-qrf8-rpgm-gx6r"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "NovaBank is a complete Spring Boot online banking web app that needs only PostgreSQL, Redis and SMTP, all available locally.",
+  "category": "accounting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-25",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "POSTGRES_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "POSTGRES_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "POSTGRES_DB",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "REDIS_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "REDIS_PORT",
+    "value": "6379"
+   },
+   {
+    "name": "MAIL_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "MAIL_PORT",
+    "value": "1025"
+   },
+   {
+    "name": "EMAIL_MODE",
+    "value": "smtp"
+   },
+   {
+    "name": "EMAIL_FROM",
+    "value": "no-reply@novabank.local"
+   },
+   {
+    "name": "APP_PUBLIC_BASE_URL",
+    "value": "http://localhost:8080"
+   },
+   {
+    "name": "BANK_API_URL",
+    "value": "http://localhost:8080"
+   },
+   {
+    "name": "SHOP_PAYMENT_CALLBACK_URL",
+    "value": "http://localhost:8081/payment/callback"
+   },
+   {
+    "name": "BANK_API_KEY",
+    "value": "test-bank-key"
+   },
+   {
+    "name": "BANK_API_KEY_MERCHANTS",
+    "value": "legacy=novatech-shop-demo"
+   },
+   {
+    "name": "BANK_PAYMENT_MERCHANTS",
+    "value": "novatech-shop-demo=10000000000000000000000001"
+   },
+   {
+    "name": "TOTP_ENCRYPTION_KEY",
+    "value": "MDEyMzQ1Njc4OUFCQ0RFRjAxMjM0NTY3ODlBQkNERUY="
+   },
+   {
+    "name": "SESSION_COOKIE_SECURE",
+    "value": "false"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "mvn -B -ntp dependency:go-offline"
+  ],
+  "build": "mvn -B -ntp -DskipTests package",
+  "run": "java -jar target/Bank-demo-0.0.1-SNAPSHOT.jar",
+  "test": "mvn -B -ntp -Punit-tests test",
+  "example": null,
+  "port": 8080,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdn.jsdelivr.net"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/login",
+  "title": "Logowanie | NovaBank",
+  "elements": 13
+ },
+ "page_text": "NovaBank\nNovaBank\n\nTwoje finanse, pod kontrolą.\n\nPomiń animację\nNovaBank\nDEMO\nBankowość w bezpiecznym środowisku\nTwoje finanse,\npod kontrolą.\n\nĆwicz zarządzanie kontem, przelewami i historią transakcji bez używania prawdziwych pieniędzy.\n\nHasła chronione BCrypt\nSesja w Redisie\n26-cyfrowy rachunek\nAplikacja demonstracyjna\n\nNovaBank jest projektem edukacyjnym, a prezentowane środki nie mają wartości finansowej.\n\nZaloguj się\n\nWitaj ponownie w NovaBank\n\nAdres e-mail\nHasło\nZaloguj się\n\nNie pamiętasz hasła?\n\nlub\nUtwórz konto demonstracyjne\n\nLogując się, akceptujesz regulamin aplikacji edukacyjnej. O aplikacji",
+ "attempts": 1,
+ "usage": {
+  "input": 30869,
+  "output": 1926,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.081
+ }
+}

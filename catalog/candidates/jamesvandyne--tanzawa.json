@@ -1,0 +1,123 @@
+{
+ "category": "blog-cms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "jamesvandyne--tanzawa",
+  "backing_services": [],
+  "size": {
+   "files": 501,
+   "loc": 24220,
+   "tokens": 378000
+  },
+  "requires": [
+   "python 3.15",
+   "apt binutils gdal-bin libcairo2",
+   "apt libproj-dev",
+   "apt libsqlite3-mod-spatialite",
+   "apt libxml2-dev libxslt1-dev",
+   "apt spatialite-bin"
+  ],
+  "setup": [
+   "cp .env.sample .env",
+   "pip install -r requirements_dev.txt",
+   "python apps/manage.py migrate --noinput"
+  ],
+  "build": null,
+  "run": "python apps/manage.py runserver 0.0.0.0:8000",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "SECRET_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/jamesvandyne/tanzawa",
+  "commit": "ea718fb3ce8a89ffbf015c26352e658575f9ca8e",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE.txt",
+    "sha256": "138cc933688e921832c6698a348047141fd80ba2f59fc06de557560a9228cceb"
+   }
+  ],
+  "copyright": "Copyright 2021 James Van Dyne",
+  "stars": 33,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Tanzawa is a complete IndieWeb blogging system in Django that runs locally on SQLite with SpatiaLite and needs no external accounts.",
+  "category": "blog-cms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.15-bookworm",
+  "packages": [
+   "spatialite-bin",
+   "libsqlite3-mod-spatialite",
+   "binutils",
+   "libproj-dev",
+   "gdal-bin",
+   "libxml2-dev",
+   "libxslt1-dev",
+   "libcairo2"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-for-local-development-only"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.sample .env",
+   "pip install -r requirements_dev.txt",
+   "python apps/manage.py migrate --noinput"
+  ],
+  "build": null,
+  "run": "python apps/manage.py runserver 0.0.0.0:8000",
+  "test": "PYTHONPATH=apps:. python -m pytest tests --ds=tests.settings",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/",
+  "title": "Tanzawa",
+  "elements": 36
+ },
+ "page_text": "🏔 Tanzawa\n✈️Trips 🗺️Maps ✏️️Blog 🔗️️Links\n💬 Status\n✏️ Articles\n🌏 Last seen...\n📸 Photos\nHide »\nToggle Theme\nHistory\n/\nVersions\nDjango 6.1.2\nTime\nCPU: 38.79ms (38.81ms)\nSettings\nHeaders\nRequest\nHomeView\nSQL\n16 queries in 5.59ms\nStatic files\n7 files used\nTemplates\npublic/home.html\nAlerts\nCache\n0 calls in 0.00ms\nSignals\n43 receivers of 15 signals\nCommunity\nIntercept redirects\nProfiling",
+ "attempts": 2,
+ "usage": {
+  "input": 30596,
+  "output": 2908,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09028
+ }
+}

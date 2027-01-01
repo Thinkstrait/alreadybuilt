@@ -1,0 +1,112 @@
+{
+ "category": "helpdesk",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "grilloandrea--it-helpdesk",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 269,
+   "loc": 24440,
+   "tokens": 385594
+  },
+  "requires": [
+   "dotnet sdk 10.0"
+  ],
+  "setup": [
+   "dotnet restore ITHelpdesk.sln"
+  ],
+  "build": "dotnet build ITHelpdesk.sln --no-restore",
+  "run": "dotnet run --project src/Helpdesk.Api --launch-profile http --no-build & dotnet run --project src/Helpdesk.Web --launch-profile http --no-build",
+  "test": "dotnet test ITHelpdesk.sln --no-build",
+  "port": 5254,
+  "open": "/",
+  "env_required": [
+   "ConnectionStrings__DefaultConnection",
+   "Jwt__Key"
+  ],
+  "config_files": [],
+  "source": "https://github.com/grilloandrea/IT-Helpdesk",
+  "commit": "6ed031a1eeaf573ba425193e7ccecc38641bbdcb",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "763a287e4a9ded242d7c31374b7835a0e8e8a01a2ac4bb18198733a5209238f3"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Andrea Grillo",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete helpdesk and asset ticketing app (ASP.NET Core API and Blazor frontend) that needs only PostgreSQL, with email going to the console by default.",
+  "category": "helpdesk",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "ConnectionStrings__DefaultConnection",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "Jwt__Key",
+    "value": "test-test-test-test-test-test-test-test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore ITHelpdesk.sln"
+  ],
+  "build": "dotnet build ITHelpdesk.sln --no-restore",
+  "run": "dotnet run --project src/Helpdesk.Api --launch-profile http --no-build & dotnet run --project src/Helpdesk.Web --launch-profile http --no-build",
+  "test": "dotnet test ITHelpdesk.sln --no-build",
+  "example": null,
+  "port": 5254,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5254",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5254/",
+  "title": "IT Helpdesk",
+  "elements": 8
+ },
+ "page_text": "HD\nIT Helpdesk\nAccedi\nACCESSO\nHome\nAccedi\nPORTFOLIO · .NET 10\nIT Helpdesk & Asset Ticketing\n\nGestisci ticket, inventario hardware, assegnazioni, KPI e audit trail. Il client mostra le azioni in base al ruolo, ma ogni richiesta viene autorizzata dal server.\n\nAccedi\nRegistrati\n\nRegistrati per creare un account UtenteBase. In locale sono disponibili anche gli account demo documentati nel README.\n\nAPI configurata tramite appsettings\nFrontend Blazor WebAssembly\n\nIl client mostra i collegamenti in base al ruolo, ma ogni chiamata viene autorizzata nuovamente dal server.\n\nTK\nTicket\n\nElenco con filtri, dettaglio, commenti, assegnazione, cambio stato e allegati.\n\nApri i ticket\nAS\nAsset\n\nInventario con filtri, dettaglio, creazione riservata agli Admin, assegnazioni e cambio stato.\n\nApri l'inventario\nAU\nDashboard e audit\n\nKPI aggregati per Admin e Tecnici; audit trail paginato e filtrabile solo per gli Admin.\n\nProgetto portfolio · .NET 10 · Blazor WebAssembly\nLe API restano l'autorità finale su ru",
+ "attempts": 1,
+ "usage": {
+  "input": 25030,
+  "output": 1531,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06537
+ }
+}

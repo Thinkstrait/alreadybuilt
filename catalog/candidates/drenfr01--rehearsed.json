@@ -1,0 +1,164 @@
+{
+ "category": "learning-lms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "drenfr01--rehearsed",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 435,
+   "loc": 58113,
+   "tokens": 906933
+  },
+  "requires": [
+   "python 3.13",
+   "node 24"
+  ],
+  "setup": [
+   "pip install uv",
+   "cd backend && python -m uv sync --frozen --group test",
+   "cd backend && .venv/bin/alembic upgrade head",
+   "cd backend && .venv/bin/python -m app.seed_data.cli",
+   "cd frontend && npm ci",
+   "cd frontend && npm run api:generate"
+  ],
+  "build": null,
+  "run": "(cd backend && .venv/bin/uvicorn app.main:app --port 8000) & cd frontend && npm start",
+  "test": null,
+  "port": 4200,
+  "open": "/",
+  "env_required": [
+   "APP_ENV",
+   "DATABASE_URL",
+   "JWT_SECRET_KEY",
+   "ALLOWED_ORIGINS",
+   "NG_CLI_ANALYTICS"
+  ],
+  "config_files": [
+   {
+    "path": "frontend/src/environments/environment.ts",
+    "purpose": "Frontend settings pointing to the local backend"
+   },
+   {
+    "path": "frontend/src/environments/environment.development.ts",
+    "purpose": "Development settings used by ng serve"
+   }
+  ],
+  "source": "https://github.com/drenfr01/rehearsed",
+  "commit": "2dea16d8e4e9f6e0153508b0a7cf5eb10613fe6f",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "ea992c67c8b3d156197e94aaf57c29190572e32df963fb325204e7711a7918ec"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Duncan Renfrow-Symon",
+  "stars": 2,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "README.md is under CC-BY-4.0",
+  "The page loads files from fonts.googleapis.com",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete teacher simulation web app (Angular and FastAPI with PostgreSQL) that starts without Google credentials, which only the AI features should need.",
+  "category": "learning-lms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.13-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "APP_ENV",
+    "value": "development"
+   },
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app"
+   },
+   {
+    "name": "JWT_SECRET_KEY",
+    "value": "test-jwt-secret-key-for-local-use-only-32-bytes"
+   },
+   {
+    "name": "ALLOWED_ORIGINS",
+    "value": "http://localhost:4200,http://127.0.0.1:4200"
+   },
+   {
+    "name": "NG_CLI_ANALYTICS",
+    "value": "false"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "frontend/src/environments/environment.ts",
+    "content": "export const environment = {\n  baseUrl: 'http://localhost:8000',\n  firebaseConfig: {\n    apiKey: 'test',\n    authDomain: 'test.firebaseapp.com',\n    projectId: 'test',\n    storageBucket: 'test.firebasestorage.app',\n    messagingSenderId: '000000000000',\n    appId: 'test',\n    measurementId: 'test',\n  },\n};\n",
+    "purpose": "Frontend settings pointing to the local backend"
+   },
+   {
+    "path": "frontend/src/environments/environment.development.ts",
+    "content": "export const environment = {\n  baseUrl: 'http://localhost:8000',\n  firebaseConfig: {\n    apiKey: 'test',\n    authDomain: 'test.firebaseapp.com',\n    projectId: 'test',\n    storageBucket: 'test.firebasestorage.app',\n    messagingSenderId: '000000000000',\n    appId: 'test',\n    measurementId: 'test',\n  },\n};\n",
+    "purpose": "Development settings used by ng serve"
+   }
+  ],
+  "setup": [
+   "pip install uv",
+   "cd backend && python -m uv sync --frozen --group test",
+   "cd backend && .venv/bin/alembic upgrade head",
+   "cd backend && .venv/bin/python -m app.seed_data.cli",
+   "cd frontend && npm ci",
+   "cd frontend && npm run api:generate"
+  ],
+  "build": null,
+  "run": "(cd backend && .venv/bin/uvicorn app.main:app --port 8000) & cd frontend && npm start",
+  "test": "cd backend && APP_ENV=test .venv/bin/pytest -q",
+  "example": null,
+  "port": 4200,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://[::1]:4200",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://[::1]:4200/",
+  "title": "Frontend",
+  "elements": 8
+ },
+ "page_text": "Rehearse Today. Inspire Tomorrow.\n\nEmail\nPassword\nSign In\n\nDon't have an account? Create one\n\ncopyright\nRehearsed Copyright 2027\ninfo\nAbout\nemail\nContact",
+ "attempts": 1,
+ "usage": {
+  "input": 28343,
+  "output": 2501,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0817
+ }
+}

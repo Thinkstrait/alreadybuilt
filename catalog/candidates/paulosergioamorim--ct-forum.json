@@ -1,0 +1,135 @@
+{
+ "category": "forum",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "paulosergioamorim--ct-forum",
+  "backing_services": [
+   "postgresql",
+   "smtp"
+  ],
+  "size": {
+   "files": 642,
+   "loc": 58730,
+   "tokens": 973093
+  },
+  "requires": [
+   "java 26",
+   "apt postgresql-client"
+  ],
+  "setup": [
+   "PGPASSWORD=app psql -h localhost -U app -d app -v ON_ERROR_STOP=1 -f uuidv7.sql"
+  ],
+  "build": "cd packages/api && ./gradlew --no-daemon bootJar",
+  "run": "java -jar packages/api/build/libs/forum-api-0.0.1-SNAPSHOT.jar",
+  "test": null,
+  "port": 8080,
+  "open": "/health",
+  "env_required": [
+   "DB_URL",
+   "DB_USERNAME",
+   "DB_PASSWORD",
+   "SPRING_FLYWAY_BASELINE_ON_MIGRATE",
+   "SPRING_FLYWAY_BASELINE_VERSION"
+  ],
+  "config_files": [
+   {
+    "path": "uuidv7.sql",
+    "purpose": "Adds uuidv7(), used by the migrations, on PostgreSQL older than 18."
+   }
+  ],
+  "source": "https://github.com/paulosergioamorim/ct-forum",
+  "commit": "66000e8b5b7e8fd0dd0da5c1ffee5456ad5b2e5e",
+  "main_language": "kotlin",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9f2548c3137f1a274779860ada44ec5b8704436ca35ce216ef78679557e245fe"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Paulo Sérgio",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-26",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete university forum whose API answers /health with only a database; login and attachments need Keycloak and S3.",
+  "category": "forum",
+  "app_type": "web",
+  "verify": "api",
+  "image": "eclipse-temurin:26-jdk",
+  "packages": [
+   "postgresql-client"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "smtp"
+  ],
+  "env": [
+   {
+    "name": "DB_URL",
+    "value": "jdbc:postgresql://localhost:5432/app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "SPRING_FLYWAY_BASELINE_ON_MIGRATE",
+    "value": "true"
+   },
+   {
+    "name": "SPRING_FLYWAY_BASELINE_VERSION",
+    "value": "0"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "uuidv7.sql",
+    "content": "-- PostgreSQL 18 has uuidv7() built in. This adds an equivalent function on older servers.\nDO $do$\nBEGIN\n  IF current_setting('server_version_num')::int < 180000 THEN\n    CREATE OR REPLACE FUNCTION public.uuidv7() RETURNS uuid LANGUAGE sql VOLATILE AS $fn$\n      SELECT encode(\n        set_bit(set_bit(\n          overlay(uuid_send(gen_random_uuid())\n            placing substring(int8send((extract(epoch FROM clock_timestamp()) * 1000)::bigint) FROM 3)\n            FROM 1 FOR 6),\n          52, 1), 53, 1),\n        'hex')::uuid\n    $fn$;\n  END IF;\nEND\n$do$;\n",
+    "purpose": "Adds uuidv7(), used by the migrations, on PostgreSQL older than 18."
+   }
+  ],
+  "setup": [
+   "PGPASSWORD=app psql -h localhost -U app -d app -v ON_ERROR_STOP=1 -f uuidv7.sql"
+  ],
+  "build": "cd packages/api && ./gradlew --no-daemon bootJar",
+  "run": "java -jar packages/api/build/libs/forum-api-0.0.1-SNAPSHOT.jar",
+  "test": null,
+  "example": null,
+  "port": 8080,
+  "open": "/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"status\":\"UP\"}",
+ "attempts": 3,
+ "usage": {
+  "input": 109292,
+  "output": 7826,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.29684
+ }
+}

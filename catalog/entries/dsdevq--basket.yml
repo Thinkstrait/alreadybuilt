@@ -1,0 +1,72 @@
+schema_version: 1
+id: dsdevq--basket
+name: basket
+description: Shared grocery list for a household in Ireland, with Lidl and Aldi prices and loyalty cards.
+category: recipes
+keywords: [grocery, shopping list, supermarket, price comparison, household, loyalty cards]
+stack: [c#, angular, postgresql, aspnet-core]
+app_type: web
+features:
+  - text: Shared list with ticks, quantities, notes and unavailable marks
+    evidence: [backend/src/Basket.Api/Lists/ListEndpoints.cs]
+  - text: Nightly Lidl and Aldi price reading
+    evidence: [backend/src/Basket.Api/Prices/PricePullJob.cs]
+  - text: Best shop per list line and totals by shop
+    evidence: [backend/src/Basket.Api/Plan/PlanEndpoints.cs]
+  - text: Loyalty cards shown as barcodes
+    evidence: [backend/src/Basket.Api/Cards/CardEndpoints.cs]
+  - text: Receipt photo read by Claude, checked, then saved
+    evidence: [backend/src/Basket.Api/Receipts/ReceiptEndpoints.cs]
+  - text: Lidl Plus receipt import
+    evidence: [backend/src/Basket.Api/LidlPlus/LidlReceiptImport.cs]
+not_included: [Online ordering or payments, Password login or self sign-up, Multiple separate households or lists]
+good_for: A household in Ireland shopping at Lidl and Aldi that has an OpenID Connect server
+not_for: Online grocery sales or a public service for many households
+data_model: [ListItem, Trip, Product, StoreListing, PriceObservation, LoyaltyCard]
+auth: [sso]
+external_services: [Anthropic API (optional), Lidl Plus account (optional)]
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 486, loc: 58795, tokens: 1041217}
+requires: [dotnet sdk 10.0]
+setup: [dotnet restore backend/Basket.sln]
+build: dotnet build backend/Basket.sln --no-restore
+run: dotnet run --project backend/src/Basket.Api --no-build
+test: null
+port: 3310
+open: /api/health
+env_required: [ConnectionStrings__Default, Auth__Origins__0, ASPNETCORE_URLS, DataProtection__KeyDirectory]
+config_files: []
+structure:
+  - {path: backend/src/Basket.Api/Program.cs, role: 'Startup, routes, jobs and command-line tools'}
+  - {path: backend/src/Basket.Api/Lists, role: 'Shopping list, trips and habits'}
+  - {path: backend/src/Basket.Api/Prices, role: 'Price reading, catalog, products and promotions'}
+  - {path: backend/src/Basket.Api/Plan, role: Best shop and by-shop totals}
+  - {path: backend/src/Basket.Api/LidlPlus, role: 'Lidl Plus connection, receipts and coupons'}
+  - {path: backend/src/Basket.Api/Auth, role: OpenID Connect sign-in and roles}
+  - {path: backend/src/Basket.Api/Data, role: 'Entities, database context and migrations'}
+  - {path: frontend/src/app, role: Angular interface}
+  - {path: backend/tests/Basket.Tests, role: Backend tests}
+  - {path: docker, role: 'Dockerfile, compose files and deploy script'}
+customize:
+  - {what: Shops and region rules, where: backend/src/Basket.Api/Regions/Ireland.cs}
+  - {what: Shop price sources, where: backend/src/Basket.Api/Prices/Sources}
+  - {what: Words understood in typed list lines, where: backend/src/Basket.Api/Language/Packs}
+  - {what: Pages and navigation, where: frontend/src/app/app.routes.ts}
+  - {what: 'Sign-in and secret values, set in a copy of this file', where: docker/.env.example}
+  - {what: Database schema, where: backend/src/Basket.Api/Data/AppDbContext.cs}
+  - {what: Public address meta tag in the page shell, where: frontend/src/index.html}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Sign-in needs an OpenID Connect provider and Auth__Oidc__* values, Frontend needs a GitHub Packages token for @lifekit-hq packages]
+source: https://github.com/dsdevq/basket
+commit: "79ea94c929fdd3a28b3b95215abcd389a941c4e5"
+main_language: c#
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "0f659c4dbc2a0f068221a2e8088dfb4c6246f4f5dbe5d4424f808ab9761844b5"}
+copyright: Copyright (c) 2026 dsdevq
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

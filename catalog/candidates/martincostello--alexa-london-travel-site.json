@@ -1,0 +1,140 @@
+{
+ "category": "travel-planning",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "martincostello--alexa-london-travel-site",
+  "backing_services": [],
+  "size": {
+   "files": 249,
+   "loc": 15863,
+   "tokens": 254155
+  },
+  "requires": [
+   "dotnet sdk 11.0",
+   "node 24"
+  ],
+  "setup": [
+   "git init",
+   "git remote add origin https://github.com/martincostello/alexa-london-travel-site.git",
+   "git -c user.name=test -c user.email=test@localhost commit --allow-empty -m test",
+   "npm ci --prefix src/LondonTravel.Site",
+   "npm run build --prefix src/LondonTravel.Site",
+   "dotnet restore src/LondonTravel.Site --source https://api.nuget.org/v3/index.json"
+  ],
+  "build": "dotnet build src/LondonTravel.Site --no-restore",
+  "run": "dotnet run --project src/LondonTravel.Site --no-build --no-launch-profile",
+  "test": null,
+  "port": 5000,
+  "open": "/",
+  "env_required": [
+   "ASPNETCORE_ENVIRONMENT",
+   "ASPNETCORE_URLS",
+   "ConnectionStrings__AzureCosmos"
+  ],
+  "config_files": [
+   {
+    "path": "Directory.Build.targets",
+    "purpose": "Skips the translation build tool, whose package feed is unreachable here."
+   }
+  ],
+  "source": "https://github.com/martincostello/alexa-london-travel-site",
+  "commit": "505407010ecfd106a509ae290b68d07508bbf57c",
+  "main_language": "c#",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "5c5821af163024a2dc638a9376585c0803f467bc6296032a172ada49b73a61e1"
+   }
+  ],
+  "copyright": "Copyright 2017 Martin Costello",
+  "stars": 22,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from cdnjs.cloudflare.com, cdn.martincostello.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete ASP.NET Core website whose public pages should load without the Azure or social sign-in accounts.",
+  "category": "travel-planning",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:11.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   },
+   {
+    "name": "ASPNETCORE_URLS",
+    "value": "http://localhost:5000"
+   },
+   {
+    "name": "ConnectionStrings__AzureCosmos",
+    "value": "AccountEndpoint=https://localhost:8081/;AccountKey=dGVzdA=="
+   }
+  ],
+  "config_files": [
+   {
+    "path": "Directory.Build.targets",
+    "content": "<Project>\n  <ItemGroup>\n    <PackageReference Remove=\"Microsoft.DotNet.XliffTasks\" />\n  </ItemGroup>\n</Project>\n",
+    "purpose": "Skips the translation build tool, whose package feed is unreachable here."
+   }
+  ],
+  "setup": [
+   "git init",
+   "git remote add origin https://github.com/martincostello/alexa-london-travel-site.git",
+   "git -c user.name=test -c user.email=test@localhost commit --allow-empty -m test",
+   "npm ci --prefix src/LondonTravel.Site",
+   "npm run build --prefix src/LondonTravel.Site",
+   "dotnet restore src/LondonTravel.Site --source https://api.nuget.org/v3/index.json"
+  ],
+  "build": "dotnet build src/LondonTravel.Site --no-restore",
+  "run": "dotnet run --project src/LondonTravel.Site --no-build --no-launch-profile",
+  "test": null,
+  "example": null,
+  "port": 5000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdnjs.cloudflare.com",
+   "cdn.martincostello.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5000/",
+  "title": "Home - London Travel",
+  "elements": 21
+ },
+ "page_text": "London Travel  \nMenu\nInstall\nRegister\nHelp & Support\nPrivacy Policy\nTerms of Service\nTechnology\nSign In\nRegister\nLondon Travel\n\nAn Amazon Alexa skill for checking the status of travel in London.\n\nInstall Register Sign In\n\nLondon Travel is an Amazon Alexa skill allows you to ask Alexa for information about disruption on public transport in London.\n\nFor example, you can ask about disruption affecting London Underground, London Overground, the Docklands Light Railway (DLR) and the Elizabeth line as a whole, or you can ask for information about a specific line.\n\nIf you create an account with London Travel and link it with the Alexa app, you can also ask about your commute for your favourite lines. You can create an account with London Travel using a login for existing accounts with other services, such as Amazon, Google and Twitter.\n\n© Martin Costello 2027 | Help & Support | Privacy Policy | Terms of Service | Technology | Last updated a minute ago",
+ "attempts": 3,
+ "usage": {
+  "input": 135919,
+  "output": 10323,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.37508
+ }
+}

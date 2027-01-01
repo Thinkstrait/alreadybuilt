@@ -1,0 +1,155 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "phibu--ad-passreset-portal",
+  "backing_services": [],
+  "size": {
+   "files": 267,
+   "loc": 25212,
+   "tokens": 449806
+  },
+  "requires": [
+   "dotnet sdk 10.0",
+   "node 24"
+  ],
+  "setup": [
+   "npm ci --prefix src/PassReset.Web/ClientApp",
+   "dotnet restore src/PassReset.CrossPlatform.slnf"
+  ],
+  "build": "npm run build --prefix src/PassReset.Web/ClientApp && dotnet build src/PassReset.Web --no-restore",
+  "run": "ClientSettings__Branding__AssetRoot=\"$PWD/.data/brand\" AdminSettings__KeyStorePath=\"$PWD/.data/keys\" dotnet run --project src/PassReset.Web --no-build --no-launch-profile",
+  "test": "dotnet test --project src/PassReset.Tests",
+  "port": 5000,
+  "open": "/",
+  "env_required": [
+   "ASPNETCORE_ENVIRONMENT",
+   "WebSettings__UseDebugProvider",
+   "WebSettings__EnableHttpsRedirect",
+   "Kestrel__Endpoints__Https__Url",
+   "AdminSettings__Enabled",
+   "PasswordChangeOptions__UseAutomaticContext",
+   "PasswordChangeOptions__LdapHostnames__0",
+   "PasswordChangeOptions__BaseDn",
+   "PasswordChangeOptions__ServiceAccountDn",
+   "PasswordChangeOptions__ServiceAccountPassword"
+  ],
+  "config_files": [],
+  "source": "https://github.com/phibu/AD-Passreset-Portal",
+  "commit": "6b5816c3bf4fb3b1b3bc5f33fd68cb82616ddae8",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6de45b8a8cf69d3350ca2ecd5719e94301877527f78f68696e3d78cf8f79450e"
+   }
+  ],
+  "copyright": "Copyright (c) 2024-2026 phibu (github.com/phibu)",
+  "stars": 8,
+  "last_upstream_commit": "2026-12-26",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete password-change web portal, and its built-in debug provider lets it run without an Active Directory.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [],
+  "env": [
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   },
+   {
+    "name": "WebSettings__UseDebugProvider",
+    "value": "true"
+   },
+   {
+    "name": "WebSettings__EnableHttpsRedirect",
+    "value": "false"
+   },
+   {
+    "name": "Kestrel__Endpoints__Https__Url",
+    "value": "http://localhost:5000"
+   },
+   {
+    "name": "AdminSettings__Enabled",
+    "value": "false"
+   },
+   {
+    "name": "PasswordChangeOptions__UseAutomaticContext",
+    "value": "false"
+   },
+   {
+    "name": "PasswordChangeOptions__LdapHostnames__0",
+    "value": "ldap.example.invalid"
+   },
+   {
+    "name": "PasswordChangeOptions__BaseDn",
+    "value": "DC=example,DC=invalid"
+   },
+   {
+    "name": "PasswordChangeOptions__ServiceAccountDn",
+    "value": "CN=test,DC=example,DC=invalid"
+   },
+   {
+    "name": "PasswordChangeOptions__ServiceAccountPassword",
+    "value": "test"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npm ci --prefix src/PassReset.Web/ClientApp",
+   "dotnet restore src/PassReset.CrossPlatform.slnf"
+  ],
+  "build": "npm run build --prefix src/PassReset.Web/ClientApp && dotnet build src/PassReset.Web --no-restore",
+  "run": "ClientSettings__Branding__AssetRoot=\"$PWD/.data/brand\" AdminSettings__KeyStorePath=\"$PWD/.data/keys\" dotnet run --project src/PassReset.Web --no-build --no-launch-profile",
+  "test": "dotnet test --project src/PassReset.Tests",
+  "example": null,
+  "port": 5000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5000/",
+  "title": "Change Account Password | Self-Service",
+  "elements": 6
+ },
+ "page_text": "PassReset\nChange Account Password\nUsername *\nUsername *\nCurrent Password *\nCurrent Password *\nCheck status\n© 2027 — Internal IT Tool",
+ "attempts": 2,
+ "usage": {
+  "input": 62706,
+  "output": 4207,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.16748
+ }
+}

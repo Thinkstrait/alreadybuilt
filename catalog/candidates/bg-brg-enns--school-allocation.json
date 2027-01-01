@@ -1,0 +1,149 @@
+{
+ "category": "school-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "bg-brg-enns--school-allocation",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 419,
+   "loc": 53087,
+   "tokens": 1144147
+  },
+  "requires": [
+   "node 26"
+  ],
+  "setup": [
+   "npm ci --ignore-scripts",
+   "npm run migrate"
+  ],
+  "build": "npm run build",
+  "run": "npm run dev:api:fake-entra",
+  "test": "npm test --workspace packages/school-core",
+  "port": 3000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "apps/api/.env",
+    "purpose": "Local settings for the API and the migrator"
+   },
+   {
+    "path": "apps/api/.secrets/db-owner-password",
+    "purpose": "Password of the database owner used for migrations"
+   },
+   {
+    "path": "apps/api/.secrets/db-runtime-password",
+    "purpose": "Test password for the runtime database role"
+   },
+   {
+    "path": "apps/api/.secrets/session-key",
+    "purpose": "Test key that seals session cookies"
+   },
+   {
+    "path": "apps/api/.secrets/entra-client-secret",
+    "purpose": "Placeholder Entra client secret"
+   }
+  ],
+  "source": "https://github.com/BG-BRG-Enns/school-allocation",
+  "commit": "1748d24be273ca75303c72b952455746ae89b741",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "7652d80c7a23333853197bab8ebf37de0f22b539252f5dc04490e5c3a1b93768"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Christoph Stadlbauer",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-30",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete web app for school activity allocation that runs with PostgreSQL, and a built-in stand-in replaces the Microsoft Entra ID sign-in.",
+  "category": "school-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": "apps/api/.env",
+    "content": "PUBLIC_URL=http://localhost:3000\nHOST=127.0.0.1\nPORT=3000\nLOG_LEVEL=info\nBOOTSTRAP_ADMINS=admin@schule.example.org\nDATABASE_URL=postgres://school_allocation_app@localhost:5432/app\nDATABASE_PASSWORD_FILE=.secrets/db-runtime-password\nENTRA_TENANT_ID=00000000-0000-0000-0000-000000000000\nENTRA_CLIENT_ID=00000000-0000-0000-0000-000000000000\nENTRA_CLIENT_SECRET_FILE=.secrets/entra-client-secret\nSESSION_KEY_FILE=.secrets/session-key\nMIGRATION_DATABASE_URL=postgres://app@localhost:5432/app\nMIGRATION_DATABASE_PASSWORD_FILE=.secrets/db-owner-password\nDB_RUNTIME_PASSWORD_FILE=.secrets/db-runtime-password\n",
+    "purpose": "Local settings for the API and the migrator"
+   },
+   {
+    "path": "apps/api/.secrets/db-owner-password",
+    "content": "app",
+    "purpose": "Password of the database owner used for migrations"
+   },
+   {
+    "path": "apps/api/.secrets/db-runtime-password",
+    "content": "0123456789abcdef0123456789abcdef0123456789abcdef",
+    "purpose": "Test password for the runtime database role"
+   },
+   {
+    "path": "apps/api/.secrets/session-key",
+    "content": "0000000000000000000000000000000000000000000000000000000000000001",
+    "purpose": "Test key that seals session cookies"
+   },
+   {
+    "path": "apps/api/.secrets/entra-client-secret",
+    "content": "not-a-real-secret",
+    "purpose": "Placeholder Entra client secret"
+   }
+  ],
+  "setup": [
+   "npm ci --ignore-scripts",
+   "npm run migrate"
+  ],
+  "build": "npm run build",
+  "run": "npm run dev:api:fake-entra",
+  "test": "npm test --workspace packages/school-core",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/anmelden?returnTo=/",
+  "title": "Einloggen – SchulWahl",
+  "elements": 2
+ },
+ "page_text": "SchulWahl\nEinloggen\n\nLogge dich mit deinem Schulkonto (Microsoft) ein.\n\nEinloggen",
+ "attempts": 1,
+ "usage": {
+  "input": 28365,
+  "output": 2262,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.07935
+ }
+}

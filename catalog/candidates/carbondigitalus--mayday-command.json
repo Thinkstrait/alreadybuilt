@@ -1,0 +1,124 @@
+{
+ "category": "helpdesk",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "carbondigitalus--mayday-command",
+  "backing_services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "size": {
+   "files": 761,
+   "loc": 62878,
+   "tokens": 1122746
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npx turbo run build --filter=\"./packages/*\"",
+  "run": "npm run start:dev",
+  "test": "npm run test:unit",
+  "port": 3000,
+  "open": "/login",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "apps/api/.env",
+    "purpose": "API settings for the local database, Redis, mail server and test secrets"
+   },
+   {
+    "path": "apps/portal/.env",
+    "purpose": "Tells the portal where the API and storage are"
+   }
+  ],
+  "source": "https://github.com/carbondigitalus/mayday-command",
+  "commit": "9bdd2c11a8acd16362f7c2df20e4a71956542bdf",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "license.md",
+    "sha256": "5f818a30509b6bd72c55992a90945787e893c3d3810d90679e85577a6ba7ae0b"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Carbon Digital",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-27",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete help desk with an API and web portal that runs on PostgreSQL and Redis; only attachments need S3 storage.",
+  "category": "helpdesk",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "redis",
+   "smtp"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": "apps/api/.env",
+    "purpose": "API settings for the local database, Redis, mail server and test secrets",
+    "content": "COOKIE_DOMAIN=localhost\nCOOKIE_NAME=mayday\nDB_HOST=localhost\nDB_PASSWORD=app\nDB_PORT=5432\nDB_SSL=false\nDB_TABLE=app\nDB_USERNAME=app\nDB_QUEUE_HOST=localhost\nDB_QUEUE_PASSWORD=test\nDB_QUEUE_PORT=6379\nDB_QUEUE_PREFIX=mayday\nEMAIL_FROM=Mayday\nEMAIL_FROM_ADDRESS=test@example.com\nEMAIL_HOST=localhost\nEMAIL_PASSWORD=test\nEMAIL_PORT=1025\nEMAIL_USERNAME=test\nJWT_ENCRYPTION_KEY=00000000000000000000000000000000\nJWT_TOKEN_ACCESS_EXPIRES_IN=1d\nJWT_TOKEN_ACCESS_SECRET=test-access-secret\nJWT_TOKEN_EMAIL_VERIFY_EXPIRES_IN=1d\nJWT_TOKEN_EMAIL_VERIFY_SECRET=test-email-secret\nJWT_TOKEN_INVITATION_SECRET=test-invitation-secret\nJWT_TOKEN_MFA_CHALLENGE_EXPIRES_IN=10m\nJWT_TOKEN_MFA_CHALLENGE_SECRET=test-mfa-secret\nJWT_TOKEN_PASSWORD_RESET_EXPIRES_IN=1h\nJWT_TOKEN_PASSWORD_RESET_SECRET=test-reset-secret\nMFA_REVALIDATION_DAYS=30\nPORTAL_URL=http://localhost:3000\nPORT=4000\nSTORAGE_ACCESS_KEY_ID=test\nSTORAGE_BUCKET=mayday\nSTORAGE_ENDPOINT=http://localhost:9000\nSTORAGE_REGION=us-east-1\nSTORAGE_SECRET_ACCESS_KEY=test\n"
+   },
+   {
+    "path": "apps/portal/.env",
+    "purpose": "Tells the portal where the API and storage are",
+    "content": "NEXT_PUBLIC_API_URL=http://localhost:4000\nNEXT_PUBLIC_DOMAIN_COOKIE=localhost\nNEXT_PUBLIC_PORTAL_URL=http://localhost:3000\nNEXT_PUBLIC_STORAGE_URL=http://localhost:9000\n"
+   }
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": "npx turbo run build --filter=\"./packages/*\"",
+  "run": "npm run start:dev",
+  "test": "npm run test:unit",
+  "example": null,
+  "port": 3000,
+  "open": "/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/login",
+  "title": "Login | Mayday Command",
+  "elements": 11
+ },
+ "page_text": "SKIP TO MAIN CONTENT\nLOGIN\n\nPatching You Through...\n\nEmail\nPassword\nSUBMIT\nLogin\n·\nRegister\n·\nForgot Password\nRETURN TO WEBSITE",
+ "attempts": 1,
+ "usage": {
+  "input": 28490,
+  "output": 3315,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.09013
+ }
+}
