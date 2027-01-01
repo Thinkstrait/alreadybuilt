@@ -1,0 +1,122 @@
+{
+ "category": "game",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "kilovista--kilovista",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 560,
+   "loc": 70277,
+   "tokens": 951317
+  },
+  "requires": [
+   "gradle 9",
+   "java 25",
+   "node 24"
+  ],
+  "setup": [
+   "npx --yes pnpm@12.31.0 install --frozen-lockfile"
+  ],
+  "build": "gradle :apps:server:application:bootJar --no-daemon",
+  "run": "java -jar apps/server/application/build/libs/application-1.0.1.jar & npm --prefix apps/web run dev -- --host 127.0.0.1 --port 4183",
+  "test": "npm --prefix apps/web test -- --exclude '**/*.browser.test.ts' --exclude '**/*.integration.test.ts'",
+  "port": 4183,
+  "open": "/",
+  "env_required": [
+   "SPRING_DATASOURCE_URL",
+   "SPRING_DATASOURCE_USERNAME",
+   "SPRING_DATASOURCE_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/kilovista/kilovista",
+  "commit": "804ec8607a8958a3bdf070e6dc483ef126c8c80f",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   }
+  ],
+  "copyright": null,
+  "stars": 1,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "README.md is under CC-BY-4.0",
+  "Runs scripts during installation: package.json: prepare: node tools/quality/install-git-hooks.mjs"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete browser game with a Spring Boot server and React frontend that needs only PostgreSQL, while Kafka is used only by the optional rival.",
+  "category": "game",
+  "app_type": "web",
+  "verify": "web",
+  "image": "gradle:9-jdk25",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "SPRING_DATASOURCE_URL",
+    "value": "jdbc:postgresql://localhost:5432/app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_PASSWORD",
+    "value": "app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "npx --yes pnpm@12.31.0 install --frozen-lockfile"
+  ],
+  "build": "gradle :apps:server:application:bootJar --no-daemon",
+  "run": "java -jar apps/server/application/build/libs/application-1.0.1.jar & npm --prefix apps/web run dev -- --host 127.0.0.1 --port 4183",
+  "test": "npm --prefix apps/web test -- --exclude '**/*.browser.test.ts' --exclude '**/*.integration.test.ts'",
+  "example": null,
+  "port": 4183,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://127.0.0.1:4183",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://127.0.0.1:4183/",
+  "title": "Kilovista · Riverside",
+  "elements": 18
+ },
+ "page_text": "Skip to content\nKilo\nvista\nRiverside\nEN\nRiverside\nEveryone here is going electric. Keep the lights on.\n\nYou run the neighbourhood's grid. More electric cars, heat pumps and solar panels can overload cables and transformers.\n\nPlan\nBuy equipment.\nSet charging hours.\nPlay\nWatch three days on the map.\nSpot overloads.\nWin stars\nCars charged by morning.\nGrid safe. Credits left.\nStart with one house · 2 min\nSkip to the year in Riverside",
+ "attempts": 2,
+ "usage": {
+  "input": 62835,
+  "output": 4843,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1741
+ }
+}

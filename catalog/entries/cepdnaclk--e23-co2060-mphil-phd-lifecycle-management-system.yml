@@ -1,0 +1,72 @@
+schema_version: 1
+id: cepdnaclk--e23-co2060-mphil-phd-lifecycle-management-system
+name: PGSMS
+description: Tracks MPhil and PhD students from application to completion.
+category: school-management
+keywords: [phd, thesis, postgraduate, university, viva]
+stack: [typescript, nextjs, postgresql, prisma, react]
+app_type: web
+features:
+  - text: Public application with uploads
+    evidence: [src/components/application/application-form.tsx]
+  - text: Admission decisions by department head
+    evidence: [src/components/hod/department-decision-panels.tsx]
+  - text: Milestone progress reports
+    evidence: [src/components/progress-reports/progress-report-list.tsx]
+  - text: Ethics approval workflow
+    evidence: [src/components/ethics/ethics-workflow-panel.tsx]
+  - text: Thesis submission
+    evidence: [src/components/student/thesis-submission-panel.tsx]
+  - text: Viva scheduling
+    evidence: [src/components/admin/viva-schedule-panel.tsx]
+  - text: Messaging with group chats
+    evidence: [src/components/messages/message-thread.tsx, src/components/messages/group-controls.tsx]
+  - text: Calendar for events and tasks, with week and month views
+    evidence: [src/components/calendar/planner.tsx, src/components/calendar/editor.tsx]
+not_included: [Online fee payments, Plagiarism checking]
+good_for: A department managing research degree students
+not_for: Taught programmes needing courses and grades
+data_model: [Application, Student, StudentMilestone, ProgressReport, Thesis, Viva, Document]
+auth: [email-password]
+external_services: [Firebase Authentication, Supabase Storage]
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 719, loc: 80338, tokens: 1160706}
+requires: [node 24]
+setup: [npm ci, 'npm run prisma:generate', 'npm run prisma:migrate:deploy']
+build: null
+run: npm run dev
+test: npm run test:unit
+port: 3000
+open: /
+env_required: [DATABASE_URL, APP_BASE_URL, NEXT_TELEMETRY_DISABLED, NEXT_PUBLIC_FIREBASE_API_KEY, NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN, NEXT_PUBLIC_FIREBASE_PROJECT_ID, NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET, NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID, NEXT_PUBLIC_FIREBASE_APP_ID]
+config_files: []
+structure:
+  - {path: src/app, role: Pages and API route handlers}
+  - {path: src/components, role: Screens and UI grouped by role and topic}
+  - {path: src/lib, role: 'Business logic, storage, email and notifications'}
+  - {path: prisma, role: 'Database schema, migrations and seed'}
+  - {path: scripts, role: 'Setup, release and maintenance scripts'}
+  - {path: tests, role: 'Unit, integration and browser tests'}
+customize:
+  - {what: 'Home page headings, research areas and footer contacts', where: src/app/page.tsx}
+  - {what: Shared dashboard layout for user roles, where: src/components/dashboard/dashboard-role-layout.tsx}
+  - {what: Dark theme colours, where: src/app/theme.css}
+  - {what: Email layout, where: src/lib/email-layout.ts}
+  - {what: Application form screen, where: src/components/application/application-form.tsx}
+  - {what: Database models, where: prisma/schema.prisma}
+  - {what: 'Service keys and switches, set in a .env copy', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Sign-in needs a real Firebase project., The first admin is created by a setup script using BOOTSTRAP_ADMIN_* values.]
+source: https://github.com/cepdnaclk/e23-co2060-MPhil-PhD-Lifecycle-Management-System
+commit: e9c5283437368e3f86d774ac49a03b6c59602f5d
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9db50cc9ef3fe6568249370a668196527aa9dd7b34364a94e06955e96da312c3"}
+copyright: Copyright (c) 2026 Team DevOps
+stars: 2
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

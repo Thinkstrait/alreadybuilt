@@ -1,0 +1,146 @@
+{
+ "category": "scheduling",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "rcrderby--star-pass",
+  "backing_services": [],
+  "size": {
+   "files": 250,
+   "loc": 63539,
+   "tokens": 796740
+  },
+  "requires": [
+   "python 3.14"
+  ],
+  "setup": [
+   "pip install -r requirements/requirements.txt -r requirements/requirements_pytest.txt"
+  ],
+  "build": null,
+  "run": "python -m uvicorn --app-dir app --factory star_pass_api:create_app --port 8001 --no-proxy-headers & python -m uvicorn --app-dir app --factory star_pass_bff:create_app --port 8000",
+  "test": null,
+  "port": 8000,
+  "open": "/",
+  "env_required": [
+   "AMPLIFY_TOKEN",
+   "GCAL_TOKEN",
+   "GCAL_EVENTS_CAL_ID",
+   "GCAL_PRACTICES_CAL_ID",
+   "STAR_PASS_API_TOKEN",
+   "STAR_PASS_SESSION_SECRET",
+   "STAR_PASS_API_URL",
+   "STAR_PASS_COOKIES_SECURE",
+   "STAR_PASS_DATABASE_PATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/rcrderby/star-pass",
+  "commit": "1492933ebd355dfdb2fa19f38731d521cf91f3c5",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 0,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "web/assets/LICENSE-inter.txt is under OFL-1.1",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete web and CLI application for volunteer shift management that starts with placeholder credentials; only collecting and sending need real Amplify and Google accounts.",
+  "category": "scheduling",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.14-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "AMPLIFY_TOKEN",
+    "value": "test"
+   },
+   {
+    "name": "GCAL_TOKEN",
+    "value": "test"
+   },
+   {
+    "name": "GCAL_EVENTS_CAL_ID",
+    "value": "events@example.com"
+   },
+   {
+    "name": "GCAL_PRACTICES_CAL_ID",
+    "value": "practices@example.com"
+   },
+   {
+    "name": "STAR_PASS_API_TOKEN",
+    "value": "test-api-token-test-api-token-test-0000"
+   },
+   {
+    "name": "STAR_PASS_SESSION_SECRET",
+    "value": "test-session-secret-test-session-secret-0000"
+   },
+   {
+    "name": "STAR_PASS_API_URL",
+    "value": "http://localhost:8001"
+   },
+   {
+    "name": "STAR_PASS_COOKIES_SECURE",
+    "value": "false"
+   },
+   {
+    "name": "STAR_PASS_DATABASE_PATH",
+    "value": "data/star_pass.db"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements/requirements.txt -r requirements/requirements_pytest.txt"
+  ],
+  "build": null,
+  "run": "python -m uvicorn --app-dir app --factory star_pass_api:create_app --port 8001 --no-proxy-headers & python -m uvicorn --app-dir app --factory star_pass_bff:create_app --port 8000",
+  "test": "python -m pytest",
+  "example": null,
+  "port": 8000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/runs",
+  "title": "Star Pass",
+  "elements": 16
+ },
+ "page_text": "Star Pass\n/ Create Shifts\nAuto\nRuns\nThere Are No Runs\n\nA run contains events from the League Calendar, converted to volunteer shifts that you may review and send to Amplify.\n\nChoose a calendar and a date range, and start a run.\nstar-pass collects the events and prepares their shifts.\nReview and edit the shifts, and send them to Amplify.\nStart a new run",
+ "attempts": 2,
+ "usage": {
+  "input": 56576,
+  "output": 3331,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14646
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "hospodskej-cz--eet-2-0",
+  "backing_services": [],
+  "size": {
+   "files": 227,
+   "loc": 22812,
+   "tokens": 353818
+  },
+  "requires": [
+   "bun 1.4.4"
+  ],
+  "setup": [
+   "bun install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "bun scripts/examples-server.ts 8080",
+  "test": null,
+  "port": 8080,
+  "open": "/health",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/hospodskej-cz/eet-2-0",
+  "commit": "9bf7802cc50e8c3cbc99519efb9f21aa4f1b2a5d",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "fb5af90fe2e8b81e056048f04240efe992be21ccec0126401e19126026e64e1e"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Miloš Koželuh and EET Gateway contributors",
+  "stars": 3,
+  "last_upstream_commit": "2026-10-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete HTTP gateway and CLI, and the repository's examples server runs the real API over a fake EET without certificates or network.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "oven/bun:1.4.4",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "bun install --frozen-lockfile"
+  ],
+  "build": null,
+  "run": "bun scripts/examples-server.ts 8080",
+  "test": "bun test packages/ingest",
+  "example": null,
+  "port": 8080,
+  "open": "/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"status\":\"ok\",\"version\":\"0.2.0\",\"database\":\"ok\"}",
+ "attempts": 2,
+ "usage": {
+  "input": 61148,
+  "output": 2210,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1444
+ }
+}

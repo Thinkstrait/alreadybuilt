@@ -1,0 +1,72 @@
+schema_version: 1
+id: cds-snc--platform-unified-accounts-user-portal
+name: Unified Accounts User Portal
+description: Sign-in, registration and account portal for a Zitadel identity server.
+category: security-tool
+keywords: [login, sign in, sso, "2fa", government, registration]
+stack: [nextjs, typescript, react, zitadel]
+app_type: web
+features:
+  - text: Email and password sign-in with required TOTP or security key
+    evidence: [app/(auth)/actions.ts]
+  - text: OIDC sign-in for connected applications
+    evidence: [lib/oidc.ts]
+  - text: Registration, open or by invite, with email verification
+    evidence: [app/(auth)/register/actions.ts]
+  - text: Password reset by emailed link for accounts with a second factor
+    evidence: [app/(auth)/password/reset/actions.ts]
+  - text: Password change for signed-in users
+    evidence: [app/(auth)/password/change/action.ts]
+  - text: Account page to edit name and manage second factors
+    evidence: [app/account/page.tsx, app/account/actions.ts]
+  - text: Contact form that creates Freshdesk tickets
+    evidence: [lib/freshdesk.ts]
+not_included: [Social or external identity provider login, Passwordless passkey sign-in, Recovery codes, Changing the email address, Admin screens for managing users]
+good_for: Teams running Zitadel that want their own login and account screens in English and French.
+not_for: Projects needing a standalone user database.
+data_model: []
+auth: [email-password, api-key]
+external_services: [GC Notify, hCaptcha, Freshdesk]
+backing_services: []
+ui_languages: [en, fr]
+size: {files: 316, loc: 22486, tokens: 311091}
+requires: [node 26]
+setup: [npx --yes pnpm@12.27.0 install --frozen-lockfile]
+build: null
+run: npm run dev
+test: npm test
+port: 3002
+open: /
+env_required: [ZITADEL_API_URL, ZITADEL_SERVICE_USER_TOKEN, APP_HOST, ZITADEL_SESSION_COOKIE_SECRET, PASSWORD_RESET_SECRET]
+config_files: []
+structure:
+  - {path: app/(auth), role: 'Sign-in, registration, second-factor and password pages'}
+  - {path: app/account, role: Account settings page and actions}
+  - {path: app/(api), role: 'OIDC login, health and version endpoints'}
+  - {path: lib/zitadel.ts, role: Calls to the Zitadel API}
+  - {path: lib/server, role: 'Sessions, route protection and password reset'}
+  - {path: components, role: Shared interface and layout parts}
+  - {path: proxy.ts, role: Security headers and OIDC forwarding to Zitadel}
+customize:
+  - {what: 'Zitadel URL, token, organization (copy to an env file)', where: ".env.example"}
+  - {what: Site addresses and footer links, where: constants/site-config.ts}
+  - {what: Interface texts, where: i18n/locales}
+  - {what: Password reset and support email contents, where: lib/emailTemplates.ts}
+  - {what: Header branding, where: components/layout/gcds-header}
+  - {what: 'Terms, privacy and service-level pages', where: content}
+  - {what: Form validation rules, where: lib/validation/validationSchemas.ts}
+  - {what: Colours and styles, where: styles/app.css}
+known_issues: [Needs a Zitadel server and service user token, ".env.example omits APP_HOST, two secrets of 32+ characters, hCaptcha and Freshdesk values", Open registration needs OPEN_REGISTRATION=true, Session tokens are written to debug logs, Icon font is under OFL-1.1]
+source: https://github.com/cds-snc/platform-unified-accounts-user-portal
+commit: a3a9f8ad385e835aaa8fbca50d1e2d8213738897
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e1f29208d1b36f3b4786b9482bac3f07718d171c682ef1f6aa8c721b1be52792}
+copyright: Copyright (c) 2019 Canadian Digital Service – Service numérique canadien
+stars: 2
+last_upstream_commit: "2026-12-18"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

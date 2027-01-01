@@ -1,0 +1,150 @@
+{
+ "category": "admin-panel",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "wipacrepo--iceprod",
+  "backing_services": [
+   "mongodb",
+   "redis"
+  ],
+  "size": {
+   "files": 222,
+   "loc": 38785,
+   "tokens": 598818
+  },
+  "requires": [
+   "python 3.13"
+  ],
+  "setup": [
+   "pip install -e '.[tests]'"
+  ],
+  "build": null,
+  "run": "python -m iceprod.website",
+  "test": "python -m pytest tests/core",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "SETUPTOOLS_SCM_PRETEND_VERSION",
+   "PIP_CONSTRAINT",
+   "PIP_BUILD_CONSTRAINT",
+   "CI_TESTING",
+   "HOST",
+   "PORT"
+  ],
+  "config_files": [
+   {
+    "path": "build-constraints.txt",
+    "purpose": "Keeps the build on a setuptools-scm release that honours the preset version when there is no .git folder."
+   }
+  ],
+  "source": "https://github.com/WIPACrepo/iceprod",
+  "commit": "381bf14a373f00a19d2c70ca1b537a35a1f25021",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "06760132e9d164a92ac0c507eca64761434ed598da08fc5e87008b8b631fd8e7"
+   }
+  ],
+  "copyright": "Copyright (c) 2017 IceCube Collaboration",
+  "stars": 5,
+  "last_upstream_commit": "2026-11-24",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "docs/_theme/static/css/theme.css is under OFL-1.1",
+  "The page loads files from cdnjs.cloudflare.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "IceProd is a dataset management system with its own web and REST servers, and its website should start locally with test-mode settings, without the external login provider.",
+  "category": "admin-panel",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.13-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "redis",
+   "mongodb"
+  ],
+  "env": [
+   {
+    "name": "SETUPTOOLS_SCM_PRETEND_VERSION",
+    "value": "2.0.0"
+   },
+   {
+    "name": "PIP_CONSTRAINT",
+    "value": "build-constraints.txt"
+   },
+   {
+    "name": "PIP_BUILD_CONSTRAINT",
+    "value": "build-constraints.txt"
+   },
+   {
+    "name": "CI_TESTING",
+    "value": "1"
+   },
+   {
+    "name": "HOST",
+    "value": "0.0.0.0"
+   },
+   {
+    "name": "PORT",
+    "value": "8080"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "build-constraints.txt",
+    "content": "setuptools-scm<10\nvcs-versioning<2\n",
+    "purpose": "Keeps the build on a setuptools-scm release that honours the preset version when there is no .git folder."
+   }
+  ],
+  "setup": [
+   "pip install -e '.[tests]'"
+  ],
+  "build": null,
+  "run": "python -m iceprod.website",
+  "test": "python -m pytest tests/core",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdnjs.cloudflare.com"
+  ],
+  "blocked_scripts": 2,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/",
+  "title": "IceProd",
+  "elements": 7
+ },
+ "page_text": "Datasets Login\nIceCube Production System\nRunning grid jobs since 2007\nActive Datasets: here\nMy tasks and jobs: overview\nSubmit a new dataset\nIceProd 2.0.0",
+ "attempts": 3,
+ "usage": {
+  "input": 52375,
+  "output": 6665,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1714
+ }
+}

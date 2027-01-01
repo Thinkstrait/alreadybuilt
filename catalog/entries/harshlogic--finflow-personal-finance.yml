@@ -1,0 +1,77 @@
+schema_version: 1
+id: harshlogic--finflow-personal-finance
+name: Finance Flow
+description: Personal finance tracker for accounts, spending, bills, investments and net worth.
+category: personal-finance
+keywords: [budget, expenses, net worth, money manager, split bills]
+stack: [javascript, react, nodejs, express, mongodb]
+app_type: web
+features:
+  - text: Expenses, income and account balances
+    evidence: [backend/services/financialLedgerService.js]
+  - text: Daily safe-to-spend amount
+    evidence: [backend/services/budgetEngine.js]
+  - text: Recurring bills and split debts
+    evidence: [backend/routes/obligations.js, backend/routes/splits.js]
+  - text: Investments, loans and net worth
+    evidence: [backend/services/netWorthService.js]
+  - text: Reads transaction details from pasted bank message text
+    evidence: [backend/utils/transactionParser.js]
+  - text: Monthly report with PDF and CSV download
+    evidence: [backend/services/monthlyReportService.js]
+  - text: Rates a purchase paid in full or by EMI as affordable or not
+    evidence: [backend/services/affordabilityEngine.js]
+  - text: Financial rulebook with calculators
+    evidence: [frontend/src/pages/FinancialRulebook.jsx]
+not_included: [Bank account connection, Password reset, AI model for the chat widget]
+good_for: One person tracking money, mainly in rupees
+not_for: Business accounting or bookkeeping
+data_model: [User, Account, LedgerTransaction, Expense, Income, Liability, RecurringObligation, Stock]
+auth: [email-password, oauth]
+external_services: [Google OAuth (optional), Alpha Vantage (optional)]
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 96, loc: 33742, tokens: 512307}
+requires: [node 22]
+setup: [npm ci --prefix backend, npm ci --prefix frontend]
+build: null
+run: (PORT=5000 npm start --prefix backend) & PORT=3000 npm start --prefix frontend
+test: npm test --prefix backend
+port: 3000
+open: /
+env_required: [MONGO_URI, MONGODB_URI, JWT_SECRET, DEMO_JWT_SECRET, BROWSER]
+config_files: []
+structure:
+  - {path: backend/server.js, role: 'API entry point, CORS and route mounting'}
+  - {path: backend/models/index.js, role: Database schemas and money helpers}
+  - {path: backend/routes, role: REST endpoints}
+  - {path: backend/services, role: 'Ledger, budget, report, affordability and demo logic'}
+  - {path: backend/middleware/auth.js, role: Token check and demo isolation}
+  - {path: backend/cron/schedular.js, role: Daily stock prices and monthly report jobs}
+  - {path: frontend/src/App.jsx, role: Main React component}
+  - {path: frontend/src/pages, role: Main screens}
+  - {path: frontend/src/components, role: Widgets and dialogs}
+  - {path: frontend/src/api.js, role: API client}
+customize:
+  - {what: Logo images and icons, where: frontend/public}
+  - {what: Landing page text, where: frontend/src/pages/LandingPage.jsx}
+  - {what: Safe-to-spend calculation, where: backend/services/budgetEngine.js}
+  - {what: Percentage limits for affordable or risky purchases, where: backend/services/affordabilityEngine.js}
+  - {what: Bank SMS and UPI parsing patterns, where: backend/utils/transactionParser.js}
+  - {what: Financial rulebook content, where: backend/utils/financialRulesData.js}
+  - {what: Database schemas, where: backend/models/index.js}
+  - {what: Allowed web origins, where: backend/server.js}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., Demo button needs a separate DEMO_MONGO_URI database, "4 packages have critical vulnerabilities", CORS accepts any .vercel.app origin, No rate limit on login]
+source: https://github.com/HarshLogic/FinFlow-Personal-Finance
+commit: "7a8d277d26ecda58c01b7174f57a0698376b923b"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: d3ee6b0089914fd206e9226dd08def2c82f74643e5a4bd89a4eaa1e545403296}
+copyright: Copyright (c) 2026 Harshvardhan Sinha
+stars: 13
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 7, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

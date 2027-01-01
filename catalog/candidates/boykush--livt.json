@@ -1,0 +1,105 @@
+{
+ "category": "wiki",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "boykush--livt",
+  "backing_services": [],
+  "size": {
+   "files": 309,
+   "loc": 34687,
+   "tokens": 531697
+  },
+  "requires": [
+   "go 1.26"
+  ],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o livt .",
+  "run": "./livt serve",
+  "test": "go test ./...",
+  "port": 3000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/boykush/livt",
+  "commit": "480e1abc62b26e9f7f50a2f4c5b7aaadcf00d296",
+  "main_language": "go",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "9e0e848eb7e68f45c08f0f0c8fd6c2698d949a1f5bd7364df4f5c459e494bb16"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 boykush",
+  "stars": 3,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from cdn.tailwindcss.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "livt is a complete Go CLI with a built-in web server that renders the repository's own content, and it needs no external accounts or services.",
+  "category": "wiki",
+  "app_type": "web",
+  "verify": "web",
+  "image": "golang:1.26-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "go mod download"
+  ],
+  "build": "go build -o livt .",
+  "run": "./livt serve",
+  "test": "go test ./...",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [
+   "tailwind is not defined",
+   "tailwind is not defined",
+   "tailwind is not defined",
+   "tailwind is not defined"
+  ],
+  "blocked_hosts": [
+   "cdn.tailwindcss.com"
+  ],
+  "blocked_scripts": 5,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "livt - ボード",
+  "elements": 14
+ },
+ "page_text": "livt\n\nYour product's living text\n— context for AI.\n\n検索Ctrl K\nボード4\nオポチュニティ3 ストーリー39 ユビキタス言語17 デザインルール13\nタスク125\nlivt (devel)\n2027-01-01 11:30\nボード\n律速する意思決定\n協働ディスカバリー\nディスカバリーと開発のギャップ\nその他のボード",
+ "attempts": 1,
+ "usage": {
+  "input": 28120,
+  "output": 796,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.0642
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "category": "school-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "unc-csxl--csxl.unc.edu",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 702,
+   "loc": 78781,
+   "tokens": 1090521
+  },
+  "requires": [
+   "python 3.15",
+   "node 22",
+   "apt libpq-dev"
+  ],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --project backend --locked",
+   "cd frontend && npx --yes pnpm@10.17.1 install --frozen-lockfile",
+   "backend/.venv/bin/python -m backend.script.reset_demo"
+  ],
+  "build": "cd frontend && npx ng build --configuration development --output-path ../static && cp -r ../static/browser/. ../static/",
+  "run": "backend/.venv/bin/python -m uvicorn backend.main:app --host 0.0.0.0 --port 8080",
+  "test": "backend/.venv/bin/python -m pytest backend/test/models",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "MODE",
+   "POSTGRES_DATABASE",
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "POSTGRES_HOST",
+   "POSTGRES_PORT",
+   "HOST",
+   "JWT_SECRET",
+   "GITHUB_CLIENT_ID",
+   "GITHUB_CLIENT_SECRET",
+   "TZ"
+  ],
+  "config_files": [],
+  "source": "https://github.com/unc-csxl/csxl.unc.edu",
+  "commit": "c71f4488ef5a220c7a141c9f34871a4ab5bf0881",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "94830ab0b28b56be5a97242a499e92a4377f16ddf36bcb61bb7512fb41aa18b5"
+   }
+  ],
+  "copyright": "Copyright (c) 2023 Kris Jordan",
+  "stars": 21,
+  "last_upstream_commit": "2026-12-17",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com, simpleicons.org, cs.unc.edu, i.etsystatic.com",
+  "Packages with a critical vulnerability: PyPI/certifi GHSA-6q48-6c7w-9gw2",
+  "Runs scripts during installation: package.json: prepare: husky"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete FastAPI and Angular web app for a CS lab that runs with PostgreSQL, and only GitHub linking and university login need outside accounts.",
+  "category": "school-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.15-bookworm",
+  "packages": [
+   "libpq-dev"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "MODE",
+    "value": "development"
+   },
+   {
+    "name": "POSTGRES_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "POSTGRES_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "HOST",
+    "value": "localhost:8080"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-jwt-secret-for-local-development-only"
+   },
+   {
+    "name": "GITHUB_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "GITHUB_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "TZ",
+    "value": "America/New_York"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install --user uv",
+   "python -m uv sync --project backend --locked",
+   "cd frontend && npx --yes pnpm@10.17.1 install --frozen-lockfile",
+   "backend/.venv/bin/python -m backend.script.reset_demo"
+  ],
+  "build": "cd frontend && npx ng build --configuration development --output-path ../static && cp -r ../static/browser/. ../static/",
+  "run": "backend/.venv/bin/python -m uvicorn backend.main:app --host 0.0.0.0 --port 8080",
+  "test": "backend/.venv/bin/python -m pytest backend/test/models",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com",
+   "simpleicons.org",
+   "cs.unc.edu",
+   "i.etsystatic.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/welcome",
+  "title": "CS Experience Labs @ UNC | CS Experience Labs | CSXL at UNC-Chapel Hill",
+  "elements": 10
+ },
+ "page_text": "Community\nevent\nEvents\ninterests\nOrganizations\nOther\ninfo\nAbout the XL\n@unc.csxl\nFork on GitHub\nCS Experience Labs @ UNC\naccount_circle\nSign In\ncampaign\nSample Announcement\n\n1/1/27\n\nThe CSXL Web Application is undergoing a major update this summer, including adding new features, improving the site's performance, and undergoing a major redesign to reflect the modern design standards.\n\nRead\nLatest News\nArticle Two\n\nJan 1, 2027\n\nI began to notice these mysterious, noisy rubber ducks appear around the CSXL. Soon, they entered by backpack, car, and shoes! Who keeps leaving these around? CSXL journalist Noah Smith investigates.\n\nRead\nArticle One\n\nJan 1, 2027\n\nToday marks a momentous day in the CSXL’s history - our brand new website has launched with an all-new design and new features to kick-start your 2024-2025 academic year as a CS major!\n\nRead\nThe XL (SN156) is...\nOpen\nuntil 2:59pm\nAll Hours\nWelcome to the CS Experience Labs!\nFind us in Sitterson 156\n\nCSXL is a technical experience accele",
+ "attempts": 2,
+ "usage": {
+  "input": 39439,
+  "output": 5061,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.12949
+ }
+}

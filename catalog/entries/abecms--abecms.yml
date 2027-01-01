@@ -1,0 +1,78 @@
+schema_version: 1
+id: abecms--abecms
+name: AbeCMS
+description: CMS for web agencies and editors that builds editing forms from HTML templates and publishes static pages.
+category: blog-cms
+keywords: [cms, blog, website builder, publishing, static site]
+stack: [javascript, nodejs, express, handlebars, react, sqlite]
+app_type: web
+features:
+  - text: Editor fields generated from tags in HTML templates
+    evidence: [src/cli/cms/templates/template.js]
+  - text: Post editor with page preview
+    evidence: [src/server/routes/get-main.js]
+  - text: Publishing writes static HTML pages and JSON data
+    evidence: [src/cli/cms/operations/post.js]
+  - text: Draft and publish workflow with reject and unpublish
+    evidence: [src/cli/cms/operations/post.js]
+  - text: Users with roles, route permissions and password reset
+    evidence: [src/server/routes/users/index.js]
+  - text: Image upload with thumbnails
+    evidence: [src/cli/cms/media/image.js]
+  - text: REST API returning posts as JSON
+    evidence: [src/server/routes/rest/posts.js]
+  - text: Plugins can add routes, hooks, menu entries and field types
+    evidence: [src/cli/extend/plugins.js]
+  - text: Page for designing a template
+    evidence: [src/server/routes/post-build-template.js]
+not_included: [Scheduled publishing, Reader comments, OAuth or single sign-on login, Two-factor login, Public sign-up]
+good_for: Agencies building blogs or multilingual sites from their own HTML templates
+not_for: People who want a hosted, ready-made site builder
+data_model: [post, revision, user, activity, reference, structure]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 627, loc: 79543, tokens: 827223}
+requires: [node 22]
+setup: [npm ci]
+build: npm run build:front
+run: ROOT="$PWD/tests/demo" node src/tasks/nodemon.js
+test: null
+port: 3000
+open: /abe/editor
+env_required: []
+config_files: []
+structure:
+  - {path: src/server/app.js, role: Express server setup}
+  - {path: src/server/routes, role: 'Back office, REST and post operation routes'}
+  - {path: src/cli/cms, role: 'Templates, editor, data, media and publishing logic'}
+  - {path: src/cli/core, role: 'Config, store, post manager and utilities'}
+  - {path: src/cli/users, role: 'Accounts, tokens and permissions'}
+  - {path: src/server/ui, role: React back office interface}
+  - {path: src/server/views, role: Handlebars page layouts}
+  - {path: src/cli/extend, role: Plugins and hooks}
+  - {path: src/index.js, role: abe command line}
+  - {path: tests/demo, role: Sample site used to run the server}
+customize:
+  - {what: 'Default settings, overridden by a site''s abe.json', where: src/cli/core/config/config.json}
+  - {what: Back office styles, where: src/server/ui/src/styles.css}
+  - {what: Back office header, where: src/server/views/partials/header.html}
+  - {what: Main menu entries, where: src/server/views/partials/main-menu.html}
+  - {what: Login page, where: src/server/views/users/login.html}
+  - {what: Sample site page templates, where: tests/demo/templates}
+  - {what: Email sending, where: src/cli/core/utils/mail.js}
+known_issues: [With users.enable false the back office has no login, abe uninstall crashes when ROOT is not set, Demo site in tests/demo has CC-BY and OFL licensed assets]
+source: https://github.com/abecms/abecms
+commit: "4a4fec0f06e255b8770de6a78b7dbc2bd27aebed"
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "8857c952375b5dd476dca86f890b90a5d6a2769b07334f6a56837d430b53dd9a"}
+copyright: Copyright (c) 2015-2018 Grégory Besson
+stars: 182
+last_upstream_commit: "2026-12-22"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

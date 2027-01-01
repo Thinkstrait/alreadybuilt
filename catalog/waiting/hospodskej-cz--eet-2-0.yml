@@ -1,0 +1,77 @@
+schema_version: 1
+id: hospodskej-cz--eet-2-0
+name: EET Gateway
+description: Signs, queues and sends sales to the Czech EET 2.0 tax service for POS software.
+category: developer-tool
+keywords: [eet, evidence trzeb, sales registration, cash register, pokladna, tax reporting]
+stack: [typescript, bun, hono, sqlite, zod]
+app_type: api
+features:
+  - text: HTTP API takes single sales or batches (JSON, CSV, XML)
+    evidence: [packages/server/src/app.ts]
+  - text: Normalizes field names, amounts and dates, with warnings
+    evidence: [packages/ingest/src/sale.ts]
+  - text: Signs and sends messages to the EET service
+    evidence: [packages/core/src/finito-transport.ts]
+  - text: Stores sales in SQLite before sending and resends failures
+    evidence: [packages/queue/src/queue.ts]
+  - text: Idempotency keys return the stored result on repeats
+    evidence: [packages/queue/src/queue.ts]
+  - text: Several registers and certificates, with expiry warnings
+    evidence: [packages/server/src/registers.ts]
+  - text: CLI to send, validate, manage the queue and inspect certificates
+    evidence: [packages/cli/src/run.ts]
+  - text: API clients for PHP, Python, C# and Java
+    evidence: [clients/php/src/Client.php]
+not_included: [Graphical interface for entering or browsing sales, Receipt printing, User accounts and roles, Postgres queue store, Certificate revocation checks]
+good_for: Developers connecting Czech cash register software to EET 2.0
+not_for: Shops wanting a ready cash register screen
+data_model: [SaleRecord, AttemptRecord]
+auth: [api-key]
+external_services: [Czech EET service and certificate]
+backing_services: []
+ui_languages: [cs]
+size: {files: 227, loc: 22812, tokens: 353818}
+requires: [bun 1.4.4]
+setup: [bun install --frozen-lockfile]
+build: null
+run: bun scripts/examples-server.ts 8080
+test: null
+port: 8080
+open: /health
+env_required: []
+config_files: []
+structure:
+  - {path: packages/core, role: 'EET message schema, certificates, signing and transport'}
+  - {path: packages/ingest, role: Reads and normalizes input formats}
+  - {path: packages/queue, role: 'Persistent queue, retry policy and SQLite store'}
+  - {path: packages/server, role: 'HTTP API, configuration and register loading'}
+  - {path: packages/cli, role: The eet command-line tool}
+  - {path: clients, role: 'API clients for PHP, Python, C# and Java'}
+  - {path: examples, role: Integration examples and sample configuration}
+  - {path: spec, role: 'EET schema, WSDL and CA certificates'}
+  - {path: docs, role: Documentation and OpenAPI file}
+  - {path: Dockerfile, role: Container image of the service}
+customize:
+  - {what: 'Registers, certificates, defaults (copy to eet.config.yaml)', where: examples/eet.config.example.yaml}
+  - {what: Configuration options and EET_ variables, where: packages/server/src/config.ts}
+  - {what: HTTP endpoints and request size limits, where: packages/server/src/app.ts}
+  - {what: Accepted input field names, where: packages/ingest/src/fields.ts}
+  - {what: Retry and backoff rules, where: packages/queue/src/policy.ts}
+  - {what: Database storage of the queue, where: packages/queue/src/sqlite-store.ts}
+  - {what: Certificate expiry warning period, where: packages/server/src/registers.ts}
+  - {what: Command-line commands, where: packages/cli/src/commands}
+known_issues: ['Needs eet.config.yaml and a .p12 certificate; ''bun run certs:playground'' fetches test ones.', No built-in production endpoint; set EET_ENDPOINT_PRODUCTION., 'README: untested on EET production and not externally audited.']
+source: https://github.com/hospodskej-cz/eet-2-0
+commit: "9bf7802cc50e8c3cbc99519efb9f21aa4f1b2a5d"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: fb5af90fe2e8b81e056048f04240efe992be21ccec0126401e19126026e64e1e}
+copyright: Copyright (c) 2026 Miloš Koželuh and EET Gateway contributors
+stars: 3
+last_upstream_commit: "2026-10-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

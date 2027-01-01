@@ -1,0 +1,76 @@
+schema_version: 1
+id: funkytrain--regesta
+name: Regesta
+description: Catalogues scanned genealogy documents in a local folder so researchers can find them.
+category: document-management
+keywords: [genealogy, family history, archive, parish records, scans, ancestors]
+stack: [typescript, nodejs, fastify, sqlite]
+app_type: web
+features:
+  - text: Indexes and watches a folder without changing files; finds duplicates
+    evidence: [src/indexer/indexer.ts, src/indexer/watcher.ts]
+  - text: Suggests records from file names for review
+    evidence: [src/indexer/filename-parser.ts]
+  - text: Editable ISAD(G) classification scheme
+    evidence: [src/server/scheme.ts]
+  - text: Searches file names and text inside documents
+    evidence: [src/server/search-query.ts]
+  - text: Viewer with image adjustments and marked entries
+    evidence: [src/web/app.js]
+  - text: Links people in documents to a Gramps tree
+    evidence: [src/server/matching.ts]
+  - text: Lists tree events that lack a document
+    evidence: [src/web/gaps.js]
+  - text: Draws a map of connected people, documents and places
+    evidence: [src/web/map.js, src/server/connections.ts]
+  - text: Exports catalogue data as CSV files
+    evidence: [src/server/export.ts, src/server/export-api.ts]
+  - text: Makes a daily backup copy of the database
+    evidence: [src/server/backup.ts]
+not_included: [User accounts and login, Uploading files from the browser, OCR or handwriting recognition, Writing changes back to Gramps]
+good_for: A genealogist self-hosting a large folder of scanned records on a home server.
+not_for: Public or multi-user sites needing access control, or scans that need OCR.
+data_model: [document, unit, description, entry, person, place]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, es]
+size: {files: 162, loc: 36036, tokens: 589111}
+requires: [node 22]
+setup: [npm ci]
+build: null
+run: npm run demo -- --lang en
+test: npm test
+port: 8081
+open: /api/summary
+env_required: []
+config_files: []
+structure:
+  - {path: src/server, role: 'Fastify API, SQLite schema, Gramps reader, export, backups'}
+  - {path: src/indexer, role: 'Folder scan, file name parser, text extraction, watcher'}
+  - {path: src/web, role: Plain JavaScript interface served as static files}
+  - {path: profiles, role: JSON vocabularies for file naming conventions}
+  - {path: src/demo, role: Builds a demo archive with invented data}
+  - {path: tests, role: 'Server, parser and browser interface tests'}
+customize:
+  - {what: 'Record type spellings, name matching rules and roles', where: profiles}
+  - {what: 'HTML page shell, including its title', where: src/web/index.html}
+  - {what: Colours and layout, where: src/web/style.css}
+  - {what: Spanish interface texts, where: src/web/lang/es.js}
+  - {what: Database tables, where: src/server/schema.sql}
+  - {what: 'Port, paths and profile, set in a .env copy', where: ".env.example"}
+  - {what: Document and data folders for Docker, where: docker-compose.yml}
+known_issues: ['No login: anyone who can reach the port can read and edit the catalogue.']
+source: https://github.com/funkytrain/Regesta
+commit: "4aa2773431b816b21eb708b5504a1220534087c7"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: e29f37a110eadba80e77986176ac3c2c91517037471dbd9dba0f69a5cdb8b0a2}
+copyright: Copyright (c) 2026 funkytrain
+stars: 7
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,176 @@
+{
+ "category": "blog-cms",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "digitalfabrik--lunes-cms",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 503,
+   "loc": 48725,
+   "tokens": 735631
+  },
+  "requires": [
+   "python 3.13",
+   "node 22",
+   "apt ffmpeg gettext libpq-dev"
+  ],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e '.[dev]'",
+   "npm ci",
+   "npm run build",
+   ".venv/bin/django-admin migrate"
+  ],
+  "build": null,
+  "run": ".venv/bin/django-admin runserver 0.0.0.0:8080",
+  "test": ".venv/bin/pytest",
+  "port": 8080,
+  "open": "/",
+  "env_required": [
+   "PIP_USER",
+   "SETUPTOOLS_SCM_PRETEND_VERSION",
+   "DJANGO_SETTINGS_MODULE",
+   "LUNES_CMS_DEBUG",
+   "LUNES_CMS_SECRET_KEY",
+   "LUNES_CMS_DB_HOST",
+   "LUNES_CMS_DB_PORT",
+   "LUNES_CMS_DB_NAME",
+   "LUNES_CMS_DB_USER",
+   "LUNES_CMS_DB_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/digitalfabrik/lunes-cms",
+  "commit": "0cfccaf4bab40feac078e959c95ee55c0bf66d19",
+  "main_language": "python",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+   },
+   {
+    "path": "NOTICE.md",
+    "sha256": "868af6f006aff6061722992b3a3a0ce82f60ab38e66348ec671fd2005924a089"
+   }
+  ],
+  "copyright": null,
+  "stars": 26,
+  "last_upstream_commit": "2026-12-28",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "lunes_cms/bildschatz/templates/bildschatz.html is under OFL-1.1",
+  "The page loads files from fonts.googleapis.com",
+  "Packages with a critical vulnerability: PyPI/django GHSA-c7wh-8726-4mmj"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Django content management system that starts with PostgreSQL, and only features such as AI generation need external accounts.",
+  "category": "blog-cms",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.13-bookworm",
+  "packages": [
+   "libpq-dev",
+   "gettext",
+   "ffmpeg"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "PIP_USER",
+    "value": "0"
+   },
+   {
+    "name": "SETUPTOOLS_SCM_PRETEND_VERSION",
+    "value": "1.0.0"
+   },
+   {
+    "name": "DJANGO_SETTINGS_MODULE",
+    "value": "lunes_cms.core.settings"
+   },
+   {
+    "name": "LUNES_CMS_DEBUG",
+    "value": "1"
+   },
+   {
+    "name": "LUNES_CMS_SECRET_KEY",
+    "value": "test"
+   },
+   {
+    "name": "LUNES_CMS_DB_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "LUNES_CMS_DB_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "LUNES_CMS_DB_NAME",
+    "value": "app"
+   },
+   {
+    "name": "LUNES_CMS_DB_USER",
+    "value": "app"
+   },
+   {
+    "name": "LUNES_CMS_DB_PASSWORD",
+    "value": "app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m venv .venv",
+   ".venv/bin/pip install -e '.[dev]'",
+   "npm ci",
+   "npm run build",
+   ".venv/bin/django-admin migrate"
+  ],
+  "build": null,
+  "run": ".venv/bin/django-admin runserver 0.0.0.0:8080",
+  "test": ".venv/bin/pytest",
+  "example": null,
+  "port": 8080,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/en/admin/login/?next=/",
+  "title": "Log in | Lunes Administration",
+  "elements": 7
+ },
+ "page_text": "Skip to main content\nSkip to navigation\n\nWelcome to the vocabulary management of Lunes!\n\nForgotten your password or username?\nLog in",
+ "attempts": 2,
+ "usage": {
+  "input": 31947,
+  "output": 3978,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.10367
+ }
+}

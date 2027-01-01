@@ -1,0 +1,76 @@
+schema_version: 1
+id: dwot--isley
+name: Isley
+description: Self-hosted grow journal for cannabis growers to log plants, strains, harvests and sensor readings.
+category: home-automation
+keywords: [cannabis, grow journal, grow tent, plant tracker, harvest log, cultivation]
+stack: [go, gin, sqlite, postgresql, javascript]
+app_type: web
+features:
+  - text: Logs plant stages, care activities and measurements
+    evidence: [service/plant_writes.go]
+  - text: Tracks strains, breeders, seed counts and lineage
+    evidence: [service/strains.go]
+  - text: Charts AC Infinity, EcoWitt and HTTP-pushed sensor readings
+    evidence: [watcher/watcher.go]
+  - text: Plant photos with text overlays
+    evidence: [utils/image.go]
+  - text: Scored smoke reports per harvest
+    evidence: [service/smoke_reports.go]
+  - text: Backup and restore
+    evidence: [handlers/backup_archive.go]
+  - text: REST API and optional MCP server with scoped keys
+    evidence: [apiv1/router.go, mcpserver/server.go]
+  - text: Two-factor login and optional read-only guest mode
+    evidence: [handlers/two_factor.go]
+not_included: [Alerts and notifications, 'Control of fans, lights or pumps', Multiple user accounts, Scheduled backups]
+good_for: A single grower keeping a private log of plants and tent climate
+not_for: Teams needing separate logins or compliance reporting
+data_model: [Plant, Strain, Breeder, Zone, Sensor, PlantActivity, SmokeReport]
+auth: [email-password, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, de, es, fr]
+size: {files: 581, loc: 80553, tokens: 1199391}
+requires: [go 1.27]
+setup: [go mod download, mkdir -p data uploads]
+build: go build -o isley .
+run: "./isley"
+test: go test ./...
+port: 8080
+open: /
+env_required: [ISLEY_DB_DRIVER]
+config_files: []
+structure:
+  - {path: main.go, role: 'Startup, first admin login and background jobs'}
+  - {path: app, role: Web engine setup and route groups}
+  - {path: routes/routes.go, role: Web interface routes}
+  - {path: handlers, role: HTTP handlers for the web interface}
+  - {path: service, role: Business logic shared with the API and MCP}
+  - {path: apiv1, role: REST API and its OpenAPI document}
+  - {path: mcpserver, role: MCP tools for AI assistants}
+  - {path: model/migrations, role: SQLite and PostgreSQL schema}
+  - {path: watcher, role: Sensor polling and camera snapshots}
+  - {path: web/templates, role: HTML pages}
+  - {path: web/static, role: CSS and JavaScript}
+customize:
+  - {what: Interface texts in four languages, where: utils/locales}
+  - {what: Colors and fonts, where: web/static/css/tokens.css}
+  - {what: Add a selectable theme, where: web/static/css/themes}
+  - {what: Default admin username and password, where: main.go}
+  - {what: Sensor vendor polling, where: watcher/watcher.go}
+  - {what: 'DB password and session secret, set in a copy named .env', where: ".env.example"}
+known_issues: [First start creates admin/isley; a password change is forced, 'With guest mode on, anonymous visitors can call POST /decorateImage', Bundled icon fonts are under CC-BY-4.0 and OFL-1.1]
+source: https://github.com/dwot/isley
+commit: bc9bedc3f6cf365d91211ab65d7bcdc5c860be62
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "3ce7c49a313cc9b19c617ac2efc680678e99151e08e776f3e8d23db930b17516"}
+copyright: Copyright (c) 2024 dwot
+stars: 89
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

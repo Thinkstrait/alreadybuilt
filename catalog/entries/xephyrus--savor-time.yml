@@ -1,0 +1,73 @@
+schema_version: 1
+id: xephyrus--savor-time
+name: SavorTime
+description: Restaurant ordering with a WeChat mini program for diners and a staff dashboard.
+category: restaurant
+keywords: [food ordering, cafe, menu, kitchen, dine-in]
+stack: [php, laravel, vuejs, uni-app, mysql, redis]
+app_type: web
+features:
+  - text: Table-QR dine-in and pickup orders
+    evidence: [uniapp/src/pages/checkout/checkout.vue]
+  - text: WeChat Pay and full refunds
+    evidence: [api/app/Services/Payment/WeChatPayGateway.php]
+  - text: Kitchen display board
+    evidence: [admin/src/views/KdsView.vue]
+  - text: Menu, variant and stock editing
+    evidence: [admin/src/views/MenuManageView.vue]
+  - text: Table opening, transfer and merge
+    evidence: [api/app/Services/Tables/TableService.php]
+  - text: Coupons and member points
+    evidence: [api/app/Services/Marketing/CouponService.php, api/app/Services/Marketing/MemberPointService.php]
+  - text: Sales reports
+    evidence: [admin/src/views/ReportsView.vue]
+  - text: Print jobs to log or HTTP webhook
+    evidence: [api/app/Services/Printing/PrintService.php]
+not_included: [Delivery orders, Partial refunds, Table reservations, Online balance top-up]
+good_for: Chinese restaurants taking orders in WeChat
+not_for: Delivery or non-WeChat diners
+data_model: [Store, DiningTable, Dish, DishSku, Order, Coupon, MemberAccount, StoreUser]
+auth: [oauth, email-password]
+external_services: [WeChat Mini Program, WeChat Pay]
+backing_services: [mysql, redis]
+ui_languages: [zh-CN]
+size: {files: 341, loc: 36245, tokens: 443399}
+requires: [php 8.5, composer, php extensions in composer.json, node 24]
+setup: [composer install --working-dir=api, 'php api/artisan key:generate', php api/artisan migrate --force, 'php api/artisan db:seed --class=AdminUserSeeder', npx --yes pnpm@12.30.1 install --frozen-lockfile --filter @savor-time/admin]
+build: null
+run: php api/artisan serve --port=8000 & npm run dev --prefix admin -- --host 0.0.0.0
+test: null
+port: 5173
+open: /
+env_required: []
+config_files:
+  - {path: api/.env, purpose: 'Local API settings: database, Redis, JWT secret and the admin seed account.'}
+structure:
+  - {path: api/routes/api.php, role: REST API routes}
+  - {path: api/app/Services, role: 'Business logic for orders, payments, tables and marketing'}
+  - {path: api/database/migrations, role: Database schema}
+  - {path: uniapp/src/pages, role: Customer mini program screens}
+  - {path: admin/src/views, role: Staff dashboard screens}
+  - {path: admin/src/router/index.ts, role: Dashboard routes and required permissions}
+customize:
+  - {what: 'WeChat, database and print keys, set in a copy', where: api/.env.example}
+  - {what: Mini program AppID, where: uniapp/src/manifest.json}
+  - {what: 'Payment timeout, cart limits, points rate', where: api/config/savor.php}
+  - {what: Staff role permissions, where: api/app/Enums/StoreRole.php}
+  - {what: Customer app tab labels and page titles, where: uniapp/src/pages.json}
+  - {what: Dashboard colors and design tokens, where: admin/src/styles/tokens.css}
+  - {what: API address for the customer app, where: uniapp/.env.production}
+known_issues: ['The commands were tested with mysql and redis at 127.0.0.1, mysql with users app and root, password app. Use your own values.', Needs the Laravel scheduler for expiry and printing, Points progress bar has a fixed 349 target, Error text hardcodes IP 192.168.1.5]
+source: https://github.com/Xephyrus/savor-time
+commit: "1459dd6eaafce83fb87aa8c415a42ae277dca897"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "699a388bb1805a4e755223a6d4aedbbb39374fd1fee2b12b55942bf42272c212"}
+copyright: Copyright (c) 2026 Xephyrus
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

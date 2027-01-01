@@ -1,0 +1,72 @@
+schema_version: 1
+id: women-coding-community--wcc-backend
+name: WCC Platform
+description: Backend API and admin portal for a community mentorship program and member records.
+category: admin-panel
+keywords: [mentorship, mentor, mentee, matching, community, members, nonprofit]
+stack: [java, spring-boot, postgresql, nextjs]
+app_type: api
+features:
+  - text: Mentor registration, approval, rejection and bans
+    evidence: [src/main/java/com/wcc/platform/controller/MentorController.java]
+  - text: Admin and mentor review of mentee applications
+    evidence: [src/main/java/com/wcc/platform/controller/MenteeApplicationController.java]
+  - text: Mentorship cycles and match management
+    evidence: [src/main/java/com/wcc/platform/controller/MentorshipAdminMatchesController.java]
+  - text: Feedback submission and moderation
+    evidence: [src/main/java/com/wcc/platform/controller/FeedbackController.java]
+  - text: Content API for website pages
+    evidence: [src/main/java/com/wcc/platform/controller/MentorshipPagesController.java]
+  - text: Single, bulk and template emails
+    evidence: [src/main/java/com/wcc/platform/controller/EmailController.java]
+  - text: Admin portal for members
+    evidence: [admin-wcc-app/pages/admin/members/index.tsx]
+not_included: [Online payments, Public website pages, In-app chat]
+good_for: Communities running mentorship programs
+not_for: Teams wanting a ready public website
+data_model: [Member, Mentor, Mentee, MentorshipCycle, MenteeApplication, MentorshipMatch, Feedback, Page, UserAccount]
+auth: [email-password, api-key]
+external_services: []
+backing_services: [postgresql, smtp]
+ui_languages: [en]
+size: {files: 778, loc: 67013, tokens: 1061275}
+requires: [gradle 8, java 21]
+setup: [gradle testClasses --no-daemon]
+build: gradle bootJar --no-daemon
+run: java -jar build/libs/wcc-backend-0.0.1-SNAPSHOT.jar
+test: null
+port: 8080
+open: /swagger-ui/index.html
+env_required: [SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME, SPRING_DATASOURCE_PASSWORD, SPRING_MAIL_HOST, SPRING_MAIL_PORT]
+config_files: []
+structure:
+  - {path: src/main/java/com/wcc/platform/controller, role: REST endpoints}
+  - {path: src/main/java/com/wcc/platform/service, role: Business logic}
+  - {path: src/main/java/com/wcc/platform/repository, role: Data access}
+  - {path: src/main/resources/db/migration, role: Database migrations}
+  - {path: admin-wcc-app, role: Next.js admin portal}
+  - {path: admin-wcc-app/pages/admin, role: Admin portal screens}
+  - {path: docker/docker-compose.qa.yml, role: Full local stack with seed data}
+  - {path: scripts, role: 'Setup, seed, import and backup scripts'}
+customize:
+  - {what: Admin portal colours and theme, where: admin-wcc-app/theme.ts}
+  - {what: Admin portal page frame, where: admin-wcc-app/components/AdminLayout.tsx}
+  - {what: Which roles can open portal pages, where: admin-wcc-app/lib/access.ts}
+  - {what: 'API address for the portal, set in a copy', where: admin-wcc-app/.env.example}
+  - {what: Security filter chain and password encoder, where: src/main/java/com/wcc/platform/configuration/SecurityConfig.java}
+  - {what: Mentorship notification emails, where: src/main/java/com/wcc/platform/service/MentorshipNotificationService.java}
+  - {what: 'Database schema, through new migrations', where: src/main/resources/db/migration}
+known_issues: ['The commands were tested with postgresql and smtp at 127.0.0.1, postgresql with user app, password app. Use your own values.', Application withdrawal needs only the API key, Feedback by ID needs only the API key, /actuator paths are open]
+source: https://github.com/Women-Coding-Community/wcc-backend
+commit: "8a37030484bc6e99515b6ea7380ae6fb38dcdb81"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "34ec44a089b13c8843ba4eb9337e1a532014d853852940568baf13151616e8a8"}
+copyright: Copyright (c) 2024 Women Coding Community
+stars: 25
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

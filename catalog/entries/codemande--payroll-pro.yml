@@ -1,0 +1,81 @@
+schema_version: 1
+id: codemande--payroll-pro
+name: PayrollPro
+description: Payroll app for small businesses with pay runs, payslips, leave and a staff portal.
+category: hr-recruiting
+keywords: [payroll, payslips, salary, wages, hr, leave, attendance]
+stack: [javascript, react, express, nodejs, postgresql, supabase]
+app_type: web
+features:
+  - text: Lockable payroll runs
+    evidence: [server/src/controllers/payrollRunController.js]
+  - text: Tax and statutory deduction rules
+    evidence: [server/src/utils/taxRules.js]
+  - text: PDF payslips
+    evidence: [client/src/lib/payslip.js]
+  - text: CSV/Excel employee import
+    evidence: [server/src/controllers/employeeImportController.js]
+  - text: Leave approval, attendance, unpaid-day pay cuts
+    evidence: [server/src/controllers/leaveController.js, server/src/utils/payrollMath.js]
+  - text: Employee self-service portal
+    evidence: [server/src/controllers/meController.js]
+  - text: Multi-company, multi-currency
+    evidence: [server/src/middleware/company.js]
+  - text: Admin, HR and read-only roles
+    evidence: [server/src/utils/permissions.js]
+  - text: Append-only audit log
+    evidence: [server/src/controllers/auditController.js]
+  - text: Emails payslips via Brevo
+    evidence: [server/src/controllers/emailController.js]
+not_included: [Bank salary transfers, 'Overtime, bonuses or allowances', Year-to-date tax calculation, Forgotten-password reset by email]
+good_for: Small firms with their own tax rules
+not_for: Paying salaries from the app
+data_model: [Company, Employee, PayrollRun, TaxRuleSet, LeaveRequest, Attendance, AuditLog]
+auth: [email-password]
+external_services: [Supabase]
+backing_services: []
+ui_languages: [en]
+size: {files: 346, loc: 38450, tokens: 738772}
+requires: [node 22]
+setup: [npm ci --prefix server, npm ci --prefix client]
+build: null
+run: node server/src/demoServer.js & npm run dev --prefix client
+test: npm test --prefix server && npm test --prefix client
+port: 5173
+open: /
+env_required: [DEMO_FAKE_DATABASE, PORT, NODE_ENV, CLIENT_URL, VITE_API_URL]
+config_files: []
+structure:
+  - {path: client/src/pages, role: Admin and employee portal screens}
+  - {path: client/src/components, role: Layout and interface parts}
+  - {path: client/src/lib, role: 'Client logic, including payslip PDFs'}
+  - {path: server/src/routes, role: API routes}
+  - {path: server/src/controllers, role: Request handlers}
+  - {path: server/src/models, role: Database access}
+  - {path: server/src/utils, role: 'Payroll, tax and validation logic'}
+  - {path: server/src/middleware, role: 'Sign-in, role and company checks'}
+  - {path: server/supabase/migrations, role: Database schema}
+  - {path: server/src/demoServer.js, role: Demo server for trying the app}
+customize:
+  - {what: Layout of payslip PDFs downloaded in the browser, where: client/src/lib/payslip.js}
+  - {what: Layout of emailed payslip PDFs, where: server/src/mail/payslipPdf.js}
+  - {what: 'Browser PDF logo and fallback name, set in a copy', where: client/.env.example}
+  - {what: Starter tax rule presets, where: server/src/utils/taxPresets.js}
+  - {what: Pay periods per year and attendance rules, where: server/src/config/payroll.js}
+  - {what: Role permissions, where: server/src/utils/permissions.js}
+  - {what: 'Database and email keys, set in a copy of this file', where: server/.env.example}
+  - {what: Admin menu and app name in the sidebar, where: client/src/components/AppLayout.jsx}
+known_issues: [Needs Supabase with the SQL migrations applied, Assumes 13 salary payments a year unless PAYROLL_MONTHS_PER_YEAR is set]
+source: https://github.com/codemande/Payroll-Pro
+commit: f0cbe9f9f1490b625ac1945a03d1934fa06eeca5
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5a0f7aaacd6a7179745dc475faa41aea57ab9c0d916e1a3632c19a90b4c7393c"}
+copyright: Copyright (c) 2026 Jason Ugoh
+stars: 0
+last_upstream_commit: "2026-12-09"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,135 @@
+{
+ "category": "restaurant",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "xephyrus--savor-time",
+  "backing_services": [
+   "mysql",
+   "redis"
+  ],
+  "size": {
+   "files": 341,
+   "loc": 36245,
+   "tokens": 443399
+  },
+  "requires": [
+   "php 8.5",
+   "composer",
+   "php extensions in composer.json",
+   "node 24"
+  ],
+  "setup": [
+   "composer install --working-dir=api",
+   "php api/artisan key:generate",
+   "php api/artisan migrate --force",
+   "php api/artisan db:seed --class=AdminUserSeeder",
+   "npx --yes pnpm@12.30.1 install --frozen-lockfile --filter @savor-time/admin"
+  ],
+  "build": null,
+  "run": "php api/artisan serve --port=8000 & npm run dev --prefix admin -- --host 0.0.0.0",
+  "test": null,
+  "port": 5173,
+  "open": "/",
+  "env_required": [],
+  "config_files": [
+   {
+    "path": "api/.env",
+    "purpose": "Local API settings: database, Redis, JWT secret and the admin seed account."
+   }
+  ],
+  "source": "https://github.com/Xephyrus/savor-time",
+  "commit": "1459dd6eaafce83fb87aa8c415a42ae277dca897",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "699a388bb1805a4e755223a6d4aedbbb39374fd1fee2b12b55942bf42272c212"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Xephyrus",
+  "stars": 0,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from fonts.googleapis.com",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete restaurant ordering system (Laravel API, admin web app, mini program) that starts with MySQL and Redis; only WeChat login and payment need real accounts.",
+  "category": "restaurant",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.5-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "pdo_mysql",
+   "intl",
+   "bcmath",
+   "pcntl",
+   "zip"
+  ],
+  "node": "24",
+  "services": [
+   "mysql",
+   "redis"
+  ],
+  "env": [],
+  "config_files": [
+   {
+    "path": "api/.env",
+    "content": "APP_NAME=SavorTime\nAPP_ENV=local\nAPP_KEY=\nAPP_DEBUG=true\nAPP_URL=http://127.0.0.1:8000\nAPP_TIMEZONE=Asia/Shanghai\nJWT_SECRET=test-jwt-secret-for-local-use-only-0123456789\nADMIN_SEED_EMAIL=admin@example.com\nADMIN_SEED_PASSWORD=test-password-123\nADMIN_SEED_STORE_ID=1\nLOG_CHANNEL=stack\nLOG_STACK=daily\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=app\nDB_USERNAME=app\nDB_PASSWORD=app\nDB_TIMEZONE=+08:00\nSESSION_DRIVER=file\nQUEUE_CONNECTION=redis\nCACHE_STORE=redis\nREDIS_CLIENT=predis\nREDIS_HOST=127.0.0.1\nREDIS_PORT=6379\nWECHAT_MINI_MOCK=true\nPRINT_DRIVER=log\n",
+    "purpose": "Local API settings: database, Redis, JWT secret and the admin seed account."
+   }
+  ],
+  "setup": [
+   "composer install --working-dir=api",
+   "php api/artisan key:generate",
+   "php api/artisan migrate --force",
+   "php api/artisan db:seed --class=AdminUserSeeder",
+   "npx --yes pnpm@12.30.1 install --frozen-lockfile --filter @savor-time/admin"
+  ],
+  "build": null,
+  "run": "php api/artisan serve --port=8000 & npm run dev --prefix admin -- --host 0.0.0.0",
+  "test": "cd api && php artisan test",
+  "example": null,
+  "port": 5173,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5173",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5173/login?redirect=/dashboard",
+  "title": "员工登录 · SavorTime 管理后台",
+  "elements": 5
+ },
+ "page_text": "正在加载管理后台\nSavorTime\n好食光 · 门店工作台\n\nSavor every bite. Clean every plate.\n\n把每一桌\n照顾好。\n\n从接单、出餐到清台，在同一个工作台里掌握门店的节奏。\n\n好食光\nSTAFF\nACCESS\n\nSavorTime / Admin · 2026\n\nSTAFF ACCESS\n\n员工登录\n\n使用已绑定门店角色的员工账号进入后台。\n\n邮箱\n密码\n进入工作台\n\n还没有账号？请由管理员在 API 目录执行 php artisan savor:staff 创建。",
+ "attempts": 2,
+ "usage": {
+  "input": 52719,
+  "output": 5094,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15638
+ }
+}

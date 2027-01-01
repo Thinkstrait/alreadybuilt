@@ -1,0 +1,73 @@
+schema_version: 1
+id: hybitz--hyacc
+name: Hyacc
+description: Japanese bookkeeping, payroll and tax forms for small companies and sole traders.
+category: accounting
+keywords: [accounting, bookkeeping, ledger, payroll, tax return, japan, small business]
+stack: [ruby, ruby-on-rails, mysql]
+app_type: web
+features:
+  - text: Journal entries with consumption tax and receipts
+    evidence: [app/controllers/journals_controller.rb]
+  - text: Simple slip entry with templates
+    evidence: [app/controllers/simple_slips_controller.rb]
+  - text: Balance sheet and income statement
+    evidence: [app/controllers/financial_statements_controller.rb]
+  - text: Corporate tax return schedules
+    evidence: [app/controllers/financial_return_statements_controller.rb]
+  - text: Payroll and bonuses with insurance and tax
+    evidence: [app/models/payroll.rb]
+  - text: Year-end adjustment deductions
+    evidence: [app/models/exemption.rb]
+  - text: Fixed asset and investment records
+    evidence: [app/models/journal_detail.rb, app/models/investment.rb]
+not_included: [e-Tax electronic filing, Multiple currencies, Bank statement import, Customer invoices, Cash flow statement]
+good_for: Japanese small firms and sole traders keeping their own books
+not_for: Businesses outside Japan or non-Japanese speakers
+data_model: [Company, FiscalYear, Account, Journal, JournalDetail, Employee, Payroll, Exemption, Asset]
+auth: [email-password, oauth]
+external_services: []
+backing_services: [mysql]
+ui_languages: [ja]
+size: {files: 972, loc: 51494, tokens: 701376}
+requires: [ruby 3.4, node 22, apt default-libmysqlclient-dev, apt imagemagick libsqlite3-dev, apt libyaml-dev]
+setup: [bundle config set --local path vendor/bundle, bundle install, 'bin/rails db:schema:load db:seed']
+build: null
+run: bin/rails server -b 0.0.0.0 -p 3000
+test: null
+port: 3000
+open: /
+env_required: [DATABASE_URL, MYSQL_HOST, LANG, LC_ALL]
+config_files: []
+structure:
+  - {path: app/controllers, role: Request handling for each screen}
+  - {path: app/models, role: 'Records, payroll, tax and report logic'}
+  - {path: app/models/reports, role: Calculations for tax return forms}
+  - {path: app/models/auto, role: Automatic journal generation}
+  - {path: app/views, role: Screens and printable forms}
+  - {path: app/utils, role: Constants and shared accounting helpers}
+  - {path: config/routes, role: 'Routes split into mm, hr, bs and report areas'}
+  - {path: config/first_boot, role: CSV master data loaded at first setup}
+  - {path: db/schema.rb, role: Database schema}
+customize:
+  - {what: Default chart of accounts, where: config/first_boot/accounts.csv}
+  - {what: Default sub-accounts, where: config/first_boot/sub_accounts.csv}
+  - {what: Default slip templates, where: config/first_boot/simple_slip_templates.csv}
+  - {what: Japanese labels and field names, where: config/locales/hyacc.ja.yml}
+  - {what: 'Account codes, types and options', where: app/utils/hyacc_const.rb}
+  - {what: Payroll calculation rules, where: app/models/payroll.rb}
+  - {what: Tax return form layouts, where: app/views/financial_return_statements}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', 'Slip template search builds JSON by hand, so quotes in remarks break it', 'PDF output needs wkhtmltopdf, which the Gemfile does not include', Google sign-in needs Google OAuth credentials]
+source: https://github.com/hybitz/hyacc
+commit: f4c5a920f14ddc493c8066ff3595c93db537e28f
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6cb056b406494bc9d5eadce6e6a2ed47ef8bffd8bb7de7f4afb4f66e258ff0cd"}
+copyright: Copyright (c) 2014 hybitz
+stars: 4
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

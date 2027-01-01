@@ -1,0 +1,79 @@
+schema_version: 1
+id: itsbykus--bukla
+name: Bukla
+description: Booking pages and payments for hairdressers, coaches and other service sellers.
+category: scheduling
+keywords: [booking, appointment, reservation, salon, barber, coach, deposit, memberships, randevu]
+stack: [php, laravel, filament, livewire, postgresql]
+app_type: web
+features:
+  - text: Public booking with phone code check
+    evidence: [app/Livewire/BookingSheet.php]
+  - text: Open slots from staff hours
+    evidence: [app/Booking/AvailabilityService.php]
+  - text: Deposit or full payment via iyzico or PayTR
+    evidence: [app/Payments/PaymentGateways.php]
+  - text: Packages, memberships, file sales
+    evidence: [app/Models/Offer.php]
+  - text: WhatsApp confirmations and reminders
+    evidence: [app/Messaging/CustomerMessenger.php]
+  - text: AI assistant books over WhatsApp
+    evidence: [app/Assistant/BookingAssistant.php]
+  - text: Google Calendar sync
+    evidence: [app/Google/SyncBusyBlocks.php]
+  - text: Subscription plans for businesses
+    evidence: [app/Billing/EnforceSubscriptions.php]
+not_included: [Coupon codes, Appointment waiting list, Walk-in queue numbers, Public REST API]
+good_for: Turkish booking SaaS for salons and coaches
+not_for: Non-Turkish payment needs
+data_model: [Tenant, Offer, StaffMember, Appointment, Customer, Order, Subscription]
+auth: [email-password, other]
+external_services: [iyzico (only for payments), PayTR (optional payments), 'WhatsApp Cloud API (messages, codes)', Google Calendar (optional sync), Paraşüt (optional invoicing), Anthropic API (optional AI assistant)]
+backing_services: [postgresql]
+ui_languages: [tr, en]
+size: {files: 668, loc: 52819, tokens: 899879}
+requires: [php 8.4, composer, php extensions in composer.json, node 22]
+setup: [cp .env.example .env, composer install, 'php artisan key:generate', php artisan migrate --seed --force, npm ci]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /panel/login
+env_required: [DB_DATABASE, DB_USERNAME, DB_PASSWORD]
+config_files: []
+structure:
+  - {path: app/Booking, role: 'Availability, booking, cancel and reschedule rules'}
+  - {path: app/Livewire, role: Public booking sheet and customer bookings page}
+  - {path: app/Filament, role: Business and superadmin panels}
+  - {path: app/Payments, role: 'Payment gateways, checkout, refunds, payouts'}
+  - {path: app/Billing, role: Plans and business subscriptions}
+  - {path: app/WhatsApp, role: WhatsApp Cloud API and webhook handling}
+  - {path: app/Assistant, role: AI booking assistant}
+  - {path: app/Tenancy, role: Tenant isolation and PostgreSQL row level security}
+  - {path: routes/web.php, role: 'Public pages, webhooks, OAuth callbacks'}
+  - {path: routes/console.php, role: Scheduled jobs}
+  - {path: database/migrations, role: Database schema}
+  - {path: deploy, role: Docker compose files for production}
+customize:
+  - {what: 'Plan prices, commissions, staff limits (seed)', where: database/seeders/PlanSeeder.php}
+  - {what: 'Domains and service keys, set in .env copied from this file', where: ".env.example"}
+  - {what: Interface texts in Turkish and English, where: lang}
+  - {what: Legal document texts, where: resources/views/legal}
+  - {what: 'Payment hold time, payout delay, grace days', where: config/payments.php}
+  - {what: AI assistant instructions, where: app/Assistant/SystemPrompt.php}
+  - {what: Root page and public routes, where: routes/web.php}
+  - {what: Public component styles, where: resources/css/bukla-components.css}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'DB role must not be superuser, or RLS is off', / shows the default Laravel page, Legal texts are drafts, Bukla name and logo are not MIT]
+source: https://github.com/itsbykus/bukla
+commit: "2e75b099bbcca7e45e614561cda832c46c4a54c9"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: a25633e1545ac3eae73a54300eb79f787b73cf083e97ee6ecb347f76ec28d82c}
+copyright: Copyright (c) 2026 Bukla katkıcıları
+stars: 0
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

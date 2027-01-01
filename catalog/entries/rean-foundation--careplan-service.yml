@@ -1,0 +1,71 @@
+schema_version: 1
+id: rean-foundation--careplan-service
+name: REAN Careplan Service
+description: API for authoring health care plans and enrolling participants in them.
+category: health-tracking
+keywords: [care plan, patient program, rehab, maternity, enrollment]
+stack: [typescript, nodejs, express, sequelize, mysql]
+app_type: api
+features:
+  - text: Create, search and edit 25 asset types such as articles and goals
+    evidence: [src/startup/router.ts]
+  - text: Manage care plans with JSON export and import
+    evidence: [src/api/careplan/careplan/careplan.routes.ts]
+  - text: Place assets in a plan by day and time slot
+    evidence: [src/api/careplan/careplan.activity/careplan.activity.routes.ts]
+  - text: Enroll participants in plans with dated tasks
+    evidence: [src/api/enrollment/enrollment/enrollment.controller.delegate.ts]
+  - text: Record participant responses, goals and priorities
+    evidence: [src/startup/router.ts]
+  - text: Upload and download files
+    evidence: [src/api/file.resource/file.resource.routes.ts]
+not_included: [Web or mobile interface, Sign-up and login endpoints, Sending reminders to participants, API key checks for client apps, Rule-based dynamic scheduling]
+good_for: A backend for teams building health programs and enrolling patients.
+not_for: Anyone needing an app with screens.
+data_model: [Careplan, CareplanCategory, CareplanActivity, Participant, Enrollment, EnrollmentTask]
+auth: [other]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 475, loc: 47463, tokens: 735869}
+requires: [node 24]
+setup: [npm ci, cp seed.data/default.users.seed.sample.json seed.data/default.users.seed.json, cp seed.data/internal.clients.seed.sample.json seed.data/internal.clients.seed.json]
+build: null
+run: npx ts-node --files ./src/index.ts
+test: null
+port: 7272
+open: /api/v1/
+env_required: [NODE_ENV, PORT, API_VERSION, THIS_BASE_URL, API_CLIENT_ACCESS_TOKEN_SECRET, USER_ACCESS_TOKEN_SECRET, CIPHER_SALT, DATABASE_DIALECT, DB_DIALECT, DB_HOST, DB_PORT, DB_USER_NAME, DB_USER_PASSWORD, DB_NAME, STORAGE_BUCKET]
+config_files: []
+structure:
+  - {path: src/index.ts, role: Entry point that loads .env and starts the app}
+  - {path: src/startup, role: 'Route registration, seeding, injection and scheduler'}
+  - {path: src/api, role: 'Routes, controllers, validators and access rules'}
+  - {path: src/api/assets, role: One folder for each care plan asset type}
+  - {path: src/database, role: 'Sequelize models, connection and data services'}
+  - {path: src/domain.types, role: Types and enums for the domain}
+  - {path: src/auth, role: Token verification and role permission checks}
+  - {path: src/modules, role: 'File storage, event consumers and SMS'}
+  - {path: seed.data, role: 'Role privileges, cron schedules and seed samples'}
+  - {path: tests/test-suite, role: API test files}
+customize:
+  - {what: Default care plan categories, where: src/startup/seeder.ts}
+  - {what: 'Asset types, time slots and asset code prefixes', where: src/domain.types/assets/asset.types.ts}
+  - {what: 'Database and storage settings, in a .env copy of this file', where: ".env.sample"}
+  - {what: 'Storage, messaging and SMS providers when NODE_ENV is local', where: careplan.config.local.json}
+  - {what: How user tokens are checked, where: src/auth/custom/custom.user.authenticator.ts}
+  - {what: 'Daily reminder job, now empty', where: src/startup/scheduler.ts}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', 'Needs an externally issued JWT signed with USER_ACCESS_TOKEN_SECRET, with SessionId', POST /api/v1/promotion/promotion-to has no auth check, 'Model associations load only from .js files, so ts-node runs skip them', "2 packages have critical vulnerabilities"]
+source: https://github.com/REAN-Foundation/careplan-service
+commit: a72b20882fae459df30092e81582fc8cd7c10237
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f785a20e43440acacca9fb3d7569362e0a7022f5b43f7fa78c5a96901d953b8b}
+copyright: Copyright (c) 2021 REAN-Foundation
+stars: 5
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

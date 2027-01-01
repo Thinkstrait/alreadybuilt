@@ -1,0 +1,75 @@
+schema_version: 1
+id: unc-csxl--csxl.unc.edu
+name: CSXL
+description: University CS department portal for room booking, office hours, TA hiring and events.
+category: school-management
+keywords: [university, office hours, ta hiring, room booking, coworking, student clubs]
+stack: [python, fastapi, angular, postgresql]
+app_type: web
+features:
+  - text: Seat and room reservations
+    evidence: [backend/services/coworking/reservation.py]
+  - text: Office hours ticket queue
+    evidence: [backend/services/office_hours/ticket.py]
+  - text: Course sites and rosters
+    evidence: [backend/services/academics/course_site.py]
+  - text: TA hiring applications
+    evidence: [backend/services/academics/hiring.py]
+  - text: TA hiring offers
+    evidence: [backend/api/academics/hiring_offers.py, backend/services/academics/offer_workflow.py]
+  - text: Event registration
+    evidence: [backend/api/events/events.py, backend/entities/event_registration_entity.py]
+  - text: Organization directory
+    evidence: [backend/services/organization.py]
+  - text: News articles
+    evidence: [backend/services/article.py]
+  - text: 'Signage data: office hours, rooms, seats, news, events'
+    evidence: [backend/services/signage.py]
+not_included: [Email notifications, Online payments, Gradebook, Password sign-up]
+good_for: A CS department running a lab space and TA hiring
+not_for: Schools without their own single sign-on
+data_model: [User, Organization, Event, Reservation, Course, OfficeHours, Application, HiringAssignment]
+auth: [sso]
+external_services: [UNC sign-in server]
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 702, loc: 78781, tokens: 1090521}
+requires: [python 3.15, node 22, apt libpq-dev]
+setup: [pip install --user uv, python -m uv sync --project backend --locked, cd frontend && npx --yes pnpm@10.17.1 install --frozen-lockfile, backend/.venv/bin/python -m backend.script.reset_demo]
+build: cd frontend && npx ng build --configuration development --output-path ../static && cp -r ../static/browser/. ../static/
+run: backend/.venv/bin/python -m uvicorn backend.main:app --host 0.0.0.0 --port 8080
+test: backend/.venv/bin/python -m pytest backend/test/models
+port: 8080
+open: /
+env_required: [MODE, POSTGRES_DATABASE, POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_HOST, POSTGRES_PORT, HOST, JWT_SECRET, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, TZ]
+config_files: []
+structure:
+  - {path: backend/main.py, role: FastAPI app and router list}
+  - {path: backend/api, role: HTTP routes}
+  - {path: backend/services, role: Business logic}
+  - {path: backend/entities, role: SQLAlchemy tables}
+  - {path: backend/models, role: Pydantic models}
+  - {path: backend/migrations/versions, role: Database migrations}
+  - {path: frontend/src/app, role: Angular feature modules}
+  - {path: backend/script/reset_demo.py, role: Demo data setup script}
+customize:
+  - {what: Sign-in server and login rules, where: backend/api/authentication.py}
+  - {what: Booking limits and office-hour room blocks, where: backend/services/coworking/policy.py}
+  - {what: Navigation bar template, where: frontend/src/app/navigation/navigation.component.html}
+  - {what: Theme stylesheet, where: frontend/src/styles/theme.scss}
+  - {what: Top-level routing, where: frontend/src/app/app-routing.module.ts}
+  - {what: Database connection settings, where: backend/database.py}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Sign In redirects to csxl.unc.edu, 'In development mode /auth/as/{onyen}/{pid} needs no password', certifi has a critical vulnerability]
+source: https://github.com/unc-csxl/csxl.unc.edu
+commit: c71f4488ef5a220c7a141c9f34871a4ab5bf0881
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "94830ab0b28b56be5a97242a499e92a4377f16ddf36bcb61bb7512fb41aa18b5"}
+copyright: Copyright (c) 2023 Kris Jordan
+stars: 21
+last_upstream_commit: "2026-12-17"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

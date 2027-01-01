@@ -1,0 +1,74 @@
+schema_version: 1
+id: bitbybit-ar--bitbybit-run
+name: BitByBit RUN
+description: Browser running race for up to four players who eat well and dodge junk food, themed on Bitcoin.
+category: game
+keywords: [game, race, multiplayer, bitcoin, food, scams, education]
+stack: [typescript, nextjs, react, phaser, postgresql]
+app_type: web
+features:
+  - text: Races for up to 4 players, synced over Nostr relays
+    evidence: [lib/multiplayer/match-client.ts]
+  - text: Lobby to create or join open races
+    evidence: [components/game/match-browser.tsx]
+  - text: Energy, junk-food poison and speed boosts
+    evidence: [lib/game/simulation.ts]
+  - text: Demo without login and solo practice
+    evidence: [components/game/play-stage.tsx]
+  - text: Leaderboard of race results
+    evidence: ['app/[locale]/leaderboard/page.tsx']
+  - text: Lightning tip to the race winner
+    evidence: [components/game/zap-winner.tsx, lib/lightning/zap.ts]
+  - text: Fake scam ads linked to lessons
+    evidence: [components/layout/fake-ads/fake-ads.tsx, lib/learn/catalog.ts]
+  - text: Sign-in by Nostr extension, remote signer or secret key
+    evidence: ['app/[locale]/sign-in/signin-client.tsx']
+not_included: [Email or social login, Chat between players, Tournaments or seasons, Entry fees or automatic prize payouts, Server-side verification of race play]
+good_for: Casual community or event races around Bitcoin, healthy eating and spotting scams.
+not_for: Contests with real prizes, or audiences that need email login.
+data_model: [users, authNonces, matches, results, counters]
+auth: [other]
+external_services: [Neon database]
+backing_services: []
+ui_languages: [es, en]
+size: {files: 361, loc: 32981, tokens: 402381}
+requires: [node 24]
+setup: [npm ci]
+build: null
+run: npm run dev
+test: npm run test:unit && npm run test:multiplayer
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: 'app/[locale]', role: Localized pages}
+  - {path: app/api, role: 'Routes for sign-in, match results and counters'}
+  - {path: components/game, role: 'Lobby, race and results screens'}
+  - {path: lib/game, role: 'Race rules, track, rendering and sound'}
+  - {path: lib/multiplayer, role: 'Match state, Nostr transport and result saving'}
+  - {path: lib/nostr, role: Signers and login verification}
+  - {path: lib/db, role: Database schema and client}
+  - {path: lib/learn, role: Lesson articles in Spanish and English}
+  - {path: messages, role: Interface texts}
+customize:
+  - {what: Interface texts and crowd sign slogans, where: messages}
+  - {what: 'Speed, energy, poison and scoring rules', where: lib/game/config.ts}
+  - {what: Food types, where: lib/game/foods.ts}
+  - {what: Playable characters, where: lib/game/characters.ts}
+  - {what: Relays used for multiplayer, where: lib/multiplayer/relays.ts}
+  - {what: 'Public site URL, set in a copy of this file', where: ".env.example"}
+known_issues: ['Leaderboard trusts standings sent by a player''s browser, so results can be forged.', Uses Neon's database driver; plain PostgreSQL likely needs code changes., Multiplayer needs internet access to public Nostr relays.]
+source: https://github.com/bitbybit-ar/bitbybit-run
+commit: "49617954a28d73229d865520e0e4fd5f9398549d"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6eb6c6e38c87fe5bbfa5a6674acbba9705affb1f626794fcb9193eb925ff686a"}
+copyright: Copyright (c) 2026 bitbybit-ar
+stars: 5
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

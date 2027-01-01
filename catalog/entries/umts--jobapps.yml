@@ -1,0 +1,69 @@
+schema_version: 1
+id: umts--jobapps
+name: Jobapps
+description: Job application and interview tracking for applicants and hiring staff.
+category: hr-recruiting
+keywords: [job applications, hiring, recruitment, applicant tracking, interviews, student jobs, careers]
+stack: [ruby, ruby-on-rails, mariadb, bootstrap]
+app_type: web
+features:
+  - text: Staff manage positions and build their application forms
+    evidence: [app/models/application_draft.rb]
+  - text: Staff deny applicants or schedule interviews
+    evidence: [app/controllers/application_submissions_controller.rb]
+  - text: Email notices and interview calendar files
+    evidence: [app/models/interview.rb]
+  - text: CSV export and demographic totals
+    evidence: [app/models/application_submission.rb]
+  - text: PDF copy of an application
+    evidence: [app/pdfs/print_record_pdf.rb]
+not_included: [Password sign-up, Editing or withdrawing submitted applications, Candidate ratings]
+good_for: Student or part-time hiring in an organization with Microsoft sign-in
+not_for: Public job boards for anonymous visitors
+data_model: [User, Department, Position, ApplicationTemplate, ApplicationDraft, Question, ApplicationSubmission, Interview, Unavailability, Subscription]
+auth: [sso]
+external_services: [Microsoft Entra ID]
+backing_services: [mariadb]
+ui_languages: [en]
+size: {files: 335, loc: 9624, tokens: 139965}
+requires: [ruby 4.0.10, node 26]
+setup: [bin/setup --skip-server]
+build: npm run build && npm run build:css
+run: bin/rails server -p 3000
+test: null
+port: 3000
+open: /rails/mailers
+env_required: [DATABASE_URL, BUNDLE_PATH]
+config_files: []
+structure:
+  - {path: config/routes.rb, role: URL map}
+  - {path: app/controllers, role: Request handling}
+  - {path: app/models, role: Records and hiring logic}
+  - {path: app/policies, role: 'Access rules for applicants, staff and admins'}
+  - {path: app/views, role: HAML pages and email templates}
+  - {path: app/mailers/jobapps_mailer.rb, role: Notification emails}
+  - {path: db/schema.rb, role: Database schema}
+  - {path: config/locales/en.yml, role: Interface messages}
+customize:
+  - {what: Home page heading and welcome text, where: app/views/dashboard/student.haml}
+  - {what: Header logo and banner, where: app/views/layouts/_navbar.haml}
+  - {what: Organization colors and styling, where: app/assets/stylesheets/umass.scss}
+  - {what: Email sender address, where: app/mailers/application_mailer.rb}
+  - {what: 'Mail server, link host and error recipients', where: config/environments/production.rb}
+  - {what: Equal opportunity statement on the form, where: app/views/application_templates/show.haml}
+  - {what: Ethnicity and gender choices, where: app/models/application_submission.rb}
+  - {what: Database connection, where: config/database.yml}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', Signed-in users can load another applicant's answers via load_id, Reminder emails for saved applications are never sent, 'Old applications are looked up by form ID, not position ID', Deleting a position with applications fails but reports success, Production needs new Rails credentials with Entra ID settings]
+source: https://github.com/umts/jobapps
+commit: "153e7b8c149a1ee2d9c6f68204b8bcaa34851cb8"
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "327966bbb6797c38ef980cc8125002ad4cf564a31c2f42181f4cfb7a38789038"}
+copyright: Copyright (c) 2015 UMass Transit Service
+stars: 5
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

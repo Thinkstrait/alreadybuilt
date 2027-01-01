@@ -1,0 +1,75 @@
+schema_version: 1
+id: danieldczreload--mypills-api
+name: MyPills API
+description: REST API for apps that track patients' medications, dose schedules and reminders.
+category: health-tracking
+keywords: [pills, medicine, medication, dose reminder, healthcare, treatment]
+stack: [php, symfony, postgresql, doctrine]
+app_type: api
+features:
+  - text: Google or Microsoft sign-in
+    evidence: [src/Identity/UI/Http/AuthController.php]
+  - text: Patient profiles and medications
+    evidence: [src/Medication/UI/Http/MedicationController.php]
+  - text: Dose schedules and dose events
+    evidence: [src/DoseEvent/Domain/DoseEventExpander.php]
+  - text: Push dose reminders
+    evidence: [src/Notification/Infrastructure/FcmPushNotificationGateway.php]
+  - text: Google and Microsoft calendar sync
+    evidence: [src/CalendarIntegration/UI/Http/CalendarController.php]
+  - text: Change sync for offline clients
+    evidence: [src/Profile/Application/Query/SyncProfileHandler.php]
+  - text: Medication groups
+    evidence: [src/Taxonomy/UI/Http/TaxonomyGroupController.php]
+not_included: [Web or mobile UI, Password sign-in, Drug interaction checks, Pill stock tracking, Caregiver sharing, Adherence reports]
+good_for: Backend for a medication reminder mobile app
+not_for: People wanting a ready app with screens
+data_model: [Account, PatientProfile, Medication, Schedule, DoseEvent, DeviceToken, CalendarLink, TaxonomyGroup]
+auth: [oauth]
+external_services: [Google OAuth, Microsoft Entra ID, Firebase Cloud Messaging]
+backing_services: [postgresql]
+ui_languages: [en, es]
+size: {files: 327, loc: 23745, tokens: 370771}
+requires: [php 8.5, composer, php extensions in composer.json, apt libicu-dev libpq-dev libsodium-dev, apt libzip-dev unzip]
+setup: [composer install, 'php bin/console doctrine:migrations:migrate --no-interaction', 'php bin/console debug:router']
+build: null
+run: php -S 0.0.0.0:8000 -t public
+test: null
+port: 8000
+open: /health
+env_required: [APP_ENV, APP_SECRET, DATABASE_URL, OAUTH_TOKEN_ENCRYPTION_KEY]
+config_files: []
+structure:
+  - {path: src/Identity, role: 'Sign-in, accounts and refresh tokens'}
+  - {path: src/Profile, role: Patient profiles and change sync}
+  - {path: src/Medication, role: Medication records}
+  - {path: src/Schedule, role: Dose schedule rules}
+  - {path: src/DoseEvent, role: Dose occurrences and tracking}
+  - {path: src/Notification, role: 'Devices, preferences and reminders'}
+  - {path: src/CalendarIntegration, role: Google and Microsoft calendar connections}
+  - {path: src/Taxonomy, role: Medication groups}
+  - {path: src/Shared, role: 'Authentication, message buses, uploads and shared values'}
+  - {path: config/services.yaml, role: Service wiring and adapter choice}
+  - {path: migrations, role: Database schema}
+customize:
+  - {what: Allowed dose units, where: src/Shared/Domain/ValueObject/DoseUnit.php}
+  - {what: Rules for when reminders are sent, where: src/Notification/Domain/ReminderDispatchPolicy.php}
+  - {what: Reminder sending and message, where: src/Notification/Application/Command/SendDoseReminderHandler.php}
+  - {what: Background job intervals, where: src/Notification/Infrastructure/DoseReminderScheduleProvider.php}
+  - {what: Upload file types and size limit, where: src/Shared/Infrastructure/Storage/FileUploadService.php}
+  - {what: 'Push, sign-in and calendar adapters', where: config/services.yaml}
+  - {what: 'Default secrets, .env overrides compose.yaml fallbacks', where: ".env"}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Microsoft sign-in does not check which app the token is for; accounts link by email, Dev mode accepts fake Google tokens, Reminders need a separate worker process]
+source: https://github.com/danieldczreload/MyPills-api
+commit: d1a2e9124e02c3142ed62b1b2c55c98e58a5ed47
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "3f5373062162d7506a9c13569a6a68e5adf66af2b736dcc77cdb35f2f9c5d8b9"}
+copyright: Copyright (c) Fabien Potencier
+stars: 0
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

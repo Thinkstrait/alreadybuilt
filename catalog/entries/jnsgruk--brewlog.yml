@@ -1,0 +1,80 @@
+schema_version: 1
+id: jnsgruk--brewlog
+name: Brewlog
+description: Self-hosted log of coffee roasts, bags, brews and cafe visits for specialty coffee enthusiasts.
+category: recipes
+keywords: [coffee, brew journal, filter coffee, beans, roastery, cafe, tasting notes]
+stack: [rust, axum, sqlite, askama, datastar]
+app_type: web
+features:
+  - text: Record roasters and their roasts
+    evidence: [src/application/routes/api/coffee/roasts.rs]
+  - text: Log brews and deduct the dose from the bag
+    evidence: [src/infrastructure/repositories/coffee/brews.rs]
+  - text: Check in cups at cafes; find cafes nearby
+    evidence: [src/application/routes/api/coffee/checkin.rs, src/infrastructure/foursquare.rs]
+  - text: Fill in coffee details from a bag photo using AI
+    evidence: [src/infrastructure/ai.rs]
+  - text: Timeline and statistics with country maps
+    evidence: [src/application/routes/app/stats.rs]
+  - text: Photos for roasters, cafes, gear and brews
+    evidence: [src/application/routes/api/images.rs]
+  - text: Passkey sign-in and API tokens
+    evidence: [src/application/routes/api/auth/webauthn.rs]
+  - text: CLI client and REST API
+    evidence: [src/presentation/cli/mod.rs]
+  - text: JSON backup and restore
+    evidence: [src/infrastructure/backup.rs]
+not_included: [Ratings or scores, Inviting more users, Separate data per user]
+good_for: A coffee enthusiast's self-hosted brewing journal
+not_for: Coffee shop sales or private per-person logs
+data_model: [Roaster, Roast, Bag, Brew, Gear, Cafe, Cup, User]
+auth: [other, api-key]
+external_services: [OpenRouter or OpenAI-compatible endpoint, Foursquare (optional)]
+backing_services: []
+ui_languages: [en]
+size: {files: 283, loc: 47037, tokens: 631183}
+requires: [rust 1, node 22, apt clang cmake libssl-dev mold, apt pkg-config]
+setup: [npm install --no-save tailwindcss @tailwindcss/cli, cargo fetch --locked]
+build: PATH="$PWD/node_modules/.bin:$PATH" cargo build --locked
+run: "./target/debug/brewlog serve"
+test: PATH="$PWD/node_modules/.bin:$PATH" cargo test --locked
+port: 3000
+open: /
+env_required: [BREWLOG_OPENROUTER_API_KEY, BREWLOG_BIND_ADDRESS]
+config_files: []
+structure:
+  - {path: src/main.rs, role: Entry point for the server and CLI commands}
+  - {path: src/domain, role: Entities and repository traits}
+  - {path: src/infrastructure, role: 'SQL repositories, AI, Foursquare, backup, CLI HTTP client'}
+  - {path: src/application/routes/api, role: REST API handlers}
+  - {path: src/application/routes/app, role: Web page handlers and static asset routes}
+  - {path: src/application/services, role: Timeline events and stats recomputation}
+  - {path: src/presentation, role: CLI commands and web view models}
+  - {path: templates, role: Askama pages and partials}
+  - {path: static, role: 'CSS source, browser scripts and icons'}
+  - {path: migrations, role: SQLite schema}
+  - {path: tests, role: 'Server, CLI and browser tests'}
+customize:
+  - {what: Brand name in the top bar, where: templates/partials/nav.html}
+  - {what: Colors and component styles, where: static/css/input.css}
+  - {what: Page head and shared layout, where: templates/base.html}
+  - {what: AI extraction prompts and provider calls, where: src/infrastructure/ai.rs}
+  - {what: Server settings and default AI model, where: src/presentation/cli/mod.rs}
+  - {what: Database schema changes (add a new migration), where: migrations}
+  - {what: Author's domain and Fly.io deployment settings, where: fly.toml}
+  - {what: Content security policy for external files, where: src/application/routes/mod.rs}
+known_issues: [Server needs an OpenRouter key or AI endpoint URL to start, Records can be read without signing in, static/js/components/world-map.js is CC-BY-SA-3.0, Pages load files from cdn.jsdelivr.net]
+source: https://github.com/jnsgruk/brewlog
+commit: eb9c9ae24132cfd3b1f292e7053df84af3c99e6c
+main_language: rust
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "1e453d3082a30059d8f67e6ae4f12bd53da1c3485c9e2557ccb19ef376e0ddf2"}
+copyright: null
+stars: 18
+last_upstream_commit: "2026-12-19"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,67 @@
+schema_version: 1
+id: tno--knowledge-engine
+name: Knowledge Engine
+description: Server that lets devices and software systems exchange data using a shared ontology.
+category: developer-tool
+keywords: [data exchange, interoperability, integration, ontology, iot]
+stack: [java, jetty, jersey, apache-jena]
+app_type: api
+features:
+  - text: REST API to send ask and post requests to other knowledge bases
+    evidence: [smart-connector-rest-server/src/main/java/eu/knowledge/engine/rest/api/impl/ProactiveApiServiceImpl.java]
+  - text: Long polling to receive and answer incoming requests
+    evidence: [smart-connector-rest-server/src/main/java/eu/knowledge/engine/rest/api/impl/ReactiveApiServiceImpl.java]
+  - text: Reasoner that matches and combines exchanges, with levels 1 to 5
+    evidence: [smart-connector/src/main/java/eu/knowledge/engine/smartconnector/impl/ReasonerProcessor.java]
+  - text: Directory service through which runtimes find each other
+    evidence: [knowledge-directory/src/main/java/eu/knowledge/engine/knowledgedirectory/KerApiImpl.java]
+  - text: Admin API that reports connected knowledge bases
+    evidence: [admin-ui/src/main/java/eu/knowledge/engine/admin/MetadataKB.java]
+not_included: [Graphical web interface, User accounts or API authentication, Database persistence, Built-in HTTPS]
+good_for: Developers linking sensors, devices and data systems from different vendors through a shared ontology.
+not_for: End users who want a ready app with screens.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 286, loc: 33792, tokens: 533621}
+requires: [maven 3, java 25]
+setup: [mvn package -pl reasoner]
+build: mvn clean package -DskipTests
+run: java -jar smart-connector-rest-dist/target/smart-connector-rest-dist-1.5.1-SNAPSHOT-with-dependencies.jar 8280
+test: mvn -o test -pl reasoner
+port: 8280
+open: /rest/sc
+env_required: []
+config_files: []
+structure:
+  - {path: smart-connector/src/main/java, role: Connector logic and messaging between runtimes}
+  - {path: smart-connector-api/src/main/java, role: Java API interfaces}
+  - {path: smart-connector-rest-server/src/main, role: REST API and its OpenAPI spec}
+  - {path: smart-connector-rest-dist, role: Runnable server and Dockerfile}
+  - {path: reasoner/src/main/java, role: Rule-based reasoner}
+  - {path: knowledge-directory/src/main, role: Runtime discovery service}
+  - {path: admin-ui/src/main, role: 'Admin REST API, no screens'}
+  - {path: examples, role: Docker Compose examples}
+customize:
+  - {what: Default runtime settings such as port and reasoner level, where: smart-connector/src/main/resources/META-INF/microprofile-config.properties}
+  - {what: REST API contract, where: smart-connector-rest-server/src/main/resources/openapi-sc.yaml}
+  - {what: Allowed web origins of the runtime API, where: smart-connector-rest-server/src/main/java/eu/knowledge/engine/rest/api/CORSFilter.java}
+  - {what: REST port in the Docker image, where: smart-connector-rest-dist/Dockerfile}
+  - {what: Admin API contract, where: admin-ui/src/main/resources/openapi-admin-ui.yaml}
+  - {what: Directory port and lease time, where: knowledge-directory/src/main/java/eu/knowledge/engine/knowledgedirectory/Main.java}
+known_issues: [REST API has no authentication and allows any web origin., Registrations are held in memory., The project calls its Eclipse Dataspace integration unstable., Handling of error messages between connectors is not implemented., "4 npm packages have critical vulnerabilities."]
+source: https://github.com/TNO/knowledge-engine
+commit: "13a92b2ad08e65690de5fb7c91ce0c0d986f4136"
+main_language: java
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "2bf709c7cd4ee51fc1ab29cec65de6b1d9136f81977196341ff21b6f64a589a0"}
+copyright: Copyright 2022 TNO (Netherlands Organisation for Applied Scientific
+stars: 56
+last_upstream_commit: "2026-11-20"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 5, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

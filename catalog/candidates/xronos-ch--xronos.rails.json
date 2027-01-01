@@ -1,0 +1,171 @@
+{
+ "category": "database-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "xronos-ch--xronos.rails",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 728,
+   "loc": 31486,
+   "tokens": 451393
+  },
+  "requires": [
+   "ruby 3.3.12",
+   "node 22",
+   "apt build-essential libboost-all-dev",
+   "apt libpq-dev libvips42"
+  ],
+  "setup": [
+   "bundle install",
+   "npx --yes yarn@1 install --frozen-lockfile --ignore-scripts",
+   "bin/build_calibrator",
+   "bin/rails db:prepare"
+  ],
+  "build": "npx --yes yarn@1 build && npx --yes yarn@1 build:css",
+  "run": "bin/rails server -b 0.0.0.0 -p 3000",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "POSTGRES_DB",
+   "SKIP_TEST_DATABASE",
+   "REGISTRATION_PASSPHRASE",
+   "ADMIN_USER_ID",
+   "ADMIN_USER_EMAIL",
+   "ADMIN_USER_PASSWORD",
+   "ADMIN_USER_NAME"
+  ],
+  "config_files": [],
+  "source": "https://github.com/xronos-ch/xronos.rails",
+  "commit": "b76c5be5b0ffa009a7774b66a3662817e1e63075",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENCE",
+    "sha256": "e6ba86e1358008a3ac2661d81ccd028430e7c7a17a4d28d12228216d76e31de7"
+   }
+  ],
+  "copyright": "Copyright (c) 2019 XRONOS authors",
+  "stars": 8,
+  "last_upstream_commit": "2026-12-17",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "app/views/layouts/application.html.erb is under CC-BY-4.0",
+  "app/views/sites/descriptions/_excerpt.html.erb is under CC-BY-SA-4.0",
+  "Packages with a critical vulnerability: RubyGems/websocket-driver GHSA-pf93-24xc-xgxc",
+  "Runs scripts during installation: package.json: postinstall: update-browserslist-db"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "XRONOS is a complete Rails web application for chronometric data that needs only PostgreSQL to start; external APIs are used by some features only.",
+  "category": "database-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:3.3.12-bookworm",
+  "packages": [
+   "build-essential",
+   "libpq-dev",
+   "libboost-all-dev",
+   "libvips42"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_DB",
+    "value": "app"
+   },
+   {
+    "name": "SKIP_TEST_DATABASE",
+    "value": "true"
+   },
+   {
+    "name": "REGISTRATION_PASSPHRASE",
+    "value": "test"
+   },
+   {
+    "name": "ADMIN_USER_ID",
+    "value": "1"
+   },
+   {
+    "name": "ADMIN_USER_EMAIL",
+    "value": "admin@example.com"
+   },
+   {
+    "name": "ADMIN_USER_PASSWORD",
+    "value": "testpassword123"
+   },
+   {
+    "name": "ADMIN_USER_NAME",
+    "value": "Test Admin"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle install",
+   "npx --yes yarn@1 install --frozen-lockfile --ignore-scripts",
+   "bin/build_calibrator",
+   "bin/rails db:prepare"
+  ],
+  "build": "npx --yes yarn@1 build && npx --yes yarn@1 build:css",
+  "run": "bin/rails server -b 0.0.0.0 -p 3000",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "XRONOS",
+  "elements": 51
+ },
+ "page_text": "Browse data\nAbout \nTools \nNews\n Search\nSign in \n\nOpen chronometric data for archaeology\n\n Search\nPhoto: Şahin Sezer Dinçer on Unsplash\n0\n\nSites\n\n0\n\nRadiocarbon dates\n\n0\n\nTypological dates\n\nComing soon! \n—\n\nDendro dates\n\nWhat is XRONOS?\n\nXRONOS is an open data infrastructure for the backbone of the archaeological record – chronology. It provides open access to published radiocarbon dates and other chronometric data from any period, anywhere in the world.\n\nLearn more\nGet involved\n\nXRONOS is an open repository and curation platform for chronometric data from archaeological contexts worldwide.\n\nSupported by\n\nDATA\nBrowser\nSchema\nAPI\nABOUT\nAcknowledgements\nThis work is licensed under a Creative Commons Attribution 4.0 International License .\nXRONOS web v1.3.1.9000  ",
+ "attempts": 2,
+ "usage": {
+  "input": 42038,
+  "output": 4412,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1282
+ }
+}

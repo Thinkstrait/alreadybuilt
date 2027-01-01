@@ -1,0 +1,73 @@
+schema_version: 1
+id: bcgov--pims
+name: PIMS
+description: Inventory of government land and buildings and surplus disposal, for public agency staff.
+category: real-estate
+keywords: [property, real estate, land, buildings, surplus, disposal, government, map]
+stack: [typescript, react, express, postgresql]
+app_type: web
+features:
+  - text: Clustered property map with a sidebar
+    evidence: [react-app/src/App.tsx]
+  - text: Records for parcels and buildings
+    evidence: [express-api/src/routes/parcelsRouter.ts, express-api/src/routes/buildingsRouter.ts]
+  - text: Admin spreadsheet import of properties
+    evidence: [express-api/src/routes/propertiesRouter.ts]
+  - text: Excel export of table and map data
+    evidence: [react-app/src/utilities/downloadExcelFile.ts]
+  - text: Disposal projects with statuses, tasks and notes
+    evidence: [express-api/src/services/projects/projectsServices.ts]
+  - text: Project email notices with resend and cancel
+    evidence: [express-api/src/routes/notificationsRouter.ts]
+  - text: Access requests and user roles
+    evidence: [express-api/src/routes/usersRouter.ts]
+not_included: [Online payments or bidding, Public search without sign-in, Photo or document attachments, Password sign-in]
+good_for: Public bodies tracking and disposing of surplus land and buildings
+not_for: Rentals, sales listings or equipment tracking; use outside BC needs rework
+data_model: [Parcel, Building, Project, Agency, User]
+auth: [sso]
+external_services: [BC Geocoder, LTSA titles, CHES email service, Keycloak SSO]
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 521, loc: 51374, tokens: 826179}
+requires: [node 22]
+setup: [npx -y pnpm@10 --dir express-api install, npx -y pnpm@10 --dir react-app install, 'npm --prefix express-api run typeorm -- migration:run -d src/appDataSource.ts']
+build: null
+run: npm --prefix express-api run dev & npm --prefix react-app run dev
+test: null
+port: 3000
+open: /
+env_required: [POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB, POSTGRES_PORT, API_HTTP_PORT, FRONTEND_URL, BACKEND_URL, SSO_CLIENT_ID, SSO_CLIENT_SECRET, SSO_AUTH_SERVER_URL, CSS_API_CLIENT_ID, CSS_API_CLIENT_SECRET, CHES_EMAIL_ENABLED]
+config_files:
+  - {path: express-api/pnpm-workspace.yaml, purpose: 'Gets SheetJS 0.20.3 from the npm registry, as cdn.sheetjs.com is unreachable'}
+  - {path: react-app/pnpm-workspace.yaml, purpose: 'Gets SheetJS 0.20.3 from the npm registry, as cdn.sheetjs.com is unreachable'}
+structure:
+  - {path: react-app/src/App.tsx, role: Page routes and role guards}
+  - {path: react-app/src/pages, role: Top-level screens}
+  - {path: react-app/src/components, role: 'Map, table and record screens'}
+  - {path: express-api/src/express.ts, role: API setup and route mounting}
+  - {path: express-api/src/routes, role: API endpoints}
+  - {path: express-api/src/services, role: Business logic and outside service calls}
+  - {path: express-api/src/typeorm, role: Database entities and migrations}
+customize:
+  - {what: Landing page texts, where: react-app/src/constants/strings.ts}
+  - {what: Colours and typography, where: react-app/src/themes/appTheme.ts}
+  - {what: 'SSO, database and email values, set in a .env copy', where: ".env-template"}
+  - {what: System sender address, where: express-api/src/constants/config.ts}
+  - {what: Project statuses visible to other agencies, where: express-api/src/constants/projectStatus.ts}
+  - {what: Recipient and queue logic for project emails, where: express-api/src/services/notifications/notificationServices.ts}
+  - {what: 'Email triggers and delays, via a new migration', where: express-api/src/typeorm/Migrations}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', Sign-in needs a Keycloak server; only the landing page was tested, Needs internet for files from unpkg.com and cdnjs.cloudflare.com]
+source: https://github.com/bcgov/PIMS
+commit: a04040361b2bb9efe334db146cdf3d7030517157
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+copyright: null
+stars: 53
+last_upstream_commit: "2026-12-15"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,106 @@
+{
+ "category": "developer-tool",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "wycliffrotich-dev--aethergrid",
+  "backing_services": [],
+  "size": {
+   "files": 756,
+   "loc": 80815,
+   "tokens": 1168766
+  },
+  "requires": [
+   "python 3.12"
+  ],
+  "setup": [
+   "python -m pip install --require-hashes --only-binary=:all: -r requirements-build.lock",
+   "python -m pip install --require-hashes --only-binary=:all: -r requirements-dev.lock",
+   "python -m pip install --no-deps --no-build-isolation -e ."
+  ],
+  "build": null,
+  "run": "python -m uvicorn app.presentation.api:app --host 0.0.0.0 --port 8000",
+  "test": null,
+  "port": 8000,
+  "open": "/livez",
+  "env_required": [
+   "NEUROMESH_STORAGE_BACKEND",
+   "NEUROMESH_DB_PATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/wycliffRotich-dev/aethergrid",
+  "commit": "885f85f6242898be6a4288056dc349ebc2b99771",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "566eb387ca9ca5cfbd22bd1f1cb30202aaf0bf5cffacac21f83968a03d0b5fed"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Wycliffe Rotich",
+  "stars": 32,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete job-orchestration control plane with an HTTP API, and it can run on its SQLite backend without any external account or service.",
+  "category": "developer-tool",
+  "app_type": "api",
+  "verify": "api",
+  "image": "python:3.12-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "NEUROMESH_STORAGE_BACKEND",
+    "value": "sqlite"
+   },
+   {
+    "name": "NEUROMESH_DB_PATH",
+    "value": "neuromesh.db"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "python -m pip install --require-hashes --only-binary=:all: -r requirements-build.lock",
+   "python -m pip install --require-hashes --only-binary=:all: -r requirements-dev.lock",
+   "python -m pip install --no-deps --no-build-isolation -e ."
+  ],
+  "build": null,
+  "run": "python -m uvicorn app.presentation.api:app --host 0.0.0.0 --port 8000",
+  "test": "NEUROMESH_DB_PATH=:memory: python -m pytest -q --ignore-glob='*postgres*' tests/presentation tests/architecture tests/support tests/infrastructure/repositories",
+  "example": null,
+  "port": 8000,
+  "open": "/livez",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"status\":\"alive\"}",
+ "attempts": 2,
+ "usage": {
+  "input": 54196,
+  "output": 3101,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1394
+ }
+}

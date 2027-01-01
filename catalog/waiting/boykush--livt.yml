@@ -1,0 +1,77 @@
+schema_version: 1
+id: boykush--livt
+name: livt
+description: Shows product discovery notes and a glossary from git as sticky-note boards and MCP context.
+category: developer-tool
+keywords: [product discovery, story mapping, example mapping, requirements, glossary, sticky notes]
+stack: [go, cobra, tailwindcss]
+app_type: cli
+features:
+  - text: Builds a static site from Markdown and YAML files
+    evidence: [cmd/build.go]
+  - text: Sticky-note boards for story maps and example mappings
+    evidence: [internal/builder/build_board.go]
+  - text: Local preview server with live reload
+    evidence: [internal/server/server.go]
+  - text: Diff view between git revisions
+    evidence: [internal/builder/build_diff.go]
+  - text: Glossary with a page per term
+    evidence: [internal/builder/build_term.go]
+  - text: Tasks page with open questions and unagreed rules
+    evidence: [internal/builder/builder.go]
+  - text: Read-only MCP server over stdio or HTTP
+    evidence: [internal/mcp/server.go]
+  - text: Collects test comments that cite rules
+    evidence: [internal/collect/scan.go]
+  - text: Checks that accepted rules have approval from named people
+    evidence: [internal/agreement/check.go]
+not_included: [Editing boards in the browser, User accounts or sign-in, Database storage, Real-time collaboration]
+good_for: Teams keeping story maps and example mappings in git for people and coding agents
+not_for: Teams that want to draw or edit boards in a browser
+data_model: [Opportunity, StoryMap, Story, ExampleMapping, Rule, Term, DesignRule]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en, ja]
+size: {files: 309, loc: 34687, tokens: 531697}
+requires: [go 1.26]
+setup: [go mod download]
+build: go build -o livt .
+run: "./livt serve"
+test: go test ./...
+port: 3000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: main.go, role: Entry point; embeds livt's own glossary and report}
+  - {path: cmd, role: CLI commands}
+  - {path: internal/builder, role: Static site generator}
+  - {path: internal/builder/templates, role: HTML page and component templates}
+  - {path: internal/parser, role: Readers for the Markdown and YAML files}
+  - {path: internal/domain, role: Data types and rule statuses}
+  - {path: internal/mcp, role: 'MCP server, tools and resources'}
+  - {path: internal/diff, role: Comparison of git revisions}
+  - {path: internal/collect, role: Scanner for citations in code repositories}
+customize:
+  - {what: 'Site language, en or ja', where: livt.yaml}
+  - {what: English interface texts, where: internal/i18n/en.go}
+  - {what: Japanese interface texts, where: internal/i18n/ja.go}
+  - {what: Colours and sticky-note theme, where: internal/builder/templates/_theme.html}
+  - {what: Side menu and branding, where: internal/builder/templates/_sidebar.html}
+  - {what: Rule statuses, where: internal/domain/rule_status.go}
+  - {what: Input folders read by build and serve, where: cmd/build.go}
+known_issues: [Pages load Tailwind from cdn.tailwindcss.com and need internet, serve and HTTP MCP have no sign-in; serve listens on all interfaces, main.go embeds livt's own content; removing it breaks the build]
+source: https://github.com/boykush/livt
+commit: "480e1abc62b26e9f7f50a2f4c5b7aaadcf00d296"
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9e0e848eb7e68f45c08f0f0c8fd6c2698d949a1f5bd7364df4f5c459e494bb16"}
+copyright: Copyright (c) 2026 boykush
+stars: 3
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

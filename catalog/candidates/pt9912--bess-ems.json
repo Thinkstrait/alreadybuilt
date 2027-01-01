@@ -1,0 +1,137 @@
+{
+ "category": "home-automation",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "pt9912--bess-ems",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 537,
+   "loc": 59238,
+   "tokens": 974780
+  },
+  "requires": [
+   "dotnet sdk 10.0"
+  ],
+  "setup": [
+   "dotnet restore BatteryEms.sln --locked-mode"
+  ],
+  "build": "dotnet build src/host/BatteryEms.Host -c Release --no-restore",
+  "run": "Bess__SchemaDirectory=\"$PWD/config/schema\" Bess__AssetConfigPath=\"$PWD/config/examples/asset.single-bess.json\" dotnet run --project src/host/BatteryEms.Host -c Release --no-build",
+  "test": "dotnet test tests/hexagon/BatteryEms.Domain.Tests",
+  "port": 8080,
+  "open": "/operator/",
+  "env_required": [
+   "ASPNETCORE_URLS",
+   "ASPNETCORE_ENVIRONMENT",
+   "Bess__PersistenceConnectionString",
+   "Bess__ScheduleSolver__Backend",
+   "ApiTokens__Tokens__0__Token",
+   "ApiTokens__Tokens__0__Operator",
+   "ApiTokens__Tokens__0__Role"
+  ],
+  "config_files": [],
+  "source": "https://github.com/pt9912/bess-ems",
+  "commit": "0632269d71299da9fa77275706fe7fdab7eef8b6",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "81fe4252da0f67a8e45f325bf0262b62f0b03cad7a57b9c38c0d4eec60e405b5"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 pt9912",
+  "stars": 3,
+  "last_upstream_commit": "2026-07-16",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete battery energy management service with an API and operator console that needs only PostgreSQL, while field hardware and MQTT are optional adapters.",
+  "category": "home-automation",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "ASPNETCORE_URLS",
+    "value": "http://0.0.0.0:8080"
+   },
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   },
+   {
+    "name": "Bess__PersistenceConnectionString",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "Bess__ScheduleSolver__Backend",
+    "value": "or_tools"
+   },
+   {
+    "name": "ApiTokens__Tokens__0__Token",
+    "value": "test"
+   },
+   {
+    "name": "ApiTokens__Tokens__0__Operator",
+    "value": "operator-1"
+   },
+   {
+    "name": "ApiTokens__Tokens__0__Role",
+    "value": "operator"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "dotnet restore BatteryEms.sln --locked-mode"
+  ],
+  "build": "dotnet build src/host/BatteryEms.Host -c Release --no-restore",
+  "run": "Bess__SchemaDirectory=\"$PWD/config/schema\" Bess__AssetConfigPath=\"$PWD/config/examples/asset.single-bess.json\" dotnet run --project src/host/BatteryEms.Host -c Release --no-build",
+  "test": "dotnet test tests/hexagon/BatteryEms.Domain.Tests",
+  "example": null,
+  "port": 8080,
+  "open": "/operator/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8080",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8080/operator/",
+  "title": "BESS EMS Operator",
+  "elements": 7
+ },
+ "page_text": "BESS EMS\n\nOperator console\n\nAPI ok\nRefresh\nASSET\nsingle-bess-1\n \nOPERATOR TOKEN\nRUN LOOKUP\nLoad\nSYSTEM\nok\n1/1/2027, 12:10:05 PM\nREGELLEISTUNG\ndisabled\n1/1/2027, 12:10:05 PM\nASSET\nsingle-bess-1\n100 kWh\nOPERATOR STOP\ninactive\n-\nStatus\nSOC\n-\nPower\n-\nAvailable\n-\nFault\n-\nQuality\n-\nObserved\n-\nCommand\nMode\nStop\nPower\n0 kW\nReason\nno-snapshot\nValid until\n1/1/2027, 12:10:10 PM\nSource\nFallback\nSchedules\nTYPE\tVERSION\tHORIZON\tWINDOWS\nNo active schedules\nRun\nRun\nnot selected\nStop\n Activate stop",
+ "attempts": 3,
+ "usage": {
+  "input": 101923,
+  "output": 5985,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.26369
+ }
+}

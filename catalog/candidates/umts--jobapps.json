@@ -1,0 +1,115 @@
+{
+ "category": "hr-recruiting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "umts--jobapps",
+  "backing_services": [
+   "mariadb"
+  ],
+  "size": {
+   "files": 335,
+   "loc": 9624,
+   "tokens": 139965
+  },
+  "requires": [
+   "ruby 4.0.10",
+   "node 26"
+  ],
+  "setup": [
+   "bin/setup --skip-server"
+  ],
+  "build": "npm run build && npm run build:css",
+  "run": "bin/rails server -p 3000",
+  "test": null,
+  "port": 3000,
+  "open": "/rails/mailers",
+  "env_required": [
+   "DATABASE_URL",
+   "BUNDLE_PATH"
+  ],
+  "config_files": [],
+  "source": "https://github.com/umts/jobapps",
+  "commit": "153e7b8c149a1ee2d9c6f68204b8bcaa34851cb8",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "327966bbb6797c38ef980cc8125002ad4cf564a31c2f42181f4cfb7a38789038"
+   }
+  ],
+  "copyright": "Copyright (c) 2015 UMass Transit Service",
+  "stars": 5,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Rails job application system running on MariaDB, and it starts without Microsoft Entra ID; its own pages answer 401 with the development sign-in screen until someone signs in, so the check opens the built-in mailer preview page.",
+  "category": "hr-recruiting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:4.0.10-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "26",
+  "services": [
+   "mariadb"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "trilogy://app:app@127.0.0.1:3306/app"
+   },
+   {
+    "name": "BUNDLE_PATH",
+    "value": "vendor/bundle"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bin/setup --skip-server"
+  ],
+  "build": "npm run build && npm run build:css",
+  "run": "bin/rails server -p 3000",
+  "test": "bundle exec rspec spec/models spec/services spec/mailers spec/requests",
+  "example": null,
+  "port": 3000,
+  "open": "/rails/mailers",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/rails/mailers",
+  "title": "Action Mailer Previews",
+  "elements": 8
+ },
+ "page_text": "Action Mailer Previews\nJobapps Mailer\napplication_denial\napplication_notification\ninterview_confirmation\ninterview_reschedule\nsaved_application_notification\nsaved_applications_notification\nsend_note_for_later",
+ "attempts": 3,
+ "usage": {
+  "input": 46574,
+  "output": 6676,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1599
+ }
+}

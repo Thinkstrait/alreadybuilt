@@ -1,0 +1,133 @@
+{
+ "category": "health-tracking",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "danieldczreload--mypills-api",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 327,
+   "loc": 23745,
+   "tokens": 370771
+  },
+  "requires": [
+   "php 8.5",
+   "composer",
+   "php extensions in composer.json",
+   "apt libicu-dev libpq-dev libsodium-dev",
+   "apt libzip-dev unzip"
+  ],
+  "setup": [
+   "composer install",
+   "php bin/console doctrine:migrations:migrate --no-interaction",
+   "php bin/console debug:router"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t public",
+  "test": null,
+  "port": 8000,
+  "open": "/health",
+  "env_required": [
+   "APP_ENV",
+   "APP_SECRET",
+   "DATABASE_URL",
+   "OAUTH_TOKEN_ENCRYPTION_KEY"
+  ],
+  "config_files": [],
+  "source": "https://github.com/danieldczreload/MyPills-api",
+  "commit": "d1a2e9124e02c3142ed62b1b2c55c98e58a5ed47",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "3f5373062162d7506a9c13569a6a68e5adf66af2b736dcc77cdb35f2f9c5d8b9"
+   }
+  ],
+  "copyright": "Copyright (c) Fabien Potencier",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Symfony REST API backed by PostgreSQL; Google, Microsoft and Firebase accounts are only needed for some features.",
+  "category": "health-tracking",
+  "app_type": "api",
+  "verify": "api",
+  "image": "php:8.5-cli-bookworm",
+  "packages": [
+   "libpq-dev",
+   "libicu-dev",
+   "libzip-dev",
+   "libsodium-dev",
+   "unzip"
+  ],
+  "php_extensions": [
+   "pdo_pgsql",
+   "intl",
+   "zip",
+   "sodium"
+  ],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "APP_ENV",
+    "value": "dev"
+   },
+   {
+    "name": "APP_SECRET",
+    "value": "test_app_secret_for_local_use_only_0123456789"
+   },
+   {
+    "name": "DATABASE_URL",
+    "value": "postgresql://app:app@localhost:5432/app?serverVersion=16&charset=utf8"
+   },
+   {
+    "name": "OAUTH_TOKEN_ENCRYPTION_KEY",
+    "value": "test_oauth_token_encryption_key_0123456789"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "composer install",
+   "php bin/console doctrine:migrations:migrate --no-interaction",
+   "php bin/console debug:router"
+  ],
+  "build": null,
+  "run": "php -S 0.0.0.0:8000 -t public",
+  "test": null,
+  "example": null,
+  "port": 8000,
+  "open": "/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "application/json"
+ },
+ "page_text": "{\"db\":\"ok\",\"version\":\"1.0.0\"}",
+ "attempts": 2,
+ "usage": {
+  "input": 62959,
+  "output": 2071,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14662
+ }
+}

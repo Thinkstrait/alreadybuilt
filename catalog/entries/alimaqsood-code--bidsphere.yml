@@ -1,0 +1,78 @@
+schema_version: 1
+id: alimaqsood-code--bidsphere
+name: BidSphere
+description: Auction site where sellers list physical or digital goods and buyers bid and pay cash.
+category: auction-marketplace
+keywords: [auction, bidding, marketplace, online selling, cash on delivery]
+stack: [python, django, sqlite, javascript]
+app_type: web
+features:
+  - text: Auctions with reserve price and time extension
+    evidence: [backend/bidding/services.py, backend/orders/services.py]
+  - text: Manual and automatic bidding
+    evidence: [backend/bidding/services.py]
+  - text: Staff review of listings and sellers
+    evidence: [backend/moderation/admin_api.py]
+  - text: Cash payment records and shipment tracking
+    evidence: [backend/orders/payments.py]
+  - text: Downloads unlocked once cash is recorded
+    evidence: [backend/orders/payments.py]
+  - text: Watchlist and auction questions
+    evidence: [backend/auctions/views.py]
+  - text: Messages and in-app notifications
+    evidence: [backend/communications/signals.py]
+  - text: Coupons on won orders
+    evidence: [backend/promotions/services.py]
+  - text: Order disputes and user reports
+    evidence: [backend/moderation/services.py]
+  - text: Saved searches with alerts
+    evidence: [backend/search/services.py]
+not_included: [Online payment processing, Email notifications, Password reset, Social login]
+good_for: Cash-based auction marketplaces with verified sellers.
+not_for: Sites needing card payments or heavy bid traffic.
+data_model: [User, SellerProfile, Product, Auction, Bid, AutoBid, Order, Payment, Shipment, Dispute]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 229, loc: 16038, tokens: 304206}
+requires: [python 3.12]
+setup: [pip install -r backend/requirements.txt, python backend/manage.py migrate]
+build: null
+run: python backend/manage.py runserver 0.0.0.0:8000
+test: cd backend && python manage.py test
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: backend/config, role: 'Settings, URL routes and API helpers'}
+  - {path: backend/web, role: Server-rendered pages and live polling}
+  - {path: backend/auctions, role: 'Auction models, status flow and commands'}
+  - {path: backend/bidding, role: Bid rules and automatic bidding}
+  - {path: backend/orders, role: 'Orders, cash payments, delivery and returns'}
+  - {path: backend/moderation, role: 'Staff API, disputes and reports'}
+  - {path: frontend/templates, role: 'Buyer, seller, staff and public pages'}
+  - {path: frontend/static, role: CSS and JavaScript}
+customize:
+  - {what: Colors and styling, where: frontend/static/css/main.css}
+  - {what: Home page text, where: frontend/templates/marketplace/home.html}
+  - {what: Header and navigation, where: frontend/templates/includes/header.html}
+  - {what: Bidding and extension rules, where: backend/bidding/services.py}
+  - {what: Payment methods and order steps, where: backend/orders/payments.py}
+  - {what: 'Database, hosts, secret key and time zone', where: backend/config/settings.py}
+  - {what: Demo data, where: backend/auctions/management/commands/seed_demo.py}
+known_issues: [Secret key is hardcoded and DEBUG is on., A db.sqlite3 database and private uploads are committed., Pages load Bootstrap and fonts from CDNs.]
+source: https://github.com/AliMaqsood-Code/BidSphere
+commit: cfb9edddb2d12ed7d96e38df0ed0921240405c46
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "43065c751d4bc59069384db8a4fe0011116882ffaebec1e306bd22f1e6726961"}
+copyright: Copyright (c) 2026 Ali Maqsood
+stars: 0
+last_upstream_commit: "2026-12-28"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

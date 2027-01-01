@@ -1,0 +1,72 @@
+schema_version: 1
+id: scai-bio--pdataviewer
+name: PDataViewer
+description: Lets researchers compare Parkinson's disease cohort datasets for a study.
+category: analytics-dashboard
+keywords: [parkinson, medical research, clinical studies, cohorts, biomarkers]
+stack: [typescript, react, python, fastapi, postgresql]
+app_type: web
+features:
+  - text: Cohort table and cards with participant counts
+    evidence: [frontend/src/features/cohorts/pages/CohortsPage.tsx]
+  - text: Biomarker boxplots by cohort and diagnosis
+    evidence: [frontend/src/features/biomarkers/pages/BiomarkersPage.tsx]
+  - text: Ranks cohorts by chosen variables
+    evidence: [backend/src/pdataviewer/api/routers/study_picker.py]
+  - text: Charts of follow-up data by visit
+    evidence: [backend/src/pdataviewer/api/routers/longitudinal.py]
+  - text: Chord diagram of variable mappings
+    evidence: [backend/src/pdataviewer/api/routers/visualization.py]
+  - text: Race distribution across cohorts
+    evidence: [backend/src/pdataviewer/api/routers/races.py]
+  - text: API for CSV/ZIP import and database reset
+    evidence: [backend/src/pdataviewer/api/routers/database.py]
+not_included: [Upload or admin pages, Web login, Role checks, Database migrations]
+good_for: Research groups showing what disease cohort studies hold; needs Keycloak
+not_for: Patient records or editing data by hand
+data_model: [Cohort, Concept, Mapping, LongitudinalMeasurement, BiomarkerMeasurement, CohortRace, Race]
+auth: [sso]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 279, loc: 28202, tokens: 393154}
+requires: [python 3.15, node 24]
+setup: [python -m pip install --user uv, cd backend && python -m uv sync --locked, cd frontend && npm ci]
+build: null
+run: (cd backend && .venv/bin/uvicorn pdataviewer.api.main:app --port 5000) & cd frontend && npm run dev -- --host 0.0.0.0 --port 5173
+test: null
+port: 5173
+open: /
+env_required: [POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_HOST, POSTGRES_PORT, POSTGRES_DB, KEYCLOAK_URL, KEYCLOAK_REALM, KEYCLOAK_CLIENT_ID, ALLOWED_ORIGINS, VITE_API_URL]
+config_files: []
+structure:
+  - {path: frontend/src/features, role: 'Pages, grouped by feature'}
+  - {path: frontend/src/app/router.tsx, role: Page routes}
+  - {path: frontend/src/components, role: Shared layout and UI parts}
+  - {path: backend/src/pdataviewer/api, role: 'Routes, token check, settings, import'}
+  - {path: backend/src/pdataviewer/database, role: Models and queries}
+  - {path: backend/src/pdataviewer/parsers, role: CSV parsing for imports}
+  - {path: backend/src/pdataviewer/preprocessing, role: Offline scripts that build import files}
+  - {path: backend/data, role: Cohort metadata and mapping CSVs}
+customize:
+  - {what: App name and navigation, where: frontend/src/components/layout/Header.tsx}
+  - {what: Footer links, where: frontend/src/components/layout/Footer.tsx}
+  - {what: Home intro and citation, where: frontend/src/features/home/components/AboutSection.tsx}
+  - {what: Team members on contact page, where: frontend/src/features/contact-us/data.ts}
+  - {what: Google Analytics ID, where: frontend/src/lib/analytics.ts}
+  - {what: Theme colors, where: frontend/src/index.css}
+  - {what: 'Database, Keycloak, CORS (copy to .env)', where: backend/.env.example}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Database starts empty; repo has no biomarker, follow-up or race data', Failed imports are only logged]
+source: https://github.com/SCAI-BIO/PDataViewer
+commit: "1143412910c7a0ca32216189d4f179f38407f053"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: f3b3ad423fdd230d0b848ad9b619c142112acea0fe326ac7ab51cc98ea36398e}
+copyright: Copyright 2024 Fraunhofer SCAI
+stars: 3
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

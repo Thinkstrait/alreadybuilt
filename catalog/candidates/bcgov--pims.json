@@ -1,0 +1,197 @@
+{
+ "category": "asset-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "bcgov--pims",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 521,
+   "loc": 51374,
+   "tokens": 826179
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npx -y pnpm@10 --dir express-api install",
+   "npx -y pnpm@10 --dir react-app install",
+   "npm --prefix express-api run typeorm -- migration:run -d src/appDataSource.ts"
+  ],
+  "build": null,
+  "run": "npm --prefix express-api run dev & npm --prefix react-app run dev",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "POSTGRES_DB",
+   "POSTGRES_PORT",
+   "API_HTTP_PORT",
+   "FRONTEND_URL",
+   "BACKEND_URL",
+   "SSO_CLIENT_ID",
+   "SSO_CLIENT_SECRET",
+   "SSO_AUTH_SERVER_URL",
+   "CSS_API_CLIENT_ID",
+   "CSS_API_CLIENT_SECRET",
+   "CHES_EMAIL_ENABLED"
+  ],
+  "config_files": [
+   {
+    "path": "express-api/pnpm-workspace.yaml",
+    "purpose": "Gets SheetJS 0.20.3 from the npm registry, as cdn.sheetjs.com is unreachable"
+   },
+   {
+    "path": "react-app/pnpm-workspace.yaml",
+    "purpose": "Gets SheetJS 0.20.3 from the npm registry, as cdn.sheetjs.com is unreachable"
+   }
+  ],
+  "source": "https://github.com/bcgov/PIMS",
+  "commit": "a04040361b2bb9efe334db146cdf3d7030517157",
+  "main_language": "typescript",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   }
+  ],
+  "copyright": null,
+  "stars": 53,
+  "last_upstream_commit": "2026-12-15",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from unpkg.com, cdnjs.cloudflare.com",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete property inventory web app (React, Express, PostgreSQL), and the government SSO account is only needed to sign in.",
+  "category": "asset-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_DB",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "API_HTTP_PORT",
+    "value": "5000"
+   },
+   {
+    "name": "FRONTEND_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "BACKEND_URL",
+    "value": "http://localhost:5000"
+   },
+   {
+    "name": "SSO_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "SSO_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "SSO_AUTH_SERVER_URL",
+    "value": "http://localhost:8080/auth"
+   },
+   {
+    "name": "CSS_API_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "CSS_API_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "CHES_EMAIL_ENABLED",
+    "value": "false"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "express-api/pnpm-workspace.yaml",
+    "content": "nodeLinker: hoisted\noverrides:\n  xlsx: npm:@e965/xlsx@0.20.3\n",
+    "purpose": "Gets SheetJS 0.20.3 from the npm registry, as cdn.sheetjs.com is unreachable"
+   },
+   {
+    "path": "react-app/pnpm-workspace.yaml",
+    "content": "nodeLinker: hoisted\noverrides:\n  xlsx: npm:@e965/xlsx@0.20.3\n",
+    "purpose": "Gets SheetJS 0.20.3 from the npm registry, as cdn.sheetjs.com is unreachable"
+   }
+  ],
+  "setup": [
+   "npx -y pnpm@10 --dir express-api install",
+   "npx -y pnpm@10 --dir react-app install",
+   "npm --prefix express-api run typeorm -- migration:run -d src/appDataSource.ts"
+  ],
+  "build": null,
+  "run": "npm --prefix express-api run dev & npm --prefix react-app run dev",
+  "test": "npm --prefix express-api run test:unit",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://127.0.0.1:3000",
+  "status": 200,
+  "type": "text/html",
+  "page_errors": [],
+  "blocked_hosts": [
+   "unpkg.com",
+   "cdnjs.cloudflare.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://127.0.0.1:3000/",
+  "title": "PIMS",
+  "elements": 8
+ },
+ "page_text": "Property Inventory Management System\nLogin\nPIMS enables you to search properties owned by the Government of British Columbia\nThe data provided can assist your agency in making informed, timely, and strategic decisions on the optimal use of real property assets on behalf of the people and priorities of British Columbia.\n\n© 2027 Government of British Columbia.\n\nAccessibility\nPrivacy\nCopyright\nDisclaimer",
+ "attempts": 2,
+ "usage": {
+  "input": 96806,
+  "output": 7819,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.27181
+ }
+}

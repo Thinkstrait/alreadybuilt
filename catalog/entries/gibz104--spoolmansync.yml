@@ -1,0 +1,74 @@
+schema_version: 1
+id: gibz104--spoolmansync
+name: SpoolmanSync
+description: Tracks filament spools and usage in Spoolman for owners of Bambu Lab and Creality 3D printers.
+category: inventory
+keywords: [filament, "3d printing", spool tracker, stock, qr labels]
+stack: [typescript, nextjs, react, sqlite, prisma]
+app_type: web
+features:
+  - text: Dashboard for assigning spools to printer trays
+    evidence: [app/src/app/page.tsx]
+  - text: Deducts filament used by each print
+    evidence: [app/src/lib/usage/tracker.ts]
+  - text: Usage reports and print history
+    evidence: [app/src/app/reports/page.tsx]
+  - text: Printable QR spool labels
+    evidence: [app/src/components/qr-code-generator.tsx]
+  - text: NFC tag writing for spools
+    evidence: [app/src/components/nfc-writer.tsx]
+  - text: Low-stock and runout warnings
+    evidence: [app/src/lib/alerts.ts, app/src/lib/runout-guard.ts]
+  - text: API to start and stop filament drying on supported Bambu AMS units
+    evidence: [app/src/app/api/printers/drying/route.ts]
+  - text: Sends spool material, color and nozzle temperatures to non-RFID Bambu trays
+    evidence: [app/src/lib/bambu-writeback.ts]
+not_included: [User login, Other printer brands, Filament prices or print costs, Pausing or starting prints, Translated interface]
+good_for: Bambu Lab or Creality owners who want spool weights kept current in a self-hosted Spoolman.
+not_for: General stock control or other printer brands.
+data_model: [HAConnection, SpoolmanConnection, Settings, Automation, ActivityLog, PrintSession, UsageDeduction]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 217, loc: 54389, tokens: 889993}
+requires: [node 24]
+setup: [cd app && npm ci, cd app && npx prisma generate, cd app && npx prisma migrate deploy]
+build: cd app && npm run build
+run: cd app && npm start
+test: null
+port: 3000
+open: /
+env_required: [DATABASE_URL, HA_MODE, CHECKPOINT_DISABLE]
+config_files: []
+structure:
+  - {path: app/src/app, role: Pages and API routes}
+  - {path: app/src/components, role: UI components}
+  - {path: app/src/lib, role: 'Alerts, moisture, write-back and other logic'}
+  - {path: app/src/lib/usage, role: Print usage tracking and deductions}
+  - {path: app/src/lib/api, role: Home Assistant and Spoolman clients}
+  - {path: app/prisma, role: Database schema and migrations}
+  - {path: app/src/instrumentation.ts, role: Starts the usage tracker with the server}
+  - {path: homeassistant, role: Bundled Home Assistant image}
+  - {path: spoolmansync-ha-addon, role: Home Assistant add-on packaging}
+customize:
+  - {what: App name in the header and navigation menu links, where: app/src/components/nav.tsx}
+  - {what: 'Browser tab title, meta description and footer text', where: app/src/app/layout.tsx}
+  - {what: Color variables for the light and dark themes, where: app/src/app/globals.css}
+  - {what: Database tables, where: app/prisma/schema.prisma}
+  - {what: Label sheet layouts, where: app/src/lib/label-sheet-config.ts}
+  - {what: Printer discovery from Home Assistant, where: app/src/lib/api/homeassistant.ts}
+known_issues: ['No login: anyone who can reach the app can change settings and spools.', Needs Spoolman and Home Assistant with ha-bambulab or ha_creality_ws., The build downloads Google Fonts.]
+source: https://github.com/gibz104/SpoolmanSync
+commit: "4b59568d764e373f7485c18020c4937a384186c1"
+main_language: typescript
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1"}
+copyright: null
+stars: 106
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

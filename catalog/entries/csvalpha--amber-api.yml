@@ -1,0 +1,75 @@
+schema_version: 1
+id: csvalpha--amber-api
+name: Amber API
+description: 'API for a student association: members, events, SEPA collections, expense claims.'
+category: admin-panel
+keywords: [members, club, student society, association, events, direct debit]
+stack: [ruby, ruby-on-rails, postgresql, redis]
+app_type: api
+features:
+  - text: Member accounts, activation, TOTP, bulk import
+    evidence: [app/controllers/concerns/user_actions.rb]
+  - text: Groups with dated memberships
+    evidence: [app/models/membership.rb]
+  - text: SEPA direct debit files with member cap
+    evidence: [app/models/debit/collection.rb]
+  - text: Expense claims with approval and PDF
+    evidence: [app/controllers/concerns/declaration_actions.rb]
+  - text: Activities, sign-up forms, iCal feed
+    evidence: [app/models/activity.rb, app/models/form/response.rb]
+  - text: Forum and photo albums
+    evidence: [app/models/forum/thread.rb, app/models/photo_album.rb]
+  - text: Moderated mail aliases
+    evidence: [app/mailboxes/moderated_mailbox.rb]
+  - text: OAuth2 provider
+    evidence: [config/initializers/doorkeeper.rb]
+not_included: [Web frontend, Online card or iDEAL payments, Chat]
+good_for: Member associations that bring their own frontend
+not_for: Teams wanting a ready-made UI
+data_model: [User, Group, Membership, Activity, Declaration, 'Debit::Collection', MailAlias]
+auth: [oauth, email-password]
+external_services: [ImprovMX]
+backing_services: [postgresql, redis]
+ui_languages: [nl]
+size: {files: 997, loc: 27892, tokens: 410850}
+requires: [ruby 3.4, apt ghostscript imagemagick libffi-dev, apt libjpeg-dev libmagic-dev libpq-dev, apt libyaml-dev]
+setup: [bundle install, 'bundle exec rails db:setup']
+build: null
+run: bundle exec rails server -b 0.0.0.0 -p 3000
+test: null
+port: 3000
+open: /v1/static_pages
+env_required: [POSTGRES_HOST, POSTGRES_USER, POSTGRES_PASSWORD, REDIS_HOST, HOST, NOREPLY_EMAIL, ICT_EMAIL, PRIVACY_EMAIL, MAILADMIN_EMAIL, CAMO_HOST, CAMO_KEY]
+config_files: []
+structure:
+  - {path: config/routes.rb, role: Endpoints of API versions v1 and v2}
+  - {path: app/models, role: Data and business rules}
+  - {path: app/resources/v2, role: Graphiti API resources}
+  - {path: app/resources/v1, role: 'Older JSON:API resources'}
+  - {path: app/policies, role: Access rules}
+  - {path: app/controllers/concerns, role: Actions shared by v1 and v2}
+  - {path: app/jobs, role: Background jobs}
+  - {path: db/seeds, role: Seed data and permissions}
+customize:
+  - {what: 'SEPA creditor name, IBAN and ID', where: app/models/debit/collection.rb}
+  - {what: Mail domains and default sender addresses, where: config/application.rb}
+  - {what: Maximum charge per member, where: app/models/concerns/collection_cap.rb}
+  - {what: Activity categories, where: app/models/activity.rb}
+  - {what: Group kinds, where: app/models/group.rb}
+  - {what: Email layout, where: app/views/layouts/mailer.html.erb}
+  - {what: Expense claim PDF, where: app/services/declaration_pdf.rb}
+  - {what: 'Host, mail and Nextcloud values, set in a .env copy', where: ".env.example"}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', "1 critical vulnerability (activestorage)", SEPA creditor is hard-coded to C.S.V. Alpha, CAMO_HOST and CAMO_KEY are not in .env.example, 'docker-compose.yml runs the upstream image, not local code', Inbound mail password has a fixed fallback]
+source: https://github.com/csvalpha/amber-api
+commit: fad869e6abf452f7af6da61e762ae7fd78403aca
+main_language: ruby
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "5b26f16d210be2c0cb12bc7bb6238c63b081244c2e8fc86c7802779497d9fbc2"}
+copyright: Copyright (c) 2019 C.S.V. Alpha
+stars: 5
+last_upstream_commit: "2026-12-23"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

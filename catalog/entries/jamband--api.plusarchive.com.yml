@@ -1,0 +1,70 @@
+schema_version: 1
+id: jamband--api.plusarchive.com
+name: plusarchive
+description: Backend API for verified users to publish a music archive of tracks, playlists, labels, stores and bookmarks.
+category: music-player
+keywords: [music archive, tracks, playlists, record labels, curation]
+stack: [php, laravel, mysql]
+app_type: api
+features:
+  - text: Saves tracks by URL, fetching title and image
+    evidence: [app/Groups/Tracks/CreateTrackRequest.php]
+  - text: Filters tracks by genre or provider
+    evidence: [app/Groups/Tracks/GetTracks.php]
+  - text: Marks up to 6 favorite tracks
+    evidence: [app/Groups/Tracks/Track.php]
+  - text: Saves playlists by URL
+    evidence: [app/Groups/Playlists/CreatePlaylistRequest.php]
+  - text: Lists labels, stores and bookmarks by country or tag
+    evidence: [app/Groups/Labels/GetLabels.php, app/Groups/Stores/GetStores.php]
+  - text: Email and password login with attempt limit
+    evidence: [app/Groups/Auth/LoginRequest.php]
+not_included: [Web interface, User registration, Password reset, Audio file upload, Per-user collections]
+good_for: A single-curator public music link catalog with its own separate frontend.
+not_for: Multi-user sites or hosting audio files.
+data_model: [Track, TrackGenre, Playlist, MusicProvider, Label, LabelTag, Store, StoreTag, Bookmark, BookmarkTag, Country, User]
+auth: [email-password]
+external_services: []
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 361, loc: 18240, tokens: 219722}
+requires: [php 8.4, composer, php extensions pdo_mysql]
+setup: ['mkdir -p bootstrap/cache storage/logs storage/framework/{cache/data,sessions,views}', composer install --no-interaction, php artisan migrate --force]
+build: null
+run: php -S 0.0.0.0:8000 -t public
+test: null
+port: 8000
+open: /tracks
+env_required: [APP_KEY, DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD, SESSION_DRIVER, CACHE_STORE]
+config_files: []
+structure:
+  - {path: app/Groups, role: 'One folder per resource: routes, actions, models, validation'}
+  - {path: bootstrap/routes.php, role: Registers each resource's route file}
+  - {path: bootstrap/middleware.php, role: 'Session, CORS and CSRF middleware'}
+  - {path: database/migrations/0000_00_00_00000_init.php, role: Whole database schema}
+  - {path: app/Rules, role: Custom validation rules}
+  - {path: app/Console/Commands, role: Cleanup and tape export commands}
+  - {path: config, role: Application settings}
+  - {path: tests, role: PHPUnit tests}
+customize:
+  - {what: Database tables and columns, where: database/migrations/0000_00_00_00000_init.php}
+  - {what: Add or remove resource groups, where: bootstrap/routes.php}
+  - {what: Favorite tracks limit, where: app/Groups/Tracks/Track.php}
+  - {what: Thumbnail size rules per music provider, where: app/Groups/Tracks/TrackImage.php}
+  - {what: Allowed frontend origin (FRONTEND_ORIGIN) and CORS, where: config/cors.php}
+  - {what: Login attempt limit, where: app/Groups/Auth/LoginRequest.php}
+  - {what: Application name default (APP_NAME), where: config/app.php}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', 'No way to create the admin: insert a users row with email_verified_at set', Add music providers (e.g. Bandcamp) before saving tracks, 'CACHE_STORE defaults to apc, which needs APCu', Login over plain HTTP needs SESSION_SECURE_COOKIE=false, Saving tracks needs internet]
+source: https://github.com/jamband/api.plusarchive.com
+commit: "3e2ccb03788b6066dbee2d6dffdd80b835eb5b34"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f45087e66b13ae52b31ff1f3a1ac39fa0a1898256b9412e10fb78d34cb260dbd}
+copyright: Copyright (c) 2019 Tomoki Morita
+stars: 3
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

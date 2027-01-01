@@ -1,0 +1,75 @@
+schema_version: 1
+id: edelgm6--ledger
+name: Ledger
+description: Personal double-entry bookkeeping with income, balance sheet and cash flow reports.
+category: personal-finance
+keywords: [bookkeeping, personal finance, net worth, expenses, taxes, loans]
+stack: [python, django, htmx, postgresql, celery]
+app_type: web
+features:
+  - text: Income, balance sheet, cash flow reports
+    evidence: [api/statement.py]
+  - text: CSV bank import with autotags
+    evidence: [api/models.py]
+  - text: Double-entry journals
+    evidence: [api/views/journal_entry_views.py]
+  - text: Account reconciliation
+    evidence: [api/views/reconciliation_views.py]
+  - text: Tax charges
+    evidence: [api/views/tax_views.py]
+  - text: Loan and amortization schedules
+    evidence: [api/models.py]
+  - text: Bulk recategorizing with undo
+    evidence: [api/views/recharacterize_views.py]
+  - text: Parses uploaded paystub PDFs with Gemini
+    evidence: [api/tasks.py, api/services/gemini_services.py]
+  - text: REST API
+    evidence: [api/rest_api/urls.py, api/rest_api/views.py]
+not_included: [Budgets, Live bank connections, Multiple currencies, Per-user separate books]
+good_for: One person or household doing full accounting
+not_for: Multi-company or multi-user business books
+data_model: [Account, Entity, Transaction, JournalEntry, Loan]
+auth: [email-password, api-key]
+external_services: ['Amazon S3, for paystub import', 'Google Gemini, for paystub import', 'Gmail, for bill email import']
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 314, loc: 37635, tokens: 607335}
+requires: [python 3.13]
+setup: [pip install --user uv, python -m uv sync --dev, python -m uv run python manage.py migrate]
+build: null
+run: ".venv/bin/python manage.py runserver 0.0.0.0:8000"
+test: ".venv/bin/python manage.py test --exclude-tag=e2e"
+port: 8000
+open: /
+env_required: [SECRET_KEY, DATABASE_URL, REDIS_URL, DEBUG]
+config_files: []
+structure:
+  - {path: api/models.py, role: Data models and accounting rules}
+  - {path: api/statement.py, role: Financial statement calculations}
+  - {path: api/services, role: Business logic}
+  - {path: api/views, role: Web page views}
+  - {path: ledger/templates/api, role: HTML templates}
+  - {path: ledger/urls.py, role: Web page routes}
+  - {path: ledger/settings.py, role: Settings and environment variables}
+  - {path: api/rest_api, role: REST API}
+  - {path: api/tests, role: 'Unit, view and browser tests'}
+customize:
+  - {what: Colors and styles, where: ledger/static/css/app.css}
+  - {what: 'Account types, sub types and tax kinds', where: api/models.py}
+  - {what: Paystub parsing with Gemini, where: api/services/gemini_services.py}
+  - {what: Data readable through the data API, where: api/rest_api/data_registry.py}
+  - {what: Login page, where: ledger/templates/api/login.html}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', "3 packages have critical vulnerabilities, including Django.", 'A new database needs a superuser and wallet, starting equity and gains accounts.']
+source: https://github.com/edelgm6/ledger
+commit: cd04898a931154fe93cb34c6011e6f9e114551b8
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "3edc1438ad498b68b2d7428c33710e81e3f21a9f6067ac0c6725293fcc3fddf9"}
+copyright: Copyright (c) 2023 Garrett Edel
+stars: 4
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 3, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

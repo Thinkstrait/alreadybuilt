@@ -1,0 +1,137 @@
+{
+ "category": "appointment-queue",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "itsbykus--bukla",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 668,
+   "loc": 52819,
+   "tokens": 899879
+  },
+  "requires": [
+   "php 8.4",
+   "composer",
+   "php extensions in composer.json",
+   "node 22"
+  ],
+  "setup": [
+   "cp .env.example .env",
+   "composer install",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": null,
+  "port": 8000,
+  "open": "/panel/login",
+  "env_required": [
+   "DB_DATABASE",
+   "DB_USERNAME",
+   "DB_PASSWORD"
+  ],
+  "config_files": [],
+  "source": "https://github.com/itsbykus/bukla",
+  "commit": "2e75b099bbcca7e45e614561cda832c46c4a54c9",
+  "main_language": "php",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "a25633e1545ac3eae73a54300eb79f787b73cf083e97ee6ecb347f76ec28d82c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Bukla katkıcıları",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-23",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Laravel booking and sales application that runs with PostgreSQL, and its external services can be left unconfigured or faked locally.",
+  "category": "appointment-queue",
+  "app_type": "web",
+  "verify": "web",
+  "image": "php:8.4-cli-bookworm",
+  "packages": [],
+  "php_extensions": [
+   "pdo_pgsql",
+   "intl",
+   "bcmath",
+   "gd",
+   "exif",
+   "zip"
+  ],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DB_DATABASE",
+    "value": "app"
+   },
+   {
+    "name": "DB_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cp .env.example .env",
+   "composer install",
+   "php artisan key:generate",
+   "php artisan migrate --seed --force",
+   "npm ci"
+  ],
+  "build": "npm run build",
+  "run": "php artisan serve --host=0.0.0.0 --port=8000 --no-reload",
+  "test": "php artisan test",
+  "example": null,
+  "port": 8000,
+  "open": "/panel/login",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8000/panel/login",
+  "title": "Giriş yap - Bukla",
+  "elements": 9
+ },
+ "page_text": "bukla\nGiriş yap\n\nveya \nbir hesap oluşturun\n\nE-posta adresi*\nŞifre*\nŞifrenizi mi unuttunuz?\nBeni hatırla\nGiriş yap",
+ "attempts": 2,
+ "usage": {
+  "input": 51481,
+  "output": 2927,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.13223
+ }
+}

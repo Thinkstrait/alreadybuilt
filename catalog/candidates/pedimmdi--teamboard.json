@@ -1,0 +1,189 @@
+{
+ "category": "project-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "pedimmdi--teamboard",
+  "backing_services": [
+   "postgresql",
+   "redis"
+  ],
+  "size": {
+   "files": 678,
+   "loc": 80487,
+   "tokens": 1199002
+  },
+  "requires": [
+   "python 3.14",
+   "node 22"
+  ],
+  "setup": [
+   "pip install -r requirements-mcp.txt",
+   "python config/manage.py migrate --noinput",
+   "npm ci --prefix client"
+  ],
+  "build": null,
+  "run": "python config/manage.py runserver 8000 & npm run dev --prefix client",
+  "test": "cd config && python -m pytest",
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "SECRET_KEY",
+   "DEBUG",
+   "ALLOWED_HOSTS",
+   "POSTGRES_DB",
+   "POSTGRES_USER",
+   "POSTGRES_PASSWORD",
+   "POSTGRES_HOST",
+   "POSTGRES_PORT",
+   "REDIS_URL",
+   "REDIS_CACHE_URL",
+   "CELERY_BROKER_URL",
+   "EMAIL_BACKEND",
+   "FRONTEND_URL",
+   "NEXT_PUBLIC_API_URL",
+   "NEXT_PUBLIC_SITE_URL",
+   "WEBSITE_API_URL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/pedimmdi/teamboard",
+  "commit": "80dbfd75f23df4f1950fbd3b3abc535542cc13b1",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "508b4f188fa61dfec1e6f40078a99fb632db0751feb793e38e4845893f1b25b6"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Pedram Mohammadi",
+  "stars": 5,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "TeamBoard is a complete team workspace web app (Django API and Next.js frontend) that runs locally with PostgreSQL and Redis, with Google Sign-In and MCP optional.",
+  "category": "project-management",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.14-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql",
+   "redis"
+  ],
+  "env": [
+   {
+    "name": "SECRET_KEY",
+    "value": "test-secret-key-for-local-run-only-0123456789abcdef"
+   },
+   {
+    "name": "DEBUG",
+    "value": "True"
+   },
+   {
+    "name": "ALLOWED_HOSTS",
+    "value": "localhost,127.0.0.1"
+   },
+   {
+    "name": "POSTGRES_DB",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_USER",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "POSTGRES_HOST",
+    "value": "localhost"
+   },
+   {
+    "name": "POSTGRES_PORT",
+    "value": "5432"
+   },
+   {
+    "name": "REDIS_URL",
+    "value": "redis://127.0.0.1:6379/0"
+   },
+   {
+    "name": "REDIS_CACHE_URL",
+    "value": "redis://127.0.0.1:6379/1"
+   },
+   {
+    "name": "CELERY_BROKER_URL",
+    "value": "redis://127.0.0.1:6379/2"
+   },
+   {
+    "name": "EMAIL_BACKEND",
+    "value": "django.core.mail.backends.console.EmailBackend"
+   },
+   {
+    "name": "FRONTEND_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "NEXT_PUBLIC_API_URL",
+    "value": "http://localhost:8000"
+   },
+   {
+    "name": "NEXT_PUBLIC_SITE_URL",
+    "value": "http://localhost:3000"
+   },
+   {
+    "name": "WEBSITE_API_URL",
+    "value": "http://localhost:8000"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements-mcp.txt",
+   "python config/manage.py migrate --noinput",
+   "npm ci --prefix client"
+  ],
+  "build": null,
+  "run": "python config/manage.py runserver 8000 & npm run dev --prefix client",
+  "test": "cd config && python -m pytest",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "TeamBoard | Free Project and Task Management Software",
+  "elements": 35
+ },
+ "page_text": "Skip to content\nteamb\nard\nBlog\nConnect to AI\nAbout\nContact\nفارسی\nLog in\nGet started\nManage projects,\nbring your team together\n\nTeamBoard is a free, open-source project management platform that brings tasks, Kanban boards, calendars, and team communication into one shared workspace.\n\nCreate a free account\nExplore TeamBoard\nEverything you need for project management and teamwork\nProject and task management\n\nOrganize projects with Kanban boards, assign task owners, invite collaborators, and track checklist progress.\n\nTeam collaboration and communication\n\nDiscuss tasks, mention teammates, and share project files and information in a shared workspace.\n\nProject calendars and reminders\n\nSchedule tasks and project events, track deadlines, and set personal reminders for your work.\n\nDashboards and project reports\n\nTrack daily tasks, project progress, team performance, and workload with dashboards and project reports.\n\nAI-powered project management\n\nConnect TeamBoard to ChatGPT through MCP to man",
+ "attempts": 2,
+ "usage": {
+  "input": 51608,
+  "output": 4181,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.14503
+ }
+}

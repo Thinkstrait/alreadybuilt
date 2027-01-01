@@ -1,0 +1,119 @@
+{
+ "category": "inventory",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "gibz104--spoolmansync",
+  "backing_services": [],
+  "size": {
+   "files": 217,
+   "loc": 54389,
+   "tokens": 889993
+  },
+  "requires": [
+   "node 24"
+  ],
+  "setup": [
+   "cd app && npm ci",
+   "cd app && npx prisma generate",
+   "cd app && npx prisma migrate deploy"
+  ],
+  "build": "cd app && npm run build",
+  "run": "cd app && npm start",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "HA_MODE",
+   "CHECKPOINT_DISABLE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/gibz104/SpoolmanSync",
+  "commit": "4b59568d764e373f7485c18020c4937a384186c1",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE.txt",
+    "sha256": "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1"
+   }
+  ],
+  "copyright": null,
+  "stars": 106,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Next.js web app that starts with SQLite; Home Assistant and Spoolman are only needed for its printer and spool features.",
+  "category": "inventory",
+  "app_type": "web",
+  "verify": "web",
+  "image": "node:24-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "file:./spoolmansync.db"
+   },
+   {
+    "name": "HA_MODE",
+    "value": "external"
+   },
+   {
+    "name": "CHECKPOINT_DISABLE",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "cd app && npm ci",
+   "cd app && npx prisma generate",
+   "cd app && npx prisma migrate deploy"
+  ],
+  "build": "cd app && npm run build",
+  "run": "cd app && npm start",
+  "test": "cd app && npm test",
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/",
+  "title": "SpoolmanSync",
+  "elements": 12
+ },
+ "page_text": "SpoolmanSync\nDashboard\nScan\nReports\nAutomations\nSettings\nLogs\nToggle theme\nWelcome to SpoolmanSync\nConnect your Home Assistant and Spoolman to get started.\nHome Assistant: Not configured\nSpoolman: Not configured\nConfigure Settings\nSpoolmanSync v2.4.3",
+ "attempts": 1,
+ "usage": {
+  "input": 23375,
+  "output": 1081,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.05756
+ }
+}

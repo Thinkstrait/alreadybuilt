@@ -1,0 +1,135 @@
+{
+ "category": "accounting",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "hybitz--hyacc",
+  "backing_services": [
+   "mysql"
+  ],
+  "size": {
+   "files": 972,
+   "loc": 51494,
+   "tokens": 701376
+  },
+  "requires": [
+   "ruby 3.4",
+   "node 22",
+   "apt default-libmysqlclient-dev",
+   "apt imagemagick libsqlite3-dev",
+   "apt libyaml-dev"
+  ],
+  "setup": [
+   "bundle config set --local path vendor/bundle",
+   "bundle install",
+   "bin/rails db:schema:load db:seed"
+  ],
+  "build": null,
+  "run": "bin/rails server -b 0.0.0.0 -p 3000",
+  "test": null,
+  "port": 3000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "MYSQL_HOST",
+   "LANG",
+   "LC_ALL"
+  ],
+  "config_files": [],
+  "source": "https://github.com/hybitz/hyacc",
+  "commit": "f4c5a920f14ddc493c8066ff3595c93db537e28f",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "6cb056b406494bc9d5eadce6e6a2ed47ef8bffd8bb7de7f4afb4f66e258ff0cd"
+   }
+  ],
+  "copyright": "Copyright (c) 2014 hybitz",
+  "stars": 4,
+  "last_upstream_commit": "2027-01-01",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Hyacc is a complete Rails accounting web application that runs with a local MySQL server and needs no external accounts.",
+  "category": "accounting",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:3.4-bookworm",
+  "packages": [
+   "default-libmysqlclient-dev",
+   "libsqlite3-dev",
+   "imagemagick",
+   "libyaml-dev"
+  ],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "mysql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "mysql2://app:app@127.0.0.1:3306/app"
+   },
+   {
+    "name": "MYSQL_HOST",
+    "value": "127.0.0.1"
+   },
+   {
+    "name": "LANG",
+    "value": "ja_JP.UTF-8"
+   },
+   {
+    "name": "LC_ALL",
+    "value": "C.UTF-8"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle config set --local path vendor/bundle",
+   "bundle install",
+   "bin/rails db:schema:load db:seed"
+  ],
+  "build": null,
+  "run": "bin/rails server -b 0.0.0.0 -p 3000",
+  "test": null,
+  "example": null,
+  "port": 3000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/first_boot",
+  "title": "Hyaccへようこそ",
+  "elements": 12
+ },
+ "page_text": "Hyaccをご利用いただき、まことにありがとうございます。\n初期設定を行います。\n会社情報\n会社名（屋号）\t\n都道府県\t\n北海道\n青森県\n岩手県\n宮城県\n秋田県\n山形県\n福島県\n茨城県\n栃木県\n群馬県\n埼玉県\n千葉県\n東京都\n神奈川県\n新潟県\n富山県\n石川県\n福井県\n山梨県\n長野県\n岐阜県\n静岡県\n愛知県\n三重県\n滋賀県\n京都府\n大阪府\n兵庫県\n奈良県\n和歌山県\n鳥取県\n島根県\n岡山県\n広島県\n山口県\n徳島県\n香川県\n愛媛県\n高知県\n福岡県\n佐賀県\n長崎県\n熊本県\n大分県\n宮崎県\n鹿児島県\n沖縄県\n\n住所1\t\n住所2\t\n事業開始年月日\t\n事業形態\t\n株式会社\n合名会社\n合資会社\n合同会社\n有限会社\n個人事業主\n\n消費税\t\n非課税\nみなし消費税\n税込経理方式\n税抜経理方式\n代表者\n代表者　姓\t\n代表者　名\t\n性別\t\n女\n男\n\n生年月日\t\nログインID\t\nパスワード\t\nメールアドレス\t\n12768.6 ms\n×3",
+ "attempts": 3,
+ "usage": {
+  "input": 46204,
+  "output": 4569,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.1381
+ }
+}

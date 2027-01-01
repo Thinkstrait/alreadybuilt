@@ -1,0 +1,76 @@
+schema_version: 1
+id: antoine-tena--ion-repo
+name: ion-repo
+description: CLI that creates, checks and updates code repositories for developers who use Claude Code.
+category: developer-tool
+keywords: [project generator, scaffolding, boilerplate, code quality, repo setup, ai coding]
+stack: [python, copier]
+app_type: cli
+features:
+  - text: Generates a new project with a chosen stack
+    evidence: [src/ion_repo/new.py]
+  - text: Brings an existing repo under the template's setup
+    evidence: [src/ion_repo/adopt.py]
+  - text: Updates a repo's template and dependencies
+    evidence: [src/ion_repo/update.py]
+  - text: Has score and fix commands for a repo standard, using ion-score
+    evidence: [src/ion_repo/cli.py]
+  - text: Checks repo rules such as banned tools and file sizes
+    evidence: [src/ion_repo/charter/cli.py]
+  - text: Replays a commit's CI on the local machine
+    evidence: [src/ion_repo/ci/runner.py]
+  - text: Removes merged, clean worktrees and branches, with undo
+    evidence: [src/ion_repo/cleanup.py]
+  - text: Provides Claude Code hooks
+    evidence: [plugins/repo/hooks/session_start.py]
+not_included: [Web or desktop dashboard, Publishing to hosts other than GitHub, Native Windows support without WSL]
+good_for: Developers using Claude Code who start or maintain repos, mainly Django and Nuxt
+not_for: People who do not use a terminal or want a visual app builder
+data_model: [UserConfig, ".copier-answers.yml", Verdict, backlog tickets, paused session places, cleanup undo records]
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 626, loc: 67755, tokens: 1184948}
+requires: [python 3.14]
+setup: [pip install --user uv, python -m uv sync]
+build: null
+run: ".venv/bin/ion-repo --help"
+test: null
+port: null
+open: null
+env_required: []
+config_files: []
+structure:
+  - {path: src/ion_repo/cli.py, role: Command definitions and dispatch}
+  - {path: src/ion_repo, role: Python package with the command modules}
+  - {path: src/ion_repo/charter, role: Rule checker}
+  - {path: src/ion_repo/ci, role: Local CI replay}
+  - {path: src/ion_repo/dev, role: Dev server processes and ports}
+  - {path: template, role: Files of generated projects}
+  - {path: copier.yml, role: Template questions and choices}
+  - {path: plugins, role: 'Claude Code plugins, hooks and skills'}
+  - {path: editors/vscode, role: VS Code extension}
+  - {path: tests, role: Test suite}
+customize:
+  - {what: 'Package name, command names and dependencies', where: pyproject.toml}
+  - {what: 'Commands, options and help texts', where: src/ion_repo/cli.py}
+  - {what: Questions and stack choices for new projects, where: copier.yml}
+  - {what: Files written into generated projects, where: template}
+  - {what: 'Machine settings, defaults and palette names', where: src/ion_repo/config.py}
+  - {what: First commit message and suggested first prompts, where: src/ion_repo/new.py}
+known_issues: [Generated CI calls reusable workflows in the original author's GitHub repo., Scoring rules and fixes come from the separate ion-score package., 'Needs Python 3.14, git and uv; publishing needs a logged-in gh CLI.', Stacks other than Django and Nuxt are frozen.]
+source: https://github.com/antoine-tena/ion-repo
+commit: "36e8c5d8b9a5007d151d289525006383fa9a4c80"
+main_language: python
+license: Apache-2.0
+license_files:
+  - {path: LICENSE-MIT, sha256: "762127dc7558135e24f7fed911e045bc46fbc815d475d37734c78220f252b34a"}
+  - {path: LICENSE-APACHE, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+copyright: Copyright (c) 2026 antoine-tena and contributors
+stars: 5
+last_upstream_commit: "2026-12-30"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

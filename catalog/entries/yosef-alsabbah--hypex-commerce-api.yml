@@ -1,0 +1,79 @@
+schema_version: 1
+id: yosef-alsabbah--hypex-commerce-api
+name: Hypex eCommerce API
+description: REST API backend for an online marketplace where users sell, order and pay for products.
+category: ecommerce
+keywords: [online store, shop, marketplace, cart, checkout]
+stack: [python, django, postgresql, redis, celery]
+app_type: api
+features:
+  - text: Product catalogue with categories, tags, attributes, filters and search
+    evidence: [shop/views.py]
+  - text: Reviews by paying buyers, wishlist and recommendations
+    evidence: [shop/views.py]
+  - text: Session cart and percentage coupons
+    evidence: [cart/cart.py, coupons/models.py]
+  - text: Orders with stock reservation, tax, status history and cancellation
+    evidence: [orders/services.py]
+  - text: Zibal payments and Postex shipping
+    evidence: [payment/gateways.py, shipping/providers.py]
+  - text: E-mail sign-up, JWT login and SMS one-time codes
+    evidence: [account/urls.py]
+  - text: WebSocket chat between buyer and seller
+    evidence: [chat/consumers.py]
+  - text: Sales report for staff
+    evidence: [orders/reports.py]
+not_included: [Storefront UI, Seller payouts or commissions, Product variants, Multiple images per product, Automatic refund transfers]
+good_for: API backend for a multi-seller shop with your own web or mobile front end
+not_for: Anyone needing a ready-made storefront
+data_model: [UserAccount, Product, Review, Order, OrderItem, Payment]
+auth: [email-password, oauth, other]
+external_services: []
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 158, loc: 10217, tokens: 182714}
+requires: [python 3.14]
+setup: [cp .env.example .env, pip install -r requirements-dev.txt, python manage.py migrate, python manage.py populate_shop, python manage.py create_superuser]
+build: null
+run: python manage.py runserver 0.0.0.0:8000
+test: python -m pytest
+port: 8000
+open: /api/v1/products/
+env_required: [DATABASE_URL, REDIS_URL, CELERY_BROKER_URL, CELERY_RESULT_BACKEND]
+config_files: []
+structure:
+  - {path: shop, role: 'Products, categories, reviews, wishlist, search, recommendations'}
+  - {path: orders, role: 'Orders, stock handling, e-mail tasks, sales report'}
+  - {path: payment, role: 'Payment gateways, payment records, refunds'}
+  - {path: account, role: 'Users, profiles, addresses, authentication'}
+  - {path: cart, role: Session shopping cart}
+  - {path: coupons, role: Discount coupons}
+  - {path: chat, role: Buyer and seller messaging over WebSocket}
+  - {path: shipping, role: Shipping cost and shipment provider}
+  - {path: sms, role: One-time codes by text message}
+  - {path: ecommerce_api, role: 'Settings, URLs, response format, shared code'}
+  - {path: api/urls.py, role: Routes under /api/v1/}
+  - {path: docker-compose.yml, role: 'Deployment with nginx, database, Redis and Celery'}
+customize:
+  - {what: 'Secrets, tax, shipping rate, mail, keys (copy to .env)', where: ".env.example"}
+  - {what: 'API title, throttling, token lifetimes, providers', where: ecommerce_api/settings/base.py}
+  - {what: Payment gateway, where: payment/gateways.py}
+  - {what: Shipping provider, where: shipping/providers.py}
+  - {what: SMS provider, where: sms/providers.py}
+  - {what: Default order currency and order statuses, where: orders/models.py}
+  - {what: 'Stock, cancellation and unpaid order rules', where: orders/services.py}
+  - {what: Activation e-mail design and text, where: account/templates/djoser/email/activation.html}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', 'Payment, shipping and SMS providers are Iranian; order currency defaults to IRT', 'With DEBUG=True and no password given, create_superuser sets the password admin']
+source: https://github.com/Yosef-AlSabbah/hypex-commerce-api
+commit: "23c2bd69306c3af448bf5ec8e7647399c3840e52"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "560e44fba5a3e031b01a28becd4901e429db940e7c85990739565884e75bdfb9"}
+copyright: Copyright (c) 2025 Yousef M. Y. AlSabbah
+stars: 10
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

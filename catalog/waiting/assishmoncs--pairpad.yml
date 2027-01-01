@@ -1,0 +1,72 @@
+schema_version: 1
+id: assishmoncs--pairpad
+name: PairPad
+description: Shared code editor with chat, code execution and interviews for pair programmers.
+category: developer-tool
+keywords: [pair programming, coding interview, live coding, collaborate, teaching]
+stack: [javascript, react, nodejs, socket.io, mongodb]
+app_type: web
+features:
+  - text: Live co-editing of code with a CRDT
+    evidence: [backend/src/sockets/crdtSocketHandler.js]
+  - text: Remote cursors, online users and room chat
+    evidence: [backend/src/sockets/socketHandlerDistributed.js]
+  - text: Rooms joined by code, with owner, editor and viewer roles
+    evidence: [backend/src/controllers/roomController.js]
+  - text: Multiple files per room
+    evidence: [backend/src/controllers/workspaceController.js]
+  - text: Checkpoints, comparison and owner-only restore
+    evidence: [backend/src/controllers/revisionController.js]
+  - text: Timed interviews with public and hidden tests
+    evidence: [backend/src/services/interviewService.js]
+  - text: Run code in the room with optional input
+    evidence: [backend/src/services/executionService.js]
+not_included: [Password reset, Email verification, Social login, Voice or video calls]
+good_for: Teams or interviewers who want a self-hosted shared code editor
+not_for: Users who need video calls or a full IDE with a terminal
+data_model: [User, Room, WorkspaceFile, Revision, Message, RefreshSession]
+auth: [email-password]
+external_services: []
+backing_services: [mongodb]
+ui_languages: [en]
+size: {files: 175, loc: 16130, tokens: 218201}
+requires: [node 22]
+setup: [npm --prefix backend ci, npm --prefix frontend ci, cp backend/.env.example backend/.env]
+build: null
+run: npm --prefix backend start & npm --prefix frontend run dev -- --host 0.0.0.0
+test: npm --prefix backend test && npm --prefix frontend test
+port: 5173
+open: /register
+env_required: [CLIENT_URL]
+config_files: []
+structure:
+  - {path: backend/src/server.js, role: 'API and Socket.IO entry point, CORS and security headers'}
+  - {path: backend/src/controllers, role: 'REST logic for auth, rooms, files, history and interviews'}
+  - {path: backend/src/models, role: Database schemas}
+  - {path: backend/src/sockets, role: 'Presence, chat, cursor and CRDT events'}
+  - {path: backend/src/services, role: 'CRDT, code execution, interview and Redis logic'}
+  - {path: frontend/src/pages/RoomCollaborative.jsx, role: Room screen used by the router}
+  - {path: frontend/src/components, role: 'Chat, files, history, interview and member panels'}
+  - {path: execution-worker/src/server.js, role: Optional Docker-based JavaScript runner}
+customize:
+  - {what: Logo, where: frontend/src/components/Logo.jsx}
+  - {what: Global colors and styles, where: frontend/src/index.css}
+  - {what: Editor language list (database schemas repeat it), where: frontend/src/constants/languages.js}
+  - {what: Judge0 language mapping, where: backend/src/services/judge0Service.js}
+  - {what: Room roles and permissions, where: backend/src/utils/roomPermissions.js}
+  - {what: Request rate limits, where: backend/src/middleware/rateLimiter.js}
+  - {what: 'Database, JWT and Judge0 settings (copy to .env)', where: backend/.env.example}
+known_issues: [The commands were tested with mongodb at 127.0.0.1. Use your own values., The editor language picker is not saved or shared with others., Anyone with a room code can join as editor.]
+source: https://github.com/assishmoncs/pairpad
+commit: c7262f23a5215d84e1c0fdb3a6a57dee5a9c8522
+main_language: javascript
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: ae3364c7cb2b0ac820cc2c92487dc78b875cf261f36c7433ab3cc916396f7a62}
+copyright: Copyright (c) 2026 ASSISHMON C S
+stars: 3
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

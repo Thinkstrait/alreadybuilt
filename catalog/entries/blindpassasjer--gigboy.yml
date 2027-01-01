@@ -1,0 +1,78 @@
+schema_version: 1
+id: blindpassasjer--gigboy
+name: Gigboy
+description: Self-hosted songbook and gig planner for bands to share chord charts, setlists and show dates.
+category: document-management
+keywords: [band, songbook, chords, setlist, gig, musician, rehearsal, press kit]
+stack: [typescript, react, express, postgresql]
+app_type: web
+features:
+  - text: ChordPro charts with transpose and capo
+    evidence: [src/components/SongView.tsx]
+  - text: Setlists with breaks and printing
+    evidence: [src/pages/BandSetlistPrintPage.tsx]
+  - text: Concert mode synced across devices
+    evidence: [server/routes/setlistSessions.ts]
+  - text: Gigs, rehearsals and availability
+    evidence: [server/routes/bandGigs.ts]
+  - text: Press kits with public links
+    evidence: [server/routes/publicPressKits.ts]
+  - text: Audio recording on songs
+    evidence: [src/components/SongRecorder.tsx]
+  - text: Tuner and metronome
+    evidence: [src/components/VisualTuner.tsx, src/components/VisualMetronome.tsx]
+  - text: Saving items for offline use
+    evidence: [src/lib/offline/offlineItems.ts]
+  - text: Band roles and invite links
+    evidence: [server/routes/bandInvites.ts]
+not_included: [Online payments, Ticket sales, Sending email]
+good_for: Bands that run their own server to share charts and gig plans
+not_for: Those wanting a hosted service or open sign-up
+data_model: [users, bands, songs, setlists, gigs, pressKits]
+auth: [email-password]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en, da, es, it, nb, pt-BR]
+size: {files: 469, loc: 76131, tokens: 1174902}
+requires: [node 24]
+setup: [npm ci, 'npm run db:migrate']
+build: npm run build && npm run server:build
+run: NODE_ENV=production node dist-server/index.js
+test: npm test
+port: 6168
+open: /
+env_required: [DATABASE_URL, SESSION_SECRET, PORT, ATTACHMENTS_DIR, ADMIN_EMAIL, ADMIN_PASSWORD]
+config_files: []
+structure:
+  - {path: server/index.ts, role: Express entry point and API route mounting}
+  - {path: server/routes, role: API endpoints}
+  - {path: server/middleware, role: 'Sessions, band access checks, rate limits, headers'}
+  - {path: server/db, role: 'Drizzle schema, migrations and admin bootstrap'}
+  - {path: src/App.tsx, role: Client routes}
+  - {path: src/pages, role: Page components}
+  - {path: src/components, role: 'Song view, concert mode and editors'}
+  - {path: src/context/BandsContext.tsx, role: Client state for band data}
+  - {path: src/lib/dataClient, role: API client and in-browser demo client}
+  - {path: src/sw, role: Service worker for offline use}
+customize:
+  - {what: Interface texts per language, where: src/i18n/locales}
+  - {what: Styles and colors, where: src/index.css}
+  - {what: Database tables, where: server/db/schema.ts}
+  - {what: 'Secrets, admin login and port (copy to .env)', where: ".env.example"}
+  - {what: Storage quota for uploads, where: server/lib/storageQuota.ts}
+  - {what: Built-in guitar chord shapes, where: src/data/guitarChords.ts}
+  - {what: User guide articles, where: src/help/content}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', 'Without Docker, set ATTACHMENTS_DIR; .env.example omits it']
+source: https://github.com/blindpassasjer/gigboy
+commit: "04a37e7bfae174cbd91413284a75e1951cbcb1df"
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: aa6312900ab80e05fe40e57771ef6cb4fbf00eaf0d4f0f54660f04bbda4ede64}
+copyright: Copyright 2026 Gigboy contributors
+stars: 32
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

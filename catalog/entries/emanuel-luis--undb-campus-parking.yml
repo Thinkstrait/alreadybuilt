@@ -1,0 +1,72 @@
+schema_version: 1
+id: emanuel-luis--undb-campus-parking
+name: UNDB Campus Parking
+description: Shows free campus parking spaces from gate entry and exit events, with usage reports.
+category: analytics-dashboard
+keywords: [parking, car park, campus, university, free spots]
+stack: [python, fastapi, postgresql, react, expo]
+app_type: web
+features:
+  - text: Gate-event API with deduplication and reject reasons
+    evidence: [backend/src/campus_parking/ingestion/service.py]
+  - text: Live free spaces per lot over WebSocket
+    evidence: [backend/src/campus_parking/realtime/router.py]
+  - text: Report charts, KPIs and CSV download
+    evidence: [apps/web/src/pages/ReportsPage.tsx]
+  - text: 'Operator page: ingestion health, rejects, job runs'
+    evidence: [apps/web/src/pages/OperatorPage.tsx]
+  - text: Daily close of past days, Parquet export, dbt build
+    evidence: [backend/src/campus_parking/jobs/worker.py]
+  - text: Mobile screens for live lots and reports
+    evidence: [apps/mobile/src/screens/VagasScreen.tsx]
+  - text: Turnstile simulator for past and live events
+    evidence: [generator/src/turnstile_generator/cli.py]
+not_included: [Space reservations, Online payments, License plate recognition, User accounts, Notifications, Lot editing screens]
+good_for: Campus or company lots that can send gate entry and exit events
+not_for: Drivers who want to book or pay for a space
+data_model: [lots, gates, students, gate_events, stays, lot_occupancy, pipeline_runs]
+auth: [api-key]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [pt-BR]
+size: {files: 215, loc: 17530, tokens: 282543}
+requires: [python 3.12, node 24]
+setup: [pip install --user uv, python -m uv sync --locked --project backend, npm ci, cd backend && .venv/bin/campus-parking migrate]
+build: null
+run: (cd backend && .venv/bin/campus-parking serve --port 8000) & npm run dev -w apps/web -- --host 0.0.0.0
+test: cd backend && .venv/bin/pytest
+port: 5173
+open: /
+env_required: [PARKING_DATABASE_URL]
+config_files: []
+structure:
+  - {path: backend/src/campus_parking, role: 'FastAPI API, worker and command line'}
+  - {path: backend/alembic/versions, role: Database migrations}
+  - {path: backend/warehouse, role: dbt models behind the reports}
+  - {path: apps/web/src, role: React web app}
+  - {path: apps/mobile, role: Expo mobile app}
+  - {path: packages/api-client, role: TypeScript client shared by web and mobile}
+  - {path: generator/src/turnstile_generator, role: Gate-event simulator}
+  - {path: compose.yaml, role: Local Docker stack}
+customize:
+  - {what: Web colors and styles, where: apps/web/src/theme.css}
+  - {what: 'Web header, logo and menu', where: apps/web/src/App.tsx}
+  - {what: Mobile colors, where: apps/mobile/src/theme.ts}
+  - {what: 'Time zone and API keys, set in a .env copy', where: ".env.example"}
+  - {what: Gate event fields, where: backend/src/campus_parking/ingestion/contract.py}
+  - {what: Simulated lots and gates, where: generator/src/turnstile_generator/registry.py}
+  - {what: Holiday calendar, where: backend/warehouse/seeds/holidays.csv}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', No lots show until the generator or admin API creates them, Uses the UNDB name and logos; the project is unofficial]
+source: https://github.com/emanuel-luis/undb-campus-parking
+commit: de432f56db13014e365cc5d7099903daae864b46
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "258c63420f09199fc614a6ad071966f030044bed75baba7ac553da99ea268f0c"}
+copyright: Copyright (c) 2024-2026 Emanuel Luis
+stars: 0
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

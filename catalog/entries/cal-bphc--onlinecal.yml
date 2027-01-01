@@ -1,0 +1,72 @@
+schema_version: 1
+id: cal-bphc--onlinecal
+name: onlineCAL
+description: Lab instrument booking portal with approvals and billing for university research facilities.
+category: scheduling
+keywords: [lab booking, equipment, time slots, reservation, university, research]
+stack: [python, django, mysql]
+app_type: web
+features:
+  - text: Instrument slot booking with per-instrument request forms
+    evidence: [server/booking_portal/config.py]
+  - text: Supervisor then lab assistant approval of student bookings
+    evidence: [server/booking_portal/views/user/faculty.py]
+  - text: Mode and add-on pricing, deducted from balances on approval
+    evidence: [server/booking_portal/views/user/lab_assistant.py]
+  - text: Faculty and department usage summaries
+    evidence: [server/booking_portal/reporting/usage.py]
+  - text: Admin assigns which instruments each student may book
+    evidence: [server/booking_portal/views/user/admin.py]
+  - text: Bulk slot creation, skipping Sundays
+    evidence: [server/booking_portal/models/slot.py]
+not_included: [Online payments, Booking cancellation by users, Calendar view, Self-registration]
+good_for: University or institute labs sharing instruments, billed to departments
+not_for: Walk-in queues or public appointment booking
+data_model: [Instrument, Slot, StudentRequest, FacultyRequest, Department]
+auth: [email-password]
+external_services: [Gmail SMTP]
+backing_services: [mysql]
+ui_languages: [en]
+size: {files: 295, loc: 21565, tokens: 321725}
+requires: [python 3.10, apt build-essential, apt default-libmysqlclient-dev, apt pkg-config]
+setup: [pip install --user uv, python -m uv sync, cd server && ../.venv/bin/python manage.py migrate --noinput]
+build: null
+run: cd server && ../.venv/bin/python manage.py runserver 0.0.0.0:8000
+test: null
+port: 8000
+open: /
+env_required: []
+config_files:
+  - {path: server/db.conf, purpose: MySQL connection settings for Django}
+  - {path: server/.env, purpose: Environment settings with email disabled and a test API key}
+structure:
+  - {path: server/booking_portal/models, role: 'Users, instruments, slots, requests, pricing'}
+  - {path: server/booking_portal/views, role: Booking and role portal views}
+  - {path: server/booking_portal/forms/instrument_requests, role: One request form per instrument}
+  - {path: server/booking_portal/admin, role: 'Django admin: imports, top-ups, slots, reports'}
+  - {path: server/templates, role: Pages and email templates}
+  - {path: server/auth, role: Login and password forms}
+  - {path: server/onlineCAL/settings.py, role: 'Database, email, time zone settings'}
+customize:
+  - {what: Navigation bar and page layout branding, where: server/templates/base.html}
+  - {what: About page text, where: server/templates/about_us.html}
+  - {what: Booking guidelines, where: server/templates/guidelines.html}
+  - {what: Which form belongs to which instrument id, where: server/booking_portal/config.py}
+  - {what: Pending request limit per student and instrument, where: server/booking_portal/models/request.py}
+  - {what: Time zone and SMTP host, where: server/onlineCAL/settings.py}
+  - {what: 'Database login, in a db.conf copy of this file', where: server/db.conf.example}
+  - {what: 'Email account, in a .env copy of this file', where: server/.env.example}
+known_issues: ['The commands were tested with mysql at 127.0.0.1, users app and root, password app. Use your own values.', 'Slot row lock is discarded, so double booking is possible', Automatic email sending needs a running qcluster worker, DEBUG is hard-coded on, Summary instrument usage CSV omits faculty bookings, Approval does not check the balance, Pages load CDN files]
+source: https://github.com/CAL-BPHC/onlineCAL
+commit: a6f1b7c553496be514353fe6aa72b67d86066b73
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: da18af4cfb85da972973c77d2187a64a68ba5cba5f9e6312a911989349ebfe45}
+copyright: Copyright (c) 2026 BITS Pilani, Hyderabad Campus
+stars: 1
+last_upstream_commit: "2026-12-10"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

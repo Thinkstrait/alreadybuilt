@@ -1,0 +1,71 @@
+schema_version: 1
+id: iamlogand--republic-of-rome-online
+name: Republic of Rome Online
+description: Web version of the board game The Republic of Rome for 3 to 6 players.
+category: game
+keywords: [board game, multiplayer, strategy, ancient rome, senate]
+stack: [python, django, nextjs, typescript, postgresql]
+app_type: game
+features:
+  - text: Google sign-in
+    evidence: [backend/rorsite/settings.py]
+  - text: Game setup that deals senators and cards
+    evidence: [backend/rorapp/engine/game_setup.py]
+  - text: Senate proposals and voting
+    evidence: [backend/rorapp/actions/vote_yea.py]
+  - text: Persuasion of senators
+    evidence: [backend/rorapp/actions/attempt_persuasion.py]
+  - text: War and battle resolution
+    evidence: [backend/rorapp/effects/combat_resolution.py]
+  - text: Assassination attempts
+    evidence: [backend/rorapp/actions/attempt_assassination.py]
+  - text: Live game updates over WebSockets
+    evidence: [backend/rorapp/consumers/game.py]
+not_included: [Computer opponents, In-game chat, Email notifications, Middle and late republic scenarios, Email and password sign-in]
+good_for: Groups playing this board game online, or a base for a turn-based game.
+not_for: Solo play, or reuse as a generic engine without rewriting the rules.
+data_model: [Game, Faction, Senator, War, Campaign, Legion, Fleet, Province, Motion, Measure, EnemyLeader, Log]
+auth: [oauth]
+external_services: [Google OAuth]
+backing_services: [postgresql, redis]
+ui_languages: [en]
+size: {files: 821, loc: 69822, tokens: 979633}
+requires: [python 3.12, node 22]
+setup: [pip install -r backend/requirements.txt, cd frontend && npm ci, cd backend && python manage.py migrate]
+build: null
+run: (cd backend && python manage.py runserver 8000) & cd frontend && npm run dev
+test: null
+port: 3000
+open: /
+env_required: [SECRET_KEY, DEBUG, ALLOWED_HOSTS, FRONTEND_ORIGIN, PARENT_DOMAIN, RDS_USERNAME, RDS_PASSWORD, RDS_HOSTNAME, RDS_PORT, RDS_NAME, REDIS_HOSTNAME, SOCIALACCOUNT_GOOGLE_CLIENT_ID, SOCIALACCOUNT_GOOGLE_SECRET]
+config_files:
+  - {path: frontend/.env.local, purpose: Tells the frontend where the local backend API and WebSocket server are.}
+structure:
+  - {path: backend/rorapp/actions, role: Player actions}
+  - {path: backend/rorapp/effects, role: Automatic rule resolution}
+  - {path: backend/rorapp/measures, role: Senate proposal types}
+  - {path: backend/rorapp/engine, role: 'Game setup, ticks and phase changes'}
+  - {path: backend/rorapp/consumers, role: WebSocket handlers}
+  - {path: backend/rorapp/urls.py, role: HTTP API routes}
+  - {path: frontend/app, role: Next.js pages}
+  - {path: frontend/components, role: Game interface components}
+customize:
+  - {what: Senator data, where: backend/rorapp/data/senator.json}
+  - {what: War cards, where: backend/rorapp/data/war.json}
+  - {what: Deck contents and game setup, where: backend/rorapp/engine/game_setup.py}
+  - {what: Sign-in provider and database settings, where: backend/rorsite/settings.py}
+  - {what: Home page content, where: frontend/app/page.tsx}
+known_issues: ['The commands were tested with postgresql and redis at 127.0.0.1, postgresql with user app, password app. Use your own values.', 'Only the early republic scenario, and the README says it is unfinished', The pinned Django package has a critical vulnerability, The README says the board game belongs to Avalon Hill (Hasbro)]
+source: https://github.com/iamlogand/republic-of-rome-online
+commit: "130124f780c0661a08bd16b425b311152a5bcf11"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE.txt, sha256: "42bb4e41412badaccc6b15d877dce1375ef4b633498199145915be00bcdabe21"}
+copyright: Copyright (c) 2022-present Logan Davidson
+stars: 14
+last_upstream_commit: "2026-12-29"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

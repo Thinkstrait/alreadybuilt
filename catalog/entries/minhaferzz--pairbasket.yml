@@ -1,0 +1,78 @@
+schema_version: 1
+id: minhaferzz--pairbasket
+name: PairBasket
+description: Self-hosted vault for the Matter, HomeKit and Z-Wave pairing codes of home devices.
+category: home-automation
+keywords: [smart home, pairing codes, qr scanner, setup codes, device list, code vault]
+stack: [typescript, react, hono, sqlite, react-native]
+app_type: web
+features:
+  - text: Decodes Matter, HomeKit and Z-Wave codes
+    evidence: [shared/src/codes.ts]
+  - text: Scans QR codes by camera or photo
+    evidence: [web/src/components/CodeCapture.tsx]
+  - text: Full-screen flip-through of codes
+    evidence: [web/src/components/FlipThrough.tsx]
+  - text: Areas, categories, tags and filters
+    evidence: [web/src/hooks/useDeviceFilters.ts]
+  - text: Trash with restore, scheduled backups
+    evidence: [server/src/routes/trash.ts, server/src/services/backup.ts]
+  - text: CSV export of codes
+    evidence: [shared/src/csvExport.ts]
+  - text: Matter maker and model lookup
+    evidence: [server/src/services/dcl.ts]
+  - text: Home Assistant device matching
+    evidence: [server/src/routes/homeAssistant.ts]
+  - text: Z-Wave JS server import
+    evidence: [server/src/routes/zwaveJsServer.ts]
+  - text: Offline phone app that syncs with the server
+    evidence: [mobile/src/lib/syncEngine.ts]
+not_included: [User accounts and roles, Zigbee code decoding, Controlling smart devices, Encryption of stored codes, Warranty tracking]
+good_for: Households keeping smart-home setup codes on their own server
+not_for: Teams that need separate logins and permissions
+data_model: [devices, pairing_codes, areas, categories, tags]
+auth: [api-key, other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 358, loc: 56310, tokens: 902904}
+requires: [node 24]
+setup: [npm ci]
+build: npm run build
+run: node server/dist/index.js
+test: npm test
+port: 3000
+open: /
+env_required: [DATA_DIR, WEB_DIST_DIR]
+config_files: []
+structure:
+  - {path: shared/src, role: 'Code decoders, schemas, vault rules and sync'}
+  - {path: server/src/app.ts, role: 'Server setup, middleware and route registration'}
+  - {path: server/src/routes, role: REST API routes}
+  - {path: server/src/middleware/auth.ts, role: 'API key, session and proxy sign-in'}
+  - {path: web/src/App.tsx, role: Main web screen}
+  - {path: web/src/components, role: Web UI components and settings pages}
+  - {path: mobile/src, role: Expo phone app}
+customize:
+  - {what: Default device categories, where: shared/src/vault/schema.ts}
+  - {what: Web colors and theme, where: web/src/index.css}
+  - {what: Web logo, where: web/src/components/BrandMark.tsx}
+  - {what: Browser page title and head tags, where: web/index.html}
+  - {what: Environment settings and defaults, where: server/src/config.ts}
+  - {what: Server database migrations, where: server/src/db/migrations.ts}
+  - {what: Phone app name and identifiers, where: mobile/app.json}
+known_issues: [Open to anyone on the network by default (AUTH_MODE=none), Live camera in phone browsers needs HTTPS, 'API_KEY, if set, needs at least 20 characters']
+source: https://github.com/minhaferzz/pairbasket
+commit: ffbeeb6251cb702eae058762033c4df5f3128a95
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4}
+  - {path: NOTICE, sha256: "95676b7475e198c0ed2fa2bec9a1ebc589bae8087be71d67f0d77f333b81c7be"}
+copyright: Copyright 2026 Minh Truong
+stars: 2
+last_upstream_commit: "2026-12-25"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

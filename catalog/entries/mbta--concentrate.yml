@@ -1,0 +1,73 @@
+schema_version: 1
+id: mbta--concentrate
+name: Concentrate
+description: Merges realtime public transit feeds into combined trip and vehicle files, for transit agencies.
+category: maps-delivery
+keywords: [public transit, bus, train, arrival times, gtfs, vehicle tracking, feed merger]
+stack: [elixir]
+app_type: other
+features:
+  - text: Fetches GTFS-Realtime and enhanced JSON feeds over HTTP
+    evidence: [lib/concentrate/producer/http.ex]
+  - text: Receives feeds from MQTT topics
+    evidence: [lib/concentrate/producer/mqtt.ex]
+  - text: Merges trip and vehicle data from several sources
+    evidence: [lib/concentrate/merge_filter.ex]
+  - text: Skips stops for alert-based cancellations and shuttles
+    evidence: [lib/concentrate/group_filter/shuttle.ex, lib/concentrate/group_filter/cancelled_trip.ex]
+  - text: Suppresses predictions at stops a remote API lists
+    evidence: [lib/concentrate/filter/suppress/stop_prediction_status.ex]
+  - text: Writes trip update and vehicle position files as protobuf and JSON
+    evidence: [lib/concentrate/encoder/trip_updates.ex, lib/concentrate/encoder/vehicle_positions.ex]
+  - text: Outputs to a local folder, S3 or MQTT
+    evidence: [lib/concentrate/sink/supervisor.ex]
+not_included: [Web interface or map, HTTP server for output feeds, Service alerts output feed, User accounts]
+good_for: Transit agencies combining several GTFS-Realtime sources into one feed
+not_for: Riders wanting a trip planner or arrival app
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 189, loc: 15490, tokens: 206497}
+requires: [elixir 1.20]
+setup: [mix local.hex --force, mix local.rebar --force, mix deps.get]
+build: mix compile
+run: mix run --no-halt
+test: null
+port: null
+open: null
+env_required: [BUILD_WITHOUT_QUIC, CONCENTRATE_JSON]
+config_files: []
+structure:
+  - {path: lib/concentrate/supervisor/pipeline.ex, role: 'Wires sources, merging, encoders and sinks'}
+  - {path: lib/concentrate/producer, role: HTTP and MQTT feed intake}
+  - {path: lib/concentrate/parser, role: Feed parsers}
+  - {path: lib/concentrate/merge_filter.ex, role: Merges sources and runs filters}
+  - {path: lib/concentrate/group_filter, role: Per-trip adjustment rules}
+  - {path: lib/concentrate/gtfs, role: Static schedule data loading}
+  - {path: lib/concentrate/encoder, role: Output file formats}
+  - {path: lib/concentrate/sink, role: Output destinations}
+  - {path: config/config.exs, role: 'Default sources, filters, outputs'}
+customize:
+  - {what: 'Default feed, alerts and schedule URLs', where: config/config.exs}
+  - {what: Which filters and trip rules run, where: config/config.exs}
+  - {what: Boarding status labels, where: config/config.exs}
+  - {what: Output file names and formats, where: config/config.exs}
+  - {what: Suppression API URL and key settings, where: config/runtime.exs}
+  - {what: Trip adjustment logic, where: lib/concentrate/group_filter}
+  - {what: Settings read from CONCENTRATE_JSON, where: lib/concentrate.ex}
+known_issues: [Exits at startup unless SCREENPLAY_API_URL is set to a URL with a host, CONCENTRATE_JSON ignores a filesystem sink; its sinks object replaces the default /tmp one, 'Default feeds, alerts and schedule are Boston MBTA''s', S3 uploads are public-read by default]
+source: https://github.com/mbta/concentrate
+commit: "83522445bd399bbbc804e98ebc670ec31def243d"
+main_language: elixir
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: afcfcabcb66b9d870c6ac26c15130291d8c4fd54add6d510c7bf85cf0e9ef859}
+copyright: Copyright (c) 2017 Massachusetts Bay Transportation Authority
+stars: 32
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

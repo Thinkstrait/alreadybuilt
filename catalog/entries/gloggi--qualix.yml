@@ -1,0 +1,73 @@
+schema_version: 1
+id: gloggi--qualix
+name: Qualix
+description: Lets course leaders record observations on participants and write their feedback in scout training.
+category: school-management
+keywords: [scouts, course feedback, observations, assessment, youth leaders, evaluation]
+stack: [php, laravel, vuejs, mysql]
+app_type: web
+features:
+  - text: Observations on participants by block
+    evidence: [app/Http/Controllers/ObservationController.php]
+  - text: Feedback documents in a rich text editor
+    evidence: [app/Services/TiptapFormatter.php]
+  - text: Requirement progress matrix per feedback
+    evidence: [app/Http/Controllers/FeedbackListController.php]
+  - text: Evaluation grids with printing
+    evidence: [app/Http/Controllers/EvaluationGridController.php]
+  - text: Assigns feedbacks to trainers by wishes
+    evidence: [app/Services/FeedbackAllocation/DefaultFeedbackAllocator.php]
+  - text: Imports MiData lists and eCamp programs
+    evidence: [app/Providers/ImportServiceProvider.php]
+  - text: Email invitations for co-trainers
+    evidence: [app/Http/Controllers/InvitationController.php]
+  - text: Course archiving that deletes participant data
+    evidence: [app/Http/Controllers/CourseController.php]
+not_included: [Permission roles, Participant logins, Excel or CSV export]
+good_for: Scout leader training courses
+not_for: General school grading
+data_model: [Course, Participant, Block, Observation, Feedback, Requirement]
+auth: [email-password, oauth]
+external_services: []
+backing_services: [mariadb, smtp]
+ui_languages: [de, fr]
+size: {files: 537, loc: 41885, tokens: 680952}
+requires: [php 8.3, composer, php extensions in composer.json, node 22, apt unzip]
+setup: [cp .env.example .env, composer install, 'php artisan key:generate', npm ci, php artisan migrate --force]
+build: npm run build && npm run worker:build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: null
+port: 8000
+open: /login
+env_required: [DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD, MAIL_HOST]
+config_files: []
+structure:
+  - {path: routes/web.php, role: Web routes}
+  - {path: app/Http/Controllers, role: Request handling}
+  - {path: app/Models, role: Database entities}
+  - {path: app/Services, role: 'Feedback formatting, allocation, imports'}
+  - {path: resources/js/components, role: Vue components}
+  - {path: resources/views, role: Blade pages}
+  - {path: database/migrations, role: Database schema}
+customize:
+  - {what: German interface texts, where: lang/de/t.php}
+  - {what: Navigation bar and logo, where: resources/views/includes/header.blade.php}
+  - {what: Default requirement statuses of a new course, where: app/Http/Controllers/CourseController.php}
+  - {what: Selectable status colors and icons, where: app/Models/RequirementStatus.php}
+  - {what: Observation length limit; raising it needs a migration, where: app/Models/Observation.php}
+  - {what: 'Database, mail and MiData login, set in a copy (.env)', where: ".env.example"}
+  - {what: Block and participant importers, where: app/Providers/ImportServiceProvider.php}
+known_issues: ['The commands were tested with mariadb and smtp at 127.0.0.1, mariadb with users app and root, password app. Use your own values.', "2 packages have critical vulnerabilities", Live co-editing uses a public signaling server by default]
+source: https://github.com/gloggi/qualix
+commit: "702629fa4dea460e6022bf8a4ea1c7a7583894c8"
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "64981db1130d6cc72cf89f3ccdf4e62dbc715ebd9140ac10fd7154b6a81122bc"}
+copyright: Copyright (c) 2019 Ausbildungsregion 4 Pfadi Züri
+stars: 20
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

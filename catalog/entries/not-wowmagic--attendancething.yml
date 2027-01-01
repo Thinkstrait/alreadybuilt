@@ -1,0 +1,79 @@
+schema_version: 1
+id: not-wowmagic--attendancething
+name: Local Attendance
+description: Offline school event check-in on a local network, with staff admin pages.
+category: school-management
+keywords: [attendance, check-in, school, events, roll call, assembly, offline]
+stack: [go, sqlite]
+app_type: web
+features:
+  - text: Student check-in with PIN and event code
+    evidence: [internal/http/attendance.go]
+  - text: Timed check-out
+    evidence: [internal/http/checkout.go]
+  - text: Event creation, editing and closing
+    evidence: [internal/http/events.go]
+  - text: Printable QR poster
+    evidence: [internal/http/poster.go]
+  - text: CSV roster import
+    evidence: [internal/http/students_import.go]
+  - text: Manual attendance with a reason
+    evidence: [internal/http/manual_attendance.go]
+  - text: CSV and PDF reports
+    evidence: [internal/http/reports.go]
+  - text: One check-in per device, with override
+    evidence: [internal/http/attendance.go]
+  - text: Staff accounts with four roles
+    evidence: [internal/http/users.go]
+  - text: Database backups
+    evidence: [internal/http/backups.go]
+not_included: [Email or SMS notices, Built-in HTTPS, 'ID card, RFID or face scanning', Deleting events or students in the UI]
+good_for: School events on local Wi-Fi without internet
+not_for: Remote check-in or strict proof of identity
+data_model: [students, events, event_participants, attendance, attendance_sessions, admin_users]
+auth: [email-password, other]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 183, loc: 28677, tokens: 416841}
+requires: [go 1.27]
+setup: [go mod download, go run . seed]
+build: go build -o attendancething .
+run: "./attendancething serve --host 0.0.0.0 --port 8000"
+test: go test ./...
+port: 8000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: serve.go, role: Server startup and HTTP timeouts}
+  - {path: internal/http, role: 'Routes, handlers and request limits'}
+  - {path: internal/repo, role: SQL data access}
+  - {path: internal/auth, role: 'Password hashing, tokens, roles and login limits'}
+  - {path: internal/cli, role: 'Seed, backup, restore, prune and migrate commands'}
+  - {path: web/templates, role: HTML pages for students and staff}
+  - {path: web/static, role: Stylesheet and browser scripts}
+  - {path: migrations, role: SQLite schema}
+customize:
+  - {what: App name and page texts, where: web/templates}
+  - {what: Colors and layout, where: web/static/css/app.css}
+  - {what: Default time zone (Asia/Manila) and other settings, where: internal/config/config.go}
+  - {what: Check-in rules and messages, where: internal/http/attendance.go}
+  - {what: Roster CSV columns and import rules, where: internal/http/students_import.go}
+  - {what: Which role may open each page, where: internal/http/server.go}
+  - {what: 'Demo admin, students and events', where: internal/cli/seed.go}
+  - {what: PDF report layout, where: internal/http/report_pdf.go}
+known_issues: ['Only the seed command creates the first admin, with demo data.', The seed command creates the admin with the publicly known password ChangeMeNow!2026 and event code 741926., Plain HTTP; encrypting PINs and passwords needs a TLS proxy.]
+source: https://github.com/not-wowmagic/attendancething
+commit: de24c314c15cc3057f971c5938e69b618eca469d
+main_language: go
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: f3ea197b4938e388e8254bb5859ffcf75e29c1988125294f7eadea898d366946}
+copyright: Copyright (c) 2026 not-wowmagic
+stars: 0
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

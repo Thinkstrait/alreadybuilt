@@ -1,0 +1,126 @@
+{
+ "category": "event-ticketing",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "hackclub--hackathons-backend",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 274,
+   "loc": 5636,
+   "tokens": 74701
+  },
+  "requires": [
+   "ruby 4.0.10",
+   "apt libpq-dev libvips libyaml-dev"
+  ],
+  "setup": [
+   "bundle install",
+   "bin/rails db:prepare"
+  ],
+  "build": "bin/rails tailwindcss:build",
+  "run": "bin/rails server",
+  "test": null,
+  "port": 3000,
+  "open": "/hackathons/submissions/new",
+  "env_required": [
+   "DATABASE_URL",
+   "SKIP_TEST_DATABASE"
+  ],
+  "config_files": [],
+  "source": "https://github.com/hackclub/hackathons-backend",
+  "commit": "264c38fd2221b2da51e59c9962ac17ee3362c0ac",
+  "main_language": "ruby",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "8762463343137683e3a9e620a06913f880833d2f8d3a93ef8a0b3671e74db6b3"
+   }
+  ],
+  "copyright": "Copyright (c) The Hack Foundation",
+  "stars": 31,
+  "last_upstream_commit": "2026-12-24",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [
+  "The page loads files from css.hackclub.com, ga.jspm.io, cloud-rmjrb2y89-hack-club-bot.vercel.app",
+  "The tests did not pass in the check without internet"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "A complete Rails web app and JSON API for listing hackathons that runs with PostgreSQL, and external services are only needed for some features.",
+  "category": "event-ticketing",
+  "app_type": "web",
+  "verify": "web",
+  "image": "ruby:4.0.10-bookworm",
+  "packages": [
+   "libvips",
+   "libpq-dev",
+   "libyaml-dev"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "SKIP_TEST_DATABASE",
+    "value": "true"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "bundle install",
+   "bin/rails db:prepare"
+  ],
+  "build": "bin/rails tailwindcss:build",
+  "run": "bin/rails server",
+  "test": "bin/rails test",
+  "example": null,
+  "port": 3000,
+  "open": "/hackathons/submissions/new",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "css.hackclub.com",
+   "ga.jspm.io",
+   "cloud-rmjrb2y89-hack-club-bot.vercel.app"
+  ],
+  "blocked_scripts": 11,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3000/hackathons/submissions/new",
+  "title": "List your hackathon on hackathons.hackclub.com — hackathons.hackclub.com",
+  "elements": 19
+ },
+ "page_text": "List your hackathon on hackathons.hackclub.com\n\nIf you'd like to list your hackathon on hackathons.hackclub.com, please fill out this form! We will get back to you within a couple days.\n\nTo be listed on our site, your hackathon must:\n\nBe high school (or younger) student led\nHave a custom coded website on an event-specific domain (with open registrations!)\n\nIf this isn’t the case, we won’t be able to include your hackathon.\n\nYour name *\nLet's start by getting to know you!\nEmail address *\nIf we have any questions about your event, we'll get in touch through this email.\nAre you a high schooler? *\nYour hackathon must be high school student-led to be listed on our site.\nYes\nNo\nName of the hackathon *\nMake sure this matches what's on its website.\nStart date *\nPlease enter this in UTC time\nEnd date *\nand this too!\nWebsite *\n\nYour hackathon website must on a custom domain and include a registration page or link to be listed in the hackathon directory—no Devpost links here please!\n\nIf you're ru",
+ "attempts": 2,
+ "usage": {
+  "input": 31537,
+  "output": 3493,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.098
+ }
+}

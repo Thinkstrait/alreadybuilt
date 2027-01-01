@@ -1,0 +1,71 @@
+schema_version: 1
+id: bcgov--tenant-management-system
+name: CSTAR
+description: Manages tenants, members, groups and roles for government shared services.
+category: admin-panel
+keywords: [tenants, user roles, permissions, government, access control]
+stack: [typescript, vuejs, express, postgresql]
+app_type: web
+features:
+  - text: Requests for new tenants that can be approved or rejected
+    evidence: [backend/src/services/tenant-request.service.ts]
+  - text: Tenant members with owner, user admin and service user roles
+    evidence: [backend/src/repositories/tenant.repository.ts]
+  - text: Groups of members that get connected service roles
+    evidence: [backend/src/repositories/group.repository.ts]
+  - text: Registry of connected services and their roles
+    evidence: [backend/src/repositories/shared-service.repository.ts]
+  - text: Signed assertions that connected services can verify
+    evidence: [backend/src/services/assertion.service.ts]
+  - text: Emails about tenant requests and membership changes, sent if CHES is set up
+    evidence: [backend/src/services/notification.service.ts]
+not_included: [Password sign-up and login, Deleting tenants or groups, Audit log screen, Billing]
+good_for: Organisations with BC government sign-in that share services between teams
+not_for: Apps needing their own user accounts or a generic data admin panel
+data_model: [Tenant, TenantUser, SSOUser, Role, TenantRequest, Group, GroupUser, SharedService, SharedServiceRole, TenantSharedService]
+auth: [sso]
+external_services: [BC Government SSO, BC Gov SSO user API, CHES email (optional)]
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 383, loc: 54791, tokens: 716262}
+requires: [node 26, apt postgresql-client]
+setup: [cp backend/env.sample backend/.env, cd backend && npm ci, PGPASSWORD=app psql -h localhost -U app -d app -c 'CREATE SCHEMA IF NOT EXISTS tms', cd backend && npm run migrate]
+build: null
+run: cd backend && npm start
+test: cd backend && npm test
+port: 4144
+open: /v1/health
+env_required: [POSTGRES_HOST, POSTGRES_PORT, POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DATABASE]
+config_files: []
+structure:
+  - {path: backend/src/routes/routes.ts, role: API routes and their access checks}
+  - {path: backend/src/services, role: Business logic and email}
+  - {path: backend/src/repositories, role: Database queries and rules}
+  - {path: backend/src/entities, role: Database entities}
+  - {path: backend/src/common, role: 'Token checks, tenant access, validation'}
+  - {path: frontend/src/components, role: Vue screens and widgets}
+  - {path: frontend/src/router/index.ts, role: Web app route definitions}
+  - {path: frontend/src/stores, role: Web app state}
+  - {path: tests, role: 'End-to-end, integration and load tests'}
+customize:
+  - {what: 'Database, sign-in and email settings, copied to .env', where: backend/env.sample}
+  - {what: 'Web app settings, copied to .env', where: frontend/.env.sample}
+  - {what: Vuetify theme colours, where: frontend/src/plugins/vuetify.ts}
+  - {what: Header branding, where: frontend/src/components/layout/AppHeader.vue}
+  - {what: Subjects and body text of notification emails, where: backend/src/services/notification.service.ts}
+  - {what: JWT checks and allowed identity providers per route type, where: backend/src/common/auth.mw.ts}
+  - {what: Database schema changes, where: backend/src/migrations}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', "1 npm package has a critical vulnerability", The tms database schema must exist before migrating]
+source: https://github.com/bcgov/tenant-management-system
+commit: a12346522e7d77251c553baad6b1e56440093650
+main_language: typescript
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "20981a56a1d88e561789d14d062349566cf21eb0e3ea0fccde6855d366ea1785"}
+copyright: Copyright 2024 Province of British Columbia
+stars: 6
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,75 @@
+schema_version: 1
+id: scilifelabdatacentre--swedish-pathogens-portal
+name: Swedish Pathogens Portal
+description: CMS for a pathogen research portal with dashboards and datasets.
+category: blog-cms
+keywords: [pandemic, research portal, dashboards, cms, wastewater]
+stack: [python, django, wagtail, postgresql]
+app_type: web
+features:
+  - text: Wagtail pages for news, topics and outbreaks
+    evidence: [cms/pages/news.py]
+  - text: Plotly dashboards built from uploaded data files
+    evidence: [cms/snippets/dashboard_data.py]
+  - text: Searches ENA pathogen records with facets and download
+    evidence: [portal_data/ebi/search.py]
+  - text: Lists MetaboLights studies with bulk download links
+    evidence: [portal_data/services.py]
+  - text: Site search with type filters and suggestions
+    evidence: [cms/views/search.py]
+  - text: Contact form with spam checks that sends email
+    evidence: [cms/views/contact.py]
+  - text: Editor login with TOTP two-factor, optionally enforced
+    evidence: [core/allauth/middleware.py]
+  - text: Analyses uploaded liver gene expression results
+    evidence: [cms/views/liver_resource.py]
+not_included: [Public user registration, Visitor comments, Newsletter signup, RSS feeds]
+good_for: Research networks publishing pathogen news and data
+not_for: Simple blogs or sites with member accounts
+data_model: [DashboardData, NewsPage, TopicPage, DashboardPage]
+auth: [email-password]
+external_services: ['SMTP server, only for sending email']
+backing_services: [postgresql]
+ui_languages: [en]
+size: {files: 419, loc: 51407, tokens: 947740}
+requires: [python 3.15]
+setup: [pip install uv, python -m uv sync --locked --group dev, 'python -c "from urllib.request import urlretrieve as get; get(''https://github.com/tailwindlabs/tailwindcss/releases/download/v4.3.5/tailwindcss-linux-x64'', ''.venv/bin/tailwindcss'')"', chmod +x .venv/bin/tailwindcss, 'python -c "from urllib.request import urlretrieve as get; get(''https://github.com/saadeghi/daisyui/releases/download/v5.8.3/daisyui.mjs'', ''cms/static/cms/css/daisyui.mjs'')"', 'python -c "from urllib.request import urlretrieve as get; get(''https://github.com/saadeghi/daisyui/releases/download/v5.8.3/daisyui-theme.mjs'', ''cms/static/cms/css/daisyui-theme.mjs'')"', ".venv/bin/python manage.py migrate --noinput"]
+build: ".venv/bin/tailwindcss --input cms/static/cms/css/base.css --output cms/static/cms/css/portal.css"
+run: ".venv/bin/python manage.py runserver 0.0.0.0:8000"
+test: ".venv/bin/python manage.py test --settings=core.settings.test --noinput"
+port: 8000
+open: /
+env_required: [SECRET_KEY, MFA_SECRET_KEY, DATABASE_URL]
+config_files: []
+structure:
+  - {path: cms/pages, role: Page models}
+  - {path: cms/blocks, role: Content blocks for pages}
+  - {path: cms/snippets, role: 'Dashboard data, menus, announcements'}
+  - {path: cms/templates/cms, role: Public site templates}
+  - {path: core/settings, role: Django settings per environment}
+  - {path: dashboard_visualisation, role: Chart generation per dashboard}
+  - {path: portal_data, role: ENA and MetaboLights data access}
+  - {path: core/urls.py, role: URL routes}
+customize:
+  - {what: Fallback site name; the admin Site record overrides it, where: cms/templates/cms/html_head_tag.html}
+  - {what: 'Header, logo and menu layout', where: cms/templates/cms/header.html}
+  - {what: Footer text and links, where: cms/templates/cms/footer.html}
+  - {what: Theme colours and styles, where: cms/static/cms/css/base.css}
+  - {what: Register charts for a new dashboard, where: dashboard_visualisation/registry.py}
+  - {what: Analytics tracking script to change or remove, where: cms/static/cms/js/matomo_script.js}
+  - {what: 'Secrets, database and email, set in a .env copy', where: ".env.example"}
+  - {what: Searchable page types and labels, where: cms/views/search.py}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', A new database shows Wagtail's welcome page until pages are created, 'footer.html is CC-BY-4.0, not MIT', ENA and EBI data need internet, Study list is empty until metabolights_fetch is run]
+source: https://github.com/ScilifelabDataCentre/swedish-pathogens-portal
+commit: "0994ee65b84a1d81ef41a5025db579f54950ddbe"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "9505e8417389377bedccbf81ba6c52f595e0a32a7449f4ccd144cf8d76732728"}
+copyright: Copyright (c) 2025 SciLifeLab Data Centre
+stars: 2
+last_upstream_commit: "2026-12-15"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,88 @@
+{
+ "category": "document-management",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "funkytrain--regesta",
+  "backing_services": [],
+  "size": {
+   "files": 162,
+   "loc": 36036,
+   "tokens": 589111
+  },
+  "requires": [
+   "node 22"
+  ],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run demo -- --lang en",
+  "test": "npm test",
+  "port": 8081,
+  "open": "/api/summary",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/funkytrain/Regesta",
+  "commit": "4aa2773431b816b21eb708b5504a1220534087c7",
+  "main_language": "typescript",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "e29f37a110eadba80e77986176ac3c2c91517037471dbd9dba0f69a5cdb8b0a2"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 funkytrain",
+  "stars": 7,
+  "last_upstream_commit": "2026-12-29",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Regesta is a complete self-hosted cataloguing app on Node and SQLite; it is checked through its API because the test browser's locale (en-US@posix) is not a valid language tag and caused a page script error.",
+  "category": "document-management",
+  "app_type": "web",
+  "verify": "api",
+  "image": "node:22-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "npm ci"
+  ],
+  "build": null,
+  "run": "npm run demo -- --lang en",
+  "test": "npm test",
+  "example": null,
+  "port": 8081,
+  "open": "/api/summary",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8081",
+  "status": 200,
+  "type": "application/json; charset=utf-8"
+ },
+ "page_text": "{\"documents\":16,\"byType\":[{\"type\":\"baptism\",\"n\":5},{\"type\":\"marriage\",\"n\":3},{\"type\":\"burial\",\"n\":3},{\"type\":\"unknown\",\"n\":1},{\"type\":\"census\",\"n\":1}],\"byFormat\":[{\"format\":\"image\",\"n\":14},{\"format\":\"text\",\"n\":1},{\"format\":\"pdf\",\"n\":1}],\"toReview\":2,\"range\":{\"first_year\":1599,\"last_year\":1841},\"duplicates\":1,\"ultimaPasada\":{\"id\":2,\"started_at\":\"2027-01-01 12:09:03\",\"finished_at\":\"2027-01-01 12:09:03\",\"root\":\"/work/app/data/demo/en/archive\",\"added\":0,\"updated\":0,\"moved\":0,\"missing\":0,\"errors\":0,\"detail\":\"{\\\"added\\\":0,\\\"updated\\\":0,\\\"moved\\\":0,\\\"missing\\\":0,\\\"errors\\\":0,\\\"duplicates\\\":0,\\\"total\\\":16,\\\"ms\\\":9}\"},\"demo\":true}",
+ "attempts": 3,
+ "usage": {
+  "input": 60591,
+  "output": 3625,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15743
+ }
+}

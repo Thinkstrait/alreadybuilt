@@ -1,0 +1,70 @@
+schema_version: 1
+id: daveroverts--bmac
+name: Book me a Cookie (BMAC)
+description: Flight slot booking for VATSIM virtual aviation events, used by pilots and event staff.
+category: event-ticketing
+keywords: [flight booking, slots, vatsim, virtual aviation, pilots, flight sim]
+stack: [php, laravel, livewire, bootstrap, mysql]
+app_type: web
+features:
+  - text: Pilots reserve a slot for 10 minutes and confirm it
+    evidence: [app/Http/Controllers/Booking/BookingReservationController.php]
+  - text: Admins manage events and booking windows
+    evidence: [app/Http/Controllers/Event/EventAdminController.php]
+  - text: Slot import from CSV or XLSX
+    evidence: [app/Livewire/Booking/Admin/Import.php]
+  - text: Oceanic track, route and level auto-assign
+    evidence: [app/Http/Controllers/Booking/BookingAutoAssignController.php]
+  - text: Bulk and final information emails
+    evidence: [app/Http/Controllers/Event/EventEmailController.php]
+  - text: Public read-only JSON API
+    evidence: [routes/api.php]
+  - text: OAuth2 login, VATSIM Connect by default
+    evidence: [app/Http/Controllers/Auth/LoginController.php]
+not_included: [Online payments, Waiting list, Admin role management UI]
+good_for: VATSIM divisions running events with bookable flight slots
+not_for: Paid ticketing or events outside flight simulation
+data_model: [User, Event, Booking, Flight, Airport, AirportLink, EventLink, Faq]
+auth: [oauth]
+external_services: [VATSIM Connect or OAuth2]
+backing_services: [mariadb]
+ui_languages: [en]
+size: {files: 350, loc: 20429, tokens: 308752}
+requires: [php 8.4, composer, php extensions in composer.json, node 24]
+setup: [cp .env.example .env, composer install, 'php artisan key:generate', php artisan migrate --force, 'php artisan storage:link', npm ci]
+build: npm run build
+run: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+test: php artisan test --compact
+port: 8000
+open: /
+env_required: [DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD]
+config_files: []
+structure:
+  - {path: app/Http/Controllers, role: 'Booking, event, airport, FAQ, API and login handlers'}
+  - {path: app/Livewire, role: 'Booking lists, admin tables and slot import'}
+  - {path: app/Models, role: Database models}
+  - {path: app/Policies, role: Access rules}
+  - {path: resources/views, role: Blade pages and email templates}
+  - {path: routes/web.php, role: Public and admin routes}
+  - {path: database/migrations, role: Database schema}
+customize:
+  - {what: 'Site title, division and links (SITE_* in .env copy)', where: ".env.example"}
+  - {what: 'Theme colors (BOOTSTRAP_COLOR_* in .env, then rebuild)', where: ".env.example"}
+  - {what: OAuth provider and field mapping (OAUTH_* in .env), where: ".env.example"}
+  - {what: Email content and layout, where: resources/views/emails}
+  - {what: Navigation menu, where: resources/views/layouts/navbar.blade.php}
+  - {what: 'Rules for reserving, editing and cancelling', where: app/Policies/BookingPolicy.php}
+known_issues: ['The commands were tested with mariadb at 127.0.0.1, users app and root, password app. Use your own values.', APP_ENV=local (the .env.example value) allows passwordless admin login, First admin is set in the database (isAdmin), Expired reservations clear only with the scheduler running, Deprecated public API returns pilot names]
+source: https://github.com/daveroverts/bmac
+commit: c3b880ea9ce86881eb4e155f42594394c1aed2ae
+main_language: php
+license: MIT
+license_files:
+  - {path: LICENSE.md, sha256: "019527ceb2c6a6eaf74c57234b08662f0cad4449caea0d4eade0f3b699312699"}
+copyright: Copyright (c) 2018
+stars: 12
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

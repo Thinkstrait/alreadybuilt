@@ -1,0 +1,70 @@
+schema_version: 1
+id: naviqore--public-transit-service
+name: Naviqore Public Transit Service
+description: REST API for transit stop lookup and connection routing from GTFS timetables.
+category: maps-delivery
+keywords: [public transport, bus, train, timetable, journey planner, departures]
+stack: [java, spring-boot, maven]
+app_type: api
+features:
+  - text: Connections between stops or coordinates, with trip filters
+    evidence: [app/src/main/java/org/naviqore/app/controller/RoutingController.java]
+  - text: 'Isolines: connections to each reachable stop'
+    evidence: [app/src/main/java/org/naviqore/app/controller/RoutingController.java]
+  - text: Stop search, nearest stops, departures and arrivals
+    evidence: [app/src/main/java/org/naviqore/app/controller/ScheduleController.java]
+  - text: Loads GTFS from a file, URL or S3
+    evidence: [app/src/main/java/org/naviqore/app/service/ServiceConfigParser.java]
+  - text: Reloads the feed on a cron schedule
+    evidence: [app/src/main/java/org/naviqore/app/service/PublicTransitSpringService.java]
+  - text: Home page with version, health and schedule dates
+    evidence: [app/src/main/java/org/naviqore/app/controller/HomeController.java]
+not_included: [Real-time delays, Map or trip planner UI, API authentication, Fares or ticketing, frequencies.txt trips, Street-network walking routes, Trip or route detail endpoints]
+good_for: Developers needing a backend for a journey planner or departure board.
+not_for: Riders wanting a ready app, or uses needing live delays.
+data_model: []
+auth: [none]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 348, loc: 36025, tokens: 716091}
+requires: [maven 3, java 25]
+setup: [java SampleFeed.java]
+build: mvn -B clean install -DskipTests -pl app -am
+run: java -jar app/target/naviqore-app-5.0.1.jar
+test: null
+port: 8080
+open: /
+env_required: [NAVIQORE_GTFS_STATIC_URI]
+config_files:
+  - {path: SampleFeed.java, purpose: Generates a small sample GTFS feed (sample-gtfs.zip) for the service to load}
+structure:
+  - {path: app/src/main/java/org/naviqore/app, role: Spring REST application}
+  - {path: libs/public-transit-service, role: Schedule queries and routing service}
+  - {path: libs/raptor, role: RAPTOR routing algorithm}
+  - {path: libs/gtfs, role: GTFS feed reader}
+  - {path: libs/timetable, role: Format-neutral timetable model}
+  - {path: benchmark, role: Performance benchmarks}
+customize:
+  - {what: 'Feed update, walking, transfer and router settings', where: app/src/main/resources/application.properties}
+  - {what: REST endpoints, where: app/src/main/java/org/naviqore/app/controller}
+  - {what: Product and service name on home page, where: app/src/main/java/org/naviqore/app/controller/HomeController.java}
+  - {what: Home page layout and texts, where: app/src/main/resources/templates/home.html}
+  - {what: Home page styling, where: app/src/main/resources/static/css/home.css}
+  - {what: Allowed CORS origins, where: app/src/main/java/org/naviqore/app/config/CorsConfig.java}
+  - {what: Feed source types, where: app/src/main/java/org/naviqore/app/service/ServiceConfigParser.java}
+  - {what: Walking time calculation, where: libs/public-transit-service/src/main/java/org/naviqore/service/walk}
+known_issues: ['Only a sample feed is preset; supply a real one as a file path, http(s) or s3 address.', API is open and allows any origin., Dockerfile turns off the home page and API docs.]
+source: https://github.com/naviqore/public-transit-service
+commit: "665f3565b2e8a8d21355403fc5ba00d11e8ab3f3"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: b15c439528f7971107d1f36280da4bfe20ab7219b9aa2861f856c0a2d85acfdf}
+copyright: Copyright (c) 2024 Naviqore
+stars: 13
+last_upstream_commit: "2027-01-01"
+verification: run
+verified_at: "2027-01-01"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-01"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

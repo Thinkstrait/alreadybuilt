@@ -1,0 +1,130 @@
+{
+ "category": "health-tracking",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mfurkanhiz--medication-tracker",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 247,
+   "loc": 47179,
+   "tokens": 813100
+  },
+  "requires": [
+   "dotnet sdk 10.0",
+   "node 22"
+  ],
+  "setup": [
+   "npm exec --yes pnpm@10.33.0 -- install --frozen-lockfile",
+   "dotnet restore MedicationTracker.slnx",
+   "dotnet tool restore",
+   "dotnet ef database update --project apps/api --startup-project apps/api"
+  ],
+  "build": "dotnet build apps/api && npm --prefix apps/web run build",
+  "run": "node serve-web.mjs & dotnet run --project apps/api --no-build --no-launch-profile --urls http://127.0.0.1:5022",
+  "test": "npm --prefix apps/web test && dotnet test MedicationTracker.slnx",
+  "port": 3022,
+  "open": "/",
+  "env_required": [
+   "ConnectionStrings__Database",
+   "ASPNETCORE_ENVIRONMENT"
+  ],
+  "config_files": [
+   {
+    "path": "serve-web.mjs",
+    "purpose": "Local stand-in for the production nginx: serves the exported web app and forwards /api to the API on the same origin."
+   }
+  ],
+  "source": "https://github.com/mFurkanHiz/medication-tracker",
+  "commit": "1a3f5e1bc7c5856647d8327efef7ad4e853b1e66",
+  "main_language": "c#",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "d874e606aaa85ffcb9ba083f1ba513280db7e5925e48b43b827bbb187111c899"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 mFurkanHiz",
+  "stars": 0,
+  "last_upstream_commit": "2026-12-27",
+  "verification": "run",
+  "verified_at": "2027-01-01",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-01"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete medication inventory app (web, API and mobile) whose web and API parts run locally with only PostgreSQL.",
+  "category": "health-tracking",
+  "app_type": "web",
+  "verify": "web",
+  "image": "mcr.microsoft.com/dotnet/sdk:10.0",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "ConnectionStrings__Database",
+    "value": "Host=localhost;Port=5432;Database=app;Username=app;Password=app"
+   },
+   {
+    "name": "ASPNETCORE_ENVIRONMENT",
+    "value": "Development"
+   }
+  ],
+  "config_files": [
+   {
+    "path": "serve-web.mjs",
+    "purpose": "Local stand-in for the production nginx: serves the exported web app and forwards /api to the API on the same origin.",
+    "content": "import { createServer, request } from 'node:http';\nimport { readFile } from 'node:fs/promises';\nimport { extname, join, normalize } from 'node:path';\n\nconst root = 'apps/web/out';\nconst api = { host: '127.0.0.1', port: 5022 };\nconst types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain' };\n\nconst server = createServer(async (req, res) => {\n  const path = new URL(req.url, 'http://localhost').pathname;\n  if (path.startsWith('/api/')) {\n    const upstream = request({ ...api, path: req.url, method: req.method, headers: req.headers }, (reply) => {\n      res.writeHead(reply.statusCode, reply.headers);\n      reply.pipe(res);\n    });\n    upstream.on('error', () => { res.writeHead(502); res.end(); });\n    req.pipe(upstream);\n    return;\n  }\n  const file = join(root, normalize(path === '/' ? '/index.html' : path));\n  try {\n    const body = await readFile(file);\n    res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });\n    res.end(body);\n  } catch {\n    res.writeHead(404);\n    res.end();\n  }\n});\n\n// Listen only once the API answers, so the first page load does not hit a 502.\nfunction waitForApi() {\n  request({ ...api, path: '/api/version' }, (reply) => {\n    reply.resume();\n    server.listen(3022, '0.0.0.0', () => console.log('Web on http://localhost:3022'));\n  }).on('error', () => setTimeout(waitForApi, 500)).end();\n}\nwaitForApi();\n"
+   }
+  ],
+  "setup": [
+   "npm exec --yes pnpm@10.33.0 -- install --frozen-lockfile",
+   "dotnet restore MedicationTracker.slnx",
+   "dotnet tool restore",
+   "dotnet ef database update --project apps/api --startup-project apps/api"
+  ],
+  "build": "dotnet build apps/api && npm --prefix apps/web run build",
+  "run": "node serve-web.mjs & dotnet run --project apps/api --no-build --no-launch-profile --urls http://127.0.0.1:5022",
+  "test": "npm --prefix apps/web test && dotnet test MedicationTracker.slnx",
+  "example": null,
+  "port": 3022,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:3022",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:3022/",
+  "title": "İlaç Takip",
+  "elements": 6
+ },
+ "page_text": "℞\nİlaç Takip\n\nTR\nEN\n\nİLAÇ TAKİP\n\nEv ilaç düzeni, kutu bazlı stok ve denetlenebilir kullanım geçmişi\n\nBu uygulama ilaç düzenlemesi ve takibi içindir. Teşhis koymaz, doz önermez ve ilaç etkileşimi değerlendirmez; yalnız sizin yazdığınız \"birlikte alınmaz\" etiketlerini hatırlatır.\n\nHesabınıza girin\nE-posta\nŞifre\nGiriş yap\nHesabınız yok mu? Kayıt olun\n\nBu herkese açık bir portföy uygulamasıdır. Yalnızca sentetik veri girin.\n\nBu uygulama ilaç düzenlemesi ve takibi içindir. Teşhis koymaz, doz önermez ve ilaç etkileşimi değerlendirmez; yalnız sizin yazdığınız \"birlikte alınmaz\" etiketlerini hatırlatır.\n\nSürüm: v1.2.0",
+ "attempts": 2,
+ "usage": {
+  "input": 61154,
+  "output": 6701,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.18932
+ }
+}
