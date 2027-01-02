@@ -1,0 +1,72 @@
+schema_version: 1
+id: roastslav--quickdrop
+name: QuickDrop
+description: Self-hosted web app for sharing files and text pastes by link and shortening URLs.
+category: file-sharing
+keywords: [file transfer, send files, upload, pastebin, text sharing, link shortener]
+stack: [java, spring-boot, sqlite, thymeleaf]
+app_type: web
+features:
+  - text: Chunked uploads with optional password encryption
+    evidence: [src/main/java/org/rostislav/quickdrop/service/AsyncFileMergeService.java]
+  - text: Text and Markdown pastes, optional password
+    evidence: [src/main/java/org/rostislav/quickdrop/controller/PasteViewController.java]
+  - text: Share links with expiry and download limits
+    evidence: [src/main/java/org/rostislav/quickdrop/controller/FileRestController.java]
+  - text: URL shortener with QR codes
+    evidence: [src/main/java/org/rostislav/quickdrop/controller/ShortLinkRestController.java]
+  - text: Admin settings and activity log
+    evidence: [src/main/java/org/rostislav/quickdrop/controller/AdminViewController.java]
+  - text: Local, S3, Azure, SFTP or WebDAV storage
+    evidence: [src/main/java/org/rostislav/quickdrop/storage/DelegatingStorageService.java]
+  - text: Scheduled and manual database backups
+    evidence: [src/main/java/org/rostislav/quickdrop/service/BackupService.java]
+not_included: [User accounts and registration, Two-factor authentication, Virus scanning of uploads, API keys for scripts]
+good_for: Home users or small teams hosting their own file and text sharing
+not_for: Teams needing per-user accounts
+data_model: [StoredFile, Paste, UploadShareLink, RedirectLink, ActivityLog]
+auth: [other]
+external_services: []
+backing_services: []
+ui_languages: [en, bg, de, es, fr, it, ja, zh]
+size: {files: 304, loc: 46198, tokens: 875020}
+requires: [maven 3, java 21]
+setup: ['mvn -B -ntp dependency:go-offline', mvn -B -ntp test -Dtest=FileUtilsTest]
+build: mvn -B -ntp package -DskipTests
+run: java -jar target/quickdrop.jar
+test: mvn -B -ntp -o test
+port: 8080
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: src/main/java/org/rostislav/quickdrop/controller, role: Page and REST endpoints}
+  - {path: src/main/java/org/rostislav/quickdrop/service, role: 'Upload, paste, link and backup logic'}
+  - {path: src/main/java/org/rostislav/quickdrop/storage, role: Storage backends}
+  - {path: src/main/java/org/rostislav/quickdrop/entity, role: Database entities}
+  - {path: src/main/java/org/rostislav/quickdrop/config/SecurityConfig.java, role: 'App password, CSRF and headers'}
+  - {path: src/main/resources/templates, role: Thymeleaf pages}
+  - {path: src/main/resources/static/js, role: Browser scripts}
+  - {path: src/main/resources/db/migration, role: Flyway schema migrations}
+customize:
+  - {what: English interface texts, where: src/main/resources/messages.properties}
+  - {what: Styles and theme, where: src/main/resources/static/css/tailwind-input.css}
+  - {what: Header and navigation, where: src/main/resources/templates/fragments/header.html}
+  - {what: Admin settings page, where: src/main/resources/templates/settings.html}
+  - {what: Rate limiting rules, where: src/main/java/org/rostislav/quickdrop/interceptor/RateLimitInterceptor.java}
+  - {what: Allowed short link destinations, where: src/main/java/org/rostislav/quickdrop/service/LinkGuard.java}
+  - {what: 'Docker image, port and volumes', where: docker-compose.yml}
+known_issues: ["2 packages have critical vulnerabilities", Pages load files from Google Fonts and jsDelivr]
+source: https://github.com/RoastSlav/quickdrop
+commit: b7a73745b06536bc20a622585ff39daa4c393e41
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "6487e5e232bd78c2d37e390f3a5fc0899f6a9bebf4cd499d9293b86f2d5d44c2"}
+copyright: Copyright (c) 2024 Rostislav
+stars: 434
+last_upstream_commit: "2026-12-02"
+verification: run
+verified_at: "2027-01-02"
+security: {secrets: 0, critical_vulns: 2, scanned_at: "2027-01-02"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

@@ -1,0 +1,78 @@
+schema_version: 1
+id: shanold--homebuster
+name: Homebuster
+description: Self-hosted tracker for DVD and Blu-ray collections, shelves and loans.
+category: library-catalog
+keywords: [movie collection, dvd, blu-ray, disc inventory, lending, barcode, tv shows]
+stack: [python, flask, sqlite, kotlin]
+app_type: web
+features:
+  - text: Movie and TV disc catalog with filters
+    evidence: [movie_catalogue/catalog.py]
+  - text: TMDb matching, also in bulk
+    evidence: [movie_catalogue/catalog.py]
+  - text: Android barcode scanner
+    evidence: [android/app/src/main/java/com/homebuster/mobile/ScannerScreen.kt]
+  - text: Shared libraries with three roles
+    evidence: [movie_catalogue/libraries.py]
+  - text: Shelves and loan history
+    evidence: [movie_catalogue/catalog.py]
+  - text: Box sets with loanable films
+    evidence: [movie_catalogue/box_sets.py]
+  - text: TMDb collection suggestions
+    evidence: [movie_catalogue/smart_collections.py]
+  - text: CSV import and export
+    evidence: [movie_catalogue/catalog.py]
+  - text: Admin user management
+    evidence: [movie_catalogue/admin.py]
+not_included: [Email password reset, Loan due dates or reminders, Watched status and ratings, 'Music, book or game catalogs', Video playback or streaming, Camera scanning in the browser]
+good_for: Households or friends tracking shared physical movie shelves and loans.
+not_for: Managing video files or running a rental store with payments.
+data_model: [users, libraries, library_members, shelves, movies, collections, box_sets, loans, box_set_loans, api_tokens]
+auth: [email-password]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 157, loc: 11858, tokens: 240668}
+requires: [python 3.13]
+setup: [pip install -r requirements-dev.txt]
+build: null
+run: python -m gunicorn --bind 0.0.0.0:8000 --workers 1 --threads 4 app:app
+test: null
+port: 8000
+open: /
+env_required: [DATABASE_PATH, INITIAL_ADMIN_USERNAME, INITIAL_ADMIN_PASSWORD]
+config_files: []
+structure:
+  - {path: app.py, role: Server entry point}
+  - {path: movie_catalogue/__init__.py, role: 'App factory, blueprints and security headers'}
+  - {path: movie_catalogue/catalog.py, role: 'Titles, shelves, loans, collections and CSV routes'}
+  - {path: movie_catalogue/libraries.py, role: 'Library settings, sharing and transfer'}
+  - {path: movie_catalogue/box_sets.py, role: Box set pages}
+  - {path: movie_catalogue/mobile_api.py, role: JSON API for the Android app}
+  - {path: movie_catalogue/db.py, role: 'SQLite schema, migrations and backups'}
+  - {path: movie_catalogue/templates, role: Jinja pages}
+  - {path: android/app/src/main/java/com/homebuster/mobile, role: Android client in Kotlin}
+  - {path: tests, role: Regression and source checks}
+customize:
+  - {what: 'Header, page title and navigation', where: movie_catalogue/templates/base.html}
+  - {what: Logos and stylesheets, where: movie_catalogue/static}
+  - {what: 'Registration and API keys, set in a copy named .env', where: ".env.example"}
+  - {what: Database tables and migrations, where: movie_catalogue/db.py}
+  - {what: Barcode product title parsing rules, where: movie_catalogue/barcode_parser.py}
+  - {what: Movie data and barcode providers, where: movie_catalogue/integrations.py}
+  - {what: Library role rules, where: movie_catalogue/permissions.py}
+known_issues: ['Barcode lookup is off until a UPCitemdb key, trial flag or lookup URL is set.', Shelf view loads disc format logos from Wikimedia., A prebuilt Android APK is committed to the repository.]
+source: https://github.com/shanold/Homebuster
+commit: "55dbaae3150f8e1120800e82fccc69a865a9c0d9"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "84b544a2b3fe12ec72471b40440f4aac6e5f109256dcfd2d20f5bccdc1f9e272"}
+copyright: Copyright (c) TheMarveled and Movie Cataloguer contributors
+stars: 0
+last_upstream_commit: "2026-12-15"
+verification: run
+verified_at: "2027-01-02"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-02"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

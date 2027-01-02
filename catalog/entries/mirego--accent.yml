@@ -1,0 +1,79 @@
+schema_version: 1
+id: mirego--accent
+name: Accent
+description: Translation management web app where developers sync language files and translators review them.
+category: developer-tool
+keywords: [translation, localization, i18n, translators, language files]
+stack: [elixir, phoenix, typescript, emberjs, postgresql]
+app_type: web
+features:
+  - text: Sync, merge and export language files by API
+    evidence: [lib/web/router.ex]
+  - text: "15 file formats, such as JSON and Gettext"
+    evidence: [lib/langue/langue.ex]
+  - text: Change history with rollback
+    evidence: [lib/movement/persisters/rollback.ex]
+  - text: Roles per project
+    evidence: [lib/accent/auth/role_abilities.ex]
+  - text: Comments on strings
+    evidence: [lib/graphql/mutations/comment.ex]
+  - text: Lint checks on translations
+    evidence: [lib/lint/lint.ex]
+  - text: Google Translate or DeepL translation
+    evidence: [lib/machine_translations/machine_translations.ex]
+  - text: Command line client
+    evidence: [cli/src/commands/sync.ts]
+  - text: Slack, Discord, S3 and Azure integrations
+    evidence: [lib/accent/integrations/integration_manager.ex]
+  - text: In-page editing on your website
+    evidence: [jipt/src/accent.ts]
+not_included: [Translation memory, Glossary management]
+good_for: Teams self-hosting translation of app string files
+not_for: Translating Word or PDF documents
+data_model: [Project, Revision, Translation, Document, Operation]
+auth: [oauth, sso, api-key, other]
+external_services: []
+backing_services: [postgresql]
+ui_languages: [en-US, fr-CA]
+size: {files: 884, loc: 44404, tokens: 554952}
+requires: [elixir 1.20, node 24]
+setup: [mix local.hex --force && mix local.rebar --force, mix deps.get, npm ci --prefix webapp, mix ecto.setup]
+build: npm run build-production-inline --prefix webapp
+run: mix phx.server
+test: mix test
+port: 4000
+open: /
+env_required: [DATABASE_URL, DUMMY_LOGIN_ENABLED]
+config_files: []
+structure:
+  - {path: lib/accent, role: Business logic and database schemas}
+  - {path: lib/graphql, role: GraphQL API used for the app data}
+  - {path: lib/web, role: 'Router, REST controllers and emails'}
+  - {path: lib/movement, role: 'Sync, merge and rollback operations'}
+  - {path: lib/langue, role: File format parsers and serializers}
+  - {path: lib/lint, role: Lint checks}
+  - {path: webapp/app, role: Ember web interface}
+  - {path: cli/src, role: Command line client}
+  - {path: jipt/src, role: Script for in-page translation}
+  - {path: priv/repo/migrations, role: Database migrations}
+customize:
+  - {what: 'Login providers, database, email and API keys', where: config/runtime.exs}
+  - {what: Interface texts, where: webapp/app/locales}
+  - {what: What each role may do, where: lib/accent/auth/role_abilities.ex}
+  - {what: Parsing and output of file formats, where: lib/langue/formatter}
+  - {what: Rules of the lint checks, where: lib/lint/checks}
+  - {what: System instructions for OpenAI rewriting, where: lib/prompts/provider/open_ai.ex}
+known_issues: ['The commands were tested with postgresql at 127.0.0.1, user app, password app. Use your own values.', DUMMY_LOGIN_ENABLED lets anyone sign in with only an email, SECRET_KEY_BASE and SIGNING_SALT have public defaults, /metrics skips basic auth if the URL has a share parameter, "4 locked packages have critical vulnerabilities"]
+source: https://github.com/mirego/accent
+commit: d0bda12d64b9d9cb45102dccf07990296639cf35
+main_language: typescript
+license: BSD-3-Clause
+license_files:
+  - {path: LICENSE.md, sha256: "072a66ac8ad04f2da7cd87c46810512aee311ef89b36bda4351224b09cb9377e"}
+copyright: Copyright (c) 2015-2018, Mirego All rights reserved.
+stars: 1498
+last_upstream_commit: "2026-10-16"
+verification: run
+verified_at: "2027-01-02"
+security: {secrets: 0, critical_vulns: 11, scanned_at: "2027-01-02"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

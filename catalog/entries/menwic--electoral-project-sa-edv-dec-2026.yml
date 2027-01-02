@@ -1,0 +1,66 @@
+schema_version: 1
+id: menwic--electoral-project-sa-edv-dec-2026
+name: Sistema electoral
+description: Backend for a simulated Guatemalan election with secret voting and results.
+category: polls-voting
+keywords: [voting, election, ballot, candidates, voter roll, results]
+stack: [java, spring-boot, postgresql, rabbitmq]
+app_type: api
+features:
+  - text: Election scheduling, opening and closing
+    evidence: [electoral-api/src/main/java/gt/edu/cunoc/electoral/elections/usecases/transitionelection/http/TransitionElectionEndpoint.java]
+  - text: Review of party applications
+    evidence: [electoral-api/src/main/java/gt/edu/cunoc/electoral/partidos/usecases/reviewparty/core/ReviewPartyUseCase.java]
+  - text: Voter enrollment with table seat limits
+    evidence: [enrollment-service/src/main/java/gt/edu/cunoc/electoral/padron/usecases/enrollcitizen/core/EnrollCitizenUseCase.java]
+  - text: One secret ballot per enrolled voter
+    evidence: [voting-service/src/main/java/gt/edu/cunoc/electoral/voting/usecases/castvote/core/CastVoteUseCase.java]
+  - text: Vote tally and results
+    evidence: [voting-service/src/main/java/gt/edu/cunoc/electoral/voting/usecases/getresults/core/GetResultsUseCase.java]
+not_included: [Web or mobile interface, Password reset, Login rate limiting]
+good_for: Election simulations and microservice study
+not_for: Real binding elections
+data_model: [Election, Party, Candidacy, Enrollment, CastBallot]
+auth: [other]
+external_services: [RENAP API]
+backing_services: [postgresql, rabbitmq]
+ui_languages: [es]
+size: {files: 837, loc: 34147, tokens: 714650}
+requires: [maven 3, java 25]
+setup: []
+build: mvn -B -f electoral-api/pom.xml -Dmaven.test.skip=true package
+run: java -jar electoral-api/target/electoral-api-2.0.0.jar
+test: null
+port: 8081
+open: /actuator/health
+env_required: [DB_URL, SPRING_DATASOURCE_USERNAME, DB_PASSWORD, RABBIT_USER, RABBIT_PASSWORD, EUREKA_CLIENT_ENABLED, JWT_SECRET, SERVICE_JWT_SECRET, JWT_ISSUER, RENAP_BASE_URL, RENAP_CLIENT_ID, RENAP_CLIENT_SECRET, S3_ENDPOINT, S3_ACCESS_KEY, S3_SECRET_KEY, S3_BUCKET, ADMIN_USERNAME, ADMIN_PASSWORD, REVIEWERS]
+config_files: []
+structure:
+  - {path: electoral-api, role: 'Accounts, elections, parties and candidacies'}
+  - {path: enrollment-service, role: Voter register and enrollment saga}
+  - {path: voting-service, role: 'Ballots, voting and results'}
+  - {path: notifications-service, role: Email notices with retries}
+  - {path: gateway, role: Single client entry point and token check}
+  - {path: discovery-server, role: Eureka service registry}
+  - {path: compose.yaml, role: Runs the services and their infrastructure}
+customize:
+  - {what: 'Secrets, admin and reviewer accounts (copy to .env)', where: ".env.example"}
+  - {what: Mail host and service environment, where: compose.yaml}
+  - {what: 'Election, party and account schema', where: electoral-api/src/main/resources/db/migration}
+  - {what: Demo election data, where: electoral-api/src/main/resources/db/demo}
+  - {what: Citizen registry client in electoral-api, where: electoral-api/src/main/java/gt/edu/cunoc/electoral/civilregistry}
+  - {what: Email sending, where: notifications-service/src/main/java/gt/edu/cunoc/electoral/notifications/infrastructure/email}
+known_issues: ['The commands were tested with postgresql and rabbitmq at 127.0.0.1, postgresql with user app, password app. Use your own values.', Citizen sign-up and enrollment need RENAP API credentials, s3.json (from s3.example.json) must match S3 keys in .env, Compose loads demo accounts with known passwords, Embedded Tomcat has a critical vulnerability]
+source: https://github.com/MenWic/Electoral-project-SA-EDV-DEC-2026
+commit: "261b493700037f3000e01b50a67ffc6065b904d9"
+main_language: java
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "77db01569a86332d7a3d861600cef231244f8b070c65aecb79609eb7d1ace52c"}
+copyright: Copyright (c) 2026 Alejandro Méndez
+stars: 1
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-02"
+security: {secrets: 0, critical_vulns: 1, scanned_at: "2027-01-02"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

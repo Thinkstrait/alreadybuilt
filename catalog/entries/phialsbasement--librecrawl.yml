@@ -1,0 +1,80 @@
+schema_version: 1
+id: phialsbasement--librecrawl
+name: LibreCrawl
+description: Web crawler that audits websites for SEO problems, for site owners and SEO specialists.
+category: analytics-dashboard
+keywords: [seo, site audit, spider, broken links, website crawler]
+stack: [python, flask, javascript, sqlite, playwright]
+app_type: web
+features:
+  - text: Crawls a site or URL list, collecting page SEO data and links
+    evidence: [src/crawler.py]
+  - text: Detects SEO issues
+    evidence: [src/core/issue_detector.py]
+  - text: Scores internal links and finds orphan pages
+    evidence: [src/core/crawl_analysis.py]
+  - text: Renders JavaScript pages in a browser
+    evidence: [src/core/js_renderer.py]
+  - text: Compares two crawls
+    evidence: [src/core/crawl_compare.py]
+  - text: Custom data extraction by CSS or XPath
+    evidence: [src/core/custom_extractor.py]
+  - text: Exports CSV, Excel, JSON or XML
+    evidence: [main.py]
+  - text: Saves and reloads crawls
+    evidence: [src/crawl_db.py]
+  - text: Optional keyword and backlink data via DataForSEO
+    evidence: [src/dataforseo.py]
+  - text: Saves crawled sites as WARC archives
+    evidence: [src/core/warc_archiver.py]
+not_included: [Scheduled or recurring crawls, Alerts by email or webhook, Self-service password reset, Web screen for managing users]
+good_for: Self-hosted technical SEO audits
+not_for: Unattended ongoing site monitoring
+data_model: [users, user_settings, crawls, crawled_urls, crawl_links, crawl_issues]
+auth: [email-password, oauth]
+external_services: []
+backing_services: []
+ui_languages: [en]
+size: {files: 49, loc: 23232, tokens: 391485}
+requires: [python 3.11, node 22]
+setup: [pip install -r requirements.txt]
+build: null
+run: python main.py --local
+test: node --test tests/settings_ui_tests.js tests/dataforseo_ui_tests.js
+port: 5000
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: main.py, role: 'Flask app, routes and startup flags'}
+  - {path: src/crawler.py, role: Crawl engine}
+  - {path: src/core, role: 'Page parsing, issue checks, analysis and rendering'}
+  - {path: src/crawl_db.py, role: SQLite storage of crawls}
+  - {path: src/auth_db.py, role: 'Accounts, tiers and user settings storage'}
+  - {path: src/settings_manager.py, role: Default settings and per-tier permissions}
+  - {path: web/templates, role: HTML pages}
+  - {path: web/static/js/app.js, role: Main front-end logic}
+  - {path: web/static/plugins, role: Plugin files that add tabs}
+  - {path: manage.py, role: Command line account management}
+customize:
+  - {what: 'Main screen name, layout and texts', where: web/templates/index.html}
+  - {what: Colors and styling, where: web/static/css/styles.css}
+  - {what: Default crawl settings and what each tier may change, where: src/settings_manager.py}
+  - {what: SEO issue rules, where: src/core/issue_detector.py}
+  - {what: New report tabs, where: web/static/plugins}
+  - {what: Verification email sending and text, where: src/email_service.py}
+  - {what: Database tables for crawl results, where: src/crawl_db.py}
+known_issues: [Local mode (--local) gives every visitor admin access without login., 'JavaScript rendering needs: playwright install chromium.', The interface loads files from cdnjs and Google Fonts.]
+source: https://github.com/PhialsBasement/LibreCrawl
+commit: "20e08c2696f6e3e63d4583760e2d178d19d98698"
+main_language: python
+license: MIT
+license_files:
+  - {path: LICENSE, sha256: "47557cd08309166a3773813925ef94e969d100c2f5a30db91471d4cd00e2a5f0"}
+copyright: Copyright (c) 2025 Phiality
+stars: 1208
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-02"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-02"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

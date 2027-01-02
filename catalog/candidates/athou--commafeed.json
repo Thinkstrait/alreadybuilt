@@ -1,0 +1,96 @@
+{
+ "category": "rss-reader",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "athou--commafeed",
+  "backing_services": [],
+  "size": {
+   "files": 334,
+   "loc": 29217,
+   "tokens": 470664
+  },
+  "requires": [
+   "maven 3",
+   "java 25",
+   "apt libatomic1"
+  ],
+  "setup": [],
+  "build": "mvn -B package -DskipTests -Dmaven.gitcommitid.skip=true",
+  "run": "java -jar commafeed-server/target/quarkus-app/quarkus-run.jar",
+  "test": null,
+  "port": 8082,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/Athou/commafeed",
+  "commit": "a4f553c59847d5d2dfd4951071b1b1f60d6d75b5",
+  "main_language": "java",
+  "license": "Apache-2.0",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "2429b2d3f506acc02e36d6d2bfc6778a1652a5d54dae368fddff933fc8e8aeae"
+   }
+  ],
+  "copyright": null,
+  "stars": 3663,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-02",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-02"
+  }
+ },
+ "notes": [],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "CommaFeed is a complete self-hosted RSS reader that starts with an embedded H2 database and needs no external account.",
+  "category": "rss-reader",
+  "app_type": "web",
+  "verify": "web",
+  "image": "maven:3-eclipse-temurin-25",
+  "packages": [
+   "libatomic1"
+  ],
+  "php_extensions": [],
+  "node": null,
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [],
+  "build": "mvn -B package -DskipTests -Dmaven.gitcommitid.skip=true",
+  "run": "java -jar commafeed-server/target/quarkus-app/quarkus-run.jar",
+  "test": null,
+  "example": null,
+  "port": 8082,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8082",
+  "status": 200,
+  "type": "text/html;charset=UTF-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:8082/#/setup",
+  "title": "CommaFeed",
+  "elements": 7
+ },
+ "page_text": "CommaFeed\nInitial Setup\nWelcome! This appears to be the first time you're running CommaFeed. Please create an administrator account to get started.\nAdmin user name *\nPassword *\nE-mail\nCreate Admin Account",
+ "attempts": 2,
+ "usage": {
+  "input": 59592,
+  "output": 3836,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.15754
+ }
+}

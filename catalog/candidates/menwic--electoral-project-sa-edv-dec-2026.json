@@ -1,0 +1,191 @@
+{
+ "category": "polls-voting",
+ "app_type": "api",
+ "fields": {
+  "schema_version": 1,
+  "id": "menwic--electoral-project-sa-edv-dec-2026",
+  "backing_services": [
+   "postgresql",
+   "rabbitmq"
+  ],
+  "size": {
+   "files": 837,
+   "loc": 34147,
+   "tokens": 714650
+  },
+  "requires": [
+   "maven 3",
+   "java 25"
+  ],
+  "setup": [],
+  "build": "mvn -B -f electoral-api/pom.xml -Dmaven.test.skip=true package",
+  "run": "java -jar electoral-api/target/electoral-api-2.0.0.jar",
+  "test": null,
+  "port": 8081,
+  "open": "/actuator/health",
+  "env_required": [
+   "DB_URL",
+   "SPRING_DATASOURCE_USERNAME",
+   "DB_PASSWORD",
+   "RABBIT_USER",
+   "RABBIT_PASSWORD",
+   "EUREKA_CLIENT_ENABLED",
+   "JWT_SECRET",
+   "SERVICE_JWT_SECRET",
+   "JWT_ISSUER",
+   "RENAP_BASE_URL",
+   "RENAP_CLIENT_ID",
+   "RENAP_CLIENT_SECRET",
+   "S3_ENDPOINT",
+   "S3_ACCESS_KEY",
+   "S3_SECRET_KEY",
+   "S3_BUCKET",
+   "ADMIN_USERNAME",
+   "ADMIN_PASSWORD",
+   "REVIEWERS"
+  ],
+  "config_files": [],
+  "source": "https://github.com/MenWic/Electoral-project-SA-EDV-DEC-2026",
+  "commit": "261b493700037f3000e01b50a67ffc6065b904d9",
+  "main_language": "java",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "77db01569a86332d7a3d861600cef231244f8b070c65aecb79609eb7d1ace52c"
+   }
+  ],
+  "copyright": "Copyright (c) 2026 Alejandro Méndez",
+  "stars": 1,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-02",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 1,
+   "scanned_at": "2027-01-02"
+  }
+ },
+ "notes": [
+  "README.md is under EPL-2.0",
+  "Packages with a critical vulnerability: Maven/org.apache.tomcat.embed:tomcat-embed-core GHSA-hjgg-fgrg-v37h"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete election backend whose main API should start with PostgreSQL and RabbitMQ, while RENAP lookups and file storage need external services.",
+  "category": "polls-voting",
+  "app_type": "api",
+  "verify": "api",
+  "image": "maven:3-eclipse-temurin-25",
+  "packages": [],
+  "php_extensions": [],
+  "node": null,
+  "services": [
+   "postgresql",
+   "rabbitmq"
+  ],
+  "env": [
+   {
+    "name": "DB_URL",
+    "value": "jdbc:postgresql://localhost:5432/app"
+   },
+   {
+    "name": "SPRING_DATASOURCE_USERNAME",
+    "value": "app"
+   },
+   {
+    "name": "DB_PASSWORD",
+    "value": "app"
+   },
+   {
+    "name": "RABBIT_USER",
+    "value": "guest"
+   },
+   {
+    "name": "RABBIT_PASSWORD",
+    "value": "guest"
+   },
+   {
+    "name": "EUREKA_CLIENT_ENABLED",
+    "value": "false"
+   },
+   {
+    "name": "JWT_SECRET",
+    "value": "test-jwt-secret-test-jwt-secret-0000"
+   },
+   {
+    "name": "SERVICE_JWT_SECRET",
+    "value": "test-service-secret-test-service-1111"
+   },
+   {
+    "name": "JWT_ISSUER",
+    "value": "electoral-api"
+   },
+   {
+    "name": "RENAP_BASE_URL",
+    "value": "http://localhost:9999/renap/api"
+   },
+   {
+    "name": "RENAP_CLIENT_ID",
+    "value": "test"
+   },
+   {
+    "name": "RENAP_CLIENT_SECRET",
+    "value": "test"
+   },
+   {
+    "name": "S3_ENDPOINT",
+    "value": "http://localhost:8333"
+   },
+   {
+    "name": "S3_ACCESS_KEY",
+    "value": "test"
+   },
+   {
+    "name": "S3_SECRET_KEY",
+    "value": "test"
+   },
+   {
+    "name": "S3_BUCKET",
+    "value": "electoral"
+   },
+   {
+    "name": "ADMIN_USERNAME",
+    "value": "admin"
+   },
+   {
+    "name": "ADMIN_PASSWORD",
+    "value": "test-admin-password"
+   },
+   {
+    "name": "REVIEWERS",
+    "value": "revisor1:clave-demo-1,revisor2:clave-demo-2"
+   }
+  ],
+  "config_files": [],
+  "setup": [],
+  "build": "mvn -B -f electoral-api/pom.xml -Dmaven.test.skip=true package",
+  "run": "java -jar electoral-api/target/electoral-api-2.0.0.jar",
+  "test": null,
+  "example": null,
+  "port": 8081,
+  "open": "/actuator/health",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:8081",
+  "status": 200,
+  "type": "application/vnd.spring-boot.actuator.v3+json"
+ },
+ "page_text": "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+ "attempts": 1,
+ "usage": {
+  "input": 69221,
+  "output": 4333,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.18177
+ }
+}

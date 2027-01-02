@@ -1,0 +1,102 @@
+{
+ "category": "analytics-dashboard",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "phialsbasement--librecrawl",
+  "backing_services": [],
+  "size": {
+   "files": 49,
+   "loc": 23232,
+   "tokens": 391485
+  },
+  "requires": [
+   "python 3.11",
+   "node 22"
+  ],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python main.py --local",
+  "test": "node --test tests/settings_ui_tests.js tests/dataforseo_ui_tests.js",
+  "port": 5000,
+  "open": "/",
+  "env_required": [],
+  "config_files": [],
+  "source": "https://github.com/PhialsBasement/LibreCrawl",
+  "commit": "20e08c2696f6e3e63d4583760e2d178d19d98698",
+  "main_language": "python",
+  "license": "MIT",
+  "license_files": [
+   {
+    "path": "LICENSE",
+    "sha256": "47557cd08309166a3773813925ef94e969d100c2f5a30db91471d4cd00e2a5f0"
+   }
+  ],
+  "copyright": "Copyright (c) 2025 Phiality",
+  "stars": 1208,
+  "last_upstream_commit": "2026-12-31",
+  "verification": "run",
+  "verified_at": "2027-01-02",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 0,
+   "scanned_at": "2027-01-02"
+  }
+ },
+ "notes": [
+  "The page loads files from cdnjs.cloudflare.com, fonts.googleapis.com"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "It is a complete Flask web crawler for SEO audits that starts in local mode without external accounts; JavaScript rendering and third-party integrations are optional.",
+  "category": "analytics-dashboard",
+  "app_type": "web",
+  "verify": "web",
+  "image": "python:3.11-bookworm",
+  "packages": [],
+  "php_extensions": [],
+  "node": "22",
+  "services": [],
+  "env": [],
+  "config_files": [],
+  "setup": [
+   "pip install -r requirements.txt"
+  ],
+  "build": null,
+  "run": "python main.py --local",
+  "test": "node --test tests/settings_ui_tests.js tests/dataforseo_ui_tests.js",
+  "example": null,
+  "port": 5000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:5000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [
+   "cdnjs.cloudflare.com",
+   "fonts.googleapis.com"
+  ],
+  "blocked_scripts": 1,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:5000/",
+  "title": "LibreCrawl - SEO Spider",
+  "elements": 32
+ },
+ "page_text": "LibreCrawl\nlocal (admin)\nWorkshop\nDashboard\nSettings\nExport\nSave Crawl\nLoad Crawl\nLogout\nURL to Crawl\nSpider\nList\nStart\nStop\nClear\nFilters\nInternal\n0\nExternal\n0\nRESPONSE CODES\n2xx Success\n0\n3xx Redirect\n0\n4xx Client Error\n0\n5xx Server Error\n0\nNo Response\n0\nCONTENT TYPE\nHTML\n0\nCSS\n0\nJavaScript\n0\nImages\n0\nINDEXABILITY\nIndexable\n0\nNon-Indexable\n0\nStatistics\nURLs Discovered\n0\nURLs Crawled\n0\nCrawl Depth\n0\nSpeed\n0 URLs/sec\nData Size\nCrawl Data\n0 MB\nPer URL\n0 KB/URL\nEst. for 1M URLs\n0 MB\nSystem Available\n0 MB\nOverview\nInternal\nExternal\nStatus Codes\nLinks\nIssues\nCustom Extraction\nN-Grams\nCompare\nPageSpeed\nDataForSEO\nVisualization\n🎓 E-E-A-T\nColumns\nClick a column header to sort ascending/descending\nADDRESS\n\tSTATUS\n\tTITLE\n\tMETA DESC\n\tH1\n\tKEYWORDS\n\tWORDS\n\tRESPONSE (MS)\n\tANALYTICS\n\tOG TAGS\n\tJSON-LD\n\tLINKS (INT/EXT)\n\tIMAGES\n\tJS\n\tINDEXABILITY\n\tINDEXABILITY STATUS\n\tINLINKS\n\tLINK SCORE\n\tIN SITEMAP\n\tDETAILS\n\n\nReady\n00:00",
+ "attempts": 2,
+ "usage": {
+  "input": 34144,
+  "output": 1870,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.08699
+ }
+}

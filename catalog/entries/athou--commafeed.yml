@@ -1,0 +1,72 @@
+schema_version: 1
+id: athou--commafeed
+name: CommaFeed
+description: Self-hosted multi-user RSS and Atom reader with categories, tags and stars.
+category: rss-reader
+keywords: [rss, feed reader, news reader, aggregator, blogs, google reader]
+stack: [java, quarkus, typescript, react, h2, postgresql, mysql, mariadb]
+app_type: web
+features:
+  - text: Subscribe to feeds and pick a category
+    evidence: [commafeed-client/src/components/content/add/Subscribe.tsx]
+  - text: OPML import and export
+    evidence: [commafeed-server/src/main/java/com/commafeed/frontend/resource/FeedREST.java]
+  - text: Read, star, tag and search entries
+    evidence: [commafeed-client/src/app/entries/thunks.ts]
+  - text: Filter rules that mark entries as read
+    evidence: [commafeed-server/src/main/java/com/commafeed/backend/service/FeedEntryFilteringService.java]
+  - text: Push alerts via ntfy, Gotify or Pushover
+    evidence: [commafeed-client/src/components/settings/PushNotificationSettings.tsx]
+  - text: Fever and Google Reader APIs
+    evidence: [commafeed-client/src/components/settings/ProfileSettings.tsx]
+  - text: Admin user management
+    evidence: [commafeed-client/src/pages/admin/AdminUsersPage.tsx]
+not_included: [Full-article fetching, AI summaries, Offline reading, Two-factor login]
+good_for: Self-hosted feed reading for one or many users
+not_for: Teams wanting shared lists or comments
+data_model: [User, Feed, FeedCategory, FeedSubscription, FeedEntry, FeedEntryStatus, FeedEntryTag]
+auth: [email-password, sso, api-key]
+external_services: []
+backing_services: []
+ui_languages: [en, ar, ca, cs, cy, da, de, es, fa, fi, fr, gl, hu, id, it, ja, ko, ms, nb, nl, nn, pl, pt, ru, sk, sv, tr, zh, zh-TW]
+size: {files: 334, loc: 29217, tokens: 470664}
+requires: [maven 3, java 25, apt libatomic1]
+setup: []
+build: mvn -B package -DskipTests -Dmaven.gitcommitid.skip=true
+run: java -jar commafeed-server/target/quarkus-app/quarkus-run.jar
+test: null
+port: 8082
+open: /
+env_required: []
+config_files: []
+structure:
+  - {path: commafeed-client/src, role: React web interface}
+  - {path: commafeed-client/src/App.tsx, role: Page routes and theme}
+  - {path: commafeed-client/src/locales, role: Interface translations}
+  - {path: commafeed-server/src/main/java/com/commafeed/frontend/resource, role: REST endpoints}
+  - {path: commafeed-server/src/main/java/com/commafeed/backend, role: 'Feed refresh, services, data access and scheduled tasks'}
+  - {path: commafeed-server/src/main/java/com/commafeed/security, role: Authentication and password rules}
+  - {path: commafeed-server/src/main/resources, role: Application properties and database migrations}
+customize:
+  - {what: Logo, where: commafeed-client/src/components/Logo.tsx}
+  - {what: Default primary color and app constants, where: commafeed-client/src/app/constants.ts}
+  - {what: Font and dark theme colors, where: commafeed-client/src/App.tsx}
+  - {what: Welcome page text, where: commafeed-client/src/pages/WelcomePage.tsx}
+  - {what: Donation page of the original project, where: commafeed-client/src/pages/app/DonatePage.tsx}
+  - {what: Name in the web app manifest, where: commafeed-client/public/manifest.json}
+  - {what: 'Defaults for refresh, signups and cleanup', where: commafeed-server/src/main/java/com/commafeed/CommaFeedConfiguration.java}
+  - {what: Database and server properties, where: commafeed-server/src/main/resources/application.properties}
+known_issues: [Logins reset on restart unless quarkus.http.auth.session.encryption-key is set, Password recovery needs mail settings]
+source: https://github.com/Athou/commafeed
+commit: a4f553c59847d5d2dfd4951071b1b1f60d6d75b5
+main_language: java
+license: Apache-2.0
+license_files:
+  - {path: LICENSE, sha256: "2429b2d3f506acc02e36d6d2bfc6778a1652a5d54dae368fddff933fc8e8aeae"}
+copyright: null
+stars: 3663
+last_upstream_commit: "2026-12-31"
+verification: run
+verified_at: "2027-01-02"
+security: {secrets: 0, critical_vulns: 0, scanned_at: "2027-01-02"}
+generated_by: {model: claude-sonnet-5-6, prompt_version: 6, verifier_model: claude-opus-5-6}

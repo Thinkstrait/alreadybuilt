@@ -1,0 +1,121 @@
+{
+ "category": "developer-tool",
+ "app_type": "web",
+ "fields": {
+  "schema_version": 1,
+  "id": "mirego--accent",
+  "backing_services": [
+   "postgresql"
+  ],
+  "size": {
+   "files": 884,
+   "loc": 44404,
+   "tokens": 554952
+  },
+  "requires": [
+   "elixir 1.20",
+   "node 24"
+  ],
+  "setup": [
+   "mix local.hex --force && mix local.rebar --force",
+   "mix deps.get",
+   "npm ci --prefix webapp",
+   "mix ecto.setup"
+  ],
+  "build": "npm run build-production-inline --prefix webapp",
+  "run": "mix phx.server",
+  "test": "mix test",
+  "port": 4000,
+  "open": "/",
+  "env_required": [
+   "DATABASE_URL",
+   "DUMMY_LOGIN_ENABLED"
+  ],
+  "config_files": [],
+  "source": "https://github.com/mirego/accent",
+  "commit": "d0bda12d64b9d9cb45102dccf07990296639cf35",
+  "main_language": "typescript",
+  "license": "BSD-3-Clause",
+  "license_files": [
+   {
+    "path": "LICENSE.md",
+    "sha256": "072a66ac8ad04f2da7cd87c46810512aee311ef89b36bda4351224b09cb9377e"
+   }
+  ],
+  "copyright": "Copyright (c) 2015-2018, Mirego All rights reserved.",
+  "stars": 1498,
+  "last_upstream_commit": "2026-10-16",
+  "verification": "run",
+  "verified_at": "2027-01-02",
+  "security": {
+   "secrets": 0,
+   "critical_vulns": 11,
+   "scanned_at": "2027-01-02"
+  }
+ },
+ "notes": [
+  "Packages with a critical vulnerability: Hex/hackney EEF-CVE-2026-115693, Hex/mint EEF-CVE-2026-144982, Hex/ssl_verify_fun EEF-CVE-2026-117666, RubyGems/nokogiri GHSA-cr5j-953j-xw5p"
+ ],
+ "recipe": {
+  "is_application": true,
+  "runnable": true,
+  "reason": "Accent is a complete translation management web app that needs only PostgreSQL and offers a password-less dummy login.",
+  "category": "developer-tool",
+  "app_type": "web",
+  "verify": "web",
+  "image": "elixir:1.20-otp-29",
+  "packages": [],
+  "php_extensions": [],
+  "node": "24",
+  "services": [
+   "postgresql"
+  ],
+  "env": [
+   {
+    "name": "DATABASE_URL",
+    "value": "postgres://app:app@localhost:5432/app"
+   },
+   {
+    "name": "DUMMY_LOGIN_ENABLED",
+    "value": "1"
+   }
+  ],
+  "config_files": [],
+  "setup": [
+   "mix local.hex --force && mix local.rebar --force",
+   "mix deps.get",
+   "npm ci --prefix webapp",
+   "mix ecto.setup"
+  ],
+  "build": "npm run build-production-inline --prefix webapp",
+  "run": "mix phx.server",
+  "test": "mix test",
+  "example": null,
+  "port": 4000,
+  "open": "/",
+  "request_body": null,
+  "extension_dir": null
+ },
+ "check": {
+  "origin": "http://localhost:4000",
+  "status": 200,
+  "type": "text/html; charset=utf-8",
+  "page_errors": [],
+  "blocked_hosts": [],
+  "blocked_scripts": 0,
+  "failed_local": [],
+  "server_errors": [],
+  "url": "http://localhost:4000/",
+  "title": "Login | Accent",
+  "elements": 5
+ },
+ "page_text": "Accent\n\nYour reliable, simple, developer-oriented translation tool\n\n100% open-source , made with ♥ by Mirego 1.32.1\n\nLogin\n\nOnly your email address, full name and profile picture will be used for your Accent profile.\n\nEnter an email and login →",
+ "attempts": 1,
+ "usage": {
+  "input": 25382,
+  "output": 1791,
+  "cache_read": 0,
+  "cache_write": 0,
+  "list_price_usd": 0.06867
+ }
+}
